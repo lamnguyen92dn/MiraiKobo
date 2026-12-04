@@ -1,0 +1,314 @@
+{
+  "document": {
+    "id": "EVNCPC-6395-2024",
+    "title": "Quyết định 6395/QĐ-EVNCPC ban hành Nội quy lao động (kèm Nội quy)",
+    "issuer": "Tổng công ty Điện lực miền Trung",
+    "kind": "real_source",
+    "issued_on": "2024-09-24",
+    "valid_from": null,
+    "valid_to": null,
+    "effective_date_status": "requires_registration_receipt",
+    "effectivity_rule": {
+      "basis": "registration_receipt",
+      "offset_days": 15,
+      "source_chunk_id": "6395-QD-D2",
+      "label": "Hiệu lực sau 15 ngày kể từ ngày cơ quan nhà nước có thẩm quyền nhận được hồ sơ đăng ký Nội quy lao động"
+    },
+    "access_level": 1,
+    "file_ref": "../6395_QĐ-EVNCPC/6395_1.PDF",
+    "file_sha256": "c562dcc4c6334833111b61e42300aa66be709e065ac35b6813543e4f7969ff5f",
+    "ocr_ref": "../6395_QĐ-EVNCPC/6395_1_noi_quy_lao_dong.md",
+    "ocr_sha256": "9cfb0b4752561e824fc2bfefbb03a0898b3cca37106c2d4d224184aa7a93f350",
+    "notes": "Điều 2 QĐ: hiệu lực sau 15 ngày kể từ ngày cơ quan có thẩm quyền nhận hồ sơ đăng ký; chưa có ngày nhận nên valid_from = null. Không tự cộng 15 ngày vào ngày ban hành. Chưa xác minh văn bản sửa đổi/thay thế sau đó."
+  },
+  "verification_note": "text_verified được chép lại từ ảnh render trang PDF ngày 01/10/2026 (pdftoppm 80 dpi) và so với OCR; CHƯA được chuyên gia nghiệp vụ xác nhận. Số trang là trang PDF (số in trên trang = trang PDF - 1 với các trang nội quy). Lượt 2 (01/10/2026): thẩm định bởi Nguyễn Quang Lâm (nhóm phát triển) — xem policies/reviews/. Chưa qua chuyên gia nghiệp vụ của đơn vị. Hiệu lực vẫn chưa xác minh (valid_from = null).",
+  "chunks": [
+    {
+      "id": "6395-QD-D2",
+      "document_part": "decision",
+      "article": "2",
+      "clause": null,
+      "point": null,
+      "pdf_page": 1,
+      "heading": "Quyết định — Điều 2 (hiệu lực)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 1 -->",
+      "text_verified": "Điều 2. Quyết định này có hiệu lực thi hành sau 15 ngày kể từ ngày cơ quan nhà nước có thẩm quyền nhận được hồ sơ đăng ký Nội quy lao động và thay thế Quyết định số 10310/QĐ-EVNCPC ngày 06/12/2021 của EVNCPC về việc ban hành Nội quy lao động.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D2-K42",
+      "document_part": "attached_labor_rules",
+      "article": "2",
+      "clause": "42",
+      "point": null,
+      "pdf_page": 5,
+      "heading": "Nội quy — Điều 2 khoản 42 (ngày làm việc)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 5 -->",
+      "text_verified": "42. Ngày làm việc là ngày dương lịch, không bao gồm ngày nghỉ hàng tuần, ngày lễ, tết.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K3",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "3",
+      "point": "a-b",
+      "pdf_page": 9,
+      "heading": "Nội quy — Điều 6 khoản 3 (nghỉ hằng tuần)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 9 -->",
+      "text_verified": "3. Nghỉ hằng tuần. a) Mỗi tuần, NLĐ được nghỉ ít nhất là 24 giờ liên tục. Trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hàng tuần, thì NSDLĐ có trách nhiệm đảm bảo cho NLĐ được nghỉ bình quân 1 tháng ít nhất 4 ngày. b) Khi áp dụng chế độ tuần làm việc 40 giờ: NLĐ làm việc theo giờ hành chính thì mỗi tuần được nghỉ 2 ngày là ngày thứ Bảy và Chủ nhật; khi áp dụng tuần làm việc 48 giờ thì nghỉ ngày Chủ nhật. Đối với lao động làm việc theo ca kíp, Tổng Giám đốc ủy quyền cho Giám đốc đơn vị quyết định sắp xếp ngày nghỉ hàng tuần vào ngày xác định khác trong tuần theo chu kỳ lao động, phải đảm bảo NLĐ được nghỉ 02 ngày/tuần nếu áp dụng tuần làm việc 40 giờ, nghỉ 01 ngày/tuần nếu áp dụng tuần làm việc 48 giờ.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K4-AB",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "4",
+      "point": "a-b",
+      "pdf_page": 9,
+      "heading": "Nội quy — Điều 6 khoản 4 điểm a–b (nghỉ hằng năm cơ bản)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 9 -->",
+      "text_verified": "4. Nghỉ hằng năm. a) Nghỉ hằng năm được tính theo năm làm việc dương lịch từ ngày 1/1 đến ngày 31/12. b) NLĐ có 12 tháng làm việc (từ ngày 1/1 đến hết ngày 31/12) trong EVNCPC thì được nghỉ hằng năm, hưởng nguyên lương theo quy định sau đây: - 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường; - 14 ngày làm việc đối với người làm công việc nặng nhọc, độc hại, nguy hiểm; - 16 ngày làm việc đối với người làm công việc đặc biệt nặng nhọc, độc hại, nguy hiểm;",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K4-CD",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "4",
+      "point": "c-d",
+      "pdf_page": 10,
+      "heading": "Nội quy — Điều 6 khoản 4 điểm c–d (thâm niên, đi đường)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 10 -->",
+      "text_verified": "c) Số ngày nghỉ hằng năm được tăng thêm theo thâm niên làm việc, người lao động có thời gian làm việc cứ 05 năm được nghỉ thêm 01 ngày (thời gian làm việc tại EVNCPC, các đơn vị thuộc EVN và tại các cơ quan, tổ chức, đơn vị thuộc khu vực nhà nước và doanh nghiệp nhà nước là thời gian làm việc để tính ngày nghỉ hằng năm tăng thêm); d) Khi nghỉ hằng năm, nếu NLĐ đi bằng các phương tiện đường bộ, đường sắt, đường thủy mà số ngày đi đường cả đi và về trên 02 ngày thì từ ngày thứ 03 trở đi được tính thêm thời gian đi đường ngoài ngày nghỉ hằng năm và chỉ được tính cho 01 lần nghỉ trong năm;",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K4-EF",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "4",
+      "point": "e-f",
+      "pdf_page": 10,
+      "heading": "Nội quy — Điều 6 khoản 4 điểm e–f (lịch nghỉ, nghỉ gộp)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 10 -->",
+      "text_verified": "e) NSDLĐ có trách nhiệm quy định lịch nghỉ hằng năm sau khi tham khảo ý kiến của NLĐ và phải thông báo trước cho NLĐ biết. f) NLĐ có thể thỏa thuận với NSDLĐ để nghỉ hằng năm thành nhiều lần hoặc nghỉ gộp tối đa 03 năm một lần;",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K4-H",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "4",
+      "point": "h",
+      "pdf_page": 10,
+      "heading": "Nội quy — Điều 6 khoản 4 điểm h (chưa đủ 12 tháng, tháng chưa đủ)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 10 -->",
+      "text_verified": "h) Cách tính ngày nghỉ hằng năm trong một số trường hợp đặc biệt: - Số ngày nghỉ hằng năm của người lao động làm việc chưa đủ 12 tháng theo quy định tại khoản 2 Điều 113 của Bộ luật Lao động được tính như sau: lấy số ngày nghỉ hằng năm cộng với số ngày được nghỉ tăng thêm theo thâm niên (nếu có), chia cho 12 tháng, nhân với số tháng làm việc thực tế trong năm để tính thành số ngày được nghỉ hằng năm. - Trường hợp người lao động làm việc chưa đủ tháng, nếu tổng số ngày làm việc và ngày nghỉ có hưởng lương của người lao động (nghỉ lễ, tết, nghỉ hằng năm, nghỉ việc riêng có hưởng lương theo Điều 112, Điều 113, Điều 114 và Điều 115 của Bộ luật Lao động) chiếm tỷ lệ từ 50% số ngày làm việc bình thường trong tháng theo thỏa thuận thì tháng đó được tính là 01 tháng làm việc để tính ngày nghỉ hằng năm.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K4-I",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "4",
+      "point": "i",
+      "pdf_page": 10,
+      "heading": "Nội quy — Điều 6 khoản 4 điểm i (lễ trùng đợt phép)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 10 -->",
+      "text_verified": "i) Nếu trong đợt nghỉ phép hằng năm của NLĐ có ngày lễ hay ngày nghỉ được hưởng lương (được pháp luật quy định) trùng với ngày nghỉ lễ hoặc ngày nghỉ đó thì ngày lễ hoặc ngày nghỉ đó sẽ không được tính vào số ngày nghỉ phép hàng năm của NLĐ.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K5",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "5",
+      "point": "a-f",
+      "pdf_page": 11,
+      "heading": "Nội quy — Điều 6 khoản 5 (nghỉ lễ, tết)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 11 -->",
+      "text_verified": "5. Nghỉ lễ, tết. NLĐ được nghỉ làm việc, hưởng nguyên lương những ngày Lễ, Tết trong năm theo quy định như sau: a) Tết Dương lịch 01 ngày (ngày 01 tháng 01 dương lịch). b) Tết Âm lịch 05 ngày. c) Ngày Giỗ Tổ Hùng Vương 01 ngày (ngày 10 tháng 3 âm lịch). d) Ngày Chiến thắng 01 ngày (ngày 30 tháng 4 dương lịch). e) Ngày Quốc tế lao động 01 ngày (ngày 01 tháng 5 dương lịch). f) Ngày Quốc khánh 02 ngày (ngày 02 tháng 9 dương lịch và 01 ngày liền kề trước hoặc sau). Nếu những ngày nghỉ nói trên trùng vào ngày nghỉ hàng tuần thì NLĐ được nghỉ bù vào ngày liền kề. Nếu do yêu cầu sản xuất không thể nghỉ đúng với ngày nghỉ nói trên thì NLĐ được bố trí nghỉ bù vào các ngày khác do Thủ trưởng đơn vị và NLĐ thỏa thuận hoặc được trả tiền lương làm thêm giờ theo quy định hiện hành.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K6",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "6",
+      "point": "a-d",
+      "pdf_page": 11,
+      "heading": "Nội quy — Điều 6 khoản 6 (nghỉ việc riêng hưởng nguyên lương)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 11 -->",
+      "text_verified": "6. NLĐ được nghỉ việc riêng mà vẫn được hưởng nguyên lương và phải thông báo với NSDLĐ trong các trường hợp sau đây: a) Bản thân NLĐ kết hôn: được nghỉ 03 ngày. b) Con NLĐ kết hôn (con đẻ hoặc con nuôi được pháp luật công nhận): được nghỉ 02 ngày. c) Cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi; cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi của vợ hoặc chồng; vợ hoặc chồng; con đẻ, con nuôi chết: nghỉ 03 ngày. d) Ngoài ra, người lao động được nghỉ việc riêng hưởng nguyên lương trong trường hợp sau: - Ông, bà (nội, ngoại), anh chị em ruột (cùng mẹ cùng cha, cùng mẹ khác cha, cùng cha khác mẹ) chết, được nghỉ: 2 ngày; - Vợ sinh, chồng được nghỉ 02 ngày ngoài các ngày nghỉ theo quy định của Luật BHXH. - NLĐ được nghỉ hưởng lương 01 ngày và phải thông báo với NSDLĐ khi cha hoặc mẹ của NLĐ hoặc của vợ (chồng) NLĐ kết hôn (kể cả bố, mẹ nuôi được pháp luật công nhận); Anh, chị, em ruột của NLĐ hoặc của vợ (chồng) NLĐ kết hôn.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D6-K8",
+      "document_part": "attached_labor_rules",
+      "article": "6",
+      "clause": "8",
+      "point": null,
+      "pdf_page": 12,
+      "heading": "Nội quy — Điều 6 khoản 8 (nghỉ không hưởng lương)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 12 -->",
+      "text_verified": "8. Ngoài quy định tại khoản 6 Điều này NLĐ có thể thỏa thuận với NSDLĐ để nghỉ không hưởng lương.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D19",
+      "document_part": "attached_labor_rules",
+      "article": "19",
+      "clause": "1-3",
+      "point": null,
+      "pdf_page": 20,
+      "heading": "Nội quy — Điều 19 (bảo mật công việc)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 20 -->",
+      "text_verified": "Điều 19. Bảo mật công việc. 1. NLĐ có trách nhiệm giữ gìn bí mật nhà nước, bí mật nội bộ trong EVN/EVNCPC. NLĐ không được tiết lộ những thông tin nội bộ, cung cấp tài liệu cho bất kỳ tổ chức, cá nhân nào khi chưa được phép của người có thẩm quyền. 2. NLĐ khai thác, sử dụng, bảo quản, tiêu hủy tài liệu mật theo quy định tại Quy định về công tác Văn phòng trong Tập đoàn Điện lực Quốc gia Việt Nam. 3. NLĐ có trách nhiệm bảo vệ an ninh, an toàn thông tin theo quy định của đơn vị.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D21-K7-E",
+      "document_part": "attached_labor_rules",
+      "article": "21",
+      "clause": "7",
+      "point": "e",
+      "pdf_page": 24,
+      "heading": "Nội quy — Điều 21 khoản 7 điểm e (bảo mật tài khoản)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 24 -->",
+      "text_verified": "7. Về công tác vận hành hệ thống CNTT ảnh hưởng đến hệ thống an ninh mạng của EVNCPC/đơn vị: ... e) Cung cấp hoặc không có trách nhiệm quản lý bảo mật account/password truy cập vào các thiết bị thuộc tài sản của EVNCPC/đơn vị, truy cập vào các chương trình phần mềm được EVNCPC/đơn vị giao quản lý để các cá nhân/đơn vị khác không có trách nhiệm sử dụng gây hậu quả.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "context_note": "Thuộc Điều 21 — hành vi vi phạm bị xử lý kỷ luật khiển trách. Là căn cứ yêu cầu an toàn, KHÔNG phải ma trận cấp quyền hay tuyến duyệt.",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D22-K7-BCD",
+      "document_part": "attached_labor_rules",
+      "article": "22",
+      "clause": "7",
+      "point": "b-d",
+      "pdf_page": 29,
+      "heading": "Nội quy — Điều 22 khoản 7 điểm b–d (can thiệp dữ liệu, vượt kiểm soát truy cập)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 29 -->",
+      "text_verified": "b) Ngăn chặn trái phép việc truyền tải thông tin lên mạng; can thiệp trái phép, gây nguy hại, xóa, thay đổi, sửa chữa, làm sai lệch thông tin trên mạng. c) Cản trở trái phép, gây ảnh hưởng tới sự hoạt động bình thường của các hệ thống thông tin hoặc gây cản trở trái phép, gây ảnh hưởng đến khả năng truy cập hợp pháp của người sử dụng tới các hệ thống thông tin của EVNCPC/đơn vị. d) Tấn công, vô hiệu hóa trái phép làm mất tác dụng của biện pháp bảo vệ an toàn thông tin cho các hệ thống thông tin của EVNCPC/đơn vị; lợi dụng sơ hở, điểm yếu của hệ thống để cố ý vượt qua biện pháp kiểm soát truy cập, tấn công, chiếm quyền điều khiển trái phép đối với các hệ thống thông tin của EVNCPC/đơn vị.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "context_note": "Thuộc Điều 22 — hành vi vi phạm bị xử lý kỷ luật kéo dài thời hạn nâng lương. Không suy ra cấp duyệt nghỉ phép hoặc quyền truy cập từ điều kỷ luật.",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    },
+    {
+      "id": "6395-NQ-D31-K3-4",
+      "document_part": "attached_labor_rules",
+      "article": "31",
+      "clause": "3-4",
+      "point": null,
+      "pdf_page": 36,
+      "heading": "Nội quy — Điều 31 khoản 3–4 (sửa đổi, bổ sung; vấn đề chưa quy định)",
+      "ocr_ref": "6395.md, mốc <!-- Trang PDF 36 -->",
+      "text_verified": "3. Trường hợp các quy định mới của Nhà nước hoặc EVNCPC điều chỉnh các nội dung liên quan đến NQLĐ này thì NSDLĐ sẽ tiến hành sửa đổi, bổ sung NQLĐ cho phù hợp. Các quy định mới trên có hiệu lực thi hành sau khi NQLĐ đã sửa đổi, bổ sung được đăng ký tại Sở Lao động thương binh và xã hội nơi Tổng công ty đặt trụ sở để được thừa nhận. Trong quá trình sửa đổi, bổ sung Nội quy lao động thì sẽ áp dụng quy định mới của pháp luật và của EVNCPC. 4. Những vấn đề chưa được quy định trong Nội quy này sẽ được thực hiện theo quy định của pháp luật lao động, Thỏa ước lao động tập thể và các quy chế quản lý nội bộ của EVNCPC.",
+      "verification": "doi_chieu_pdf_boi_tro_ly",
+      "review": {
+        "status": "reviewed_by_student",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "method": "Lượt 2: so cụm 3 từ (bỏ dấu) với OCR trang tương ứng; chỗ lệch kiểm lại trên ảnh trang PDF đã render (80 dpi)",
+        "result": "Khớp nội dung; lệch chỉ do OCR (ký hiệu điểm c/e/f, chữ NQLĐ, dấu). Không lệch số ngày/điều kiện."
+      }
+    }
+  ]
+}

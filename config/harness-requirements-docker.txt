@@ -1,0 +1,4 @@
+# DeepSeek Harness 0.2.1-rc.5 cho ảnh Docker (01/11/2026). SDK Python không có trên PyPI ở bản này: wheel dựng từ tag
+# dsh-v0.2.1-rc.5 (commit b830ec950faba0a46dda564be3e2d854afed94f1, thư mục python/sdk), đặt trong backend/vendor/.
+# Runtime dsh cài từ npm theo config/dsh-rc5/package-lock.json (xem backend/Dockerfile). Cài: pip install --no-deps --require-hashes -r ...
+/tmp/vendor/deepseek_harness_sdk-0.2.1rc5-py3-none-any.whl --hash=sha256:e43b1bf3abc334297372bc27c960de0d385163e8216d6cb7118bfdf44005b891

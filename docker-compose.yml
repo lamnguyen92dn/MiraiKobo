@@ -1,0 +1,104 @@
+# Triển khai Trợ lý hồ sơ hành chính nội bộ.
+# Giá trị riêng của nơi triển khai (mật khẩu CSDL, địa chỉ LLM, hệ thống ngoài) đặt trong tệp .env cạnh tệp này,
+# chép từ .env.example. Khóa LLM (CPC_LLM_API_KEY) truyền qua biến môi trường lúc chạy, không ghi vào tệp. Xem README.md.
+#
+#   CPC_LLM_API_KEY=... docker compose up -d --build                 → giao diện web: http://<WEB_BIND>:<WEB_PORT>
+#   Chỉ cập nhật web: docker compose up -d --build --no-deps web      (không tạo lại backend)
+#   Kèm hệ thống ngoài giả lập để thử plugin: thêm --profile demo
+# Image nền khóa theo digest.
+name: sanpham
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21
+    container_name: sanpham-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tthc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Chưa đặt POSTGRES_PASSWORD trong .env}
+      POSTGRES_DB: tthc
+    ports:
+      # Chỉ mở trên loopback của máy chủ, phục vụ sao lưu và kiểm thử. Không đổi sang 0.0.0.0.
+      - "127.0.0.1:${DB_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/migrations/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tthc -d tthc"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: sanpham-backend:${SANPHAM_TAG:-2026.12.04}
+    container_name: sanpham-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Khác "demo"/"eval_sandbox" thì nút "Đặt lại dữ liệu demo" bị khóa và chế độ thực nghiệm C0/CT bị chặn.
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: postgresql://tthc:${POSTGRES_PASSWORD}@db:5432/tthc
+      AGENT_RUNTIME: ${AGENT_RUNTIME:-harness}
+      PROMPT_VERSION: ${PROMPT_VERSION:-system_v6}
+      LLM_PROVIDER_ID: ${LLM_PROVIDER_ID:-cpc-vllm}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://stag-llm-gateway.cpc.vn/v1}
+      LLM_MODEL: ${LLM_MODEL:-Qwen/Qwen3.8-27B-FP8}
+      LLM_ALLOWED_HOSTS: ${LLM_ALLOWED_HOSTS:-stag-llm-gateway.cpc.vn}
+      CPC_LLM_API_KEY: ${CPC_LLM_API_KEY:-}
+      HARNESS_REASONING_EFFORT: ${HARNESS_REASONING_EFFORT:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      TTHC_MCP_URL: http://127.0.0.1:8000/mcp
+      HARNESS_HOME: /data/dsh-home
+      RESET_DEMO_ON_START: ${RESET_DEMO_ON_START:-0}
+      # Plugin dữ liệu ngoài: máy chủ được phép, dạng mã=địa chỉ gốc, cách nhau bằng dấu phẩy. Trống = chưa nối hệ thống nào.
+      TTHC_PLUGIN_HOSTS: ${TTHC_PLUGIN_HOSTS:-}
+      # Bí mật plugin đặt qua biến môi trường (cách thứ hai, ngoài kho bí mật trên trang Plugin). Thêm dòng khi cần.
+      TTHC_PLUGIN_SECRET_LICH_CONG_TAC: ${TTHC_PLUGIN_SECRET_LICH_CONG_TAC:-}
+      TTHC_PLUGIN_SECRET_SERVICEDESK: ${TTHC_PLUGIN_SECRET_SERVICEDESK:-}
+      # Đọc tài liệu từ liên kết dán vào khung trợ lý. Chỉ các tên miền này (kiểm cả bước chuyển hướng); đặt rỗng = tắt.
+      TTHC_ATTACH_LINK_HOSTS: ${TTHC_ATTACH_LINK_HOSTS-docs.google.com,drive.google.com,*.googleusercontent.com,1drv.ms,onedrive.live.com,api.onedrive.com,*.1drv.com,*.sharepoint.com}
+    volumes:
+      - dshhome:/data/dsh-home
+      # Khóa chủ mã hóa khóa ký webhook và bí mật kết nối plugin trong CSDL. Mất volume này thì không giải mã được: phải sao lưu.
+      - pluginkeys:/data/plugin-keys
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/system/status',timeout=3)"]
+      interval: 5s
+      retries: 30
+
+  mock-ngoai:
+    # Hai hệ thống ngoài GIẢ LẬP (lịch công tác, ServiceDesk) để thử plugin. Chỉ chạy khi thêm --profile demo.
+    profiles: ["demo"]
+    build:
+      context: .
+      dockerfile: mock_ngoai/Dockerfile
+    image: sanpham-mock-ngoai:${SANPHAM_TAG:-2026.12.04}
+    container_name: sanpham-mock-ngoai
+    environment:
+      MOCK_WEBHOOK_TARGET_LCT: http://backend:8000/api/webhooks/plugins/lich_cong_tac
+    expose:
+      - "9100"
+
+  web:
+    build:
+      context: ./frontend
+    image: sanpham-web:${SANPHAM_TAG:-2026.12.04}
+    container_name: sanpham-web
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      # Mặc định chỉ mở trên máy chủ. Mở cho mạng nội bộ: đặt WEB_BIND=0.0.0.0 (nên đặt sau proxy HTTPS).
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
+
+volumes:
+  pgdata:
+  dshhome:
+  pluginkeys:

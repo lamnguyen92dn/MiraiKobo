@@ -1,0 +1,145 @@
+{
+  "run_at": "2026-10-01",
+  "db": "tthc_test (fixture)",
+  "reviewer_note": "thẩm định bởi Nguyễn Quang Lâm (nhóm phát triển)",
+  "results": {
+    "EVNCPC-6395-ANNUAL-BASE": {
+      "passed": 4,
+      "total": 4,
+      "results": [
+        {
+          "name": "Bình thường đủ năm",
+          "expect": 12,
+          "got": 12,
+          "pass": true
+        },
+        {
+          "name": "Nặng nhọc đủ năm",
+          "expect": 14,
+          "got": 14,
+          "pass": true
+        },
+        {
+          "name": "Đặc biệt nặng nhọc",
+          "expect": 16,
+          "got": 16,
+          "pass": true
+        },
+        {
+          "name": "Chưa đủ năm không áp mapping",
+          "expect": null,
+          "got": null,
+          "pass": true
+        }
+      ]
+    },
+    "EVNCPC-6395-CARRYOVER": {
+      "passed": 2,
+      "total": 2,
+      "results": [
+        {
+          "name": "Không có thỏa thuận",
+          "expect": "no_carryover",
+          "got": "no_carryover",
+          "pass": true
+        },
+        {
+          "name": "Có thỏa thuận 3 năm",
+          "expect": "allowed_up_to_3_years",
+          "got": "allowed_up_to_3_years",
+          "pass": true
+        }
+      ]
+    },
+    "EVNCPC-6395-EFFECTIVE": {
+      "passed": 1,
+      "total": 1,
+      "results": [
+        {
+          "name": "Chưa có ngày nhận hồ sơ",
+          "expect": null,
+          "got": null,
+          "pass": true
+        }
+      ]
+    },
+    "EVNCPC-6395-PART-YEAR": {
+      "passed": 4,
+      "total": 4,
+      "results": [
+        {
+          "name": "12 ngày, 6 tháng",
+          "expect": 6.0,
+          "got": 6.0,
+          "pass": true
+        },
+        {
+          "name": "13 ngày, 5 tháng (không làm tròn)",
+          "expect": 5.416667,
+          "got": 5.416667,
+          "pass": true
+        },
+        {
+          "name": "Tháng đủ ngưỡng 50%",
+          "expect": "month_counted",
+          "got": "month_counted",
+          "pass": true
+        },
+        {
+          "name": "Tháng dưới ngưỡng",
+          "expect": "month_not_counted",
+          "got": "month_not_counted",
+          "pass": true
+        }
+      ]
+    },
+    "EVNCPC-6395-PERSONAL-PAID": {
+      "passed": 2,
+      "total": 2,
+      "results": [
+        {
+          "name": "Con kết hôn",
+          "expect": 2,
+          "got": 2,
+          "pass": true
+        },
+        {
+          "name": "Bản thân kết hôn",
+          "expect": 3,
+          "got": 3,
+          "pass": true
+        }
+      ]
+    },
+    "EVNCPC-6395-SENIORITY": {
+      "passed": 4,
+      "total": 4,
+      "results": [
+        {
+          "name": "4 năm",
+          "expect": 0,
+          "got": 0,
+          "pass": true
+        },
+        {
+          "name": "5 năm",
+          "expect": 1,
+          "got": 1,
+          "pass": true
+        },
+        {
+          "name": "11 năm",
+          "expect": 2,
+          "got": 2,
+          "pass": true
+        },
+        {
+          "name": "Chưa xác nhận",
+          "expect": "NEEDS_REVIEW",
+          "got": "NEEDS_REVIEW",
+          "pass": true
+        }
+      ]
+    }
+  }
+}

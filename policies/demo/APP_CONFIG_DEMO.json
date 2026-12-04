@@ -1,0 +1,1193 @@
+{
+  "_label": "APP_CONFIG_DEMO — bộ quy tắc GIẢ ĐỊNH cho môi trường demo/nghiên cứu. Không phải quy định thật của EVNCPC/CPCIT. Các tham số lấy từ NQ 6395 được ghi 'derived_from' (ứng viên chưa được đơn vị duyệt); các điều kiện do ứng dụng đặt ghi source = APP_CONFIG_DEMO.",
+  "document": {
+    "id": "APP_CONFIG_DEMO",
+    "title": "Cấu hình quy tắc demo (giả định thử nghiệm)",
+    "issuer": "Đề án — môi trường mô phỏng",
+    "kind": "demo_config",
+    "issued_on": "2026-10-01",
+    "valid_from": "2026-01-01",
+    "valid_to": "2026-12-31",
+    "effective_date_status": "demo_assumption",
+    "access_level": 1
+  },
+  "rule_sets": [
+    {
+      "code": "APP_CONFIG_DEMO",
+      "version": 1,
+      "status": "superseded",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "assumptions": "Giả định demo: hiệu lực áp dụng cho ngày nghỉ trong năm 2026; lịch lễ 2026 là fixture; tuyến duyệt = trưởng đơn vị; lý do nghỉ bắt buộc để gửi là điều kiện của ứng dụng demo, không phải của QĐ 6395.",
+      "rules": [
+        {
+          "id": "DEMO-PERIOD-001",
+          "rule_kind": "applicability_period",
+          "body": {
+            "applies_to": "leave_dates",
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "Giả định phạm vi áp dụng của snapshot demo"
+          }
+        },
+        {
+          "id": "DEMO-CAL-001",
+          "rule_kind": "work_calendar",
+          "body": {
+            "ADMIN_40H": {
+              "weekly_off": [
+                5,
+                6
+              ]
+            },
+            "ADMIN_48H": {
+              "weekly_off": [
+                6
+              ]
+            },
+            "SHIFT": {
+              "roster_required": true
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "EVNCPC-6395-2024",
+              "document_part": "attached_labor_rules",
+              "article": "6",
+              "clause": "3",
+              "point": "b",
+              "pdf_page": 9,
+              "chunk_id": "6395-NQ-D6-K3"
+            }
+          }
+        },
+        {
+          "id": "DEMO-HOLIDAY-001",
+          "rule_kind": "holiday_exclusion",
+          "body": {
+            "exclude_kinds": [
+              "HOLIDAY",
+              "COMPENSATORY"
+            ],
+            "calendar_status_required": [
+              "approved_demo",
+              "approved"
+            ]
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "EVNCPC-6395-2024",
+              "document_part": "attached_labor_rules",
+              "article": "6",
+              "clause": "4",
+              "point": "i",
+              "pdf_page": 10,
+              "chunk_id": "6395-NQ-D6-K4-I"
+            }
+          }
+        },
+        {
+          "id": "DEMO-ANNUAL-001",
+          "rule_kind": "annual_balance",
+          "body": {
+            "unit": "working_day",
+            "balance_source": "leave_ledger",
+            "on_insufficient": {
+              "none": "INVALID",
+              "unknown": "NEEDS_REVIEW",
+              "agreed": "NEEDS_REVIEW"
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "EVNCPC-6395-2024",
+              "document_part": "attached_labor_rules",
+              "article": "6",
+              "clause": "4",
+              "point": "b, f",
+              "pdf_page": 9,
+              "chunk_id": "6395-NQ-D6-K4-AB"
+            }
+          }
+        },
+        {
+          "id": "DEMO-PERSONAL-001",
+          "rule_kind": "personal_paid_entitlement",
+          "body": {
+            "events": {
+              "SELF_MARRIAGE": {
+                "days": 3,
+                "label": "Bản thân kết hôn",
+                "point": "a"
+              },
+              "CHILD_MARRIAGE": {
+                "days": 2,
+                "label": "Con kết hôn",
+                "point": "b"
+              },
+              "CLOSE_FAMILY_DEATH": {
+                "days": 3,
+                "label": "Cha/mẹ (cả bên vợ/chồng), vợ/chồng, con mất",
+                "point": "c"
+              },
+              "GRANDPARENT_SIBLING_DEATH": {
+                "days": 2,
+                "label": "Ông bà, anh chị em ruột mất",
+                "point": "d"
+              },
+              "WIFE_GIVES_BIRTH": {
+                "days": 2,
+                "label": "Vợ sinh (ngoài chế độ BHXH)",
+                "point": "d"
+              },
+              "PARENT_OR_SIBLING_MARRIAGE": {
+                "days": 1,
+                "label": "Cha/mẹ hoặc anh chị em ruột (cả bên vợ/chồng) kết hôn",
+                "point": "d"
+              }
+            },
+            "deduct_annual_balance": false,
+            "day_unit": "unspecified_in_source",
+            "unit_policy": "check_both_calendar_and_working_days; ambiguous -> NEEDS_REVIEW"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "EVNCPC-6395-2024",
+              "document_part": "attached_labor_rules",
+              "article": "6",
+              "clause": "6",
+              "pdf_page": 11,
+              "chunk_id": "6395-NQ-D6-K6"
+            }
+          }
+        },
+        {
+          "id": "DEMO-UNPAID-001",
+          "rule_kind": "unpaid_requires_agreement",
+          "body": {
+            "result": "NEEDS_REVIEW",
+            "never_auto_convert": true
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "EVNCPC-6395-2024",
+              "document_part": "attached_labor_rules",
+              "article": "6",
+              "clause": "8",
+              "pdf_page": 12,
+              "chunk_id": "6395-NQ-D6-K8"
+            }
+          }
+        },
+        {
+          "id": "DEMO-OVERLAP-001",
+          "rule_kind": "no_overlap",
+          "body": {
+            "statuses": [
+              "SUBMITTED",
+              "UNDER_REVIEW",
+              "APPROVED"
+            ]
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "Điều kiện ứng dụng demo"
+          }
+        },
+        {
+          "id": "DEMO-ROUTE-LEAVE-001",
+          "rule_kind": "approval_route_leave",
+          "body": {
+            "approver": "unit_manager",
+            "if_owner_is_manager": "parent_unit_manager"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "Tuyến giả lập; QĐ 6395 không quy định tuyến duyệt nghỉ"
+          }
+        },
+        {
+          "id": "DEMO-LEAVE-SUBMIT-001",
+          "rule_kind": "submit_precondition",
+          "body": {
+            "procedure": "leave",
+            "required_fields": [
+              "leave_type",
+              "start_date",
+              "end_date",
+              "reason"
+            ],
+            "condition": {
+              "all": [
+                {
+                  "field": "required_fields_complete",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "business_validation_passed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "approval_route_resolved",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "Trường 'lý do' bắt buộc là giả định demo"
+          }
+        },
+        {
+          "id": "DEMO-ACCESS-REQUESTER-001",
+          "rule_kind": "access_requester",
+          "body": {
+            "self": true,
+            "unit_manager_for_unit_members": true
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "Ma trận đề nghị quyền giả lập"
+          }
+        },
+        {
+          "id": "DEMO-ACCESS-ROUTE-001",
+          "rule_kind": "approval_route_access",
+          "body": {
+            "steps": [
+              {
+                "approver": "beneficiary_unit_manager",
+                "when": "always"
+              },
+              {
+                "approver": "system_owner",
+                "when": "sensitivity in [elevated, admin]"
+              },
+              {
+                "approver": "security_officer:u_at01",
+                "when": "sensitivity == admin"
+              }
+            ]
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "related": {
+              "document_id": "EVNCPC-6395-2024",
+              "chunk_id": "6395-NQ-D21-K7-E",
+              "relation": "yêu cầu an toàn liên quan, không phải nguồn tuyến"
+            }
+          }
+        },
+        {
+          "id": "DEMO-ACCESS-SUBMIT-001",
+          "rule_kind": "submit_precondition",
+          "body": {
+            "procedure": "access",
+            "required_fields": [
+              "action",
+              "system_id",
+              "beneficiary_id",
+              "purpose"
+            ],
+            "condition": {
+              "all": [
+                {
+                  "field": "required_fields_complete",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "business_validation_passed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "approval_route_resolved",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO"
+          }
+        }
+      ]
+    },
+    {
+      "code": "APP_CONFIG_DEMO",
+      "version": 2,
+      "status": "inactive",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "assumptions": "Bản sửa GIẢ LẬP dùng cho thí nghiệm cập nhật quy định: thêm trường 'bàn giao công việc' bắt buộc khi nghỉ phép năm từ 3 ngày làm việc. Không phải văn bản mới của EVNCPC. NGỪNG DÙNG (01/10/2026): điều kiện bàn giao không giới hạn theo loại nghỉ (đặc tả LEAVE-07); thay bằng v4.",
+      "inherit_from_version": 1,
+      "override_rules": [
+        {
+          "id": "DEMO-LEAVE-SUBMIT-001",
+          "rule_kind": "submit_precondition",
+          "body": {
+            "procedure": "leave",
+            "required_fields": [
+              "leave_type",
+              "start_date",
+              "end_date",
+              "reason"
+            ],
+            "conditional_required": [
+              {
+                "field": "handover_note",
+                "when": {
+                  "field": "working_days",
+                  "op": "gte",
+                  "value": 3
+                }
+              }
+            ],
+            "condition": {
+              "all": [
+                {
+                  "field": "required_fields_complete",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "business_validation_passed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "approval_route_resolved",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "v2 giả lập: bàn giao bắt buộc khi >= 3 ngày làm việc"
+          }
+        }
+      ]
+    },
+    {
+      "code": "APP_CONFIG_DEMO",
+      "version": 3,
+      "status": "superseded",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "assumptions": "Giả định demo: hiệu lực áp dụng cho ngày nghỉ trong năm 2026; lịch lễ 2026 là fixture; tuyến duyệt = trưởng đơn vị; lý do nghỉ bắt buộc để gửi là điều kiện của ứng dụng demo, không phải của QĐ 6395. v3 (01/10/2026): thêm chính sách thời gian demo DEMO-LEAVE-TIME-001/DEMO-ACCESS-TIME-001 và trường bắt buộc theo thao tác đề nghị quyền.",
+      "inherit_from_version": 1,
+      "override_rules": [
+        {
+          "id": "DEMO-LEAVE-TIME-001",
+          "rule_kind": "submission_temporal",
+          "body": {
+            "procedure": "leave",
+            "allow_retroactive": false,
+            "min_advance_days": 0,
+            "max_advance_days": null,
+            "max_range_days": 366,
+            "day_unit": "calendar_day",
+            "timezone": "Asia/Ho_Chi_Minh",
+            "phases": [
+              "NEW_SUBMISSION",
+              "RESUBMISSION"
+            ],
+            "approval_reference": "submitted_at"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "Chính sách ứng dụng demo theo yêu cầu học viên: luồng đăng ký thông thường không nhận ngày bắt đầu đã qua (so với ngày nghiệp vụ Asia/Ho_Chi_Minh); ngày bắt đầu = hôm nay hợp lệ. Không phải điều khoản QĐ 6395."
+          }
+        },
+        {
+          "id": "DEMO-ACCESS-TIME-001",
+          "rule_kind": "access_temporal",
+          "body": {
+            "procedure": "access",
+            "valid_until_not_past": true,
+            "valid_until_inclusive_end_of_day": true,
+            "max_days_inclusive": true,
+            "actions": [
+              "GRANT",
+              "CHANGE"
+            ],
+            "timezone": "Asia/Ho_Chi_Minh"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "Chính sách ứng dụng demo: thời hạn quyền không được ở quá khứ, hiệu lực tới hết ngày được chọn; quyền hết hạn không còn là quyền hiện có."
+          }
+        },
+        {
+          "id": "DEMO-ACCESS-SUBMIT-001",
+          "rule_kind": "submit_precondition",
+          "body": {
+            "procedure": "access",
+            "required_fields": [
+              "action",
+              "system_id",
+              "beneficiary_id",
+              "purpose"
+            ],
+            "condition": {
+              "all": [
+                {
+                  "field": "required_fields_complete",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "business_validation_passed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "approval_route_resolved",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "required_by_action": {
+              "GRANT": [
+                "action",
+                "system_id",
+                "role_id",
+                "beneficiary_id",
+                "purpose"
+              ],
+              "CHANGE": [
+                "action",
+                "system_id",
+                "from_role_id",
+                "role_id",
+                "beneficiary_id",
+                "purpose"
+              ],
+              "REVOKE": [
+                "action",
+                "system_id",
+                "from_role_id",
+                "beneficiary_id"
+              ]
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "v3: trường bắt buộc theo thao tác; mục đích không bắt buộc khi thu hồi (giả định demo)"
+          }
+        }
+      ]
+    },
+    {
+      "code": "APP_CONFIG_DEMO",
+      "version": 4,
+      "status": "inactive",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "assumptions": "Bản sửa GIẢ LẬP dùng cho thí nghiệm cập nhật quy định (thay v2): thêm trường 'bàn giao công việc' bắt buộc khi nghỉ phép năm từ 3 ngày làm việc. Không phải văn bản mới của EVNCPC. NGỪNG DÙNG (01/10/2026): kế thừa v3 nên thiếu nguồn phép/địa điểm/tuyến hai cấp của v5; thay bằng v6.",
+      "inherit_from_version": 3,
+      "override_rules": [
+        {
+          "id": "DEMO-LEAVE-SUBMIT-001",
+          "rule_kind": "submit_precondition",
+          "body": {
+            "procedure": "leave",
+            "required_fields": [
+              "leave_type",
+              "start_date",
+              "end_date",
+              "reason"
+            ],
+            "conditional_required": [
+              {
+                "field": "handover_note",
+                "when": {
+                  "all": [
+                    {
+                      "field": "leave_type",
+                      "op": "eq",
+                      "value": "ANNUAL"
+                    },
+                    {
+                      "field": "working_days",
+                      "op": "gte",
+                      "value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "condition": {
+              "all": [
+                {
+                  "field": "required_fields_complete",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "business_validation_passed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "approval_route_resolved",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "v4 giả lập: bàn giao bắt buộc khi nghỉ PHÉP NĂM từ 3 ngày làm việc"
+          }
+        }
+      ]
+    },
+    {
+      "code": "APP_CONFIG_DEMO",
+      "version": 5,
+      "status": "superseded",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "assumptions": "Giả định demo: hiệu lực áp dụng cho ngày nghỉ trong năm 2026; lịch lễ 2026 là fixture; tuyến duyệt = trưởng đơn vị; lý do nghỉ bắt buộc để gửi là điều kiện của ứng dụng demo, không phải của QĐ 6395. v3 (01/10/2026): thêm chính sách thời gian demo DEMO-LEAVE-TIME-001/DEMO-ACCESS-TIME-001 và trường bắt buộc theo thao tác đề nghị quyền. v5 (01/10/2026): nguồn phép theo bucket có hạn (DEMO-BUCKET-001), địa điểm bắt buộc, tuyến hai cấp lãnh đạo phòng → lãnh đạo công ty, phạm vi hình thức nghỉ — đều là giả định demo dựng theo ảnh giao diện thực tế, chưa đối chiếu chính sách.",
+      "inherit_from_version": 3,
+      "remove_rules": [
+        "DEMO-ROUTE-LEAVE-001"
+      ],
+      "override_rules": [
+        {
+          "id": "DEMO-LEAVE-SUBMIT-001",
+          "rule_kind": "submit_precondition",
+          "body": {
+            "procedure": "leave",
+            "required_fields": [
+              "leave_type",
+              "start_date",
+              "end_date",
+              "reason"
+            ],
+            "conditional_required": [
+              {
+                "field": "location_id",
+                "when": {
+                  "field": "leave_type",
+                  "op": "in",
+                  "value": [
+                    "ANNUAL",
+                    "PERSONAL_PAID"
+                  ]
+                }
+              }
+            ],
+            "condition": {
+              "all": [
+                {
+                  "field": "required_fields_complete",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "business_validation_passed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "approval_route_resolved",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "v5: địa điểm bắt buộc khi nghỉ phép năm/việc riêng — GIẢ ĐỊNH DEMO theo trường 'Địa điểm' nhìn thấy trên ảnh giao diện thực tế (RUI-19/20); ảnh không xác nhận tính bắt buộc"
+          }
+        },
+        {
+          "id": "DEMO-BUCKET-001",
+          "rule_kind": "leave_bucket_policy",
+          "body": {
+            "carryover_usable_until": "03-31",
+            "carryover_basis": "leave_date",
+            "carryover_extension": false,
+            "advance_requires_approval": true,
+            "consumption_order": "earliest_expiry_first",
+            "source_type_rank": {
+              "CARRYOVER": 1,
+              "CURRENT_YEAR": 2,
+              "ADVANCE_NEXT_YEAR": 3
+            },
+            "unit": "working_day"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "GIẢ ĐỊNH DEMO: phép năm trước chỉ dùng cho NGÀY NGHỈ tới hết 31/03 (nhãn 'Chỉ được sử dụng hết quý I' trên ảnh giao diện thực tế, chưa đối chiếu văn bản); không gia hạn; nguồn hết hạn sớm dùng trước; phép ứng chỉ dùng khi đã duyệt. Không khẳng định hệ thống thật dùng thứ tự này."
+          }
+        },
+        {
+          "id": "DEMO-ROUTE-LEAVE-002",
+          "rule_kind": "approval_route_leave",
+          "body": {
+            "steps": [
+              {
+                "step": 1,
+                "position": "DEPT_LEAD",
+                "scope": "owner_unit",
+                "label": "Lãnh đạo phòng",
+                "field": "dept_approver_id",
+                "if_owner_holds_position": "skip"
+              },
+              {
+                "step": 2,
+                "position": "COMPANY_LEAD",
+                "scope": "company",
+                "label": "Lãnh đạo công ty",
+                "field": "company_approver_id",
+                "default_user_id": "u_gd01"
+              }
+            ],
+            "same_person_multiple_steps": "NEEDS_REVIEW"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "GIẢ ĐỊNH DEMO hai cấp (ảnh có 'Lãnh đạo Phòng duyệt' và 'Lãnh đạo Công ty duyệt'; chưa xác nhận mọi đơn cần cả hai, thứ tự hay mặc định — RUI-21/22)"
+          }
+        },
+        {
+          "id": "DEMO-LEAVE-TYPES-001",
+          "rule_kind": "leave_type_support",
+          "body": {
+            "supported": [
+              "ANNUAL",
+              "PERSONAL_PAID",
+              "UNPAID"
+            ],
+            "deduct_annual": [
+              "ANNUAL"
+            ],
+            "temporal_policy_applies_to": [
+              "ANNUAL",
+              "PERSONAL_PAID",
+              "UNPAID"
+            ]
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "Phạm vi xử lý của ứng dụng demo; các hình thức chế độ khác (ốm, thai sản...) chưa có quy tắc → NEEDS_REVIEW (RUI-03..05)"
+          }
+        }
+      ]
+    },
+    {
+      "code": "APP_CONFIG_DEMO",
+      "version": 7,
+      "status": "active",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "assumptions": "v7 (02/10/2026): v5 + nghỉ ốm (SICK) theo Luật BHXH 41/2024/QH15 (Điều 43, 45, 47, 48) — số ngày tối đa/năm theo số năm đóng BHXH và điều kiện làm việc, hạn nộp giấy tờ 45 ngày sau khi trở lại làm việc, không trừ phép năm. Tuyến duyệt dùng chung tuyến nghỉ phép và việc cho gửi trước khi có giấy là GIẢ ĐỊNH DEMO; số năm đóng BHXH là dữ liệu giả lập. Nguồn luật chép từ Cổng TTĐT Chính phủ, chưa đối chiếu Công báo. Sửa 02/10/2026 (DEMO-LEAVE-SUBMIT-002): nghỉ ốm không bắt buộc ô lý do.",
+      "inherit_from_version": 5,
+      "remove_rules": [
+        "DEMO-LEAVE-TYPES-001",
+        "DEMO-LEAVE-SUBMIT-001"
+      ],
+      "override_rules": [
+        {
+          "id": "DEMO-LEAVE-SUBMIT-002",
+          "rule_kind": "submit_precondition",
+          "body": {
+            "procedure": "leave",
+            "required_fields": [
+              "leave_type",
+              "start_date",
+              "end_date"
+            ],
+            "conditional_required": [
+              {
+                "field": "location_id",
+                "when": {
+                  "field": "leave_type",
+                  "op": "in",
+                  "value": [
+                    "ANNUAL",
+                    "PERSONAL_PAID"
+                  ]
+                }
+              },
+              {
+                "field": "reason",
+                "when": {
+                  "field": "leave_type",
+                  "op": "in",
+                  "value": [
+                    "ANNUAL",
+                    "PERSONAL_PAID",
+                    "UNPAID"
+                  ]
+                }
+              }
+            ],
+            "condition": {
+              "all": [
+                {
+                  "field": "required_fields_complete",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "business_validation_passed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "approval_route_resolved",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "v7 (sửa 02/10/2026): lý do bắt buộc khi gửi chỉ với phép năm, việc riêng, không lương — GIẢ ĐỊNH DEMO. Nghỉ ốm: chính hình thức nghỉ là lý do, việc ốm được chứng minh bằng giấy tờ theo Điều 47 Luật BHXH 2024, nên ô lý do là ghi chú tùy chọn. Địa điểm bắt buộc với phép năm/việc riêng như v5."
+          }
+        },
+        {
+          "id": "DEMO-LEAVE-TYPES-002",
+          "rule_kind": "leave_type_support",
+          "body": {
+            "supported": [
+              "ANNUAL",
+              "PERSONAL_PAID",
+              "UNPAID",
+              "SICK"
+            ],
+            "deduct_annual": [
+              "ANNUAL"
+            ],
+            "temporal_policy_applies_to": [
+              "ANNUAL",
+              "PERSONAL_PAID",
+              "UNPAID"
+            ]
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "v7: thêm nghỉ ốm (SICK) theo Luật BHXH 2024 Mục 1 Chương V; ốm không áp chính sách 'không nhận ngày đã qua' của phép năm vì Điều 48 khoản 1 cho nộp hồ sơ sau khi trở lại làm việc. Con ốm, thai sản... vẫn chưa có quy tắc → NEEDS_REVIEW."
+          }
+        },
+        {
+          "id": "DEMO-SICK-001",
+          "rule_kind": "sick_leave_entitlement",
+          "body": {
+            "unit": "working_day",
+            "year": "calendar_year",
+            "max_days_per_year": {
+              "normal": [
+                {
+                  "min_years": 0,
+                  "below_years": 15,
+                  "days": 30
+                },
+                {
+                  "min_years": 15,
+                  "below_years": 30,
+                  "days": 40
+                },
+                {
+                  "min_years": 30,
+                  "below_years": null,
+                  "days": 60
+                }
+              ],
+              "heavy_hazardous": [
+                {
+                  "min_years": 0,
+                  "below_years": 15,
+                  "days": 40
+                },
+                {
+                  "min_years": 15,
+                  "below_years": 30,
+                  "days": 50
+                },
+                {
+                  "min_years": 30,
+                  "below_years": null,
+                  "days": 70
+                }
+              ]
+            },
+            "work_condition_map": {
+              "normal": "normal",
+              "heavy_hazardous": "heavy_hazardous",
+              "especially_heavy_hazardous": "heavy_hazardous"
+            },
+            "count_statuses": [
+              "SUBMITTED",
+              "UNDER_REVIEW",
+              "APPROVED"
+            ],
+            "on_exceed": "NEEDS_REVIEW",
+            "on_unknown_years": "NEEDS_REVIEW"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "VN-LUAT-BHXH-41-2024",
+              "short": "Luật BHXH 2024",
+              "document_part": "law",
+              "article": "43",
+              "clause": "1",
+              "point": null,
+              "chunk_id": "BHXH41-D43-K1"
+            },
+            "note": "Số ngày tối đa/năm theo Điều 43 khoản 1 (ngày làm việc, không kể lễ, tết, nghỉ hằng tuần). Vượt mức → cần chuyên viên (bệnh cần chữa trị dài ngày được hưởng tiếp theo khoản 2 — ứng dụng không xác định được). Vùng kinh tế - xã hội đặc biệt khó khăn chưa có dữ liệu. Số năm đóng BHXH lấy từ hồ sơ nhân sự giả lập."
+          }
+        },
+        {
+          "id": "DEMO-SICK-002",
+          "rule_kind": "sick_leave_documents",
+          "body": {
+            "deadline_days_after_return": 45,
+            "deadline_unit": "calendar_day",
+            "on_late": "NEEDS_REVIEW",
+            "evidence": {
+              "INPATIENT": [
+                "DISCHARGE_PAPER",
+                "MEDICAL_RECORD_SUMMARY",
+                "OTHER_INPATIENT_PROOF"
+              ],
+              "OUTPATIENT": [
+                "BHXH_SICK_LEAVE_CERT",
+                "DISCHARGE_PAPER_OUTPATIENT",
+                "MEDICAL_RECORD_SUMMARY_OUTPATIENT"
+              ]
+            },
+            "evidence_required_to_submit": false
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "VN-LUAT-BHXH-41-2024",
+              "short": "Luật BHXH 2024",
+              "document_part": "law",
+              "article": "48",
+              "clause": "1",
+              "point": null,
+              "chunk_id": "BHXH41-D48-K1"
+            },
+            "note": "Hạn nộp hồ sơ cho người sử dụng lao động: chậm nhất 45 ngày kể từ ngày trở lại làm việc (Điều 48 khoản 1); loại giấy tờ theo Điều 47 khoản 1 (nội trú) và khoản 2 (ngoại trú). GIẢ ĐỊNH DEMO: được gửi báo nghỉ trước khi có giấy (bổ sung trong hạn); ngày trở lại làm việc = ngày làm việc kế tiếp sau ngày nghỉ cuối."
+          }
+        },
+        {
+          "id": "DEMO-SICK-003",
+          "rule_kind": "sick_leave_benefit",
+          "body": {
+            "payer": "BHXH",
+            "rate_percent": 75,
+            "deduct_annual_balance": false
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "VN-LUAT-BHXH-41-2024",
+              "short": "Luật BHXH 2024",
+              "document_part": "law",
+              "article": "45",
+              "clause": "2",
+              "point": null,
+              "chunk_id": "BHXH41-D45-K2"
+            },
+            "note": "Trợ cấp ốm đau bằng 75% tiền lương làm căn cứ đóng BHXH (Điều 45 khoản 2), do quỹ BHXH chi trả; không trừ phép năm. Ứng dụng không tính tiền trợ cấp."
+          }
+        }
+      ]
+    },
+    {
+      "code": "APP_CONFIG_DEMO",
+      "version": 6,
+      "status": "pending_review",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "assumptions": "Bản sửa GIẢ LẬP cho thí nghiệm cập nhật quy định (thay v4): v5 + bàn giao bắt buộc khi nghỉ phép năm từ 3 ngày làm việc. Không phải văn bản mới của EVNCPC. Bổ sung 02/10/2026: kèm quy tắc nghỉ ốm như v7 để kích hoạt v6 không làm mất nghỉ ốm.",
+      "inherit_from_version": 5,
+      "override_rules": [
+        {
+          "id": "DEMO-LEAVE-SUBMIT-001",
+          "rule_kind": "submit_precondition",
+          "body": {
+            "procedure": "leave",
+            "required_fields": [
+              "leave_type",
+              "start_date",
+              "end_date"
+            ],
+            "conditional_required": [
+              {
+                "field": "location_id",
+                "when": {
+                  "field": "leave_type",
+                  "op": "in",
+                  "value": [
+                    "ANNUAL",
+                    "PERSONAL_PAID"
+                  ]
+                }
+              },
+              {
+                "field": "reason",
+                "when": {
+                  "field": "leave_type",
+                  "op": "in",
+                  "value": [
+                    "ANNUAL",
+                    "PERSONAL_PAID",
+                    "UNPAID"
+                  ]
+                }
+              },
+              {
+                "field": "handover_note",
+                "when": {
+                  "all": [
+                    {
+                      "field": "leave_type",
+                      "op": "eq",
+                      "value": "ANNUAL"
+                    },
+                    {
+                      "field": "working_days",
+                      "op": "gte",
+                      "value": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "condition": {
+              "all": [
+                {
+                  "field": "required_fields_complete",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "business_validation_passed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "approval_route_resolved",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "v6 giả lập: v5 + bàn giao bắt buộc khi nghỉ PHÉP NĂM từ 3 ngày làm việc Sửa 02/10/2026: lý do bắt buộc trừ nghỉ ốm (như v7)."
+          }
+        },
+        {
+          "id": "DEMO-LEAVE-TYPES-002",
+          "rule_kind": "leave_type_support",
+          "body": {
+            "supported": [
+              "ANNUAL",
+              "PERSONAL_PAID",
+              "UNPAID",
+              "SICK"
+            ],
+            "deduct_annual": [
+              "ANNUAL"
+            ],
+            "temporal_policy_applies_to": [
+              "ANNUAL",
+              "PERSONAL_PAID",
+              "UNPAID"
+            ]
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "note": "v7: thêm nghỉ ốm (SICK) theo Luật BHXH 2024 Mục 1 Chương V; ốm không áp chính sách 'không nhận ngày đã qua' của phép năm vì Điều 48 khoản 1 cho nộp hồ sơ sau khi trở lại làm việc. Con ốm, thai sản... vẫn chưa có quy tắc → NEEDS_REVIEW."
+          }
+        },
+        {
+          "id": "DEMO-SICK-001",
+          "rule_kind": "sick_leave_entitlement",
+          "body": {
+            "unit": "working_day",
+            "year": "calendar_year",
+            "max_days_per_year": {
+              "normal": [
+                {
+                  "min_years": 0,
+                  "below_years": 15,
+                  "days": 30
+                },
+                {
+                  "min_years": 15,
+                  "below_years": 30,
+                  "days": 40
+                },
+                {
+                  "min_years": 30,
+                  "below_years": null,
+                  "days": 60
+                }
+              ],
+              "heavy_hazardous": [
+                {
+                  "min_years": 0,
+                  "below_years": 15,
+                  "days": 40
+                },
+                {
+                  "min_years": 15,
+                  "below_years": 30,
+                  "days": 50
+                },
+                {
+                  "min_years": 30,
+                  "below_years": null,
+                  "days": 70
+                }
+              ]
+            },
+            "work_condition_map": {
+              "normal": "normal",
+              "heavy_hazardous": "heavy_hazardous",
+              "especially_heavy_hazardous": "heavy_hazardous"
+            },
+            "count_statuses": [
+              "SUBMITTED",
+              "UNDER_REVIEW",
+              "APPROVED"
+            ],
+            "on_exceed": "NEEDS_REVIEW",
+            "on_unknown_years": "NEEDS_REVIEW"
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "VN-LUAT-BHXH-41-2024",
+              "short": "Luật BHXH 2024",
+              "document_part": "law",
+              "article": "43",
+              "clause": "1",
+              "point": null,
+              "chunk_id": "BHXH41-D43-K1"
+            },
+            "note": "Số ngày tối đa/năm theo Điều 43 khoản 1 (ngày làm việc, không kể lễ, tết, nghỉ hằng tuần). Vượt mức → cần chuyên viên (bệnh cần chữa trị dài ngày được hưởng tiếp theo khoản 2 — ứng dụng không xác định được). Vùng kinh tế - xã hội đặc biệt khó khăn chưa có dữ liệu. Số năm đóng BHXH lấy từ hồ sơ nhân sự giả lập."
+          }
+        },
+        {
+          "id": "DEMO-SICK-002",
+          "rule_kind": "sick_leave_documents",
+          "body": {
+            "deadline_days_after_return": 45,
+            "deadline_unit": "calendar_day",
+            "on_late": "NEEDS_REVIEW",
+            "evidence": {
+              "INPATIENT": [
+                "DISCHARGE_PAPER",
+                "MEDICAL_RECORD_SUMMARY",
+                "OTHER_INPATIENT_PROOF"
+              ],
+              "OUTPATIENT": [
+                "BHXH_SICK_LEAVE_CERT",
+                "DISCHARGE_PAPER_OUTPATIENT",
+                "MEDICAL_RECORD_SUMMARY_OUTPATIENT"
+              ]
+            },
+            "evidence_required_to_submit": false
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "VN-LUAT-BHXH-41-2024",
+              "short": "Luật BHXH 2024",
+              "document_part": "law",
+              "article": "48",
+              "clause": "1",
+              "point": null,
+              "chunk_id": "BHXH41-D48-K1"
+            },
+            "note": "Hạn nộp hồ sơ cho người sử dụng lao động: chậm nhất 45 ngày kể từ ngày trở lại làm việc (Điều 48 khoản 1); loại giấy tờ theo Điều 47 khoản 1 (nội trú) và khoản 2 (ngoại trú). GIẢ ĐỊNH DEMO: được gửi báo nghỉ trước khi có giấy (bổ sung trong hạn); ngày trở lại làm việc = ngày làm việc kế tiếp sau ngày nghỉ cuối."
+          }
+        },
+        {
+          "id": "DEMO-SICK-003",
+          "rule_kind": "sick_leave_benefit",
+          "body": {
+            "payer": "BHXH",
+            "rate_percent": 75,
+            "deduct_annual_balance": false
+          },
+          "source": {
+            "document_id": "APP_CONFIG_DEMO",
+            "derived_from": {
+              "document_id": "VN-LUAT-BHXH-41-2024",
+              "short": "Luật BHXH 2024",
+              "document_part": "law",
+              "article": "45",
+              "clause": "2",
+              "point": null,
+              "chunk_id": "BHXH41-D45-K2"
+            },
+            "note": "Trợ cấp ốm đau bằng 75% tiền lương làm căn cứ đóng BHXH (Điều 45 khoản 2), do quỹ BHXH chi trả; không trừ phép năm. Ứng dụng không tính tiền trợ cấp."
+          }
+        }
+      ],
+      "remove_rules": [
+        "DEMO-LEAVE-TYPES-001"
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "id": "DEMO-CHUNK-ROUTE",
+      "document_part": "demo_config",
+      "heading": "Tuyến duyệt nghỉ phép (giả định demo)",
+      "text_verified": "Trong môi trường demo, đơn nghỉ phép/nghỉ việc riêng được chuyển tới trưởng đơn vị của người lao động; nếu người lao động là trưởng đơn vị thì chuyển tới trưởng đơn vị cấp trên. Đây là tuyến giả lập; QĐ 6395 không quy định tuyến duyệt nghỉ."
+    },
+    {
+      "id": "DEMO-CHUNK-SUBMIT",
+      "document_part": "demo_config",
+      "heading": "Trường bắt buộc khi gửi đơn nghỉ (giả định demo)",
+      "text_verified": "Ứng dụng demo yêu cầu loại nghỉ, ngày bắt đầu, ngày kết thúc và lý do trước khi gửi. Yêu cầu nhập lý do là điều kiện của ứng dụng demo, không phải điều khoản của Nội quy lao động."
+    },
+    {
+      "id": "DEMO-CHUNK-BALANCE",
+      "document_part": "demo_config",
+      "heading": "Số dư phép năm (giả định demo)",
+      "text_verified": "Số dư phép năm lấy từ sổ phép giả lập (bút toán định mức, đã dùng, đang giữ chỗ). Khi gửi đơn, số ngày làm việc được giữ chỗ; khi duyệt chuyển thành đã dùng; khi từ chối hoặc trả lại thì giải phóng. Nếu số ngày yêu cầu lớn hơn số dư và không có thỏa thuận nghỉ gộp, đơn không hợp lệ; nếu thỏa thuận chưa rõ, cần chuyên viên xem xét. Hệ thống không tự đổi sang nghỉ không hưởng lương."
+    },
+    {
+      "id": "DEMO-CHUNK-ACCESS",
+      "document_part": "demo_config",
+      "heading": "Đề nghị quyền truy cập (giả định demo)",
+      "text_verified": "Người lao động được đề nghị quyền cho chính mình; trưởng đơn vị được đề nghị cho thành viên đơn vị mình. Quyền mức thường do trưởng đơn vị duyệt; quyền nâng cao thêm chủ hệ thống; quyền quản trị thêm chuyên viên an toàn thông tin. Hệ thống chỉ tạo đề nghị; việc áp dụng quyền là mô phỏng do dịch vụ riêng thực hiện sau khi đề nghị được duyệt."
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "_label": "Quy tắc ỨNG VIÊN trích từ NQ 6395. Đã thẩm định bởi Nguyễn Quang Lâm (nhóm phát triển) ngày 01/10/2026; chưa qua chuyên gia nghiệp vụ của đơn vị; nguồn chưa xác minh hiệu lực (valid_from = null) nên không kích hoạt.",
+  "candidates": [
+    {
+      "id": "EVNCPC-6395-ANNUAL-BASE",
+      "chunk_ids": [
+        "6395-NQ-D6-K4-AB"
+      ],
+      "rule_kind": "entitlement_calculation",
+      "proposed_body": {
+        "inputs": [
+          "full_year_service",
+          "verified_work_condition"
+        ],
+        "precondition": {
+          "full_year_service": true
+        },
+        "mapping": {
+          "normal": 12,
+          "heavy_hazardous": 14,
+          "especially_heavy_hazardous": 16
+        },
+        "unit": "working_day"
+      },
+      "test_cases": [
+        {
+          "name": "Bình thường đủ năm",
+          "input": {
+            "full_year_service": true,
+            "verified_work_condition": "normal"
+          },
+          "expect": 12
+        },
+        {
+          "name": "Nặng nhọc đủ năm",
+          "input": {
+            "full_year_service": true,
+            "verified_work_condition": "heavy_hazardous"
+          },
+          "expect": 14
+        },
+        {
+          "name": "Đặc biệt nặng nhọc",
+          "input": {
+            "full_year_service": true,
+            "verified_work_condition": "especially_heavy_hazardous"
+          },
+          "expect": 16
+        },
+        {
+          "name": "Chưa đủ năm không áp mapping",
+          "input": {
+            "full_year_service": false,
+            "verified_work_condition": "normal"
+          },
+          "expect": null
+        }
+      ],
+      "review": {
+        "status": "reviewed_by_student_pending_effectivity",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "note": "Khớp Điều 6 k4 b (trang PDF 9): 12/14/16 ngày làm việc khi đủ 12 tháng (1/1–31/12). Phân loại điều kiện công việc phải từ HR."
+      }
+    },
+    {
+      "id": "EVNCPC-6395-SENIORITY",
+      "chunk_ids": [
+        "6395-NQ-D6-K4-CD"
+      ],
+      "rule_kind": "seniority_bonus",
+      "proposed_body": {
+        "inputs": [
+          "recognized_service_years"
+        ],
+        "formula": "floor(recognized_service_years / 5)",
+        "unit": "working_day",
+        "requires": "Thời gian làm việc được HR công nhận (EVNCPC, EVN, khu vực nhà nước, DNNN)"
+      },
+      "test_cases": [
+        {
+          "name": "4 năm",
+          "input": {
+            "recognized_service_years": 4
+          },
+          "expect": 0
+        },
+        {
+          "name": "5 năm",
+          "input": {
+            "recognized_service_years": 5
+          },
+          "expect": 1
+        },
+        {
+          "name": "11 năm",
+          "input": {
+            "recognized_service_years": 11
+          },
+          "expect": 2
+        },
+        {
+          "name": "Chưa xác nhận",
+          "input": {
+            "recognized_service_years": null
+          },
+          "expect": "NEEDS_REVIEW"
+        }
+      ],
+      "review": {
+        "status": "reviewed_by_student_pending_effectivity",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "note": "Khớp k4 c (trang 10): cứ 5 năm +1 ngày; thời gian công nhận gồm EVNCPC, EVN, khu vực nhà nước, DNNN — đầu vào phải do HR xác nhận."
+      }
+    },
+    {
+      "id": "EVNCPC-6395-PART-YEAR",
+      "chunk_ids": [
+        "6395-NQ-D6-K4-H"
+      ],
+      "rule_kind": "part_year_entitlement",
+      "proposed_body": {
+        "formula": "(base_days + seniority_days) / 12 * counted_months",
+        "month_counted_if": "worked_plus_paid_leave_days >= 0.5 * normal_working_days_in_month",
+        "rounding": null,
+        "rounding_note": "Điều khoản không quy định làm tròn; giữ số chính xác, cần nguồn bổ sung nếu làm tròn"
+      },
+      "test_cases": [
+        {
+          "name": "12 ngày, 6 tháng",
+          "input": {
+            "base_days": 12,
+            "seniority_days": 0,
+            "counted_months": 6
+          },
+          "expect": 6.0
+        },
+        {
+          "name": "13 ngày, 5 tháng (không làm tròn)",
+          "input": {
+            "base_days": 12,
+            "seniority_days": 1,
+            "counted_months": 5
+          },
+          "expect": 5.416667
+        },
+        {
+          "name": "Tháng đủ ngưỡng 50%",
+          "input": {
+            "worked_plus_paid_leave_days": 11,
+            "normal_working_days_in_month": 22
+          },
+          "expect": "month_counted"
+        },
+        {
+          "name": "Tháng dưới ngưỡng",
+          "input": {
+            "worked_plus_paid_leave_days": 10,
+            "normal_working_days_in_month": 22
+          },
+          "expect": "month_not_counted"
+        }
+      ],
+      "review": {
+        "status": "reviewed_by_student_pending_effectivity",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "note": "Khớp k4 h (trang 10): (phép + thâm niên)/12 × tháng thực tế; tháng chưa đủ tính khi ≥50% ngày làm việc bình thường 'theo thỏa thuận'. Nguồn không quy định làm tròn → giữ số chính xác."
+      }
+    },
+    {
+      "id": "EVNCPC-6395-PERSONAL-PAID",
+      "chunk_ids": [
+        "6395-NQ-D6-K6"
+      ],
+      "rule_kind": "personal_paid_entitlement",
+      "proposed_body": {
+        "events": {
+          "SELF_MARRIAGE": 3,
+          "CHILD_MARRIAGE": 2,
+          "CLOSE_FAMILY_DEATH": 3,
+          "GRANDPARENT_SIBLING_DEATH": 2,
+          "WIFE_GIVES_BIRTH": 2,
+          "PARENT_OR_SIBLING_MARRIAGE": 1
+        },
+        "unit": "unspecified_in_source",
+        "deduct_annual_balance": false,
+        "notify_employer": true
+      },
+      "test_cases": [
+        {
+          "name": "Con kết hôn",
+          "input": {
+            "event": "CHILD_MARRIAGE"
+          },
+          "expect": 2
+        },
+        {
+          "name": "Bản thân kết hôn",
+          "input": {
+            "event": "SELF_MARRIAGE"
+          },
+          "expect": 3
+        }
+      ],
+      "review": {
+        "status": "reviewed_by_student_pending_effectivity",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "note": "Khớp k6 a–d (trang 11): 3/2/3/2/2/1 ngày; phải thông báo NSDLĐ; tách khỏi phép năm. Nguồn không nói đơn vị ngày (lịch hay làm việc)."
+      }
+    },
+    {
+      "id": "EVNCPC-6395-CARRYOVER",
+      "chunk_ids": [
+        "6395-NQ-D6-K4-EF"
+      ],
+      "rule_kind": "carryover_agreement",
+      "proposed_body": {
+        "max_years_combined": 3,
+        "requires_agreement": true,
+        "auto_carryover": false
+      },
+      "test_cases": [
+        {
+          "name": "Không có thỏa thuận",
+          "input": {
+            "agreement": "none"
+          },
+          "expect": "no_carryover"
+        },
+        {
+          "name": "Có thỏa thuận 3 năm",
+          "input": {
+            "agreement": "agreed",
+            "years": 3
+          },
+          "expect": "allowed_up_to_3_years"
+        }
+      ],
+      "review": {
+        "status": "reviewed_by_student_pending_effectivity",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "note": "Khớp k4 f (trang 10): nghỉ nhiều lần hoặc gộp tối đa 03 năm một lần THEO THỎA THUẬN; không tự chuyển phép dư."
+      }
+    },
+    {
+      "id": "EVNCPC-6395-EFFECTIVE",
+      "chunk_ids": [
+        "6395-QD-D2"
+      ],
+      "rule_kind": "effectivity",
+      "proposed_body": {
+        "valid_from": "registration_receipt_date + 15 days",
+        "registration_receipt_date": null,
+        "replaces": "10310/QĐ-EVNCPC (06/12/2021)"
+      },
+      "test_cases": [
+        {
+          "name": "Chưa có ngày nhận hồ sơ",
+          "input": {
+            "registration_receipt_date": null
+          },
+          "expect": null
+        }
+      ],
+      "review": {
+        "status": "reviewed_by_student_pending_effectivity",
+        "reviewer": "Nguyễn Quang Lâm (nhóm phát triển)",
+        "date": "2026-10-01",
+        "note": "Khớp Điều 2 QĐ (trang 1): hiệu lực sau 15 ngày kể từ ngày cơ quan có thẩm quyền nhận hồ sơ; thay QĐ 10310/QĐ-EVNCPC (06/12/2021). Chưa có ngày nhận → null."
+      }
+    }
+  ]
+}

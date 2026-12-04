@@ -1,0 +1,179 @@
+{
+  "document": {
+    "id": "VN-LUAT-BHXH-41-2024",
+    "title": "Luật Bảo hiểm xã hội số 41/2024/QH15",
+    "issuer": "Quốc hội",
+    "kind": "real_source",
+    "issued_on": "2024-06-29",
+    "valid_from": null,
+    "valid_to": null,
+    "effective_date_status": "requires_text_verification",
+    "effectivity_rule": {
+      "basis": "stated_date",
+      "date": "2025-07-01",
+      "source_chunk_id": "BHXH41-D140",
+      "label": "Luật có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025 (Điều 140); xác minh = đối chiếu nội dung đã chép với văn bản chính thức"
+    },
+    "access_level": 1,
+    "file_ref": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-41-2024-qh15-bao-hiem-xa-hoi-119240723163650489.htm",
+    "file_sha256": "ac7548da908eca59f3cd61ee89d335c76dc8e23d30005a523acc9a66d639b7b0",
+    "notes": "Chép tự động từ trang Toàn văn của Cổng TTĐT Chính phủ ngày 02/10/2026 (raw/luat41_om_dau.txt); chưa đối chiếu Công báo. Chỉ lấy các điều về chế độ ốm đau (Mục 1 Chương V), Điều 2 k1 a và Điều 140. Chưa kiểm tra văn bản sửa đổi sau ngày tải."
+  },
+  "verification_note": "Các đoạn do trợ lý AI tách tự động từ trang web (không gõ lại); người có thẩm quyền cần đối chiếu Công báo/vbpl.vn trước khi coi là đã xác minh.",
+  "chunks": [
+    {
+      "id": "BHXH41-D2-K1A",
+      "document_part": "law",
+      "article": "2",
+      "clause": "1",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 2 khoản 1 điểm a (đối tượng: người làm việc theo hợp đồng lao động)",
+      "text_verified": "Điều 2. Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện\n1. Người lao động là công dân Việt Nam thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc bao gồm:\na) Người làm việc theo hợp đồng lao động không xác định thời hạn, hợp đồng lao động xác định thời hạn có thời hạn từ đủ 01 tháng trở lên, kể cả trường hợp người lao động và người sử dụng lao động thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện về việc làm có trả công, tiền lương và sự quản lý, điều hành, giám sát của một bên;",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D42-K1",
+      "document_part": "law",
+      "article": "42",
+      "clause": "1",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 42 khoản 1 (đối tượng, điều kiện hưởng chế độ ốm đau)",
+      "text_verified": "Điều 42. Đối tượng, điều kiện hưởng chế độ ốm đau\n1. Đối tượng quy định tại các điểm a, b, c, d, i, k, l, m và n khoản 1 và khoản 2 Điều 2 của Luật này được hưởng chế độ ốm đau khi nghỉ việc thuộc một trong các trường hợp sau đây, trừ trường hợp quy định tại khoản 2 Điều này:\na) Điều trị khi mắc bệnh mà không phải bệnh nghề nghiệp;\nb) Điều trị khi bị tai nạn mà không phải là tai nạn lao động;\nc) Điều trị khi bị tai nạn khi đi từ nơi ở đến nơi làm việc hoặc từ nơi làm việc về nơi ở theo tuyến đường và thời gian hợp lý theo quy định của pháp luật về an toàn, vệ sinh lao động;\nd) Điều trị, phục hồi chức năng lao động khi thương tật, bệnh tật tái phát do tai nạn lao động, bệnh nghề nghiệp hoặc do bị tai nạn quy định tại điểm c khoản này;\nđ) Hiến, lấy, ghép mô, bộ phận cơ thể người theo quy định của pháp luật;\ne) Chăm sóc con dưới 07 tuổi bị ốm đau.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D42-K2",
+      "document_part": "law",
+      "article": "42",
+      "clause": "2",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 42 khoản 2 (đối tượng, điều kiện hưởng chế độ ốm đau)",
+      "text_verified": "Điều 42. Đối tượng, điều kiện hưởng chế độ ốm đau\n2. Người lao động không được hưởng chế độ ốm đau trong các trường hợp sau đây:\na) Tự gây thương tích hoặc tự gây tổn hại cho sức khỏe của mình;\nb) Sử dụng chất ma túy, tiền chất ma túy theo danh mục do Chính phủ quy định, trừ trường hợp sử dụng thuốc tiền chất hoặc thuốc dạng phối hợp có chứa tiền chất theo chỉ định của người hành nghề khám bệnh, chữa bệnh thuộc cơ sở khám bệnh, chữa bệnh;\nc) Trong thời gian lần đầu phải nghỉ việc để điều trị, phục hồi chức năng lao động khi bị tai nạn lao động, bệnh nghề nghiệp;\nd) Trong thời gian nghỉ việc theo quy định tại khoản 1 Điều này trùng với thời gian nghỉ theo quy định của pháp luật về lao động hoặc đang nghỉ việc hưởng nguyên lương theo quy định của pháp luật chuyên ngành khác hoặc đang nghỉ việc hưởng chế độ thai sản, dưỡng sức phục hồi sức khỏe theo quy định của pháp luật về bảo hiểm xã hội.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D43-K1",
+      "document_part": "law",
+      "article": "43",
+      "clause": "1",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 43 khoản 1 (thời gian hưởng chế độ ốm đau)",
+      "text_verified": "Điều 43. Thời gian hưởng chế độ ốm đau\n1. Thời gian tối đa hưởng chế độ ốm đau trong một năm (từ ngày 01 tháng 01 đến ngày 31 tháng 12) đối với đối tượng quy định tại các điểm a, b, c, i, k, l, m và n khoản 1 và khoản 2 Điều 2 của Luật này tính theo ngày làm việc không kể ngày nghỉ lễ, tết, ngày nghỉ hằng tuần và được quy định như sau:\na) Làm việc trong điều kiện bình thường thì được hưởng 30 ngày nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm; 40 ngày nếu đã đóng từ đủ 15 năm đến dưới 30 năm; 60 ngày nếu đã đóng từ đủ 30 năm trở lên;\nb) Làm nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm thuộc danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành hoặc làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì được hưởng 40 ngày nếu đã đóng bảo hiểm xã hội bắt buộc dưới 15 năm; 50 ngày nếu đã đóng từ đủ 15 năm đến dưới 30 năm; 70 ngày nếu đã đóng từ đủ 30 năm trở lên.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D43-K2",
+      "document_part": "law",
+      "article": "43",
+      "clause": "2",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 43 khoản 2 (thời gian hưởng chế độ ốm đau)",
+      "text_verified": "Điều 43. Thời gian hưởng chế độ ốm đau\n2. Hết thời hạn hưởng chế độ ốm đau quy định tại khoản 1 Điều này mà vẫn tiếp tục điều trị thì người lao động nghỉ việc do mắc bệnh thuộc danh mục bệnh cần chữa trị dài ngày do Bộ trưởng Bộ Y tế ban hành được hưởng tiếp chế độ ốm đau với mức theo quy định tại khoản 3 Điều 45 của Luật này. Thời gian nghỉ hưởng chế độ ốm đau theo quy định tại khoản này tính theo ngày làm việc không kể ngày nghỉ lễ, tết, ngày nghỉ hằng tuần.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D44-K1",
+      "document_part": "law",
+      "article": "44",
+      "clause": "1",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 44 khoản 1 (chăm sóc con ốm đau)",
+      "text_verified": "Điều 44. Thời gian hưởng chế độ khi chăm sóc con ốm đau\n1. Thời gian hưởng chế độ khi chăm sóc con ốm đau trong một năm (từ ngày 01 tháng 01 đến ngày 31 tháng 12) cho mỗi con tối đa là 20 ngày nếu con dưới 03 tuổi; tối đa là 15 ngày nếu con từ đủ 03 tuổi đến dưới 07 tuổi.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D44-K3",
+      "document_part": "law",
+      "article": "44",
+      "clause": "3",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 44 khoản 3 (chăm sóc con ốm đau)",
+      "text_verified": "Điều 44. Thời gian hưởng chế độ khi chăm sóc con ốm đau\n3. Thời gian nghỉ việc hưởng chế độ khi chăm sóc con ốm đau quy định tại Điều này tính theo ngày làm việc không kể ngày nghỉ lễ, tết, ngày nghỉ hằng tuần.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D45-K2",
+      "document_part": "law",
+      "article": "45",
+      "clause": "2",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 45 khoản 2 (trợ cấp ốm đau)",
+      "text_verified": "Điều 45. Trợ cấp ốm đau\n2. Mức hưởng trợ cấp ốm đau của người lao động quy định tại khoản 1 Điều 43 và Điều 44 của Luật này bằng 75% tiền lương làm căn cứ đóng bảo hiểm xã hội quy định tại khoản 1 Điều này.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D45-K5",
+      "document_part": "law",
+      "article": "45",
+      "clause": "5",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 45 khoản 5 (trợ cấp ốm đau)",
+      "text_verified": "Điều 45. Trợ cấp ốm đau\n5. Mức hưởng trợ cấp ốm đau một ngày được tính bằng mức hưởng trợ cấp ốm đau theo tháng chia cho 24 ngày. Mức hưởng trợ cấp ốm đau nửa ngày được tính bằng một nửa mức hưởng trợ cấp ốm đau một ngày.\nKhi tính mức hưởng trợ cấp ốm đau đối với người lao động nghỉ việc hưởng chế độ ốm đau không trọn ngày thì trường hợp nghỉ việc dưới nửa ngày được tính là nửa ngày; từ nửa ngày đến dưới một ngày được tính là một ngày.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D47-K1",
+      "document_part": "law",
+      "article": "47",
+      "clause": "1",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 47 khoản 1 (hồ sơ đề nghị hưởng trợ cấp ốm đau)",
+      "text_verified": "Điều 47. Hồ sơ đề nghị hưởng trợ cấp ốm đau\n1. Hồ sơ đề nghị hưởng trợ cấp ốm đau đối với người lao động hoặc con của người lao động điều trị nội trú là bản chính hoặc bản sao của một trong các giấy tờ sau đây:\na) Giấy ra viện;\nb) Bản tóm tắt hồ sơ bệnh án;\nc) Giấy tờ khác chứng minh quá trình điều trị nội trú.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D47-K2",
+      "document_part": "law",
+      "article": "47",
+      "clause": "2",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 47 khoản 2 (hồ sơ đề nghị hưởng trợ cấp ốm đau)",
+      "text_verified": "Điều 47. Hồ sơ đề nghị hưởng trợ cấp ốm đau\n2. Hồ sơ đề nghị hưởng trợ cấp ốm đau đối với người lao động hoặc con của người lao động điều trị ngoại trú là một trong các giấy tờ sau đây:\na) Giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội;\nb) Bản chính hoặc bản sao giấy ra viện có ghi chỉ định thời gian cần điều trị ngoại trú sau thời gian điều trị nội trú;\nc) Bản chính hoặc bản sao bản tóm tắt hồ sơ bệnh án có ghi chỉ định thời gian cần điều trị ngoại trú sau thời gian điều trị nội trú.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D48-K1",
+      "document_part": "law",
+      "article": "48",
+      "clause": "1",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 48 khoản 1 (giải quyết hưởng trợ cấp ốm đau)",
+      "text_verified": "Điều 48. Giải quyết hưởng trợ cấp ốm đau\n1. Người lao động có trách nhiệm nộp hồ sơ quy định tại Điều 47 của Luật này cho người sử dụng lao động. Thời hạn nộp hồ sơ chậm nhất là 45 ngày kể từ ngày trở lại làm việc.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D48-K2",
+      "document_part": "law",
+      "article": "48",
+      "clause": "2",
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 48 khoản 2 (giải quyết hưởng trợ cấp ốm đau)",
+      "text_verified": "Điều 48. Giải quyết hưởng trợ cấp ốm đau\n2. Trong thời hạn 07 ngày làm việc kể từ ngày nhận đủ hồ sơ từ người lao động, người sử dụng lao động có trách nhiệm lập danh sách người lao động nghỉ việc hưởng chế độ ốm đau kèm theo hồ sơ nộp cho cơ quan bảo hiểm xã hội.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    },
+    {
+      "id": "BHXH41-D140",
+      "document_part": "law",
+      "article": "140",
+      "clause": null,
+      "point": null,
+      "pdf_page": null,
+      "heading": "Luật BHXH 2024 — Điều 140 (hiệu lực thi hành)",
+      "text_verified": "Điều 140. Hiệu lực thi hành\n1. Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025.\n2. Luật Bảo hiểm xã hội số 58/2014/QH13 đã được sửa đổi, bổ sung một số điều theo Luật số 84/2015/QH13, Luật số 35/2018/QH14, Bộ luật số 45/2019/QH14 (sau đây gọi chung là Luật số 58/2014/QH13) và Nghị quyết số 93/2015/QH13 ngày 22 tháng 6 năm 2015 của Quốc hội về việc thực hiện chính sách hưởng bảo hiểm xã hội một lần đối với người lao động hết hiệu lực thi hành kể từ ngày Luật này có hiệu lực thi hành.",
+      "verification": "chep_tu_web_chinhphu_chua_doi_chieu_cong_bao"
+    }
+  ]
+}

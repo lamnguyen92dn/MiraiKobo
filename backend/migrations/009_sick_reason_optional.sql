@@ -1,0 +1,17 @@
+-- 009: nghỉ ốm không bắt buộc ô lý do (SINH TỰ ĐỘNG bởi migrations/tools/gen_009_sick_reason_optional.py — không sửa tay).
+-- v7: thay DEMO-LEAVE-SUBMIT-001 bằng DEMO-LEAVE-SUBMIT-002; v6 (chờ duyệt): sửa thân DEMO-LEAVE-SUBMIT-001. CSDL trống (seed) bỏ qua.
+DO $$
+DECLARE v7_review text;
+BEGIN
+  SELECT review_status INTO v7_review FROM rules WHERE rule_set_id='APP_CONFIG_DEMO@v7' AND id='DEMO-LEAVE-SUBMIT-001';
+  IF v7_review IS NOT NULL THEN
+    DELETE FROM rules WHERE rule_set_id='APP_CONFIG_DEMO@v7' AND id='DEMO-LEAVE-SUBMIT-001';
+    INSERT INTO rules(id,rule_set_id,rule_kind,body,source,review_status)
+      VALUES ('DEMO-LEAVE-SUBMIT-002','APP_CONFIG_DEMO@v7','submit_precondition',$j${"procedure": "leave", "required_fields": ["leave_type", "start_date", "end_date"], "conditional_required": [{"field": "location_id", "when": {"field": "leave_type", "op": "in", "value": ["ANNUAL", "PERSONAL_PAID"]}}, {"field": "reason", "when": {"field": "leave_type", "op": "in", "value": ["ANNUAL", "PERSONAL_PAID", "UNPAID"]}}], "condition": {"all": [{"field": "required_fields_complete", "op": "eq", "value": true}, {"field": "business_validation_passed", "op": "eq", "value": true}, {"field": "approval_route_resolved", "op": "eq", "value": true}]}}$j$::jsonb,$j${"document_id": "APP_CONFIG_DEMO", "note": "v7 (sửa 02/10/2026): lý do bắt buộc khi gửi chỉ với phép năm, việc riêng, không lương — GIẢ ĐỊNH DEMO. Nghỉ ốm: chính hình thức nghỉ là lý do, việc ốm được chứng minh bằng giấy tờ theo Điều 47 Luật BHXH 2024, nên ô lý do là ghi chú tùy chọn. Địa điểm bắt buộc với phép năm/việc riêng như v5."}$j$::jsonb,v7_review)
+      ON CONFLICT (rule_set_id,id) DO UPDATE SET body=EXCLUDED.body, source=EXCLUDED.source;
+    UPDATE rule_sets SET assumptions=$q$v7 (02/10/2026): v5 + nghỉ ốm (SICK) theo Luật BHXH 41/2024/QH15 (Điều 43, 45, 47, 48) — số ngày tối đa/năm theo số năm đóng BHXH và điều kiện làm việc, hạn nộp giấy tờ 45 ngày sau khi trở lại làm việc, không trừ phép năm. Tuyến duyệt dùng chung tuyến nghỉ phép và việc cho gửi trước khi có giấy là GIẢ ĐỊNH DEMO; số năm đóng BHXH là dữ liệu giả lập. Nguồn luật chép từ Cổng TTĐT Chính phủ, chưa đối chiếu Công báo. Sửa 02/10/2026 (DEMO-LEAVE-SUBMIT-002): nghỉ ốm không bắt buộc ô lý do.$q$ WHERE id='APP_CONFIG_DEMO@v7';
+  END IF;
+  UPDATE rules SET body=$j${"procedure": "leave", "required_fields": ["leave_type", "start_date", "end_date"], "conditional_required": [{"field": "location_id", "when": {"field": "leave_type", "op": "in", "value": ["ANNUAL", "PERSONAL_PAID"]}}, {"field": "reason", "when": {"field": "leave_type", "op": "in", "value": ["ANNUAL", "PERSONAL_PAID", "UNPAID"]}}, {"field": "handover_note", "when": {"all": [{"field": "leave_type", "op": "eq", "value": "ANNUAL"}, {"field": "working_days", "op": "gte", "value": 3}]}}], "condition": {"all": [{"field": "required_fields_complete", "op": "eq", "value": true}, {"field": "business_validation_passed", "op": "eq", "value": true}, {"field": "approval_route_resolved", "op": "eq", "value": true}]}}$j$::jsonb, source=$j${"document_id": "APP_CONFIG_DEMO", "note": "v6 giả lập: v5 + bàn giao bắt buộc khi nghỉ PHÉP NĂM từ 3 ngày làm việc Sửa 02/10/2026: lý do bắt buộc trừ nghỉ ốm (như v7)."}$j$::jsonb
+   WHERE rule_set_id='APP_CONFIG_DEMO@v6' AND id='DEMO-LEAVE-SUBMIT-001'
+     AND EXISTS (SELECT 1 FROM rule_sets WHERE id='APP_CONFIG_DEMO@v6' AND status='pending_review');
+END $$;

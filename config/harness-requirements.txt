@@ -1,0 +1,10 @@
+# DeepSeek Harness dsh-v0.2.1-rc.5 (01/11/2026). Bản rc.5 KHÔNG có trên PyPI (mới nhất: 0.2.1rc2), nên:
+#  - SDK Python: wheel dựng từ mã nguồn tag dsh-v0.2.1-rc.5 (commit b830ec950faba0a46dda564be3e2d854afed94f1), thư mục python/sdk,
+#    đặt version = 0.2.1rc5; cài: pip install --no-deps deepseek_harness_sdk-0.2.1rc5-py3-none-any.whl
+#    sha256 = e43b1bf3abc334297372bc27c960de0d385163e8216d6cb7118bfdf44005b891
+#  - Runtime dsh: gói npm @deepseek-ai/dsh@0.2.1-rc.5 (Node 24), trỏ qua biến DSH_BIN=<thư mục>/node_modules/.bin/dsh (`dsh --version` = 0.2.1-rc.5);
+#    deepseek-harness-runtime-bin 0.1.5rc1 đã gỡ để tránh lặng lẽ dùng runtime cũ khi thiếu DSH_BIN.
+# Bản khóa cũ 0.1.5rc1 (01/10/2026) giữ lại dưới đây để tái lập:
+# DeepSeek Harness (pre-release) — khóa phiên bản + SHA-256 (PyPI, tải 01/10/2026). Cài: pip install --no-deps --require-hashes -r ...
+deepseek-harness-sdk==0.1.5rc1 --hash=sha256:8d9897e97e8a95fd738cb2c3e2c563951d824e43847ec6f3b0fb172c0729b4d8
+deepseek-harness-runtime-bin==0.1.5rc1 --hash=sha256:65f20c541a499f08c36ac3bfdafce350ca8c7cc23488c1faf4d9b9524b547156

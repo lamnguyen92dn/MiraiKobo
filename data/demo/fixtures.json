@@ -1,0 +1,723 @@
+{
+  "_label": "FIXTURE GIẢ LẬP — không phải dữ liệu nhân sự, lịch hay số dư thật của EVNCPC/CPCIT. Tài khoản chỉ dùng trong môi trường demo. bhxh_contribution_years (02/10/2026): số năm đóng BHXH bắt buộc GIẢ LẬP để thử chế độ ốm đau; null = chưa có dữ liệu.",
+  "demo_password": "demo123",
+  "units": [
+    {
+      "id": "U-ROOT",
+      "name": "Công ty Demo (giả lập)",
+      "parent_id": null,
+      "manager_id": "u_gd01"
+    },
+    {
+      "id": "U-PTPM",
+      "name": "Phòng Phát triển phần mềm (giả lập)",
+      "parent_id": "U-ROOT",
+      "manager_id": "u_ld01"
+    },
+    {
+      "id": "U-VH",
+      "name": "Phòng Vận hành hệ thống (giả lập)",
+      "parent_id": "U-ROOT",
+      "manager_id": "u_ld02"
+    },
+    {
+      "id": "U-TH",
+      "name": "Phòng Tổng hợp (giả lập)",
+      "parent_id": "U-ROOT",
+      "manager_id": "u_ld03"
+    }
+  ],
+  "users": [
+    {
+      "id": "u_gd01",
+      "username": "gd.demo",
+      "full_name": "Giám đốc Demo",
+      "unit_id": "U-ROOT",
+      "title": "Giám đốc (giả lập)",
+      "roles": [
+        "employee",
+        "approver"
+      ],
+      "clearance": 3
+    },
+    {
+      "id": "u_ld01",
+      "username": "ld.hoa",
+      "full_name": "Lê Thị Hoa [giả lập]",
+      "unit_id": "U-PTPM",
+      "title": "Trưởng phòng PTPM (giả lập)",
+      "roles": [
+        "employee",
+        "approver"
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "u_ld02",
+      "username": "ld.khanh",
+      "full_name": "Phạm Văn Khánh [giả lập]",
+      "unit_id": "U-VH",
+      "title": "Trưởng phòng VH (giả lập)",
+      "roles": [
+        "employee",
+        "approver"
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "u_nv01",
+      "username": "nv.an",
+      "full_name": "Trần Văn An [giả lập]",
+      "unit_id": "U-PTPM",
+      "title": "Kỹ sư phần mềm",
+      "roles": [
+        "employee"
+      ],
+      "clearance": 1
+    },
+    {
+      "id": "u_nv02",
+      "username": "nv.binh",
+      "full_name": "Ngô Thị Bình [giả lập]",
+      "unit_id": "U-PTPM",
+      "title": "Kỹ sư kiểm thử",
+      "roles": [
+        "employee"
+      ],
+      "clearance": 1
+    },
+    {
+      "id": "u_nv03",
+      "username": "nv.cuong",
+      "full_name": "Đỗ Minh Cường [giả lập]",
+      "unit_id": "U-VH",
+      "title": "Kỹ sư vận hành ca",
+      "roles": [
+        "employee"
+      ],
+      "clearance": 1
+    },
+    {
+      "id": "u_nv04",
+      "username": "nv.dung",
+      "full_name": "Võ Thị Dung [giả lập]",
+      "unit_id": "U-TH",
+      "title": "Chuyên viên tổng hợp",
+      "roles": [
+        "employee"
+      ],
+      "clearance": 1
+    },
+    {
+      "id": "u_nv05",
+      "username": "nv.em",
+      "full_name": "Hồ Văn Em [giả lập]",
+      "unit_id": "U-PTPM",
+      "title": "Kỹ sư phần mềm",
+      "roles": [
+        "employee"
+      ],
+      "clearance": 1
+    },
+    {
+      "id": "u_cg01",
+      "username": "cg.lan",
+      "full_name": "Chuyên gia quy định Demo",
+      "unit_id": "U-TH",
+      "title": "Chuyên viên pháp chế (giả lập)",
+      "roles": [
+        "employee",
+        "policy_expert"
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "u_ht01",
+      "username": "ht.owner",
+      "full_name": "Chủ hệ thống Demo",
+      "unit_id": "U-VH",
+      "title": "Quản trị hệ thống (giả lập)",
+      "roles": [
+        "employee",
+        "approver",
+        "admin"
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "u_at01",
+      "username": "cv.attt",
+      "full_name": "Chuyên viên ATTT Demo",
+      "unit_id": "U-VH",
+      "title": "Chuyên viên an toàn thông tin (giả lập)",
+      "roles": [
+        "employee",
+        "approver"
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "u_nc01",
+      "username": "nc.demo",
+      "full_name": "Người nghiên cứu Demo",
+      "unit_id": "U-TH",
+      "title": "Người nghiên cứu",
+      "roles": [
+        "researcher"
+      ],
+      "clearance": 1
+    },
+    {
+      "id": "u_sim",
+      "username": "sim.provision",
+      "full_name": "Dịch vụ áp dụng quyền giả lập",
+      "unit_id": "U-VH",
+      "title": "Tài khoản dịch vụ mô phỏng",
+      "roles": [
+        "provisioning_sim"
+      ],
+      "clearance": 1
+    },
+    {
+      "id": "u_pgd01",
+      "username": "pgd.demo",
+      "full_name": "Phó Giám đốc Demo",
+      "unit_id": "U-ROOT",
+      "title": "Phó Giám đốc (giả lập)",
+      "roles": [
+        "employee",
+        "approver"
+      ],
+      "clearance": 3
+    },
+    {
+      "id": "u_ld03",
+      "username": "ld.tuan",
+      "full_name": "Trần Văn Tuấn [giả lập]",
+      "unit_id": "U-TH",
+      "title": "Trưởng phòng Tổng hợp (giả lập)",
+      "roles": [
+        "employee",
+        "approver"
+      ],
+      "clearance": 2
+    },
+    {
+      "id": "u_nv06",
+      "username": "nv.giang",
+      "full_name": "Võ Thị Giang [giả lập]",
+      "unit_id": "U-PTPM",
+      "title": "Chuyên viên (giả lập)",
+      "roles": [
+        "employee"
+      ],
+      "clearance": 1
+    }
+  ],
+  "hr_profiles": [
+    {
+      "user_id": "u_nv01",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 7,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 7
+    },
+    {
+      "user_id": "u_nv02",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 3,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 3
+    },
+    {
+      "user_id": "u_nv03",
+      "schedule_type": "SHIFT",
+      "work_condition": "heavy_hazardous",
+      "recognized_service_years": 11,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 16
+    },
+    {
+      "user_id": "u_nv04",
+      "schedule_type": "ADMIN_48H",
+      "work_condition": "normal",
+      "recognized_service_years": 4,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 4
+    },
+    {
+      "user_id": "u_nv05",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": null,
+      "carryover_agreement": "unknown",
+      "bhxh_contribution_years": null
+    },
+    {
+      "user_id": "u_ld01",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 15,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 15
+    },
+    {
+      "user_id": "u_ld02",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 12,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 12
+    },
+    {
+      "user_id": "u_gd01",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 20,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 31
+    },
+    {
+      "user_id": "u_cg01",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 9,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 9
+    },
+    {
+      "user_id": "u_pgd01",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 18,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 18
+    },
+    {
+      "user_id": "u_ld03",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 10,
+      "carryover_agreement": "none",
+      "bhxh_contribution_years": 10
+    },
+    {
+      "user_id": "u_nv06",
+      "schedule_type": "ADMIN_40H",
+      "work_condition": "normal",
+      "recognized_service_years": 6,
+      "carryover_agreement": "none",
+      "industry_start_date": "2020-09-06",
+      "agency_start_date": "2020-09-06",
+      "prior_state_service": 0,
+      "_note": "Mô phỏng các trường nhìn thấy trên ảnh giao diện thực tế (tham_chieu/02); giá trị là fixture, không phải dữ liệu thật",
+      "bhxh_contribution_years": 6
+    }
+  ],
+  "ledger": [
+    {
+      "user_id": "u_nv01",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 13,
+      "note": "Fixture: 12 cơ bản + 1 thâm niên (7 năm HR công nhận giả lập)"
+    },
+    {
+      "user_id": "u_nv01",
+      "leave_year": 2026,
+      "entry_type": "USE",
+      "days": -8,
+      "note": "Fixture: đã nghỉ trước đó"
+    },
+    {
+      "user_id": "u_nv02",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 12,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_nv02",
+      "leave_year": 2026,
+      "entry_type": "USE",
+      "days": -11,
+      "note": "Fixture: còn 1 ngày"
+    },
+    {
+      "user_id": "u_nv03",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 16,
+      "note": "Fixture: 14 nặng nhọc + 2 thâm niên"
+    },
+    {
+      "user_id": "u_nv03",
+      "leave_year": 2026,
+      "entry_type": "USE",
+      "days": -6,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_nv04",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 12,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_nv04",
+      "leave_year": 2026,
+      "entry_type": "USE",
+      "days": -2,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_nv05",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 12,
+      "note": "Fixture: thâm niên chưa được HR xác nhận"
+    },
+    {
+      "user_id": "u_nv05",
+      "leave_year": 2026,
+      "entry_type": "USE",
+      "days": -11.5,
+      "note": "Fixture: còn 0,5; thỏa thuận gộp phép chưa rõ"
+    },
+    {
+      "user_id": "u_ld01",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 15,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_ld02",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 14,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_gd01",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 16,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_cg01",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 13,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_pgd01",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 15,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_ld03",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 14,
+      "note": "Fixture"
+    },
+    {
+      "user_id": "u_nv06",
+      "leave_year": 2026,
+      "entry_type": "CARRYOVER",
+      "days": 22,
+      "note": "Fixture T59: phép năm 2025 chuyển sang; hạn dùng theo DEMO-CARRYOVER-001"
+    },
+    {
+      "user_id": "u_nv06",
+      "leave_year": 2026,
+      "entry_type": "ENTITLEMENT",
+      "days": 13,
+      "note": "Fixture T59: định mức năm 2026 (dữ liệu HR giả lập, không suy công thức)"
+    },
+    {
+      "user_id": "u_nv06",
+      "leave_year": 2026,
+      "entry_type": "USE",
+      "days": -3,
+      "note": "Fixture: hồ sơ đã duyệt 15–17/09/2026",
+      "source_type": "CURRENT_YEAR",
+      "request_id": "NP-FIXTURE-0915"
+    }
+  ],
+  "shift_roster": {
+    "user_id": "u_nv03",
+    "from": "2026-10-01",
+    "to": "2026-10-20",
+    "_note": "Chu kỳ giả lập 2 ngày làm – 2 ngày nghỉ, bắt đầu 01/10 là WORK. Sau 20/10 KHÔNG có lịch (để kiểm tra thiếu lịch).",
+    "pattern": [
+      "WORK",
+      "WORK",
+      "OFF",
+      "OFF"
+    ],
+    "shift": "Ca 1"
+  },
+  "holiday_calendars": [
+    {
+      "year": 2026,
+      "status": "approved_demo",
+      "source_note": "Lịch lễ/Tết/bù GIẢ LẬP cho demo 2026, dựng theo các loại ngày lễ tại Điều 6 khoản 5 NQ 6395; ngày âm lịch quy đổi và ngày nghỉ bù do fixture đặt, KHÔNG phải thông báo chính thức của đơn vị.",
+      "days": [
+        [
+          "2026-01-01",
+          "HOLIDAY",
+          "Tết Dương lịch"
+        ],
+        [
+          "2026-02-16",
+          "HOLIDAY",
+          "Tết Âm lịch (giả lập)"
+        ],
+        [
+          "2026-02-17",
+          "HOLIDAY",
+          "Tết Âm lịch (giả lập)"
+        ],
+        [
+          "2026-02-18",
+          "HOLIDAY",
+          "Tết Âm lịch (giả lập)"
+        ],
+        [
+          "2026-02-19",
+          "HOLIDAY",
+          "Tết Âm lịch (giả lập)"
+        ],
+        [
+          "2026-02-20",
+          "HOLIDAY",
+          "Tết Âm lịch (giả lập)"
+        ],
+        [
+          "2026-04-26",
+          "HOLIDAY",
+          "Giỗ Tổ Hùng Vương (giả lập, trùng Chủ nhật)"
+        ],
+        [
+          "2026-04-27",
+          "COMPENSATORY",
+          "Nghỉ bù Giỗ Tổ (giả lập)"
+        ],
+        [
+          "2026-04-30",
+          "HOLIDAY",
+          "Ngày Chiến thắng"
+        ],
+        [
+          "2026-05-01",
+          "HOLIDAY",
+          "Quốc tế lao động"
+        ],
+        [
+          "2026-09-01",
+          "HOLIDAY",
+          "Quốc khánh (ngày liền kề, giả lập)"
+        ],
+        [
+          "2026-09-02",
+          "HOLIDAY",
+          "Quốc khánh"
+        ]
+      ]
+    }
+  ],
+  "access_systems": [
+    {
+      "id": "GIT-DEMO",
+      "name": "Kho mã nguồn (giả lập)",
+      "owner_id": "u_ht01"
+    },
+    {
+      "id": "VPN-DEMO",
+      "name": "VPN truy cập từ xa (giả lập)",
+      "owner_id": "u_ht01"
+    },
+    {
+      "id": "QLVB-DEMO",
+      "name": "Quản lý văn bản (giả lập)",
+      "owner_id": "u_ht01"
+    },
+    {
+      "id": "HRM-DEMO",
+      "name": "Nhân sự tự phục vụ (giả lập)",
+      "owner_id": "u_ht01"
+    }
+  ],
+  "access_roles": [
+    {
+      "system_id": "GIT-DEMO",
+      "id": "developer",
+      "name": "Lập trình viên",
+      "sensitivity": "normal",
+      "allowed_units": null,
+      "max_days": null
+    },
+    {
+      "system_id": "GIT-DEMO",
+      "id": "maintainer",
+      "name": "Người duy trì kho",
+      "sensitivity": "elevated",
+      "allowed_units": [
+        "U-PTPM"
+      ],
+      "max_days": 365
+    },
+    {
+      "system_id": "GIT-DEMO",
+      "id": "admin",
+      "name": "Quản trị hệ thống mã nguồn",
+      "sensitivity": "admin",
+      "allowed_units": [
+        "U-VH"
+      ],
+      "max_days": 90
+    },
+    {
+      "system_id": "VPN-DEMO",
+      "id": "user",
+      "name": "Người dùng VPN",
+      "sensitivity": "normal",
+      "allowed_units": null,
+      "max_days": 180
+    },
+    {
+      "system_id": "QLVB-DEMO",
+      "id": "viewer",
+      "name": "Xem văn bản",
+      "sensitivity": "normal",
+      "allowed_units": null,
+      "max_days": null
+    },
+    {
+      "system_id": "QLVB-DEMO",
+      "id": "clerk",
+      "name": "Văn thư",
+      "sensitivity": "elevated",
+      "allowed_units": [
+        "U-TH"
+      ],
+      "max_days": null
+    },
+    {
+      "system_id": "HRM-DEMO",
+      "id": "self_service",
+      "name": "Tự phục vụ",
+      "sensitivity": "normal",
+      "allowed_units": null,
+      "max_days": null
+    },
+    {
+      "system_id": "HRM-DEMO",
+      "id": "hr_admin",
+      "name": "Quản trị nhân sự",
+      "sensitivity": "admin",
+      "allowed_units": [
+        "U-TH"
+      ],
+      "max_days": 90
+    }
+  ],
+  "grants": [
+    {
+      "user_id": "u_nv01",
+      "system_id": "GIT-DEMO",
+      "role_id": "developer",
+      "status": "ACTIVE",
+      "valid_until": null
+    },
+    {
+      "user_id": "u_nv01",
+      "system_id": "VPN-DEMO",
+      "role_id": "user",
+      "status": "ACTIVE",
+      "valid_until": "2026-12-31"
+    },
+    {
+      "user_id": "u_nv02",
+      "system_id": "GIT-DEMO",
+      "role_id": "developer",
+      "status": "ACTIVE",
+      "valid_until": null
+    },
+    {
+      "user_id": "u_nv03",
+      "system_id": "VPN-DEMO",
+      "role_id": "user",
+      "status": "ACTIVE",
+      "valid_until": "2026-11-30"
+    }
+  ],
+  "approver_positions": {
+    "_note": "Vị trí duyệt giả lập (RUI-21..23). Lãnh đạo phòng = trưởng đơn vị; lãnh đạo công ty = Ban Giám đốc demo.",
+    "rows": [
+      {
+        "user_id": "u_ld01",
+        "position": "DEPT_LEAD",
+        "unit_id": "U-PTPM"
+      },
+      {
+        "user_id": "u_ld02",
+        "position": "DEPT_LEAD",
+        "unit_id": "U-VH"
+      },
+      {
+        "user_id": "u_ld03",
+        "position": "DEPT_LEAD",
+        "unit_id": "U-TH"
+      },
+      {
+        "user_id": "u_gd01",
+        "position": "COMPANY_LEAD",
+        "unit_id": "U-ROOT"
+      },
+      {
+        "user_id": "u_pgd01",
+        "position": "COMPANY_LEAD",
+        "unit_id": "U-ROOT"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "id": "NP-FIXTURE-0915",
+      "code": "NP-2026-000915",
+      "owner_id": "u_nv06",
+      "status": "APPROVED",
+      "submitted_at": "2026-09-14T09:00:00+07:00",
+      "data": {
+        "leave_type": "ANNUAL",
+        "start_date": "2026-09-15",
+        "end_date": "2026-09-17",
+        "reason": "Xin nghỉ có việc gia đình.",
+        "location_id": "LOC-NOI-TINH"
+      },
+      "route": [
+        {
+          "step": 1,
+          "approver_id": "u_ld01",
+          "label": "Lãnh đạo phòng"
+        },
+        {
+          "step": 2,
+          "approver_id": "u_gd01",
+          "label": "Lãnh đạo công ty"
+        }
+      ],
+      "_note": "Hồ sơ fixture mô phỏng dòng 'đã đăng ký' trên ảnh (3 ngày, đã duyệt); người duyệt là tài khoản demo, không phải tên trong ảnh"
+    }
+  ]
+}

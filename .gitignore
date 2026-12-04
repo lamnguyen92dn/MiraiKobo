@@ -1,0 +1,14 @@
+# Bí mật và cấu hình riêng của nơi triển khai
+.env
+.env.*
+!.env.example
+# Môi trường và sản phẩm dựng
+backend/.venv/
+backend/.dsh-home/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Bản sao lưu
+backups/

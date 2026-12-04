@@ -1,0 +1,12 @@
+.env
+.env.*
+.git
+backups
+docs
+backend/.venv
+backend/.dsh-home
+backend/.pytest_cache
+backend/tests
+**/__pycache__
+frontend/node_modules
+frontend/dist

@@ -1,0 +1,5 @@
+# Tệp chạy trong container Linux phải giữ LF, kể cả khi lấy về trên Windows.
+*.sh  text eol=lf
+*.sql text eol=lf
+Dockerfile text eol=lf
+nginx.conf text eol=lf
