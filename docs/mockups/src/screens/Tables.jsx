@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./Tables.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -39,7 +38,54 @@ const NAV = [
   { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
   { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', '#/Tables'), it('forms', 'Biểu mẫu', 'form', '#/FormBuilder'), it('auto', 'Tự động hóa', 'bolt', '#/Automations'), it('page', 'Trang của đơn vị', 'grid', '#/PageBuilder')] }
 ];
-const TI = (name, ic, kind, mark, tip) => ({ name, d: I[ic], cls: 'kb-ti ' + kind, mark: mark || '', tip: tip || name });
+// Mục cây bảng. Giữ lớp "sub" của styles.css: nó cho mục con cỡ chữ 14px.
+const TI_B = 'flex gap-2 items-center py-1.5 px-2 rounded-lg whitespace-nowrap overflow-hidden text-ellipsis';
+const TI_CLS = {
+  db: TI_B + ' text-strong font-semibold hover:bg-bg',
+  sub: 'sub ' + TI_B + ' pl-6.5 text-fg hover:bg-bg',
+  'sub on': 'sub ' + TI_B + ' pl-6.5 bg-[#f2f5fc] text-primary font-semibold',
+  add: TI_B + ' pl-6.5 text-muted hover:bg-bg',
+  bin: TI_B + ' text-fg hover:bg-bg'
+};
+// Nút trên thanh công cụ kiểu xem.
+const TB_B = 'inline-flex gap-1.5 items-center h-8 py-0 px-2.25 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] cursor-pointer whitespace-nowrap';
+const TB = {
+  base: TB_B + ' bg-transparent [font-weight:inherit] text-[13px] text-[#4b5563] hover:bg-bg hover:text-strong',
+  act: TB_B + ' bg-[#f2f5fc] font-medium text-[13px] text-primary',
+  on: TB_B + ' bg-[#e8edf8] font-semibold text-[13px] text-primary',
+  view: TB_B + ' bg-transparent font-semibold text-[13.5px] text-strong hover:bg-bg'
+};
+// Lưới: dòng, ô. Chiều cao ô dữ liệu lấy từ biến --rh đặt trên khung lưới.
+const ROW = 'grid grid-cols-[48px_168px_84px_76px_168px_136px_76px_106px_40px] text-[13px] min-w-225.5';
+const CELL = 'flex items-center gap-1.25 overflow-hidden whitespace-nowrap min-w-0';
+const BR = ' border-r border-r-[#f1f2f5]';
+const BR1 = ' border-r-2 border-r-line-strong'; // sau cột chính
+const HEAD = CELL + ' min-h-8.5 border-b border-b-line bg-[#f9fafb] px-2';
+const BODY = CELL + ' min-h-(--rh) border-b border-b-line';
+const FOOT = CELL + ' min-h-8 bg-[#f9fafb] px-2 text-[12px]';
+// Bộ lớp từng loại ô. h: dòng tiêu đề, d: dòng dữ liệu, add: dòng thêm, f: dòng tổng; n: cột số thứ tự, 1: cột chính, num: cột số (căn phải).
+const G = {
+  hn: HEAD + BR + ' justify-between pr-1 text-[#4b5563] font-medium text-[12.5px]',
+  h: HEAD + BR + ' text-[#4b5563] font-medium text-[12.5px]',
+  h1: HEAD + BR1 + ' text-[#4b5563] font-medium text-[12.5px]',
+  hadd: HEAD + BR + ' justify-center text-muted text-[16px] font-normal',
+  dn: BODY + BR + ' justify-between text-[#9aa1ad] text-[12px] pr-1 pl-2',
+  d: BODY + BR + ' px-2',
+  d1: BODY + BR1 + ' px-2',
+  num: BODY + BR + ' px-2 justify-end',
+  add: BODY + BR + ' px-2 text-muted text-[16px] cursor-pointer',
+  add1: BODY + BR1 + ' px-2 text-muted text-[16px] cursor-pointer',
+  f: FOOT + BR + ' text-muted justify-end'
+};
+const FOOT_B = 'text-strong font-semibold ml-1'; // số trong dòng tổng
+const SEL = 'inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap';
+// Ô của khung chi tiết dòng.
+const FL = 'flex flex-col gap-1';
+const FL_S = 'flex gap-1.5 items-center text-muted text-[12px] font-medium';
+const FV_B = 'min-h-9 border border-line-strong rounded-[10px] py-1.5 px-2.5 flex flex-wrap gap-1.25 items-center text-[13.5px]';
+const FV = FV_B + ' bg-white';
+const FV_RO = FV_B + ' bg-[#f9fafb] text-[#4b5563]';
+const TI = (name, ic, kind, mark, tip) => ({ name, d: I[ic], cls: TI_CLS[kind], mark: mark || '', tip: tip || name });
 const TREE = [
   TI('Hành chính', 'folder', 'db', '⋯', 'Nhóm bảng Hành chính'),
   TI('Danh mục phòng họp', 'table', 'sub on'),
@@ -52,11 +98,11 @@ const TREE = [
   TI('Nhân viên', 'sync', 'sub', '🔒', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán'),
   TI('Phòng ban', 'sync', 'sub', '🔒', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán')
 ];
-const FLOOR = { 'Tầng 1': 'kb-sel fl1', 'Tầng 2': 'kb-sel fl2', 'Tầng 3': 'kb-sel fl3', 'Tầng 4': 'kb-sel fl4' };
+const FLOOR = { 'Tầng 1': SEL + ' bg-[#e8edf8] text-primary', 'Tầng 2': SEL + ' bg-[#e3f4ec] text-[#0f6b4e]', 'Tầng 3': SEL + ' bg-[#fdf1dc] text-[#8a5300]', 'Tầng 4': SEL + ' bg-[#eef0f3] text-[#4b5563]' };
 const ST = { 'Trống': 'chip chip-ok', 'Có lịch': 'chip chip-warn', 'Bảo trì': 'chip chip-err' };
 const INIT = { 'Phạm Thu Hà': 'PH', 'Đỗ Văn Long': 'ĐL' };
 const COLS = [
-  { id: 'name', name: 'Tên phòng', ic: 'text', tip: 'Trường chính · Văn bản', cls: 'c1' },
+  { id: 'name', name: 'Tên phòng', ic: 'text', tip: 'Trường chính · Văn bản', main: true },
   { id: 'floor', name: 'Tầng', ic: 'one', tip: 'Chọn một' },
   { id: 'seats', name: 'Sức chứa', ic: 'num', tip: 'Số' },
   { id: 'eq', name: 'Thiết bị', ic: 'many', tip: 'Chọn nhiều' },
@@ -113,7 +159,9 @@ function useTables() {
     const rows = ROWS.filter((r) => r.floor === f);
     return {
       name: f, count: rows.length, seats: rows.reduce((a, r) => a + r.seats, 0), cls: FLOOR[f],
-      rows: rows.map((r) => ({ ...deco(r), on: r.n === sel, cls: 'kb-row d' + (r.n === sel ? ' sel' : ''), pick: () => setState({ sel: r.n, open: true, pop: null }) }))
+      rows: rows.map((r) => ({ ...deco(r), on: r.n === sel,
+        cls: ROW + ' cursor-pointer bg-white ' + (r.n === sel ? '[&>span]:bg-[#f2f5fc]' : 'hover:[&>span]:bg-[#fafbfc]'),
+        nCls: G.dn + (r.n === sel ? ' [box-shadow:inset_3px_0_0_#1746a2]' : ''), pick: () => setState({ sel: r.n, open: true, pop: null }) }))
     };
   });
   const cur = deco(ROWS.find((r) => r.n === sel));
@@ -121,16 +169,16 @@ function useTables() {
   return {
     nav: NAV,
     tree: TREE,
-    tools: TOOLS.map(([id, label, ic, act]) => ({ label, d: I[ic], open: pop === id, cls: 'kb-tb' + (pop === id ? ' on' : act ? ' act' : ''), pick: () => setState({ pop: pop === id ? null : id }) })),
+    tools: TOOLS.map(([id, label, ic, act]) => ({ label, d: I[ic], open: pop === id, cls: TB[pop === id ? 'on' : act ? 'act' : 'base'], pick: () => setState({ pop: pop === id ? null : id }) })),
     popFilter: pop === 'filter', popSort: pop === 'sort', popGroup: pop === 'group', popFields: pop === 'fields', popHeight: pop === 'height', popShare: pop === 'share',
     fieldList: COLS.slice(1).concat(HIDDEN).map((c) => ({ name: c.name, d: I[c.ic], on: !hidden[c.id], toggle: () => setState({ hidden: { ...hidden, [c.id]: !hidden[c.id] } }) })),
     heights: [['s', 'Nhỏ'], ['m', 'Vừa'], ['l', 'Lớn']].map(([id, label]) => ({ label, on: id === rh, cls: id === rh ? 'on' : '', pick: () => setState({ rh: id }) })),
-    gridCls: 'kb-grid' + (rh === 'm' ? ' rh-m' : rh === 'l' ? ' rh-l' : ''),
-    cols: COLS.map((c) => ({ name: c.name, d: I[c.ic], tip: c.tip, cls: c.cls || '' })),
+    gridCls: 'overflow-x-auto ' + (rh === 'm' ? '[--rh:48px]' : rh === 'l' ? '[--rh:72px]' : '[--rh:34px]'),
+    cols: COLS.map((c) => ({ name: c.name, d: I[c.ic], tip: c.tip, cls: c.main ? G.h1 : G.h })),
     groups,
     sel: cur,
     isOpen: open,
-    areaCls: 'kb-area' + (open ? ' tall' : ''),
+    areaCls: 'relative border border-line rounded-[14px] bg-white ' + (open ? 'min-h-215' : 'min-h-155'),
     closeRow: () => setState({ open: false }),
     prevRow: go(-1), nextRow: go(1),
     tabs: [
@@ -172,11 +220,11 @@ export default function Tables() {
                     <path d={t.d} />
                   </svg>
                   <span className="overflow-hidden text-ellipsis">{t.name}</span>
-                  <span className="r">{t.mark}</span>
+                  <span className="ml-auto text-[#9aa1ad] inline-flex">{t.mark}</span>
                 </div>
               ))}
               <div className="border-t border-t-line mt-2 pt-1.5">
-                <div className="kb-ti">
+                <div className={TI_CLS.bin}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
                   </svg>
@@ -186,7 +234,7 @@ export default function Tables() {
             </div>
             <div className={areaCls}>
               <div className="flex gap-0.5 items-center py-2 px-2.5 border-b border-b-line relative flex-wrap" role="toolbar" aria-label="Thanh công cụ kiểu xem">
-                <button className="kb-tb view" type="button">
+                <button className={TB.view} type="button">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1746a2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M4 5h16v14H4zM4 10h16M10 10v9" />
                   </svg>
@@ -337,8 +385,8 @@ export default function Tables() {
                 ) : null}
               </div>
               <div className={gridCls} role="grid" aria-label="Danh mục phòng họp">
-                <div className="kb-row h" role="row">
-                  <span className="n">#</span>
+                <div className={ROW} role="row">
+                  <span className={G.hn}>#</span>
                   {" "}
                   {(cols || []).map((c, i_c) => (
                     <span key={i_c} className={c.cls} title={c.tip}>
@@ -349,7 +397,7 @@ export default function Tables() {
                     </span>
                   ))}
                   {" "}
-                  <span className="add" title="Thêm trường">+</span>
+                  <span className={G.hadd} title="Thêm trường">+</span>
                 </div>
                 {(groups || []).map((grp, i_grp) => (
                   <Fragment key={i_grp}>
@@ -363,7 +411,7 @@ export default function Tables() {
                     </div>
                     {(grp.rows || []).map((r, i_r) => (
                       <div key={i_r} className={r.cls} role="row" onClick={r.pick} aria-selected={r.on}>
-                        <span className="n">
+                        <span className={r.nCls}>
                           {r.n}
                           <span className="w-5 h-5 rounded-md inline-flex items-center justify-center text-muted border border-line-strong bg-white" title="Mở rộng dòng">
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -372,41 +420,41 @@ export default function Tables() {
                           </span>
                         </span>
                         {" "}
-                        <span className="c1 font-medium text-strong">{r.name}</span>
+                        <span className={G.d1 + ' font-medium text-strong'}>{r.name}</span>
                         {" "}
-                        <span><span className={r.floorCls}>{r.floor}</span></span>
+                        <span className={G.d}><span className={r.floorCls}>{r.floor}</span></span>
                         {" "}
-                        <span className="num">{r.seats}</span>
+                        <span className={G.num}>{r.seats}</span>
                         {" "}
-                        <span>
+                        <span className={G.d}>
                           {(r.eq || []).map((q, i_q) => (
-                            <span key={i_q} className="kb-sel bg-[#eef0f3] text-[#4b5563]">{q}</span>
+                            <span key={i_q} className={SEL + ' bg-[#eef0f3] text-[#4b5563]'}>{q}</span>
                           ))}
                         </span>
                         {" "}
-                        <span><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ownerInit}</span>{r.owner}</span>
+                        <span className={G.d}><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ownerInit}</span>{r.owner}</span>
                         {" "}
-                        <span className="num">{r.bookings}</span>
+                        <span className={G.num}>{r.bookings}</span>
                         {" "}
-                        <span><span className={`${r.stCls} text-[11.5px]`}>{r.st}</span></span>
+                        <span className={G.d}><span className={`${r.stCls} text-[11.5px]`}>{r.st}</span></span>
                         {" "}
-                        <span />
+                        <span className={G.d} />
                       </div>
                     ))}
                   </Fragment>
                 ))}
-                <div className="kb-row addr" role="row"><span>+</span><span className="c1" /><span /><span /><span /><span /><span /><span /><span /></div>
-                <div className="kb-row f" role="row">
-                  <span className="justify-start text-[#4b5563]">7</span>
-                  <span className="c1 justify-start">dòng</span>
+                <div className={ROW} role="row"><span className={G.add}>+</span><span className={G.add1} />{[0, 1, 2, 3, 4, 5, 6].map((i) => <span key={i} className={G.add} />)}</div>
+                <div className={ROW} role="row">
+                  <span className={FOOT + BR + ' justify-start text-[#4b5563]'}>7</span>
+                  <span className={FOOT + BR1 + ' justify-start text-muted'}>dòng</span>
                   {" "}
-                  <span>Duy nhất<b>4</b></span>
-                  <span>Tổng<b>144</b></span>
-                  <span>Có giá trị<b>100%</b></span>
-                  <span>Duy nhất<b>2</b></span>
-                  <span>TB<b>13,3</b></span>
-                  <span>Trống<b>3</b></span>
-                  <span />
+                  <span className={G.f}>Duy nhất<b className={FOOT_B}>4</b></span>
+                  <span className={G.f}>Tổng<b className={FOOT_B}>144</b></span>
+                  <span className={G.f}>Có giá trị<b className={FOOT_B}>100%</b></span>
+                  <span className={G.f}>Duy nhất<b className={FOOT_B}>2</b></span>
+                  <span className={G.f}>TB<b className={FOOT_B}>13,3</b></span>
+                  <span className={G.f}>Trống<b className={FOOT_B}>3</b></span>
+                  <span className={G.f} />
                 </div>
               </div>
               {isOpen ? (
@@ -438,29 +486,29 @@ export default function Tables() {
                           </svg>
                         </button>
                       </div>
-                      <div className="kb-fl"><small>Tầng · Chọn một</small><div className="kb-fv"><span className={sel.floorCls}>{sel.floor}</span></div></div>
-                      <div className="kb-fl"><small>Sức chứa · Số</small><div className="kb-fv">{sel.seats}</div></div>
-                      <div className="kb-fl">
-                        <small>Thiết bị · Chọn nhiều</small>
-                        <div className="kb-fv">
+                      <div className={FL}><small className={FL_S}>Tầng · Chọn một</small><div className={FV}><span className={sel.floorCls}>{sel.floor}</span></div></div>
+                      <div className={FL}><small className={FL_S}>Sức chứa · Số</small><div className={FV}>{sel.seats}</div></div>
+                      <div className={FL}>
+                        <small className={FL_S}>Thiết bị · Chọn nhiều</small>
+                        <div className={FV}>
                           {(sel.eq || []).map((q, i_q) => (
-                            <span key={i_q} className="kb-sel bg-[#eef0f3] text-[#4b5563]">{q}</span>
+                            <span key={i_q} className={SEL + ' bg-[#eef0f3] text-[#4b5563]'}>{q}</span>
                           ))}
                         </div>
                       </div>
-                      <div className="kb-fl">
-                        <small>Phụ trách · Người</small>
-                        <div className="kb-fv"><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{sel.ownerInit}</span>{sel.owner}</div>
+                      <div className={FL}>
+                        <small className={FL_S}>Phụ trách · Người</small>
+                        <div className={FV}><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{sel.ownerInit}</span>{sel.owner}</div>
                       </div>
-                      <div className="kb-fl"><small>Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng</small><div className="kb-fv ro">{sel.bookings}</div></div>
-                      <div className="kb-fl"><small>Tình trạng · Công thức</small><div className="kb-fv ro"><span className={sel.stCls}>{sel.st}</span></div></div>
+                      <div className={FL}><small className={FL_S}>Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng</small><div className={FV_RO}>{sel.bookings}</div></div>
+                      <div className={FL}><small className={FL_S}>Tình trạng · Công thức</small><div className={FV_RO}><span className={sel.stCls}>{sel.st}</span></div></div>
                       <div className="border-t border-dashed border-t-line-strong pt-2.5">
                         <button className="link text-[13px] min-h-6" type="button">▾ Trường ẩn trong kiểu xem này (3)</button>
-                        <div className="kb-fl mt-1.5"><small>Bảo trì đến · Ngày</small><div className="kb-fv">{sel.maint}</div></div>
-                        <div className="kb-fl mt-2.5"><small>Lịch đặt phòng · Liên kết tới bảng</small><div className="kb-fv">{sel.links} lịch đặt</div></div>
-                        <div className="kb-fl mt-2.5">
-                          <small>Ghi chú nội bộ · Văn bản dài · chỉ Phòng Tổng hợp thấy</small>
-                          <div className="kb-fv">{sel.note}</div>
+                        <div className={FL + ' mt-1.5'}><small className={FL_S}>Bảo trì đến · Ngày</small><div className={FV}>{sel.maint}</div></div>
+                        <div className={FL + ' mt-2.5'}><small className={FL_S}>Lịch đặt phòng · Liên kết tới bảng</small><div className={FV}>{sel.links} lịch đặt</div></div>
+                        <div className={FL + ' mt-2.5'}>
+                          <small className={FL_S}>Ghi chú nội bộ · Văn bản dài · chỉ Phòng Tổng hợp thấy</small>
+                          <div className={FV}>{sel.note}</div>
                         </div>
                       </div>
                       <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm trường</button>

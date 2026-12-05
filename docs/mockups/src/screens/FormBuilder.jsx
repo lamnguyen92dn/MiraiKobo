@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./FormBuilder.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -33,6 +32,23 @@ const EXTRA = [
   { id: 'budget', name: 'Mã ngân sách', req: false, kind: 'short', desc: '' },
   { id: 'note', name: 'Ghi chú cấp phát', req: false, kind: 'short', desc: '' }
 ];
+// Nút trên thanh biểu mẫu. view: nút tên biểu mẫu, chữ đậm hơn.
+const HB_B = 'inline-flex gap-1.5 items-center py-1.75 px-2.5 border-0 rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] cursor-pointer whitespace-nowrap';
+const HB = (on, view) => HB_B + (on ? ' bg-[#f2f5fc]' : ' bg-transparent hover:bg-bg') + (view ? ' font-semibold text-strong' : on ? ' font-semibold text-primary' : ' [font-weight:inherit] text-fg');
+// Trường ở cột trái; SF_OFF là trường không đưa vào biểu mẫu được.
+const SF_B = 'flex gap-2 items-center w-full py-1.75 px-2.5 border-0 rounded-[10px] bg-transparent [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-left';
+const SF = SF_B + ' text-fg cursor-pointer hover:bg-bg';
+const SF_OFF = SF_B + ' text-[#9aa1ad] cursor-default';
+const LOGO = 'px-3 h-8 gap-1.5 border-[1.5px] border-dashed border-[#d5dbe6] rounded-[10px] flex items-center justify-center text-muted text-[12px]';
+// Tiêu đề, mô tả sửa tại chỗ: hiện viền nét đứt khi rê chuột.
+const EDT = 'border-[1.5px] border-dashed border-transparent rounded-lg py-0.5 px-1.5 hover:border-[#c9d3ea]';
+// Trường trên biểu mẫu (trường đang chọn viền xanh) và nút thao tác góc phải của nó.
+const FF = 'relative flex flex-col gap-1.5 py-3 px-3.5 rounded-xl border-[1.5px]';
+const FTOOL_BTN = 'w-6.5 h-6.5 border border-line-strong rounded-lg bg-white text-muted cursor-pointer [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px]';
+// Lựa chọn đích của biểu mẫu, kèm chấm tròn.
+const DEST = 'flex gap-2.5 items-start text-left [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit w-full p-3 border-[1.5px] rounded-xl cursor-pointer';
+const DOT = 'w-4 h-4 rounded-full flex-none mt-0.5';
+const STEP_I = 'not-italic w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[12px] font-bold inline-flex items-center justify-center flex-none';
 const DESTS = [
   { id: 'row', title: 'Lưu thành dòng', desc: 'Ghi vào bảng nội bộ. Không qua phê duyệt.' },
   { id: 'request', title: 'Tạo hồ sơ thủ tục', desc: 'Kiểm tra quy tắc, xác nhận gửi, phê duyệt nhiều cấp, có lịch sử hồ sơ.' }
@@ -54,7 +70,7 @@ function useFormBuilder() {
     const selected = !preview && f.id === fsel;
     return {
       ...f, selected,
-      cls: preview ? 'ff' : 'ff' + (selected ? ' picked' : ''),
+      cls: FF + (selected ? ' border-primary bg-[#fbfcff] cursor-default' : ' border-transparent cursor-pointer hover:border-line-strong'),
       pick: () => { if (!preview) setState({ fsel: f.id }); },
       hasDesc: !!f.desc && !selected, hasCond: !!f.cond, showCondChip: !!f.cond && !preview,
       isSelect: f.kind === 'select', isNumber: f.kind === 'number', isText: f.kind === 'text', isBool: f.kind === 'bool', isDate: f.kind === 'date', isFile: f.kind === 'file', isShort: f.kind === 'short'
@@ -64,7 +80,7 @@ function useFormBuilder() {
   return {
     nav: NAV,
     isPreview: preview, isEdit: !preview,
-    previewBtnCls: 'hb' + (preview ? ' on' : ''),
+    previewBtnCls: HB(preview),
     previewLabel: preview ? 'Thôi xem trước' : 'Xem trước',
     togglePreview: () => setState({ preview: !preview }),
     gridTpl: preview ? 'minmax(0, 1fr)' : '250px minmax(0, 1fr) 340px',
@@ -77,7 +93,9 @@ function useFormBuilder() {
     urgYesCls: urgent ? 'on' : '', urgNoCls: urgent ? '' : 'on',
     setUrgent: () => setState({ urgent: true }),
     setNotUrgent: () => setState({ urgent: false }),
-    dests: DESTS.map((d) => ({ ...d, on: d.id === dest, cls: 'dest' + (d.id === dest ? ' on' : ''), pick: () => setState({ dest: d.id }) })),
+    dests: DESTS.map((d) => ({ ...d, on: d.id === dest,
+      cls: DEST + (d.id === dest ? ' border-primary bg-[#f8faff]' : ' border-line bg-white'),
+      dotCls: DOT + (d.id === dest ? ' border-5 border-primary' : ' border-2 border-[#c3c9d4]'), pick: () => setState({ dest: d.id }) })),
     isRow: dest === 'row',
     isRequest: dest === 'request',
     submitLabel: dest === 'request' ? 'Kiểm tra và gửi đề nghị' : 'Gửi',
@@ -96,8 +114,8 @@ export default function FormBuilder() {
           <header className="page-head mb-0">
             <div><p className="eyebrow">Phòng Tổng hợp › Biểu mẫu › Văn phòng phẩm</p><h1>Đề nghị cấp văn phòng phẩm</h1></div>
           </header>
-          <div className="vh" role="toolbar" aria-label="Thanh công cụ biểu mẫu">
-            <button className="hb view" type="button">
+          <div className="flex gap-0.5 items-center p-1.5 border border-line rounded-[14px] bg-white flex-wrap" role="toolbar" aria-label="Thanh công cụ biểu mẫu">
+            <button className={HB(false, true)} type="button">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h4" />
               </svg>
@@ -107,7 +125,7 @@ export default function FormBuilder() {
               </svg>
             </button>
             {" "}
-            <button className="hb" type="button" aria-label="Tùy chọn biểu mẫu">
+            <button className={HB()} type="button" aria-label="Tùy chọn biểu mẫu">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 5h.01M12 12h.01M12 19h.01" />
               </svg>
@@ -117,7 +135,7 @@ export default function FormBuilder() {
             {" "}
             <span className="w-px h-5.5 bg-line my-0 mx-1" />
             {" "}
-            <button className="hb" type="button">
+            <button className={HB()} type="button">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 6h16M4 12h16M4 18h10" />
               </svg>
@@ -131,7 +149,7 @@ export default function FormBuilder() {
               {previewLabel}
             </button>
             {" "}
-            <button className="hb" type="button">
+            <button className={HB()} type="button">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
               </svg>
@@ -161,26 +179,26 @@ export default function FormBuilder() {
                   </span>
                 </div>
                 {(sideFields || []).map((f, i_f) => (
-                  <button key={i_f} className="sf" type="button" onClick={f.add}>
+                  <button key={i_f} className={SF} type="button" onClick={f.add}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d={f.d} />
                     </svg>
                     <span>{f.name}</span>
-                    <span className="plus">+</span>
+                    <span className="ml-auto text-muted text-[15px]">+</span>
                   </button>
                 ))}
                 {allAdded ? (
                   <p className="small muted my-1 mx-2.5">Mọi trường nhập được đã có trong biểu mẫu.</p>
                 ) : null}
                 <div className="nav-label pt-2.5 pb-0.5 px-2.5">Không đưa vào được</div>
-                <div className="sf off" title="Trường chỉ đọc không hiện trong biểu mẫu">
+                <div className={SF_OFF} title="Trường chỉ đọc không hiện trong biểu mẫu">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16" />
                   </svg>
                   <span>Số phiếu</span>
                   <small className="ml-auto">tự tăng</small>
                 </div>
-                <div className="sf off" title="Trường chỉ đọc không hiện trong biểu mẫu">
+                <div className={SF_OFF} title="Trường chỉ đọc không hiện trong biểu mẫu">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M8 4c-2 0-3 1-3 3v2c0 1-1 2-2 2 1 0 2 1 2 2v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1 1 2 2 2-1 0-2 1-2 2v2c0 2-1 3-3 3" />
                   </svg>
@@ -208,17 +226,17 @@ export default function FormBuilder() {
                 <div className="pt-5 pb-1.5 px-5.5 flex flex-col gap-2">
                   {isEdit ? (
                     <div className="flex gap-2">
-                      <span className="logo">
+                      <span className={LOGO}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5" />
                         </svg>
                         Thêm ảnh bìa
                       </span>
-                      <span className="logo">Thêm logo</span>
+                      <span className={LOGO}>Thêm logo</span>
                     </div>
                   ) : null}
-                  <h2 className="edt text-[21px] m-0">Đề nghị cấp văn phòng phẩm</h2>
-                  <p className="edt small m-0 text-muted">
+                  <h2 className={EDT + ' text-[21px] m-0'}>Đề nghị cấp văn phòng phẩm</h2>
+                  <p className={EDT + ' small m-0 text-muted'}>
                     Văn phòng phẩm cấp theo định mức tháng của đơn vị. Đề nghị vượt định mức vẫn gửi được, người duyệt sẽ thấy lưu ý.
                   </p>
                 </div>
@@ -226,16 +244,16 @@ export default function FormBuilder() {
                   {(fields || []).map((f, i_f) => (
                     <div key={i_f} className={f.cls} onClick={f.pick}>
                       {f.selected ? (
-                        <div className="ftool">
-                          <button type="button" aria-label="Chuyển lên">↑</button>
-                          <button type="button" aria-label="Chuyển xuống">↓</button>
-                          <button type="button" aria-label="Bỏ khỏi biểu mẫu">✕</button>
+                        <div className="absolute right-2.5 top-2.5 flex gap-0.5">
+                          <button className={FTOOL_BTN} type="button" aria-label="Chuyển lên">↑</button>
+                          <button className={FTOOL_BTN} type="button" aria-label="Chuyển xuống">↓</button>
+                          <button className={FTOOL_BTN} type="button" aria-label="Bỏ khỏi biểu mẫu">✕</button>
                         </div>
                       ) : null}
-                      <span className="lb">
+                      <span className="text-[13.5px] font-semibold text-strong flex gap-2 items-center">
                         {f.name}
                         {f.req ? (
-                          <span className="req">*</span>
+                          <span className="text-[#d14343]">*</span>
                         ) : null}
                         {f.showCondChip ? (
                           <span className="chip chip-info text-[11px] font-medium">Hiện khi {f.cond}</span>
@@ -349,8 +367,8 @@ export default function FormBuilder() {
                     <Fragment key={i_d}>
                       {" "}
                       <button className={d.cls} type="button" onClick={d.pick} aria-pressed={d.on}>
-                        <span className="dot" />
-                        <span><b>{d.title}</b><small>{d.desc}</small></span>
+                        <span className={d.dotCls} />
+                        <span><b className="block font-semibold text-[14px] text-strong">{d.title}</b><small>{d.desc}</small></span>
                       </button>
                       {" "}
                     </Fragment>
@@ -410,11 +428,11 @@ export default function FormBuilder() {
                     <div>
                       <h4 className="mt-0 mb-2 mx-0">Tuyến phê duyệt</h4>
                       <div className="flex flex-col gap-2">
-                        <div className="step items-start">
-                          <i>1</i>
+                        <div className="flex gap-2.5 items-start text-[13.5px]">
+                          <i className={STEP_I}>1</i>
                           <span>Trưởng đơn vị của người đề nghị<small className="block">Với bạn: Nguyễn Văn An</small></span>
                         </div>
-                        <div className="step items-start"><i>2</i><span>Phó phòng Tổng hợp (cấp phát)<small className="block">Vũ Thị Lan</small></span></div>
+                        <div className="flex gap-2.5 items-start text-[13.5px]"><i className={STEP_I}>2</i><span>Phó phòng Tổng hợp (cấp phát)<small className="block">Vũ Thị Lan</small></span></div>
                       </div>
                     </div>
                   </>

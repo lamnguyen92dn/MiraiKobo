@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./Automations.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -27,9 +26,28 @@ const NAV = [
   { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
   { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', '#/Tables'), it('forms', 'Biểu mẫu', 'form', '#/FormBuilder'), it('auto', 'Tự động hóa', 'bolt', '#/Automations'), it('page', 'Trang của đơn vị', 'grid', '#/PageBuilder')] }
 ];
+// Thẻ bước trên sơ đồ: thường, đang chọn, đang kéo.
+const CARD_B = 'w-71.5 flex gap-2.5 items-center rounded-xl bg-white [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer';
+const CARD = {
+  base: CARD_B + ' py-2.5 px-3 border-[1.5px] border-line-strong [box-shadow:0_1px_2px_rgb(16_24_40_/_.05)] hover:border-[#b9c6e4]',
+  on: CARD_B + ' py-[9.5px] px-[11.5px] border-2 border-primary [box-shadow:0_0_0_4px_rgb(23_70_162_/_.08)]',
+  drag: CARD_B + ' py-2.5 px-3 border-[1.5px] border-dashed border-line-strong hover:border-[#b9c6e4] opacity-50'
+};
+// Ô biểu tượng của bước: mặc định xanh, trig là kích hoạt, flow là điều khiển luồng.
+const IC_B = 'w-8 h-8 rounded-[9px] inline-flex items-center justify-center flex-none';
+const IC = { base: IC_B + ' bg-[#e8edf8] text-primary', trig: IC_B + ' bg-[#fdf1dc] text-[#8a5300]', flow: IC_B + ' bg-[#eef0f3] text-[#4b5563]' };
+// Nút + trên cạnh. Khi đang kéo, nút thành ô "Thả vào đây"; ô kề bước đang kéo thì ẩn.
+const PLUS_B = 'inline-flex items-center justify-center cursor-pointer p-0 border-[1.5px]';
+const PLUS = {
+  base: PLUS_B + ' w-6 h-6 rounded-full border-[#c9d0dc] bg-white text-muted',
+  on: PLUS_B + ' w-6 h-6 rounded-full border-primary bg-primary text-white',
+  drop: PLUS_B + ' w-37.5 h-7 rounded-[9px] border-dashed border-[#8fa6d6] bg-[rgb(23_70_162_/_.05)] text-primary text-[11.5px] font-medium'
+};
+const ZOOM_B = 'w-8 h-7.5 border-0 bg-white text-[#4b5563] [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] cursor-pointer';
+const PILL = 'inline-flex items-center gap-1 py-px px-2 rounded-full bg-[#e8edf8] text-primary text-[12px] font-medium whitespace-nowrap';
 const T = (v) => ({ v, isText: true });
 const C = (v) => ({ v, isCode: true });
-const P = (parts) => ({ isPills: true, parts: parts.map((p) => typeof p === 'string' ? { t: p, cls: '' } : { t: p[0], cls: 'pill' }) });
+const P = (parts) => ({ isPills: true, parts: parts.map((p) => typeof p === 'string' ? { t: p, cls: '' } : { t: p[0], cls: PILL }) });
 const NODES = {
   trig: { kind: 'Bắt đầu khi', title: 'Theo lịch', label: 'Mỗi sáng ngày làm việc', d: I.clock, data: false,
     fields: [{ k: 'Kiểu kích hoạt', ...T('Theo lịch (chỉ thay được, không xóa được)') }, { k: 'Lặp lại', ...T('Hằng ngày lúc 08:00, bỏ thứ Bảy, Chủ Nhật và ngày lễ') }, { k: 'Múi giờ', ...T('Giờ Việt Nam (UTC+7)') }],
@@ -60,8 +78,9 @@ const NODES = {
     fields: [{ k: 'Bảng', ...T('Yêu cầu sửa chữa (bảng nội bộ)') }, { k: 'Các dòng', ...P([['Tìm dòng › Các dòng › Mã']]) }, { k: 'Đặt giá trị', ...C('Đã nhắc lúc = now()') }],
     sample: [{ k: 'Số dòng đã sửa', v: '3' }] }
 };
-const ALLOW = (name) => ({ name, why: '', tip: name, cls: 'mi' });
-const DENY = (name, why, tip) => ({ name, why, tip, cls: 'mi no' });
+const MI = 'flex gap-2 items-center py-1.5 px-2 rounded-lg text-[13px] hover:bg-bg';
+const ALLOW = (name) => ({ name, why: '', tip: name, cls: MI });
+const DENY = (name, why, tip) => ({ name, why, tip, cls: MI + ' text-[#9aa1ad]' });
 const MENU = [
   { label: 'Dữ liệu nội bộ', items: [ALLOW('Tìm dòng'), ALLOW('Đọc một dòng'), ALLOW('Tổng hợp dòng'), ALLOW('Tạo, sửa, xóa dòng (một hoặc hàng loạt)'), DENY('Gửi hồ sơ, phê duyệt', 'Chỉ người dùng', 'Luồng tự động không thể gửi hay duyệt hồ sơ')] },
   { label: 'Thông báo', items: [ALLOW('Gửi thông báo'), ALLOW('Gửi email'), ALLOW('Gửi tin Teams, Zalo, eOffice')] },
@@ -99,13 +118,13 @@ function useAutomations() {
   const drag = s.drag || null;
   const nd = {};
   Object.keys(NODES).forEach((k) => {
-    nd[k] = { cls: 'wn-card' + (k === drag ? ' drag' : k === sel && panel === 'node' ? ' on' : ''), pick: () => setState({ sel: k, panel: 'node' }), grab: () => setState({ drag: drag === k ? null : k, menuAt: null }) };
+    nd[k] = { cls: CARD[k === drag ? 'drag' : k === sel && panel === 'node' ? 'on' : 'base'], pick: () => setState({ sel: k, panel: 'node' }), grab: () => setState({ drag: drag === k ? null : k, menuAt: null }) };
   });
   const edge = {};
   Object.keys(WHERE).forEach((k) => {
     edge[k] = drag
-      ? { cls: 'plus' + ((ADJ[drag] || []).includes(k) ? ' same' : ''), open: () => setState({ drag: null }) }
-      : { cls: 'plus' + (k === menuAt ? ' on' : ''), open: () => setState({ menuAt: k }) };
+      ? { cls: PLUS.drop + ((ADJ[drag] || []).includes(k) ? ' invisible' : ''), open: () => setState({ drag: null }) }
+      : { cls: k === menuAt ? PLUS.on : PLUS.base, open: () => setState({ menuAt: k }) };
   });
   const n = NODES[sel];
   const ST = { label: STATES.find((x) => x[0] === wstate)[1], chip: ST_CHIP[wstate] };
@@ -118,7 +137,8 @@ function useAutomations() {
     stLabel: ST.label, stChip: ST.chip,
     nd, edge,
     isOff: wstate === 'off',
-    wfCls: 'wf' + (drag ? ' dragging' : ''),
+    // Khi đang kéo, nút cạnh ẩn dấu + và hiện chữ “Thả vào đây”.
+    edgeIc: drag ? 'hidden' : undefined, edgeDz: drag ? 'inline' : 'hidden',
     isDrag: !!drag, notDrag: !drag,
     dragName: drag ? NODES[drag].title : '',
     menuOpen: !!menuAt && !drag,
@@ -138,7 +158,7 @@ function useAutomations() {
 }
 
 export default function Automations() {
-  const { nav, stOpen, toggleSt, stChip, stLabel, states, toggleHistory, isHistory, histBtnCls, isOff, wfCls, notDrag, isDrag, dragName, nd, edge, menuOpen, menuWhere, closeMenu, menu, isNode, sel, tabs, tabCfg, tabErr, tabTest, runs, run } = useAutomations();
+  const { nav, stOpen, toggleSt, stChip, stLabel, states, toggleHistory, isHistory, histBtnCls, isOff, edgeIc, edgeDz, notDrag, isDrag, dragName, nd, edge, menuOpen, menuWhere, closeMenu, menu, isNode, sel, tabs, tabCfg, tabErr, tabTest, runs, run } = useAutomations();
   return (
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
@@ -204,7 +224,7 @@ export default function Automations() {
             </div>
           ) : null}
           <div className="grid grid-cols-[minmax(0,1fr)_372px] gap-4 items-start">
-            <div className={wfCls} aria-label="Sơ đồ luồng">
+            <div className="relative border border-line rounded-2xl bg-[#fbfbfc] bg-[radial-gradient(#dfe3ea_1.2px,transparent_1.2px)] bg-size-[16px_16px] pt-5.5 pb-17.5 px-5 flex flex-col items-center min-h-225 overflow-hidden" aria-label="Sơ đồ luồng">
               <div className="absolute left-3.5 top-3.5 flex gap-1.5 z-[1]">
                 {notDrag ? (
                   <span className="chip chip-info" title="Kiểm tra lúc lưu và lúc chạy">Giới hạn an toàn: 20 bước · 60 lần/giờ · 5 phút/lần</span>
@@ -218,7 +238,7 @@ export default function Automations() {
                 <span className="text-[11.5px] text-muted font-medium">Bắt đầu khi</span>
                 {" "}
                 <button className={nd.trig.cls} type="button" onClick={nd.trig.pick}>
-                  <span className="wn-ic trig">
+                  <span className={IC.trig}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" />
                     </svg>
@@ -230,10 +250,10 @@ export default function Automations() {
               <div className="flex flex-col items-center">
                 <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
                 <button className={edge.e1.cls} type="button" onClick={edge.e1.open} aria-label="Thêm bước sau Theo lịch">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                  <svg className={edgeIc} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                     <path d="M12 5v14M5 12h14" />
                   </svg>
-                  <span className="dz">Thả vào đây</span>
+                  <span className={edgeDz}>Thả vào đây</span>
                 </button>
                 <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
               </div>
@@ -242,7 +262,7 @@ export default function Automations() {
                 {" "}
                 <button className={nd.find.cls} type="button" onClick={nd.find.pick}>
                   <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab" title="Kéo để đổi vị trí" onClick={nd.find.grab}>⋮⋮</span>
-                  <span className="wn-ic">
+                  <span className={IC.base}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
                     </svg>
@@ -256,20 +276,20 @@ export default function Automations() {
               <div className="flex flex-col items-center">
                 <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
                 <button className={edge.e2.cls} type="button" onClick={edge.e2.open} aria-label="Thêm bước sau Tìm dòng">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                  <svg className={edgeIc} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                     <path d="M12 5v14M5 12h14" />
                   </svg>
-                  <span className="dz">Thả vào đây</span>
+                  <span className={edgeDz}>Thả vào đây</span>
                 </button>
                 <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
               </div>
-              <div className="loop">
+              <div className="border-[1.5px] border-dashed border-[#c9d3ea] rounded-[18px] bg-[rgb(23_70_162_/_.025)] pt-3.5 pb-4.5 px-4.5 flex flex-col items-center">
                 <div className="flex flex-col items-center gap-1">
                   <span className="text-[11.5px] text-muted font-medium">Với mỗi mục</span>
                   {" "}
                   <button className={nd.loop.cls} type="button" onClick={nd.loop.pick}>
                     <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab" title="Kéo để đổi vị trí" onClick={nd.loop.grab}>⋮⋮</span>
-                    <span className="wn-ic flow">
+                    <span className={IC.flow}>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" />
                       </svg>
@@ -283,10 +303,10 @@ export default function Automations() {
                 <div className="flex flex-col items-center">
                   <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
                   <button className={edge.e3.cls} type="button" onClick={edge.e3.open} aria-label="Thêm bước trong vòng lặp">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                    <svg className={edgeIc} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                       <path d="M12 5v14M5 12h14" />
                     </svg>
-                    <span className="dz">Thả vào đây</span>
+                    <span className={edgeDz}>Thả vào đây</span>
                   </button>
                   <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
                 </div>
@@ -295,7 +315,7 @@ export default function Automations() {
                   {" "}
                   <button className={nd.router.cls} type="button" onClick={nd.router.pick}>
                     <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab" title="Kéo để đổi vị trí" onClick={nd.router.grab}>⋮⋮</span>
-                    <span className="wn-ic flow">
+                    <span className={IC.flow}>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4" />
                       </svg>
@@ -316,7 +336,7 @@ export default function Automations() {
                       {" "}
                       <button className={nd.notify1.cls} type="button" onClick={nd.notify1.pick}>
                         <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab" title="Kéo để đổi vị trí" onClick={nd.notify1.grab}>⋮⋮</span>
-                        <span className="wn-ic">
+                        <span className={IC.base}>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0" />
                           </svg>
@@ -331,10 +351,10 @@ export default function Automations() {
                     <div className="flex flex-col items-center">
                       <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
                       <button className={edge.e4.cls} type="button" onClick={edge.e4.open} aria-label="Thêm bước sau Gửi thông báo">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                        <svg className={edgeIc} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                           <path d="M12 5v14M5 12h14" />
                         </svg>
-                        <span className="dz">Thả vào đây</span>
+                        <span className={edgeDz}>Thả vào đây</span>
                       </button>
                       <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
                     </div>
@@ -343,7 +363,7 @@ export default function Automations() {
                       {" "}
                       <button className={nd.email.cls} type="button" onClick={nd.email.pick}>
                         <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab" title="Kéo để đổi vị trí" onClick={nd.email.grab}>⋮⋮</span>
-                        <span className="wn-ic">
+                        <span className={IC.base}>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M4 6h16v12H4zM4 7l8 6 8-6" />
                           </svg>
@@ -362,7 +382,7 @@ export default function Automations() {
                       {" "}
                       <button className={nd.notify2.cls} type="button" onClick={nd.notify2.pick}>
                         <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab" title="Kéo để đổi vị trí" onClick={nd.notify2.grab}>⋮⋮</span>
-                        <span className="wn-ic">
+                        <span className={IC.base}>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0" />
                           </svg>
@@ -376,10 +396,10 @@ export default function Automations() {
               <div className="flex flex-col items-center">
                 <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
                 <button className={edge.e5.cls} type="button" onClick={edge.e5.open} aria-label="Thêm bước sau vòng lặp">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                  <svg className={edgeIc} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                     <path d="M12 5v14M5 12h14" />
                   </svg>
-                  <span className="dz">Thả vào đây</span>
+                  <span className={edgeDz}>Thả vào đây</span>
                 </button>
                 <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
               </div>
@@ -388,7 +408,7 @@ export default function Automations() {
                 {" "}
                 <button className={nd.update.cls} type="button" onClick={nd.update.pick}>
                   <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab" title="Kéo để đổi vị trí" onClick={nd.update.grab}>⋮⋮</span>
-                  <span className="wn-ic">
+                  <span className={IC.base}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4" />
                     </svg>
@@ -402,19 +422,19 @@ export default function Automations() {
               <div className="flex flex-col items-center">
                 <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
                 <button className={edge.e6.cls} type="button" onClick={edge.e6.open} aria-label="Thêm bước cuối">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                  <svg className={edgeIc} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                     <path d="M12 5v14M5 12h14" />
                   </svg>
-                  <span className="dz">Thả vào đây</span>
+                  <span className={edgeDz}>Thả vào đây</span>
                 </button>
               </div>
-              <div className="zoom" aria-label="Thu phóng">
-                <button type="button" aria-label="Phóng to">+</button>
-                <button type="button" aria-label="Thu nhỏ">−</button>
-                <button className="border-b-0" type="button" aria-label="Vừa khung">⤢</button>
+              <div className="absolute left-3.5 bottom-3.5 flex flex-col border border-line-strong rounded-[10px] bg-white overflow-hidden" aria-label="Thu phóng">
+                <button className={ZOOM_B + ' border-b border-b-line'} type="button" aria-label="Phóng to">+</button>
+                <button className={ZOOM_B + ' border-b border-b-line'} type="button" aria-label="Thu nhỏ">−</button>
+                <button className={ZOOM_B} type="button" aria-label="Vừa khung">⤢</button>
               </div>
               {menuOpen ? (
-                <div className="menu" role="dialog" aria-label="Thêm bước">
+                <div className="absolute right-4 top-37.5 w-75 border border-line-strong rounded-[14px] bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-1.5 z-[2]" role="dialog" aria-label="Thêm bước">
                   <div className="row-between">
                     <b className="text-[13.5px] text-strong">Thêm bước {menuWhere}</b>
                     <button className="icon-btn w-7 h-7" type="button" aria-label="Đóng" onClick={closeMenu}>
@@ -444,7 +464,7 @@ export default function Automations() {
               {isNode ? (
                 <>
                   <div className="flex gap-2.5 items-center">
-                    <span className="wn-ic">
+                    <span className={IC.base}>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={sel.d} />
                       </svg>
@@ -492,19 +512,19 @@ export default function Automations() {
                       {sel.hasData ? (
                         <div className="border-t border-t-line pt-3">
                           <h4 className="mt-0 mb-1.5 mx-0">Dữ liệu từ các bước trước</h4>
-                          <div className="tree">
-                            <div>▸ <b>Theo lịch</b> <small>thời điểm chạy</small></div>
-                            <div>▾ <b>Tìm dòng · Phiếu quá hạn</b> <small>3 dòng</small></div>
-                            <div>▾ <b>Lặp</b> › Mục hiện tại</div>
-                            <div className="k"><span className="pill">Mã</span> <span className="pill">Nội dung</span> <span className="pill">Mức độ</span></div>
-                            <div className="k"><span className="pill">Số ngày quá hạn</span> <span className="pill">Đã nhắc lúc</span></div>
-                            <div className="k">▾ Phụ trách</div>
-                            <div className="k2">
-                              <span className="pill">Tên</span>
+                          <div className="text-[12.5px] leading-[1.9]">
+                            <div>▸ <b className="font-semibold">Theo lịch</b> <small>thời điểm chạy</small></div>
+                            <div>▾ <b className="font-semibold">Tìm dòng · Phiếu quá hạn</b> <small>3 dòng</small></div>
+                            <div>▾ <b className="font-semibold">Lặp</b> › Mục hiện tại</div>
+                            <div className="pl-4"><span className={PILL}>Mã</span> <span className={PILL}>Nội dung</span> <span className={PILL}>Mức độ</span></div>
+                            <div className="pl-4"><span className={PILL}>Số ngày quá hạn</span> <span className={PILL}>Đã nhắc lúc</span></div>
+                            <div className="pl-4">▾ Phụ trách</div>
+                            <div className="pl-8">
+                              <span className={PILL}>Tên</span>
                               {" "}
-                              <span className="pill">Email</span>
+                              <span className={PILL}>Email</span>
                               {" "}
-                              <span className="pill">Trưởng đơn vị</span>
+                              <span className={PILL}>Trưởng đơn vị</span>
                             </div>
                           </div>
                           <p className="small muted mt-1.5 mb-0 mx-0">Bấm một ô để chèn vào trường đang sửa. Giá trị mẫu lấy từ lần chạy thử gần nhất.</p>

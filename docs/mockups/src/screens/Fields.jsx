@@ -1,6 +1,5 @@
 import { useMergeState, css } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./Fields.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -43,21 +42,45 @@ const NAV = [
   { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
   { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', '#/Tables'), it('forms', 'Biểu mẫu', 'form', '#/FormBuilder'), it('auto', 'Tự động hóa', 'bolt', '#/Automations'), it('page', 'Trang của đơn vị', 'grid', '#/PageBuilder')] }
 ];
-const COLS = [['Tên phòng', 'text', 'c1'], ['Tầng', 'one'], ['Sức chứa', 'num'], ['Thiết bị', 'many'], ['Phụ trách', 'user'], ['Lượt đặt', 'count']]
-  .map(([name, ic, cls]) => ({ name, d: I[ic], cls: cls || '' }));
+// Lưới: dòng, ô. Cột chính có viền phải đậm.
+const ROW = 'grid grid-cols-[48px_180px_90px_84px_170px_150px_84px_44px] text-[13px]';
+const CELL = 'min-h-8.5 px-2 border-b flex items-center gap-1.25 overflow-hidden whitespace-nowrap min-w-0';
+const C = CELL + ' border-b-line border-r border-r-[#f1f2f5]';
+const C1 = CELL + ' border-b-line border-r-2 border-r-line-strong';
+const HD = ' bg-[#f9fafb] text-[#4b5563] font-medium text-[12.5px]';
+// Bộ lớp từng loại ô. h: dòng tiêu đề (1: cột chính, add: nút thêm trường), còn lại là ô dữ liệu.
+const G = {
+  h: C + HD, h1: C1 + HD,
+  hadd: CELL + ' border-r border-primary bg-primary text-white font-medium text-[16px] justify-center cursor-pointer',
+  n: C + ' text-[#9aa1ad] text-[12px]', c1: C1 + ' font-medium text-strong', d: C, num: C + ' justify-end'
+};
+// Nhãn lựa chọn và chấm màu của lựa chọn.
+const SEL = 'inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap';
+const TONE = { fl1: 'bg-[#e8edf8] text-primary', fl2: 'bg-[#e3f4ec] text-[#0f6b4e]', fl3: 'bg-[#fdf1dc] text-[#8a5300]', flr: 'bg-[#fde7e7] text-[#a12a2a]', gray: 'bg-[#eef0f3] text-[#4b5563]' };
+const CHIP = Object.fromEntries(Object.entries(TONE).map(([k, v]) => [k, SEL + ' ' + v]));
+const DOT = 'w-4.5 h-4.5 rounded-md';
+// Ô chọn kiểu trường (DD), mục trong danh sách kiểu trường (LI), mục trong cột trường, hàm của trình soạn công thức (IT).
+const DD = 'flex items-center gap-2 h-9.5 border rounded-[10px] py-0 px-2.5 bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-strong cursor-pointer w-full text-left';
+const LI = 'flex gap-2.25 items-center py-1.5 px-2 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer text-left w-full';
+const IT = 'flex gap-2 items-center py-1 px-2 border-0 rounded-[7px] font-mono text-[12.5px] cursor-pointer text-left w-full';
+const ON = ' bg-[#f2f5fc] text-primary font-semibold';
+// Dòng xem trước kết quả công thức.
+const PR = 'grid grid-cols-[22px_minmax(0,1fr)_110px_96px] gap-2 items-center border-b border-b-[#f1f2f5] last:border-b-0';
+const COLS = [['Tên phòng', 'text', true], ['Tầng', 'one'], ['Sức chứa', 'num'], ['Thiết bị', 'many'], ['Phụ trách', 'user'], ['Lượt đặt', 'count']]
+  .map(([name, ic, main]) => ({ name, d: I[ic], cls: main ? G.h1 : G.h }));
 const ROWS = [
-  { n: 1, name: 'Phòng họp 1A', floor: 'Tầng 1', floorCls: 'kb-sel fl1', seats: 20, eq: ['Máy chiếu'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 14 },
-  { n: 2, name: 'Phòng khách tầng 1', floor: 'Tầng 1', floorCls: 'kb-sel fl1', seats: 6, eq: ['Màn hình'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 9 },
-  { n: 3, name: 'Phòng họp 2B', floor: 'Tầng 2', floorCls: 'kb-sel fl2', seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 21 },
-  { n: 4, name: 'Phòng họp 2C', floor: 'Tầng 2', floorCls: 'kb-sel fl2', seats: 10, eq: ['Máy chiếu'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 6 },
-  { n: 5, name: 'Phòng họp 3A', floor: 'Tầng 3', floorCls: 'kb-sel fl3', seats: 12, eq: ['Họp trực tuyến', 'Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 27 },
-  { n: 6, name: 'Phòng họp 3B', floor: 'Tầng 3', floorCls: 'kb-sel fl3', seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 11 },
-  { n: 7, name: 'Hội trường', floor: 'Tầng 4', floorCls: 'kb-sel', seats: 80, eq: ['Âm thanh', 'Máy chiếu'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 5 }
+  { n: 1, name: 'Phòng họp 1A', floor: 'Tầng 1', floorCls: CHIP.fl1, seats: 20, eq: ['Máy chiếu'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 14 },
+  { n: 2, name: 'Phòng khách tầng 1', floor: 'Tầng 1', floorCls: CHIP.fl1, seats: 6, eq: ['Màn hình'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 9 },
+  { n: 3, name: 'Phòng họp 2B', floor: 'Tầng 2', floorCls: CHIP.fl2, seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 21 },
+  { n: 4, name: 'Phòng họp 2C', floor: 'Tầng 2', floorCls: CHIP.fl2, seats: 10, eq: ['Máy chiếu'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 6 },
+  { n: 5, name: 'Phòng họp 3A', floor: 'Tầng 3', floorCls: CHIP.fl3, seats: 12, eq: ['Họp trực tuyến', 'Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 27 },
+  { n: 6, name: 'Phòng họp 3B', floor: 'Tầng 3', floorCls: CHIP.fl3, seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 11 },
+  { n: 7, name: 'Hội trường', floor: 'Tầng 4', floorCls: CHIP.gray, seats: 80, eq: ['Âm thanh', 'Máy chiếu'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 5 }
 ];
 const PREVIEW = [
   ['Phòng họp 1A', '—', 'Trống'], ['Phòng khách tầng 1', '—', 'Có lịch'], ['Phòng họp 2B', '—', 'Trống'],
   ['Phòng họp 2C', '09/12/2026', 'Bảo trì'], ['Phòng họp 3A', '—', 'Có lịch']
-].map(([name, until, v], i) => ({ n: i + 1, name, until, v, cls: 'kb-sel ' + ({ 'Trống': 'fl2', 'Có lịch': 'fl3', 'Bảo trì': 'flr' })[v] }));
+].map(([name, until, v], i) => ({ n: i + 1, name, until, v, cls: CHIP[({ 'Trống': 'fl2', 'Có lịch': 'fl3', 'Bảo trì': 'flr' })[v]] }));
 const TIPS = {
   basic: 'Nhập trên lưới, biểu mẫu hoặc qua API.',
   calc: 'Hệ thống tự điền, không sửa tay được.'
@@ -74,7 +97,7 @@ const TYPES = [
   T('user', 'Người', 'user'), T('uuid', 'UUID', 'key', 'basic', 'calc'), T('auto', 'Số tự tăng', 'hash', 'basic', 'calc'), T('button', 'Nút', 'btn')
 ];
 const NAMES = { formula: 'Tình trạng', link: 'Lịch đặt phòng', lookup: 'Người đặt', count: 'Lượt đặt tháng này', rollup: 'Số người dự trung bình', one: 'Khu vực', many: 'Thiết bị phụ' };
-const OPTIONS = [['Trống', 'kb-dot fl2'], ['Có lịch', 'kb-dot fl3'], ['Bảo trì', 'kb-dot flr'], ['Ngừng dùng', 'kb-dot kb-sel']].map(([t, cls]) => ({ t, cls }));
+const OPTIONS = [['Trống', 'fl2'], ['Có lịch', 'fl3'], ['Bảo trì', 'flr'], ['Ngừng dùng', 'gray']].map(([t, k]) => ({ t, cls: DOT + ' ' + TONE[k] }));
 const F = (label, ic, typeName) => ({ id: 'f:' + label, label, d: I[ic], kind: 'Trường', head: label,
   desc: 'Trường kiểu ' + typeName + ' trong bảng này. Bấm để chèn vào công thức ở chỗ con trỏ.', syntax: "field('" + label + "')", examples: ["field('" + label + "')"] });
 const FIELDS = [F('Tên phòng', 'text', 'Văn bản'), F('Tầng', 'one', 'Chọn một'), F('Sức chứa', 'num', 'Số'), F('Thiết bị', 'many', 'Chọn nhiều'), F('Phụ trách', 'user', 'Người'), F('Bảo trì đến', 'cal', 'Ngày'), F('Lịch đặt phòng', 'link', 'Liên kết tới bảng'), F('Lượt đặt', 'count', 'Đếm')];
@@ -113,7 +136,7 @@ function useFields() {
   const cur = TYPES.find((t) => t.id === type);
   const kind = cur.kind;
   const doc = ALL.find((x) => x.id === sel);
-  const item = (x) => ({ ...x, cls: 'fx-it' + (x.id === sel ? ' on' : ''), pick: () => setState({ fn: x.id }) });
+  const item = (x) => ({ ...x, cls: IT + (x.id === sel ? ON : ' bg-transparent text-fg hover:bg-bg'), pick: () => setState({ fn: x.id }) });
   return {
     nav: NAV,
     cols: COLS,
@@ -123,9 +146,9 @@ function useFields() {
     fieldName: NAMES[type] || 'Trường mới',
     cur,
     ddOpen: dd && ptab === 'basic',
-    ddCls: 'kb-dd' + (dd ? ' open' : ''),
+    ddCls: DD + (dd ? ' border-primary [box-shadow:0_0_0_3px_rgb(23_70_162_/_.08)]' : ' border-line-strong'),
     toggleDd: () => setState({ dd: !dd }),
-    types: TYPES.map((t) => ({ ...t, on: t.id === type, cls: 'kb-li' + (t.id === type ? ' on' : ''), pick: () => setState({ type: t.id, dd: false }) })),
+    types: TYPES.map((t) => ({ ...t, on: t.id === type, cls: LI + (t.id === type ? ON : ' bg-transparent [font-weight:inherit] text-fg hover:bg-bg'), pick: () => setState({ type: t.id, dd: false }) })),
     isFormula: kind === 'formula', isLink: kind === 'link', isLookup: kind === 'lookup', isRollup: kind === 'rollup', isSelect: kind === 'select', isCount: kind === 'count', isBasic: kind === 'basic',
     options: OPTIONS,
     showAdv: adv && kind === 'formula' && ptab === 'basic' && !dd,
@@ -171,8 +194,8 @@ export default function Fields() {
               <span className="muted">· Lọc 3 · Gom nhóm 1 · Ẩn 3 trường</span>
             </div>
             <div role="grid" aria-label="Danh mục phòng họp">
-              <div className="kb-row h" role="row">
-                <span className="n">#</span>
+              <div className={ROW} role="row">
+                <span className={G.h}>#</span>
                 {" "}
                 {(cols || []).map((c, i_c) => (
                   <span key={i_c} className={c.cls}>
@@ -183,26 +206,26 @@ export default function Fields() {
                   </span>
                 ))}
                 {" "}
-                <span className="add on" title="Thêm trường">+</span>
+                <span className={G.hadd} title="Thêm trường">+</span>
               </div>
               {(rows || []).map((r, i_r) => (
-                <div key={i_r} className="kb-row" role="row">
-                  <span className="n">{r.n}</span>
-                  <span className="c1">{r.name}</span>
-                  <span><span className={r.floorCls}>{r.floor}</span></span>
-                  <span className="num">{r.seats}</span>
-                  <span>
+                <div key={i_r} className={ROW} role="row">
+                  <span className={G.n}>{r.n}</span>
+                  <span className={G.c1}>{r.name}</span>
+                  <span className={G.d}><span className={r.floorCls}>{r.floor}</span></span>
+                  <span className={G.num}>{r.seats}</span>
+                  <span className={G.d}>
                     {(r.eq || []).map((q, i_q) => (
-                      <span key={i_q} className="kb-sel">{q}</span>
+                      <span key={i_q} className={CHIP.gray}>{q}</span>
                     ))}
                   </span>
-                  <span><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ini}</span>{r.owner}</span>
-                  <span className="num">{r.bookings}</span>
-                  <span />
+                  <span className={G.d}><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ini}</span>{r.owner}</span>
+                  <span className={G.num}>{r.bookings}</span>
+                  <span className={G.d} />
                 </div>
               ))}
             </div>
-            <div className="kb-pop" role="dialog" aria-label="Tạo trường">
+            <div className="absolute right-2.5 top-22 w-90 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.16)] pt-3 pb-3.5 px-3.5 flex flex-col gap-2.5 text-[13px] before:content-[''] before:absolute before:-top-1.75 before:left-18 before:w-3 before:h-3 before:bg-white before:border-l before:border-t before:border-line-strong before:rotate-45" role="dialog" aria-label="Tạo trường">
               <div className="tabs -mt-1 mb-0 -mx-0.5">
                 {(ptabs || []).map((t, i_t) => (
                   <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
@@ -383,9 +406,9 @@ export default function Fields() {
             {showAdv ? (
               <div className="absolute right-95.5 top-37.5 w-175 z-[7] border border-line-strong rounded-[14px] bg-white [box-shadow:0_16px_40px_rgb(16_24_40_/_.18)] overflow-hidden" role="dialog" aria-label="Trình soạn công thức">
                 <div className="font-mono text-[12.5px] leading-[1.7] py-3 px-3.5 whitespace-pre overflow-auto text-fg border-b border-b-line bg-[#fbfbfc]" role="textbox" aria-label="Công thức" aria-multiline="true" aria-invalid={fxErr} onClick={typeErr}>
-                  <span className="fn">{"if"}</span>
+                  <span className="text-primary font-semibold">{"if"}</span>
                   {"("}
-                  <span className="fn">{"field"}</span>
+                  <span className="text-primary font-semibold">{"field"}</span>
                   {"("}
                   {fxErr ? (
                     <span className="text-[#0f7b5f] [text-decoration:underline_wavy_#c0362c] [text-underline-offset:3px] bg-[#fde7e7] rounded-[3px]">{"'Bảo tri đến'"}</span>
@@ -394,53 +417,53 @@ export default function Fields() {
                     <span className="text-[#0f7b5f]">{"'Bảo trì đến'"}</span>
                   ) : null}
                   {") "}
-                  <span className="op">{">="}</span>
+                  <span className="text-muted">{">="}</span>
                   {" "}
-                  <span className="fn">{"today"}</span>
+                  <span className="text-primary font-semibold">{"today"}</span>
                   {"(), "}
                   <span className="text-[#9a5b00]">{"'Bảo trì'"}</span>
                   {",\n   "}
-                  <span className="fn">{"if"}</span>
+                  <span className="text-primary font-semibold">{"if"}</span>
                   {"("}
-                  <span className="fn">{"count"}</span>
+                  <span className="text-primary font-semibold">{"count"}</span>
                   {"("}
-                  <span className="fn">{"filter"}</span>
+                  <span className="text-primary font-semibold">{"filter"}</span>
                   {"("}
-                  <span className="fn">{"lookup"}</span>
+                  <span className="text-primary font-semibold">{"lookup"}</span>
                   {"("}
                   <span className="text-[#0f7b5f]">{"'Lịch đặt phòng'"}</span>
                   {", "}
                   <span className="text-[#0f7b5f]">{"'Bắt đầu'"}</span>
                   {"),\n         "}
-                  <span className="fn">{"and"}</span>
+                  <span className="text-primary font-semibold">{"and"}</span>
                   {"("}
-                  <span className="fn">{"lookup"}</span>
+                  <span className="text-primary font-semibold">{"lookup"}</span>
                   {"("}
                   <span className="text-[#0f7b5f]">{"'Lịch đặt phòng'"}</span>
                   {", "}
                   <span className="text-[#0f7b5f]">{"'Bắt đầu'"}</span>
                   {") "}
-                  <span className="op">{"<"}</span>
+                  <span className="text-muted">{"<"}</span>
                   {" "}
-                  <span className="fn">{"today"}</span>
+                  <span className="text-primary font-semibold">{"today"}</span>
                   {"() "}
-                  <span className="op">{"+"}</span>
+                  <span className="text-muted">{"+"}</span>
                   {" "}
-                  <span className="fn">{"date_interval"}</span>
+                  <span className="text-primary font-semibold">{"date_interval"}</span>
                   {"("}
                   <span className="text-[#9a5b00]">{"'1 day'"}</span>
                   {"),\n             "}
-                  <span className="fn">{"lookup"}</span>
+                  <span className="text-primary font-semibold">{"lookup"}</span>
                   {"("}
                   <span className="text-[#0f7b5f]">{"'Lịch đặt phòng'"}</span>
                   {", "}
                   <span className="text-[#0f7b5f]">{"'Kết thúc'"}</span>
                   {") "}
-                  <span className="op">{">"}</span>
+                  <span className="text-muted">{">"}</span>
                   {" "}
-                  <span className="fn">{"now"}</span>
+                  <span className="text-primary font-semibold">{"now"}</span>
                   {"()))) "}
-                  <span className="op">{">"}</span>
+                  <span className="text-muted">{">"}</span>
                   {" 0,\n      "}
                   <span className="text-[#9a5b00]">{"'Có lịch'"}</span>
                   {", "}
@@ -459,9 +482,9 @@ export default function Fields() {
                 <div className="border-b border-b-line pt-1.5 pb-2 px-3.5 flex flex-col" aria-label="Xem trước kết quả">
                   {fxOk ? (
                     <>
-                      <div className="fx-pr h"><span>#</span><span>Tên phòng</span><span>Bảo trì đến</span><span>Tình trạng</span></div>
+                      <div className={PR + ' min-h-5.5 text-[11.5px] font-semibold text-[#8a909b]'}><span>#</span><span>Tên phòng</span><span>Bảo trì đến</span><span>Tình trạng</span></div>
                       {(preview || []).map((p, i_p) => (
-                        <div key={i_p} className="fx-pr">
+                        <div key={i_p} className={PR + ' min-h-6 text-[12.5px]'}>
                           <span className="muted">{p.n}</span>
                           <span className="overflow-hidden text-ellipsis whitespace-nowrap">{p.name}</span>
                           <span className="muted">{p.until}</span>
@@ -493,11 +516,11 @@ export default function Fields() {
                     ))}
                     <div className="text-[11.5px] font-semibold text-[#8a909b] pt-2 pb-1 px-2">Hàm <span className="font-normal">· 118 hàm</span></div>
                     {(fxFuncs || []).map((x, i_x) => (
-                      <button key={i_x} className={x.cls} type="button" onClick={x.pick}><b className="fn font-semibold">ƒ</b>{x.label}</button>
+                      <button key={i_x} className={x.cls} type="button" onClick={x.pick}><b className="text-primary font-semibold">ƒ</b>{x.label}</button>
                     ))}
                     <div className="text-[11.5px] font-semibold text-[#8a909b] pt-2 pb-1 px-2">Toán tử</div>
                     {(fxOps || []).map((x, i_x) => (
-                      <button key={i_x} className={x.cls} type="button" onClick={x.pick}><b className="op min-w-4.5">{x.sym}</b>{x.label}</button>
+                      <button key={i_x} className={x.cls} type="button" onClick={x.pick}><b className="text-muted min-w-4.5">{x.sym}</b>{x.label}</button>
                     ))}
                   </div>
                   <div className="py-3.5 px-4 flex flex-col gap-2 text-[13px]">
