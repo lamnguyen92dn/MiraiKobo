@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./GvWorkflow.css";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -72,6 +71,26 @@ const who6 = (w) => ({ av: w.ini, name: w.name, sub: w.sub });
 const ROLE6 = { 'Lãnh đạo': 'ld', 'Chuyên viên': 'cv', 'Giám đốc': 'gd' };
 const WHO = { 'Lãnh đạo': who6(WHO6.ld), 'Chuyên viên': who6(WHO6.cvTam), 'Giám đốc': who6(WHO6.gd) };
 const ST = { 'Nháp': ['#eef0f3', '#4b5563', '#9aa1ad'], 'Chờ duyệt': ['#e8edf8', '#1746a2', '#1746a2'], 'Đang thực hiện': ['#e8edf8', '#1746a2', '#1746a2'], 'Chờ duyệt hoàn thành': ['#fdf1dc', '#8a5300', '#e8a33d'], 'Hoàn thành': ['#e3f4ec', '#0f6b4e', '#2f9e6e'], 'Đã hủy': ['#eef0f3', '#9aa1ad', '#c3c8d0'], 'Dòng mới': ['#f5f6f8', '#4b5563', '#9aa1ad'] };
+// Tiêu đề phần, kèm vạch kẻ kéo dài.
+const SEC = 'flex gap-2.5 items-center mt-1.5';
+const SEC_B = 'text-[15px] text-strong';
+const SEC_LN = 'flex-1 h-px bg-line-strong';
+// Nút trên hộp công cụ của sơ đồ.
+const TOOL = 'h-7 px-2.25 border-0 rounded-[7px] bg-transparent [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] text-[#4b5563] cursor-pointer inline-flex gap-1.25 items-center hover:bg-bg hover:text-strong';
+// Ô trạng thái trên sơ đồ; trạng thái kết thúc có viền đôi.
+const NODE = 'absolute h-15.5 whitespace-nowrap border-[1.5px] border-[#d7dce4] rounded-xl bg-white flex flex-col justify-center pr-3 pl-5.5 cursor-grab z-[2]';
+// Nhãn mũi tên: viền đứt là biểu mẫu, hộp thoại; mờ đi khi vai trò đang xem không bấm được.
+const LB = 'absolute -translate-1/2 h-5.5 px-2.25 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-[11.5px] font-medium cursor-pointer whitespace-nowrap inline-flex gap-1 items-center z-[4]';
+// Danh sách khóa–giá trị: mỗi dòng hai cột, kẻ vạch giữa các dòng.
+const KV = 'flex flex-col text-[12.5px] [&>div]:grid [&>div]:grid-cols-[92px_minmax(0,1fr)] [&>div]:gap-2 [&>div]:py-1.75 [&>div+div]:border-t [&>div+div]:border-t-[#f0f1f4] [&_dt]:text-muted [&_dd]:m-0 [&_dd]:text-strong [&_dd]:leading-[1.45]';
+const TYPE = 'flex flex-col gap-px py-2 px-2.5 border-0 rounded-[10px] [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer';
+// Thẻ một cấp trong tuyến duyệt: người nộp (sub), cấp duyệt, nút thêm cấp (add).
+const LVC = 'flex-none border border-line-strong rounded-xl py-2.5 px-3 flex flex-col gap-1 text-[12px]';
+const LVC_K = 'text-[11px] font-semibold tracking-[.04em] uppercase text-muted';
+const LVC_B = 'text-[13px] text-strong';
+// Thẻ hàng chờ duyệt; zero là hàng chờ không có hồ sơ.
+const Q = 'border rounded-[14px] py-3 px-3.5 flex flex-col gap-0.5 [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left';
+const Q_SMALL = 'text-[12.5px] text-[#4b5563] font-medium';
 const NODES = [
   { name: 'Nháp', x: 10, y: 40, sub: '0 việc · chờ gửi lại', w: 160 },
   { name: 'Chờ duyệt', x: 296, y: 40, sub: '1 việc · đề xuất', w: 160 },
@@ -189,9 +208,9 @@ function useGvWorkflow() {
   setState({ stars: 0, mode: '', reason: '', err: '', done: '', ...extra });
   }
   const s = viewState;
-  const nodes = NODES.map((n) => ({ ...n, dot: ST[n.name][2], cls: 'gw-node' + (n.end ? ' end' : '') }));
+  const nodes = NODES.map((n) => ({ ...n, dot: ST[n.name][2], cls: NODE + (n.end ? ' [box-shadow:0_0_0_3px_#fff,0_0_0_4.5px_#d7dce4]' : ' [box-shadow:0_2px_6px_rgb(16_24_40_/_.06)]') }));
   const can = CAN[s.role] || [];
-  const edges = EDGES.map((e) => ({ ...e, cls: 'gw-lb' + (e.kind === 'form' ? ' form' : '') + (can.indexOf(e.id) < 0 ? ' off' : '') + (s.edge === e.id ? ' on' : ''), pick: () => setState({ edge: e.id, type: e.type || viewState.type }) }));
+  const edges = EDGES.map((e) => ({ ...e, cls: LB + (e.kind === 'form' ? ' border-dashed' : '') + (s.edge === e.id ? ' bg-primary border-primary text-white' : ' bg-white border-[#d7dce4] text-fg hover:border-primary hover:text-primary' + (can.indexOf(e.id) < 0 ? ' opacity-35' : '')), pick: () => setState({ edge: e.id, type: e.type || viewState.type }) }));
   const e = EDGES.find((x) => x.id === s.edge) || EDGES[0];
   const selE = {
     ...e,
@@ -200,12 +219,13 @@ function useGvWorkflow() {
     routeBtn: e.type ? 'Sửa tuyến duyệt' : 'Không có tuyến duyệt',
     goRoute: () => { if (e.type) setState({ type: e.type }); }
   };
-  const types = TYPES.map((t) => ({ name: t.name, sub: t.form + ' · ' + t.levels.length + ' cấp', cls: 'gw-type' + (s.type === t.id ? ' on' : ''), pick: () => setState({ type: t.id }) }));
+  const types = TYPES.map((t) => ({ name: t.name, sub: t.form + ' · ' + t.levels.length + ' cấp', cls: TYPE + (s.type === t.id ? ' bg-[#f2f5fc]' : ' bg-transparent hover:bg-bg'),
+    bcls: 'text-[13px] font-semibold flex gap-1.5 items-center ' + (s.type === t.id ? 'text-primary' : 'text-strong'), pick: () => setState({ type: t.id }) }));
   const t = TYPES.find((x) => x.id === s.type) || TYPES[0];
   const ty = { ...t, routeNote: t.routeNote || '', hasNote: !!t.routeNote, nLv: t.levels.length + ' cấp', rules: t.rules.map((r) => ({ t: r.t, s: r.s })) };
   const queues = QUEUES.map((q) => {
     const n = q.n - (s.done && s.q === q.id ? 1 : 0);
-    return { name: q.name, n: String(n), sub: q.sub, cls: 'gw-q' + (q.n === 0 ? ' zero' : '') + (s.q === q.id ? ' on' : ''), pick: () => { if (q.n > 0) reset({ q: q.id }); } };
+    return { name: q.name, n: String(n), sub: q.sub, cls: Q + ' min-h-21' + (s.q === q.id ? ' border-primary [box-shadow:0_0_0_3px_#e8edf8]' : ' border-line-strong hover:border-[#b9c6e4]') + (q.n === 0 ? ' opacity-50 bg-[#fafbfc] cursor-default' : ' bg-white cursor-pointer'), pick: () => { if (q.n > 0) reset({ q: q.id }); } };
   });
   const list = ITEMS[s.q] || [];
   const items = list.map((it, i) => {
@@ -213,7 +233,7 @@ function useGvWorkflow() {
     let state = it.state, chip = 'chip chip-warn';
     if (open && s.done === 'ok') { state = 'Đã duyệt'; chip = 'chip chip-ok'; }
     if (open && s.done === 'ret') { state = 'Đã trả lại'; chip = 'chip chip-plain'; }
-    return { ...it, open, cls: 'gw-it' + (open ? ' open' : ''), chip, state, kv: (it.kv || []).map((k) => ({ k: k.k, v: k.v, editable: !!k.editable })), hasFile: !!it.file, file: it.file || '' };
+    return { ...it, open, cls: 'grid grid-cols-[86px_minmax(0,1fr)_170px_120px] gap-3 items-center py-2.75 px-4 border-t border-t-line first:border-t-0 text-[13px]' + (open ? ' bg-[#f7f9fd]' : ''), chip, state, kv: (it.kv || []).map((k) => ({ k: k.k, v: k.v, editable: !!k.editable })), hasFile: !!it.file, file: it.file || '' };
   });
   const needStars = s.q === 'hoanthanh' && !s.done && s.mode !== 'ret';
   const isRet = s.mode === 'ret' && !s.done;
@@ -225,7 +245,7 @@ function useGvWorkflow() {
     types, ty,
     queues, items,
     needStars,
-    stars: [1, 2, 3, 4, 5].map((n) => ({ cls: n <= s.stars ? 'on' : '', label: n + ' sao', pick: () => setState({ stars: n, err: '' }) })),
+    stars: [1, 2, 3, 4, 5].map((n) => ({ cls: 'w-7.5 h-7.5 border-0 rounded-lg bg-transparent text-[20px] leading-none cursor-pointer hover:bg-bg ' + (n <= s.stars ? 'text-[#e8a33d]' : 'text-[#d0d4db]'), label: n + ' sao', pick: () => setState({ stars: n, err: '' }) })),
     starText: s.stars ? 'Bạn chấm ' + s.stars + ' sao · người báo tự chấm 4 sao' : 'Chưa chấm · người báo tự chấm 4 sao',
     isRet, notRet: !isRet,
     showBtns: !s.done,
@@ -277,8 +297,8 @@ export default function GvWorkflow() {
           </header>
           <div className="grid grid-cols-[minmax(0,1fr)_336px] gap-3.5 items-start">
             <div>
-              <div className="gw-cv" aria-label="Sơ đồ trạng thái công việc">
-                <svg className="ar" width="766" height="480" viewBox="0 0 766 480" aria-hidden="true">
+              <div className="relative h-120 border border-line-strong rounded-[14px] bg-[#fafbfc] bg-[radial-gradient(#d5dae2_1px,transparent_1px)] bg-size-[18px_18px] overflow-hidden" aria-label="Sơ đồ trạng thái công việc">
+                <svg className="absolute inset-0 pointer-events-none" width="766" height="480" viewBox="0 0 766 480" aria-hidden="true">
                   <defs>
                     <marker id="gwa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                       <path d="M0,0 L10,5 L0,10 z" fill="#8f97a3" />
@@ -296,10 +316,10 @@ export default function GvWorkflow() {
                     <path d="M424,200 C424,150 500,150 500,192 C500,206 482,210 460,210" />
                   </g>
                 </svg>
-                <div className="gw-tools">
-                  <button type="button">+ Trạng thái</button>
-                  <button type="button">+ Mũi tên</button>
-                  <button type="button">100%</button>
+                <div className="absolute top-2.5 right-2.5 flex gap-1 bg-white border border-line-strong rounded-[10px] p-0.75 [box-shadow:0_2px_8px_rgb(16_24_40_/_.06)] z-[3]">
+                  <button className={TOOL} type="button">+ Trạng thái</button>
+                  <button className={TOOL} type="button">+ Mũi tên</button>
+                  <button className={TOOL} type="button">100%</button>
                 </div>
                 <div className="absolute left-2.5 top-54 w-35 h-7.5 border-[1.5px] border-dashed border-[#9aa1ad] rounded-full bg-white flex items-center justify-center gap-1.5 text-[12px] text-[#4b5563] z-[2]">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -309,11 +329,11 @@ export default function GvWorkflow() {
                 </div>
                 {(nodes || []).map((n, i_n) => (
                   <div key={i_n} className={n.cls} title="Kéo để di chuyển" style={{ left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px` }}>
-                    <i style={{ background: `${n.dot}` }} />
-                    <span className="grip">⋮⋮</span>
-                    <b>{n.name}</b>
-                    <small>{n.sub}</small>
-                    <span className="port" />
+                    <i className="absolute left-2.25 top-1/2 w-2 h-2 -mt-1 rounded-full" style={{ background: `${n.dot}` }} />
+                    <span className="absolute right-2 top-2 text-[#c3c8d0] text-[11px] tracking-[-1px] leading-none">⋮⋮</span>
+                    <b className="text-[13px] font-semibold text-strong leading-[1.25]">{n.name}</b>
+                    <small className="text-[11.5px] text-muted overflow-hidden text-ellipsis">{n.sub}</small>
+                    <span className="absolute -right-1.25 top-1/2 -mt-1 w-2 h-2 rounded-full bg-white border-[1.5px] border-[#9aa1ad]" />
                   </div>
                 ))}
                 {(edges || []).map((e, i_e) => (
@@ -335,7 +355,7 @@ export default function GvWorkflow() {
                 <span className="chip chip-warn">Nháp chưa có đường Hủy</span>
               </div>
             </div>
-            <div className="gw-panel">
+            <div className="border border-line-strong rounded-[14px] bg-white [box-shadow:0_10px_28px_rgb(16_24_40_/_.08)] p-3.5 flex flex-col gap-2.5">
               <div className="flex gap-1.5 items-center flex-wrap text-[12px]">
                 {selE.off ? (
                   <span className="chip chip-plain text-[11px] mr-1">{selE.offText}</span>
@@ -344,8 +364,8 @@ export default function GvWorkflow() {
                 <span className="muted">→</span>
                 <span className="inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap" style={{ background: `${selE.toBg}`, color: `${selE.toFg}` }}>{selE.to}</span>
               </div>
-              <h3>{selE.title}</h3>
-              <dl className="gw-kv">
+              <h3 className="m-0 text-[15px] font-semibold text-strong">{selE.title}</h3>
+              <dl className={KV}>
                 <div><dt>Ai bấm</dt><dd>{selE.who}</dd></div>
                 <div><dt>Qua</dt><dd>{selE.via}</dd></div>
                 <div><dt>Quy tắc</dt><dd>{selE.rule}</dd></div>
@@ -359,15 +379,15 @@ export default function GvWorkflow() {
               </div>
             </div>
           </div>
-          <div className="gw-sec" id="gw-route">
-            <b>Loại hồ sơ và tuyến duyệt</b>
-            <span className="ln" />
+          <div className={SEC} id="gw-route">
+            <b className={SEC_B}>Loại hồ sơ và tuyến duyệt</b>
+            <span className={SEC_LN} />
             <span className="small muted">Kết quả áp vào bảng bằng luồng sau khi hồ sơ được duyệt xong</span>
           </div>
-          <div className="gw-route">
+          <div className="grid grid-cols-[250px_minmax(0,1fr)] gap-3.5 items-start">
             <div className="border border-line rounded-[14px] bg-white p-1.5 flex flex-col gap-0.5">
               {(types || []).map((t, i_t) => (
-                <button key={i_t} className={t.cls} type="button" onClick={t.pick}><b>{t.name}</b><small>{t.sub}</small></button>
+                <button key={i_t} className={t.cls} type="button" onClick={t.pick}><b className={t.bcls}>{t.name}</b><small className="text-[11.5px] text-muted">{t.sub}</small></button>
               ))}
             </div>
             <div className="border border-line rounded-[14px] bg-white p-4 flex flex-col gap-3.5">
@@ -382,7 +402,7 @@ export default function GvWorkflow() {
               <div>
                 <p className="text-[12px] font-semibold tracking-[.04em] uppercase text-muted mt-0 mb-1.5 mx-0">Tuyến duyệt · {ty.nLv}</p>
                 <div className="flex gap-0 items-stretch flex-nowrap overflow-x-auto">
-                  <div className="gw-lvc sub"><span className="k">Người nộp</span><b>{ty.submitter}</b><span>{ty.submitNote}</span></div>
+                  <div className={LVC + ' w-47.5 bg-[#f9fafb] border-dashed text-[#4b5563]'}><span className={LVC_K}>Người nộp</span><b className={LVC_B}>{ty.submitter}</b><span>{ty.submitNote}</span></div>
                   {(ty.levels || []).map((l, i_l) => (
                     <Fragment key={i_l}>
                       <div className="w-7 flex-none flex items-center justify-center text-[#9aa1ad]">
@@ -390,9 +410,9 @@ export default function GvWorkflow() {
                           <path d="M5 12h14M13 6l6 6-6 6" />
                         </svg>
                       </div>
-                      <div className="gw-lvc">
-                        <span className="k">{l.k}</span>
-                        <b>{l.who}</b>
+                      <div className={LVC + ' w-47.5 bg-white text-[#4b5563]'}>
+                        <span className={LVC_K}>{l.k}</span>
+                        <b className={LVC_B}>{l.who}</b>
                         <span>{l.how}</span>
                         <span>{l.edit}</span>
                         <span>Trả lại: bắt buộc lý do · Hạn xử lý {l.sla}</span>
@@ -400,7 +420,7 @@ export default function GvWorkflow() {
                     </Fragment>
                   ))}
                   <div className="w-7 flex-none flex items-center justify-center text-[#9aa1ad]" />
-                  <div className="gw-lvc add">+ Thêm cấp</div>
+                  <div className={LVC + ' w-25 bg-white border-dashed items-center justify-center text-primary cursor-pointer font-medium'}>+ Thêm cấp</div>
                 </div>
                 {ty.hasNote ? (
                   <div className="small muted mt-1.5">{ty.routeNote}</div>
@@ -426,7 +446,7 @@ export default function GvWorkflow() {
                   <p className="text-[12px] font-semibold tracking-[.04em] uppercase text-muted mt-0 mb-1.5 mx-0">Sau khi duyệt xong</p>
                   <div className="border border-line rounded-[10px] overflow-hidden">
                     {(ty.after || []).map((a, i_a) => (
-                      <div key={i_a} className="gw-mapr"><span className="t">{a.f}</span><span className="muted">←</span><span className="v">{a.v}</span></div>
+                      <div key={i_a} className="grid grid-cols-[minmax(0,1fr)_20px_minmax(0,1.1fr)] gap-2 items-center py-1.75 px-2.5 border-t border-t-line first:border-t-0 text-[12.5px]"><span className="text-strong font-medium">{a.f}</span><span className="muted">←</span><span className="text-[#4b5563]">{a.v}</span></div>
                     ))}
                   </div>
                   <div className="small muted mt-1.5">{ty.afterNote}</div>
@@ -434,15 +454,15 @@ export default function GvWorkflow() {
               </div>
             </div>
           </div>
-          <div className="gw-sec"><b>Hồ sơ chờ duyệt</b><span className="ln" /></div>
+          <div className={SEC}><b className={SEC_B}>Hồ sơ chờ duyệt</b><span className={SEC_LN} /></div>
           {noQueue ? (
-            <div className="gw-q zero min-h-0"><small>Không có hồ sơ chờ bạn duyệt.</small></div>
+            <div className="border border-line-strong rounded-[14px] py-3 px-3.5 flex flex-col gap-0.5 min-h-0 opacity-50 bg-[#fafbfc] cursor-default hover:border-[#b9c6e4]"><small className={Q_SMALL}>Không có hồ sơ chờ bạn duyệt.</small></div>
           ) : null}
           {hasQueue ? (
             <>
               <div className="grid grid-cols-5 gap-2.5">
                 {(queues || []).map((q, i_q) => (
-                  <button key={i_q} className={q.cls} type="button" onClick={q.pick}><small>{q.name}</small><b>{q.n}</b><span>{q.sub}</span></button>
+                  <button key={i_q} className={q.cls} type="button" onClick={q.pick}><small className={Q_SMALL}>{q.name}</small><b className="text-[26px] font-bold text-strong leading-[1.15] tabular-nums">{q.n}</b><span className="text-[11.5px] text-muted truncate">{q.sub}</span></button>
                 ))}
               </div>
               <div className="border border-line rounded-[14px] bg-white overflow-hidden">
@@ -457,7 +477,7 @@ export default function GvWorkflow() {
                     {it.open ? (
                       <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-4 pt-3.5 pb-4 px-4 border-t border-t-line-strong bg-[#fbfcfe]">
                         <div className="flex flex-col gap-2.5">
-                          <dl className="gw-kv">
+                          <dl className={KV}>
                             {(it.kv || []).map((k, i_k) => (
                               <div key={i_k}>
                                 <dt>{k.k}</dt>
@@ -484,7 +504,7 @@ export default function GvWorkflow() {
                           {needStars ? (
                             <div>
                               <div className="small font-semibold text-strong mb-1">Chấm hoàn thành (bắt buộc)</div>
-                              <div className="gw-stars" role="radiogroup" aria-label="Số sao">
+                              <div className="flex gap-0.5" role="radiogroup" aria-label="Số sao">
                                 {(stars || []).map((st, i_st) => (
                                   <button key={i_st} className={st.cls} type="button" onClick={st.pick} aria-label={st.label}>★</button>
                                 ))}
@@ -497,9 +517,9 @@ export default function GvWorkflow() {
                               <label className="small font-semibold text-strong" htmlFor="gw-reason">Lý do trả lại (bắt buộc)</label>
                               {" "}
                               <textarea className="input" id="gw-reason" rows="2" placeholder="Ghi rõ cần bổ sung gì" onInput={setReason} onChange={setReason} />
-                              <div className="gw-qr">
+                              <div className="flex gap-1.5 flex-wrap">
                                 {(quick || []).map((r, i_r) => (
-                                  <button key={i_r} type="button" onClick={r.pick}>{r.t}</button>
+                                  <button key={i_r} className="border border-line-strong rounded-full bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] py-0.75 px-2.5 cursor-pointer text-[#4b5563] hover:border-primary hover:text-primary" type="button" onClick={r.pick}>{r.t}</button>
                                 ))}
                               </div>
                               {hasReason ? (
