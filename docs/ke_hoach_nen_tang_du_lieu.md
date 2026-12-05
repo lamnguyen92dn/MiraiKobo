@@ -16,7 +16,7 @@ Tài liệu tham khảo:
   - hàng 5–6: GIAOVIEC trên MiraiKobo;
   - hàng 7: xưởng dựng gói và kho mở (G9).
   - Xem nhanh bằng ảnh trong `docs/mockups/anh/`, hoặc chạy `npm run dev` trong `docs/mockups` để bấm thử. Mô tả từng màn nằm ở `docs/man_hinh/`.
-- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài, 0012 bản gói chạy song song, 0013 phát hành lõi không gián đoạn, 0014 số liệu dùng gói, 0015 cấu hình mang khoảng phiên bản và dòng có đơn vị sở hữu, 0016 xưởng phát triển tự động).
+- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài, 0012 bản gói chạy song song, 0013 phát hành lõi không gián đoạn, 0014 số liệu dùng gói, 0015 cấu hình mang khoảng phiên bản và dòng có đơn vị sở hữu, 0016 xưởng phát triển tự động, 0017 kiểm thử của người dựng gói).
 - Dữ liệu mẫu chuẩn: `docs/du_lieu_mau.md` (cây đơn vị, người, vai trò, mã máy chủ và máy giả lập, bảng mẫu, đồng hồ chuẩn, đối chiếu GIAOVIEC), tệp nạp được ở `data/mau_chuan/`. Tệp này là một phần của kế hoạch.
 - Phân tích Baserow (develop, a26c5ce, 03/12/2026) và NocoDB (develop, fed0676, 04/12/2026): tóm tắt ở mục 10.
 - Mã nguồn Baserow để chép và đối chiếu: bản a26c5ce, chỉ phần ngoài `premium/` và `enterprise/`, đặt ở thư mục chỉ đọc `third_party/baserow-a26c5ce/`, không nằm trong mã chạy (13.6 bước 3). Mọi chỗ "chép từ Baserow" trong kế hoạch đọc ở đây, không viết theo trí nhớ.
@@ -341,6 +341,8 @@ Mọi bảng cấu hình có thêm `pack_id`, `from_version_id`, `to_version_id`
 | G9 | `pack_reviews` (mở rộng) | người duyệt, vai trò duyệt (kho, chủ dữ liệu, an toàn thông tin), nhận xét theo đối tượng, quyết định, hạn |
 | G9 | `pack_customizations` | lớp tùy biến của đơn vị trên gói đã cài |
 | G9 | `pack_feedback`, `pack_health_daily` | hỏi đáp, báo lỗi, đánh giá; số đơn vị, người dùng, lượt chạy, lỗi, dung lượng theo ngày |
+| G9 | `pack_test_criteria`, `pack_test_scenarios`, `pack_test_runs` | tiêu chí nghiệm thu của gói (mã TC, nội dung, kịch bản gắn kèm); kịch bản thử (người dùng mẫu và đồng hồ bắt đầu, các bước jsonb bám `stable_key`, tiêu chí); từng lần chạy (kết quả từng bước, ảnh màn, thời gian, người chạy hoặc kiểm tự động) (ADR 0017) |
+| G9 | `pack_sample_personas`, `pack_host_mocks` | người dùng mẫu theo vai trò và đơn vị mẫu; máy chủ giả lập của không gian dựng: mã máy chủ đã khai, phản hồi mẫu, yêu cầu đã ghi lại |
 | G9 | `pack_rollouts` (thêm cột) | cách Theo đợt: các đợt (đơn vị, lúc bắt đầu, thời gian theo dõi), ngưỡng tự dừng, đợt hiện tại |
 | G9 | `usage_events`, `pack_usage_daily` | sự kiện dùng thô, giữ 90 ngày; số gộp theo gói, phiên bản, đơn vị, ngày: người dùng khác nhau, lượt mở trang, lượt gửi biểu mẫu, dòng tạo hoặc sửa, lượt chạy luồng, lỗi, thời gian xử lý (ADR 0014) |
 
@@ -665,7 +667,7 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - `NT-G8-02` xem NT-2c-02 và NT-2c-03;
   - `NT-G8-03` xem NT-2c-04 (công cụ thêm tiện ích của trợ lý, kiểm phần hệ thống theo §4.6).
 
-### G9. Xưởng dựng gói và kho mở cho người dùng (XL). Mockup 7a–7h
+### G9. Xưởng dựng gói và kho mở cho người dùng (XL). Mockup 7a–7i
 Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi đưa lên kho, không cần lập trình viên. Đội phát triển chỉ viết **loại** mới bằng mã (ADR 0010). Gói chạy bằng quyền được cấp lúc cài, không bằng quyền người dựng (ADR 0011).
 
 - **Hai tầng dựng:**
@@ -694,7 +696,16 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
     - máy dò phụ thuộc: trường liên kết, dịch vụ, máy chủ đã khai, bí mật, người cụ thể, giá trị riêng của đơn vị;
     - máy đề nghị biến các thứ đó thành **tham số khi cài** (ví dụ "người duyệt cấp 2", "máy chủ kho vật tư");
   - manifest tự sinh, người dựng không viết tay; xem được dạng cây và dạng văn bản;
-  - chạy thử với từng vai trò trên dữ liệu mẫu; khai kịch bản thử (ví dụ "gửi hồ sơ rồi duyệt") để kiểm tự động chạy lại mỗi lần gửi;
+  - chạy thử với từng vai trò trên dữ liệu mẫu;
+  - **kiểm thử của người dựng** (ADR 0017, màn 7i):
+    - **tiêu chí nghiệm thu của gói** (TC-01…), mỗi tiêu chí gắn ít nhất một kịch bản thử; trợ lý đề nghị tiêu chí nháp từ mô tả gói;
+    - **kịch bản thử** ghi bằng thao tác trên khung xem trước, cộng các **điều phải đúng** theo danh sách cố định. Kịch bản là dữ liệu, không phải mã. Mỗi bước bám theo `stable_key` của đối tượng;
+    - **môi trường thử có kiểm soát:**
+      - dữ liệu mẫu đặt lại trước mỗi lần chạy;
+      - người dùng mẫu theo vai trò, trên cây đơn vị mẫu;
+      - đồng hồ giả;
+      - máy chủ giả lập cho mọi máy chủ đã khai mà gói xin. Không gian dựng không bao giờ gọi máy chủ thật;
+    - **bộ chạy kịch bản** là phần của lõi: chạy trên giao diện thật của bản nháp, trong trình duyệt không giao diện, ghi kết quả và ảnh màn từng điều phải đúng. Chạy khi bấm, khi lưu (kịch bản bị ảnh hưởng), khi gửi (tất cả), và trong không gian xem trước của người duyệt;
   - phiên bản: máy so bản mới với bản trước và đề nghị số phiên bản. Thêm trường là bản nhỏ. Xóa trường hoặc đổi kiểu là bản lớn, phải kèm bước chuyển dữ liệu;
   - nhật ký thay đổi bắt buộc khi gửi;
   - trợ lý dựng gói: dựng nháp bảng, biểu mẫu, luồng từ mô tả bằng lời; người dựng xem và sửa (4.6, chỉ tạo nháp).
@@ -713,7 +724,11 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - quyền: mọi truy cập ra ngoài gói đều có trong quyền xin; trường nhạy cảm đã đánh dấu;
   - chi phí: công thức không lồng quá sâu, luồng trong giới hạn G6, truy vấn có chỉ mục; ước tính số dòng và lượt chạy;
   - phụ thuộc: gói `requires` có trong kho, đúng phiên bản; tên không trùng;
-  - chạy lại các kịch bản thử trên dữ liệu mẫu.
+  - kịch bản thử và tiêu chí (ADR 0017):
+    - chạy lại mọi kịch bản trên dữ liệu mẫu;
+    - mọi tiêu chí có kịch bản đạt;
+    - kịch bản của bản trước vẫn đạt ở bản mới, trừ kịch bản nhật ký thay đổi ghi là đã thay;
+    - bản lớn chạy kịch bản trên cả hai bản, có cầu nối.
 - **Duyệt kho:**
   - hàng chờ cho nhóm duyệt kho (quản trị hệ thống và người được giao);
   - thêm người duyệt theo nội dung gói: chủ dữ liệu khi gói đọc bảng lõi hay bảng nhạy cảm, an toàn thông tin khi gói gọi máy chủ ngoài;
@@ -734,7 +749,7 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - kiểm tự động chạy cầu nối dữ liệu của bản lớn theo cả hai chiều trên dữ liệu mẫu;
   - **số liệu dùng** (ADR 0014): người dùng, lượt dùng, lỗi theo gói, phiên bản, đơn vị; so bản mới với bản cũ trong lúc triển khai; đơn vị được giao mà 30 ngày không ai dùng;
   - mọi lần gửi, duyệt, cài, cấp quyền, tạm dừng, đổi bản đều ghi nhật ký lõi;
-  - hỗ trợ người dựng: mẫu khởi đầu, hướng dẫn ngay trong xưởng, kênh hỏi đáp của người dựng.
+  - hỗ trợ người dựng: hướng dẫn ngay trong xưởng, kênh hỏi đáp của người dựng, và **6 mẫu khởi đầu chính thức**, mỗi mẫu có sẵn tiêu chí và kịch bản làm ví dụ: Đăng ký theo ngày, Duyệt đề nghị một cấp, Danh mục và mượn trả, Lịch trực, Khảo sát nhanh, Theo dõi việc nhỏ (ADR 0017).
 - **Màn:**
   - 7a Gói của tôi: các gói người dựng đang làm, tầng, phiên bản, đơn vị dùng, lỗi, phản hồi; nút Tạo gói;
   - 7b Xưởng dựng gói: cây đối tượng của gói, phụ thuộc, quyền xin, dữ liệu mẫu, chạy thử với vai trò, phiên bản;
@@ -743,7 +758,8 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - 7e Duyệt gói: hàng chờ và màn duyệt;
   - 7f Trang gói trong kho và hộp cài có cấp quyền (bổ sung cho 2b, 2d);
   - 7g Sức khỏe gói: cho chủ gói và cho quản trị hệ thống, có Tạm dừng gói và phân bố phiên bản;
-  - 7h Triển khai phiên bản: các đợt, đơn vị theo bản, so bản mới với bản cũ, ngưỡng tự dừng, tạm dừng và hạ bản.
+  - 7h Triển khai phiên bản: các đợt, đơn vị theo bản, so bản mới với bản cũ, ngưỡng tự dừng, tạm dừng và hạ bản;
+  - 7i Kịch bản thử và tiêu chí: tiêu chí nghiệm thu của gói, kịch bản thử có điều phải đúng, chế độ ghi, môi trường thử (dữ liệu mẫu, người dùng mẫu, đồng hồ giả, máy chủ giả lập), kết quả từng lần chạy.
 - **Nghiệm thu:**
   - `NT-G9-01` Phạm Thu Hà (chuyên viên Phòng Tổng hợp) đóng gói "Đăng ký suất ăn" từ bảng, biểu mẫu, luồng mà phòng đang dùng, không cần lập trình viên. Gói chạy trong đơn vị, mời Phòng Kỹ thuật dùng thử (0.9.2), rồi gửi bản 1.0.0 lên tầng Toàn công ty. Gói được duyệt; quản trị cài, cấp quyền rồi giao cho đơn vị khác;
   - `NT-G9-02` gói xin gọi máy chủ chưa khai thì bị kiểm tự động chặn;
@@ -755,6 +771,11 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - `NT-G9-08` chủ gói Nghỉ phép thấy Tổ Lễ tân (3 người) và Tổ Văn thư – Lưu trữ (4 người) hiện "< 5", Ban Giám đốc hiện 5; Nguyễn Văn An (quản trị đơn vị Phòng Tổng hợp) thấy số gộp của Phòng Tổng hợp và hai tổ, hai tổ cũng hiện "< 5"; quản trị hệ thống thấy 3 và 4;
   - `NT-G9-09` Phòng Tổng hợp đổi nhãn một trường và ẩn một trường của gói Đặt phòng họp (lớp tùy biến); bản cập nhật kế tiếp đổi nhãn đúng trường đó thì chỗ đụng nhau hiện cho quản trị đơn vị chọn, đơn vị khác nâng bản không bị chặn;
   - `NT-G9-10` gói chuyển sang "ngừng phát triển": kho không cho cài mới; đơn vị đang dùng nhận thông báo kèm hạn chuyển; chủ gói chuyển được gói cho đơn vị khác.
+
+  - `NT-G9-11` Kịch bản "Tổng hợp gửi bếp lúc 09:30" của gói Đăng ký suất ăn chạy với đồng hồ giả và máy giả lập `zalo_gateway`: không tin nào gửi ra ngoài; điều phải đúng "không chứa tên người" trượt khi luồng đưa tên người vào tin;
+  - `NT-G9-12` một tiêu chí của gói không còn kịch bản đạt thì phiếu kiểm báo lỗi và không gửi lên kho được;
+  - `NT-G9-13` dời phần tử, đổi nhãn khung trên trang mà kịch bản vẫn đạt; xóa trường mà kịch bản dùng thì bước báo "Không tìm thấy <tên trường>";
+  - `NT-G9-14` chạy một kịch bản hai lần liền nhau cho cùng kết quả.
 
 ### Phụ thuộc
 Đồ thị này là `lo_trinh/do_thi.json`; điều phối chỉ đọc tệp đó.

@@ -390,6 +390,34 @@ _Tránh_: deadline nâng cấp
 Ghim một đơn vị về bản trước của gói. Trong lúc hai bản còn chạy song song thì không mất dữ liệu.
 _Tránh_: rollback, khôi phục (khôi phục là lấy lại từ ảnh chụp)
 
+**Tiêu chí nghiệm thu của gói**:
+Một điều gói phải làm được, do người dựng ghi bằng lời thường, có mã TC-01, TC-02… Mỗi tiêu chí gắn ít nhất một kịch bản thử; gói chỉ gửi lên kho được khi mọi tiêu chí có kịch bản đạt.
+_Tránh_: yêu cầu (khi nói về gói), test case
+
+**Kịch bản thử**:
+Chuỗi bước người dựng ghi bằng cách thao tác như người dùng thật trên khung xem trước của xưởng, cộng các điều phải đúng. Là dữ liệu, không phải mã; chạy lại được bất cứ lúc nào trên dữ liệu mẫu.
+_Tránh_: test, script
+
+**Điều phải đúng**:
+Một bước kiểm trong kịch bản thử, chọn từ danh sách cố định: thấy chữ, số dòng, giá trị ô, trạng thái hồ sơ, thao tác bị chặn, thông báo đã gửi, máy chủ giả lập nhận yêu cầu, luồng chạy đạt.
+_Tránh_: assert, kỳ vọng (khi nói với người dùng)
+
+**Người dùng mẫu**:
+Người giả theo vai trò trong không gian dựng, ví dụ "Người dùng mẫu 01 · Nhân viên · Phòng mẫu A", dùng để chạy thử và chạy kịch bản. Không bao giờ là người thật.
+_Tránh_: tài khoản thử, user test
+
+**Máy chủ giả lập**:
+Bản giả của một máy chủ đã khai trong không gian dựng hay môi trường thử: ghi lại mọi yêu cầu, trả phản hồi mẫu, không gửi gì ra ngoài.
+_Tránh_: mock (khi nói với người dùng), máy chủ thử
+
+**Đồng hồ giả**:
+Giờ riêng của không gian dựng, mặc định cố định; kịch bản thử đặt được giờ để thử giờ chốt, hạn và lịch chạy.
+_Tránh_: giờ hệ thống (khi nói về không gian dựng)
+
+**Mẫu khởi đầu**:
+Gói mẫu chính thức để người dựng bắt đầu, có sẵn tiêu chí và kịch bản thử làm ví dụ.
+_Tránh_: template (khi nói với người dùng)
+
 **Loại**:
 Một thứ có trong danh sách loại của lõi, như loại trường, loại phần tử, loại dịch vụ. Chỉ đội phát triển thêm loại mới bằng mã; người dựng ghép các loại có sẵn.
 _Tránh_: plugin (plugin là kết nối dữ liệu ngoài kiểu cũ), component

@@ -1022,6 +1022,54 @@
       "bang_chung": null,
       "hoan": null
     },
+    "NT-G9-11": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "Kịch bản \"Tổng hợp gửi bếp lúc 09:30\" của gói Đăng ký suất ăn chạy với đồng hồ giả và máy giả lập `zalo_gateway`: không tin nào gửi ra ngoài; điều phải đúng \"không chứa tên người\" trượt khi luồng đưa tên người vào tin;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G9-12": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "một tiêu chí của gói không còn kịch bản đạt thì phiếu kiểm báo lỗi và không gửi lên kho được;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G9-13": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "dời phần tử, đổi nhãn khung trên trang mà kịch bản vẫn đạt; xóa trường mà kịch bản dùng thì bước báo \"Không tìm thấy <tên trường>\";",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G9-14": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "chạy một kịch bản hai lần liền nhau cho cùng kết quả.",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
     "NT-GV-01": {
       "giai_doan": "GV",
       "giai_doan_lien_quan": [
@@ -7161,6 +7209,66 @@
       ],
       "nguon": "docs/man_hinh/7h_trien_khai_phien_ban.md",
       "noi_dung": "Đặt phòng họp 2.0.0: bước thu gọn không chạy khi còn đơn vị ở 1.2.0.",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-7i-01": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/man_hinh/7i_kich_ban_thu_tieu_chi.md",
+      "noi_dung": "Kịch bản \"Tổng hợp gửi bếp lúc 09:30\" chạy với đồng hồ giả và máy giả lập `zalo_gateway`; không có tin nào gửi ra ngoài; điều phải đúng \"không chứa tên người\" trượt khi luồng đưa tên người vào tin.",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-7i-02": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/man_hinh/7i_kich_ban_thu_tieu_chi.md",
+      "noi_dung": "Gửi lên kho khi TC-05 không còn kịch bản đạt: phiếu kiểm báo lỗi, nút \"Gửi duyệt\" khóa.",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-7i-03": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/man_hinh/7i_kich_ban_thu_tieu_chi.md",
+      "noi_dung": "Đổi bố cục trang \"Suất ăn hôm nay\" (dời phần tử, đổi nhãn khung) mà kịch bản vẫn đạt; xóa trường Món thì bước liên quan báo \"Không tìm thấy Món\".",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-7i-04": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/man_hinh/7i_kich_ban_thu_tieu_chi.md",
+      "noi_dung": "Hai lần chạy liền nhau cho cùng kết quả: dữ liệu mẫu được đặt lại trước mỗi lần chạy.",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-7i-05": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/man_hinh/7i_kich_ban_thu_tieu_chi.md",
+      "noi_dung": "Bản 1.1.0 làm kịch bản \"Phạm vi xem theo vai trò\" của 1.0.0 trượt: phiếu kiểm báo lỗi, trừ khi nhật ký thay đổi ghi kịch bản đó đã được thay.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,

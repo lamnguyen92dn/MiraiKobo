@@ -59,6 +59,7 @@ Cột "Giai đoạn" chép từ dòng "Giai đoạn" của từng tệp: giai đ
 | 7f | Trang gói trong kho và hộp cài có cấp quyền | G9 | [7f_trang_goi_hop_cai.md](7f_trang_goi_hop_cai.md) |
 | 7g | Sức khỏe gói | G9 | [7g_suc_khoe_goi.md](7g_suc_khoe_goi.md) |
 | 7h | Triển khai phiên bản | G9 (G7) | [7h_trien_khai_phien_ban.md](7h_trien_khai_phien_ban.md) |
+| 7i | Kịch bản thử và tiêu chí | G9 | [7i_kich_ban_thu_tieu_chi.md](7i_kich_ban_thu_tieu_chi.md) |
 
 ## Khung một file mô tả
 
