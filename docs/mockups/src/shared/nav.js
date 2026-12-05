@@ -35,6 +35,7 @@ export const NAVI = {
   book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7",
   check: "M5 12l5 5 9-10",
   pulse: "M3 12h4l3-8 4 16 3-8h4",
+  layers: "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
   wrench: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"
 };
 
@@ -63,7 +64,7 @@ export const adminNav = (active, { reviewBadge = "2" } = {}) => {
     { label: "Không gian", items: [n("home", "Trang của tôi", "home", "#/Workspace")] },
     { label: "Ứng dụng", items: [n("leave", "Nghỉ phép", "cal"), n("access", "Quyền truy cập", "key"), n("room", "Đặt phòng họp", "room"), n("req", "Hồ sơ của tôi", "file"), n("gv", "Giao việc", "task", "#/GvInterface")] },
     { label: "Dữ liệu", items: [n("src", "Nguồn dữ liệu", "db", "#/Main"), n("sets", "Bộ dữ liệu", "table", "#/Tables")] },
-    { label: "Quản trị", items: [n("store", "Kho tính năng", "store", "#/FeatureStore"), n("packs", "Quản lý gói", "packs", "#/PackManage"), n("review", "Duyệt gói", "check", "#/StoreReview", reviewBadge), n("health", "Sức khỏe gói", "pulse", "#/PackHealth"), n("gvpack", "Bộ Giao việc", "box", "#/GvPack"), n("gvadmin", "Quản trị Giao việc", "cog", "#/GvAdmin"), n("build", "Trình dựng trang", "grid", "#/PageBuilder"), n("menu", "Cấu hình menu", "list", "#/MenuConfig"), n("acl", "Phân quyền", "shield"), n("log", "Nhật ký", "book")] },
+    { label: "Quản trị", items: [n("store", "Kho tính năng", "store", "#/FeatureStore"), n("packs", "Quản lý gói", "packs", "#/PackManage"), n("review", "Duyệt gói", "check", "#/StoreReview", reviewBadge), n("health", "Sức khỏe gói", "pulse", "#/PackHealth"), n("rollout", "Triển khai phiên bản", "layers", "#/PackRollout"), n("gvpack", "Bộ Giao việc", "box", "#/GvPack"), n("gvadmin", "Quản trị Giao việc", "cog", "#/GvAdmin"), n("build", "Trình dựng trang", "grid", "#/PageBuilder"), n("menu", "Cấu hình menu", "list", "#/MenuConfig"), n("acl", "Phân quyền", "shield"), n("log", "Nhật ký", "book")] },
   ];
 };
 

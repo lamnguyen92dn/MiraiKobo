@@ -11,12 +11,12 @@ Mục tiêu: chuyển MiraiKobo từ "ứng dụng hai thủ tục có trợ lý
 Lõi hiện có vẫn giữ nguyên: trợ lý, quy tắc, phê duyệt, nhật ký, phân quyền.
 
 Tài liệu tham khảo:
-- Mockup: `docs/mockups/`, 41 màn React + Tailwind trong 7 hàng:
+- Mockup: `docs/mockups/`, 42 màn React + Tailwind trong 7 hàng:
   - hàng 1–4: nền tảng;
   - hàng 5–6: GIAOVIEC trên MiraiKobo;
   - hàng 7: xưởng dựng gói và kho mở (G9).
   - Xem nhanh bằng ảnh trong `docs/mockups/anh/`, hoặc chạy `npm run dev` trong `docs/mockups` để bấm thử. Mô tả từng màn nằm ở `docs/man_hinh/`.
-- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài; 0010 và 0011 đang ở dạng đề xuất).
+- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài, 0012 bản gói chạy song song, 0013 phát hành lõi không gián đoạn, 0014 số liệu dùng gói; 0010 và 0011 đang ở dạng đề xuất).
 - Phân tích Baserow (develop, a26c5ce, 03/12/2026) và NocoDB (develop, fed0676, 04/12/2026): tóm tắt ở mục 10.
 
 ## 1. Quyết định đã chốt
@@ -184,6 +184,82 @@ MiraiKobo làm theo đúng cách này:
 - **Dịch vụ gộp:** một loại dịch vụ đọc gộp kết quả của vài dịch vụ đọc cùng cấu trúc (ví dụ "Lịch họp và công tác" gộp lịch họp nội bộ và lịch công tác từ API), để tiện ích chỉ cần một dịch vụ. Mỗi dịch vụ con vẫn kiểm quyền riêng.
 - **Mã máy chủ đã khai** viết chữ thường, nối bằng gạch dưới: `hrm_csdl`, `giaoviec_csdl`, `lich_cong_tac`, `zalo_gateway`, `eoffice_api`, `kho_vat_tu`.
 
+### 4.8. Phiên bản gói chạy song song (ADR 0012)
+Mỗi gói chỉ cài một lần cho cả hệ thống. Dù vậy, các đơn vị có thể ở hai bản khác nhau, cùng chạy trên một bộ dữ liệu. Cập nhật gói không cắt ngang người đang dùng.
+
+- **Ghim theo đơn vị:**
+  - giao gói ghi cả phiên bản; đơn vị con kế thừa bản của đơn vị cha trừ khi đặt riêng;
+  - đơn vị mới được giao nhận bản hiện hành;
+  - ngoại lệ duy nhất là **nhóm dùng thử**: một danh sách người dùng bản mới trước đơn vị của họ.
+- **Lắp cấu hình theo bản:** khi mở trang, lắp menu, chạy luồng hay huy hiệu, máy lấy cấu hình của bản mà đơn vị đang làm việc ghim. Bản đã phát hành không sửa.
+- **Tối đa hai bản:**
+  - bản hiện hành và bản cũ; bản cũ có **hạn chuyển** 30 ngày, hết hạn thì tự nâng ngoài giờ;
+  - bản vá của bản hiện hành thay bản đó tại chỗ;
+  - không phát hành bản lớn kế tiếp khi bản cũ chưa thu gọn xong.
+- **Dữ liệu đổi theo ba bước: mở rộng → song song → thu gọn.** Ví dụ trường Phòng của Đặt phòng họp đổi từ Chọn một sang Liên kết tới bảng Phòng họp:
+
+  ```text
+  Mở rộng    lúc cài 2.0.0          thêm cột liên kết, không xóa cột cũ; chạy nền điền cột mới theo lô
+  Song song  1.2.0 và 2.0.0 cùng chạy  cầu nối giữ hai cột khớp theo cả hai chiều
+  Thu gọn    không còn đơn vị ở 1.2.0  xóa cột cũ: có ảnh chụp, vào thùng rác 72 giờ
+  ```
+
+  - **Cầu nối dữ liệu:**
+    - máy tự sinh cho các trường hợp đổi tên, đổi kiểu, tách trường, gộp trường;
+    - trường hợp khác thì người dựng viết bằng công thức;
+    - kiểm tự động chạy cầu nối theo cả hai chiều trên dữ liệu mẫu (G9).
+  - **Không viết được cầu nối:** bản đó "chuyển một lần". Mọi đơn vị đổi cùng lúc, ngoài giờ, báo trước 7 ngày, bắt buộc qua duyệt kho.
+- **Mỗi sự kiện chỉ một bản xử lý:**
+  - sự kiện trên một dòng do bản của đơn vị sở hữu dòng xử lý, theo phạm vi dòng 4.5; không xác định được đơn vị thì bản hiện hành xử lý;
+  - luồng chạy theo lịch thì chạy riêng cho từng đơn vị, với bản của đơn vị đó.
+- **Người đang thao tác:**
+  - đổi bản chỉ có hiệu lực từ lần mở trang kế tiếp;
+  - biểu mẫu gửi kèm số phiên bản; máy chủ vẫn nhận biểu mẫu của bản trước trong 24 giờ.
+- **Loại bản và cách triển khai.** Máy đề nghị loại bản bằng cách so manifest với bản trước:
+
+  | Loại | Ví dụ | Cầu nối | Duyệt | Triển khai mặc định |
+  |---|---|---|---|---|
+  | Bản vá (1.0.1) | Sửa nhãn, sửa công thức sai, sửa trang | Không | Tự duyệt | Tự động ban đêm (20:00–06:00) |
+  | Bản nhỏ (1.1.0) | Thêm trường, thêm trang, thêm luồng | Không | Tự duyệt nếu không thêm quyền, không thêm máy chủ | Theo đợt |
+  | Bản lớn (2.0.0) | Xóa hoặc đổi kiểu trường, đổi luồng | Bắt buộc | Duyệt kho | Đơn vị chọn ngày trong hạn chuyển |
+
+- **Theo đợt:**
+  - mặc định: nhóm dùng thử và đơn vị chủ gói → khoảng 30% đơn vị → các đơn vị còn lại;
+  - mỗi đợt theo dõi ít nhất 24 giờ rồi tự sang đợt sau;
+  - **ngưỡng tự dừng** do chủ gói đặt, mặc định: tỉ lệ lỗi của bản mới cao hơn bản cũ quá 1 điểm phần trăm, hoặc một lỗi lặp quá 3 lần, hoặc có 3 báo lỗi từ người dùng;
+  - tự dừng thì không chuyển thêm đơn vị nào, và báo chủ gói cùng quản trị hệ thống. Hạ bản do người bấm.
+- **Hạ bản:** ghim đơn vị về bản trước. Trong lúc hai bản còn chạy song song, dữ liệu nhập ở bản mới vẫn còn nhờ cầu nối. Ảnh chụp chỉ dùng khi có sự cố dữ liệu.
+- **Gói cần kiểm theo đơn vị:** đơn vị còn ở Giao việc 1.0 thì không nâng được Hồi tố 1.1 (bản này cần Giao việc 1.1); kho đề nghị nâng kèm cho đơn vị đó.
+- **Lớp tùy biến:** chỗ đụng nhau với bản mới được giải quyết khi chính đơn vị đó nâng, không chặn đơn vị khác.
+- **Vòng đời một bản:**
+
+  ```text
+  Nháp → Chờ duyệt → Đã phát hành → Đang triển khai (đợt 1, 2, 3) → Hiện hành → Cũ (đến hạn chuyển) → Đã thu gọn
+                                         └→ Tự dừng (vượt ngưỡng) → tiếp tục, hoặc hạ các đơn vị đã nâng về bản trước
+  ```
+
+- **Số liệu dùng (ADR 0014):**
+  - sự kiện dùng ghi ở chuỗi kiểm quyền và lớp dịch vụ, theo lô, chạy nền; chỉ ghi đối tượng và thao tác, không ghi nội dung;
+  - gộp theo gói, phiên bản, đơn vị và ngày;
+  - chủ gói thấy số gộp theo đơn vị và theo bản; quản trị đơn vị thấy đơn vị mình;
+  - chỉ quản trị hệ thống được "Xem theo người": phải nhập lý do, có nhật ký;
+  - nhóm dưới 5 người thì hiện "< 5".
+
+### 4.9. Phát hành lõi không gián đoạn (ADR 0013)
+- **Backend:** hai bản chạy sau nginx, thay lần lượt. Bản mới phải báo khỏe ở `/api/system/status` rồi mới nhận lưu lượng. Bản cũ xử lý xong yêu cầu đang chạy (tối đa 30 giây) rồi mới tắt. Kịch bản phát hành nằm trong kho mã.
+- **Migration:**
+  - chạy trước, đổi mã sau; mã bản N phải chạy được với CSDL bản N+1;
+  - đổi tên hay xóa cột lõi làm qua hai lần phát hành;
+  - kiểm thử tự động chạy bộ kiểm thử của bản N trên CSDL của bản N+1.
+- **Worker:** khi nhận lệnh dừng, làm xong việc đang dở trong 60 giây hoặc trả việc lại hàng đợi. Mọi việc phải chạy lại được an toàn.
+- **Frontend:**
+  - tên tệp có mã băm; giữ tệp của bản trước 7 ngày;
+  - ứng dụng hỏi `/api/system/version` mỗi 5 phút; có bản mới thì hiện "Đã có bản mới, tải lại khi tiện", không tự tải lại.
+- **Loại:** có phiên bản cấu hình và bước nâng cấu hình cũ. Không gỡ được loại khi còn gói dùng nó.
+- **Công tắc tính năng:** phần lõi mới bật cho nhóm thử trước.
+- **Môi trường:** phát triển → thử (cấu hình như thật, dữ liệu đã xóa tên) → thật.
+- **Quay lại:** chạy lại image trước. Làm được vì CSDL mới vẫn tương thích với mã cũ.
+
 ## 5. Mô hình dữ liệu (migration 018 trở đi)
 Chỉ liệt kê bảng và cột chính. Chi tiết viết khi làm từng giai đoạn.
 
@@ -192,6 +268,8 @@ Chỉ liệt kê bảng và cột chính. Chi tiết viết khi làm từng giai
 | G0 | `jobs` | loại, tham số, trạng thái, số lần thử, hạn chờ, kết quả |
 | G0 | `files` | kho, khóa, tên, kiểu, kích thước, mã băm, người tải, bộ dữ liệu/dòng |
 | G0 | `notifications`, `notification_prefs` | người nhận, loại, liên kết, đã đọc; kênh và nhịp (ngay, hằng ngày, hằng tuần) |
+| G0 | `feature_flags` | khóa, mô tả, bật cho (mọi người, nhóm thử, đơn vị), người đổi, lúc đổi (ADR 0013) |
+| G0 | `system_releases` | phiên bản lõi, lúc phát hành, migration đã chạy, người phát hành, kết quả, lần quay lại |
 | G1 | `dataset_groups` | nhóm bảng của một đơn vị (ví dụ "Hành chính"): tên, đơn vị, thứ tự. Chỉ để xếp, không mang quyền riêng |
 | G1 | `datasets` | loại, tên, đơn vị sở hữu, nhóm bảng, gói, chế độ lấy dữ liệu, phạm vi dòng, cờ chỉ đọc |
 | G1 | `dataset_fields` | kiểu, tên, thứ tự, cấu hình (lựa chọn, định dạng, công thức), cờ bắt buộc, cờ nhạy cảm, cờ cho trợ lý đọc, quyền theo vai trò |
@@ -216,6 +294,10 @@ Chỉ liệt kê bảng và cột chính. Chi tiết viết khi làm từng giai
 | G7 | `nav_layouts` | phạm vi (tổ chức hoặc đơn vị), cây nhóm và mục, mục ẩn, mục khóa, nhãn và biểu tượng đổi, vai trò thấy từng mục, dịch vụ huy hiệu đổi, thứ tự theo vai trò, mục đã xếp từ hàng chờ, phiên bản, trạng thái nháp / đã xuất bản |
 | G7 | `user_nav_prefs` | người, mục ghim, mục ẩn, nhóm thu gọn, thứ tự riêng, bật "Gần đây" |
 | G7 | `snapshots` | ảnh chụp để khôi phục: cấu hình gói, trang, bảng, kèm dữ liệu các bảng nội bộ liên quan (không gồm dữ liệu nguồn ngoài). Tự chụp trước khi nhập dữ liệu, cập nhật hay gỡ gói; giữ 30 ngày, tối đa 20 ảnh mỗi đối tượng (quá thì xóa ảnh cũ nhất). Muốn giữ lâu hơn thì xuất gói ra tệp |
+| G7 | `pack_assignments` (thêm cột) | phiên bản đang ghim, kế thừa hay đặt riêng, hạn chuyển (mục 4.8) |
+| G7 | `pack_pilot_members` | gói, phiên bản, người trong nhóm dùng thử |
+| G7 | `pack_version_changes` | đơn vị, từ bản, sang bản, người đổi, lúc đổi, lý do (theo đợt, đơn vị chọn, tự động, hết hạn chuyển, hạ bản) |
+| G7 | `pack_schema_steps` | phiên bản, bước (mở rộng, cầu nối, thu gọn), đối tượng, trạng thái, số dòng đã xử lý, lỗi |
 | G8 | `home_layouts`, `unit_pinned_blocks` | bố cục Trang của tôi theo người; khối đơn vị ghim |
 | G9 | `pack_workspaces` | gói đang dựng: chủ gói (đơn vị), người dựng, người bảo trì, schema thử, dữ liệu mẫu, người được mời thử |
 | G9 | `feature_pack_versions` (thêm cột) | tầng phát hành (nháp, trong đơn vị, chia sẻ có mời, toàn công ty, chính thức), nhật ký thay đổi, bước chuyển dữ liệu, tham số khi cài |
@@ -225,6 +307,8 @@ Chỉ liệt kê bảng và cột chính. Chi tiết viết khi làm từng giai
 | G9 | `pack_reviews` (mở rộng) | người duyệt, vai trò duyệt (kho, chủ dữ liệu, an toàn thông tin), nhận xét theo đối tượng, quyết định, hạn |
 | G9 | `pack_customizations` | lớp tùy biến của đơn vị trên gói đã cài |
 | G9 | `pack_feedback`, `pack_health_daily` | hỏi đáp, báo lỗi, đánh giá; số đơn vị, người dùng, lượt chạy, lỗi, dung lượng theo ngày |
+| G9 | `pack_rollouts` | phiên bản, cách triển khai, các đợt (đơn vị, lúc bắt đầu, thời gian theo dõi), ngưỡng tự dừng, đợt hiện tại, trạng thái, người dừng và lý do |
+| G9 | `usage_events`, `pack_usage_daily` | sự kiện dùng thô, giữ 90 ngày; số gộp theo gói, phiên bản, đơn vị, ngày: người dùng khác nhau, lượt mở trang, lượt gửi biểu mẫu, dòng tạo hoặc sửa, lượt chạy luồng, lỗi, thời gian xử lý (ADR 0014) |
 
 ## 6. Các giai đoạn
 Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớn), XL (rất lớn). Mỗi giai đoạn chỉ coi là xong khi đạt đủ tiêu chí nghiệm thu, có kiểm thử pytest và kiểm thử giao diện.
@@ -237,9 +321,14 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
   - kho tệp (cục bộ trước, S3/MinIO sau), tối đa 50 MB mỗi tệp;
   - khung thông báo trong ứng dụng;
   - role CSDL `kobo_ddl` và schema `kobo_data`;
-  - file `THIRD_PARTY_NOTICES.md`.
+  - file `THIRD_PARTY_NOTICES.md`;
+  - **phát hành không gián đoạn** (4.9, ADR 0013): hai bản backend sau nginx và kịch bản thay lần lượt; worker dừng êm; frontend báo có bản mới; công tắc tính năng;
+  - **vận hành** (mục 12): chỉ số lõi và cảnh báo, sao lưu CSDL hằng đêm cộng lưu nhật ký giao dịch liên tục.
 - **Nghiệm thu:**
   - toàn bộ kiểm thử cũ vẫn qua;
+  - phát hành một bản backend mới trong lúc chạy tải thử 50 người dùng ảo: không yêu cầu nào lỗi, việc nền đang chạy không mất;
+  - bộ kiểm thử của bản trước chạy qua trên CSDL đã nâng;
+  - khôi phục CSDL về một thời điểm cho trước trên môi trường thử;
   - một việc nền mẫu chạy, thử lại, rồi ghi nhật ký;
   - tải lên và tải về một tệp có kiểm quyền.
 
@@ -421,6 +510,12 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - **cài đặt gói theo đơn vị** (ví dụ ngưỡng cảnh báo, giờ nhắc hạn): khai trong manifest, đơn vị con kế thừa đơn vị cha trừ khi đặt riêng; công thức và luồng đọc được giá trị này;
   - **bộ gói**: một mục trong kho cài một lần nhiều gói (ví dụ "Bộ Giao việc"), mỗi gói vẫn giao và cập nhật riêng. "Giao cả bộ" chỉ là thao tác nhanh: giao cùng một mức cho từng gói trong bộ;
   - **gỡ gói:** tự chụp ảnh gói và dữ liệu trước khi gỡ, giữ 30 ngày; các đối tượng bị gỡ vào thùng rác theo thời hạn chung (72 giờ). Khôi phục sau 72 giờ thì khôi phục từ ảnh chụp.
+- **Phiên bản theo đơn vị** (4.8, ADR 0012):
+  - giao gói ghi phiên bản; ma trận giao gói có cột phiên bản; nâng bản và hạ bản cho từng đơn vị;
+  - cập nhật gói tạo bản mới bên cạnh bản đang chạy, không đổi bản cho mọi đơn vị cùng lúc; tối đa hai bản, hạn chuyển 30 ngày;
+  - các bước mở rộng, cầu nối, thu gọn chạy nền qua hàng đợi; xem được tiến độ từng bước;
+  - sự kiện và luồng theo lịch chỉ do một bản xử lý; biểu mẫu của bản trước được nhận trong 24 giờ;
+  - cách triển khai "Tự động ban đêm" và "Đơn vị chọn ngày"; "Theo đợt" làm ở G9.
 - **Menu động, cấu hình được** (mockup 2e). Menu không viết cứng. Nó được lắp cho từng người lúc đăng nhập.
   - **Nguồn mục:**
     - lõi: Trang của tôi, Hồ sơ của tôi, Hồ sơ chờ duyệt, Trợ lý, Quản trị;
@@ -449,7 +544,11 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - người không có quyền đọc bộ dữ liệu thì nguồn dữ liệu trả lỗi quyền, dù phần tử vẫn nằm trên trang;
   - xem đúng ở ba khổ màn hình; xuất bản rồi khôi phục bản trước được;
   - cài gói Đặt phòng họp và giao cho Phòng Tổng hợp quyền Quản lý: phòng đó tự sửa danh mục phòng và trang, phòng khác chỉ đặt được;
-  - gỡ gói không mất dữ liệu (dữ liệu vào thùng rác hoặc ảnh chụp).
+  - gỡ gói không mất dữ liệu (dữ liệu vào thùng rác hoặc ảnh chụp);
+  - cập nhật Đặt phòng họp 1.2.0 → 2.0.0 (trường Phòng đổi từ Chọn một sang Liên kết): Phòng Tổng hợp nâng trước, Phòng Kế toán vẫn ở 1.2.0; hai phòng đặt cùng một phòng họp thì cả hai bản đều thấy lượt đặt của nhau;
+  - hạ Phòng Tổng hợp về 1.2.0: lượt đặt nhập ở 2.0.0 vẫn còn;
+  - luồng Nhắc lịch họp chạy đúng một lần cho mỗi lượt đặt, dù hai bản cùng cài;
+  - biểu mẫu mở từ trước lúc đổi bản vẫn gửi được.
 
 ### G8. Trang của tôi và thông báo (M). Mockup 2c, 4d
 - **Việc:**
@@ -475,7 +574,7 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - nhân viên không ẩn được khối đơn vị ghim;
   - câu "thêm lịch họp tuần này của phòng tôi" tạo đúng khối.
 
-### G9. Xưởng dựng gói và kho mở cho người dùng (XL). Mockup 7a–7g
+### G9. Xưởng dựng gói và kho mở cho người dùng (XL). Mockup 7a–7h
 Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi đưa lên kho, không cần lập trình viên. Đội phát triển chỉ viết **loại** mới bằng mã (ADR 0010). Gói chạy bằng quyền được cấp lúc cài, không bằng quyền người dựng (ADR 0011).
 
 - **Hai tầng dựng:**
@@ -540,7 +639,10 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - sức khỏe gói: số đơn vị và người dùng, lượt chạy luồng, lỗi, thời gian chạy, dung lượng, phản hồi. Vượt hạn mức thì báo chủ gói, nặng thì tạm dừng luồng của gói;
   - **tạm dừng gói** (quản trị hệ thống): tắt mọi luồng của gói trên toàn công ty, trang hiện "Đang bảo trì", dữ liệu giữ nguyên. Dùng khi có sự cố;
   - **ngừng phát triển:** gói không nhận cài mới; đơn vị đang dùng được báo và có hạn chuyển; chủ gói chuyển được cho đơn vị khác;
-  - mọi lần gửi, duyệt, cài, cấp quyền, tạm dừng đều ghi nhật ký lõi;
+  - **triển khai theo đợt** (4.8, ADR 0012): chủ gói chọn cách triển khai khi phát hành, đặt các đợt và ngưỡng tự dừng; quản trị hệ thống tạm dừng triển khai, chuyển đợt ngay, hạ bản (màn 7h);
+  - kiểm tự động chạy cầu nối dữ liệu của bản lớn theo cả hai chiều trên dữ liệu mẫu;
+  - **số liệu dùng** (ADR 0014): người dùng, lượt dùng, lỗi theo gói, phiên bản, đơn vị; so bản mới với bản cũ trong lúc triển khai; đơn vị được giao mà 30 ngày không ai dùng;
+  - mọi lần gửi, duyệt, cài, cấp quyền, tạm dừng, đổi bản đều ghi nhật ký lõi;
   - hỗ trợ người dựng: mẫu khởi đầu, hướng dẫn ngay trong xưởng, kênh hỏi đáp của người dựng.
 - **Màn:**
   - 7a Gói của tôi: các gói người dựng đang làm, tầng, phiên bản, đơn vị dùng, lỗi, phản hồi; nút Tạo gói;
@@ -549,13 +651,16 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - 7d Kiểm tra và gửi lên kho: phiếu kiểm, chọn tầng phát hành, nhật ký thay đổi;
   - 7e Duyệt gói: hàng chờ và màn duyệt;
   - 7f Trang gói trong kho và hộp cài có cấp quyền (bổ sung cho 2b, 2d);
-  - 7g Sức khỏe gói: cho chủ gói và cho quản trị hệ thống, có Tạm dừng gói.
+  - 7g Sức khỏe gói: cho chủ gói và cho quản trị hệ thống, có Tạm dừng gói và phân bố phiên bản;
+  - 7h Triển khai phiên bản: các đợt, đơn vị theo bản, so bản mới với bản cũ, ngưỡng tự dừng, tạm dừng và hạ bản.
 - **Nghiệm thu:**
   - Phạm Thu Hà (chuyên viên Phòng Tổng hợp) đóng gói "Đăng ký suất ăn" từ bảng, biểu mẫu, luồng mà phòng đang dùng, không cần lập trình viên. Gói chạy trong đơn vị, mời Phòng Kỹ thuật dùng thử (0.9.2), rồi gửi bản 1.0.0 lên tầng Toàn công ty. Gói được duyệt; quản trị cài, cấp quyền rồi giao cho đơn vị khác;
   - gói xin gọi máy chủ chưa khai thì bị kiểm tự động chặn;
   - người dựng nghỉ việc, luồng của gói vẫn chạy;
   - bản cập nhật chỉ thêm trường thì tự duyệt; bản xóa trường phải duyệt và có bước chuyển dữ liệu;
-  - tạm dừng gói thì mọi luồng của gói dừng trong 1 phút.
+  - tạm dừng gói thì mọi luồng của gói dừng trong 1 phút;
+  - Nghỉ phép 2.4.0 triển khai theo 3 đợt; cho lỗi của bản mới tăng ở đợt 2 thì triển khai tự dừng, không đơn vị nào bị chuyển thêm, chủ gói và quản trị nhận thông báo;
+  - chủ gói thấy số người dùng theo bản và theo đơn vị, không thấy từng người; quản trị hệ thống xem theo người phải nhập lý do và có nhật ký.
 
 ### Phụ thuộc
 - **G1, G2** cần G0.
@@ -612,6 +717,9 @@ Sau G8, chạy lại đúng ví dụ ở màn 1d trên dữ liệu thật để 
 | Trợ lý có quá nhiều công cụ | Chọn công cụ theo câu hỏi bằng `capabilities/retrieval.py`. Công cụ sinh theo bộ dữ liệu, không theo từng thao tác nhỏ |
 | Luồng tự động chạy lặp hoặc tốn tài nguyên | Giới hạn bước, số lần chạy, thời gian. Tự tắt khi lỗi liên tiếp. Chặn luồng tự kích hoạt lẫn nhau quá 3 tầng |
 | Vi phạm giấy phép | Chỉ chép từ thư mục MIT của Baserow, giữ dòng bản quyền ở đầu file, ghi vào `THIRD_PARTY_NOTICES.md`. Không chép mã NocoDB. Rà ở mỗi lần review |
+| Hai bản gói cùng chạy làm lệch dữ liệu | Tối đa hai bản. Cầu nối kiểm hai chiều trên dữ liệu mẫu trước khi duyệt. Thu gọn chỉ khi không còn đơn vị ở bản cũ, có ảnh chụp (ADR 0012) |
+| Phát hành lõi làm hỏng thao tác đang dở | Hai bản backend thay lần lượt, migration tương thích với mã cũ, worker dừng êm (ADR 0013) |
+| Số liệu dùng lộ thói quen làm việc của từng người | Chủ gói chỉ thấy số gộp; xem theo người chỉ quản trị hệ thống, có lý do và nhật ký; nhóm dưới 5 người hiện "< 5" (ADR 0014) |
 
 ## 9. Ghi nguồn giấy phép
 - **Phần chép từ Baserow (MIT, Copyright (c) 2019-present Baserow B.V.):**
@@ -743,3 +851,56 @@ Gói "Giao việc" chạy được sau G7, khi các khoảng trống ở 11.2 d�
 - Giám đốc chỉ xem.
 
 Kết quả phải khớp GIAOVIEC trên cùng dữ liệu.
+
+## 12. Vận hành nền tảng
+
+### 12.1. Phân vai
+| Việc | Ai |
+|---|---|
+| Phát hành lõi, sao lưu, giám sát máy chủ, trực sự cố | Quản trị hệ thống (Phòng CNTT) |
+| Duyệt kho, tạm dừng gói, đặt hạn mức, dừng triển khai | Nhóm duyệt kho |
+| Sửa lỗi gói, trả lời phản hồi, lên kế hoạch triển khai bản mới | Chủ gói, người bảo trì |
+| Giao gói, chọn ngày nâng bản, cấp quyền gói | Quản trị đơn vị |
+| Duyệt máy chủ ngoài, rà quyền gói định kỳ | Nhóm an toàn thông tin |
+| Viết loại mới, sửa lõi | Đội phát triển |
+
+### 12.2. Giám sát
+- **Ba lớp:**
+  - hạ tầng: CPU, bộ nhớ, đĩa, số kết nối CSDL, dung lượng CSDL, sao lưu chạy được hay hỏng;
+  - lõi: thời gian phản hồi API, tỉ lệ lỗi, độ dài và độ trễ hàng đợi việc, số việc lỗi, đăng nhập lỗi;
+  - gói: màn 7g theo gói và theo bản, màn 7h trong lúc triển khai.
+- **Cảnh báo:** gửi trong ứng dụng, kèm email hoặc Teams cho người trực. Mỗi cảnh báo có ngưỡng, người nhận và việc cần làm.
+- Chỉ số lõi và cảnh báo làm ở G0; số liệu gói ở G9.
+
+### 12.3. Sao lưu và khôi phục
+- **CSDL:** sao lưu đầy đủ hằng đêm, cộng lưu nhật ký giao dịch liên tục để khôi phục tới một thời điểm bất kỳ. Giữ 30 bản hằng đêm và 12 bản hằng tháng.
+- **Volume `pluginkeys`:** sao lưu riêng; mất volume này thì không giải mã được bí mật đã lưu. Sao lưu cả kho tệp.
+- Bản sao lưu để ở máy khác với máy chạy CSDL.
+- **Mục tiêu:** mất tối đa 15 phút dữ liệu; dựng lại trong 2 giờ.
+- Diễn tập khôi phục mỗi quý trên môi trường thử.
+
+### 12.4. Xử lý sự cố
+Chặn nhanh theo phạm vi trước, rồi mới tìm nguyên nhân:
+
+| Phạm vi | Cách chặn | Ai |
+|---|---|---|
+| Bản mới của một gói lỗi | Dừng triển khai, hạ các đơn vị đã nâng về bản trước (7h) | Chủ gói, quản trị hệ thống |
+| Cả gói gây sự cố | Tạm dừng gói (7g) | Quản trị hệ thống |
+| Một tính năng lõi | Tắt công tắc tính năng | Quản trị hệ thống |
+| Bản lõi mới lỗi | Chạy lại image trước | Quản trị hệ thống |
+| Mất hoặc hỏng dữ liệu | Thùng rác 72 giờ → ảnh chụp 30 ngày → khôi phục CSDL tới thời điểm | Quản trị hệ thống |
+
+Sau mỗi sự cố, ghi nguyên nhân, cách sửa và việc phòng ngừa vào nhật ký sự cố trong 3 ngày làm việc.
+
+### 12.5. Nhịp định kỳ
+- **Hằng ngày:** xem sức khỏe hệ thống, việc lỗi, kết quả sao lưu.
+- **Hằng tuần:** gói vượt hạn mức; triển khai đang tự dừng; đơn vị còn ở bản cũ sắp hết hạn chuyển.
+- **Hằng tháng:** phát hành lõi; dọn gói được giao mà 30 ngày không ai dùng; rà dung lượng.
+- **Hằng quý:** rà quyền đã cấp cho từng gói (cấp lại hoặc thu hồi); diễn tập khôi phục; kiểm người bảo trì còn làm việc.
+
+### 12.6. Lịch phát hành
+- **Lõi:** mỗi tháng một bản, bản vá khi cần. Không phát hành chiều thứ Sáu và ngày trước kỳ nghỉ.
+- **Gói:**
+  - tự động nâng chỉ trong khung 20:00–06:00;
+  - bản lớn báo trước cho quản trị đơn vị ít nhất 7 ngày;
+  - hạn chuyển 30 ngày.

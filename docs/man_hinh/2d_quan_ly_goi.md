@@ -1,7 +1,7 @@
 # 2d · Quản lý gói
 
 - **Mockup:** [docs/mockups/src/screens/PackManage.jsx](../mockups/src/screens/PackManage.jsx)
-- **Giai đoạn:** G7 (mục 6 G7: giao diện kho theo kho mẫu của Baserow, giao quyền theo cây đơn vị, duyệt gói đơn vị gửi, "Gói phụ thuộc và mở rộng gói khác", cài đặt gói theo đơn vị, bộ gói, gỡ gói; §4.5 bước 2; §11.4; bảng `feature_packs`, `feature_pack_versions`, `pack_assignments`, `pack_reviews`, `feature_pack_dependencies`, `pack_extensions`, `feature_pack_bundles`, `pack_unit_settings`, `snapshots` ở §5)
+- **Giai đoạn:** G7 (mục 6 G7: giao diện kho theo kho mẫu của Baserow, giao quyền theo cây đơn vị, duyệt gói đơn vị gửi, "Gói phụ thuộc và mở rộng gói khác", cài đặt gói theo đơn vị, bộ gói, gỡ gói; §4.5 bước 2; §11.4; bảng `feature_packs`, `feature_pack_versions`, `pack_assignments`, `pack_reviews`, `feature_pack_dependencies`, `pack_extensions`, `feature_pack_bundles`, `pack_unit_settings`, `snapshots`, `pack_version_changes` ở §5; phiên bản theo đơn vị: mục 4.8, ADR 0012)
 - **Gói:** Không có (màn quản trị gói).
 - **Người dùng:**
   - quản trị hệ thống (mockup: Trần Minh Quân · Quản trị hệ thống · Phòng CNTT): cài, cập nhật, gỡ, giao gói cho mọi đơn vị, duyệt gói đơn vị gửi;
@@ -22,14 +22,16 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
     - "Cần gói": mỗi dòng "<gói> <phiên bản> trở lên", ✓ "Đã cài 1.0.2", ✗ "Chưa cài"; nếu bản mới cần gói khác mới hơn thì thêm dòng chờ "Bản 1.1.0 cần Giao việc 1.1.0 trở lên · Cập nhật kèm Giao việc 1.0.2 → 1.1.0";
     - "Mở rộng": chỗ được mở rộng ("Giao việc › bảng Công việc", "Dự án, khi có") và phần thêm vào; gói đích chưa cài thì thêm "(bật khi cài <gói>)";
     - "Gói liên quan": "Gói cần gói này", "Gói mở rộng gói này";
-  - cuối cột trái: "Cài vào" ("Công ty Demo (toàn hệ thống)"); nút chính ("Cài gói", "Cập nhật lên 1.1.0", "Lưu quyền đã giao"; với bộ gói "Giao cả bộ", hoặc "Cài gói còn thiếu (n)" khi bộ chưa đủ); một dòng ghi chú; nút "Gỡ gói" (chỉ gói đã cài, không có ở bộ gói);
+  - cuối cột trái: "Cài vào" ("Công ty Demo (toàn hệ thống)"); nút chính ("Cài gói", "Triển khai bản 1.1.0…", "Lưu quyền đã giao"; với bộ gói "Giao cả bộ", hoặc "Cài gói còn thiếu (n)" khi bộ chưa đủ); một dòng ghi chú; nút "Gỡ gói" (chỉ gói đã cài, không có ở bộ gói);
   - cột phải, các thẻ:
-    - "Giao cho đơn vị": tiêu đề "Giao <gói> cho đơn vị", tóm tắt "Sử dụng: n đơn vị · Quản lý: n · Ẩn: n", nút "+ Thêm đơn vị hoặc nhóm"; bảng cây đơn vị (Đơn vị, Số người, Quyền với gói), mỗi ô có nút chọn mức và dòng nguồn; khung lỗi phụ thuộc nếu có; lời nhắc kế thừa;
+    - "Giao cho đơn vị": tiêu đề "Giao <gói> cho đơn vị", tóm tắt "Sử dụng: n đơn vị · Quản lý: n · Ẩn: n", nút "+ Thêm đơn vị hoặc nhóm"; bảng cây đơn vị (Đơn vị, Số người, Quyền với gói, **Phiên bản**), mỗi ô quyền có nút chọn mức và dòng nguồn; khung lỗi phụ thuộc nếu có; lời nhắc kế thừa;
+      - cột **Phiên bản**: chip số bản đơn vị đang ghim và dòng nguồn ("Kế thừa từ Công ty Demo", "Đặt riêng", "Đợt 1 · nâng 03/12"); đơn vị Ẩn hay chưa giao thì "–"; menu "⋯" ở ô: "Nâng lên <bản mới>", "Hạ về <bản trước>", "Lịch sử đổi bản";
+      - mockup (gói Dự án, đang triển khai 1.0.0 → 1.1.0 theo đợt): Phòng Tổng hợp và Phòng PTPM ở 1.1.0 ("Đợt 1 · nâng 03/12"), các đơn vị khác 1.0.0 ("Kế thừa từ Công ty Demo"); trên bảng có dải "Đang triển khai 1.1.0 theo đợt · đợt 1/3 · 2/30 đơn vị" với liên kết "Mở triển khai" (7h);
     - "Cài đặt theo đơn vị" (gói có khai: Giao việc, Nhắc hạn, Báo cáo tuần): câu giải thích, bảng cây đơn vị với một cột mỗi khóa ("Ngưỡng cảnh báo"; "Giờ nhắc", "Kênh"; "Hạn nộp báo cáo tuần"), mỗi ô có giá trị và dòng nguồn; chân bảng "Công thức và luồng của gói dùng giá trị của đơn vị phụ trách công việc.";
     - "Xem trước": "Xem trước trang chính", chip "Dữ liệu mẫu", khung trang mẫu với menu các trang của gói và bảng dữ liệu mẫu;
-    - "Phiên bản": danh sách phiên bản, ngày, ghi chú, chip "Mới", "Đang cài", "Cũ", "Mới nhất";
+    - "Phiên bản": danh sách phiên bản, ngày, ghi chú, loại bản ("Bản vá", "Bản nhỏ", "Bản lớn"), số đơn vị đang ghim, chip trạng thái ("Hiện hành", "Đang triển khai · đợt n/3", "Cũ · hạn chuyển dd/mm", "Đã thu gọn", "Mới nhất"); bản đang triển khai có liên kết "Mở triển khai" (7h);
     - với bộ gói chỉ có "Các gói trong bộ" và "Phiên bản". "Các gói trong bộ": tóm tắt "10/10 gói đã cài", nút "Mở trang Bộ Giao việc" (5a), bảng Gói, Cần gói ("Cần Giao việc 1.0", "Tùy chọn", "Gói chính"), Trạng thái ("Đã cài", "Có bản 1.1.0"), Phiên bản; bấm một dòng mở gói đó ở thẻ "Giao cho đơn vị".
-- **Hộp thoại:** cập nhật kèm gói cần, cài kèm gói còn thiếu, Giao cả bộ, không gỡ được, xác nhận gỡ (nội dung ở phần Quy tắc).
+- **Hộp thoại:** triển khai bản mới, cập nhật kèm gói cần, cài kèm gói còn thiếu, Giao cả bộ, không gỡ được, xác nhận gỡ (nội dung ở phần Quy tắc).
 - **Chờ duyệt:** trái là bảng Gói, Đơn vị gửi, Trạng thái, Gửi lúc; phải là chi tiết: đơn vị · phiên bản, tên, mô tả, "Kiểm tra tự động" (danh sách kiểm), lý do trả lại nếu có, nút "Trả lại kèm lý do" và "Duyệt, đưa lên kho", ghi chú cuối.
 
 ## Dữ liệu
@@ -39,7 +41,8 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
 - `feature_pack_bundles`: "Bộ Giao việc" gồm 10 gói.
 - `pack_unit_settings`: gói, đơn vị, khóa, giá trị, kế thừa hay đặt riêng. Công thức đọc bằng `unit_setting('Ngưỡng cảnh báo')`; luồng đọc được giá trị này. Gói không có bảng "Phòng ban".
 - `pack_reviews`: gói, phiên bản, đơn vị gửi, kết quả từng kiểm tra, người duyệt, lý do trả lại.
-- `snapshots`: chụp gói và dữ liệu bảng nội bộ liên quan trước khi cập nhật hay gỡ, giữ 30 ngày.
+- `snapshots`: chụp gói và dữ liệu bảng nội bộ liên quan trước khi gỡ, trước bước thu gọn của bản lớn, giữ 30 ngày.
+- `pack_assignments` (cột phiên bản, kế thừa hay đặt riêng, hạn chuyển), `pack_version_changes` (lịch sử đổi bản theo đơn vị), `pack_rollouts` (lần triển khai, G9).
 - Cây đơn vị và số người lấy từ lõi (`units.parent_id`). Dữ liệu mẫu (theo cây chung): Công ty Demo (1.240), Ban Giám đốc (5), Văn phòng Công ty (18), Phòng Tổng hợp (12) với Tổ Lễ tân (3), Phòng Kỹ thuật (64), Phòng CNTT (22), Phòng PTPM (46), Phòng Kinh doanh (35), Chi nhánh Miền Trung (120).
 - Mức giao mẫu: Giao việc: Công ty Demo Sử dụng, Phòng Tổng hợp Quản lý, Phòng Kinh doanh Ẩn, Chi nhánh Miền Trung Ẩn. Dự án: Công ty Demo Sử dụng, Phòng Tổng hợp Quản lý, Phòng PTPM Quản lý (cộng ô Phòng Kinh doanh Sử dụng đang sửa, chưa lưu được). Hồi tố: Phòng Tổng hợp Sử dụng. Các gói khác: như bảng ở 2b.
 - Cài đặt mẫu: ngưỡng cảnh báo Công ty Demo 25%, Phòng Tổng hợp kế thừa 25%, Phòng Kỹ thuật đặt riêng 20%; giờ nhắc Công ty Demo 07:00, Phòng Tổng hợp kế thừa 07:00, Phòng Kỹ thuật đặt riêng 07:30; kênh "Trong ứng dụng, Zalo" (Zalo qua cổng đã khai `zalo_gateway`) cho cả công ty; hạn nộp báo cáo tuần 17:00 thứ Sáu cho cả công ty.
@@ -50,7 +53,8 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
 | Chọn nguồn gói, danh mục, tìm | Quản trị | Lọc danh sách |
 | Mở một gói | Quản trị | Sang chi tiết gói |
 | Cài gói | Quản trị | Đủ `requires` thì cài ngay; thiếu thì mở hộp "Cài <gói>"; cài vào toàn hệ thống; chưa đơn vị nào thấy |
-| Cập nhật lên x | Quản trị | Bản mới không cần gì thêm thì chụp ảnh rồi cập nhật; cần gói khác mới hơn thì mở hộp "Cập nhật <gói> lên <x>" |
+| Triển khai bản x… | Quản trị, chủ gói | Mở hộp "Triển khai <gói> <x>"; cần gói khác mới hơn thì mở hộp "Cập nhật <gói> lên <x>" trước. Bắt đầu thì sang 7h |
+| Nâng hoặc hạ bản cho một đơn vị | Quản trị | Ghim đơn vị vào bản đã chọn, có hiệu lực ở lần mở trang kế tiếp; ghi `pack_version_changes` |
 | Giao cả bộ (bộ gói) | Quản trị | Mở hộp "Giao cả bộ": chọn đơn vị, chọn mức; bấm "Giao n gói" thì đặt mức đó cho từng gói trong bộ |
 | Cài gói còn thiếu (n) (bộ gói chưa đủ) | Quản trị | Mở hộp "Cài gói còn thiếu" với mọi gói chưa cài và gói cần nâng cấp |
 | Chọn mức cho một đơn vị | Quản trị | Mở danh sách: Kế thừa (mức cha), Quản lý, Sử dụng, Ẩn; ở gốc: Quản lý, Sử dụng, Chưa giao. Kiểm phụ thuộc ngay trên ô |
@@ -76,7 +80,12 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
   - đơn vị chỉ kế thừa mức: ô hiện "Không dùng được", dòng "Giao việc đang Ẩn ở đơn vị này" (hoặc "Giao việc chưa giao cho đơn vị này"); không chặn lưu (mockup: Chi nhánh Miền Trung);
   - ở gói được cần (Giao việc), ô Ẩn của đơn vị đang được giao gói phụ thuộc chỉ cảnh báo "Dự án đang được giao cho đơn vị này".
 - **Phần mở rộng** chỉ hoạt động ở đơn vị được giao cả hai gói, và khi cả hai gói đều đã cài.
-- **Cập nhật kèm gói cần:** hộp "Cập nhật Hồi tố lên 1.1.0", câu "Hồi tố 1.1.0 cần Giao việc 1.1.0 trở lên. Hệ thống sẽ cập nhật kèm Giao việc 1.0.2 → 1.1.0 và chụp ảnh các gói trước khi cập nhật."; dòng "Hồi tố 1.0.0 → 1.1.0" ("Gói bạn chọn", chip "Cập nhật") và "Giao việc 1.0.2 → 1.1.0" ("Giữ nguyên dữ liệu và phần đơn vị đã sửa", chip "Cập nhật kèm"); nút "Hủy", "Cập nhật 2 gói". Ghi chú dưới nút chính: "Bản 1.1.0 cần Giao việc 1.1.0 trở lên: cập nhật kèm Giao việc 1.0.2 → 1.1.0."
+- **Triển khai bản mới** (mục 4.8, ADR 0012): hộp "Triển khai <gói> <x>":
+  - dòng "<bản cũ> → <x> · Bản nhỏ" và nhật ký thay đổi;
+  - chọn cách: "Tự động ban đêm" (mọi đơn vị, 20:00–06:00), "Theo đợt" (mặc định cho bản nhỏ: nhóm dùng thử và đơn vị chủ gói → khoảng 30% đơn vị → còn lại, theo dõi 24 giờ mỗi đợt), "Đơn vị chọn ngày" (bắt buộc cho bản lớn, hạn chuyển 30 ngày);
+  - câu "Đơn vị đang dùng không bị cắt ngang: bản mới có hiệu lực ở lần mở trang kế tiếp. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy.";
+  - nút "Hủy", "Bắt đầu triển khai" (sang 7h).
+- **Cập nhật kèm gói cần:** hộp "Cập nhật Hồi tố lên 1.1.0", câu "Hồi tố 1.1.0 cần Giao việc 1.1.0 trở lên. Đơn vị nào nâng Hồi tố thì được nâng kèm Giao việc 1.0.2 → 1.1.0 trước."; dòng "Hồi tố 1.0.0 → 1.1.0" ("Gói bạn chọn", chip "Cập nhật") và "Giao việc 1.0.2 → 1.1.0" ("Giữ nguyên dữ liệu và phần đơn vị đã sửa", chip "Cập nhật kèm"); nút "Hủy", "Triển khai 2 gói". Ghi chú dưới nút chính: "Bản 1.1.0 cần Giao việc 1.1.0 trở lên: nâng kèm Giao việc 1.0.2 → 1.1.0."
 - **Cài gói thiếu gói cần:** hộp "Cài <gói>" (bộ gói: "Cài gói còn thiếu"), câu "<gói> cần <gói cần> <bản> trở lên. Các gói sau sẽ được cài cùng lúc:", dòng gói cần (chip "Nâng cấp" nếu đang cài bản thấp, "Cài thêm" nếu chưa cài) và gói được chọn (chip "Cài"); nút "Hủy", "Cài n gói".
 - **Giao cả bộ:** hộp "Giao cả bộ", câu "Đặt cùng một mức cho từng gói trong Bộ Giao việc. Sau đó vẫn sửa riêng được từng gói."; chọn Đơn vị (danh sách cây) và Mức (Kế thừa / Quản lý / Sử dụng / Ẩn; ở gốc: Quản lý / Sử dụng / Chưa giao); danh sách 10 gói, mỗi dòng "Hiện tại: <mức>" và chip mức mới hoặc "Không đổi"; nút "Hủy", "Giao n gói". Không có dòng giao riêng cho bộ; kết quả là các dòng giao của từng gói.
 - **Cài đặt gói theo đơn vị:** khai trong manifest; đơn vị con kế thừa đơn vị cha trừ khi đặt riêng. Dòng nguồn như phần kế thừa. Đơn vị không dùng gói: "Không áp dụng" với "Gói đang Ẩn ở đơn vị này", "Gói chưa giao cho đơn vị này" hoặc "Giao việc đang Ẩn ở đơn vị này". Câu giải thích: "Còn bấy nhiêu phần trăm thời gian thì việc chuyển sang Sắp hết thời lượng." (Giao việc); "Mỗi ngày nhắc một lần vào giờ này, chỉ việc sắp hết thời lượng và quá hạn. Zalo gửi qua cổng đã khai zalo_gateway." (Nhắc hạn); "Người được giao việc nộp báo cáo tuần trước giờ này; quá hạn thì vào danh sách Chưa báo cáo." (Báo cáo tuần). Đơn vị chỉ chọn kênh trong danh sách quản trị hệ thống đã khai.
@@ -90,7 +99,7 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
   - không còn: hộp "Gỡ <gói>?", câu "Trước khi gỡ, hệ thống chụp ảnh gói và dữ liệu, giữ 30 ngày. Đối tượng bị gỡ vào thùng rác, khôi phục được trong 72 giờ."; liệt kê phần mở rộng của gói (chip "Gỡ cùng") và gói đang mở rộng gói này ("Tắt phần mở rộng cho <gói>", chip "Vẫn chạy"); nút "Hủy", "Gỡ gói";
   - khôi phục sau 72 giờ thì khôi phục từ ảnh chụp (còn trong 30 ngày).
 - **Xem trước:** "Dữ liệu mẫu đi kèm gói, chưa ghi gì vào hệ thống". "Sau khi cài, đơn vị có quyền Quản lý mở trang này trong Trình dựng trang để sửa theo ý mình."
-- **Phiên bản:** "Cập nhật gói giữ dữ liệu và phần đơn vị đã sửa. Trước khi cập nhật, hệ thống chụp lại cấu hình để khôi phục nếu cần."
+- **Phiên bản:** "Bản mới chạy bên cạnh bản cũ, tối đa hai bản. Mỗi đơn vị ở một bản; đơn vị con kế thừa bản của đơn vị cha. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy."
 - **Duyệt gói (D3):** máy tự kiểm "Chỉ gọi máy chủ đã khai" (lỗi mẫu: "Luồng “Đồng bộ chứng chỉ” gọi một địa chỉ không có trong danh sách máy chủ đã khai"), "Không gửi hồ sơ, không phê duyệt hộ", "Chỉ ghi vào bảng nội bộ của gói", "Công cụ trợ lý chỉ đọc hoặc tạo nháp"; bản cập nhật kiểm thêm "Tương thích bản trước"; gói có `requires` kiểm gói cần có trong kho. "Dữ liệu mẫu không có thông tin cá nhân" do người duyệt xem ("Cần người duyệt xem lại 12 dòng mẫu"). Có một kiểm tra lỗi thì nút "Duyệt, đưa lên kho" khóa.
 - **Trả lại:** luôn kèm lý do, ví dụ "Lý do trả lại: phiếu bình chọn lưu tên người bầu, trái với mô tả “ẩn danh”. Sửa rồi gửi lại."
 - **Sau khi duyệt:** "Gói được duyệt hiện ở thẻ “Gói đơn vị chia sẻ”. Đơn vị khác cài bản sao, không sửa được bản gốc."
@@ -103,14 +112,15 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
 - **Mức kế thừa:** nút mức hiện nhạt, dòng "Kế thừa từ …".
 - **Ô mức lỗi phụ thuộc:** ô viền đỏ, khung lỗi đỏ; gói đã cài thì nút "Lưu quyền đã giao" khóa. Ô kế thừa không dùng được: chip "Không dùng được", dòng cảnh báo.
 - **Gói chưa cài:** đặt trước được mức giao; nút chính "Cài gói"; không có "Gỡ gói".
-- **Gói có bản mới cần gói khác mới hơn:** dòng chờ trong "Cần gói"; nút "Cập nhật lên <x>" mở hộp cập nhật kèm.
+- **Gói có bản mới cần gói khác mới hơn:** dòng chờ trong "Cần gói"; nút "Triển khai bản <x>…" mở hộp cập nhật kèm.
+- **Gói đang triển khai:** dải "Đang triển khai <x> · đợt n/3" trên bảng giao; nút chính "Mở triển khai"; không bắt đầu lần triển khai mới khi đã có hai bản.
 - **Bộ gói:** không có thẻ "Giao cho đơn vị", không có "Gỡ gói"; đủ 10 gói thì nút chính "Giao cả bộ", còn thiếu thì "Cài gói còn thiếu (n)".
 - **Phần mở rộng chờ gói đích:** dòng "Mở rộng" thêm "(bật khi cài <gói>)".
 - **Hồ sơ duyệt:** "Chờ duyệt", "Bị trả lại" (hiện "Lý do trả lại: …"); kiểm tra đang chờ người xem có biểu tượng chờ.
 - **Không có quyền:** người không phải quản trị không mở được; đơn vị Quản lý chỉ thấy phần cài đặt của đơn vị mình.
 
 ## Liên quan
-- Màn: 2b (Kho tính năng dạng lưới; cùng trạng thái, phiên bản, nguồn và mức giao của từng gói), 5a (Bộ Giao việc), 6h (quản trị Giao việc: ngưỡng cảnh báo, kênh theo đơn vị), 2a (sửa trang của gói), 2e (mục menu của gói được giao), 1a và 1b (nguồn cần có), 4a (ảnh chụp, thùng rác).
+- Màn: 7h (triển khai phiên bản), 7g (phiên bản đang dùng), 2b (Kho tính năng dạng lưới; cùng trạng thái, phiên bản, nguồn và mức giao của từng gói), 5a (Bộ Giao việc), 6h (quản trị Giao việc: ngưỡng cảnh báo, kênh theo đơn vị), 2a (sửa trang của gói), 2e (mục menu của gói được giao), 1a và 1b (nguồn cần có), 4a (ảnh chụp, thùng rác).
 - Kế hoạch: mục 6 G7; §4.5 bước 2 (`capabilities/effective.py`); §11.1 (dòng "Bật/tắt 9 module theo đơn vị"); §11.4; §11.5 (lượt nhắc 07:00 Phòng Tổng hợp kế thừa, Phòng Kỹ thuật 07:30). Quyết định D3. ADR 0008 (chia gói).
 - Học từ Baserow: kho mẫu `modules/core/components/template` (MIT); màn vai trò trong `enterprise/` chỉ học giao diện.
 - Cần bổ sung: giá trị cài đặt theo ngày hiệu lực, ví dụ ngưỡng cảnh báo theo thời kỳ (§11.2, G3) chưa có chỗ hiện trên thẻ "Cài đặt theo đơn vị".
@@ -120,7 +130,8 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
 - [ ] Tổ Lễ tân hiện "Kế thừa từ Phòng Tổng hợp"; đặt riêng "Sử dụng" thì thắng mức kế thừa. Đơn vị đặt "Ẩn" không thấy gói trên thanh bên dù Công ty Demo được "Sử dụng".
 - [ ] Dự án đặt riêng "Sử dụng" ở Phòng Kinh doanh khi Giao việc Ẩn ở đó: ô báo "Cần gói Giao việc (đang Ẩn ở đơn vị này)", nút "Lưu quyền đã giao" khóa, API lưu cũng trả lỗi. Cùng thao tác ở đơn vị chưa được giao Giao việc thì chữ là "chưa giao cho đơn vị này".
 - [ ] Chi nhánh Miền Trung chỉ kế thừa "Sử dụng" Dự án nhưng Ẩn Giao việc: ô hiện "Không dùng được", người trong chi nhánh không thấy Dự án; lưu vẫn được.
-- [ ] Cập nhật Hồi tố 1.0.0 → 1.1.0 khi Giao việc đang 1.0.2: hộp nêu "cập nhật kèm Giao việc 1.0.2 → 1.1.0", nút "Cập nhật 2 gói"; xác nhận thì cả hai lên 1.1.0 và có ảnh chụp; bấm "Hủy" thì không gói nào đổi.
+- [ ] Cập nhật Hồi tố 1.0.0 → 1.1.0 khi Giao việc đang 1.0.2: hộp nêu "nâng kèm Giao việc 1.0.2 → 1.1.0", nút "Triển khai 2 gói"; đơn vị nào nâng Hồi tố thì Giao việc của đơn vị đó lên 1.1.0 trước; bấm "Hủy" thì không gói nào đổi.
+- [ ] Triển khai Dự án 1.1.0 theo đợt: sau đợt 1, Phòng Tổng hợp và Phòng PTPM ở 1.1.0, đơn vị khác vẫn 1.0.0; ma trận giao hiện đúng bản từng đơn vị; người đang mở trang Dự án không bị tải lại.
 - [ ] "Giao cả bộ" mức Sử dụng cho Phòng Kỹ thuật: 10 gói đều có dòng giao Sử dụng ở Phòng Kỹ thuật; không tạo dòng giao nào cho bộ.
 - [ ] Gỡ Giao việc khi 6 gói đã cài đang cần: hộp "Không gỡ được Giao việc" nêu đủ 6 gói, chỉ có nút "Đóng"; API gỡ cũng bị chặn.
 - [ ] Gỡ Kho tài liệu: hộp nêu thẻ Tài liệu ở Chi tiết công việc và Chi tiết dự án ("Gỡ cùng"); sau khi gỡ, hai thẻ biến mất, đối tượng vào thùng rác và khôi phục được trong 72 giờ; sau 72 giờ khôi phục được từ ảnh chụp (giữ 30 ngày).
@@ -129,5 +140,5 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
 - [ ] Giờ nhắc: Phòng Tổng hợp kế thừa 07:00, Phòng Kỹ thuật đặt riêng 07:30; luồng Nhắc hạn chạy đúng giờ của từng đơn vị.
 - [ ] Hạn nộp báo cáo tuần 17:00 thứ Sáu đọc từ cài đặt gói theo đơn vị, không từ bảng nào trong gói.
 - [ ] Gói "Theo dõi đào tạo" gọi máy chủ chưa khai: nút "Duyệt, đưa lên kho" khóa. "Trả lại kèm lý do" không nhập lý do thì không gửi được.
-- [ ] Cập nhật gói rồi khôi phục bản trước từ ảnh chụp; trang đơn vị đã sửa còn nguyên.
+- [ ] Hạ Phòng Tổng hợp từ Dự án 1.1.0 về 1.0.0: dữ liệu nhập ở 1.1.0 còn nguyên; trang đơn vị đã sửa còn nguyên.
 - [ ] Người của đơn vị Quản lý vẫn chỉ thấy dòng theo phạm vi dòng của mình (mức giao gói không mở rộng quyền dữ liệu).

@@ -49,6 +49,7 @@ Mockup chỉ vẽ giao diện. Mục đích, dữ liệu, quy tắc, quyền và
 | 7e | Duyệt gói | G9 | [7e_duyet_goi.md](7e_duyet_goi.md) |
 | 7f | Trang gói trong kho và hộp cài có cấp quyền | G9 | [7f_trang_goi_hop_cai.md](7f_trang_goi_hop_cai.md) |
 | 7g | Sức khỏe gói | G9 | [7g_suc_khoe_goi.md](7g_suc_khoe_goi.md) |
+| 7h | Triển khai phiên bản | G7, G9 | [7h_trien_khai_phien_ban.md](7h_trien_khai_phien_ban.md) |
 
 ## Khung một file mô tả
 

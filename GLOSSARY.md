@@ -160,6 +160,34 @@ _Tránh_: tài khoản dịch vụ, bot
 Những chỗ đơn vị sửa trên gói đã cài. Bản cập nhật gói áp lên gói gốc và giữ nguyên lớp này.
 _Tránh_: bản sửa riêng, fork (khi chưa nhân bản thành gói mới)
 
+**Phiên bản đang ghim**:
+Bản của một gói mà một đơn vị đang dùng. Đơn vị con kế thừa bản của đơn vị cha trừ khi đặt riêng. Một gói chạy tối đa hai bản cùng lúc.
+_Tránh_: bản cài (khi nói về một đơn vị), version
+
+**Nhóm dùng thử**:
+Danh sách người được dùng bản mới của một gói trước đơn vị của họ.
+_Tránh_: beta tester, người thử nghiệm
+
+**Bản vá, bản nhỏ, bản lớn**:
+Ba loại phiên bản gói. Bản vá chỉ sửa lỗi. Bản nhỏ chỉ thêm. Bản lớn đổi hoặc xóa thứ đã có, như đổi kiểu một trường, nên phải có cầu nối dữ liệu.
+_Tránh_: breaking change, bản nâng cấp (khi chưa rõ loại)
+
+**Cầu nối dữ liệu**:
+Quy tắc giữ cột của bản cũ và cột của bản mới khớp nhau theo cả hai chiều, trong lúc hai bản cùng chạy.
+_Tránh_: migration (khi nói với người dùng), đồng bộ (đồng bộ là chép từ nguồn ngoài)
+
+**Đợt triển khai**:
+Một nhóm đơn vị được nâng lên bản mới cùng lúc, có thời gian theo dõi và ngưỡng tự dừng.
+_Tránh_: rollout, canary
+
+**Hạn chuyển**:
+Ngày cuối cùng một đơn vị còn được ở bản cũ của gói. Hết hạn thì đơn vị tự được nâng ngoài giờ. Mặc định 30 ngày.
+_Tránh_: deadline nâng cấp
+
+**Hạ bản**:
+Ghim một đơn vị về bản trước của gói. Trong lúc hai bản còn chạy song song thì không mất dữ liệu.
+_Tránh_: rollback, khôi phục (khôi phục là lấy lại từ ảnh chụp)
+
 **Loại**:
 Một thứ có trong danh sách loại của lõi, như loại trường, loại phần tử, loại dịch vụ. Chỉ đội phát triển thêm loại mới bằng mã; người dựng ghép các loại có sẵn.
 _Tránh_: plugin (plugin là kết nối dữ liệu ngoài kiểu cũ), component
