@@ -13,7 +13,7 @@ Nơi dựng một gói từ các loại có sẵn, không viết mã: xem gói g
   - đường dẫn "Dựng gói › Gói của tôi › Đăng ký suất ăn", tiêu đề "Đăng ký suất ăn";
   - chip "Nháp 1.0.0" và chip "Đang chạy 0.9.2 · Chia sẻ có mời";
   - câu "Bảng thử trong kobo_dev, 40 dòng dữ liệu mẫu. Không đụng dữ liệu thật.";
-  - nút "Chạy thử" và nút chính "Kiểm tra và gửi" (sang 7d).
+  - chữ "Đã lưu nháp 10:14", nút "Chạy thử" (mở thẻ Chạy thử) và nút chính "Kiểm tra và gửi" (sang 7d).
 - **Cột trái, "Bên trong gói"** (cây, bấm để sửa bằng trình dựng tương ứng):
   - Bảng: Suất ăn, Thực đơn;
   - Biểu mẫu: Đăng ký suất ăn;
@@ -22,33 +22,38 @@ Nơi dựng một gói từ các loại có sẵn, không viết mã: xem gói g
   - Mục menu: Suất ăn;
   - Cài đặt theo đơn vị: Giờ chốt danh sách, Đơn giá suất;
   - Công cụ trợ lý: Đếm suất ăn hôm nay (chỉ đọc);
-  - Dữ liệu mẫu: 40 dòng.
+  - Dữ liệu mẫu: 40 dòng;
+  - chấm xanh lá "Mới ở 1.0.0" (Thực đơn tuần), chấm xanh "Đã sửa" (Suất ăn, Tổng hợp gửi bếp), chú giải ở cuối cây.
 - **Giữa, các thẻ:** "Phụ thuộc và quyền" · "Chạy thử" · "Phiên bản" · "Manifest".
   - **"Phụ thuộc và quyền"** (mặc định):
-    - "Gói cần": "Không cần gói nào. Chỉ dùng phần lõi: Tài khoản, Cây đơn vị.";
-    - "Quyền gói xin", mỗi dòng có lý do:
+    - "Gói cần": "Không cần gói nào. Chỉ dùng phần lõi: Tài khoản, Cây đơn vị.", nút "Thêm gói cần";
+    - "Quyền gói xin", nút "Thêm quyền", mỗi dòng có lý do:
       - "Đọc bảng lõi Tài khoản (tên, đơn vị)": "Hiện tên người đăng ký";
       - "Đọc Cây đơn vị": "Tổng hợp suất ăn theo phòng";
       - "Gửi qua kênh Zalo, máy chủ đã khai zalo_gateway": "Gửi danh sách cho bếp lúc chốt", chip "Mới ở 1.0.0";
       - "Tên bí mật zalo_bep_token": "Không mang giá trị; người cài chọn bí mật của họ";
       - "Công cụ trợ lý chỉ đọc": "Đếm suất ăn hôm nay";
-    - "Tham số khi cài": "Người nhận bản tổng hợp" (người, bắt buộc); "Số Zalo của bếp" (văn bản, bắt buộc);
-    - "Cài đặt theo đơn vị": "Giờ chốt danh sách" (mặc định 09:30); "Đơn giá suất" (mặc định 35.000 đ).
+    - hai khối cạnh nhau:
+      - "Tham số khi cài": "Người nhận bản tổng hợp" (người, bắt buộc); "Số Zalo của bếp" (văn bản, bắt buộc);
+      - "Cài đặt theo đơn vị": "Giờ chốt danh sách" (giờ, mặc định 09:30); "Đơn giá suất" (số tiền, mặc định 35.000 đ).
   - **"Chạy thử":**
     - chọn vai trò: "Nhân viên", "Trưởng phòng", "Người nhận bản tổng hợp";
-    - khung xem trang "Suất ăn hôm nay" với dữ liệu mẫu theo vai trò đã chọn;
-    - "Kịch bản thử": "Đăng ký rồi chốt danh sách" (12 bước) và "Hủy suất sau giờ chốt bị chặn" (4 bước), mỗi kịch bản có nút "Chạy" và kết quả lần chạy gần nhất.
+    - khung xem trang "Suất ăn hôm nay · Thứ Năm, 03/12/2026 · chốt lúc 09:30" với dữ liệu mẫu theo vai trò đã chọn. Tên trong dữ liệu mẫu đã xóa ("Người dùng mẫu 01"…):
+      - Nhân viên: suất hôm nay "Cơm gà xối mỡ", nút "Đổi món" và "Hủy suất" (khóa vì đã qua 09:30), bảng 3 dòng của mình;
+      - Trưởng phòng: "9 suất hôm nay", "2 chưa đăng ký", "315.000 đ", bảng dòng của Phòng Tổng hợp;
+      - Người nhận bản tổng hợp: Phòng Tổng hợp 9 suất, Phòng Kỹ thuật 17 suất, cộng 26 suất · 910.000 đ; số suất theo món; chip "Đã gửi bếp qua Zalo lúc 09:30";
+    - "Kịch bản thử": "Đăng ký rồi chốt danh sách" (12 bước) và "Hủy suất sau giờ chốt bị chặn" (4 bước), mỗi kịch bản có nút "Chạy" và kết quả lần chạy gần nhất ("Đạt · 03/12 10:14"); nút "Ghi kịch bản".
   - **"Phiên bản":**
-    - máy đề nghị "1.0.0 · bản lớn", lý do "Trường Món đổi kiểu từ Văn bản sang Liên kết tới Thực đơn";
+    - máy đề nghị "1.0.0 · bản lớn", lý do "Trường Món đổi kiểu từ Văn bản sang Liên kết tới Thực đơn", kèm các thay đổi so với 0.9.2 và mức của từng thay đổi: đổi kiểu trường Món (bản lớn), thêm trang Thực đơn tuần (bản nhỏ), thêm bước Gửi Zalo ở luồng Tổng hợp gửi bếp (bản nhỏ, thêm quyền);
     - "Bước chuyển dữ liệu": "Ghép Món theo tên vào Thực đơn. 3 dòng không khớp để trống và báo người bảo trì.";
-    - ô "Nhật ký thay đổi" (bắt buộc khi gửi);
-    - danh sách bản trước: 0.9.2, 0.9.1, 0.9.0.
-  - **"Manifest":** manifest do máy sinh, xem dạng cây hoặc văn bản, chỉ đọc. Chữ "Manifest tự sinh từ các đối tượng của gói. Không sửa tay."
+    - ô "Nhật ký thay đổi" (bắt buộc khi gửi), đã ghi ba dòng như ở 7d;
+    - danh sách bản trước: 0.9.2 (18/11, đang chạy, Chia sẻ có mời), 0.9.1 (05/11), 0.9.0 (22/10), mỗi bản một dòng thay đổi.
+  - **"Manifest":** manifest do máy sinh, xem dạng cây hoặc văn bản (YAML), chip "Chỉ đọc", nút "Sao chép" và "Tải tệp". Chữ "Manifest tự sinh từ các đối tượng của gói. Không sửa tay."
 - **Cột phải:**
-  - **"Kiểm tự động khi lưu":** "11 đạt · 1 cảnh báo · 0 lỗi", nút "Xem phiếu kiểm" (sang 7d);
-  - **"Người bảo trì":** Phạm Thu Hà, Lê Minh Tâm, nút "+ Thêm";
-  - **"Mời dùng thử":** Phòng Kỹ thuật, nút "+ Mời đơn vị";
-  - **"Trợ lý dựng gói":** ô nhập "Mô tả việc bạn muốn thêm…", gợi ý "Thêm báo cáo suất ăn theo tháng cho từng phòng". Trợ lý chỉ dựng nháp (§4.6).
+  - **"Kiểm tự động khi lưu":** "11 đạt · 1 cảnh báo · 0 lỗi" kèm thanh màu, khung vàng cho cảnh báo "Truy vấn có chỉ mục: Bộ lọc theo Ngày ở trang Suất ăn hôm nay chưa có chỉ mục." (khớp 7d), nút "Xem phiếu kiểm" (sang 7d);
+  - **"Người bảo trì":** Phạm Thu Hà, Lê Minh Tâm, nút "+ Thêm" (hộp chọn người);
+  - **"Mời dùng thử":** Phòng Kỹ thuật ("Đã cài 0.9.2 · 64 người"), nút "+ Mời đơn vị" (hộp chọn đơn vị; đơn vị mới hiện "chờ đồng ý");
+  - **"Trợ lý dựng gói":** chip "Chỉ dựng nháp", ô nhập "Mô tả việc bạn muốn thêm…", gợi ý "Thêm báo cáo suất ăn theo tháng cho từng phòng". Trợ lý chỉ dựng nháp (§4.6): gửi xong hiện khung "Nháp từ trợ lý" (Trang Báo cáo suất ăn tháng; Kiểu xem Suất ăn theo phòng và tháng) với nút "Giữ" và "Bỏ"; giữ thì trang mới vào cây.
 
 ## Dữ liệu
 - `pack_workspaces`: gói, chủ gói, người dựng, người bảo trì, schema thử `kobo_dev`, dữ liệu mẫu, người được mời thử.

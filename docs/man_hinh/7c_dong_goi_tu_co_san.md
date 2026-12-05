@@ -33,6 +33,7 @@ Biến những gì đơn vị đã tự dựng (bảng, biểu mẫu, luồng, t
   | Máy chủ đã khai: zalo_gateway | Luồng Tổng hợp gửi bếp › bước Gửi Zalo | Quyền gói xin "Gửi qua kênh Zalo" |
   | Bí mật: zalo_bep_token | Luồng Tổng hợp gửi bếp › bước Gửi Zalo | Quyền xin tên bí mật; người cài chọn bí mật của họ |
   | Bảng lõi: Tài khoản (tên, đơn vị) | Trường Người đăng ký | Quyền gói xin "Đọc Tài khoản" |
+  | Bảng lõi: Cây đơn vị | Trang Suất ăn hôm nay › nhóm theo phòng | Quyền gói xin "Đọc Cây đơn vị" |
   | Bảng của gói khác: Chấm công | Trường Ca làm (tra cứu) | Bỏ trường (phương án khác: thêm "Theo dõi chấm công 1.0" vào Gói cần) |
   | Dữ liệu thật: 412 dòng | Bảng Suất ăn | Không mang theo; tạo 40 dòng mẫu đã xóa tên |
 
@@ -40,7 +41,7 @@ Biến những gì đơn vị đã tự dựng (bảng, biểu mẫu, luồng, t
 - **Bước 3, thông tin gói:** tên gói, mô tả, danh mục, biểu tượng, chủ gói ("Phòng Tổng hợp"), người bảo trì.
 - **Cột phải, "Gói sẽ gồm"** (cập nhật theo lựa chọn):
   - "2 bảng · 1 biểu mẫu · 2 luồng · 2 trang";
-  - "Quyền gói xin: 4";
+  - "Quyền gói xin: 4" (Tài khoản, Cây đơn vị, Gửi qua kênh Zalo, tên bí mật). Công cụ trợ lý thêm sau ở xưởng (7b) là quyền thứ 5;
   - "Tham số khi cài: 2" ("Người nhận bản tổng hợp", "Số Zalo của bếp");
   - "Cài đặt theo đơn vị: 2";
   - "Gói cần: không";
@@ -75,6 +76,6 @@ Biến những gì đơn vị đã tự dựng (bảng, biểu mẫu, luồng, t
 7a, 7b; G1–G8 (đối tượng nguồn); D5 (đọc công thức bằng cây cú pháp); ADR 0010, 0011.
 
 ## Nghiệm thu
-- [ ] Đóng gói "Đăng ký suất ăn" phát hiện đủ 8 mục như bảng trên.
+- [ ] Đóng gói "Đăng ký suất ăn" phát hiện đủ 9 mục như bảng trên.
 - [ ] Gói nháp không chứa tên người thật hay dữ liệu thật.
 - [ ] Đối tượng gốc của Phòng Tổng hợp vẫn chạy như cũ sau khi đóng gói.

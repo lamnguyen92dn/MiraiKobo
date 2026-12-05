@@ -22,7 +22,7 @@ Trước khi một phiên bản đến tay đơn vị khác, máy kiểm toàn b
       - "Chỉ gọi máy chủ đã khai": "1 máy chủ: zalo_gateway";
       - "Không chạy mã": Đạt;
     - **"Quyền":**
-      - "Mọi truy cập ra ngoài gói có trong quyền xin": "4 quyền";
+      - "Mọi truy cập ra ngoài gói có trong quyền xin": "5 quyền";
       - "Trường nhạy cảm đã đánh dấu": "Không có trường nhạy cảm";
     - **"Chi phí":**
       - "Công thức không lồng quá sâu": "Sâu nhất 2 / 8";

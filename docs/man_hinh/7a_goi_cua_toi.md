@@ -15,43 +15,45 @@ Một chỗ cho người dựng thấy mọi gói mình phụ trách: mỗi gói
 - **Đầu trang:**
   - đường dẫn "Dựng gói › Gói của tôi", tiêu đề "Gói của tôi";
   - câu mô tả "Gói bạn dựng hoặc bảo trì, tầng phát hành và tình trạng dùng.";
-  - nút "Đóng gói từ có sẵn" (sang 7c) và nút chính "Tạo gói" (menu: "Từ đầu", "Từ mẫu khởi đầu").
+  - nút "Đóng gói từ có sẵn" (sang 7c) và nút chính "Tạo gói" (menu: "Từ đầu", "Từ mẫu khởi đầu"). "Từ đầu" mở hộp nhập tên gói, chủ gói Phòng Tổng hợp; "Từ mẫu khởi đầu" mở hộp chọn một trong 6 mẫu.
 - **Hàng số liệu:**
   - "3 gói đang dựng hoặc bảo trì";
   - "40 đơn vị đang dùng";
-  - "1.326 lượt chạy luồng 7 ngày";
+  - "2.828 lượt chạy luồng 7 ngày" (cộng lượt chạy của Theo dõi chấm công 2.520 và Đăng ký suất ăn 308 ở 7g);
   - "3 lỗi 7 ngày" (đỏ);
-  - "2 phản hồi chưa trả lời".
+  - "2 phản hồi chưa trả lời" (mỗi gói đang chạy một câu).
 - **Thẻ:** "Đang dựng và bảo trì" · "Được mời thử" · "Đề nghị loại mới".
-- **Bảng gói** (thẻ đầu). Cột: Gói, Tầng, Phiên bản, Người bảo trì, Đơn vị dùng, Lỗi 7 ngày, Phản hồi, Việc tiếp theo.
+- **Bảng gói** (thẻ đầu), rộng hết trang. Cột: Gói, Tầng, Phiên bản, Người bảo trì, Đơn vị dùng, Lỗi 7 ngày, Phản hồi, Việc tiếp theo.
+  - Dưới tên gói có một dòng mô tả ngắn. Cột Phản hồi ghi tổng số và dòng nhỏ "n chưa trả lời". Số lỗi lớn hơn 0 hiện chip đỏ.
   - **Đăng ký suất ăn:**
     - tầng "Chia sẻ có mời";
     - phiên bản "0.9.2 đang chạy · 1.0.0 chờ duyệt kho";
     - người bảo trì Phạm Thu Hà, Lê Minh Tâm;
-    - "2 đơn vị · 76 người", lỗi 0, phản hồi 2;
+    - "2 đơn vị · 76 người", lỗi 0, phản hồi 2 (1 chưa trả lời);
     - việc tiếp theo "Chờ duyệt kho từ 03/12 · hạn 08/12".
   - **Theo dõi chấm công:**
-    - tầng "Toàn công ty", phiên bản "1.0.2";
+    - tầng "Toàn công ty", phiên bản "1.0.2", dòng nhỏ "tự duyệt 28/11";
     - người bảo trì Phạm Thu Hà, Lê Minh Tâm;
-    - "38 đơn vị · 1.180 người", lỗi 3 (đỏ), phản hồi 4;
+    - "38 đơn vị · 1.180 người", lỗi 3 (đỏ), phản hồi 4 (1 chưa trả lời);
     - việc tiếp theo "Luồng Nhắc chấm công lỗi 3 lần ngày 04/12".
   - **Sổ trực lễ tân:**
     - tầng "Nháp", phiên bản "0.2.0 đang dựng";
     - người bảo trì Phạm Thu Hà;
     - "Mời thử: Tổ Lễ tân", lỗi "–", phản hồi 0;
     - việc tiếp theo "Kiểm tự động: 1 lỗi".
-- **Cột phải:**
-  - **"Việc cần làm":**
+- **Ba thẻ dưới bảng**, xếp cạnh nhau (bảng tám cột cần đủ bề rộng nên không đặt cột phải):
+  - **"Việc cần làm"**, mỗi việc có ô đánh dấu xong, dòng nguồn và liên kết "Trả lời", "Xem lỗi", "Mở xưởng":
     - "Trả lời câu hỏi của Phòng Kỹ thuật về Đăng ký suất ăn";
     - "Xem lỗi luồng Nhắc chấm công (04/12 07:00)";
     - "Sổ trực lễ tân: đổi người trực cụ thể thành tham số khi cài".
   - **"Quyền dựng của tôi":**
     - "Do Nguyễn Văn An cấp ngày 15/10/2026";
     - "Phạm vi: Phòng Tổng hợp và đơn vị con";
-    - "Tự phát hành tới tầng Chia sẻ có mời. Tầng Toàn công ty cần duyệt kho."
+    - "Tự phát hành tới tầng Chia sẻ có mời. Tầng Toàn công ty cần duyệt kho.";
+    - thanh bốn tầng "Trong đơn vị", "Chia sẻ có mời" (xanh, "Tự phát hành"), "Toàn công ty", "Chính thức" (xám, "Cần duyệt kho").
   - **"Hỗ trợ người dựng":** "Hướng dẫn dựng gói", "Mẫu khởi đầu (6)", "Kênh hỏi đáp của người dựng".
-- **Thẻ "Được mời thử":** gói của đơn vị khác mời Phòng Tổng hợp dùng thử. Mockup: "Theo dõi đào tạo 0.3.0 · Phòng PTPM".
-- **Thẻ "Đề nghị loại mới":** đề nghị gửi đội phát triển khi cần một loại chưa có. Mockup: "Phần tử Lịch tuần kéo thả · Đang xem xét · gửi 20/11".
+- **Thẻ "Được mời thử":** gói của đơn vị khác mời Phòng Tổng hợp dùng thử. Mockup: "Theo dõi đào tạo 0.3.0 · Phòng PTPM", mời 01/12 đến 15/12, "Chưa chạy thử", nút "Từ chối" và "Mở chạy thử".
+- **Thẻ "Đề nghị loại mới":** đề nghị gửi đội phát triển khi cần một loại chưa có. Mockup: "Phần tử Lịch tuần kéo thả · cho gói Sổ trực lễ tân · Đang xem xét · gửi 20/11". Nút "Gửi đề nghị loại mới" mở hộp: "Loại cần thêm" (bắt buộc), "Dùng để làm gì", "Cho gói"; gửi xong thêm một dòng "Đã gửi".
 
 ## Dữ liệu
 - `pack_workspaces`: gói đang dựng, chủ gói (đơn vị), người dựng, người bảo trì, người được mời thử.

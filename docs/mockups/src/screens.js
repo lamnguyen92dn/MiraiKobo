@@ -46,6 +46,10 @@ export const ROWS = [
     ["GvAdmin", "6h", "Quản trị", 1050],
     ["GvAI", "6i", "Mức độ dùng AI", 1030],
   ] },
+  { title: "7 · Xưởng dựng gói và kho mở", screens: [
+    ["MakerPacks", "7a", "Gói của tôi", 800],
+    ["MakerStudio", "7b", "Xưởng dựng gói", 970],
+  ] },
 ].map((r) => ({ ...r, screens: r.screens.map(([name, code, title, h]) => ({ name, code, title, h })) }));
 
 export const SCREENS = ROWS.flatMap((r) => r.screens);
