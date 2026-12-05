@@ -1,0 +1,44 @@
+# Việc hằng tuần của xưởng: báo cáo tuần (đăng vào issue #2, kèm nhận định của vai kiểm toán) và lượt dọn dẹp.
+name: Xưởng · hằng tuần
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"   # 08:00 thứ Hai giờ Việt Nam
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xuong
+  cancel-in-progress: false
+
+jobs:
+  tuan:
+    if: vars.XUONG_BAT == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      XUONG_BAT: "true"
+      GH_TOKEN: ${{ secrets.XUONG_GH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.XUONG_GH_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Báo cáo tuần
+        run: python -m xuong.dieu_phoi.bao_cao --ghi --dang
+      - name: Nhận định của vai kiểm toán
+        run: |
+          python -m xuong.dieu_phoi.vai_le kiem_toan > nhan_dinh.md
+          gh issue comment 2 --body-file nhan_dinh.md
+      - name: Dọn dẹp
+        run: python -m xuong.dieu_phoi.vai_le don_dep

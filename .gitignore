@@ -14,3 +14,8 @@ __pycache__/
 backups/
 docs/mockups/node_modules/
 docs/mockups/dist/
+
+# Xưởng phát triển tự động: nhật ký phiên (artifact CI), kết quả kiểm thử, kho kiểm thử giấu
+lo_trinh/phien/
+ket_qua/
+backend/tests/nghiem_thu/_giau/

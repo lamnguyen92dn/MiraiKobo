@@ -1,0 +1,59 @@
+# Luật kiến trúc rút từ nguyên tắc (§2) và ADR. Cổng PR chạy với --baseline-commit: chỉ chặn lỗi mới so với main.
+rules:
+  - id: sql-ghep-chuoi
+    message: >-
+      SQL ghép chuỗi. Giá trị phải là tham số; SQL công thức chỉ sinh từ cây cú pháp bằng psycopg.sql (ADR 0006).
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: $C.execute(f"...", ...)
+      - pattern: $C.execute("..." + $X, ...)
+      - pattern: $C.execute("...".format(...), ...)
+      - pattern: $C.execute("..." % $X, ...)
+
+  - id: http-dia-chi-viet-cung
+    message: >-
+      Gọi HTTP tới địa chỉ viết cứng. Chỉ gọi máy chủ đã khai, chọn theo mã (nguyên tắc 5).
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern-regex: (httpx|requests|urllib\.request)\.\w+\(\s*["']https?://
+      - pattern-regex: \.(get|post|put|patch|delete|request)\(\s*["']https?://
+
+  - id: truy-van-ngoai-tang-du-lieu
+    message: >-
+      Đọc hay ghi bảng nội bộ (kobo_data) ngoài tầng dữ liệu. Mọi truy cập dữ liệu đi qua backend/app/data/access.py (nguyên tắc 2).
+    languages: [python]
+    severity: ERROR
+    paths:
+      exclude:
+        - backend/app/data/**
+        - backend/migrations/**
+        - backend/tests/**
+    pattern-regex: \bkobo_data\.
+
+  - id: doc-cau-hinh-truc-tiep
+    message: >-
+      Đọc thẳng bảng cấu hình. Mọi lần đọc cấu hình đi qua config.objects_for (ADR 0015).
+    languages: [python]
+    severity: ERROR
+    paths:
+      exclude:
+        - backend/app/config/**
+        - backend/app/data/**
+        - backend/migrations/**
+        - backend/tests/**
+    pattern-regex: (?i)\b(from|join|update|into)\s+(datasets|dataset_fields|views|forms|services|automation_workflows|automation_nodes|pages|page_elements|page_data_sources|page_workflow_actions|nav_items)\b
+
+  - id: hanh-dong-duyet-thay-nguoi
+    message: >-
+      Loại hành động, bước luồng hay công cụ trợ lý gửi hoặc duyệt hồ sơ thay người. Không bao giờ được có (D3, nguyên tắc 1).
+    languages: [python]
+    severity: ERROR
+    paths:
+      include:
+        - backend/app/registry*
+        - backend/app/automations/**
+        - backend/app/pages/**
+        - backend/app/agent/**
+    pattern-regex: (?i)type\s*=\s*["'](submit|approve|reject|duyet|gui_ho_so|phe_duyet)[a-z_]*["']

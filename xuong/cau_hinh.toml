@@ -1,0 +1,93 @@
+# Cấu hình xưởng phát triển tự động (kế hoạch mục 13, ADR 0016).
+# Xưởng chỉ gọi tác tử khi biến kho mã XUONG_BAT = "true" (công tắc dừng).
+
+[hang]
+# Hãng A viết mã; hãng B kiểm. Vai đánh giá luôn khác hãng với vai lập trình.
+A = "claude"
+B = "codex"
+
+# Mẫu lệnh gọi tác tử không giao diện. {mo_hinh}, {so_luot}, {thu_muc} được thay khi chạy; lời nhắc đưa vào stdin.
+# Kiểm lại cờ theo bản CLI đang cài trước lần chạy thật đầu tiên (mục 13.9, bước 6).
+[lenh]
+claude = ["claude", "-p", "--model", "{mo_hinh}", "--output-format", "json", "--max-turns", "{so_luot}",
+          "--allowedTools", "Read,Edit,Write,Glob,Grep,Bash"]
+codex = ["codex", "exec", "--model", "{mo_hinh}", "--sandbox", "workspace-write", "--json", "-"]
+
+[vai.lap_ke_hoach]
+hang = "A"
+mo_hinh = "claude-opus-5-5"
+so_luot = 80
+
+[vai.kiem_ke_hoach]
+hang = "B"
+mo_hinh = "gpt-5.2-codex"
+so_luot = 40
+
+[vai.viet_kiem_thu]
+hang = "B"
+mo_hinh = "gpt-5.2-codex"
+so_luot = 120
+
+[vai.lap_trinh]
+hang = "A"
+mo_hinh = "claude-opus-5-5"
+so_luot = 250
+
+[vai.danh_gia]
+hang = "B"
+mo_hinh = "gpt-5.2-codex"
+so_luot = 120
+
+[vai.trong_tai]
+hang = "A"
+mo_hinh = "claude-opus-5-5"
+so_luot = 60
+
+[vai.giam_sat]
+hang = "B"
+mo_hinh = "gpt-5.2-codex"
+so_luot = 40
+
+[vai.don_dep]
+hang = "A"
+mo_hinh = "claude-sonnet-5-5"
+so_luot = 150
+
+[vai.kiem_toan]
+hang = "A"
+mo_hinh = "claude-sonnet-5-5"
+so_luot = 40
+
+[vai.soat_dac_ta]
+hang = "B"
+mo_hinh = "gpt-5.2-codex"
+so_luot = 200
+
+[ngan_sach]
+usd_moi_viec = 30.0
+gio_moi_viec = 4.0
+usd_moi_giai_doan = 1500.0
+
+# Lệnh chạy kiểm thử nghiệm thu. {junit} là tệp kết quả. Biến XUONG_NT_DANG_LAM do điều phối đặt.
+[kiem_thu.backend]
+thu_muc = "backend"
+lenh = ["python", "-m", "pytest", "-q", "tests/nghiem_thu", "-o", "junit_family=xunit1", "--junitxml", "{junit}"]
+
+[kiem_thu.e2e]
+thu_muc = "frontend"
+lenh = ["npx", "playwright", "test", "e2e/nghiem_thu", "--reporter=junit"]
+bien_junit = "PLAYWRIGHT_JUNIT_OUTPUT_NAME"
+
+[cong]
+so_lan_truot_toi_da = 3
+diem_danh_gia_toi_thieu = 4      # thang 1–5, từng tiêu chí
+so_lan_cham_cam_tinh = 3          # tiêu chí cảm tính: lấy đa số của 3 lần chấm
+ty_le_dot_bien_toi_thieu = 0.80
+ty_le_kiem_thu_giau = 0.30
+
+# Đường dẫn PR của tác tử không được sửa. Chỉ điều phối (khi trọng tài cho phép) hoặc người được sửa.
+[bao_ve]
+khong_bao_gio = ["frontend/src/styles.css"]
+can_nhan_doi_dac_ta = ["docs/adr/**", "docs/ke_hoach_nen_tang_du_lieu.md", "docs/man_hinh/**", "docs/mockups/**", "GLOSSARY.md"]
+chi_dieu_phoi = ["lo_trinh/**", "xuong/**", ".github/**", "AGENTS.md", "CLAUDE.md",
+                 "exec-plans/active/**", "exec-plans/completed/**", "exec-plans/hoan.json", "docs/quyet_dinh_tac_tu/**"]

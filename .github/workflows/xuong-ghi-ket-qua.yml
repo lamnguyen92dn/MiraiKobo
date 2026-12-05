@@ -1,0 +1,63 @@
+# Sau mỗi lần gộp vào main: chạy mọi kiểm thử nghiệm thu, ghi trạng thái đạt của từng mã NT vào lo_trinh/yeu_cau.json.
+# Chỉ luồng này (và điều phối) ghi trạng thái đạt (ADR 0016). Mã đã đạt mà nay trượt thì luồng báo đỏ.
+name: Xưởng · ghi kết quả
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "lo_trinh/**"
+      - "exec-plans/**"
+      - "docs/quyet_dinh_tac_tu/**"
+      - "tien_do.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xuong-ghi-ket-qua
+  cancel-in-progress: false
+
+jobs:
+  ghi:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:0.8.1-pg17@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21
+        env:
+          POSTGRES_USER: tthc
+          POSTGRES_PASSWORD: tthc_ci
+          POSTGRES_DB: tthc
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tthc -d tthc" --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql://tthc:tthc_ci@127.0.0.1:55432/tthc_test
+      XUONG_CHAY_TAT_CA: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.XUONG_GH_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Đặc tả và yeu_cau.json
+        run: |
+          python -m xuong.cong.gan_ma_nt --kiem
+          python -m xuong.cong.sinh_yeu_cau
+      - name: Kiểm thử nghiệm thu
+        run: |
+          PGPASSWORD=tthc_ci psql -h 127.0.0.1 -p 55432 -U tthc -d tthc -f backend/migrations/initdb/00_test_db.sql
+          cd backend
+          python -m pip install -q -r ../config/requirements.lock.txt
+          python -m pip install -q --no-deps vendor/deepseek_harness_sdk-0.2.1rc5-py3-none-any.whl
+          python -m pytest -q tests/nghiem_thu -o junit_family=xunit1 --junitxml=../ket_qua/nghiem_thu.xml || true
+      - name: Ghi trạng thái đạt
+        run: python -m xuong.cong.ghi_ket_qua --junit ket_qua/*.xml --lan-chay "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Đẩy lo_trinh/yeu_cau.json
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lo_trinh/yeu_cau.json
+          git diff --cached --quiet || { git commit -m "xuong: ghi kết quả kiểm thử nghiệm thu" && git push; }
