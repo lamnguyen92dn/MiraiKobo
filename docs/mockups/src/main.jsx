@@ -4,7 +4,7 @@ import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/500.css";
 import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/700.css";
-// app.css (có styles.css) phải nạp trước CSS của các màn, nên các màn nằm trong App.jsx, nhập sau.
+// Theme Tailwind và styles.css của sản phẩm. Các màn được nạp trong App.jsx (src/screens/*.jsx).
 import "./app.css";
 import App from "./App.jsx";
 

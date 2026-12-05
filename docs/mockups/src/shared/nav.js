@@ -52,7 +52,7 @@ export const gvNav = (active, role, { maker = false } = {}) => {
   gv.push(n("gvai", "Mức độ dùng AI", "ai", "#/GvAI"));
   const nav = [{ label: "Không gian", items: [n("home", "Trang của tôi", "home", "#/Workspace")] }, { label: "Giao việc", items: gv }];
   if (r === "ld") nav.push({ label: "Phòng Tổng hợp", items: [n("tables", "Bảng dữ liệu", "table", "#/Tables"), n("forms", "Biểu mẫu", "form", "#/FormBuilder"), n("proc", "Quy trình", "flow", "#/GvProcesses"), n("auto", "Tự động hóa", "bolt", "#/GvAutomation"), n("page", "Trang của đơn vị", "grid", "#/PageBuilder")] });
-  if (maker) nav.push({ label: "Dựng gói", items: [n("mine", "Gói của tôi", "box", "#/MakerPacks"), n("health", "Sức khỏe gói", "pulse", "#/PackHealth")] });
+  if (maker) nav.push({ label: "Dựng gói", items: [n("mine", "Gói của tôi", "box", "#/MakerPacks"), n("health", "Sức khỏe gói", "pulse", "#/PackHealth?view=owner")] });
   return nav;
 };
 

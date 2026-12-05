@@ -46,6 +46,6 @@ export default function App() {
   useEffect(() => { document.title = meta ? `${meta.code} · ${meta.title} · Mockup MiraiKobo` : "Mockup · MiraiKobo"; }, [meta]);
   const Screen = COMPONENT[name];
   if (!Screen) return <Gallery />;
-  return <div className={`scr-${name}`}><Screen /></div>;
+  return <Screen />;
 }
 

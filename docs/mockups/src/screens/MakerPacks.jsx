@@ -46,7 +46,7 @@ const STATS = [
   { n: "3", t: "gói đang dựng hoặc bảo trì" },
   { n: "40", t: "đơn vị đang dùng" },
   { n: "2.828", t: "lượt chạy luồng 7 ngày" },
-  { n: "3", t: "lỗi 7 ngày", cls: "text-error", href: "#/PackHealth" },
+  { n: "3", t: "lỗi 7 ngày", cls: "text-error", href: "#/PackHealth?view=owner" },
   { n: "2", t: "phản hồi chưa trả lời", cls: "text-warning" },
 ];
 
@@ -73,7 +73,7 @@ const PACKS = [
 
 const TODOS = [
   { id: "t1", t: "Trả lời câu hỏi của Phòng Kỹ thuật về Đăng ký suất ăn", meta: "Hỏi đáp · 02/12 15:40", ic: D.chat, act: "Trả lời", href: "#" },
-  { id: "t2", t: "Xem lỗi luồng Nhắc chấm công (04/12 07:00)", meta: "Theo dõi chấm công · lặp 3 lần", ic: D.alert, act: "Xem lỗi", href: "#/PackHealth", tone: "err" },
+  { id: "t2", t: "Xem lỗi luồng Nhắc chấm công (04/12 07:00)", meta: "Theo dõi chấm công · lặp 3 lần", ic: D.alert, act: "Xem lỗi", href: "#/PackHealth?view=owner", tone: "err" },
   { id: "t3", t: "Sổ trực lễ tân: đổi người trực cụ thể thành tham số khi cài", meta: "Kiểm tự động · 1 lỗi", ic: D.key, act: "Mở xưởng", href: "#" },
 ];
 
@@ -230,8 +230,8 @@ export default function MakerPacks() {
                     {p.err === null
                       ? <span className="text-muted">–</span>
                       : p.err > 0
-                        ? <a className={`chip chip-err no-underline hover:underline ${NUM} text-[12.5px] font-semibold`} href="#/PackHealth" onClick={(e) => e.stopPropagation()} title="Mở Sức khỏe gói">{p.err} lỗi</a>
-                        : <a className={`text-fg no-underline hover:underline ${NUM}`} href="#/PackHealth" onClick={(e) => e.stopPropagation()} title="Mở Sức khỏe gói">0</a>}
+                        ? <a className={`chip chip-err no-underline hover:underline ${NUM} text-[12.5px] font-semibold`} href="#/PackHealth?view=owner" onClick={(e) => e.stopPropagation()} title="Mở Sức khỏe gói">{p.err} lỗi</a>
+                        : <a className={`text-fg no-underline hover:underline ${NUM}`} href="#/PackHealth?view=owner" onClick={(e) => e.stopPropagation()} title="Mở Sức khỏe gói">0</a>}
                   </span>
                   <span className="leading-[1.35]">
                     <span className={`block ${NUM}`}>{p.fb}</span>
