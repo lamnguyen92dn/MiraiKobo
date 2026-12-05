@@ -1,6 +1,5 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./GvTaskForm.css";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -94,6 +93,64 @@ const HTCHIP = { 'Nháp': 'chip chip-plain', 'Chờ duyệt': 'chip chip-info', 
 const ICON_OK = 'M20 6 9 17l-5-5';
 const ICON_ERR = 'M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z';
 const clamp = (v) => Math.max(0, Math.min(100, v));
+/* ---------- Lớp Tailwind dùng chung trong màn ---------- */
+// Đặt lại phông của nút theo phần tử cha (không có preflight).
+const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
+// Đầu khối: tiêu đề, chip trạng thái dồn sang phải (thêm ml-auto trên chip).
+const BH = 'flex gap-2.5 items-center';
+const BH_H3 = 'm-0 text-[15px]';
+// Biểu mẫu: lưới hai cột, ô trường, nhãn, ô nhập, ô chỉ đọc, dòng báo lỗi.
+const G2 = 'grid grid-cols-2 gap-3';
+const FLD = 'flex flex-col gap-1.25 min-w-0';
+const LBL = 'text-[13px] font-medium text-fg flex gap-1.5 items-center flex-wrap';
+const INPUT = 'input h-9 text-[13.5px]';
+const AREA = 'input h-auto py-2 px-3 text-[13.5px] leading-[1.45] resize-none';
+const SEL = 'sel-trigger h-9 text-[13.5px]';
+const RO = 'flex items-center min-h-9 py-1.5 px-3 rounded-xl bg-bg text-[13.5px] leading-[1.4]';
+const ERR = 'text-[12px] text-[#a12a2a] flex gap-2 items-center';
+// Nút chọn ngày của trường bổ sung; ph là chưa chọn, bad là bắt buộc mà trống.
+const dateBtn = (ph, bad) => 'flex items-center justify-between gap-2 w-full h-9 py-0 pr-2.5 pl-3 border rounded-xl bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] cursor-pointer text-left'
+  + (ph ? ' text-[#9aa1ad]' : ' text-fg') + (bad ? ' border-[#e5484d]' : ' border-line-strong');
+// Nút của nhóm lựa chọn; on là đang chọn, bad là bắt buộc mà trống.
+const segBtn = (on, bad) => 'h-7.5 py-0 px-2.5 border rounded-[9px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] cursor-pointer'
+  + (bad ? ' border-[#f0b3b3]' : on ? ' border-primary' : ' border-line-strong')
+  + (on ? ' bg-[#f2f5fc] text-primary font-semibold' : ' bg-white text-fg [font-weight:inherit]');
+// Thẻ tệp đính kèm và thẻ thành viên, kèm nút gỡ.
+const FILE = 'inline-flex gap-1.5 items-center py-1 pr-1.5 pl-2.5 border border-line-strong rounded-full text-[12.5px] bg-white';
+const FILE_X = `w-5 h-5 border-0 rounded-full bg-transparent text-[#9aa1ad] cursor-pointer ${FONT_INH}`;
+// Ma trận phân bổ KNL: mỗi hàng là một lưới, mỗi ô là một span. Hàng tổng (MC_F) không có viền dưới.
+const MR3 = 'grid grid-cols-[132px_repeat(3,minmax(0,1fr))] text-[12.5px]';
+const MR2 = 'grid grid-cols-[132px_repeat(2,minmax(0,1fr))] text-[12.5px]';
+const MC0 = 'py-1.75 px-2 border-r border-r-[#f1f2f5] last:border-r-0 flex flex-col justify-center gap-px min-w-0';
+const MC = MC0 + ' border-b border-b-line';
+const MC_H = MC + ' bg-[#f9fafb]';
+const MC_W = MC + ' bg-[#fbfcfe]';
+const MC_F = MC0 + ' bg-[#f9fafb]';
+const MC_SMALL = 'text-[11px] text-muted';
+const MC_EM = 'not-italic text-[11px] font-semibold';
+const OK_C = 'text-[#0f6b4e]', BAD_C = 'text-[#a12a2a]';
+// Ô tăng giảm tỷ lệ trong ma trận.
+const STEP = 'inline-flex items-center gap-0.5 border border-line-strong rounded-[9px] bg-white p-px';
+const STEP_BTN = 'w-5.5 h-5.5 border-0 rounded-[7px] bg-transparent text-[#4b5563] [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-[14px] leading-none cursor-pointer hover:bg-[#eef1f6] hover:text-primary';
+const STEP_B = 'min-w-10 text-center tabular-nums text-[12.5px]';
+// Nhãn tổng mỗi cột: đủ hoặc lệch 100%.
+const TOT_B = 'inline-flex items-center justify-center py-px px-2 rounded-full text-[11.5px] font-semibold whitespace-nowrap';
+const TOT = { ok: TOT_B + ' bg-[#e3f4ec] text-[#0f6b4e]', bad: TOT_B + ' bg-[#fde7e7] text-[#a12a2a]' };
+// Bước của tuyến duyệt; RS_M là bước tự động.
+const RS = 'flex gap-2.5 items-start text-[13px] leading-[1.45]';
+const RS_I = 'not-italic w-5.5 h-5.5 rounded-full text-[12px] font-bold inline-flex items-center justify-center flex-none';
+const RS_N = RS_I + ' bg-[#e8edf8] text-primary';
+const RS_M = RS_I + ' bg-[#fdf1dc] text-[#8a5300]';
+const RS_SMALL = 'block text-muted text-[12px]';
+// Dòng lịch sử: chấm tròn bên trái, vạch nối xuống dòng sau (trừ dòng cuối).
+const TL_LI = "relative pb-3 pl-5.5 text-[12.5px] leading-[1.45] before:content-[''] before:absolute before:left-1.5 before:top-3.5 before:bottom-0 before:w-0.5 before:bg-line-strong last:before:hidden";
+const TL_I = 'absolute left-0 top-0.75 rounded-full [box-shadow:0_0_0_3px_#fff]';
+const TL_SMALL = 'block text-muted text-[11.5px]';
+// Mục trong danh sách hồ sơ hồi tố; on là hồ sơ đang xem.
+const hi = (on) => `flex flex-col gap-0.5 w-full py-2 px-2.5 border-0 rounded-[10px] ${FONT_INH} text-left cursor-pointer text-fg `
+  + (on ? 'bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]' : 'bg-transparent hover:bg-bg');
+// Thanh trạng thái dính ở cuối biểu mẫu: đỏ khi còn mục chưa hợp lệ, xanh khi đã đủ.
+const BAR = 'sticky bottom-0 z-5 flex gap-3 items-center py-3 px-4 border rounded-[14px] [box-shadow:0_-4px_16px_rgb(16_24_40_/_.06)]';
 const goiTen = (ds) => (ds.length <= 2 ? ds.join(', ') : ds.slice(0, 2).join(', ') + ' và ' + (ds.length - 2) + ' mục nữa');
 
 function useGvTaskForm() {
@@ -117,12 +174,11 @@ function useGvTaskForm() {
     return {
       label: f.label, req: f.req,
       isText: f.kind === 'text' || f.kind === 'number', isDate: f.kind === 'date', isChoice: f.kind === 'choice' || f.kind === 'bool',
-      value: v, ph: 'Nhập ' + f.label.toLowerCase(), inCls: missing ? 'input invalid' : 'input',
-      dateText: v || 'Chọn ngày', dateCls: 'gf-date' + (v ? '' : ' ph') + (missing ? ' bad' : ''),
-      segCls: 'gf-seg' + (missing ? ' bad' : ''),
-      opts: f.opts.map((o) => ({ label: o, on: o === v, cls: o === v ? 'on' : '', pick: () => set({ xv: { ...xv, [f.id]: o } }) })),
+      value: v, ph: 'Nhập ' + f.label.toLowerCase(), inCls: INPUT + (missing ? ' invalid' : ''),
+      dateText: v || 'Chọn ngày', dateCls: dateBtn(!v, missing),
+      opts: f.opts.map((o) => ({ label: o, on: o === v, cls: segBtn(o === v, missing), pick: () => set({ xv: { ...xv, [f.id]: o } }) })),
       missing, fill,
-      wrapCls: 'gf-f' + (f.id === 'dskhach' || f.id === 'mucdo' ? ' af-wide' : '')
+      wrapCls: FLD + (f.id === 'dskhach' || f.id === 'mucdo' ? ' af-wide' : '')
     };
   });
   const extraBlocking = extra.some((f) => f.missing);
@@ -187,20 +243,22 @@ function useGvTaskForm() {
     files: [{ name: 'ke-hoach-hoi-nghi-2026.docx', size: '214 KB' }, { name: 'du-toan-kinh-phi.xlsx', size: '38 KB' }],
     people: PEOPLE.map((p) => ({ ...p, removable: p.role !== 'Chủ trì' })),
     knlChip: t2.length ? 'chip chip-err' : 'chip chip-ok', knlChipText: t2.length ? t2[0] : 'Đã đủ',
-    wCls: wTotal === 100 ? 'gf-ok' : 'gf-bad', wText: wTotal + '%' + (wTotal === 100 ? ' · đủ' : wTotal < 100 ? ' · còn thiếu ' + (100 - wTotal) + '%' : ' · vượt ' + (wTotal - 100) + '%'),
+    wCls: MC_EM + ' ' + (wTotal === 100 ? OK_C : BAD_C), wText: wTotal + '%' + (wTotal === 100 ? ' · đủ' : wTotal < 100 ? ' · còn thiếu ' + (100 - wTotal) + '%' : ' · vượt ' + (wTotal - 100) + '%'),
     knl: KNL.map((k) => {
       const c = colTot[k.id];
       return { ...k, w: w[k.id],
         wDec: () => set({ w: { ...w, [k.id]: clamp(w[k.id] - 10) } }), wInc: () => set({ w: { ...w, [k.id]: clamp(w[k.id] + 10) } }),
-        totCls: c === 100 ? 'gf-tot ok' : 'gf-tot bad', totText: c + '%' + (c === 100 ? ' · đủ' : c < 100 ? ' · thiếu ' + (100 - c) + '%' : ' · vượt ' + (c - 100) + '%') };
+        totCls: c === 100 ? TOT.ok : TOT.bad, totText: c + '%' + (c === 100 ? ' · đủ' : c < 100 ? ' · thiếu ' + (100 - c) + '%' : ' · vượt ' + (c - 100) + '%') };
     }),
     rows: PEOPLE.map((p) => ({ name: p.name, role: p.role, cells: KNL.map((k) => {
       const key = p.id + '|' + k.id; const v = a[key];
-      return { v, aria: p.name + ' trong ' + k.name, cls: 'gf-cell' + (v === 0 ? ' zero' : '') + (p.role === 'Chủ trì' ? ' lead' : ''),
+      return { v, aria: p.name + ' trong ' + k.name, cls: MC + ' items-center' + (p.role === 'Chủ trì' ? ' bg-[#fbfdff]' : ''),
+        bCls: STEP_B + (v === 0 ? ' text-[#9aa1ad] font-medium' : ' text-strong'),
         dec: () => set({ a: { ...a, [key]: clamp(v - 10) } }), inc: () => set({ a: { ...a, [key]: clamp(v + 10) } }) };
     }) })),
     hasMsg: !!msg, msgCls: msg ? MSG[msg][0] : '', msgIcon: msg ? MSG[msg][1] : '', msgText: msg ? MSG[msg][2] : '',
-    barCls: count ? 'gf-bar' : 'gf-bar done',
+    barCls: BAR + (count ? ' border-[#f0c9c9] bg-[#fff8f8]' : ' border-[#bfe5d3] bg-[#f4fbf7]'),
+    barTitleCls: 'text-[14px] ' + (count ? BAD_C : OK_C),
     barTitle: count ? 'Còn ' + count + ' mục chưa hợp lệ' : 'Đã đủ thông tin',
     barText: count ? summary : 'Bấm Giao việc để giao và thông báo cho người thực hiện.',
     draftLabel: isEdit ? 'Lưu thay đổi' : 'Lưu nháp',
@@ -215,11 +273,11 @@ function useGvTaskForm() {
     ht: {
       create: () => setState({ ht: 'new', htMsg: '' }),
       stats: [['Tổng hồ sơ', items.length], ['Nháp của tôi', cnt('Nháp')], ['Chờ duyệt', cnt('Chờ duyệt')], ['Đã duyệt', cnt('Đã duyệt')], ['Đã trả lại', cnt('Đã trả lại')]].map(([k, n]) => ({ k, n })),
-      items: items.map((x) => ({ code: x.code, name: x.name, st: x.st, when: x.when, chip: HTCHIP[x.st], cls: 'gf-hi' + (x.code === htSel ? ' on' : ''), pick: () => setState({ ht: x.code, htMsg: '' }) })),
+      items: items.map((x) => ({ code: x.code, name: x.name, st: x.st, when: x.when, chip: HTCHIP[x.st], cls: hi(x.code === htSel), pick: () => setState({ ht: x.code, htMsg: '' }) })),
       title: isNew ? 'Tạo hồ sơ công việc hồi tố' : (canEdit ? 'Sửa hồ sơ công việc hồi tố · ' : 'Hồ sơ công việc hồi tố · ') + h.code,
       st: isDraftSel && htSent ? 'Chờ duyệt' : h.st, chip: HTCHIP[isDraftSel && htSent ? 'Chờ duyệt' : h.st],
       hasBanner: !!banner, banner, bannerCls,
-      name: h.name, type: h.type, start: h.start, end, endCls: dateBad ? 'input invalid' : 'input', dateBad,
+      name: h.name, type: h.type, start: h.start, end, endCls: INPUT + (dateBad ? ' invalid' : ''), dateBad,
       fixDate: () => setState({ htFixed: true, htMsg: '' }),
       reason: h.reason, result: h.result, files: h.files, members: h.members,
       canEdit, sendLabel: h.st === 'Đã trả lại' ? 'Sửa & gửi lại' : 'Gửi duyệt',
@@ -229,7 +287,7 @@ function useGvTaskForm() {
 }
 
 export default function GvTaskForm() {
-  const { nav, who, eyebrow, title, subtitle, isGiao, modeBtn, tabs, codeText, curStatus, isEdit, taskName, typeOpen, toggleType, typeName, types, leadReq, leadHint, chungChip, chungText, typeChanged, noExtra, extra, isAttt, knlChip, knlChipText, people, knl, wCls, wText, rows, files, hasMsg, msgCls, msgIcon, msgText, barCls, barTitle, barText, saveDraft, draftLabel, submit, isDx, dx, isHt, ht } = useGvTaskForm();
+  const { nav, who, eyebrow, title, subtitle, isGiao, modeBtn, tabs, codeText, curStatus, isEdit, taskName, typeOpen, toggleType, typeName, types, leadReq, leadHint, chungChip, chungText, typeChanged, noExtra, extra, isAttt, knlChip, knlChipText, people, knl, wCls, wText, rows, files, hasMsg, msgCls, msgIcon, msgText, barCls, barTitleCls, barTitle, barText, saveDraft, draftLabel, submit, isDx, dx, isHt, ht } = useGvTaskForm();
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="chip">
       <main className="content">
@@ -249,10 +307,10 @@ export default function GvTaskForm() {
           </div>
           {isGiao ? (
             <>
-              <div className="gf-ctx">
-                <span>Phòng quản lý <b>Phòng Tổng hợp</b></span>
-                <span>Người lập <b>Nguyễn Văn An · Lãnh đạo</b></span>
-                <span>Mã <b>{codeText}</b></span>
+              <div className="flex gap-4.5 flex-wrap items-center text-[13px] text-muted">
+                <span>Phòng quản lý <b className="text-strong font-semibold">Phòng Tổng hợp</b></span>
+                <span>Người lập <b className="text-strong font-semibold">Nguyễn Văn An · Lãnh đạo</b></span>
+                <span>Mã <b className="text-strong font-semibold">{codeText}</b></span>
                 <span>Trạng thái hiện tại <span className="bg-[#eef0f3] text-[#4b5563] inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">{curStatus}</span></span>
               </div>
               {isEdit ? (
@@ -266,20 +324,20 @@ export default function GvTaskForm() {
               <div className="grid grid-cols-[minmax(0,1fr)_576px] gap-4 items-start">
                 <div className="flex flex-col gap-3.5 min-w-0">
                   <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Thông tin chung">
-                    <div className="gf-bh"><h3>Thông tin chung</h3><span className="chip chip-ok">Đã đủ</span></div>
-                    <div className="gf-g2">
-                      <div className="gf-f af-wide">
-                        <label>Tên công việc <span className="req-star">*</span></label>
-                        <input className="input" defaultValue={taskName} aria-label="Tên công việc" readOnly />
+                    <div className={BH}><h3 className={BH_H3}>Thông tin chung</h3><span className="chip chip-ok ml-auto">Đã đủ</span></div>
+                    <div className={G2}>
+                      <div className={`${FLD} af-wide`}>
+                        <label className={LBL}>Tên công việc <span className="req-star">*</span></label>
+                        <input className={INPUT} defaultValue={taskName} aria-label="Tên công việc" readOnly />
                       </div>
-                      <div className="gf-f af-wide">
-                        <label>Nội dung thực hiện <span className="req-star">*</span></label>
-                        <textarea className="input" rows="2" aria-label="Nội dung thực hiện" readOnly defaultValue={"Lập kế hoạch, chuẩn bị hội trường, tài liệu và khách mời; tổng hợp tham luận của các phòng."} />
+                      <div className={`${FLD} af-wide`}>
+                        <label className={LBL}>Nội dung thực hiện <span className="req-star">*</span></label>
+                        <textarea className={AREA} rows="2" aria-label="Nội dung thực hiện" readOnly defaultValue={"Lập kế hoạch, chuẩn bị hội trường, tài liệu và khách mời; tổng hợp tham luận của các phòng."} />
                       </div>
-                      <div className="gf-f">
-                        <label>Loại công việc <span className="req-star">*</span></label>
+                      <div className={FLD}>
+                        <label className={LBL}>Loại công việc <span className="req-star">*</span></label>
                         <div className="sel">
-                          <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-expanded={typeOpen} onClick={toggleType}>
+                          <button className={SEL} type="button" aria-haspopup="listbox" aria-expanded={typeOpen} onClick={toggleType}>
                             <span className="sel-val">{typeName}</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
@@ -299,15 +357,15 @@ export default function GvTaskForm() {
                           ) : null}
                         </div>
                       </div>
-                      <div className="gf-f">
-                        <label>
+                      <div className={FLD}>
+                        <label className={LBL}>
                           {"Ban/Phòng chủ trì nghiệp vụ "}
                           {leadReq ? (
                             <span className="req-star">*</span>
                           ) : null}
                         </label>
                         <div className="sel">
-                          <button className="sel-trigger" type="button">
+                          <button className={SEL} type="button">
                             <span className="sel-val">Phòng Tổng hợp</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
@@ -316,10 +374,10 @@ export default function GvTaskForm() {
                         </div>
                         <span className="text-[11.5px] text-muted leading-[1.4]">{leadHint}</span>
                       </div>
-                      <div className="gf-f">
-                        <label>Ưu tiên <span className="req-star">*</span></label>
+                      <div className={FLD}>
+                        <label className={LBL}>Ưu tiên <span className="req-star">*</span></label>
                         <div className="sel">
-                          <button className="sel-trigger" type="button">
+                          <button className={SEL} type="button">
                             <span className="sel-val">Cao</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
@@ -327,17 +385,17 @@ export default function GvTaskForm() {
                           </button>
                         </div>
                       </div>
-                      <div className="gf-f">
-                        <label>Ngày bắt đầu · Ngày kết thúc (Hạn) <span className="req-star">*</span></label>
+                      <div className={FLD}>
+                        <label className={LBL}>Ngày bắt đầu · Ngày kết thúc (Hạn) <span className="req-star">*</span></label>
                         <div className="flex gap-1.5">
-                          <input className="input" defaultValue="07/12/2026" aria-label="Ngày bắt đầu" readOnly />
-                          <input className="input" defaultValue="26/12/2026" aria-label="Ngày kết thúc" readOnly />
+                          <input className={INPUT} defaultValue="07/12/2026" aria-label="Ngày bắt đầu" readOnly />
+                          <input className={INPUT} defaultValue="26/12/2026" aria-label="Ngày kết thúc" readOnly />
                         </div>
                       </div>
                     </div>
                   </section>
                   <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Thông tin bổ sung theo Loại công việc">
-                    <div className="gf-bh"><h3>Thông tin bổ sung theo Loại công việc</h3><span className={chungChip}>{chungText}</span></div>
+                    <div className={BH}><h3 className={BH_H3}>Thông tin bổ sung theo Loại công việc</h3><span className={`${chungChip} ml-auto`}>{chungText}</span></div>
                     {typeChanged ? (
                       <div className="callout info py-1.75 px-2.5">
                         <span>Đã đổi Loại công việc thành "{typeName}". Giá trị đã nhập ở các trường bổ sung trước đó đã được xóa.</span>
@@ -346,10 +404,10 @@ export default function GvTaskForm() {
                     {noExtra ? (
                       <div className="justify-center border-[1.5px] border-dashed border-[#d5dbe6] rounded-xl py-2.5 px-3 text-[12.5px] text-muted flex gap-2.5 items-center">Loại "Công việc thường" không có trường bổ sung.</div>
                     ) : null}
-                    <div className="gf-g2">
+                    <div className={G2}>
                       {(extra || []).map((f, i_f) => (
                         <div key={i_f} className={f.wrapCls}>
-                          <span className="gf-fl">
+                          <span className={LBL}>
                             {f.label}
                             {f.req ? (
                               <span className="req-star">*</span>
@@ -369,14 +427,14 @@ export default function GvTaskForm() {
                             </button>
                           ) : null}
                           {f.isChoice ? (
-                            <div className={f.segCls} role="radiogroup" aria-label={f.label}>
+                            <div className="flex gap-1 flex-wrap" role="radiogroup" aria-label={f.label}>
                               {(f.opts || []).map((o, i_o) => (
                                 <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
                               ))}
                             </div>
                           ) : null}
                           {f.missing ? (
-                            <span className="gf-err">Không được để trống.</span>
+                            <span className={ERR}>Không được để trống.</span>
                           ) : null}
                         </div>
                       ))}
@@ -390,12 +448,12 @@ export default function GvTaskForm() {
                 </div>
                 <div className="flex flex-col gap-3.5 min-w-0">
                   <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Thành viên, KNL và phân bổ tỷ lệ">
-                    <div className="gf-bh"><h3>Thành viên, KNL và phân bổ tỷ lệ</h3><span className={knlChip}>{knlChipText}</span></div>
-                    <div className="gf-g2">
-                      <div className="gf-f">
-                        <label>Chủ trì <span className="req-star">*</span></label>
+                    <div className={BH}><h3 className={BH_H3}>Thành viên, KNL và phân bổ tỷ lệ</h3><span className={`${knlChip} ml-auto`}>{knlChipText}</span></div>
+                    <div className={G2}>
+                      <div className={FLD}>
+                        <label className={LBL}>Chủ trì <span className="req-star">*</span></label>
                         <div className="sel">
-                          <button className="sel-trigger" type="button">
+                          <button className={SEL} type="button">
                             <span className="sel-val">Phạm Thu Hà</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
@@ -403,10 +461,10 @@ export default function GvTaskForm() {
                           </button>
                         </div>
                       </div>
-                      <div className="gf-f">
-                        <label>Thêm Phối hợp</label>
+                      <div className={FLD}>
+                        <label className={LBL}>Thêm Phối hợp</label>
                         <div className="sel">
-                          <button className="sel-trigger" type="button">
+                          <button className={SEL} type="button">
                             <span className="sel-ph">Chọn người trong phòng…</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
@@ -417,19 +475,19 @@ export default function GvTaskForm() {
                     </div>
                     <div className="flex gap-1.5 flex-wrap">
                       {(people || []).map((pp, i_pp) => (
-                        <span key={i_pp} className="gf-chipm">
-                          <b>{pp.name}</b>
-                          <small>{pp.role}</small>
+                        <span key={i_pp} className="inline-flex gap-1.5 items-center py-1 pr-1.5 pl-2.5 rounded-full bg-[#f2f5fc] text-[12.5px]">
+                          <b className="font-semibold text-strong">{pp.name}</b>
+                          <small className="text-primary text-[11.5px]">{pp.role}</small>
                           {pp.removable ? (
-                            <button type="button" aria-label={`Xóa ${pp.name}`}>✕</button>
+                            <button className="w-4.5 h-4.5 border-0 rounded-full bg-transparent text-muted cursor-pointer [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-none" type="button" aria-label={`Xóa ${pp.name}`}>✕</button>
                           ) : null}
                         </span>
                       ))}
                     </div>
-                    <div className="gf-f">
-                      <label>Thêm KNL</label>
+                    <div className={FLD}>
+                      <label className={LBL}>Thêm KNL</label>
                       <div className="sel">
-                        <button className="sel-trigger" type="button">
+                        <button className={SEL} type="button">
                           <span className="sel-val">KNL01, KNL07, KNL02</span>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M6 9l6 6 6-6" />
@@ -439,55 +497,55 @@ export default function GvTaskForm() {
                     </div>
                     <p className="m-0 py-2 px-2.5 rounded-[10px] bg-[#f7f8fa] text-[12px] text-[#4b5563] leading-[1.5]">Tỷ trọng các KNL cộng lại phải bằng 100%. Trong mỗi KNL, tổng tỷ lệ của các thành viên phải bằng 100%.</p>
                     <div className="border border-line-strong rounded-xl overflow-hidden" role="grid" aria-label="Ma trận phân bổ KNL">
-                      <div className="gf-mr gf-mh">
-                        <span><b className="text-[12px]">Thành viên</b></span>
+                      <div className={MR3}>
+                        <span className={MC_H}><b className="text-[12px]">Thành viên</b></span>
                         {(knl || []).map((k, i_k) => (
-                          <span key={i_k}>
+                          <span key={i_k} className={MC_H}>
                             <span className="font-mono text-[11px] text-primary font-semibold">{k.code}</span>
                             <span className="font-semibold text-strong text-[12px] leading-[1.25]">{k.name}</span>
-                            <small>{k.level} · <button className="link text-[11px] min-h-0" type="button">Bỏ</button></small>
+                            <small className={MC_SMALL}>{k.level} · <button className="link text-[11px] min-h-0" type="button">Bỏ</button></small>
                           </span>
                         ))}
                       </div>
-                      <div className="gf-mr gf-mw">
-                        <span><b>Tỷ trọng <span className="req-star">*</span></b><em className={wCls}>{wText}</em></span>
+                      <div className={MR3}>
+                        <span className={MC_W}><b>Tỷ trọng <span className="req-star">*</span></b><em className={wCls}>{wText}</em></span>
                         {(knl || []).map((k, i_k) => (
-                          <span key={i_k} className="gf-cell">
-                            <span className="gf-step">
-                              <button type="button" aria-label={`Giảm tỷ trọng ${k.name}`} onClick={k.wDec}>−</button>
-                              <b>{k.w}%</b>
-                              <button type="button" aria-label={`Tăng tỷ trọng ${k.name}`} onClick={k.wInc}>+</button>
+                          <span key={i_k} className={MC_W + ' items-center'}>
+                            <span className={STEP}>
+                              <button className={STEP_BTN} type="button" aria-label={`Giảm tỷ trọng ${k.name}`} onClick={k.wDec}>−</button>
+                              <b className={STEP_B + ' text-strong'}>{k.w}%</b>
+                              <button className={STEP_BTN} type="button" aria-label={`Tăng tỷ trọng ${k.name}`} onClick={k.wInc}>+</button>
                             </span>
                           </span>
                         ))}
                       </div>
                       {(rows || []).map((r, i_r) => (
-                        <div key={i_r} className="gf-mr">
-                          <span><b>{r.name}</b><small>{r.role}</small></span>
+                        <div key={i_r} className={MR3}>
+                          <span className={MC}><b>{r.name}</b><small className={MC_SMALL}>{r.role}</small></span>
                           {(r.cells || []).map((c, i_c) => (
                             <span key={i_c} className={c.cls}>
-                              <span className="gf-step">
-                                <button type="button" aria-label={`Giảm ${c.aria}`} onClick={c.dec}>−</button>
-                                <b>{c.v}%</b>
-                                <button type="button" aria-label={`Tăng ${c.aria}`} onClick={c.inc}>+</button>
+                              <span className={STEP}>
+                                <button className={STEP_BTN} type="button" aria-label={`Giảm ${c.aria}`} onClick={c.dec}>−</button>
+                                <b className={c.bCls}>{c.v}%</b>
+                                <button className={STEP_BTN} type="button" aria-label={`Tăng ${c.aria}`} onClick={c.inc}>+</button>
                               </span>
                             </span>
                           ))}
                         </div>
                       ))}
-                      <div className="gf-mr gf-mf">
-                        <span><b>Tổng mỗi cột</b><em className="gf-bad">phải bằng 100%</em></span>
+                      <div className={MR3}>
+                        <span className={MC_F}><b>Tổng mỗi cột</b><em className={MC_EM + ' ' + BAD_C}>phải bằng 100%</em></span>
                         {(knl || []).map((k, i_k) => (
-                          <span key={i_k} className="gf-cell"><span className={k.totCls}>{k.totText}</span></span>
+                          <span key={i_k} className={MC_F + ' items-center'}><span className={k.totCls}>{k.totText}</span></span>
                         ))}
                       </div>
                     </div>
                   </section>
                   <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Tệp đính kèm">
-                    <div className="gf-bh"><h3>Tệp đính kèm</h3><span className="chip chip-plain ml-auto">Không bắt buộc</span></div>
+                    <div className={BH}><h3 className={BH_H3}>Tệp đính kèm</h3><span className="chip chip-plain ml-auto">Không bắt buộc</span></div>
                     <div className="flex gap-1.5 flex-wrap">
                       {(files || []).map((x, i_x) => (
-                        <span key={i_x} className="gf-file">{x.name} <small>{x.size}</small><button type="button" aria-label="Gỡ tệp">✕</button></span>
+                        <span key={i_x} className={FILE}>{x.name} <small className="text-muted">{x.size}</small><button className={FILE_X} type="button" aria-label="Gỡ tệp">✕</button></span>
                       ))}
                       <span className="py-1 px-2.5 border-[1.5px] border-dashed border-[#d5dbe6] rounded-xl text-[12.5px] text-muted flex gap-2.5 items-center">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -509,7 +567,7 @@ export default function GvTaskForm() {
                 </div>
               ) : null}
               <div className={barCls} role="status" aria-live="polite">
-                <div className="gf-bst"><b>{barTitle}</b><span>{barText}</span></div>
+                <div className="flex flex-col gap-0.5 min-w-0 text-[12.5px] text-[#4b5563] leading-[1.45]"><b className={barTitleCls}>{barTitle}</b><span>{barText}</span></div>
                 <span className="grow" />
                 {" "}
                 <button className="btn" type="button" onClick={saveDraft}>{draftLabel}</button>
@@ -522,58 +580,58 @@ export default function GvTaskForm() {
             <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-4 items-start">
               <div className="flex flex-col gap-3.5 min-w-0">
                 <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Đề xuất công việc">
-                  <div className="gf-bh"><h3>Thông tin chung</h3><span className="chip chip-ok">Đã đủ</span></div>
-                  <div className="gf-g2">
-                    <div className="gf-f af-wide">
-                      <label>Tên công việc <span className="req-star">*</span></label>
-                      <div className="gf-ro">Khảo sát mức độ hài lòng nội bộ</div>
+                  <div className={BH}><h3 className={BH_H3}>Thông tin chung</h3><span className="chip chip-ok ml-auto">Đã đủ</span></div>
+                  <div className={G2}>
+                    <div className={`${FLD} af-wide`}>
+                      <label className={LBL}>Tên công việc <span className="req-star">*</span></label>
+                      <div className={RO + ' text-fg'}>Khảo sát mức độ hài lòng nội bộ</div>
                     </div>
-                    <div className="gf-f af-wide">
-                      <label>Nội dung thực hiện <span className="req-star">*</span></label>
-                      <div className="gf-ro">Thiết kế phiếu khảo sát, gửi toàn công ty qua eOffice, tổng hợp kết quả và đề xuất cải tiến.</div>
+                    <div className={`${FLD} af-wide`}>
+                      <label className={LBL}>Nội dung thực hiện <span className="req-star">*</span></label>
+                      <div className={RO + ' text-fg'}>Thiết kế phiếu khảo sát, gửi toàn công ty qua eOffice, tổng hợp kết quả và đề xuất cải tiến.</div>
                     </div>
-                    <div className="gf-f"><label>Loại công việc <span className="req-star">*</span></label><div className="gf-ro">Công việc thường</div></div>
-                    <div className="gf-f"><label>Ưu tiên <span className="req-star">*</span></label><div className="gf-ro">Trung bình</div></div>
-                    <div className="gf-f"><label>Ngày bắt đầu <span className="req-star">*</span></label><div className="gf-ro">08/12/2026</div></div>
-                    <div className="gf-f"><label>Ngày kết thúc <span className="req-star">*</span></label><div className="gf-ro">31/12/2026</div></div>
+                    <div className={FLD}><label className={LBL}>Loại công việc <span className="req-star">*</span></label><div className={RO + ' text-fg'}>Công việc thường</div></div>
+                    <div className={FLD}><label className={LBL}>Ưu tiên <span className="req-star">*</span></label><div className={RO + ' text-fg'}>Trung bình</div></div>
+                    <div className={FLD}><label className={LBL}>Ngày bắt đầu <span className="req-star">*</span></label><div className={RO + ' text-fg'}>08/12/2026</div></div>
+                    <div className={FLD}><label className={LBL}>Ngày kết thúc <span className="req-star">*</span></label><div className={RO + ' text-fg'}>31/12/2026</div></div>
                   </div>
                 </section>
                 <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Thành viên và KNL của đề xuất">
-                  <div className="gf-bh"><h3>Thành viên, KNL và phân bổ tỷ lệ</h3><span className="chip chip-ok">Đã đủ</span></div>
-                  <div className="gf-f">
-                    <label>Chủ trì <span className="req-star">*</span></label>
-                    <div className="gf-ro dis">Lê Minh Tâm</div>
+                  <div className={BH}><h3 className={BH_H3}>Thành viên, KNL và phân bổ tỷ lệ</h3><span className="chip chip-ok ml-auto">Đã đủ</span></div>
+                  <div className={FLD}>
+                    <label className={LBL}>Chủ trì <span className="req-star">*</span></label>
+                    <div className={RO + ' text-muted'}>Lê Minh Tâm</div>
                     <span className="text-[11.5px] text-muted leading-[1.4]">Chủ trì mặc định là người gửi đề xuất. Chỉ Lãnh đạo phòng mới đổi được.</span>
                   </div>
                   <div className="border border-line-strong rounded-xl overflow-hidden">
-                    <div className="gf-mr gf-mh grid-cols-[132px_repeat(2,minmax(0,1fr))]">
-                      <span><b className="text-[12px]">Thành viên</b></span>
-                      <span><span className="font-mono text-[11px] text-primary font-semibold">KNL01</span><span className="font-semibold text-strong text-[12px] leading-[1.25]">Tổng hợp – báo cáo</span></span>
-                      <span><span className="font-mono text-[11px] text-primary font-semibold">KNL04</span><span className="font-semibold text-strong text-[12px] leading-[1.25]">Nhân sự – đào tạo</span></span>
+                    <div className={MR2}>
+                      <span className={MC_H}><b className="text-[12px]">Thành viên</b></span>
+                      <span className={MC_H}><span className="font-mono text-[11px] text-primary font-semibold">KNL01</span><span className="font-semibold text-strong text-[12px] leading-[1.25]">Tổng hợp – báo cáo</span></span>
+                      <span className={MC_H}><span className="font-mono text-[11px] text-primary font-semibold">KNL04</span><span className="font-semibold text-strong text-[12px] leading-[1.25]">Nhân sự – đào tạo</span></span>
                     </div>
-                    <div className="gf-mr gf-mw grid-cols-[132px_repeat(2,minmax(0,1fr))]">
-                      <span><b>Tỷ trọng</b><em className="gf-ok">100% · đủ</em></span>
-                      <span className="gf-cell"><b>60%</b></span>
-                      <span className="gf-cell"><b>40%</b></span>
+                    <div className={MR2}>
+                      <span className={MC_W}><b>Tỷ trọng</b><em className={MC_EM + ' ' + OK_C}>100% · đủ</em></span>
+                      <span className={MC_W + ' items-center'}><b>60%</b></span>
+                      <span className={MC_W + ' items-center'}><b>40%</b></span>
                     </div>
-                    <div className="gf-mr grid-cols-[132px_repeat(2,minmax(0,1fr))]">
-                      <span><b>Lê Minh Tâm</b><small>Chủ trì</small></span>
-                      <span className="gf-cell"><b>100%</b></span>
-                      <span className="gf-cell"><b>100%</b></span>
+                    <div className={MR2}>
+                      <span className={MC}><b>Lê Minh Tâm</b><small className={MC_SMALL}>Chủ trì</small></span>
+                      <span className={MC + ' items-center'}><b>100%</b></span>
+                      <span className={MC + ' items-center'}><b>100%</b></span>
                     </div>
-                    <div className="gf-mr gf-mf grid-cols-[132px_repeat(2,minmax(0,1fr))]">
-                      <span><b>Tổng mỗi cột</b></span>
-                      <span className="gf-cell"><span className="gf-tot ok">100%</span></span>
-                      <span className="gf-cell"><span className="gf-tot ok">100%</span></span>
+                    <div className={MR2}>
+                      <span className={MC_F}><b>Tổng mỗi cột</b></span>
+                      <span className={MC_F + ' items-center'}><span className={TOT.ok}>100%</span></span>
+                      <span className={MC_F + ' items-center'}><span className={TOT.ok}>100%</span></span>
                     </div>
                   </div>
                   <div className="flex gap-1.5 flex-wrap">
-                    <span className="gf-file">mau-phieu-khao-sat.docx <small>46 KB</small><button type="button" aria-label="Gỡ tệp">✕</button></span>
+                    <span className={FILE}>mau-phieu-khao-sat.docx <small className="text-muted">46 KB</small><button className={FILE_X} type="button" aria-label="Gỡ tệp">✕</button></span>
                   </div>
                 </section>
               </div>
               <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Gửi đề xuất">
-                <div className="gf-bh"><h3>{dx.head}</h3><span className={`${dx.chip} ml-auto`}>{dx.chipText}</span></div>
+                <div className={BH}><h3 className={BH_H3}>{dx.head}</h3><span className={`${dx.chip} ml-auto`}>{dx.chipText}</span></div>
                 <div className="flex flex-col gap-2.5">
                   {dx.showChecks ? (
                     <div>
@@ -595,13 +653,13 @@ export default function GvTaskForm() {
                   <div>
                     <h4 className="mt-0 mb-2 mx-0">Tuyến duyệt</h4>
                     <div className="flex flex-col gap-2">
-                      <div className="gf-rs">
-                        <i>1</i>
-                        <div>Lãnh đạo phòng: <b>Nguyễn Văn An</b><small>Duyệt (được sửa nội dung trước khi duyệt) hoặc trả lại kèm lý do</small></div>
+                      <div className={RS}>
+                        <i className={RS_N}>1</i>
+                        <div>Lãnh đạo phòng: <b>Nguyễn Văn An</b><small className={RS_SMALL}>Duyệt (được sửa nội dung trước khi duyệt) hoặc trả lại kèm lý do</small></div>
                       </div>
-                      <div className="gf-rs">
-                        <i className="m">⚡</i>
-                        <div>Chuyển sang Đang thực hiện<small>Tự động sau khi duyệt · thông báo cho người được giao</small></div>
+                      <div className={RS}>
+                        <i className={RS_M}>⚡</i>
+                        <div>Chuyển sang Đang thực hiện<small className={RS_SMALL}>Tự động sau khi duyệt · thông báo cho người được giao</small></div>
                       </div>
                     </div>
                   </div>
@@ -613,14 +671,14 @@ export default function GvTaskForm() {
                         </svg>
                         <span>Đã gửi đề xuất. Công việc <b>GV-0147</b> đã được tạo ở trạng thái Chờ duyệt và đang chờ Lãnh đạo phòng duyệt.</span>
                       </div>
-                      <ul className="gf-tl">
-                        <li>
-                          <i className="ok" />
+                      <ul className="list-none m-0 p-0 flex flex-col gap-0">
+                        <li className={TL_LI}>
+                          <i className={TL_I + ' w-3.5 h-3.5 bg-[#22a06b]'} />
                           Lê Minh Tâm gửi hồ sơ Đề xuất công việc
-                          <small>03/12 16:20 · 5/5 mục kiểm tra đạt · GV-0147 ở trạng thái Chờ duyệt</small>
+                          <small className={TL_SMALL}>03/12 16:20 · 5/5 mục kiểm tra đạt · GV-0147 ở trạng thái Chờ duyệt</small>
                         </li>
-                        <li><i className="cur" />Chờ Nguyễn Văn An duyệt<small>Hàng chờ "Duyệt công việc"</small></li>
-                        <li><i className="wait" />GV-0147 chuyển sang Đang thực hiện<small>08/12 → 31/12</small></li>
+                        <li className={TL_LI}><i className={TL_I + ' w-3.5 h-3.5 bg-primary'} />Chờ Nguyễn Văn An duyệt<small className={TL_SMALL}>Hàng chờ "Duyệt công việc"</small></li>
+                        <li className={TL_LI}><i className={TL_I + ' w-2.5 h-2.5 bg-white border-2 border-dashed border-[#9aa1ad]'} />GV-0147 chuyển sang Đang thực hiện<small className={TL_SMALL}>08/12 → 31/12</small></li>
                       </ul>
                     </>
                   ) : null}
@@ -662,77 +720,77 @@ export default function GvTaskForm() {
                 </div>
                 <div className="grid grid-cols-5 gap-1.5">
                   {(ht.stats || []).map((x, i_x) => (
-                    <div key={i_x} className="gf-stat"><b>{x.n}</b>{x.k}</div>
+                    <div key={i_x} className="border border-line rounded-[10px] py-1.5 px-2 bg-white text-[11.5px] text-muted"><b className="block text-[17px] text-strong">{x.n}</b>{x.k}</div>
                   ))}
                 </div>
                 <div className="flex flex-col gap-0.5 border border-line rounded-[14px] bg-white p-2" role="listbox" aria-label="Hồ sơ hồi tố">
                   {(ht.items || []).map((h, i_h) => (
                     <button key={i_h} className={h.cls} type="button" onClick={h.pick}>
-                      <span className="row-between"><small className="mono">{h.code}</small><span className={h.chip}>{h.st}</span></span>
-                      <b>{h.name}</b>
-                      <small>{h.when}</small>
+                      <span className="row-between gap-1.5"><small className="mono text-[11.5px] text-muted">{h.code}</small><span className={h.chip}>{h.st}</span></span>
+                      <b className="text-[13px] font-semibold text-strong leading-[1.35]">{h.name}</b>
+                      <small className="text-[11.5px] text-muted">{h.when}</small>
                     </button>
                   ))}
                 </div>
               </div>
               <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Hồ sơ hồi tố">
-                <div className="gf-bh"><h3>{ht.title}</h3><span className={`${ht.chip} ml-auto`}>{ht.st}</span></div>
+                <div className={BH}><h3 className={BH_H3}>{ht.title}</h3><span className={`${ht.chip} ml-auto`}>{ht.st}</span></div>
                 {ht.hasBanner ? (
                   <div className={ht.bannerCls}><span>{ht.banner}</span></div>
                 ) : null}
                 <h4 className="m-0">Thông tin công việc (đã thực hiện trong quá khứ)</h4>
-                <div className="gf-g2">
-                  <div className="gf-f af-wide">
-                    <label>Tên công việc <span className="req-star">*</span></label>
-                    <input className="input" defaultValue={ht.name} placeholder="Tên việc đã làm" aria-label="Tên công việc hồi tố" readOnly />
+                <div className={G2}>
+                  <div className={`${FLD} af-wide`}>
+                    <label className={LBL}>Tên công việc <span className="req-star">*</span></label>
+                    <input className={INPUT} defaultValue={ht.name} placeholder="Tên việc đã làm" aria-label="Tên công việc hồi tố" readOnly />
                   </div>
-                  <div className="gf-f">
-                    <label>Loại công việc <span className="req-star">*</span></label>
-                    <input className="input" defaultValue={ht.type} placeholder="Chọn loại" aria-label="Loại công việc" readOnly />
+                  <div className={FLD}>
+                    <label className={LBL}>Loại công việc <span className="req-star">*</span></label>
+                    <input className={INPUT} defaultValue={ht.type} placeholder="Chọn loại" aria-label="Loại công việc" readOnly />
                   </div>
-                  <div className="gf-f"><label>Phòng quản lý</label><div className="gf-ro dis">Phòng Tổng hợp</div></div>
-                  <div className="gf-f">
-                    <label>Ngày bắt đầu <span className="req-star">*</span> <small className="muted">(quá khứ)</small></label>
-                    <input className="input" defaultValue={ht.start} placeholder="dd/mm/yyyy" aria-label="Ngày bắt đầu" readOnly />
+                  <div className={FLD}><label className={LBL}>Phòng quản lý</label><div className={RO + ' text-muted'}>Phòng Tổng hợp</div></div>
+                  <div className={FLD}>
+                    <label className={LBL}>Ngày bắt đầu <span className="req-star">*</span> <small className="muted">(quá khứ)</small></label>
+                    <input className={INPUT} defaultValue={ht.start} placeholder="dd/mm/yyyy" aria-label="Ngày bắt đầu" readOnly />
                   </div>
-                  <div className="gf-f">
-                    <label>Ngày kết thúc <span className="req-star">*</span> <small className="muted">(quá khứ)</small></label>
+                  <div className={FLD}>
+                    <label className={LBL}>Ngày kết thúc <span className="req-star">*</span> <small className="muted">(quá khứ)</small></label>
                     <input className={ht.endCls} defaultValue={ht.end} placeholder="dd/mm/yyyy" aria-label="Ngày kết thúc" readOnly />
                     {" "}
                     {ht.dateBad ? (
-                      <span className="gf-err">
+                      <span className={ERR}>
                         {"Ngày bắt đầu/kết thúc phải ở quá khứ (hôm nay 04/12/2026) "}
-                        <button className="link" type="button" onClick={ht.fixDate}>Đổi thành 03/12/2026</button>
+                        <button className="link text-[12px] min-h-5" type="button" onClick={ht.fixDate}>Đổi thành 03/12/2026</button>
                       </span>
                     ) : null}
                   </div>
                 </div>
                 <h4 className="mt-1 mb-0 mx-0">Lý do hồi tố & kết quả</h4>
-                <div className="gf-g2">
-                  <div className="gf-f af-wide">
-                    <label>Lý do hồi tố <span className="req-star">*</span></label>
-                    <textarea className="input" rows="2" placeholder="Lý do việc này chưa được giao trên hệ thống khi thực hiện" aria-label="Lý do hồi tố" readOnly defaultValue={ht.reason} />
+                <div className={G2}>
+                  <div className={`${FLD} af-wide`}>
+                    <label className={LBL}>Lý do hồi tố <span className="req-star">*</span></label>
+                    <textarea className={AREA} rows="2" placeholder="Lý do việc này chưa được giao trên hệ thống khi thực hiện" aria-label="Lý do hồi tố" readOnly defaultValue={ht.reason} />
                   </div>
-                  <div className="gf-f af-wide">
-                    <label>Kết quả đã hoàn thành <span className="req-star">*</span></label>
-                    <textarea className="input" rows="2" placeholder="Sản phẩm, số liệu đạt được" aria-label="Kết quả đã hoàn thành" readOnly defaultValue={ht.result} />
+                  <div className={`${FLD} af-wide`}>
+                    <label className={LBL}>Kết quả đã hoàn thành <span className="req-star">*</span></label>
+                    <textarea className={AREA} rows="2" placeholder="Sản phẩm, số liệu đạt được" aria-label="Kết quả đã hoàn thành" readOnly defaultValue={ht.result} />
                   </div>
-                  <div className="gf-f af-wide">
-                    <label>Minh chứng</label>
+                  <div className={`${FLD} af-wide`}>
+                    <label className={LBL}>Minh chứng</label>
                     <div className="flex gap-1.5 flex-wrap">
                       {(ht.files || []).map((x, i_x) => (
-                        <span key={i_x} className="gf-file">{x.name} <small>{x.size}</small></span>
+                        <span key={i_x} className={FILE}>{x.name} <small className="text-muted">{x.size}</small></span>
                       ))}
                       <button className="link text-[12.5px] min-h-6.5" type="button">+ Đính kèm</button>
                     </div>
                   </div>
                 </div>
-                <div className="gf-f"><label>Thành viên, KNL và phân bổ tỷ lệ</label><div className="gf-ro">{ht.members}</div></div>
+                <div className={FLD}><label className={LBL}>Thành viên, KNL và phân bổ tỷ lệ</label><div className={RO + ' text-fg'}>{ht.members}</div></div>
                 <div className="border-t border-t-line pt-2.5 flex flex-col gap-2.5">
-                  <div className="gf-rs"><i>1</i><div>Lãnh đạo phòng: <b>Nguyễn Văn An</b><small>Duyệt hoặc trả lại kèm lý do</small></div></div>
-                  <div className="gf-rs">
-                    <i className="m">⚡</i>
-                    <div>Ghi nhận công việc Hoàn thành (hồi tố)<small>Tự động sau khi duyệt · công việc hồi tố chỉ đọc</small></div>
+                  <div className={RS}><i className={RS_N}>1</i><div>Lãnh đạo phòng: <b>Nguyễn Văn An</b><small className={RS_SMALL}>Duyệt hoặc trả lại kèm lý do</small></div></div>
+                  <div className={RS}>
+                    <i className={RS_M}>⚡</i>
+                    <div>Ghi nhận công việc Hoàn thành (hồi tố)<small className={RS_SMALL}>Tự động sau khi duyệt · công việc hồi tố chỉ đọc</small></div>
                   </div>
                 </div>
                 {ht.canEdit ? (
