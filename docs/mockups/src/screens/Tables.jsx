@@ -502,7 +502,7 @@ export default function Tables() {
                       </div>
                       <div className={FL}><small className={FL_S}>Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng</small><div className={FV_RO}>{sel.bookings}</div></div>
                       <div className={FL}><small className={FL_S}>Tình trạng · Công thức</small><div className={FV_RO}><span className={sel.stCls}>{sel.st}</span></div></div>
-                      <div className="border-t border-dashed border-t-line-strong pt-2.5">
+                      <div className="border-t [border-top-style:dashed] border-t-line-strong pt-2.5">
                         <button className="link text-[13px] min-h-6" type="button">▾ Trường ẩn trong kiểu xem này (3)</button>
                         <div className={FL + ' mt-1.5'}><small className={FL_S}>Bảo trì đến · Ngày</small><div className={FV}>{sel.maint}</div></div>
                         <div className={FL + ' mt-2.5'}><small className={FL_S}>Lịch đặt phòng · Liên kết tới bảng</small><div className={FV}>{sel.links} lịch đặt</div></div>

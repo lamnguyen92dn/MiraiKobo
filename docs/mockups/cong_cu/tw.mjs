@@ -85,7 +85,12 @@ function border(side, v) {
   if (w === "1px" || w == null) out.push(`border${sfx}`);
   else if (/^[02-8]px$/.test(w)) out.push(`border${sfx}-${parseInt(w)}`);
   else out.push(`border${sfx}-[${w}]`);
-  if (st && st !== "solid") out.push(`border-${st}`);
+  if (st && st !== "solid") {
+    // border-dashed đặt kiểu cho cả bốn cạnh (không có preflight thì ba cạnh kia hiện viền 3px): viền một cạnh dùng thuộc tính riêng
+    const sides = { t: ["top"], r: ["right"], b: ["bottom"], l: ["left"], x: ["left", "right"], y: ["top", "bottom"] }[side];
+    if (sides) sides.forEach((s) => out.push(`[border-${s}-style:${st}]`));
+    else out.push(`border-${st}`);
+  }
   if (c) { const cc = color(c); if (!cc) return null; out.push(`border${sfx}-${cc}`); }
   return out.join(" ");
 }

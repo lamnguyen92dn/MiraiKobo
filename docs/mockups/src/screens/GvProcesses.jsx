@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./GvProcesses.css";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -70,16 +69,20 @@ const WHO6 = {
 };
 const who6 = (w) => ({ av: w.ini, name: w.name, sub: w.sub });
 const NAV = gvNav('proc');
+// Nhãn loại bước (Hồ sơ, Luồng, Quy tắc, Dòng).
+const TAG_B = 'inline-flex items-center py-0 px-1.75 h-4.75 rounded-full text-[11px] font-semibold whitespace-nowrap flex-none';
 const TAG = {
-  hoso: { label: 'Hồ sơ', long: 'Hồ sơ · cần duyệt', cls: 'gp-tag t-hoso', color: '#1746a2', fl: 'Hồ sơ' },
-  luong: { label: 'Luồng', long: 'Luồng · tự động', cls: 'gp-tag t-luong', color: '#b26b00', fl: 'Luồng tự động' },
-  quytac: { label: 'Quy tắc', long: 'Quy tắc · kiểm tra', cls: 'gp-tag t-quytac', color: '#0f6b4e', fl: 'Quy tắc' },
-  dong: { label: 'Dòng', long: 'Dòng · nhập trực tiếp', cls: 'gp-tag t-dong', color: '#7b8494', fl: 'Nhập dòng' }
+  hoso: { label: 'Hồ sơ', long: 'Hồ sơ · cần duyệt', cls: TAG_B + ' bg-[#e8edf8] text-primary', color: '#1746a2', fl: 'Hồ sơ' },
+  luong: { label: 'Luồng', long: 'Luồng · tự động', cls: TAG_B + ' bg-[#fdf1dc] text-[#8a5300]', color: '#b26b00', fl: 'Luồng tự động' },
+  quytac: { label: 'Quy tắc', long: 'Quy tắc · kiểm tra', cls: TAG_B + ' bg-[#e3f4ec] text-[#0f6b4e]', color: '#0f6b4e', fl: 'Quy tắc' },
+  dong: { label: 'Dòng', long: 'Dòng · nhập trực tiếp', cls: TAG_B + ' bg-[#eef0f3] text-[#4b5563]', color: '#7b8494', fl: 'Nhập dòng' }
 };
 const N = (id, label, sub, x, y, tone, kind, badge) => ({ id, label, sub: sub || '', x: Math.round(72 + (x - 80) * 1.09), y, tone: tone || 'blue', kind: kind || 'state', badge: badge || '' });
 const E = (from, to, label, kind, step, curve, lo) => ({ from, to, label, kind, step, curve: curve || 0, lo: lo || [0, 0] });
 const S = (tag, t, who, via, route, rule, flow) => ({ tag, t, who, via, route: route || '—', rule: rule || '—', flow: flow || '—' });
-const ST = { live: ['Đang áp dụng', 'chip chip-ok', 'gp-dot ok'], draft: ['Bản nháp', 'chip chip-plain', 'gp-dot off'] };
+// Chấm trạng thái ở danh sách quy trình: xanh là đang áp dụng, xám là bản nháp.
+const DOT = 'w-1.75 h-1.75 rounded-full flex-none ml-auto';
+const ST = { live: ['Đang áp dụng', 'chip chip-ok', DOT + ' bg-[#22a06b]'], draft: ['Bản nháp', 'chip chip-plain', DOT + ' bg-[#c3c9d4]'] };
 const P = [
   { id: 'giao', group: 'giao_viec', name: 'Giao việc', st: 'live',
     desc: 'Lãnh đạo lập việc và giao thẳng, không qua duyệt. Ghi một dòng vào bảng Công việc.',
@@ -283,9 +286,38 @@ const P = [
     ] }
 ];
 const GROUPS = [['giao_viec', 'Giao việc'], ['nhac_han', 'Nhắc hạn'], ['bao_cao_tuan', 'Báo cáo tuần'], ['du_an', 'Dự án'], ['diem_k', 'Điểm K tháng'], ['knl', 'Khung năng lực và đánh giá KNL'], ['hoi_to', 'Hồi tố'], ['tai_lieu', 'Kho tài liệu'], ['lõi', 'Lõi']];
-const EC = { hoso: 'gp-lab e-hoso', luong: 'gp-lab e-luong', quytac: 'gp-lab e-quytac', dong: 'gp-lab e-dong', ret: 'gp-lab e-ret' };
-const TONE = { blue: 'gp-node t-blue', warn: 'gp-node t-warn', ok: 'gp-node t-ok', err: 'gp-node t-err', draft: 'gp-node t-draft', muted: 'gp-node t-muted' };
-const KC = { start: ' k-start', flow: ' k-flow', state: '' };
+// Nút lọc bước theo loại; on là bộ lọc đang chọn.
+const FB = 'inline-flex gap-1.5 items-center h-7.5 py-0 px-2.75 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] cursor-pointer whitespace-nowrap';
+const FB_ON = ' border-primary bg-[#f2f5fc] text-primary font-semibold';
+const FB_OFF = ' border-line-strong bg-white [font-weight:inherit] text-fg hover:border-[#c9d3ea]';
+// Mục quy trình ở cột trái; on là quy trình đang mở.
+const LI = 'flex flex-col w-full py-1.25 px-2 border-0 rounded-[9px] [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer text-fg';
+// Nhãn trên mũi tên: ô số màu theo loại bước; on là bước đang chọn, mờ đi khi bị lọc.
+const LAB = 'absolute -translate-1/2 inline-flex gap-1 items-center w-max max-w-24 py-0.5 pr-1.5 pl-0.75 rounded-lg bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-[10.5px] leading-[1.2] text-left cursor-pointer';
+const LAB_I = 'not-italic flex-none w-3.75 h-3.75 rounded-full inline-flex items-center justify-center text-[9.5px] font-bold text-white';
+const EC = { hoso: 'bg-primary', luong: 'bg-[#b26b00]', quytac: 'bg-[#0f6b4e]', dong: 'bg-muted', ret: 'bg-[#a12a2a]' };
+// Ô trên sơ đồ. Ô trạng thái tô màu theo tone; điểm bắt đầu (start) và luồng tự động (flow) có viền đứt, màu riêng.
+const NODE = 'absolute flex items-center justify-center border-[1.5px] [box-shadow:0_1px_2px_rgb(16_24_40_/_.06)] text-center py-0.5 px-1.5';
+const TONE = {
+  blue: ['border-[#9db2e0] bg-[#f6f8fd]', 'text-primary'],
+  warn: ['border-[#e8c58a] bg-[#fffaf0]', 'text-[#8a5300]'],
+  ok: ['border-[#9fd5bd] bg-[#f3fbf7]', 'text-[#0f6b4e]'],
+  err: ['border-[#ecb0b0] bg-[#fff6f6]', 'text-[#a12a2a]'],
+  draft: ['border-[#d5dae2] bg-white', 'text-[#4b5563]'],
+  muted: ['border-[#d5dae2] bg-bg', 'text-muted']
+};
+const nodeCls = (tone, kind) => kind === 'start'
+  ? { cls: NODE + ' flex-col gap-px rounded-full border-dashed border-[#9aa1ad] bg-white', bCls: 'text-[12px] font-medium leading-[1.15] text-[#4b5563]' }
+  : kind === 'flow'
+    ? { cls: NODE + ' gap-1.5 rounded-[10px] border-dashed border-[#e0b25c] bg-[#fffaf0]', bCls: 'text-[11.5px] font-semibold leading-[1.15] text-[#8a5300] text-left' }
+    : { cls: NODE + ' flex-col gap-px rounded-xl ' + TONE[tone][0], bCls: 'text-[12px] font-semibold leading-[1.15] ' + TONE[tone][1] };
+// Chú giải nét vẽ dưới sơ đồ.
+const LG = 'inline-flex gap-1.5 items-center';
+const EM = 'inline-block w-5.5 h-0 border-t-2';
+// Bảng bước: mỗi ô có vạch dưới và vạch phải (ô cuối không có vạch phải). TH là ô tiêu đề.
+const ROW = 'grid grid-cols-[188px_92px_minmax(0,1.25fr)_108px_minmax(0,1.2fr)_minmax(0,1.15fr)] text-[12.5px] leading-[1.45]';
+const CELL = 'px-2.25 border-b border-b-line border-r border-r-[#f1f2f5] last:border-r-0 min-w-0';
+const TH = CELL + ' py-1.75 bg-[#f9fafb] text-[#4b5563] font-medium text-[12px]';
 const DRAW = { hoso: 'hoso', luong: 'luong', quytac: 'quytac', dong: 'dong', ret: 'ret' };
 const sz = (n) => n.kind === 'start' ? [96, 36] : n.kind === 'flow' ? [140, 48] : [124, 54];
 const fx = (v) => (Math.round(v * 10) / 10).toString();
@@ -330,11 +362,14 @@ function useGvProcesses() {
     paths[DRAW[e.kind]] += g.d;
     const stp = p.steps[e.step - 1];
     const match = flt === 'all' || (stp && stp.tag === flt);
-    return { num: e.step, label: e.label, x: fx(g.mx + e.lo[0]), y: fx(g.my + e.lo[1]), cls: EC[e.kind] + (e.step === stepNo ? ' on' : '') + (match ? '' : ' dim'), pick: () => setState({ step: e.step }) };
+    return { num: e.step, label: e.label, x: fx(g.mx + e.lo[0]), y: fx(g.my + e.lo[1]), cls: LAB + (e.kind === 'ret' ? ' text-[#a12a2a]' : ' text-fg')
+      + (e.step === stepNo ? ' border-[1.5px] border-primary [box-shadow:0_0_0_3px_rgb(23_70_162_/_.12)] z-[2]' : ' border border-line-strong [box-shadow:0_1px_2px_rgb(16_24_40_/_.05)] hover:border-[#9db2e0]')
+      + (match ? '' : ' opacity-32'),
+    iCls: LAB_I + ' ' + EC[e.kind], pick: () => setState({ step: e.step }) };
   });
   const nodes = p.nodes.map((n) => {
     const [w, h] = sz(n);
-    return { label: n.label, sub: n.sub, hasSub: !!n.sub, badge: n.badge, hasBadge: !!n.badge, isFlow: n.kind === 'flow', w, h, l: n.x - w / 2, t: n.y - h / 2, cls: TONE[n.tone] + KC[n.kind] };
+    return { label: n.label, sub: n.sub, hasSub: !!n.sub, badge: n.badge, hasBadge: !!n.badge, isFlow: n.kind === 'flow', w, h, l: n.x - w / 2, t: n.y - h / 2, ...nodeCls(n.tone, n.kind) };
   });
   const op = (t) => (flt === 'all' || flt === t ? '1' : '0.18');
   const c = countTags(p.steps);
@@ -343,13 +378,14 @@ function useGvProcesses() {
   const nLive = P.filter((x) => x.st === 'live').length, nDraft = P.filter((x) => x.st === 'draft').length;
   return {
     nav: NAV,
-    filters: fltDefs.map(([id, label, color, count]) => ({ label, color, count, on: id === flt, cls: 'gp-fb' + (id === flt ? ' on' : ''), pick: () => setState({ tag: id }) })),
+    filters: fltDefs.map(([id, label, color, count]) => ({ label, color, count, on: id === flt, cls: FB + (id === flt ? FB_ON : FB_OFF), pick: () => setState({ tag: id }) })),
     statusLine: P.length + ' quy trình · ' + nLive + ' đang áp dụng · ' + nDraft + ' bản nháp',
     groups: GROUPS.map(([code, gname]) => {
       const items = P.filter((x) => x.group === code);
       return { label: code === 'lõi' ? 'Lõi · không thuộc gói' : gname + ' · ' + code, count: items.length, items: items.map((x) => {
         const cc = countTags(x.steps);
-        return { name: x.name, on: x.id === pid, status: ST[x.st][0], dot: ST[x.st][2], meta: x.steps.length + ' bước · ' + cc.hoso + ' hồ sơ · ' + cc.luong + ' luồng', cls: 'gp-li' + (x.id === pid ? ' on' : ''), pick: () => setState({ proc: x.id, step: 1 }) };
+        return { name: x.name, on: x.id === pid, status: ST[x.st][0], dot: ST[x.st][2], meta: x.steps.length + ' bước · ' + cc.hoso + ' hồ sơ · ' + cc.luong + ' luồng', cls: LI + (x.id === pid ? ' bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]' : ' bg-transparent hover:bg-bg'),
+          bCls: 'text-[13px] font-semibold flex gap-1.5 items-center leading-[1.3] ' + (x.id === pid ? 'text-primary' : 'text-strong'), pick: () => setState({ proc: x.id, step: 1 }) };
       }) };
     }),
     p: {
@@ -360,7 +396,13 @@ function useGvProcesses() {
     dHoso: paths.hoso, dLuong: paths.luong, dQuytac: paths.quytac, dDong: paths.dong, dRet: paths.ret,
     opHoso: op('hoso'), opLuong: op('luong'), opQuytac: op('quytac'), opDong: op('dong'), opRet: flt === 'all' || flt === 'hoso' || flt === 'quytac' ? '1' : '0.18',
     st: { n: stepNo, t: st.t, who: st.who, via: st.via, route: st.route, rule: st.rule, flow: st.flow, tagCls: TAG[st.tag].cls, tagLong: TAG[st.tag].long },
-    steps: p.steps.map((x, i) => ({ ...x, n: i + 1, tagLabel: TAG[x.tag].label, tagCls: TAG[x.tag].cls, cls: 'gp-row d' + (i + 1 === stepNo ? ' on' : '') + (flt === 'all' || flt === x.tag ? '' : ' dim'), pick: () => setState({ step: i + 1 }) }))
+    steps: p.steps.map((x, i) => {
+      const on = i + 1 === stepNo;
+      // Ô của dòng: dòng đang chọn tô xanh nhạt, ô đầu có vạch xanh; dòng khác đổi nền khi rê chuột.
+      const c = CELL + ' py-2' + (on ? ' bg-[#f2f5fc]' : ' group-hover:bg-[#fafbfc]');
+      return { ...x, n: i + 1, tagLabel: TAG[x.tag].label, tagCls: TAG[x.tag].cls, cls: ROW + ' group cursor-pointer' + (flt === 'all' || flt === x.tag ? '' : ' opacity-32'),
+        c, c1: c + ' flex gap-1.75 items-start' + (on ? ' [box-shadow:inset_3px_0_0_#1746a2]' : ''), pick: () => setState({ step: i + 1 }) };
+    })
   };
 }
 
@@ -391,9 +433,9 @@ export default function GvProcesses() {
             <div className="flex gap-1.5 items-center flex-wrap" role="radiogroup" aria-label="Lọc bước theo loại">
               {(filters || []).map((f, i_f) => (
                 <button key={i_f} className={f.cls} type="button" role="radio" aria-checked={f.on} onClick={f.pick}>
-                  <i style={{ background: `${f.color}` }} />
+                  <i className="w-2.5 h-2.5 rounded-[3px] flex-none" style={{ background: `${f.color}` }} />
                   {f.label}{" "}
-                  <small>{f.count}</small>
+                  <small className="text-[#9aa1ad] font-medium">{f.count}</small>
                 </button>
               ))}
             </div>
@@ -403,13 +445,13 @@ export default function GvProcesses() {
             <nav className="border border-line rounded-[14px] bg-white p-2 flex flex-col gap-px" aria-label="Danh sách quy trình">
               {(groups || []).map((g, i_g) => (
                 <Fragment key={i_g}>
-                  <div className="gp-gl"><span>{g.label}</span><span>{g.count}</span></div>
+                  <div className="text-[11.5px] font-semibold text-[#8a909b] pt-2.5 pb-1 px-2 flex justify-between gap-1.5"><span className="whitespace-nowrap overflow-hidden text-ellipsis min-w-0">{g.label}</span><span>{g.count}</span></div>
                   {(g.items || []).map((it, i_it) => (
                     <Fragment key={i_it}>
                       {" "}
                       <button className={it.cls} type="button" onClick={it.pick} aria-current={it.on}>
-                        <b>{it.name}<span className={it.dot} title={it.status} /></b>
-                        <small>{it.meta}</small>
+                        <b className={it.bCls}>{it.name}<span className={it.dot} title={it.status} /></b>
+                        <small className="text-[11.5px] text-muted">{it.meta}</small>
                       </button>
                       {" "}
                     </Fragment>
@@ -421,8 +463,8 @@ export default function GvProcesses() {
             <div className="flex flex-col gap-3.5 min-w-0">
               <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-3.5 items-stretch">
                 <section className="relative border border-line rounded-[14px] bg-[#fbfbfc] [background-image:radial-gradient(#dfe3ea_1.2px,transparent_1.2px)] [background-size:16px_16px] flex flex-col min-w-0 overflow-hidden" aria-label="Sơ đồ trạng thái">
-                  <div className="gp-chead">
-                    <div className="flex-1 min-w-0"><b>{p.name}</b><small>{p.desc}</small></div>
+                  <div className="flex gap-2.5 items-start pt-3 pb-1 px-3.5">
+                    <div className="flex-1 min-w-0"><b className="block text-[15px] font-semibold text-strong">{p.name}</b><small className="block text-[12px] text-muted leading-[1.45] mt-0.5">{p.desc}</small></div>
                     <span className="font-mono text-[11px] text-[#4b5563] bg-[#f1f2f5] rounded-md py-px px-1.5 whitespace-nowrap flex-none" title="Gói">{p.pack}</span>
                     <span className={p.stChip}>{p.status}</span>
                   </div>
@@ -442,9 +484,9 @@ export default function GvProcesses() {
                           </svg>
                         ) : null}
                         {" "}
-                        <b>{n.label}</b>
+                        <b className={n.bCls}>{n.label}</b>
                         {n.hasSub ? (
-                          <small>{n.sub}</small>
+                          <small className="text-[10px] text-muted leading-[1.15]">{n.sub}</small>
                         ) : null}
                         {" "}
                         {n.hasBadge ? (
@@ -456,29 +498,29 @@ export default function GvProcesses() {
                       <Fragment key={i_e}>
                         {" "}
                         <button className={e.cls} type="button" onClick={e.pick} title={`Bước ${e.num}`} style={{ left: `${e.x}px`, top: `${e.y}px` }}>
-                          <i>{e.num}</i>
+                          <i className={e.iCls}>{e.num}</i>
                           <span>{e.label}</span>
                         </button>
                         {" "}
                       </Fragment>
                     ))}
                   </div>
-                  <div className="gp-legend">
-                    <span><em />Hồ sơ</span>
+                  <div className="flex gap-3.5 flex-wrap items-center pt-1.5 pb-2.5 px-3.5 text-[11.5px] text-muted mt-auto">
+                    <span className={LG}><em className={EM + ' border-t-primary'} />Hồ sơ</span>
                     {" "}
-                    <span><em className="border-t-2 border-dashed border-t-[#b26b00]" />Luồng tự động</span>
+                    <span className={LG}><em className={EM + ' [border-top-style:dashed] border-t-[#b26b00]'} />Luồng tự động</span>
                     {" "}
-                    <span><em className="border-t-[#0f6b4e]" />Quy tắc</span>
+                    <span className={LG}><em className={EM + ' border-t-[#0f6b4e]'} />Quy tắc</span>
                     {" "}
-                    <span><em className="border-t-[#7b8494]" />Nhập dòng</span>
+                    <span className={LG}><em className={EM + ' border-t-[#7b8494]'} />Nhập dòng</span>
                     {" "}
-                    <span><em className="border-t-2 border-dashed border-t-[#a12a2a]" />Trả lại</span>
+                    <span className={LG}><em className={EM + ' [border-top-style:dashed] border-t-[#a12a2a]'} />Trả lại</span>
                   </div>
                 </section>
-                <aside className="card gp-side" aria-label="Bước đang chọn">
+                <aside className="card flex flex-col gap-2.5 py-3.5 px-4" aria-label="Bước đang chọn">
                   <div className="row-between"><small className="muted">Bước {st.n} / {p.stepCount}</small><span className={st.tagCls}>{st.tagLong}</span></div>
-                  <h3>{st.t}</h3>
-                  <dl className="kv plain m-0">
+                  <h3 className="m-0 text-[15px]">{st.t}</h3>
+                  <dl className="kv plain m-0 [&>div]:grid-cols-[1fr] [&>div]:gap-px [&>div]:py-1.25 [&>div]:border-b [&>div]:border-b-[#f1f2f5] [&_dt]:text-[12px] [&_dd]:text-[12.5px] [&_dd]:font-medium [&_dd]:leading-[1.45]">
                     <div><dt>Vai trò</dt><dd>{st.who}</dd></div>
                     <div><dt>Biểu mẫu / hồ sơ</dt><dd>{st.via}</dd></div>
                     <div><dt>Tuyến duyệt</dt><dd>{st.route}</dd></div>
@@ -488,24 +530,24 @@ export default function GvProcesses() {
                 </aside>
               </div>
               <section className="border border-line rounded-[14px] bg-white overflow-hidden" aria-label="Bảng bước">
-                <div className="gp-thead"><b>Các bước: {p.name}</b><span className="grow" /><span className="small muted">{p.counts}</span></div>
-                <div className="gp-row h">
-                  <span>Bước</span>
-                  <span>Vai trò</span>
-                  <span>Biểu mẫu / hồ sơ</span>
-                  <span>Tuyến duyệt</span>
-                  <span>Quy tắc</span>
-                  <span>Luồng tự động</span>
+                <div className="flex gap-2.5 items-center py-2.5 px-3 border-b border-b-line"><b className="text-[13.5px] text-strong font-semibold">Các bước: {p.name}</b><span className="grow" /><span className="small muted">{p.counts}</span></div>
+                <div className={ROW}>
+                  <span className={TH}>Bước</span>
+                  <span className={TH}>Vai trò</span>
+                  <span className={TH}>Biểu mẫu / hồ sơ</span>
+                  <span className={TH}>Tuyến duyệt</span>
+                  <span className={TH}>Quy tắc</span>
+                  <span className={TH}>Luồng tự động</span>
                 </div>
                 {(steps || []).map((s, i_s) => (
                   <div key={i_s} className={s.cls} onClick={s.pick}>
-                    <span className="gp-st"><i className="not-italic flex-none w-5 h-5 rounded-full bg-[#eef0f3] text-[#4b5563] text-[11px] font-bold inline-flex items-center justify-center">{s.n}</i><span><span className={s.tagCls}>{s.tagLabel}</span><b>{s.t}</b></span></span>
+                    <span className={s.c1}><i className="not-italic flex-none w-5 h-5 rounded-full bg-[#eef0f3] text-[#4b5563] text-[11px] font-bold inline-flex items-center justify-center">{s.n}</i><span><span className={s.tagCls}>{s.tagLabel}</span><b className="block font-semibold text-strong mt-0.75">{s.t}</b></span></span>
                     {" "}
-                    <span>{s.who}</span>
-                    <span>{s.via}</span>
-                    <span>{s.route}</span>
-                    <span>{s.rule}</span>
-                    <span>{s.flow}</span>
+                    <span className={s.c}>{s.who}</span>
+                    <span className={s.c}>{s.via}</span>
+                    <span className={s.c}>{s.route}</span>
+                    <span className={s.c}>{s.rule}</span>
+                    <span className={s.c}>{s.flow}</span>
                   </div>
                 ))}
               </section>

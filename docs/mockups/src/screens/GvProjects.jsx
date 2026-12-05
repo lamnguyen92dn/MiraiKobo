@@ -867,7 +867,7 @@ export default function GvProjects() {
                   <section className="card">
                     <h3 className="mt-0 mb-2 mx-0">Kiểm tra phân bổ</h3>
                     {(det.alloc || []).map((c, i_c) => (
-                      <div key={i_c} className="py-2.25 px-0 border-b border-dashed border-b-line">
+                      <div key={i_c} className="py-2.25 px-0 border-b [border-bottom-style:dashed] border-b-line">
                         <div className="row-between small mb-1.5">
                           <b>{c.code}</b>
                           <span className="font-semibold" style={{ color: `${c.color}` }}>{c.total} {c.mark}</span>
