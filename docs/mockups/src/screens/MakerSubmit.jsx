@@ -286,7 +286,7 @@ export default function MakerSubmit() {
                   <b className="text-[22px] leading-none font-bold text-strong tabular-nums">1.0.0</b>
                   <span className="flex-1 min-w-0 leading-[1.4]">
                     <span className="block text-[13.5px] text-strong"><span className="font-semibold">Bản lớn:</span> đổi kiểu trường Món</span>
-                    <small className="text-[12px]">So với 0.9.2 · 3 thay đổi</small>
+                    <small className="text-[12px]">So với 0.9.2 · 5 thay đổi</small>
                   </span>
                   <span className="chip chip-info flex-none"><Ic d={D.shuffle} s={12} w={2} />Có bước chuyển dữ liệu</span>
                 </div>

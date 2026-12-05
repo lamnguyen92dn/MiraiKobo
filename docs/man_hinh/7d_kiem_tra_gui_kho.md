@@ -44,7 +44,7 @@ Trước khi một phiên bản đến tay đơn vị khác, máy kiểm toàn b
     - Trong đơn vị: "Kiểm tự động không có lỗi", "Bạn có quyền dựng trên Phòng Tổng hợp", "Quản trị đơn vị bật gói cho từng đơn vị con";
     - Chia sẻ có mời: "Kiểm tự động không có lỗi", "Quyền dựng của bạn cho tự phát hành tới tầng này", "Phòng Kỹ thuật đang dùng 0.9.2, nhận lời mời cập nhật";
     - Toàn công ty: "Kiểm tự động không có lỗi", "Có 2 người bảo trì: Phạm Thu Hà, Lê Minh Tâm", "Qua duyệt kho trước khi lên thẻ Gói đơn vị chia sẻ";
-  - **"Phiên bản":** "1.0.0", "Bản lớn: đổi kiểu trường Món", "So với 0.9.2 · 3 thay đổi", chip "Có bước chuyển dữ liệu";
+  - **"Phiên bản":** "1.0.0", "Bản lớn: đổi kiểu trường Món", "So với 0.9.2 · 5 thay đổi", chip "Có bước chuyển dữ liệu";
   - **"Nhật ký thay đổi"** (bắt buộc), mockup đã điền:
     - "Món chọn từ Thực đơn tuần thay vì gõ tay.";
     - "Gửi danh sách cho bếp qua Zalo lúc chốt.";

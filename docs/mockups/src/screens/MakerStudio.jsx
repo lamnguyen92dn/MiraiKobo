@@ -105,8 +105,10 @@ const SCENARIOS = [
 
 const CHANGES = [
   { t: "Đổi kiểu trường Món: Văn bản → Liên kết tới Thực đơn", lv: "Bản lớn", cls: "chip chip-warn" },
+  { t: "Xóa trường Ghi chú bếp ở bảng Suất ăn", lv: "Bản lớn", cls: "chip chip-warn" },
   { t: "Thêm trang Thực đơn tuần", lv: "Bản nhỏ", cls: "chip chip-plain" },
-  { t: "Thêm bước Gửi Zalo ở luồng Tổng hợp gửi bếp", lv: "Bản nhỏ · thêm quyền", cls: "chip chip-plain" },
+  { t: "Thêm bước Gửi Zalo ở luồng Tổng hợp gửi bếp", lv: "Bản nhỏ", cls: "chip chip-plain" },
+  { t: "Thêm quyền Gửi qua kênh Zalo và tên bí mật zalo_bep_token", lv: "Cần duyệt", cls: "chip chip-plain" },
 ];
 const OLD_VERS = [
   { v: "0.9.2", at: "18/11/2026", note: "Thêm luồng Nhắc đăng ký", chip: "chip chip-ok", tag: "Đang chạy · Chia sẻ có mời" },

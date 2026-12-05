@@ -44,7 +44,7 @@ Nơi dựng một gói từ các loại có sẵn, không viết mã: xem gói g
       - Người nhận bản tổng hợp: Phòng Tổng hợp 9 suất, Phòng Kỹ thuật 17 suất, cộng 26 suất · 910.000 đ; số suất theo món; chip "Đã gửi bếp qua Zalo lúc 09:30";
     - "Kịch bản thử": "Đăng ký rồi chốt danh sách" (12 bước) và "Hủy suất sau giờ chốt bị chặn" (4 bước), mỗi kịch bản có nút "Chạy" và kết quả lần chạy gần nhất ("Đạt · 03/12 10:14"); nút "Ghi kịch bản".
   - **"Phiên bản":**
-    - máy đề nghị "1.0.0 · bản lớn", lý do "Trường Món đổi kiểu từ Văn bản sang Liên kết tới Thực đơn", kèm các thay đổi so với 0.9.2 và mức của từng thay đổi: đổi kiểu trường Món (bản lớn), thêm trang Thực đơn tuần (bản nhỏ), thêm bước Gửi Zalo ở luồng Tổng hợp gửi bếp (bản nhỏ, thêm quyền);
+    - máy đề nghị "1.0.0 · bản lớn", lý do "Trường Món đổi kiểu từ Văn bản sang Liên kết tới Thực đơn", kèm các thay đổi so với 0.9.2 và mức của từng thay đổi: đổi kiểu trường Món (bản lớn), xóa trường Ghi chú bếp (bản lớn), thêm trang Thực đơn tuần (bản nhỏ), thêm bước Gửi Zalo ở luồng Tổng hợp gửi bếp (bản nhỏ), thêm quyền Gửi qua kênh Zalo và tên bí mật zalo_bep_token (cần duyệt). Cùng 5 thay đổi này hiện ở 7d và thẻ "So với 0.9.2" của 7e;
     - "Bước chuyển dữ liệu": "Ghép Món theo tên vào Thực đơn. 3 dòng không khớp để trống và báo người bảo trì.";
     - ô "Nhật ký thay đổi" (bắt buộc khi gửi), đã ghi ba dòng như ở 7d;
     - danh sách bản trước: 0.9.2 (18/11, đang chạy, Chia sẻ có mời), 0.9.1 (05/11), 0.9.0 (22/10), mỗi bản một dòng thay đổi.
