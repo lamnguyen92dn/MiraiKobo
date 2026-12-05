@@ -1,7 +1,7 @@
 # 4d · Thông báo và tìm kiếm
 
 - **Mockup:** [docs/mockups/src/screens/Notifications.jsx](../mockups/src/screens/Notifications.jsx)
-- **Giai đoạn:** G0 (khung thông báo trong ứng dụng), G8 (trung tâm thông báo, email gom hằng ngày, hằng tuần, tìm kiếm chung Ctrl K). Tìm kiếm toàn văn trong một bảng ở G4. (§5 G0, §6 G0, G4, G8)
+- **Giai đoạn:** G8 (trung tâm thông báo, email gom hằng ngày, hằng tuần, tìm kiếm chung Ctrl K). Khung thông báo trong ứng dụng có từ G0 (`NT-4d-07`); tìm kiếm toàn văn trong một bảng ở G4. (§5 G0, §6 G0, G4, G8)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:** mọi người đã đăng nhập. Mỗi người chỉ thấy thông báo của mình. Kết quả tìm kiếm lọc theo quyền của người tìm.
 - **Đường vào:**
@@ -80,7 +80,7 @@ Gom mọi tin cần người dùng chú ý vào một chỗ: nhắc tên, đư�
 - Tìm không thấy: "Không tìm thấy kết quả cho “<từ khóa>”" / "Kết quả chỉ gồm những gì bạn có quyền xem."
 - Ghi chú chân hộp tìm: "Gõ để tìm mục menu, trang, bảng, dòng, hồ sơ, người"; "N kết quả bạn được xem"; "Đã lọc theo quyền của bạn".
 - Email gửi từ "MiraiKobo (thư tự động)" qua máy chủ thư đã khai; không hiện địa chỉ hay tên miền.
-- Nội dung thông báo và email không chứa trường người nhận không được thấy. Ví dụ: trích dẫn của "Biểu mẫu có người gửi" chỉ gồm trường người nhận được xem.
+- Nội dung thông báo và email không chứa trường người nhận không được thấy. Ví dụ: trích dẫn của "Biểu mẫu có người gửi" chỉ gồm trường người nhận được xem. Quy tắc này áp cả cho bước "Gửi thông báo", "Gửi email" của luồng tự động: luồng soạn nội dung bằng quyền của luồng, nhưng giá trị của trường người nhận không được xem bị bỏ trước khi gửi (§6 G6).
 - Thông báo mẫu, chép đúng (hôm nay là 04/12):
   - Hôm nay: "Lê Minh Tâm nhắc tên bạn trong bình luận dòng YC-0393 của bảng Yêu cầu sửa chữa" (10:42); "Biểu mẫu Đăng ký tham gia đào tạo có người gửi trong bảng Đăng ký đào tạo" (09:15, trích "Họ tên: Vũ Hoàng Nam …"); "Hồ sơ Đề nghị cấp văn phòng phẩm của bạn đã gửi, đang chờ Nguyễn Văn An duyệt cấp 1" (08:30, hồ sơ của chính chị Hà; chuyên viên không duyệt hồ sơ);
   - Hôm qua: "Webhook Báo sang kho vật tư đã tự tắt vì 5 sự kiện liên tiếp đều gửi lỗi" (17:40, khớp nhật ký 4c); "Đỗ Văn Long giao bạn vào trường Phụ trách của dòng YC-0409 trong bảng Yêu cầu sửa chữa" (14:05); "Gói Lịch công tác có bản cập nhật 1.3…" (09:00); "Luồng Nhắc phiếu quá hạn lỗi ở bước Gửi email: máy chủ thư không phản hồi sau 3 lần thử" (08:16, khớp lần chạy 03/12 08:00 ở 3e).
@@ -102,10 +102,10 @@ Gom mọi tin cần người dùng chú ý vào một chỗ: nhắc tên, đư�
 - [ ] `NT-4d-01` Lê Minh Tâm bình luận "@Phạm Thu Hà …" ở dòng YC-0393: Phạm Thu Hà nhận thông báo trong ứng dụng, và nhận email, Teams theo cài đặt của mình.
 - [ ] `NT-4d-02` Phạm Thu Hà gửi hồ sơ Đề nghị cấp văn phòng phẩm: chị nhận thông báo "đang chờ Nguyễn Văn An duyệt cấp 1"; Nguyễn Văn An nhận thông báo hồ sơ chờ duyệt. Chuyên viên không bao giờ nhận thông báo chờ mình duyệt.
 - [ ] `NT-4d-03` Không tắt được kênh "Trong ứng dụng" của "Hồ sơ chờ duyệt", ở cả giao diện và API.
-- [ ] `NT-4d-04` Nhịp Hằng ngày gửi đúng một email lúc 17:00 ngày làm việc, gom các thông báo chưa đọc. Hằng tuần: 17:00 thứ Sáu. Không gửi: không có email nào.
+- [ ] `NT-4d-04` Đồng hồ giả tiến từ thứ Sáu 04/12/2026 09:00 đến thứ Hai 07/12 18:00. Nhịp Hằng ngày: nhật ký `smtp_noi_bo` có đúng một email lúc 17:00 ngày 04/12 và một lúc 17:00 ngày 07/12, gom các thông báo chưa đọc, không có email ngày 05/12, 06/12. Hằng tuần: một email lúc 17:00 ngày 04/12. Không gửi: không có email nào.
 - [ ] `NT-4d-05` "Đánh dấu đã đọc hết": huy hiệu về 0, lọc "Chưa đọc" hiện trạng thái rỗng.
 - [ ] `NT-4d-06` Luồng lỗi ở bước Gửi email tạo thông báo cho người xuất bản luồng; webhook tự tắt (5 sự kiện liên tiếp lỗi) tạo thông báo cho người tạo webhook. Cả hai có liên kết tới luồng hoặc webhook.
-- [ ] `NT-4d-07` Mỗi người chỉ đọc được thông báo của mình. Gọi API với mã thông báo của người khác thì bị từ chối.
+- [ ] `NT-4d-07` **[G0]** Mỗi người chỉ đọc được thông báo của mình. Gọi API với mã thông báo của người khác thì bị từ chối.
 - [ ] `NT-4d-08` Tìm "phòng họp" ra bảng Danh mục phòng họp (7 dòng) và Lịch đặt phòng (128 dòng) trong nhóm bảng Hành chính, mục menu Đặt phòng họp, trang Chi tiết phòng họp.
 - [ ] `NT-4d-09` Tìm "quá hạn" ra trường, dịch vụ, luồng, tiện ích liên quan. Người không có quyền trên bảng Yêu cầu sửa chữa không thấy các kết quả đó.
 - [ ] `NT-4d-10` Nhân viên không có quyền trường nhạy cảm tìm "lương" thì thấy "Không tìm thấy kết quả cho “lương”".

@@ -2,7 +2,7 @@
 
 - **Mockup:** [docs/mockups/src/screens/FormBuilder.jsx](../mockups/src/screens/FormBuilder.jsx)
 - **Giai đoạn:** G5 (§6 G5; D2)
-- **Gói:** Không có (màn nền tảng). Thủ tục mẫu "Cấp văn phòng phẩm" khai trong gói.
+- **Gói:** Không có (màn nền tảng). Loại hồ sơ mẫu "Đề nghị cấp văn phòng phẩm" khai bằng cấu hình (`request_types`, §5 G5) bởi quản trị đơn vị Phòng Tổng hợp; từ G7 loại hồ sơ có thể nằm trong gói.
 - **Người dùng:**
   - *Người sửa biểu mẫu:* người có quyền quản lý trên bảng hoặc gói (mockup: Phòng Tổng hợp).
   - *Người điền:* người đã đăng nhập và có quyền mở biểu mẫu (§4.5 bước 3). Không có liên kết công khai.

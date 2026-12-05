@@ -79,7 +79,8 @@ Quản trị thấy cả Bộ Giao việc trên một màn: 10 gói, gói nào c
   - máy chủ kiểm lại khi lưu, không chỉ trên giao diện.
 - **Phần mở rộng** chỉ hoạt động khi cả hai gói cùng được cài và cùng được giao cho đơn vị. Ví dụ: đơn vị Ẩn `knl` thì biểu mẫu Giao việc ở đơn vị đó không có Phân bổ KNL.
 - **Bộ gói** chỉ là cách cài nhiều gói một lần; sau đó mỗi gói giao và cập nhật riêng. Đơn vị chỉ cần nhắc hạn và báo cáo tuần thì dùng `giao_viec`, `nhac_han`, `bao_cao_tuan`.
-- **Không thuộc gói nào:** kênh eOffice, Zalo (máy chủ đã khai, kênh thông báo của lõi); đơn vị, người dùng, vai trò. Gói không tự tạo bảng người dùng hay phòng ban.
+- **Không thuộc gói nào:** kênh eOffice, Zalo (máy chủ đã khai, kênh thông báo của lõi); đơn vị, người dùng, vai trò (vai trò theo đơn vị `unit_roles` của lõi, §5 G1). Gói không tự tạo bảng người dùng hay phòng ban.
+- **Mức Quản lý của gói ở đơn vị** (§6 G7): người sửa được là Lãnh đạo hoặc Quản trị đơn vị của đơn vị đang làm việc có mức Quản lý; Chuyên viên không sửa được. Ở GV và G7, họ chỉ sửa cài đặt gói theo đơn vị (`pack_unit_settings`), dòng danh mục của gói, và nhân bản trang của gói thành trang của đơn vị. Công thức, sơ đồ trạng thái, tuyến duyệt, luồng, trường của gói chỉ đổi bằng bản mới của gói (ADR 0012). Lớp tùy biến có từ G9.
 - **Chuyển dữ liệu:**
   - kết nối nguồn chỉ đọc (D4, ADR 0005): "Nguồn chỉ đọc, không ghi gì vào CSDL nguồn"; màn hiện mã máy chủ đã khai và tham chiếu bí mật, không hiện mật khẩu;
   - chạy thử: "Chạy trên bản sao, không ảnh hưởng dữ liệu của gói.";

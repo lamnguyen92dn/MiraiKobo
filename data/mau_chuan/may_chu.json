@@ -1,0 +1,19 @@
+{
+  "_nhan": "Dữ liệu mẫu chuẩn GIẢ LẬP của MiraiKobo (docs/du_lieu_mau.md). Không phản ánh người, đơn vị hay số liệu thật. Nạp thêm bên cạnh data/demo/fixtures.json, không sửa dữ liệu cũ.",
+  "_ghi_chu": "Mã máy chủ đã khai (nguyên tắc 5). dia_chi_gia_lap là địa chỉ của máy giả lập ở môi trường thử; môi trường thật khai địa chỉ thật. Mọi máy giả lập ghi nhật ký yêu cầu.",
+  "may_chu": [
+    {"ma": "hrm_csdl", "loai": "postgresql", "mo_ta": "CSDL nhân sự (HRM), chỉ đọc", "dia_chi_gia_lap": "db-ngoai:5432/hrm", "bi_mat": "HRM_CSDL_DOC", "giai_doan_can": "G2"},
+    {"ma": "hrm_api", "loai": "rest", "mo_ta": "API nhân sự (HRM)", "dia_chi_gia_lap": "http://mock-ngoai:9100/hrm", "bi_mat": "HRM_API_KEY", "giai_doan_can": "G2"},
+    {"ma": "giaoviec_csdl", "loai": "postgresql", "mo_ta": "CSDL GIAOVIEC, chỉ đọc; dữ liệu là bộ dữ liệu GIAOVIEC", "dia_chi_gia_lap": "db-ngoai:5432/giaoviec", "bi_mat": "GIAOVIEC_CSDL_DOC", "giai_doan_can": "GV"},
+    {"ma": "kho_vat_tu_csdl", "loai": "mysql", "mo_ta": "CSDL kho vật tư (MySQL), chỉ đọc", "dia_chi_gia_lap": "mysql-ngoai:3306/kho_vat_tu", "bi_mat": "KHO_VAT_TU_CSDL_DOC", "giai_doan_can": "G2"},
+    {"ma": "lich_cong_tac", "loai": "rest", "mo_ta": "Hệ thống lịch công tác", "dia_chi_gia_lap": "http://mock-ngoai:9100/lich-cong-tac", "bi_mat": "LCT_TOKEN", "giai_doan_can": "G2"},
+    {"ma": "thiet_bi_api", "loai": "rest", "mo_ta": "Danh mục thiết bị (riêng gói Đặt phòng họp)", "dia_chi_gia_lap": "http://mock-ngoai:9100/thiet-bi", "bi_mat": null, "giai_doan_can": "G2"},
+    {"ma": "cpc_analytics", "loai": "rest", "mo_ta": "Cổng số liệu dùng AI (CPC Analytics), chỉ đọc", "dia_chi_gia_lap": "http://mock-ngoai:9100/cpc-analytics", "bi_mat": "CPC_ANALYTICS_KEY", "giai_doan_can": "G2"},
+    {"ma": "eoffice_api", "loai": "rest", "mo_ta": "eOffice: đẩy việc, gửi thông báo", "dia_chi_gia_lap": "http://mock-ngoai:9100/eoffice", "bi_mat": "EOFFICE_API_KEY", "giai_doan_can": "G6"},
+    {"ma": "zalo_gateway", "loai": "rest", "mo_ta": "Cổng Zalo: gửi tin", "dia_chi_gia_lap": "http://mock-ngoai:9100/zalo", "bi_mat": "ZALO_GATEWAY_KEY", "giai_doan_can": "G6"},
+    {"ma": "kho_vat_tu", "loai": "rest", "mo_ta": "API kho vật tư: nhận webhook", "dia_chi_gia_lap": "http://mock-ngoai:9100/kho-vat-tu", "bi_mat": "KHO_VAT_TU_KEY", "giai_doan_can": "G6"},
+    {"ma": "tai_san", "loai": "rest", "mo_ta": "Hệ thống quản lý tài sản: nhận webhook", "dia_chi_gia_lap": "http://mock-ngoai:9100/tai-san", "bi_mat": "TAI_SAN_KEY", "giai_doan_can": "G6"},
+    {"ma": "teams_hanh_chinh", "loai": "teams", "mo_ta": "Teams, kênh Hành chính", "dia_chi_gia_lap": "http://mock-ngoai:9100/teams/hanh-chinh", "bi_mat": "TEAMS_HANH_CHINH_URL", "giai_doan_can": "G6"},
+    {"ma": "smtp_noi_bo", "loai": "smtp", "mo_ta": "Máy chủ thư nội bộ", "dia_chi_gia_lap": "mock-ngoai:1025", "bi_mat": "SMTP_NOI_BO", "giai_doan_can": "G0"}
+  ]
+}

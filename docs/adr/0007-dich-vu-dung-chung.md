@@ -7,7 +7,9 @@ Không nơi nào tự viết truy vấn. Nơi dùng chỉ giữ khóa trỏ tớ
 
 ## Mọi dịch vụ chạy qua chuỗi kiểm quyền của lõi
 - **Trang và Trang của tôi:** chạy với quyền người xem.
-- **Luồng tự động:** chạy với quyền người xuất bản, kiểm lại mỗi lần chạy.
+- **Luồng tự động của đơn vị:** chạy với quyền người xuất bản, kiểm lại mỗi lần chạy.
+- **Luồng của gói:** chạy bằng danh tính gói (ADR 0011), có từ G7.
+- **Biểu mẫu đích dòng:** chạy với quyền người gửi.
 - **Trợ lý:** chạy với quyền người hỏi.
 
 ## Hệ quả

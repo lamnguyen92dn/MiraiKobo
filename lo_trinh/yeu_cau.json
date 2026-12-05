@@ -92,7 +92,91 @@
         "G0"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "tải lên và tải về một tệp có kiểm quyền.",
+      "noi_dung": "tải lên và tải về một tệp có kiểm quyền;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G0-09": {
+      "giai_doan": "G0",
+      "giai_doan_lien_quan": [
+        "G0"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "`init.sh` nạp dữ liệu mẫu chuẩn (`docs/du_lieu_mau.md`) bên cạnh dữ liệu demo cũ: sau khi chạy có thêm 38 đơn vị của cây Công ty Demo và 1.240 người, đồng hồ của môi trường thử chỉ 04/12/2026 09:00, mà toàn bộ kiểm thử cũ vẫn qua; chạy `init.sh` lần nữa không nhân đôi dòng nào. Phần dữ liệu mẫu cần bảng của giai đoạn sau (vai trò theo đơn vị, bảng mẫu, giao gói) được nạp từ giai đoạn có bảng đó;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G0-10": {
+      "giai_doan": "G0",
+      "giai_doan_lien_quan": [
+        "G0"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "công tắc tính năng bật cho nhóm thử thì người ngoài nhóm không thấy phần đó; tắt công tắc thì không ai thấy, không cần phát hành lại;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G0-11": {
+      "giai_doan": "G0",
+      "giai_doan_lien_quan": [
+        "G0"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "đổi phiên bản trả về ở `/api/system/version` thì trong 5 phút frontend hiện \"Đã có bản mới, tải lại khi tiện\" và không tự tải lại;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G0-12": {
+      "giai_doan": "G0",
+      "giai_doan_lien_quan": [
+        "G0"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "tỉ lệ lỗi API vượt ngưỡng đã đặt thì người trực nhận cảnh báo trong ứng dụng và email, có ngưỡng và việc cần làm;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G0-13": {
+      "giai_doan": "G0",
+      "giai_doan_lien_quan": [
+        "G0"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "tải lên tệp trên 50 MB bị từ chối, kho tệp không có gì mới;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G0-14": {
+      "giai_doan": "G0",
+      "giai_doan_lien_quan": [
+        "G0"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "role `kobo_ddl` tạo và sửa được bảng trong schema `kobo_data`; lệnh tới schema khác bị CSDL từ chối;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G0-15": {
+      "giai_doan": "G0",
+      "giai_doan_lien_quan": [
+        "G0"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "một loại đăng ký ở `registry.py` mà frontend không có khóa `type` trùng thì kiểm thử báo lỗi.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -140,7 +224,103 @@
         "G1"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "trợ lý trả lời đúng câu \"phòng nào chứa trên 10 người\".",
+      "noi_dung": "xem NT-3a-10 (công cụ đọc tự sinh của bảng Danh mục phòng họp);",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G1-05": {
+      "giai_doan": "G1",
+      "giai_doan_lien_quan": [
+        "G1"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "mọi bảng nội bộ mới có đủ cột hệ thống `_unit_id`, `_created_by`, `_created_at`, `_updated_by`, `_updated_at`, `_pack_version_id`; API không xóa hay sửa được các cột này; mọi bảng cấu hình của G1 có `pack_id`, `from_version_id`, `to_version_id`, `stable_key`, để trống;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G1-06": {
+      "giai_doan": "G1",
+      "giai_doan_lien_quan": [
+        "G1"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "`_unit_id` của dòng do người tạo là đơn vị đang làm việc của người đó; của dòng nhập từ tệp là đơn vị người nhập chọn ở bước 1 của hộp nhập;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G1-07": {
+      "giai_doan": "G1",
+      "giai_doan_lien_quan": [
+        "G1"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "\"Chuyển đơn vị\" một dòng Yêu cầu sửa chữa từ Phòng Tổng hợp sang Phòng Hành chính: người không có quyền Quản lý trên bộ dữ liệu bị từ chối; chuyển xong thì `audit_events` có một dòng ghi đơn vị cũ và mới, và với phạm vi dòng \"đơn vị bằng đơn vị người xem\" người Phòng Tổng hợp không còn thấy dòng đó;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G1-08": {
+      "giai_doan": "G1",
+      "giai_doan_lien_quan": [
+        "G1"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "một thay đổi mã đọc thẳng bảng cấu hình (ví dụ `dataset_fields`) ngoài `config.objects_for` bị luật kiến trúc chặn ở cổng PR;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G1-09": {
+      "giai_doan": "G1",
+      "giai_doan_lien_quan": [
+        "G1"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "Hoàng Văn Em (Phòng PTPM, kiêm Phòng Kinh doanh) đổi đơn vị đang làm việc sang Phòng Kinh doanh: bảng chỉ cấp cho Phòng PTPM không còn đọc được, cả ở lưới và API;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G1-10": {
+      "giai_doan": "G1",
+      "giai_doan_lien_quan": [
+        "G1"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "lịch sử dòng giữ 180 ngày: lượt dọn hằng đêm xóa mục cũ hơn hạn, giữ mục trong hạn; đổi hạn thì lượt dọn sau theo hạn mới;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G1-11": {
+      "giai_doan": "G1",
+      "giai_doan_lien_quan": [
+        "G1"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "nhập tệp vào bảng đã có dữ liệu thì có một ảnh chụp tự động ngay trước khi nhập; khôi phục ảnh chụp đó đưa bảng về đúng số dòng và giá trị trước khi nhập;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G1-12": {
+      "giai_doan": "G1",
+      "giai_doan_lien_quan": [
+        "G1"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "quy tắc khóa \"Trạng thái = Hoàn thành\" trên bảng Yêu cầu sửa chữa: sửa YC-0401 qua lưới, API hay nhập tệp đều bị từ chối, có lý do; sửa YC-0398 vẫn được.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -152,7 +332,7 @@
         "G2"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "nối được CSDL nhân sự thử nghiệm và chọn 3 bảng cùng 1 view;",
+      "noi_dung": "xem NT-1a-01;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -164,7 +344,7 @@
         "G2"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "bảng nhạy cảm bị khóa;",
+      "noi_dung": "xem NT-1a-03;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -176,7 +356,7 @@
         "G2"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "cột đổi kiểu ở nguồn thì hiện khác biệt và chờ quản trị duyệt;",
+      "noi_dung": "xem NT-1a-07;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -188,7 +368,7 @@
         "G2"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "không có lệnh ghi nào đi tới nguồn (kiểm bằng log truy vấn);",
+      "noi_dung": "xem NT-1a-04 và NT-1b-06;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -200,7 +380,31 @@
         "G2"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "một dịch vụ \"tìm dòng\" dùng chung cho một trang, một luồng và một tiện ích: đổi bộ lọc ở dịch vụ thì cả ba thấy kết quả mới, và mục \"Dùng ở\" liệt kê đủ ba nơi.",
+      "noi_dung": "dịch vụ Tìm dòng \"Phiếu chưa xong\" trên bảng Yêu cầu sửa chữa (Trạng thái khác Hoàn thành và Đã hủy; tham số không bắt buộc `muc_do`) được hai nơi dùng gọi qua API: gọi với `muc_do` = Khẩn trả YC-0393, YC-0407, YC-0410; để trống trả 9 phiếu; đổi điều kiện của dịch vụ thì cả hai nơi thấy kết quả mới ở lần gọi kế tiếp; mục \"Dùng ở\" liệt kê đủ hai nơi;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G2-06": {
+      "giai_doan": "G2",
+      "giai_doan_lien_quan": [
+        "G2"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "dịch vụ tổng hợp khai báo trên bảng Yêu cầu sửa chữa, nhóm theo Phụ trách, đếm phiếu, tỉ lệ so với tổng, điểm là tổng hệ số tra từ bảng \"Hệ số mức độ\" (Khẩn 2, Bình thường 1; kiểm thử tạo bảng này), xếp hạng theo điểm: Đỗ Văn Long 22 phiếu, 53,7%, 27 điểm, hạng 1; Lê Minh Tâm 17, 41,5%, 19, hạng 2; Phạm Thu Hà 2, 4,9%, 2, hạng 3. Người không được xem trường Phụ trách thì không gọi được dịch vụ. Cấu hình có chuỗi SQL bị từ chối lúc lưu;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G2-07": {
+      "giai_doan": "G2",
+      "giai_doan_lien_quan": [
+        "G2"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "dịch vụ gom theo cây đơn vị đếm dòng Yêu cầu sửa chữa theo đơn vị sở hữu: sau khi chuyển YC-0401 và YC-0403 sang Tổ Lễ tân, Phòng Tổng hợp ra 41 (39 của phòng, 2 của tổ), Tổ Lễ tân 2, Công ty Demo 41; Nguyễn Văn An thấy Phòng Tổng hợp và hai tổ, không thấy đơn vị khác.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -212,7 +416,7 @@
         "G3"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "118 hàm có kiểm thử đối chiếu với kết quả mẫu (lấy bộ ví dụ trong kiểm thử MIT của Baserow làm chuẩn);",
+      "noi_dung": "xem NT-3b-07 (ví dụ chuẩn lấy từ kiểm thử MIT của Baserow ở `third_party/baserow-a26c5ce/`);",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -236,7 +440,19 @@
         "G3"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "không chèn được SQL (có kiểm thử tấn công).",
+      "noi_dung": "xem NT-3b-06;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G3-04": {
+      "giai_doan": "G3",
+      "giai_doan_lien_quan": [
+        "G3"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "hàm tra cứu theo ngày hiệu lực: bảng lịch sử \"Ngưỡng theo thời kỳ\" có 25% từ 01/01/2026 và 20% từ 01/12/2026; công thức tra tại ngày 30/11/2026 ra 25%, tại 04/12/2026 ra 20%, tại 31/12/2025 ra rỗng.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -248,7 +464,7 @@
         "G4"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "cùng một bộ dữ liệu hiện đúng ở 6 kiểu xem;",
+      "noi_dung": "bảng Yêu cầu sửa chữa với bộ lọc mẫu của 3c hiện đúng 11 / 41 phiếu ở lưới, thẻ, kanban, lịch, dòng thời gian (kiểu xem biểu mẫu kiểm ở G5);",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -272,7 +488,19 @@
         "G4"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "tệp ICS mở được trong Outlook.",
+      "noi_dung": "tệp ICS xuất từ kiểu xem lịch \"Lịch hạn xử lý\" của bảng Yêu cầu sửa chữa (bộ lọc mẫu của 3c) đọc được bằng thư viện `icalendar` (RFC 5545): đúng 11 sự kiện VEVENT, mỗi phiếu một sự kiện, DTSTART kiểu ngày bằng Hạn, UID không đổi giữa hai lần xuất;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G4-04": {
+      "giai_doan": "G4",
+      "giai_doan_lien_quan": [
+        "G4"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "trong kiểu xem cây của một bảng có trường liên kết cha, kéo dòng A vào dưới dòng B thì cha của A thành B; kéo B vào dưới A (con của B) thì bị chặn với thông báo vòng, dữ liệu không đổi. Cần trường liên kết của G3: G3 chưa xong thì vai lập kế hoạch hoãn mã này sang G7.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -284,7 +512,7 @@
         "G5"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "biểu mẫu \"Đề nghị cấp văn phòng phẩm\" (đích hồ sơ) đi đủ luồng duyệt hai cấp;",
+      "noi_dung": "xem NT-3d-01;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -296,7 +524,7 @@
         "G5"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "biểu mẫu \"Đăng ký tham gia đào tạo\" (đích dòng) ghi vào bảng;",
+      "noi_dung": "xem NT-3d-02;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -308,7 +536,55 @@
         "G5"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "trợ lý không gửi được thay người.",
+      "noi_dung": "trợ lý không gửi được thay người;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G5-04": {
+      "giai_doan": "G5",
+      "giai_doan_lien_quan": [
+        "G5"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "kiểm thử tạo một bảng thử có trường Trạng thái với sơ đồ Mới → Đang làm → Xong: ghi Mới → Xong bị lớp dữ liệu từ chối ở lưới, API và nhập tệp, có lý do; Mới → Đang làm được;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G5-05": {
+      "giai_doan": "G5",
+      "giai_doan_lien_quan": [
+        "G5"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "hồ sơ Chờ duyệt không sửa được qua giao diện hay API; hồ sơ Đã trả lại sửa và gửi lại được, người duyệt thấy so sánh theo từng trường;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G5-06": {
+      "giai_doan": "G5",
+      "giai_doan_lien_quan": [
+        "G5"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "Nguyễn Văn An ủy quyền duyệt cho Vũ Thị Lan từ 04/12 đến 06/12: hồ sơ cấp 1 của Phòng Tổng hợp gửi trong khoảng đó vào hàng chờ của Vũ Thị Lan, lịch sử ghi \"duyệt thay Nguyễn Văn An\"; hết hạn thì về lại Nguyễn Văn An;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G5-07": {
+      "giai_doan": "G5",
+      "giai_doan_lien_quan": [
+        "G5"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "biểu mẫu đặt \"Chuyển tới đường dẫn\" là địa chỉ ngoài MiraiKobo mà không thuộc máy chủ đã khai thì bị từ chối lúc lưu.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -344,7 +620,55 @@
         "G6"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "luồng cố gọi máy chủ chưa khai bị từ chối ngay lúc lưu.",
+      "noi_dung": "luồng cố gọi máy chủ chưa khai bị từ chối ngay lúc lưu;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G6-04": {
+      "giai_doan": "G6",
+      "giai_doan_lien_quan": [
+        "G6"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "webhook vào của một luồng: gọi lần thứ 61 trong một phút trả 429; nội dung ký sai khóa bị từ chối; đổi khóa thì khóa cũ còn dùng được đến đủ 24 giờ, sau đó bị từ chối;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G6-05": {
+      "giai_doan": "G6",
+      "giai_doan_lien_quan": [
+        "G6"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "luồng tạo dòng thì `_unit_id` của dòng là đơn vị của sự kiện kích hoạt (với luồng theo lịch của gói: đơn vị của lượt chạy);",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G6-06": {
+      "giai_doan": "G6",
+      "giai_doan_lien_quan": [
+        "G6"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "luồng gửi thông báo có nội dung chèn trường \"Ghi chú nội bộ\" của Danh mục phòng họp tới một người phòng khác không được xem trường đó: thông báo tới người đó không có giá trị của trường;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G6-07": {
+      "giai_doan": "G6",
+      "giai_doan_lien_quan": [
+        "G6"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "chạy thử cả luồng \"Nhắc phiếu quá hạn\": nhật ký máy giả lập `smtp_noi_bo` không có thư nào, bảng không có dòng nào đổi.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -356,7 +680,7 @@
         "G7"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Phòng Tổng hợp tự dựng trang \"Chi tiết phòng họp\" bằng kéo thả: tiêu đề lấy từ nguồn dữ liệu, bảng lịch đặt, khung biểu mẫu đặt phòng có sự kiện tạo dòng rồi làm mới bảng;",
+      "noi_dung": "xem NT-2a-01;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -368,7 +692,7 @@
         "G7"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "phần tử ẩn với vai trò bị loại trừ; điều kiện hiển thị đúng khi đổi dữ liệu;",
+      "noi_dung": "xem NT-2a-02 và NT-2a-03;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -380,7 +704,7 @@
         "G7"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "người không có quyền đọc bộ dữ liệu thì nguồn dữ liệu trả lỗi quyền, dù phần tử vẫn nằm trên trang;",
+      "noi_dung": "xem NT-2a-04;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -392,7 +716,7 @@
         "G7"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "xem đúng ở ba khổ màn hình; xuất bản rồi khôi phục bản trước được;",
+      "noi_dung": "xem NT-2a-05 và NT-2a-06;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -404,7 +728,7 @@
         "G7"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "cài gói Đặt phòng họp và giao cho Phòng Tổng hợp quyền Quản lý: phòng đó tự sửa danh mục phòng và trang, phòng khác chỉ đặt được;",
+      "noi_dung": "cài gói Đặt phòng họp và giao cho Phòng Tổng hợp quyền Quản lý: phòng đó tự sửa danh mục phòng và nhân bản trang của gói thành trang của phòng để sửa, phòng khác chỉ đặt được;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -464,7 +788,79 @@
         "G7"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "biểu mẫu mở từ trước lúc đổi bản vẫn gửi được.",
+      "noi_dung": "biểu mẫu mở từ trước lúc đổi bản vẫn gửi được;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G7-19": {
+      "giai_doan": "G7",
+      "giai_doan_lien_quan": [
+        "G7"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "luồng của gói Giao việc (manifest giả lập tối thiểu) ghi được bảng Công việc của gói; ghi vào bảng của gói khác mà manifest không khai quyền ghi thì bị từ chối và ghi nhật ký luồng; người xuất bản bản gói bị khóa tài khoản thì luồng vẫn chạy;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G7-20": {
+      "giai_doan": "G7",
+      "giai_doan_lien_quan": [
+        "G7"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "Phòng Tổng hợp có mức Quản lý gói Đặt phòng họp: Nguyễn Văn An sửa được dòng Danh mục phòng họp và cài đặt gói của phòng; sửa trường hay luồng của gói qua giao diện hay API đều bị từ chối, kèm lời nhắn \"Đổi bằng bản mới của gói\"; Phạm Thu Hà (Chuyên viên) không sửa được cài đặt gói;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G7-21": {
+      "giai_doan": "G7",
+      "giai_doan_lien_quan": [
+        "G7"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "Đặt phòng họp 2.0.0 hạn chuyển 31/12/2026: đơn vị còn ở 1.2.0 tự được nâng trong khung 20:00–06:00 đêm 31/12, ghi `pack_version_changes` lý do \"hết hạn chuyển\"; không đơn vị nào được nâng ngoài khung giờ đó;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G7-22": {
+      "giai_doan": "G7",
+      "giai_doan_lien_quan": [
+        "G7"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "Phòng Kế toán còn ở Đặt phòng họp 1.2.0; một người của phòng có tên trong nhóm dùng thử bản 2.0.0 mở trang của gói thì thấy bản 2.0.0, người khác cùng phòng vẫn thấy 1.2.0;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G7-23": {
+      "giai_doan": "G7",
+      "giai_doan_lien_quan": [
+        "G7"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "\"Gần đây\" của menu hiện đúng 3 trang người đó mở gần nhất, mới nhất ở trên; tắt \"Gần đây\" thì không hiện;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G7-24": {
+      "giai_doan": "G7",
+      "giai_doan_lien_quan": [
+        "G7"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "phần tử Khung nhúng hay Liên kết đặt địa chỉ ngoài MiraiKobo mà không thuộc máy chủ đã khai thì bị từ chối lúc lưu; Khung nhúng có HTML bị từ chối.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -476,7 +872,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "đổi bố cục không ảnh hưởng người khác;",
+      "noi_dung": "xem NT-2c-01;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -488,7 +884,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "nhân viên không ẩn được khối đơn vị ghim;",
+      "noi_dung": "xem NT-2c-02 và NT-2c-03;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -500,7 +896,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "câu \"thêm lịch họp tuần này của phòng tôi\" tạo đúng khối.",
+      "noi_dung": "xem NT-2c-04 (công cụ thêm tiện ích của trợ lý, kiểm phần hệ thống theo §4.6).",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -584,7 +980,43 @@
         "G9"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "chủ gói thấy số người dùng theo bản và theo đơn vị, không thấy từng người; quản trị hệ thống xem theo người phải nhập lý do và có nhật ký.",
+      "noi_dung": "chủ gói thấy số người dùng theo bản và theo đơn vị, không thấy từng người; quản trị hệ thống xem theo người phải nhập lý do và có nhật ký;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G9-08": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "chủ gói Nghỉ phép thấy Tổ Lễ tân (3 người) và Tổ Văn thư – Lưu trữ (4 người) hiện \"< 5\", Ban Giám đốc hiện 5; Nguyễn Văn An (quản trị đơn vị Phòng Tổng hợp) thấy số gộp của Phòng Tổng hợp và hai tổ, hai tổ cũng hiện \"< 5\"; quản trị hệ thống thấy 3 và 4;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G9-09": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "Phòng Tổng hợp đổi nhãn một trường và ẩn một trường của gói Đặt phòng họp (lớp tùy biến); bản cập nhật kế tiếp đổi nhãn đúng trường đó thì chỗ đụng nhau hiện cho quản trị đơn vị chọn, đơn vị khác nâng bản không bị chặn;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-G9-10": {
+      "giai_doan": "G9",
+      "giai_doan_lien_quan": [
+        "G9"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "gói chuyển sang \"ngừng phát triển\": kho không cho cài mới; đơn vị đang dùng nhận thông báo kèm hạn chuyển; chủ gói chuyển được gói cho đơn vị khác.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -597,7 +1029,7 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "giao việc;",
+      "noi_dung": "giao việc: xem NT-6a-01, NT-6a-08;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -610,7 +1042,7 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "đề xuất rồi duyệt có sửa;",
+      "noi_dung": "đề xuất rồi duyệt có sửa: xem NT-6a-08, NT-6b-03;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -623,7 +1055,7 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "gia hạn khi đã có hồ sơ chờ thì bị chặn;",
+      "noi_dung": "gia hạn khi đã có hồ sơ chờ thì bị chặn: xem NT-6b-07;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -636,7 +1068,7 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "báo hoàn thành, chấm sao;",
+      "noi_dung": "báo hoàn thành, chấm sao: xem NT-6b-04;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -649,7 +1081,7 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "lượt nhắc 07:00 của Phòng Tổng hợp (kế thừa giờ mặc định của công ty) nhắc đúng 4 việc (GV-0138, GV-0136, GV-0141, GV-0139), bỏ GV-0133 vì đang chờ duyệt hoàn thành; Phòng Kỹ thuật đặt riêng 07:30 thì nhắc lúc 07:30;",
+      "noi_dung": "đồng hồ giả tiến từ 06:55 đến 07:35 ngày thứ Sáu 04/12/2026: lượt nhắc 07:00 của Phòng Tổng hợp (kế thừa giờ mặc định của công ty) nhắc đúng 4 việc (GV-0138, GV-0136, GV-0141, GV-0139), bỏ GV-0133 vì đang chờ duyệt hoàn thành; Phòng Kỹ thuật đặt riêng 07:30 thì nhắc lúc 07:30;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -662,7 +1094,7 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "hủy việc khi còn hồ sơ chờ thì hồ sơ tự đóng, người gửi được báo;",
+      "noi_dung": "hủy việc khi còn hồ sơ chờ thì hồ sơ tự đóng, người gửi được báo: xem NT-5c-06, NT-5e-08;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -675,7 +1107,7 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "lập hồ sơ K vượt trần thì bị chặn;",
+      "noi_dung": "lập hồ sơ K vượt trần thì bị chặn: xem NT-5f-05, NT-5f-06, NT-6e-04, NT-6e-05;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -688,7 +1120,7 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "đề nghị dự án 6 bước;",
+      "noi_dung": "đề nghị dự án 6 bước: xem NT-6d-01, NT-6d-02;",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -701,7 +1133,46 @@
         "GV"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Giám đốc chỉ xem.",
+      "noi_dung": "Giám đốc chỉ xem: xem NT-6d-05, NT-5f-10;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-GV-10": {
+      "giai_doan": "GV",
+      "giai_doan_lien_quan": [
+        "G7",
+        "GV"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "nạp bộ dữ liệu đối chiếu vào GIAOVIEC chạy từ mã nguồn, rồi chuyển dữ liệu sang MiraiKobo theo §11.3 từ chính CSDL đó (`giaoviec_csdl`): số Tổng quan theo đơn vị và số hồ sơ đang chờ từng loại khớp số GIAOVIEC trả qua API của nó; hồ sơ đang chờ giữ người gửi, người duyệt, lịch sử;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-GV-11": {
+      "giai_doan": "GV",
+      "giai_doan_lien_quan": [
+        "G7",
+        "GV"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "từ cùng trạng thái, chạy từng kịch bản của NT-GV-01 đến NT-GV-09 trên cả GIAOVIEC và MiraiKobo: trạng thái, số liệu, người nhận thông báo, kết quả duyệt sau từng bước khớp nhau, trừ chỗ khác có chủ đích ở §11.1;",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-GV-12": {
+      "giai_doan": "GV",
+      "giai_doan_lien_quan": [
+        "G7",
+        "GV"
+      ],
+      "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
+      "noi_dung": "trên dữ liệu đã chuyển, số trên các màn hàng 5–6 khớp số GIAOVIEC tính trên cùng dữ liệu.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -1740,7 +2211,7 @@
         "G8"
       ],
       "nguon": "docs/man_hinh/2c_trang_cua_toi.md",
-      "noi_dung": "Câu \"thêm lịch họp tuần này của phòng tôi\" dựng tiện ích Danh sách, dịch vụ \"Lịch công tác tuần\", điều kiện \"Đơn vị tham dự chứa Phòng PTPM\", nhãn \"Trợ lý vừa thêm\"; chưa có gì trong `home_layouts` cho tới khi Nam bấm \"Xong\"; bấm \"Hủy\" thì không lưu.",
+      "noi_dung": "Công cụ thêm tiện ích của trợ lý, gọi với dịch vụ \"Lịch công tác tuần\" và điều kiện \"Đơn vị tham dự chứa Phòng PTPM\", dựng tiện ích Danh sách nháp có nhãn \"Trợ lý vừa thêm\"; `home_layouts` không đổi cho tới khi Nam bấm \"Xong\"; bấm \"Hủy\" thì không lưu. Việc hiểu câu \"thêm lịch họp tuần này của phòng tôi\" do vai đánh giá kiểm (§4.6).",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -2290,7 +2761,7 @@
         "G4"
       ],
       "nguon": "docs/man_hinh/3a_bang_du_lieu.md",
-      "noi_dung": "Trợ lý trả lời đúng câu \"phòng nào chứa trên 10 người\": Phòng họp 1A, Phòng họp 3A, Hội trường.",
+      "noi_dung": "Công cụ đọc tự sinh của bảng \"Danh mục phòng họp\", gọi với điều kiện Sức chứa > 10, trả đúng Phòng họp 1A, Phòng họp 3A, Hội trường (dữ liệu mẫu chuẩn, 3A sức chứa 12); người không xem được bảng thì không có công cụ này. Việc hiểu câu \"phòng nào chứa trên 10 người\" do vai đánh giá kiểm (§4.6).",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -3330,7 +3801,7 @@
       "hoan": null
     },
     "NT-4d-01": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3344,7 +3815,7 @@
       "hoan": null
     },
     "NT-4d-02": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3358,7 +3829,7 @@
       "hoan": null
     },
     "NT-4d-03": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3372,21 +3843,21 @@
       "hoan": null
     },
     "NT-4d-04": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
         "G8"
       ],
       "nguon": "docs/man_hinh/4d_thong_bao_tim_kiem.md",
-      "noi_dung": "Nhịp Hằng ngày gửi đúng một email lúc 17:00 ngày làm việc, gom các thông báo chưa đọc. Hằng tuần: 17:00 thứ Sáu. Không gửi: không có email nào.",
+      "noi_dung": "Đồng hồ giả tiến từ thứ Sáu 04/12/2026 09:00 đến thứ Hai 07/12 18:00. Nhịp Hằng ngày: nhật ký `smtp_noi_bo` có đúng một email lúc 17:00 ngày 04/12 và một lúc 17:00 ngày 07/12, gom các thông báo chưa đọc, không có email ngày 05/12, 06/12. Hằng tuần: một email lúc 17:00 ngày 04/12. Không gửi: không có email nào.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
       "hoan": null
     },
     "NT-4d-05": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3400,7 +3871,7 @@
       "hoan": null
     },
     "NT-4d-06": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3428,7 +3899,7 @@
       "hoan": null
     },
     "NT-4d-08": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3442,7 +3913,7 @@
       "hoan": null
     },
     "NT-4d-09": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3456,7 +3927,7 @@
       "hoan": null
     },
     "NT-4d-10": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3470,7 +3941,7 @@
       "hoan": null
     },
     "NT-4d-11": {
-      "giai_doan": "G0",
+      "giai_doan": "G8",
       "giai_doan_lien_quan": [
         "G0",
         "G4",
@@ -3983,6 +4454,20 @@
       ],
       "nguon": "docs/man_hinh/5c_quy_trinh_ho_so.md",
       "noi_dung": "Ở đơn vị đang Ẩn gói `hoi_to`, loại Hồi tố không có trong danh sách và không có hàng chờ.",
+      "trang_thai": "chua_lam",
+      "kiem_thu": [],
+      "bang_chung": null,
+      "hoan": null
+    },
+    "NT-5c-15": {
+      "giai_doan": "GV",
+      "giai_doan_lien_quan": [
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "nguon": "docs/man_hinh/5c_quy_trinh_ho_so.md",
+      "noi_dung": "Phạm Thu Hà gửi Báo hoàn thành cho GV-0141: lõi hồ sơ chuyển dòng sang Chờ duyệt hoàn thành trong cùng giao dịch, không luồng nào chạy. Nguyễn Văn An trả lại có lý do: dòng về Đang thực hiện, hồ sơ ở Đã trả lại. Một luồng tự dựng của đơn vị cố ghi Trạng thái = Hoàn thành cho GV-0141 thì lớp dữ liệu từ chối, nhật ký luồng ghi lỗi.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -6694,7 +7179,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Bảng nội bộ \"Yêu cầu sửa chữa\" (G1).",
+      "noi_dung": "Bảng nội bộ \"Yêu cầu sửa chữa\" (G1): có đủ trường và 5 dòng của 1d; kiểm cùng NT-1d-01.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -6713,7 +7198,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Hai trường công thức \"Số ngày quá hạn\", \"Tình trạng\" (G3).",
+      "noi_dung": "Hai trường công thức \"Số ngày quá hạn\", \"Tình trạng\" (G3): xem NT-1d-01.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -6732,7 +7217,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Dịch vụ \"Phiếu quá hạn\" lọc theo trường công thức (G2, mục 4.7).",
+      "noi_dung": "Dịch vụ \"Phiếu quá hạn\" lọc theo trường công thức (G2, mục 4.7): xem NT-1d-02.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -6751,7 +7236,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Luồng \"Nhắc phiếu quá hạn\": bước Tìm dòng trỏ tới dịch vụ, nội dung thông báo dùng trường công thức (G6).",
+      "noi_dung": "Luồng \"Nhắc phiếu quá hạn\", bước Tìm dòng trỏ tới dịch vụ (G6): xem NT-1d-03 và NT-1d-04.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -6770,7 +7255,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Trang \"Theo dõi sửa chữa\" và tiện ích trên Trang của tôi dùng cùng dịch vụ; nút \"Nhắc ngay\" chạy luồng (G7, G8).",
+      "noi_dung": "Trang \"Theo dõi sửa chữa\" và tiện ích trên Trang của tôi dùng cùng dịch vụ (G7, G8): xem NT-1d-03.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -6789,7 +7274,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Bấm \"Nhắc ngay\": lịch sử luồng có đủ các bước, thông báo tới đúng người, cột \"Đã nhắc lúc\" được ghi, trang làm mới.",
+      "noi_dung": "Bấm \"Nhắc ngay\": xem NT-1d-04 và NT-1d-05.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -6808,7 +7293,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Chuyển một phiếu sang \"Hoàn thành\": không sửa cấu hình nào, mà dịch vụ, trang, tiện ích và lần chạy theo lịch kế tiếp đều bớt phiếu đó.",
+      "noi_dung": "Chuyển một phiếu sang \"Hoàn thành\" mà không sửa cấu hình: xem NT-1d-06.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,
@@ -6827,7 +7312,7 @@
         "G8"
       ],
       "nguon": "docs/ke_hoach_nen_tang_du_lieu.md",
-      "noi_dung": "Sửa công thức hoặc điều kiện của dịch vụ: màn sửa liệt kê đủ luồng, trang, tiện ích bị ảnh hưởng trước khi lưu.",
+      "noi_dung": "Sửa điều kiện của dịch vụ: xem NT-1d-07.",
       "trang_thai": "chua_lam",
       "kiem_thu": [],
       "bang_chung": null,

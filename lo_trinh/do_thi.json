@@ -3,11 +3,11 @@
   "giai_doan": [
     {"ma": "G0", "ten": "Nền móng", "phu_thuoc": [], "trang_thai": "mo"},
     {"ma": "G1", "ten": "Bảng nội bộ, kiểu xem lưới", "phu_thuoc": ["G0"], "trang_thai": "khoa"},
-    {"ma": "G2", "ten": "Kết nối nguồn ngoài", "phu_thuoc": ["G0"], "trang_thai": "khoa", "ghi_chu": "Phần đồng bộ và nhập cần bảng nội bộ của G1."},
+    {"ma": "G2", "ten": "Kết nối nguồn ngoài", "phu_thuoc": ["G0", "G1"], "trang_thai": "khoa"},
     {"ma": "G3", "ten": "Trường tính toán và công thức", "phu_thuoc": ["G1"], "trang_thai": "khoa"},
     {"ma": "G4", "ten": "Các kiểu xem và xuất dữ liệu", "phu_thuoc": ["G1"], "trang_thai": "khoa"},
     {"ma": "G5", "ten": "Biểu mẫu hai đích", "phu_thuoc": ["G1", "G4"], "trang_thai": "khoa"},
-    {"ma": "G6", "ten": "Tự động hóa và webhook gửi ra", "phu_thuoc": ["G1", "G2", "G5"], "trang_thai": "khoa"},
+    {"ma": "G6", "ten": "Tự động hóa và webhook gửi ra", "phu_thuoc": ["G1", "G2", "G3", "G5"], "trang_thai": "khoa"},
     {"ma": "G7", "ten": "Trình dựng trang, kho tính năng, giao gói, menu động", "phu_thuoc": ["G4", "G5", "G6"], "trang_thai": "khoa"},
     {"ma": "G8", "ten": "Trang của tôi và thông báo", "phu_thuoc": ["G7"], "trang_thai": "khoa"},
     {"ma": "G9", "ten": "Xưởng dựng gói và kho mở cho người dùng", "phu_thuoc": ["G6", "G7"], "trang_thai": "khoa"},

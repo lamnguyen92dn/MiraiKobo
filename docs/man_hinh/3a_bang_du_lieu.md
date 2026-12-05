@@ -102,4 +102,4 @@ Cho đơn vị xem và sửa dữ liệu của bảng nội bộ trên lưới n
 - [ ] `NT-3a-07` Bình luận "@Phạm Thu Hà …" ở Phòng họp 3A tạo thông báo cho Phạm Thu Hà ở 4d.
 - [ ] `NT-3a-08` Xóa một dòng: dòng hiện ở thùng rác 4a và khôi phục được trong 72 giờ.
 - [ ] `NT-3a-09` Người chưa đăng nhập hoặc không có quyền xem bảng không mở được đường dẫn chia sẻ kiểu xem. Quá ngày hết hạn hoặc sau "Thu hồi liên kết" thì không ai mở được.
-- [ ] `NT-3a-10` Trợ lý trả lời đúng câu "phòng nào chứa trên 10 người": Phòng họp 1A, Phòng họp 3A, Hội trường.
+- [ ] `NT-3a-10` Công cụ đọc tự sinh của bảng "Danh mục phòng họp", gọi với điều kiện Sức chứa > 10, trả đúng Phòng họp 1A, Phòng họp 3A, Hội trường (dữ liệu mẫu chuẩn, 3A sức chứa 12); người không xem được bảng thì không có công cụ này. Việc hiểu câu "phòng nào chứa trên 10 người" do vai đánh giá kiểm (§4.6).

@@ -1,0 +1,37 @@
+{
+  "_nhan": "Dữ liệu mẫu chuẩn GIẢ LẬP của MiraiKobo (docs/du_lieu_mau.md). Không phản ánh người, đơn vị hay số liệu thật. Nạp thêm bên cạnh data/demo/fixtures.json, không sửa dữ liệu cũ.",
+  "_ghi_chu": "Mức giao và cài đặt theo đơn vị của Bộ Giao việc lúc 04/12/2026 (theo 5a, 2b; Chi nhánh Miền Trung không Ẩn Giao việc). Không có dòng là Kế thừa; ở gốc không có dòng là Chưa giao. Giao việc dùng ở 37/38 đơn vị (chỉ Phòng Kinh doanh Ẩn). Gói của gói cần đang Ẩn thì mức thực là Ẩn (5a).",
+  "bo_goi": {
+    "ma": "bo_giao_viec",
+    "ten": "Bộ Giao việc",
+    "goi": ["giao_viec", "nhac_han", "bao_cao_tuan", "du_an", "diem_k", "knl", "hoi_to", "tai_lieu", "bao_cao_tong_hop", "muc_do_dung_ai"]
+  },
+  "pack_assignments": [
+    {"goi": "giao_viec", "unit_id": "CTD", "muc": "use"},
+    {"goi": "giao_viec", "unit_id": "CTD.PTH", "muc": "manage"},
+    {"goi": "giao_viec", "unit_id": "CTD.PKD", "muc": "hide"},
+    {"goi": "nhac_han", "unit_id": "CTD", "muc": "use"},
+    {"goi": "nhac_han", "unit_id": "CTD.PTH", "muc": "manage"},
+    {"goi": "bao_cao_tuan", "unit_id": "CTD", "muc": "use"},
+    {"goi": "bao_cao_tuan", "unit_id": "CTD.PTH", "muc": "manage"},
+    {"goi": "diem_k", "unit_id": "CTD", "muc": "use"},
+    {"goi": "diem_k", "unit_id": "CTD.PTH", "muc": "manage"},
+    {"goi": "du_an", "unit_id": "CTD", "muc": "use"},
+    {"goi": "du_an", "unit_id": "CTD.PTH", "muc": "manage"},
+    {"goi": "du_an", "unit_id": "CTD.PTPM", "muc": "manage"},
+    {"goi": "knl", "unit_id": "CTD.PTH", "muc": "manage"},
+    {"goi": "knl", "unit_id": "CTD.PTPM", "muc": "use"},
+    {"goi": "hoi_to", "unit_id": "CTD", "muc": "hide"},
+    {"goi": "hoi_to", "unit_id": "CTD.PTH", "muc": "use"},
+    {"goi": "tai_lieu", "unit_id": "CTD", "muc": "use"},
+    {"goi": "tai_lieu", "unit_id": "CTD.VP", "muc": "manage"}
+  ],
+  "pack_unit_settings": [
+    {"goi": "giao_viec", "unit_id": "CTD", "khoa": "nguong_canh_bao", "gia_tri": 25},
+    {"goi": "giao_viec", "unit_id": "CTD.PKT", "khoa": "nguong_canh_bao", "gia_tri": 20},
+    {"goi": "nhac_han", "unit_id": "CTD", "khoa": "gio_nhac", "gia_tri": "07:00"},
+    {"goi": "nhac_han", "unit_id": "CTD.PKT", "khoa": "gio_nhac", "gia_tri": "07:30"},
+    {"goi": "nhac_han", "unit_id": "CTD", "khoa": "kenh", "gia_tri": ["trong_ung_dung", "zalo"]},
+    {"goi": "bao_cao_tuan", "unit_id": "CTD", "khoa": "han_nop", "gia_tri": "Thứ Sáu 17:00"}
+  ]
+}

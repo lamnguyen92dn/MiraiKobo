@@ -36,7 +36,7 @@ Một trang chỉ đọc gom mọi quy trình của Bộ Giao việc. Mỗi quy 
   1. Chủ trì xin gia hạn;
   2. Chặn trước khi gửi;
   3. Lãnh đạo duyệt;
-  4. Trả lại (hồ sơ Bị trả lại, hạn giữ nguyên);
+  4. Trả lại (hồ sơ Đã trả lại, hạn giữ nguyên);
   5. Áp kết quả gia hạn.
 - **Tên luồng dùng chung với 5c và 5d:** Báo người được giao, Đẩy việc sang eOffice, Báo hủy, Báo mở lại hồ sơ, Áp kết quả đề xuất, Áp kết quả điều chỉnh, Áp kết quả gia hạn, Áp kết quả hoàn thành, Áp kết quả bàn giao, Nhắc hạn, Nhắc báo cáo tuần, Áp kết quả đề nghị dự án, Áp kết quả hoàn thành việc chi tiết, Áp kết quả gia hạn dự án, Áp kết quả nghiệm thu dự án, Chụp tiến độ dự án hằng tuần, Nhắc hạn đề xuất K, Áp kết quả Duyệt K, Áp kết quả phiếu KNL, Áp kết quả hồi tố, các luồng của Kho tài liệu; Đồng bộ nhân sự eOffice là luồng của lõi.
 

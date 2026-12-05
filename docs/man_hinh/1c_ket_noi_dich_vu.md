@@ -49,7 +49,7 @@ Năm tình huống (đúng nội dung trên mockup, rút gọn):
 
 ## Quy tắc và thông báo
 - **Không đường vòng (§2 nguyên tắc 2):** nơi dùng chỉ giữ khóa tới dịch vụ, không tự viết truy vấn. Mọi lời gọi qua `access.py` rồi qua một kết nối.
-- **Chạy với quyền của ai (§4.7):** trang và Trang của tôi: người đang xem; luồng: người xuất bản, kiểm lại mỗi lần chạy, mất quyền thì luồng dừng và báo; trợ lý: người hỏi; biểu mẫu đích dòng: người gửi.
+- **Chạy với quyền của ai (§4.7):** trang và Trang của tôi: người đang xem; luồng của đơn vị: người xuất bản, kiểm lại mỗi lần chạy, mất quyền thì luồng dừng và báo; luồng của gói: danh tính gói (từ G7, ADR 0011); trợ lý: người hỏi; biểu mẫu đích dòng: người gửi.
 - **Sửa dịch vụ có hiệu lực ngay** ở mọi nơi dùng, kể cả trang đã xuất bản (§4.7). Muốn thử trước thì nhân bản dịch vụ, sửa bản sao, rồi đổi nơi dùng sang bản sao.
 - **Chỉ đọc nguồn ngoài (D4)**, **chỉ ghi bảng nội bộ (D3)**. Gọi HTTP và webhook gửi ra chỉ tới mã máy chủ đã khai (§2 nguyên tắc 5); đây là gửi ra có nhật ký, không phải ghi vào nguồn dữ liệu (G6 "Gửi ra khác với ghi vào nguồn").
 - **Không có dịch vụ** gửi hồ sơ, phê duyệt hay ghi vào nguồn ngoài (D3, §2 nguyên tắc 1). Kiểm cả lúc lưu và lúc chạy.

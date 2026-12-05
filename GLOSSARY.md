@@ -34,6 +34,80 @@ _Tránh_: ràng buộc, validation rule
 Người duyệt chuyển hồ sơ về cho người lập sửa, luôn kèm lý do.
 _Tránh_: từ chối (từ chối là kết thúc hồ sơ), reject
 
+**Trạng thái hồ sơ**:
+Một trong: Nháp, Chờ duyệt, Đã duyệt, Đã trả lại, Từ chối, Đã hủy (người lập rút), Đã đóng vì việc bị hủy (lõi tự đóng khi dòng gốc bị hủy). Hồ sơ chỉ sửa được khi Nháp hoặc Đã trả lại. Thay đổi sau khi duyệt là một hồ sơ mới trỏ tới hồ sơ cũ.
+_Tránh_: Bị trả lại, Đang sửa, về Nháp (khi nói hồ sơ đã trả lại)
+
+**Mã hồ sơ**:
+Tiền tố do loại hồ sơ khai cộng số tự tăng theo loại, ví dụ GH-0034. Tiền tố không trùng mã dòng của bảng nào.
+_Tránh_: số phiếu, mã yêu cầu
+
+**Dòng gắn kèm**:
+Dòng của một bảng mà loại hồ sơ khai là gắn với hồ sơ, như dòng Công việc của hồ sơ Gia hạn. Lõi hồ sơ đổi trạng thái của dòng khi gửi, trả lại, tự đóng; khi duyệt chỉ luồng Áp kết quả của loại đó được đổi dòng.
+_Tránh_: bản ghi liên quan
+
+**Áp kết quả**:
+Luồng của một loại hồ sơ, chạy sau khi người duyệt bấm duyệt, ghi kết quả vào dòng gắn kèm, ví dụ "Áp kết quả gia hạn" đặt Hạn mới. Không bao giờ duyệt hay gửi hồ sơ.
+_Tránh_: luồng duyệt, tự duyệt
+
+**Hồ sơ chờ duyệt**:
+Hộp của người duyệt, gồm các hàng chờ theo loại hồ sơ có hồ sơ đang chờ chính người đó duyệt. Là mục menu của lõi.
+_Tránh_: inbox, việc chờ (khi nói hồ sơ)
+
+**Ủy quyền duyệt**:
+Một người duyệt giao quyền duyệt của mình cho người khác trong một khoảng ngày, cho một loại hồ sơ hay mọi loại. Lịch sử hồ sơ ghi người duyệt thay.
+_Tránh_: duyệt hộ (khi không có ủy quyền)
+
+**Sửa khi duyệt**:
+Người duyệt sửa những trường mà loại hồ sơ cho phép trước khi duyệt; hồ sơ lưu cả bản trước và bản sau.
+_Tránh_: duyệt có điều chỉnh (khi không sửa trường)
+
+### Người và vai trò
+
+**Đơn vị**:
+Một nút trong cây tổ chức của lõi (`units`), như Phòng Tổng hợp hay Tổ Lễ tân. Đơn vị con thuộc đơn vị cha qua `units.parent_id`.
+_Tránh_: phòng ban (khi nói chung), department
+
+**Đơn vị đang làm việc**:
+Đơn vị mà người dùng đang thao tác cho nó. Người kiêm nhiệm chọn ở đầu thanh bên; quyền, gói và menu tính theo đơn vị này.
+_Tránh_: đơn vị mặc định, đơn vị chính (khi nói lúc đang làm)
+
+**Vai trò theo đơn vị**:
+Vai trò của một người ở một đơn vị trong một khoảng ngày (`unit_roles`): Lãnh đạo, Chuyên viên, Giám đốc, Quản trị đơn vị; từ G9 thêm quyền dựng gói. Người có vai trò ở nhiều đơn vị là người kiêm nhiệm.
+_Tránh_: chức danh (chức danh chỉ để hiện)
+
+**Lãnh đạo**:
+Trưởng hoặc phó của một đơn vị. Duyệt hồ sơ của đơn vị theo tuyến duyệt, giao việc.
+_Tránh_: quản lý (dễ lẫn với mức Quản lý của gói)
+
+**Chuyên viên**:
+Người của đơn vị không phải lãnh đạo. Nhận việc, lập và gửi hồ sơ, không duyệt hồ sơ.
+_Tránh_: nhân viên, cộng tác viên, thực tập sinh (khi nói vai trò)
+
+**Giám đốc**:
+Vai trò xem và theo dõi mọi đơn vị trong nhánh của mình, như Tổng hợp đơn vị; là người theo dõi trên tuyến của hồ sơ Đề nghị dự án.
+_Tránh_: ban giám đốc (đó là một đơn vị)
+
+**Quản trị hệ thống**:
+Người có vai trò `admin` của lõi: khai máy chủ và kênh gửi, cài và giao gói cho mọi đơn vị, tạm dừng gói, xem nhật ký quản trị.
+_Tránh_: quản trị (khi không rõ hệ thống hay đơn vị), admin (khi nói với người dùng)
+
+**Quản trị đơn vị**:
+Người được giao quản trị một đơn vị: giao gói, chọn ngày nâng bản, cài đặt gói, bố cục menu và khối ghim cho đơn vị mình và đơn vị con. Đơn vị không có quản trị đơn vị riêng thì quản trị đơn vị gần nhất ở cấp trên làm thay.
+_Tránh_: quản trị (khi không rõ), người quản lý gói, người có quyền quản lý menu
+
+**Nhóm duyệt kho**:
+Nhóm cấp hệ thống duyệt gói gửi lên tầng Toàn công ty trở lên (quản trị hệ thống và người được giao).
+_Tránh_: hội đồng duyệt, reviewer
+
+**Nhóm an toàn thông tin**:
+Nhóm cấp hệ thống duyệt thêm gói gọi máy chủ ngoài và rà quyền gói định kỳ.
+_Tránh_: bộ phận bảo mật
+
+**Chủ dữ liệu**:
+Lãnh đạo của đơn vị sở hữu một bộ dữ liệu; duyệt thêm gói muốn đọc bộ dữ liệu đó khi nó là bảng lõi hay bảng nhạy cảm.
+_Tránh_: chủ bảng, data owner
+
 ### Dữ liệu
 
 **Kết nối**:
@@ -56,6 +130,26 @@ _Tránh_: CSDL, database, không gian làm việc
 Bộ dữ liệu do MiraiKobo lưu và cho sửa. Dữ liệu đồng bộ hoặc nhập một lần cũng nằm ở đây.
 _Tránh_: bảng Airtable, sheet
 
+**Chuỗi kiểm quyền**:
+Năm bước mọi lần đọc, ghi đều đi qua (`data/access.py`): quyền vai trò, gói được giao, quyền trên đối tượng, phạm vi dòng, quyền theo trường. Bước nào từ chối thì dừng.
+_Tránh_: middleware quyền, phân quyền (khi nói cả chuỗi)
+
+**Quyền Quản lý trên bộ dữ liệu**:
+Quyền sửa trường, kiểu xem chung và khóa, khai dịch vụ và cấp quyền trên một bộ dữ liệu. Mặc định có ở Lãnh đạo và Quản trị đơn vị của đơn vị sở hữu.
+_Tránh_: quyền quản lý dữ liệu của phòng, chủ bảng
+
+**Phạm vi dòng**:
+Điều kiện gắn vào bộ dữ liệu quyết định người xem thấy dòng nào, như "đơn vị bằng đơn vị người xem".
+_Tránh_: row-level security, lọc quyền
+
+**Quyền theo trường**:
+Mỗi trường ẩn, chỉ đọc hay sửa được theo vai trò.
+_Tránh_: phân quyền cột
+
+**Trường nhạy cảm**:
+Trường gắn cờ nhạy cảm, như lương: mặc định ẩn, trợ lý không đọc, không tìm được bằng Ctrl K.
+_Tránh_: trường bí mật
+
 **Đơn vị sở hữu dòng**:
 Đơn vị mà một dòng của bảng nội bộ thuộc về, lưu ở cột hệ thống của dòng. Dùng cho phạm vi dòng, chọn bản gói xử lý sự kiện và số liệu theo đơn vị. Chỉ đổi qua thao tác Chuyển đơn vị.
 _Tránh_: phòng của người tạo (khi nói về dòng)
@@ -76,6 +170,34 @@ _Tránh_: view, báo cáo (khi chỉ là một kiểu xem)
 Một thao tác đã cấu hình trên một kết nối, như tìm dòng, đọc một dòng, tổng hợp, gọi HTTP. Trang, luồng, tiện ích và trợ lý dùng chung dịch vụ thay vì tự truy vấn.
 _Tránh_: query, API call (khi đã cấu hình thành dịch vụ)
 
+**Dùng ở**:
+Danh sách trang, luồng, tiện ích, công cụ trợ lý đang dùng một dịch vụ hay nguồn; hiện trước khi sửa hay xóa.
+_Tránh_: tham chiếu, phụ thuộc (khi nói nơi dùng dịch vụ)
+
+**Dịch vụ gộp**:
+Dịch vụ đọc gộp kết quả của vài dịch vụ đọc, có ánh xạ trường của từng dịch vụ con. Một dịch vụ con lỗi thì cả dịch vụ báo lỗi.
+_Tránh_: union, dịch vụ tổng
+
+**Dịch vụ tổng hợp khai báo**:
+Dịch vụ nhóm, gộp, xếp hạng, tính tỉ lệ khai bằng cấu hình và dịch từ cây cú pháp; không nhận chuỗi SQL.
+_Tránh_: tổng hợp SQL, truy vấn tự viết
+
+**Kiểu xem riêng**:
+Kiểu xem chỉ người tạo thấy và sửa.
+_Tránh_: view cá nhân
+
+**Kiểu xem khóa**:
+Kiểu xem không ai sửa cấu hình được, trừ người có quyền Quản lý trên bộ dữ liệu. Báo cáo dạng danh sách là kiểu xem khóa.
+_Tránh_: báo cáo (khi chỉ là một kiểu xem)
+
+**Thùng rác**:
+Nơi giữ đối tượng và dòng đã xóa 72 giờ trước khi xóa hẳn; khôi phục được.
+_Tránh_: lưu trữ, archive
+
+**Ảnh chụp**:
+Bản lưu cấu trúc và dữ liệu của một bảng, trang hay gói tại một lúc, giữ 30 ngày, để khôi phục khi có sự cố dữ liệu.
+_Tránh_: backup (sao lưu là của cả CSDL), phiên bản
+
 ### Biểu mẫu, trang và tự động hóa
 
 **Biểu mẫu**:
@@ -87,8 +209,16 @@ Nơi một biểu mẫu gửi dữ liệu tới: dòng hoặc hồ sơ.
 _Tránh_: target, destination
 
 **Luồng tự động**:
-Một kích hoạt, rồi điều kiện, rồi các bước, chạy với quyền của người xuất bản. Không bao giờ duyệt hay gửi hồ sơ thay người.
+Một kích hoạt, rồi điều kiện, rồi các bước. Luồng của đơn vị chạy với quyền của người xuất bản; luồng của gói chạy bằng danh tính gói. Không bao giờ duyệt hay gửi hồ sơ thay người.
 _Tránh_: workflow, automation (khi nói với người dùng), bot
+
+**Webhook**:
+Gửi một sự kiện của bảng ra máy chủ đã khai (webhook gửi ra), hoặc địa chỉ có khóa để hệ thống ngoài kích hoạt một luồng (webhook vào).
+_Tránh_: callback, API gọi ra (khi là webhook)
+
+**Quy trình**:
+Đối tượng của gói gom biểu mẫu, loại hồ sơ, luồng của một thao tác trên dòng, như "Gia hạn công việc", kèm sơ đồ trạng thái chỉ đọc.
+_Tránh_: quy trình (khi nói một thủ tục cụ thể), workflow
 
 **Trang**:
 Một màn hình đơn vị tự dựng bằng phần tử kéo thả, có nguồn dữ liệu, sự kiện, quyền mở, bản đang sửa và bản đã xuất bản.
@@ -105,6 +235,18 @@ _Tránh_: widget, card
 **Trang của tôi**:
 Trang chủ riêng của mỗi người, gồm khối do đơn vị ghim và khối người đó tự thêm.
 _Tránh_: dashboard, trang chủ (khi nói của một người)
+
+**Bố cục đơn vị**:
+Chế độ của Trang của tôi để quản trị đơn vị ghim hay bỏ ghim khối cho mọi người của đơn vị.
+_Tránh_: trang đơn vị
+
+**Mục menu**:
+Một lối vào trên thanh bên, từ lõi, gói, trang tự dựng hay liên kết tới máy chủ đã khai. Menu lắp cho từng người; menu chỉ là lối vào, quyền vẫn kiểm ở máy chủ.
+_Tránh_: tab, link (khi nói mục menu)
+
+**Huy hiệu**:
+Số đếm cạnh mục menu, lấy từ một dịch vụ với quyền người xem; bằng 0 thì không hiện.
+_Tránh_: badge (khi nói với người dùng)
 
 ### Gói tính năng
 
@@ -132,17 +274,45 @@ _Tránh_: plugin con, add-on
 Gắn một gói với một đơn vị kèm mức Kế thừa, Sử dụng, Quản lý hoặc Ẩn. Đơn vị con kế thừa đơn vị cha trừ khi đặt riêng.
 _Tránh_: bật/tắt tính năng, phân quyền gói
 
+**Mức Quản lý của gói**:
+Mức giao cho phép Lãnh đạo hoặc Quản trị đơn vị của đơn vị đó sửa cài đặt gói theo đơn vị, dòng danh mục của gói và bản nhân bản trang của gói. Công thức, trạng thái, tuyến duyệt, luồng, trường của gói chỉ đổi bằng bản mới của gói; lớp tùy biến có từ G9.
+_Tránh_: quyền quản lý gói (khi nói về một người), người quản lý gói
+
 **Cài đặt gói theo đơn vị**:
 Giá trị gói cho từng đơn vị tự đặt, như ngưỡng cảnh báo hay giờ nhắc hạn, kế thừa theo cây đơn vị.
 _Tránh_: cấu hình phòng
 
 **Người dựng**:
-Người được đơn vị cấp quyền dựng gói bằng các loại có sẵn, không viết mã.
+Người được quản trị đơn vị cấp quyền dựng gói bằng các loại có sẵn, không viết mã (G9).
 _Tránh_: dev, citizen developer, lập trình viên (khi không viết mã)
 
 **Chủ gói**:
-Đơn vị chịu trách nhiệm một gói trong kho, có ít nhất hai người bảo trì.
+Đơn vị chịu trách nhiệm một gói trong kho. Từ tầng Toàn công ty trở lên, chủ gói có ít nhất hai người bảo trì.
 _Tránh_: tác giả gói (khi nói về trách nhiệm)
+
+**Người bảo trì**:
+Người của đơn vị chủ gói sửa lỗi, trả lời phản hồi và phát hành bản mới của gói. Người bảo trì nghỉ thì quản trị đơn vị chủ gói nhận thay.
+_Tránh_: maintainer (khi nói với người dùng)
+
+**Kiểm tự động**:
+Bộ kiểm máy chạy khi lưu và khi gửi gói (luật D3, D4, quyền xin, chi phí, phụ thuộc, kịch bản thử), ra một phiếu kiểm.
+_Tránh_: CI (khi nói về gói), lint
+
+**Duyệt kho**:
+Bước người của nhóm duyệt kho xem phiếu kiểm, quyền xin, so sánh với bản trước rồi duyệt hay trả lại một bản gói.
+_Tránh_: kiểm duyệt, review gói (khi là máy kiểm)
+
+**Tự duyệt**:
+Bản cập nhật nhỏ không thêm quyền, không thêm máy chủ, không xóa trường và kiểm tự động đạt thì được duyệt không cần người.
+_Tránh_: duyệt tự động (khi nói hồ sơ: hồ sơ không bao giờ tự duyệt)
+
+**Tham số khi cài**:
+Giá trị gói để trống và người cài điền, như người duyệt cấp 2 hay máy chủ kho vật tư.
+_Tránh_: biến môi trường, cấu hình cứng
+
+**Kịch bản thử**:
+Chuỗi thao tác người dựng khai cho gói (ví dụ gửi hồ sơ rồi duyệt), kiểm tự động chạy lại trên dữ liệu mẫu của gói mỗi lần gửi.
+_Tránh_: test case (khi nói với người dựng)
 
 **Xưởng dựng gói**:
 Nơi người dựng tạo, thử và gửi gói, với bảng thử và dữ liệu mẫu tách khỏi dữ liệu thật.
@@ -153,11 +323,11 @@ Phạm vi một phiên bản gói được dùng: nháp, trong đơn vị, chia 
 _Tránh_: kênh phát hành, môi trường
 
 **Quyền gói xin**:
-Những thứ ngoài gói mà gói cần đụng tới, như bảng lõi, máy chủ đã khai, kênh gửi. Quản trị cấp từng quyền lúc cài.
+Những thứ ngoài gói mà gói cần đụng tới, như bảng lõi, máy chủ đã khai, kênh gửi, tên bí mật, công cụ trợ lý ghi nháp. Người cài cấp từng quyền lúc cài (G9).
 _Tránh_: permission (khi nói với người dùng)
 
 **Danh tính gói**:
-Danh tính luồng của gói dùng khi chạy, chỉ có quyền được cấp lúc cài, không phụ thuộc người dựng.
+Danh tính luồng của gói dùng khi chạy, có từ G7: ghi được bảng của gói và bảng của gói khác đã khai quyền ghi; từ G9 chỉ có các quyền được cấp lúc cài. Không phụ thuộc người dựng.
 _Tránh_: tài khoản dịch vụ, bot
 
 **Lớp tùy biến**:
@@ -183,6 +353,34 @@ _Tránh_: migration (khi nói với người dùng), đồng bộ (đồng bộ 
 **Đợt triển khai**:
 Một nhóm đơn vị được nâng lên bản mới cùng lúc, có thời gian theo dõi và ngưỡng tự dừng.
 _Tránh_: rollout, canary
+
+**Bản hiện hành, bản cũ**:
+Hai bản tối đa của một gói đang chạy: bản hiện hành nhận đơn vị mới được giao; bản cũ chỉ còn đơn vị chưa nâng, đến hạn chuyển.
+_Tránh_: bản mới nhất (khi bản đó chưa thành hiện hành), bản trước
+
+**Mở rộng, song song, thu gọn**:
+Ba bước đổi dữ liệu của bản lớn: thêm cột mới, chạy hai bản với cầu nối dữ liệu, rồi xóa cột cũ khi không còn đơn vị ở bản cũ.
+_Tránh_: migrate một lần
+
+**Cách triển khai**:
+Cách bản mới đến các đơn vị: Tự động ban đêm, Theo đợt, Đơn vị chọn ngày, Chuyển một lần. Loại bản quyết định cách nào được chọn.
+_Tránh_: chiến lược phát hành
+
+**Ngưỡng tự dừng**:
+Điều kiện chủ gói đặt cho triển khai theo đợt (tỉ lệ lỗi, lỗi lặp, số báo lỗi); vượt thì triển khai tự dừng, không chuyển thêm đơn vị.
+_Tránh_: ngưỡng cảnh báo (đó là của Giao việc)
+
+**Tạm dừng gói**:
+Quản trị hệ thống tắt mọi luồng của gói trên toàn công ty và cho trang hiện "Đang bảo trì"; dữ liệu giữ nguyên.
+_Tránh_: gỡ gói, ngừng phát triển
+
+**Ngừng phát triển**:
+Gói không nhận cài mới; đơn vị đang dùng được báo và có hạn ngừng dùng.
+_Tránh_: tạm dừng gói, hạn chuyển (hạn chuyển là giữa hai bản)
+
+**Hạn mức**:
+Giới hạn tài nguyên của một gói (lượt chạy, dung lượng) do quản trị hệ thống đặt; vượt thì báo chủ gói, nặng thì tạm dừng luồng của gói.
+_Tránh_: quota (khi nói với người dùng)
 
 **Hạn chuyển**:
 Ngày cuối cùng một đơn vị còn được ở bản cũ của gói. Hết hạn thì đơn vị tự được nâng ngoài giờ. Mặc định 30 ngày.
@@ -238,6 +436,54 @@ _Tránh_: kỹ năng, competency
 Khai một việc đã làm trong quá khứ để được ghi nhận, qua hồ sơ có duyệt.
 _Tránh_: bổ sung việc cũ
 
+**Trạng thái công việc**:
+Một trong 6: Nháp, Chờ duyệt, Đang thực hiện, Chờ duyệt hoàn thành, Hoàn thành, Đã hủy. Chỉ đổi qua biểu mẫu, hồ sơ hoặc luồng Áp kết quả, không sửa tay trên lưới.
+_Tránh_: tình trạng (tình trạng thời hạn là khái niệm khác)
+
+**Người giao**:
+Lãnh đạo giao một công việc cho chủ trì; người được hủy hay điều chỉnh việc đó.
+_Tránh_: người tạo (khi việc do đề xuất mà có)
+
+**Dự án**:
+Một nhóm việc chi tiết có đề nghị, duyệt 1 cấp bởi Lãnh đạo phòng, theo dõi tiến độ theo tuần.
+_Tránh_: công việc lớn, chương trình
+
+**Kỳ K**:
+Một tháng tính Điểm K, có hạn đề xuất và trạng thái mở hay đã đóng.
+_Tránh_: đợt K
+
+**Hồ sơ K**:
+Bảng ghi điểm K đã duyệt của từng người theo công việc và kỳ K; điểm đề xuất đi qua hồ sơ Duyệt K.
+_Tránh_: phiếu K
+
+**Phân bổ KNL**:
+Bảng con của Công việc hay Dự án ghi tỉ trọng từng năng lực theo người; mỗi cột cộng đủ 100%.
+_Tránh_: phân công kỹ năng
+
+**Pi**:
+Hệ số hiệu quả của một người theo một năng lực, có giai đoạn hiệu lực.
+_Tránh_: KPI, điểm năng lực
+
+**Điểm hiệu quả**:
+Điểm tổng hợp của một người trong kỳ: 60% khối lượng hoàn thành theo hệ số mức, 20% chất lượng theo sao, 20% đúng hạn (6f).
+_Tránh_: điểm thi đua
+
+**Khung thư mục**:
+Mẫu cây thư mục áp cho công việc hay dự án mới của Kho tài liệu.
+_Tránh_: template thư mục
+
+**Phiên AI**:
+Một lần dùng công cụ AI, đồng bộ chỉ đọc từ nguồn số liệu dùng AI.
+_Tránh_: session
+
+**Gắn phiên AI**:
+Bảng nội bộ nối một phiên AI với một công việc; nguồn AI không biết việc gắn này.
+_Tránh_: liên kết phiên (khi ghi về nguồn)
+
+**Giấy phép AI**:
+Bảng giấy phép dùng công cụ AI của từng người, có ngày hết hạn; luồng nhắc khi sắp hết.
+_Tránh_: license (khi nói với người dùng)
+
 ### Phát triển
 
 **Xưởng phát triển tự động**:
@@ -245,8 +491,28 @@ Cách MiraiKobo được làm từ G0: tác tử AI viết mã và tự kiểm, 
 _Tránh_: AI tự làm (khi nói về cả hệ thống), pipeline
 
 **Mã nghiệm thu**:
-Mã của một dòng nghiệm thu, như NT-2d-05 hay NT-G7-08. Mỗi mã có ít nhất một kiểm thử ghi đúng mã đó; chỉ CI đánh dấu mã đã đạt.
+Mã của một dòng nghiệm thu, như NT-2d-05 hay NT-G7-09. Mỗi mã có ít nhất một kiểm thử ghi đúng mã đó; chỉ CI đánh dấu mã đã đạt. Mã kế hoạch ghi "xem NT-…" là cùng một kiểm với mã màn đó: một kiểm thử ghi cả hai mã.
 _Tránh_: test case (khi nói về yêu cầu), ticket
+
+**Dữ liệu mẫu chuẩn**:
+Bộ dữ liệu giả lập dùng chung cho màn, mockup và kiểm thử: cây Công ty Demo 38 đơn vị, 1.240 người, vai trò, máy chủ đã khai, bảng mẫu (`docs/du_lieu_mau.md`, `data/mau_chuan/`).
+_Tránh_: dữ liệu mẫu (khi nói dữ liệu mẫu của một gói trong xưởng dựng gói), fixture
+
+**Đồng hồ chuẩn**:
+Giờ giả của môi trường thử, mặc định thứ Sáu 04/12/2026 09:00 (+07:00), ghi ở `app_clock`. Mọi mốc giờ của nghiệm thu tính theo đồng hồ này.
+_Tránh_: giờ hệ thống (khi nói trong kiểm thử)
+
+**Ngày làm việc**:
+Thứ Hai đến thứ Sáu, trừ ngày nghỉ trong lịch lễ của lõi.
+_Tránh_: ngày (khi hạn tính bằng ngày làm việc)
+
+**Máy giả lập**:
+Máy chủ thay cho một máy chủ đã khai ở môi trường thử, có nhật ký mọi yêu cầu nhận được.
+_Tránh_: mock (khi nói với người duyệt), stub
+
+**Bộ dữ liệu GIAOVIEC**:
+Dữ liệu GIAOVIEC thật đã xóa thông tin cá nhân, kèm kết quả GIAOVIEC tính trên chính dữ liệu đó; ở kho riêng chỉ CI đọc. Dùng để đối chiếu Bộ Giao việc.
+_Tránh_: dữ liệu thật, dữ liệu minh họa (dữ liệu minh họa là của màn hàng 5–6)
 
 **Đặc tả đóng băng**:
 Bộ kế hoạch, ADR, mô tả màn và mockup đã soát mâu thuẫn và được người duyệt trước khi xưởng chạy, gắn thẻ dac-ta-v1. Sau đó chỉ đổi qua trọng tài đặc tả.

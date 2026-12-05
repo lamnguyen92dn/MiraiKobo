@@ -1,0 +1,24 @@
+{
+  "_nhan": "Dữ liệu mẫu chuẩn GIẢ LẬP của MiraiKobo (docs/du_lieu_mau.md). Không phản ánh người, đơn vị hay số liệu thật. Nạp thêm bên cạnh data/demo/fixtures.json, không sửa dữ liệu cũ.",
+  "_ghi_chu": "Người có tên trong đặc tả. Mật khẩu chung như data/demo (demo_password). Người còn lại ở nguoi_nen.json.",
+  "users": [
+    {"id": "ctd_bao", "username": "bao.tq", "full_name": "Trần Quốc Bảo", "unit_id": "CTD.BGD", "title": "Giám đốc", "employee_code": "NV-0021", "email": "bao.tq@ctd.local", "roles": ["employee", "approver"], "clearance": 3},
+    {"id": "ctd_an", "username": "an.nv", "full_name": "Nguyễn Văn An", "unit_id": "CTD.PTH", "title": "Trưởng phòng", "employee_code": "NV-0107", "email": "an.nv@ctd.local", "roles": ["employee", "approver"], "clearance": 2},
+    {"id": "ctd_lan", "username": "lan.vt", "full_name": "Vũ Thị Lan", "unit_id": "CTD.PTH", "title": "Phó phòng", "employee_code": "NV-0215", "email": "lan.vt@ctd.local", "roles": ["employee", "approver"], "clearance": 2},
+    {"id": "ctd_ha", "username": "ha.pt", "full_name": "Phạm Thu Hà", "unit_id": "CTD.PTH", "title": "Chuyên viên", "employee_code": "NV-0412", "email": "ha.pt@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_long", "username": "long.dv", "full_name": "Đỗ Văn Long", "unit_id": "CTD.PTH", "title": "Chuyên viên", "employee_code": "NV-0388", "email": "long.dv@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_tam", "username": "tam.lm", "full_name": "Lê Minh Tâm", "unit_id": "CTD.PTH", "title": "Chuyên viên", "employee_code": "NV-0455", "email": "tam.lm@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_quan", "username": "quan.tm", "full_name": "Trần Minh Quân", "unit_id": "CTD.CNTT", "title": "Chuyên viên quản trị hệ thống", "employee_code": "NV-0302", "email": "quan.tm@ctd.local", "roles": ["employee", "admin"], "clearance": 2},
+    {"id": "ctd_ngoc", "username": "ngoc.pt", "full_name": "Phan Thị Ngọc", "unit_id": "CTD.CNTT", "title": "Chuyên viên an toàn thông tin", "employee_code": "NV-0318", "email": "ngoc.pt@ctd.local", "roles": ["employee"], "clearance": 2},
+    {"id": "ctd_huy", "username": "huy.hg", "full_name": "Hoàng Gia Huy", "unit_id": "CTD.PKT", "title": "Trưởng phòng", "employee_code": "NV-0230", "email": "huy.hg@ctd.local", "roles": ["employee", "approver"], "clearance": 2},
+    {"id": "ctd_cuong", "username": "cuong.pd", "full_name": "Phạm Đức Cường", "unit_id": "CTD.PKT", "title": "Kỹ thuật viên", "employee_code": "NV-0105", "email": "cuong.pd@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_thang", "username": "thang.bd", "full_name": "Bùi Đức Thắng", "unit_id": "CTD.PKT", "title": "Kỹ thuật viên", "employee_code": "NV-0611", "email": "thang.bd@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_trang", "username": "trang.tt", "full_name": "Trịnh Thu Trang", "unit_id": "CTD.PKT", "title": "Kỹ thuật viên", "employee_code": "NV-0612", "email": "trang.tt@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_vinh", "username": "vinh.dq", "full_name": "Đặng Quang Vinh", "unit_id": "CTD.PKT", "title": "Kỹ thuật viên", "employee_code": "NV-0613", "email": "vinh.dq@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_hoa", "username": "hoa.lt", "full_name": "Lê Thị Hoa", "unit_id": "CTD.PTPM", "title": "Trưởng phòng", "employee_code": "NV-0047", "email": "hoa.lt@ctd.local", "roles": ["employee", "approver"], "clearance": 2},
+    {"id": "ctd_nam", "username": "nam.vh", "full_name": "Vũ Hoàng Nam", "unit_id": "CTD.PTPM", "title": "Kỹ sư phần mềm", "employee_code": "NV-0520", "email": "nam.vh@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_em", "username": "em.hv", "full_name": "Hoàng Văn Em", "unit_id": "CTD.PTPM", "title": "Kỹ sư phần mềm", "employee_code": "NV-0158", "email": "em.hv@ctd.local", "roles": ["employee"], "clearance": 1},
+    {"id": "ctd_khanh", "username": "khanh.nq", "full_name": "Ngô Quốc Khánh", "unit_id": "CTD.PVH", "title": "Trưởng phòng", "employee_code": "NV-0061", "email": "khanh.nq@ctd.local", "roles": ["employee", "approver"], "clearance": 2},
+    {"id": "ctd_son", "username": "son.lt", "full_name": "Lý Thanh Sơn", "unit_id": "CTD.CNMT", "title": "Chuyên viên kinh doanh", "employee_code": "NV-0733", "email": "son.lt@ctd.local", "roles": ["employee"], "clearance": 1, "_ghi_chu": "Mã phòng eOffice gốc CTD.CNMT.PKD chưa ghép với cây đơn vị (mã cố ý chưa ghép); lõi xếp vào Chi nhánh Miền Trung."}
+  ]
+}

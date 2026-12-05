@@ -24,7 +24,7 @@ Vì vậy:
 - **Máy quyết định xong, không phải mô hình.**
   - Trạng thái "đạt" của từng yêu cầu nằm trong `lo_trinh/yeu_cau.json`. Chỉ CI ghi vào tệp này. Tác tử không có quyền sửa.
   - Một chương trình điều phối thường (không phải LLM) chọn việc kế tiếp theo đồ thị giai đoạn, giao việc cho tác tử, và mở khóa giai đoạn sau khi cổng giai đoạn đạt.
-- **Mỗi dòng nghiệm thu là một yêu cầu có mã** (`NT-2d-05`, `NT-G7-08`), và có ít nhất một kiểm thử ghi đúng mã đó.
+- **Mỗi dòng nghiệm thu là một yêu cầu có mã** (`NT-2d-05`, `NT-G7-09`), và có ít nhất một kiểm thử ghi đúng mã đó.
 - **Tách vai, không ai tự chấm bài của mình.**
   - Vai lập kế hoạch, kiểm kế hoạch, viết kiểm thử, lập trình, đánh giá, trọng tài đặc tả, giám sát, dọn dẹp, kiểm toán lộ trình. Mỗi vai một phiên riêng.
   - Vai đánh giá dùng mô hình của hãng khác với vai lập trình.
@@ -43,7 +43,7 @@ Vì vậy:
   - mọi mã NT của giai đoạn đều đạt trên môi trường thử;
   - vai đánh giá bấm thử mọi màn của giai đoạn và so với mockup;
   - đạt chỉ tiêu hiệu năng;
-  - kịch bản xuyên suốt và đối chiếu GIAOVIEC đều đạt.
+  - kịch bản xuyên suốt đạt (kịch bản 1d, từ G8); đối chiếu GIAOVIEC đạt (từ khi có Bộ Giao việc: chạy chính GIAOVIEC từ mã nguồn ở kho riêng tư, trên bộ dữ liệu đối chiếu sinh từ dữ liệu mẫu chuẩn; chưa có kho riêng thì việc đối chiếu chờ người).
 - **Thứ bậc khi đặc tả vênh nhau:** quyết định và nguyên tắc (§1, §2 của kế hoạch) > ADR đã chốt > kế hoạch > mô tả màn > mockup.
 - **Trọng tài đặc tả.** Tác tử gặp đặc tả mơ hồ hay mâu thuẫn thì báo cho trọng tài, không tự lách.
   - Trọng tài làm rõ theo thứ bậc trên và ghi quyết định vào `docs/quyet_dinh_tac_tu/`.

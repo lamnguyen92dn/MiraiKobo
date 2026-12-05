@@ -1,0 +1,5 @@
+{
+  "_nhan": "Dữ liệu mẫu chuẩn GIẢ LẬP của MiraiKobo (docs/du_lieu_mau.md). Không phản ánh người, đơn vị hay số liệu thật. Nạp thêm bên cạnh data/demo/fixtures.json, không sửa dữ liệu cũ.",
+  "fixed_at": "2026-12-04T09:00:00+07:00",
+  "note": "Đồng hồ chuẩn: thứ Sáu 04/12/2026 09:00 (+07:00). Ghi vào app_clock (id=1) ở môi trường test/eval_sandbox. Màn nào dùng giờ khác thì ghi rõ trong màn."
+}

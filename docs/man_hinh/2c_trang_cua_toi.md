@@ -98,7 +98,7 @@ Trang chủ riêng của mỗi người: tiện ích do đơn vị ghim cộng t
 - [ ] `NT-2c-01` Nam kéo, đổi cỡ, xóa tiện ích; Trang của tôi của người khác cùng Phòng PTPM không đổi.
 - [ ] `NT-2c-02` Nam không xóa được "Thông báo của đơn vị" và "Lịch tuần này": nút "Xóa tiện ích" khóa và API xóa trả lỗi quyền.
 - [ ] `NT-2c-03` Quản trị Phòng PTPM ghim một tiện ích mới ở chế độ "Bố cục đơn vị" thì mọi người trong phòng thấy ngay, không ẩn được; bỏ ghim thì tiện ích biến mất ở mọi người.
-- [ ] `NT-2c-04` Câu "thêm lịch họp tuần này của phòng tôi" dựng tiện ích Danh sách, dịch vụ "Lịch công tác tuần", điều kiện "Đơn vị tham dự chứa Phòng PTPM", nhãn "Trợ lý vừa thêm"; chưa có gì trong `home_layouts` cho tới khi Nam bấm "Xong"; bấm "Hủy" thì không lưu.
+- [ ] `NT-2c-04` Công cụ thêm tiện ích của trợ lý, gọi với dịch vụ "Lịch công tác tuần" và điều kiện "Đơn vị tham dự chứa Phòng PTPM", dựng tiện ích Danh sách nháp có nhãn "Trợ lý vừa thêm"; `home_layouts` không đổi cho tới khi Nam bấm "Xong"; bấm "Hủy" thì không lưu. Việc hiểu câu "thêm lịch họp tuần này của phòng tôi" do vai đánh giá kiểm (§4.6).
 - [ ] `NT-2c-05` Mỗi tiện ích trong `home_layouts` trỏ tới đúng một dịch vụ; tiện ích Tháng 12/2026 dùng dịch vụ gộp "Lịch họp và công tác".
 - [ ] `NT-2c-06` Chọn "Hôm nay": tiện ích Lịch họp của phòng chỉ còn "Họp nhanh dự án HRM"; dịch vụ nhận `from` = `to` = 04/12; các tiện ích không nhận bộ lọc trang giữ nguyên.
 - [ ] `NT-2c-07` Đổi bộ lọc của dịch vụ "Lịch công tác tuần" ở 1b: cả "Lịch tuần này" và "Lịch họp của phòng" thấy kết quả mới ngay.

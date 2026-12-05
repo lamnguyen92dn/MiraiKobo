@@ -24,7 +24,7 @@ def test_mo_khoa_theo_do_thi():
     d = copy.deepcopy(DO_THI_MAU)
     assert mo_khoa(d) == []
     d["giai_doan"][0]["trang_thai"] = "dat"
-    assert mo_khoa(d) == ["G1", "G2"]
+    assert mo_khoa(d) == ["G1"]  # G2 cần G0 và G1 (đồ thị sau soát đặc tả)
     assert mo_khoa(d) == []
 
 

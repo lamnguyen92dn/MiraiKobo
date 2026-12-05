@@ -115,3 +115,4 @@ Người quản lý gói vẽ 6 trạng thái công việc và các mũi tên ch
 - [ ] `NT-5c-12` Duyệt K-1107: tổng K07 trên GV-0127 không vượt 3,0; nâng điểm của một người làm tổng vượt 3,0 thì không duyệt được.
 - [ ] `NT-5c-13` "Lưu quy trình" bị chặn khi có trạng thái không đến được; Chuyên viên mở màn nhận 404.
 - [ ] `NT-5c-14` Ở đơn vị đang Ẩn gói `hoi_to`, loại Hồi tố không có trong danh sách và không có hàng chờ.
+- [ ] `NT-5c-15` Phạm Thu Hà gửi Báo hoàn thành cho GV-0141: lõi hồ sơ chuyển dòng sang Chờ duyệt hoàn thành trong cùng giao dịch, không luồng nào chạy. Nguyễn Văn An trả lại có lý do: dòng về Đang thực hiện, hồ sơ ở Đã trả lại. Một luồng tự dựng của đơn vị cố ghi Trạng thái = Hoàn thành cho GV-0141 thì lớp dữ liệu từ chối, nhật ký luồng ghi lỗi.

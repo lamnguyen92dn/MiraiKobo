@@ -38,13 +38,22 @@ Vì vậy:
 - **Người đang thao tác không bị cắt ngang.**
   - Đổi bản chỉ có hiệu lực từ lần mở trang kế tiếp.
   - Biểu mẫu gửi kèm số phiên bản. Máy chủ vẫn nhận biểu mẫu của bản trước trong 24 giờ.
-- **Có ba cách triển khai.** Chủ gói chọn khi phát hành, quản trị hệ thống sửa được:
+- **Có bốn cách triển khai.** Chủ gói chọn khi phát hành, quản trị hệ thống sửa được:
 
-  | Cách | Dùng cho | Diễn ra |
+  | Cách | Diễn ra |
+  |---|---|
+  | Tự động ban đêm | Mọi đơn vị được nâng trong khung 20:00–06:00 |
+  | Theo đợt | Nhóm dùng thử → khoảng 30% đơn vị → còn lại. Mỗi đợt theo dõi ít nhất 24 giờ rồi tự sang đợt sau. Tự dừng khi vượt ngưỡng lỗi |
+  | Đơn vị chọn ngày | Quản trị đơn vị chọn ngày nâng trong hạn chuyển |
+  | Chuyển một lần | Mọi đơn vị đổi cùng lúc, ngoài giờ, báo trước 7 ngày |
+
+  | Loại bản | Mặc định | Được chọn |
   |---|---|---|
-  | Tự động ban đêm | Bản vá, bản nhỏ được tự duyệt | Mọi đơn vị được nâng trong khung 20:00–06:00 |
-  | Theo đợt | Bản nhỏ (mặc định) | Nhóm dùng thử → khoảng 30% đơn vị → còn lại. Mỗi đợt theo dõi ít nhất 24 giờ rồi tự sang đợt sau. Tự dừng khi vượt ngưỡng lỗi |
-  | Đơn vị chọn ngày | Bản lớn | Quản trị đơn vị chọn ngày nâng trong hạn chuyển |
+  | Bản vá | Tự động ban đêm | Tự động ban đêm, Theo đợt |
+  | Bản nhỏ tự duyệt (không thêm quyền, không thêm máy chủ) | Theo đợt | Theo đợt, Tự động ban đêm |
+  | Bản nhỏ cần duyệt kho | Theo đợt | Chỉ Theo đợt |
+  | Bản lớn | Đơn vị chọn ngày | Chỉ Đơn vị chọn ngày (bắt buộc) |
+  | Bản lớn không viết được cầu nối | Chuyển một lần | Chỉ Chuyển một lần (bắt buộc) |
 
 - **Quay lại bản trước:** "Hạ bản" chỉ là ghim đơn vị về bản cũ. Trong lúc hai bản còn chạy song song, dữ liệu nhập ở bản mới vẫn còn nhờ cầu nối. Ảnh chụp chỉ dùng khi có sự cố dữ liệu.
 - **Gói cần kiểm theo từng đơn vị.** Ví dụ: đơn vị còn ở Giao việc 1.0 thì không nâng được Hồi tố 1.1 (bản này cần Giao việc 1.1). Kho đề nghị nâng kèm cho đơn vị đó.

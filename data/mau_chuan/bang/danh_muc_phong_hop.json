@@ -1,0 +1,27 @@
+{
+  "_nhan": "Dữ liệu mẫu chuẩn GIẢ LẬP của MiraiKobo (docs/du_lieu_mau.md). Không phản ánh người, đơn vị hay số liệu thật. Nạp thêm bên cạnh data/demo/fixtures.json, không sửa dữ liệu cũ.",
+  "bang": "Danh mục phòng họp",
+  "nhom_bang": "Hành chính",
+  "don_vi_so_huu": "CTD.PTH",
+  "truong": [
+    {"ten": "Tên phòng", "kieu": "văn bản", "chinh": true},
+    {"ten": "Tầng", "kieu": "chọn một", "lua_chon": ["Tầng 1", "Tầng 2", "Tầng 3", "Tầng 4"]},
+    {"ten": "Sức chứa", "kieu": "số"},
+    {"ten": "Thiết bị", "kieu": "chọn nhiều", "lua_chon": ["Máy chiếu", "Màn hình", "Họp trực tuyến", "Âm thanh"]},
+    {"ten": "Phụ trách", "kieu": "người"},
+    {"ten": "Bảo trì đến", "kieu": "ngày"},
+    {"ten": "Ghi chú nội bộ", "kieu": "văn bản dài", "_ghi_chu": "chỉ Phòng Tổng hợp thấy (quyền theo trường)"},
+    {"ten": "Lịch đặt phòng", "kieu": "liên kết", "toi": "Lịch đặt phòng", "giai_doan": "G3"},
+    {"ten": "Lượt đặt", "kieu": "đếm", "qua": "Lịch đặt phòng", "giai_doan": "G3"},
+    {"ten": "Tình trạng", "kieu": "công thức", "_ghi_chu": "Trống / Có lịch hh:mm / Bảo trì (3b)", "giai_doan": "G3"}
+  ],
+  "dong": [
+    {"Tên phòng": "Phòng họp 1A", "Tầng": "Tầng 1", "Sức chứa": 20, "Thiết bị": ["Máy chiếu", "Họp trực tuyến"], "Phụ trách": "ctd_ha", "Bảo trì đến": null, "Ghi chú nội bộ": "Chìa khóa dự phòng ở bàn lễ tân", "_so_lich_dat": 19, "_unit_id": "CTD.PTH"},
+    {"Tên phòng": "Phòng khách tầng 1", "Tầng": "Tầng 1", "Sức chứa": 6, "Thiết bị": ["Màn hình"], "Phụ trách": "ctd_ha", "Bảo trì đến": null, "Ghi chú nội bộ": "Ưu tiên tiếp khách của Ban Giám đốc", "_so_lich_dat": 12, "_unit_id": "CTD.PTH"},
+    {"Tên phòng": "Phòng họp 2B", "Tầng": "Tầng 2", "Sức chứa": 8, "Thiết bị": ["Màn hình"], "Phụ trách": "ctd_long", "Bảo trì đến": null, "Ghi chú nội bộ": null, "_so_lich_dat": 29, "_unit_id": "CTD.PTH"},
+    {"Tên phòng": "Phòng họp 2C", "Tầng": "Tầng 2", "Sức chứa": 10, "Thiết bị": ["Máy chiếu"], "Phụ trách": "ctd_long", "Bảo trì đến": "2026-12-09", "Ghi chú nội bộ": "Thay điều hòa đến 09/12", "_so_lich_dat": 8, "_unit_id": "CTD.PTH"},
+    {"Tên phòng": "Phòng họp 3A", "Tầng": "Tầng 3", "Sức chứa": 12, "Thiết bị": ["Họp trực tuyến", "Màn hình"], "Phụ trách": "ctd_long", "Bảo trì đến": null, "Ghi chú nội bộ": "Loa đang rè, đã báo sửa YC-0412", "_so_lich_dat": 37, "_unit_id": "CTD.PTH"},
+    {"Tên phòng": "Phòng họp 3B", "Tầng": "Tầng 3", "Sức chứa": 8, "Thiết bị": ["Màn hình"], "Phụ trách": "ctd_long", "Bảo trì đến": null, "Ghi chú nội bộ": null, "_so_lich_dat": 15, "_unit_id": "CTD.PTH"},
+    {"Tên phòng": "Hội trường", "Tầng": "Tầng 4", "Sức chứa": 80, "Thiết bị": ["Âm thanh", "Máy chiếu"], "Phụ trách": "ctd_ha", "Bảo trì đến": null, "Ghi chú nội bộ": "Đặt trước tối thiểu 2 ngày", "_so_lich_dat": 8, "_unit_id": "CTD.PTH"}
+  ]
+}

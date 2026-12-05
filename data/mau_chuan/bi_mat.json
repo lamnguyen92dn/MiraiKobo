@@ -1,0 +1,22 @@
+{
+  "_nhan": "Dữ liệu mẫu chuẩn GIẢ LẬP của MiraiKobo (docs/du_lieu_mau.md). Không phản ánh người, đơn vị hay số liệu thật. Nạp thêm bên cạnh data/demo/fixtures.json, không sửa dữ liệu cũ.",
+  "_ghi_chu": "Chỉ có tên, không có giá trị. Giá trị ở môi trường thử là chuỗi giả, đặt bằng biến môi trường cùng tên; không bao giờ ghi vào kho mã.",
+  "bi_mat_he_thong": [
+    {"ten": "HRM_CSDL_DOC", "may_chu": "hrm_csdl"},
+    {"ten": "HRM_API_KEY", "may_chu": "hrm_api"},
+    {"ten": "GIAOVIEC_CSDL_DOC", "may_chu": "giaoviec_csdl"},
+    {"ten": "KHO_VAT_TU_CSDL_DOC", "may_chu": "kho_vat_tu_csdl"},
+    {"ten": "LCT_TOKEN", "may_chu": "lich_cong_tac"},
+    {"ten": "CPC_ANALYTICS_KEY", "may_chu": "cpc_analytics"},
+    {"ten": "EOFFICE_API_KEY", "may_chu": "eoffice_api"},
+    {"ten": "ZALO_GATEWAY_KEY", "may_chu": "zalo_gateway"},
+    {"ten": "KHO_VAT_TU_KEY", "may_chu": "kho_vat_tu"},
+    {"ten": "TAI_SAN_KEY", "may_chu": "tai_san"},
+    {"ten": "TEAMS_HANH_CHINH_URL", "may_chu": "teams_hanh_chinh"},
+    {"ten": "SMTP_NOI_BO", "may_chu": "smtp_noi_bo"}
+  ],
+  "ten_bi_mat_goi_xin": [
+    {"ten": "zalo_bep_token", "goi": "Đăng ký suất ăn", "_ghi_chu": "Người cài gắn với ZALO_GATEWAY_KEY hoặc bí mật khác của họ (7b, 7c, 7e)."},
+    {"ten": "zalo_xe_token", "goi": "Đăng ký xe công tác"}
+  ]
+}
