@@ -182,7 +182,7 @@ export default function Views() {
             {" "}
             <span className={`${cur.badgeCls} text-[11.5px] my-0 mx-1`}>{cur.badge}</span>
             {" "}
-            <span className="vsep" />
+            <span className="w-px h-5.5 bg-line my-0 mx-1" />
             {" "}
             <button className={filterBtnCls} type="button" onClick={toggleFilter} aria-expanded={filterOpen}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -237,7 +237,7 @@ export default function Views() {
                         {" "}
                         {v.isLink ? (
                           <a className="vl" href={v.href}>
-                            <span className="grip">⋮⋮</span>
+                            <span className="text-[#9aa1ad] text-[12px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={v.d} />
                             </svg>
@@ -248,7 +248,7 @@ export default function Views() {
                         {" "}
                         {v.isBtn ? (
                           <button className={v.cls} type="button" onClick={v.pick} aria-pressed={v.on}>
-                            <span className="grip">⋮⋮</span>
+                            <span className="text-[#9aa1ad] text-[12px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={v.d} />
                             </svg>
@@ -330,44 +330,44 @@ export default function Views() {
             {filterOpen ? (
               <div className="pop left-57.5 w-160 p-3.5 gap-2" role="dialog" aria-label="Bộ lọc">
                 {cur.mine ? (
-                  <div className="frow">
-                    <span className="fop">Khi</span>
+                  <div className="grid grid-cols-[64px_170px_140px_minmax(0,1fr)_26px] gap-1.5 items-center">
+                    <span className="text-[13px] text-muted pl-1">Khi</span>
                     <span className="fbox dd">Phụ trách<span>▾</span></span>
                     <span className="fbox dd">là<span>▾</span></span>
                     <span className="fbox">tôi (người đang xem)</span>
-                    <button className="fdel" type="button" aria-label="Xóa bộ lọc">✕</button>
+                    <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                   </div>
                 ) : null}
-                <div className="frow">
-                  <span className="fop">{firstConj}</span>
+                <div className="grid grid-cols-[64px_170px_140px_minmax(0,1fr)_26px] gap-1.5 items-center">
+                  <span className="text-[13px] text-muted pl-1">{firstConj}</span>
                   <span className="fbox dd">Đơn vị yêu cầu<span>▾</span></span>
                   <span className="fbox dd">thuộc<span>▾</span></span>
                   <span className="fbox">đơn vị của tôi và cấp dưới</span>
-                  <button className="fdel" type="button" aria-label="Xóa bộ lọc">✕</button>
+                  <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                 </div>
-                <div className="frow">
+                <div className="grid grid-cols-[64px_170px_140px_minmax(0,1fr)_26px] gap-1.5 items-center">
                   <span className="fbox dd py-1.5 px-2">và<span>▾</span></span>
                   <span className="fbox dd">Trạng thái<span>▾</span></span>
                   <span className="fbox dd">khác<span>▾</span></span>
                   <span className="fbox"><span className="chip chip-plain text-[11px]">Đã hủy</span></span>
-                  <button className="fdel" type="button" aria-label="Xóa bộ lọc">✕</button>
+                  <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                 </div>
                 <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-1.5 items-start">
-                  <span className="fop pt-3.5">và</span>
-                  <div className="fgrp">
-                    <div className="frow grid-cols-[56px_150px_120px_minmax(0,1fr)_26px]">
-                      <span className="fop">Khi</span>
+                  <span className="pt-3.5 text-[13px] text-muted pl-1">và</span>
+                  <div className="border border-line-strong bg-[#f9fafb] rounded-xl p-2 flex flex-col gap-1.5">
+                    <div className="grid-cols-[56px_150px_120px_minmax(0,1fr)_26px] grid gap-1.5 items-center">
+                      <span className="text-[13px] text-muted pl-1">Khi</span>
                       <span className="fbox dd">Trạng thái<span>▾</span></span>
                       <span className="fbox dd">khác<span>▾</span></span>
                       <span className="fbox"><span className="chip chip-ok text-[11px]">Hoàn thành</span></span>
-                      <button className="fdel" type="button" aria-label="Xóa bộ lọc">✕</button>
+                      <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                     </div>
-                    <div className="frow grid-cols-[56px_150px_120px_minmax(0,1fr)_26px]">
+                    <div className="grid-cols-[56px_150px_120px_minmax(0,1fr)_26px] grid gap-1.5 items-center">
                       <span className="fbox dd py-1.5 px-2">hoặc<span>▾</span></span>
                       <span className="fbox dd">Hạn<span>▾</span></span>
                       <span className="fbox dd">trong<span>▾</span></span>
                       <span className="fbox">7 ngày qua</span>
-                      <button className="fdel" type="button" aria-label="Xóa bộ lọc">✕</button>
+                      <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                     </div>
                     <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm bộ lọc vào nhóm</button>
                   </div>
@@ -393,7 +393,7 @@ export default function Views() {
           {isKanban ? (
             <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_120px] gap-3 items-start">
               {(columns || []).map((c, i_c) => (
-                <div key={i_c} className="kcol">
+                <div key={i_c} className="bg-bg rounded-[14px] p-2.5 flex flex-col gap-2 min-w-0">
                   <div className="row-between py-0.5 px-1">
                     <span className="flex gap-2 items-center"><span className={c.chip}>{c.name}</span><small>{c.count}</small></span>
                     <button className="icon-btn w-7 h-7" type="button" aria-label={c.menuLabel}>
@@ -403,8 +403,8 @@ export default function Views() {
                     </button>
                   </div>
                   {(c.cards || []).map((k, i_k) => (
-                    <div key={i_k} className="kcard" style={{ boxShadow: `${k.ring}` }}>
-                      <small className="mono">{k.id}</small>
+                    <div key={i_k} className="bg-white border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5" style={{ boxShadow: `${k.ring}` }}>
+                      <small className="mono font-mono">{k.id}</small>
                       {" "}
                       <b className="font-semibold text-[13.5px] text-strong leading-[1.35]">{k.t}</b>
                       {" "}
@@ -413,7 +413,7 @@ export default function Views() {
                         <span className={`${k.prCls} text-[11.5px]`}>{k.pr}</span>
                         <span className="flex gap-1.5 items-center">
                           <small style={{ color: `${k.dueColor}` }}>Hạn {k.due}</small>
-                          <span className="mini-av">{k.init}</span>
+                          <span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{k.init}</span>
                         </span>
                       </div>
                     </div>
@@ -477,7 +477,7 @@ export default function Views() {
                 <Fragment key={i_tr}>
                   {" "}
                   <span className="pl-3 text-[13px] gap-1.5 col-[1]">
-                    <small className="mono">{tr.id}</small>
+                    <small className="mono font-mono">{tr.id}</small>
                     <span className="whitespace-nowrap overflow-hidden text-ellipsis">{tr.t}</span>
                   </span>
                   {" "}
@@ -504,7 +504,7 @@ export default function Views() {
                     <small>{k.photos} ảnh</small>
                   </div>
                   <div className="p-3 flex flex-col gap-1.5">
-                    <small className="mono">{k.id}</small>
+                    <small className="mono font-mono">{k.id}</small>
                     <b className="font-semibold text-[13.5px] text-strong leading-[1.35]">{k.t}</b>
                     <div className="row-between"><small>{k.where}</small><span className={`${k.stCls} text-[11.5px]`}>{k.status}</span></div>
                   </div>

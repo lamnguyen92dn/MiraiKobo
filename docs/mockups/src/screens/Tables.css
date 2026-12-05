@@ -1,6 +1,5 @@
 /* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Tables, nằm trong lớp base sau styles.css. */
 @layer base {
-  :where(.scr-Tables) .kb-tree { border:1px solid #eceef2;border-radius:14px;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:1px;font-size:13px }
   :where(.scr-Tables) .kb-ti { display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;color:#2b2f36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
   :where(.scr-Tables) .kb-ti:hover { background:#f5f6f8 }
   :where(.scr-Tables) .kb-ti.db { font-weight:600;color:#141820 }
@@ -10,17 +9,11 @@
   :where(.scr-Tables) .kb-ti .r { margin-left:auto;color:#9aa1ad;display:inline-flex }
   :where(.scr-Tables) .kb-area { position:relative;border:1px solid #eceef2;border-radius:14px;background:#fff;min-height:620px }
   :where(.scr-Tables) .kb-area.tall { min-height:860px }
-  :where(.scr-Tables) .kb-bar { display:flex;gap:2px;align-items:center;padding:8px 10px;border-bottom:1px solid #eceef2;position:relative;flex-wrap:wrap }
   :where(.scr-Tables) .kb-tb { display:inline-flex;gap:6px;align-items:center;height:32px;padding:0 9px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13px;color:#4b5563;cursor:pointer;white-space:nowrap }
   :where(.scr-Tables) .kb-tb:hover { background:#f5f6f8;color:#141820 }
   :where(.scr-Tables) .kb-tb.act { background:#f2f5fc;color:#1746a2;font-weight:500 }
   :where(.scr-Tables) .kb-tb.on { background:#e8edf8;color:#1746a2;font-weight:600 }
   :where(.scr-Tables) .kb-tb.view { font-weight:600;color:#141820;font-size:13.5px }
-  :where(.scr-Tables) .kb-sep { width:1px;height:20px;background:#eceef2;margin:0 6px }
-  :where(.scr-Tables) .kb-pop { position:absolute;top:46px;z-index:6;width:420px;border:1px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px }
-  :where(.scr-Tables) .kb-fr { display:grid;grid-template-columns:64px 118px 118px minmax(0,1fr) 20px;gap:6px;align-items:center }
-  :where(.scr-Tables) .kb-fb { height:30px;border:1px solid #e3e6eb;border-radius:8px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;gap:4px;background:#fff;white-space:nowrap;overflow:hidden;font-size:12.5px }
-  :where(.scr-Tables) .kb-fg { border:1px solid #e3e6eb;border-radius:10px;background:#f9fafb;padding:8px;display:flex;flex-direction:column;gap:6px }
   :where(.scr-Tables) .kb-grid { --rh:34px;overflow-x:auto }
   :where(.scr-Tables) .kb-grid.rh-m { --rh:48px }
   :where(.scr-Tables) .kb-grid.rh-l { --rh:72px }
@@ -38,23 +31,13 @@
   :where(.scr-Tables) .kb-row.addr>span { color:#6b7280;font-size:16px;cursor:pointer }
   :where(.scr-Tables) .kb-row.f>span { min-height:32px;background:#f9fafb;color:#6b7280;font-size:12px;border-bottom:0;justify-content:flex-end }
   :where(.scr-Tables) .kb-row.f>span b { color:#141820;font-weight:600;margin-left:4px }
-  :where(.scr-Tables) .kb-grp { display:flex;gap:8px;align-items:center;min-height:32px;padding:0 10px;background:#f5f6f8;border-bottom:1px solid #eceef2;font-size:12.5px;color:#141820;font-weight:600;min-width:902px }
-  :where(.scr-Tables) .kb-exp { width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#6b7280;border:1px solid #e3e6eb;background:#fff }
   :where(.scr-Tables) .kb-sel { display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap }
   :where(.scr-Tables) .fl1 { background:#e8edf8;color:#1746a2 }
   :where(.scr-Tables) .fl2 { background:#e3f4ec;color:#0f6b4e }
   :where(.scr-Tables) .fl3 { background:#fdf1dc;color:#8a5300 }
   :where(.scr-Tables) .fl4 { background:#eef0f3;color:#4b5563 }
-  :where(.scr-Tables) .mini-av { width:22px;height:22px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none }
-  :where(.scr-Tables) .kb-back { position:absolute;inset:0;background:rgb(20 24 32 / .28);border-radius:14px;z-index:8;display:flex;justify-content:center;align-items:flex-start;padding:26px 20px }
-  :where(.scr-Tables) .kb-modal { width:100%;max-width:880px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgb(16 24 40 / .25);display:grid;grid-template-columns:minmax(0,1fr) 300px;overflow:hidden }
-  :where(.scr-Tables) .kb-mf { padding:18px 22px;display:flex;flex-direction:column;gap:12px }
   :where(.scr-Tables) .kb-fl { display:flex;flex-direction:column;gap:4px }
   :where(.scr-Tables) .kb-fl>small { display:flex;gap:6px;align-items:center;color:#6b7280;font-size:12px;font-weight:500 }
   :where(.scr-Tables) .kb-fv { min-height:36px;border:1px solid #e3e6eb;border-radius:10px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13.5px;background:#fff }
   :where(.scr-Tables) .kb-fv.ro { background:#f9fafb;color:#4b5563 }
-  :where(.scr-Tables) .kb-side { border-left:1px solid #eceef2;background:#fbfbfc;display:flex;flex-direction:column;min-height:560px }
-  :where(.scr-Tables) .kb-he { display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid #eceef2 }
-  :where(.scr-Tables) .kb-old { background:#fde7e7;color:#a12a2a;text-decoration:line-through;border-radius:4px;padding:0 4px }
-  :where(.scr-Tables) .kb-new { background:#e3f4ec;color:#0f6b4e;border-radius:4px;padding:0 4px }
 }

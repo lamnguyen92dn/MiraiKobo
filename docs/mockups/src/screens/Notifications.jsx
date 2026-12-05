@@ -137,14 +137,14 @@ export default function Notifications() {
         <div className="page">
           <header className="page-head mb-0"><div><h1>Thông báo và tìm kiếm</h1></div></header>
           <div className="grid grid-cols-[430px_minmax(0,1fr)] gap-4.5 items-start">
-            <section className="nt-panel" aria-label="Thông báo">
+            <section className="border border-line-strong rounded-2xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.10)] flex flex-col overflow-hidden" aria-label="Thông báo">
               <div className="nt-head">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0" />
                 </svg>
                 <h3>{panelTitle}</h3>
                 {hasUnread ? (
-                  <span className="nt-badge">{unreadCount}</span>
+                  <span className="inline-flex items-center justify-center min-w-5 h-5 py-0 px-1.5 rounded-full bg-primary text-white text-[11.5px] font-bold">{unreadCount}</span>
                 ) : null}
                 <span className="grow" />
                 {" "}
@@ -166,7 +166,7 @@ export default function Notifications() {
                     {" "}
                     <button className="link text-[13px] min-h-0" type="button" onClick={markAll}>Đánh dấu đã đọc hết</button>
                   </div>
-                  <div className="nt-fresh">
+                  <div className="mt-0 mb-2 mx-4 py-1.75 px-2.5 rounded-[10px] bg-[#f2f5fc] text-primary text-[12.5px] flex items-center gap-2">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
                     </svg>
@@ -176,7 +176,7 @@ export default function Notifications() {
                   </div>
                   {(groups || []).map((gr, i_gr) => (
                     <Fragment key={i_gr}>
-                      <div className="nt-group">{gr.label}</div>
+                      <div className="pt-2 pb-1 px-4 text-[10.5px] tracking-[.08em] font-bold text-[#9aa1ad] uppercase">{gr.label}</div>
                       {(gr.items || []).map((n, i_n) => (
                         <Fragment key={i_n}>
                           {" "}
@@ -189,14 +189,14 @@ export default function Notifications() {
                               <span>{n.post}</span>
                               {" "}
                               {n.hasQuote ? (
-                                <span className="nt-quote block">{n.quote}</span>
+                                <span className="block mt-1 py-1.5 px-2.5 border-l-3 border-l-[#c9d3ea] bg-white rounded-[0_8px_8px_0] text-[12.5px] text-[#4b5563]">{n.quote}</span>
                               ) : null}
                               {" "}
-                              <span className="nt-time">{n.time} · {n.where}</span>
+                              <span className="block mt-0.75 text-[11.5px] text-[#9aa1ad]">{n.time} · {n.where}</span>
                             </span>
                             {" "}
                             {n.unread ? (
-                              <span className="nt-dot" aria-label="Chưa đọc" />
+                              <span className="w-2 h-2 rounded-full bg-primary mt-1.5" aria-label="Chưa đọc" />
                             ) : null}
                           </button>
                           {" "}
@@ -213,7 +213,7 @@ export default function Notifications() {
                       </div>
                     </div>
                   ) : null}
-                  <div className="nt-foot">
+                  <div className="flex gap-2 items-center py-2.5 px-4 border-t border-t-line">
                     <button className="link text-[13px] min-h-0 text-muted" type="button">Xóa hết</button>
                     <span className="grow" />
                     <button className="link text-[13px] min-h-0" type="button" onClick={toggleSettings}>Cài đặt thông báo</button>
@@ -270,7 +270,7 @@ export default function Notifications() {
             <div className="flex flex-col gap-4">
               <section aria-label="Tìm kiếm">
                 <div className="row-between mb-2">
-                  <h3 className="m-0">Tìm kiếm <span className="sx-kbd">Ctrl</span> <span className="sx-kbd">K</span></h3>
+                  <h3 className="m-0">Tìm kiếm <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">Ctrl</span> <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">K</span></h3>
                   <div className="flex gap-1.5 items-center flex-wrap">
                     <small className="muted">Tìm gần đây:</small>
                     {(queries || []).map((q, i_q) => (
@@ -278,8 +278,8 @@ export default function Notifications() {
                     ))}
                   </div>
                 </div>
-                <div className="sx-stage">
-                  <div className="sx-modal" role="dialog" aria-label="Tìm kiếm">
+                <div className="rounded-2xl bg-[rgb(15_23_42_/_.22)] p-6.5 flex justify-center">
+                  <div className="w-full max-w-160 rounded-2xl bg-white [box-shadow:0_24px_48px_rgb(16_24_40_/_.22)] overflow-hidden flex flex-col" role="dialog" aria-label="Tìm kiếm">
                     <div className="sx-input">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
@@ -300,12 +300,12 @@ export default function Notifications() {
                         <span className="sx-ph">Tìm mọi thứ…</span>
                       ) : null}
                       {" "}
-                      <span className="sx-kbd">Esc</span>
+                      <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">Esc</span>
                     </div>
-                    <div className="sx-body">
+                    <div className="py-2 px-0 max-h-130 overflow-auto">
                       {showWelcome ? (
                         <>
-                          <div className="sx-grp">Xem gần đây</div>
+                          <div className="pt-2 pb-1 px-4 text-[10.5px] tracking-[.08em] font-bold text-[#9aa1ad] uppercase">Xem gần đây</div>
                           {(recent || []).map((r, i_r) => (
                             <Fragment key={i_r}>
                               {" "}
@@ -315,7 +315,7 @@ export default function Notifications() {
                                     <path d={r.d} />
                                   </svg>
                                 </span>
-                                <span><span className="sx-t">{r.t}</span><span className="sx-s">{r.s}</span></span>
+                                <span><span className="text-[13.5px] text-strong">{r.t}</span><span className="block text-[12px] text-muted">{r.s}</span></span>
                                 <small className="muted">{r.when}</small>
                               </button>
                               {" "}
@@ -328,7 +328,7 @@ export default function Notifications() {
                         <>
                           {(results || []).map((g, i_g) => (
                             <Fragment key={i_g}>
-                              <div className="sx-grp">{g.label} · {g.count}</div>
+                              <div className="pt-2 pb-1 px-4 text-[10.5px] tracking-[.08em] font-bold text-[#9aa1ad] uppercase">{g.label} · {g.count}</div>
                               {(g.items || []).map((r, i_r) => (
                                 <Fragment key={i_r}>
                                   {" "}
@@ -338,7 +338,7 @@ export default function Notifications() {
                                         <path d={r.d} />
                                       </svg>
                                     </span>
-                                    <span><span className="sx-t">{r.a}<mark className="sx-hit">{r.hit}</mark>{r.b}</span><span className="sx-s">{r.s}</span></span>
+                                    <span><span className="text-[13.5px] text-strong">{r.a}<mark className="bg-[#fdf1dc] text-strong rounded-[3px] py-0 px-px">{r.hit}</mark>{r.b}</span><span className="block text-[12px] text-muted">{r.s}</span></span>
                                     <small className="muted">{r.kind}</small>
                                   </button>
                                   {" "}
@@ -351,16 +351,16 @@ export default function Notifications() {
                         </>
                       ) : null}
                       {showEmpty ? (
-                        <div className="sx-empty">
+                        <div className="py-7 px-5 text-center flex flex-col gap-1.5 items-center">
                           <b className="text-strong">Không tìm thấy kết quả cho “{query}”</b>
                           <small className="muted">Kết quả chỉ gồm những gì bạn có quyền xem.</small>
                         </div>
                       ) : null}
                     </div>
-                    <div className="sx-foot">
-                      <span><span className="sx-kbd">↑</span> <span className="sx-kbd">↓</span> Di chuyển</span>
-                      <span><span className="sx-kbd">↵</span> Mở</span>
-                      <span><span className="sx-kbd">Esc</span> Đóng</span>
+                    <div className="flex gap-3.5 items-center py-2.5 px-4 border-t border-t-line text-[12px] text-muted bg-[#fafbfc]">
+                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">↑</span> <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">↓</span> Di chuyển</span>
+                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">↵</span> Mở</span>
+                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">Esc</span> Đóng</span>
                       <span className="grow" />
                       <span>{footNote}</span>
                     </div>
@@ -370,8 +370,8 @@ export default function Notifications() {
               <section className="card flex flex-col gap-2.5" aria-label="Bản tin email">
                 <div className="row-between"><h3 className="m-0">Bản tin qua email</h3><span className="chip chip-info">{digest.badge}</span></div>
                 {digest.show ? (
-                  <div className="dg-mail">
-                    <div className="dg-mail-h"><b>Từ:</b> MiraiKobo (thư tự động)<br /><b>Tiêu đề:</b> {digest.subject}</div>
+                  <div className="border border-line-strong rounded-xl overflow-hidden bg-white">
+                    <div className="py-2.5 px-3.5 bg-[#fafbfc] border-b border-b-line text-[12.5px] text-[#4b5563] leading-[1.6]"><b>Từ:</b> MiraiKobo (thư tự động)<br /><b>Tiêu đề:</b> {digest.subject}</div>
                     <div className="dg-mail-b">
                       Chào chị Thu Hà, {digest.lead}{" "}
                       <ul>

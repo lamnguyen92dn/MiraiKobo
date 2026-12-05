@@ -392,7 +392,7 @@ export default function GvAI() {
             ))}
           </div>
           {hasSub ? (
-            <div className="gi-sub" role="tablist" aria-label="Mục">
+            <div className="flex gap-1 flex-wrap p-1 border border-line rounded-xl bg-white" role="tablist" aria-label="Mục">
               {(subs || []).map((t, i_t) => (
                 <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
               ))}
@@ -408,7 +408,7 @@ export default function GvAI() {
                 </div>
                 <button className="btn sm primary" type="button" onClick={goPcg}>Gắn phiên vào việc · {pcgLeft} phiên của tôi chưa gắn</button>
               </div>
-              <div className="gi-kpis">
+              <div className="grid grid-cols-4 gap-3">
                 {(kpis || []).map((k, i_k) => (
                   <div key={i_k} className="gi-kpi"><small>{k.label}</small><b>{k.v}</b><span>{k.sub}</span></div>
                 ))}
@@ -419,9 +419,9 @@ export default function GvAI() {
                     <div><h3>{bars.title}</h3><small className="muted">Phòng Tổng hợp</small></div>
                     <div className="gi-legend"><span><i className="bg-[#257de0]" />Số phiên</span><span><i className="bg-[#f2a600]" />{bars.limLabel}</span></div>
                   </div>
-                  <div className="gi-ch">
-                    <div className="gi-yax"><span>{bars.max}</span><span>{bars.mid}</span><span>0</span></div>
-                    <div className="gi-bars">
+                  <div className="grid grid-cols-[30px_minmax(0,1fr)] gap-1.5">
+                    <div className="flex flex-col justify-between h-37.5 text-[11px] text-[#9aa1ad] text-right tabular-nums pb-0"><span>{bars.max}</span><span>{bars.mid}</span><span>0</span></div>
+                    <div className="h-37.5 flex items-end gap-0.5 border-b border-b-[#d6dae1] [background-image:linear-gradient(#eef0f3_1px,transparent_1px)] [background-size:100%_75px] [background-position:0_0]">
                       {(bars.items || []).map((b, i_b) => (
                         <span key={i_b} className="gi-col" title={b.tip}><small>{b.lab}</small><span className={b.cls} style={{ height: `${b.h}%` }} /></span>
                       ))}
@@ -465,14 +465,14 @@ export default function GvAI() {
                     ))}
                   </div>
                 </section>
-                <section className="gi-tbl">
+                <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                   <div className="gi-th"><div><h3>Mức dùng theo người</h3><small className="muted">30 ngày · sắp theo tên</small></div></div>
                   <div className="gi-r gi-c-mu h"><span>Thành viên</span><span className="r">Phiên</span><span>Nhịp 30 ngày</span></div>
                   {(memMini || []).map((m, i_m) => (
                     <div key={i_m} className="gi-r gi-c-mu">
-                      <span className="gi-who"><span className="gi-av">{m.ini}</span><span>{m.name}</span></span>
+                      <span className="gi-who"><span className="w-6 h-6 rounded-full bg-[#eef0f3] text-[#4b5563] text-[10px] font-semibold inline-flex items-center justify-center flex-none">{m.ini}</span><span>{m.name}</span></span>
                       <span className="r">{m.s}</span>
-                      <svg className="gi-spark" width="116" height="24" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+                      <svg className="block" width="116" height="24" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
                         <polyline points={m.pts} fill="none" stroke="#257de0" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                       </svg>
                     </div>
@@ -483,7 +483,7 @@ export default function GvAI() {
           ) : null}
           {isMem ? (
             <>
-              <section className="gi-tbl">
+              <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                 <div className="gi-th"><div><h3>Thành viên · {memCount}</h3><small className="muted">Sắp theo tên</small></div></div>
                 <div className="gi-r gi-c-mem h">
                   <span>Thành viên</span>
@@ -497,19 +497,19 @@ export default function GvAI() {
                 </div>
                 {(mems || []).map((m, i_m) => (
                   <button key={i_m} className={m.cls} type="button" onClick={m.pick}>
-                    <span className="gi-who"><span className="gi-av">{m.ini}</span><span>{m.name}</span></span>
+                    <span className="gi-who"><span className="w-6 h-6 rounded-full bg-[#eef0f3] text-[#4b5563] text-[10px] font-semibold inline-flex items-center justify-center flex-none">{m.ini}</span><span>{m.name}</span></span>
                     <span className="small">{m.grp}</span>
                     <span className="r">{m.s}</span>
                     <span className="r">{m.acc}</span>
                     <span className="r">{m.loc}</span>
                     <span className="r">{m.cost}</span>
                     <span className="r">{m.sk}</span>
-                    <svg className="gi-spark" width="116" height="24" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+                    <svg className="block" width="116" height="24" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
                       <polyline points={m.pts} fill="none" stroke="#257de0" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                     </svg>
                   </button>
                 ))}
-                <div className="gi-foot"><span>{memCount} thành viên · 30 ngày gần nhất</span><span>Chi phí là ước tính của cổng AI</span></div>
+                <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>{memCount} thành viên · 30 ngày gần nhất</span><span>Chi phí là ước tính của cổng AI</span></div>
               </section>
               <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3.5 items-start">
                 <section className="gi-card">
@@ -517,9 +517,9 @@ export default function GvAI() {
                     <div><h3>{mem.name} · số phiên theo ngày</h3><small className="muted">{mem.grp} · 30 ngày</small></div>
                     <div className="gi-legend"><span><i className="bg-[#257de0]" />Số phiên</span><span><i className="bg-[#f2a600]" />Ngày chạm hạn mức</span></div>
                   </div>
-                  <div className="gi-ch">
-                    <div className="gi-yax h-27.5"><span>{mem.max}</span><span>{mem.mid}</span><span>0</span></div>
-                    <div className="gi-bars h-27.5 [background-size:100%_55px]">
+                  <div className="grid grid-cols-[30px_minmax(0,1fr)] gap-1.5">
+                    <div className="h-27.5 flex flex-col justify-between text-[11px] text-[#9aa1ad] text-right tabular-nums pb-0"><span>{mem.max}</span><span>{mem.mid}</span><span>0</span></div>
+                    <div className="h-27.5 [background-size:100%_55px] flex items-end gap-0.5 border-b border-b-[#d6dae1] [background-image:linear-gradient(#eef0f3_1px,transparent_1px)] [background-position:0_0]">
                       {(mem.bars || []).map((b, i_b) => (
                         <span key={i_b} className="gi-col" title={b.tip}><small>{b.lab}</small><span className={b.cls} style={{ height: `${b.h}%` }} /></span>
                       ))}
@@ -531,9 +531,9 @@ export default function GvAI() {
                     ))}
                   </div>
                 </section>
-                <section className="gi-tbl">
+                <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                   <div className="gi-th"><div><h3>Các phiên gần đây</h3><small className="muted">Bấm một phiên để xem chi tiết</small></div></div>
-                  <div className="gi-r gi-c-ses h">
+                  <div className="gi-r h grid-cols-[92px_74px_74px_52px_minmax(0,1fr)_78px]">
                     <span>Bắt đầu</span>
                     <span>Thời lượng</span>
                     <span>Model</span>
@@ -542,7 +542,7 @@ export default function GvAI() {
                     <span>Công việc</span>
                   </div>
                   {(mem.ses || []).map((x, i_x) => (
-                    <button key={i_x} className="gi-r gi-rb gi-c-ses" type="button" onClick={x.pick}>
+                    <button key={i_x} className="gi-r gi-rb grid-cols-[92px_74px_74px_52px_minmax(0,1fr)_78px]" type="button" onClick={x.pick}>
                       <span className="small">{x.at}</span>
                       <span>{x.dur}</span>
                       <span className="small">{x.model}</span>
@@ -616,15 +616,15 @@ export default function GvAI() {
                         <span>Nhiều (5+)</span>
                       </div>
                     </div>
-                    <div className="gi-hm">
+                    <div className="grid grid-cols-[30px_repeat(24,minmax(0,1fr))] gap-0.5 items-center">
                       <span />
                       {(hmHours || []).map((h, i_h) => (
-                        <span key={i_h} className="gi-hm-x">{h.t}</span>
+                        <span key={i_h} className="text-[10px] text-[#9aa1ad] text-center">{h.t}</span>
                       ))}
                       {" "}
                       {(hmRows || []).map((r, i_r) => (
                         <Fragment key={i_r}>
-                          <span className="gi-hm-y">{r.d}</span>
+                          <span className="text-[11px] text-muted">{r.d}</span>
                           {(r.cells || []).map((c, i_c) => (
                             <span key={i_c} className={c.cls} title={c.tip} />
                           ))}
@@ -633,12 +633,12 @@ export default function GvAI() {
                     </div>
                     <small className="muted">Cao nhất: {hmPeak}.</small>
                   </section>
-                  <section className="gi-tbl">
+                  <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                     <div className="gi-th">
                       <div><h3>Tổng hợp theo tháng</h3><small className="muted">Phòng Tổng hợp · 3 tháng gần nhất</small></div>
                       <button className="btn sm" type="button">Xuất Excel</button>
                     </div>
-                    <div className="gi-r gi-c-dep h">
+                    <div className="gi-r h grid-cols-[minmax(0,1fr)_90px_80px_130px_120px]">
                       <span>Tháng</span>
                       <span className="r">Người dùng</span>
                       <span className="r">Phiên</span>
@@ -646,7 +646,7 @@ export default function GvAI() {
                       <span className="r">Chạm hạn mức</span>
                     </div>
                     {(months || []).map((d, i_d) => (
-                      <div key={i_d} className="gi-r gi-c-dep">
+                      <div key={i_d} className="gi-r grid-cols-[minmax(0,1fr)_90px_80px_130px_120px]">
                         <span>{d.n}</span>
                         <span className="r">{d.u}</span>
                         <span className="r">{d.s}</span>
@@ -654,7 +654,7 @@ export default function GvAI() {
                         <span className="r">{d.l}</span>
                       </div>
                     ))}
-                    <div className="gi-foot"><span>Chi phí là ước tính của cổng AI</span></div>
+                    <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Chi phí là ước tính của cổng AI</span></div>
                   </section>
                 </>
               ) : null}
@@ -668,7 +668,7 @@ export default function GvAI() {
           ) : null}
           {isSkill ? (
             <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-3.5 items-start">
-              <section className="gi-tbl">
+              <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                 <div className="gi-th"><div><h3>Thư viện skill</h3><small className="muted">Nhóm theo cây skill của cổng AI</small></div></div>
                 <div className="gi-r gi-c-sk h"><span>Skill</span><span>Trên web</span><span>Nhạy cảm</span><span>Mức dùng 30 ngày</span></div>
                 {(skRows || []).map((k, i_k) => (
@@ -689,10 +689,10 @@ export default function GvAI() {
                         <span className="chip chip-warn">Nhạy cảm</span>
                       ) : null}
                     </span>
-                    <span className="gi-hbw gap-1.5">
+                    <span className="gap-1.5 h-3.5 flex items-center">
                       {k.isS ? (
                         <>
-                          <span className="gi-hbt" style={{ width: `${k.w}%` }} />
+                          <span className="h-3.5 rounded-[0_4px_4px_0] bg-[#257de0] min-w-0.5" style={{ width: `${k.w}%` }} />
                           <small className="tabular-nums">{k.n}</small>
                         </>
                       ) : null}
@@ -701,7 +701,7 @@ export default function GvAI() {
                 ))}
               </section>
               <section className="flex flex-col gap-3">
-                <div className="gi-tbl">
+                <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                   <div className="gi-th"><div><h3>Chờ xuất bản · 2</h3><small className="muted">Duyệt xuất bản làm trên cổng AI</small></div></div>
                   {(skWait || []).map((w, i_w) => (
                     <div key={i_w} className="gi-r grid-cols-[minmax(0,1fr)_auto]">
@@ -710,7 +710,7 @@ export default function GvAI() {
                     </div>
                   ))}
                 </div>
-                <div className="gi-tbl">
+                <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                   <div className="gi-th"><div><h3>Skill lạ</h3><small className="muted">Có trong phiên nhưng không có trong kho</small></div></div>
                   <div className="gi-r gi-c-od h"><span>Tên</span><span>Thấy lần đầu</span><span className="r">Lượt</span><span className="r">Người</span></div>
                   {(skOdd || []).map((o, i_o) => (
@@ -729,20 +729,20 @@ export default function GvAI() {
                       <span className="r">{o.users}</span>
                     </div>
                   ))}
-                  <div className="gi-foot"><span>Lệnh hệ thống (clear, model, help…) không được tính vào mức dùng skill.</span></div>
+                  <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Lệnh hệ thống (clear, model, help…) không được tính vào mức dùng skill.</span></div>
                 </div>
               </section>
             </div>
           ) : null}
           {isCvai ? (
             <>
-              <section className="gi-tbl">
+              <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                 <div className="gi-th">
                   <div><h3>Công việc cổng AI</h3><small className="muted">Công việc khai trên cổng AI, kèm công việc Giao việc tương ứng</small></div>
                 </div>
-                <div className="gi-r gi-c-cv h"><span>Tiêu đề</span><span>Trạng thái</span><span>Nhóm</span><span>Skill</span><span>Công việc Giao việc</span></div>
+                <div className="gi-r h grid-cols-[minmax(0,1fr)_92px_120px_130px_150px]"><span>Tiêu đề</span><span>Trạng thái</span><span>Nhóm</span><span>Skill</span><span>Công việc Giao việc</span></div>
                 {(cvai || []).map((c, i_c) => (
-                  <div key={i_c} className="gi-r gi-c-cv">
+                  <div key={i_c} className="gi-r grid-cols-[minmax(0,1fr)_92px_120px_130px_150px]">
                     <span>{c.t}</span>
                     <span><span className={c.chip}>{c.st}</span></span>
                     <span className="small">{c.g}</span>
@@ -757,7 +757,7 @@ export default function GvAI() {
                     </span>
                   </div>
                 ))}
-                <div className="gi-foot"><span>Liên kết với công việc Giao việc được quản lý trên cổng AI.</span></div>
+                <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Liên kết với công việc Giao việc được quản lý trên cổng AI.</span></div>
               </section>
               <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3.5 items-start">
                 <section className="gi-card">
@@ -771,9 +771,9 @@ export default function GvAI() {
                     ))}
                   </div>
                 </section>
-                <section className="gi-tbl">
+                <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                   <div className="gi-th"><div><h3>Phiên đã gắn · {cvSes}</h3><small className="muted">GV-0141 · sắp theo tên</small></div></div>
-                  <div className="gi-r gi-c-tm h">
+                  <div className="gi-r h grid-cols-[minmax(0,1fr)_60px_100px_60px_76px]">
                     <span>Thành viên</span>
                     <span className="r">Phiên</span>
                     <span className="r">Thời lượng</span>
@@ -781,8 +781,8 @@ export default function GvAI() {
                     <span className="r">Gần nhất</span>
                   </div>
                   {(cvMem || []).map((m, i_m) => (
-                    <div key={i_m} className="gi-r gi-c-tm">
-                      <span className="gi-who"><span className="gi-av">{m.ini}</span><span>{m.n}</span></span>
+                    <div key={i_m} className="gi-r grid-cols-[minmax(0,1fr)_60px_100px_60px_76px]">
+                      <span className="gi-who"><span className="w-6 h-6 rounded-full bg-[#eef0f3] text-[#4b5563] text-[10px] font-semibold inline-flex items-center justify-center flex-none">{m.ini}</span><span>{m.n}</span></span>
                       <span className="r">{m.s}</span>
                       <span className="r">{m.d}</span>
                       <span className="r">{m.days}</span>
@@ -795,7 +795,7 @@ export default function GvAI() {
           ) : null}
           {isDev ? (
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3.5 items-start">
-              <section className="gi-tbl">
+              <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                 <div className="gi-th">
                   <div><h3>Thiết bị của tôi</h3><small className="muted">Nguyễn Văn An</small></div>
                   <button className="btn sm" type="button">Cấp token mới trên cổng AI</button>
@@ -806,7 +806,7 @@ export default function GvAI() {
                     <span className="small">{d.last}</span>
                   </div>
                 ))}
-                <div className="gi-foot"><span>Token chỉ hiện một lần lúc cấp trên cổng AI.</span></div>
+                <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Token chỉ hiện một lần lúc cấp trên cổng AI.</span></div>
               </section>
               <section className="gi-card">
                 <h3>Bối cảnh tác nhân</h3>
@@ -854,7 +854,7 @@ export default function GvAI() {
           ) : null}
           {isHubDash ? (
             <>
-              <div className="gi-kpis">
+              <div className="grid grid-cols-4 gap-3">
                 {(hubKpis || []).map((k, i_k) => (
                   <div key={i_k} className="gi-kpi"><small>{k.label}</small><b>{k.v}</b><span>{k.sub}</span></div>
                 ))}
@@ -864,9 +864,9 @@ export default function GvAI() {
                   <h3>Skill có mức độ sử dụng cao</h3>
                   <small className="muted -mt-1.5">Lượt dùng 30 ngày</small>
                   {(hubTop || []).map((h, i_h) => (
-                    <div key={i_h} className="gi-hb">
+                    <div key={i_h} className="grid grid-cols-[150px_minmax(0,1fr)_44px] gap-2.5 items-center text-[13px] py-1 px-0">
                       <span className="gi-tag justify-self-start">{h.n}</span>
-                      <span className="gi-hbw"><span className="gi-hbt" style={{ width: `${h.w}%` }} /></span>
+                      <span className="h-3.5 flex items-center"><span className="h-3.5 rounded-[0_4px_4px_0] bg-[#257de0] min-w-0.5" style={{ width: `${h.w}%` }} /></span>
                       <span className="r text-right tabular-nums">{h.v}</span>
                     </div>
                   ))}
@@ -882,7 +882,7 @@ export default function GvAI() {
                     <div className="row-between"><h3>Người đóng góp skill</h3><small className="muted">sắp theo tên</small></div>
                     {(hubAuthors || []).map((h, i_h) => (
                       <div key={i_h} className="row-between text-[13px]">
-                        <span className="gi-who"><span className="gi-av">{h.ini}</span><span>{h.n}</span></span>
+                        <span className="gi-who"><span className="w-6 h-6 rounded-full bg-[#eef0f3] text-[#4b5563] text-[10px] font-semibold inline-flex items-center justify-center flex-none">{h.ini}</span><span>{h.n}</span></span>
                         <span className="muted">{h.v}</span>
                       </div>
                     ))}
@@ -917,7 +917,7 @@ export default function GvAI() {
             </>
           ) : null}
           {isHubDm ? (
-            <section className="gi-tbl">
+            <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
               <div className="gi-th">
                 <div><h3>Danh mục công việc 4 cấp</h3><small className="muted">Phạm vi → Nhóm việc → Phần việc → Skill, kèm mức an toàn thông tin</small></div>
               </div>
@@ -928,7 +928,7 @@ export default function GvAI() {
               </div>
               {(dm || []).map((n, i_n) => (
                 <div key={i_n} className={n.cls}>
-                  <span style={{ paddingLeft: `${n.pad}px` }}><span className="gi-lvl">{n.lvl}</span>{n.t}</span>
+                  <span style={{ paddingLeft: `${n.pad}px` }}><span className="text-[10.5px] text-[#9aa1ad] uppercase tracking-[.04em] mr-1.5">{n.lvl}</span>{n.t}</span>
                   <span>
                     {n.hasLv ? (
                       <span className={n.lvChip}>{n.lv}</span>
@@ -945,21 +945,21 @@ export default function GvAI() {
                   </span>
                 </div>
               ))}
-              <div className="gi-foot"><span>Danh mục do cổng AI quản lý.</span></div>
+              <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Danh mục do cổng AI quản lý.</span></div>
             </section>
           ) : null}
           {isHubLic ? (
             <>
-              <div className="gi-kpis">
+              <div className="grid grid-cols-4 gap-3">
                 {(licKpis || []).map((k, i_k) => (
                   <div key={i_k} className="gi-kpi"><small>{k.label}</small><b>{k.v}</b><span>{k.sub}</span></div>
                 ))}
               </div>
-              <section className="gi-tbl">
+              <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                 <div className="gi-th">
                   <div><h3>Giấy phép AI</h3><small className="muted">Dùng gần nhất lấy theo thiết bị đã cấp token</small></div>
                   <div className="flex gap-2">
-                    <div className="gi-chips">
+                    <div className="flex gap-1.25 flex-wrap items-center">
                       {(licF || []).map((c, i_c) => (
                         <button key={i_c} className={c.cls} type="button" onClick={c.pick}>{c.t}</button>
                       ))}
@@ -967,7 +967,7 @@ export default function GvAI() {
                     <button className="btn sm primary" type="button">Thêm giấy phép</button>
                   </div>
                 </div>
-                <div className="gi-r gi-c-lic h">
+                <div className="gi-r h grid-cols-[minmax(0,1.2fr)_110px_minmax(0,1fr)_90px_90px_92px_110px_104px]">
                   <span>Người được cấp</span>
                   <span>Gói</span>
                   <span>Đơn vị</span>
@@ -978,8 +978,8 @@ export default function GvAI() {
                   <span>Trạng thái</span>
                 </div>
                 {(lics || []).map((l, i_l) => (
-                  <div key={i_l} className="gi-r gi-c-lic">
-                    <span className="gi-who"><span className="gi-av">{l.ini}</span><span>{l.n}</span></span>
+                  <div key={i_l} className="gi-r grid-cols-[minmax(0,1.2fr)_110px_minmax(0,1fr)_90px_90px_92px_110px_104px]">
+                    <span className="gi-who"><span className="w-6 h-6 rounded-full bg-[#eef0f3] text-[#4b5563] text-[10px] font-semibold inline-flex items-center justify-center flex-none">{l.ini}</span><span>{l.n}</span></span>
                     <span className="small">{l.pk}</span>
                     <span className="small">{l.u}</span>
                     <span className="small">{l.from}</span>
@@ -989,7 +989,7 @@ export default function GvAI() {
                     <span><span className={l.chip}>{l.st}</span></span>
                   </div>
                 ))}
-                <div className="gi-foot">
+                <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]">
                   <span>Tự nhắc người được cấp và Lãnh đạo phòng 30 ngày trước khi hết hạn</span>
                   <span>Chi phí theo hợp đồng của đơn vị</span>
                 </div>
@@ -997,7 +997,7 @@ export default function GvAI() {
             </>
           ) : null}
           {isPcg ? (
-            <section className="gi-tbl">
+            <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
               <div className="gi-th">
                 <div>
                   <h3>Phiên AI chưa gắn việc · Nguyễn Văn An</h3>
@@ -1005,7 +1005,7 @@ export default function GvAI() {
                 </div>
                 <span className="chip chip-plain">{pcgLeft} chưa gắn · {pcgDone} vừa gắn</span>
               </div>
-              <div className="gi-r gi-c-pcg h">
+              <div className="gi-r h grid-cols-[96px_70px_minmax(0,0.9fr)_130px_minmax(0,1.5fr)]">
                 <span>Bắt đầu</span>
                 <span>Thời lượng</span>
                 <span>Thư mục</span>
@@ -1013,7 +1013,7 @@ export default function GvAI() {
                 <span>Gán vào công việc</span>
               </div>
               {(pcg || []).map((p, i_p) => (
-                <div key={i_p} className="gi-r gi-c-pcg">
+                <div key={i_p} className="gi-r grid-cols-[96px_70px_minmax(0,0.9fr)_130px_minmax(0,1.5fr)]">
                   <span className="small">{p.at}</span>
                   <span>{p.dur}</span>
                   <span><span className="gi-tag">{p.dir}</span></span>
@@ -1021,7 +1021,7 @@ export default function GvAI() {
                   <span>
                     {p.open ? (
                       <>
-                        <span className="gi-chips">
+                        <span className="flex gap-1.25 flex-wrap items-center">
                           {(p.opts || []).map((o, i_o) => (
                             <button key={i_o} className={o.cls} type="button" aria-pressed={o.on} onClick={o.pick} title={o.title}>{o.t}</button>
                           ))}
@@ -1034,7 +1034,7 @@ export default function GvAI() {
                     ) : null}
                     {" "}
                     {p.done ? (
-                      <span className="gi-done">
+                      <span className="flex gap-2 items-center text-[12.5px] text-[#0f6b4e]">
                         ✓ Đã gắn {p.task}{" "}
                         <button className="link min-h-5 text-[12.5px]" type="button" onClick={p.undo}>Hoàn tác</button>
                       </span>
@@ -1042,7 +1042,7 @@ export default function GvAI() {
                   </span>
                 </div>
               ))}
-              <div className="gi-foot"><span>Ô viền đứt là gợi ý theo tên thư mục. Chỉ hiện việc bạn giao, chủ trì hoặc phối hợp.</span></div>
+              <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Ô viền đứt là gợi ý theo tên thư mục. Chỉ hiện việc bạn giao, chủ trì hoặc phối hợp.</span></div>
             </section>
           ) : null}
           {isThe ? (
@@ -1052,11 +1052,11 @@ export default function GvAI() {
                   <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
                 ))}
               </div>
-              <div className="gi-frame">
-                <div className="gi-tsk">
+              <div className="border border-line-strong rounded-[14px] bg-bg p-3.5 flex flex-col gap-3">
+                <div className="flex gap-2.5 items-center flex-wrap py-3 px-3.5 border border-line rounded-xl bg-white">
                   <span className="gi-tag">{the.code}</span>
                   <b className="text-strong text-[15px]">{the.name}</b>
-                  <span className="gv-st bg-[#e8edf8] text-primary">Đang thực hiện</span>
+                  <span className="bg-[#e8edf8] text-primary inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">Đang thực hiện</span>
                   <span className="small muted">Chủ trì: {the.owner} · Hạn {the.due}</span>
                   <span className="grow" />
                   <a className="link text-[13px]" href="#/GvInterface">Mở trang Chi tiết công việc</a>
@@ -1065,19 +1065,19 @@ export default function GvAI() {
                   <div><h3>Mức độ dùng AI</h3><small className="muted">Ghi nhận từ Claude Code</small></div>
                   {the.has ? (
                     <>
-                      <div className="gi-tiles">
+                      <div className="grid grid-cols-4 gap-2.5">
                         {(the.tiles || []).map((t, i_t) => (
                           <div key={i_t} className="gi-tile"><b>{t.v}</b><small>{t.k}</small></div>
                         ))}
                       </div>
-                      <div className="gi-chips">
+                      <div className="flex gap-1.25 flex-wrap items-center">
                         <small className="muted">Skill đã dùng:</small>
                         {(the.skills || []).map((k, i_k) => (
                           <span key={i_k} className="gi-tag">{k.t}</span>
                         ))}
                       </div>
-                      <div className="gi-tbl">
-                        <div className="gi-r gi-c-tm h">
+                      <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
+                        <div className="gi-r h grid-cols-[minmax(0,1fr)_60px_100px_60px_76px]">
                           <span>Thành viên</span>
                           <span className="r">Phiên</span>
                           <span className="r">Thời lượng</span>
@@ -1085,8 +1085,8 @@ export default function GvAI() {
                           <span className="r">Gần nhất</span>
                         </div>
                         {(the.mem || []).map((m, i_m) => (
-                          <div key={i_m} className="gi-r gi-c-tm">
-                            <span className="gi-who"><span className="gi-av">{m.ini}</span><span>{m.n}</span></span>
+                          <div key={i_m} className="gi-r grid-cols-[minmax(0,1fr)_60px_100px_60px_76px]">
+                            <span className="gi-who"><span className="w-6 h-6 rounded-full bg-[#eef0f3] text-[#4b5563] text-[10px] font-semibold inline-flex items-center justify-center flex-none">{m.ini}</span><span>{m.n}</span></span>
                             <span className="r">{m.s}</span>
                             <span className="r">{m.d}</span>
                             <span className="r">{m.days}</span>
@@ -1115,16 +1115,16 @@ export default function GvAI() {
               <section className="gi-card">
                 <div className="row-between"><h3>Nguồn API “CPC Analytics”</h3><span className="chip chip-ok">Chỉ đọc</span></div>
                 <div className="gi-src"><span>Máy chủ đã khai</span><span><span className="gi-tag">cpc_analytics</span></span></div>
-                <div className="gi-src"><span>Xác thực</span><span><span className="gi-sec">khóa dịch vụ chỉ đọc · đã cấu hình</span></span></div>
+                <div className="gi-src"><span>Xác thực</span><span><span className="font-mono text-[12px] text-[#0f6b4e] bg-[#e3f4ec] rounded-md py-px px-1.75">khóa dịch vụ chỉ đọc · đã cấu hình</span></span></div>
                 <div className="gi-src"><span>Lịch</span><span>30 phút một lần</span></div>
                 <div className="gi-src"><span>Múi giờ</span><span>Asia/Ho_Chi_Minh</span></div>
                 <div className="gi-src"><span>Phạm vi dữ liệu</span><span>Cả công ty · Lãnh đạo phòng chỉ thấy thành viên phòng mình</span></div>
                 <div className="gi-src"><span>Nội dung hội thoại</span><span>Không đồng bộ</span></div>
-                <div className="gi-tbl">
+                <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                   <div className="gi-th"><b className="text-strong">Lần đồng bộ gần đây</b></div>
-                  <div className="gi-r gi-c-run h"><span>Lúc</span><span>Trạng thái</span><span className="r">Dòng</span><span>Chi tiết</span></div>
+                  <div className="gi-r h grid-cols-[88px_90px_52px_minmax(0,1fr)]"><span>Lúc</span><span>Trạng thái</span><span className="r">Dòng</span><span>Chi tiết</span></div>
                   {(runs || []).map((r, i_r) => (
-                    <div key={i_r} className="gi-r gi-c-run">
+                    <div key={i_r} className="gi-r grid-cols-[88px_90px_52px_minmax(0,1fr)]">
                       <span className="small">{r.at}</span>
                       <span><span className={r.chip}>{r.st}</span></span>
                       <span className="r">{r.n}</span>
@@ -1133,14 +1133,14 @@ export default function GvAI() {
                   ))}
                 </div>
               </section>
-              <section className="gi-tbl">
+              <section className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
                 <div className="gi-th"><div><h3>Bảng của gói</h3><small className="muted">Bảng đồng bộ từ nguồn và bảng nội bộ</small></div></div>
-                <div className="gi-r gi-c-map h"><span>Nguồn</span><span>Bảng</span><span>Trường</span></div>
+                <div className="gi-r h grid-cols-[120px_150px_minmax(0,1fr)]"><span>Nguồn</span><span>Bảng</span><span>Trường</span></div>
                 {(maps || []).map((m, i_m) => (
-                  <div key={i_m} className="gi-r gi-c-map">
+                  <div key={i_m} className="gi-r grid-cols-[120px_150px_minmax(0,1fr)]">
                     <span className={`${m.epCls} justify-self-start`}>{m.ep}</span>
                     <span><b className="font-semibold text-strong">{m.t}</b><small className="muted block">{m.kind}</small></span>
-                    <span className="gi-chips">
+                    <span className="flex gap-1.25 flex-wrap items-center">
                       {(m.f || []).map((f, i_f) => (
                         <span key={i_f} className={f.cls}>{f.t}</span>
                       ))}

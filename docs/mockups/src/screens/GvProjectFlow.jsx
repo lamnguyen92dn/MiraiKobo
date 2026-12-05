@@ -581,7 +581,7 @@ export default function GvProjectFlow() {
                       {" "}
                       <button className={q.cls} type="button" onClick={q.pick}>
                         <span className="flex gap-1.5 items-center">
-                          <span className="mono text-[12px] text-primary font-semibold">{q.code}</span>
+                          <span className="mono text-[12px] text-primary font-semibold font-mono">{q.code}</span>
                           <span className={q.chipCls}>{q.chip}</span>
                         </span>
                         <b>{q.name}</b>
@@ -606,17 +606,17 @@ export default function GvProjectFlow() {
                     <section className="card flex flex-col gap-3">
                       <div className="row-between items-start">
                         <div>
-                          <span className="mono text-[12px] text-primary font-semibold">{rv.p.code}</span>
+                          <span className="mono text-[12px] text-primary font-semibold font-mono">{rv.p.code}</span>
                           <h3 className="mt-0.5 mb-0 mx-0">{rv.p.name}</h3>
                           <small className="muted">Người đề nghị {rv.p.by} · gửi {rv.p.at} · {rv.p.scale}</small>
                         </div>
                         <span className={rv.stateCls}>{rv.state}</span>
                       </div>
-                      <div className="pf-route">
+                      <div className="flex items-stretch gap-0">
                         {(rv.route || []).map((n, i_n) => (
                           <Fragment key={i_n}>
                             {n.arrow ? (
-                              <span className="pf-arrow">{n.sep}</span>
+                              <span className="flex-none w-7 flex items-center justify-center text-[#9aa1ad] text-[16px]">{n.sep}</span>
                             ) : null}
                             <div className={n.cls}><small>{n.k}</small><b>{n.who}</b><small>{n.st}</small></div>
                           </Fragment>
@@ -645,7 +645,7 @@ export default function GvProjectFlow() {
                           {(rv.diff || []).map((d, i_d) => (
                             <div key={i_d} className="pf-dr">
                               <span>{d.k}</span>
-                              <span className="pf-was">{d.from}</span>
+                              <span className="text-muted line-through">{d.from}</span>
                               <b>{d.to}</b>
                               <button className="link" type="button" onClick={d.go}>Bước {d.step}</button>
                             </div>
@@ -670,7 +670,7 @@ export default function GvProjectFlow() {
                       Được sửa trước khi duyệt: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ thành viên theo KNL (Bước 3). Thay đổi lưu vào lịch sử hồ sơ cùng quyết định duyệt.
                     </div>
                   ) : null}
-                  <div className="pf-steps" role="tablist" aria-label="Các bước">
+                  <div className="grid grid-cols-6 gap-1.5 pb-3 border-b border-b-line" role="tablist" aria-label="Các bước">
                     {(wz.steps || []).map((s, i_s) => (
                       <button key={i_s} className={s.cls} type="button" role="tab" aria-selected={s.on} onClick={s.pick}>
                         <span className="pf-num">{s.mark}</span>
@@ -688,7 +688,7 @@ export default function GvProjectFlow() {
                   ) : null}
                   {wz.isS1 ? (
                     <>
-                      <div className="pf-grid2">
+                      <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                         {(wz.s1.fields || []).map((f, i_f) => (
                           <div key={i_f} className="af" style={css(f.st)}>
                             <span className="af-label">
@@ -711,7 +711,7 @@ export default function GvProjectFlow() {
                               <small className="muted">Trước khi sửa: {f.was}</small>
                             ) : null}
                             {f.hasOpts ? (
-                              <div className="pf-chips">
+                              <div className="flex gap-2 flex-wrap items-center">
                                 {(f.opts || []).map((o, i_o) => (
                                   <button key={i_o} className={o.cls} type="button" onClick={o.pick}>{o.t}</button>
                                 ))}
@@ -719,7 +719,7 @@ export default function GvProjectFlow() {
                             ) : null}
                             {f.bad ? (
                               <span className="flex gap-2 items-center">
-                                <span className="pf-err">{f.err}</span>
+                                <span className="text-[12px] text-[#a12a2a]">{f.err}</span>
                                 {f.hasFix ? (
                                   <button className="btn sm" type="button" onClick={f.fix}>{f.fixLabel}</button>
                                 ) : null}
@@ -728,8 +728,8 @@ export default function GvProjectFlow() {
                           </div>
                         ))}
                       </div>
-                      <p className="pf-sec">Thông tin bổ sung theo loại dự án</p>
-                      <div className="pf-grid2 grid-cols-3">
+                      <p className="text-[12px] font-semibold text-[#4b5563] tracking-[.02em] uppercase mt-1 mb-0 mx-0">Thông tin bổ sung theo loại dự án</p>
+                      <div className="grid-cols-3 grid gap-y-3 gap-x-4">
                         {(wz.s1.extra || []).map((f, i_f) => (
                           <div key={i_f} className="af"><span className="af-label">{f.k}</span><div className="pf-fld">{f.v}</div></div>
                         ))}
@@ -738,7 +738,7 @@ export default function GvProjectFlow() {
                   ) : null}
                   {wz.isS2 ? (
                     <>
-                      <div className="pf-grid2">
+                      <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                         <div className="af">
                           <span className="af-label">Chủ trì <span className="text-[#a12a2a]">*</span></span>
                           <div className="pf-fld">{wz.s2.lead}</div>
@@ -746,9 +746,9 @@ export default function GvProjectFlow() {
                         </div>
                         <div className="af">
                           <span className="af-label">Thêm Phối hợp</span>
-                          <div className="pf-chips">
+                          <div className="flex gap-2 flex-wrap items-center">
                             {(wz.s2.avail || []).map((a, i_a) => (
-                              <button key={i_a} className="pf-add" type="button" onClick={a.add}>+ {a.name}</button>
+                              <button key={i_a} className="inline-flex items-center gap-1.5 py-1.5 px-3 border border-dashed border-[#b9c6e4] rounded-full bg-[#f7f9fd] text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer" type="button" onClick={a.add}>+ {a.name}</button>
                             ))}
                             {wz.s2.noAvail ? (
                               <small className="muted">Đã thêm hết chuyên viên của phòng.</small>
@@ -756,7 +756,7 @@ export default function GvProjectFlow() {
                           </div>
                         </div>
                       </div>
-                      <div className="pf-chips">
+                      <div className="flex gap-2 flex-wrap items-center">
                         {(wz.s2.people || []).map((p, i_p) => (
                           <span key={i_p} className="pf-mchip">
                             <b className="font-semibold">{p.name}</b>
@@ -768,7 +768,7 @@ export default function GvProjectFlow() {
                         ))}
                       </div>
                       {wz.s2.hasWarn ? (
-                        <div className="pf-err">{wz.s2.warn}</div>
+                        <div className="text-[12px] text-[#a12a2a]">{wz.s2.warn}</div>
                       ) : null}
                     </>
                   ) : null}
@@ -787,7 +787,7 @@ export default function GvProjectFlow() {
                         <span className="pf-mh items-start border-l-0">Thành viên</span>
                         {" "}
                         {(wz.s3.cols || []).map((c, i_c) => (
-                          <span key={i_c} className="pf-mh"><b className="mono">{c.code}</b><small>{c.name}</small></span>
+                          <span key={i_c} className="pf-mh"><b className="mono font-mono">{c.code}</b><small>{c.name}</small></span>
                         ))}
                         {" "}
                         {(wz.s3.rows || []).map((r, i_r) => (
@@ -800,7 +800,7 @@ export default function GvProjectFlow() {
                                 {x.ed ? (
                                   <button className="pf-pm" type="button" aria-label="Giảm 10" onClick={x.dec}>−10</button>
                                 ) : null}
-                                <span className="pf-v">{x.v}%</span>
+                                <span className="min-w-10 text-center font-semibold tabular-nums">{x.v}%</span>
                                 {x.ed ? (
                                   <button className="pf-pm" type="button" aria-label="Tăng 10" onClick={x.inc}>+10</button>
                                 ) : null}
@@ -866,9 +866,9 @@ export default function GvProjectFlow() {
                   {wz.isS5 ? (
                     <div className="af">
                       <span className="af-label">Tệp đính kèm</span>
-                      <div className="pf-chips">
+                      <div className="flex gap-2 flex-wrap items-center">
                         {(wz.s5.files || []).map((f, i_f) => (
-                          <span key={i_f} className="pf-file">
+                          <span key={i_f} className="inline-flex gap-2 items-center py-1.5 px-2.5 border border-line-strong rounded-[10px] bg-white text-[13px]">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
                             </svg>
@@ -877,7 +877,7 @@ export default function GvProjectFlow() {
                           </span>
                         ))}
                         {wz.ed ? (
-                          <button className="pf-add" type="button" onClick={wz.s5.add}>+ Đính kèm</button>
+                          <button className="inline-flex items-center gap-1.5 py-1.5 px-3 border border-dashed border-[#b9c6e4] rounded-full bg-[#f7f9fd] text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer" type="button" onClick={wz.s5.add}>+ Đính kèm</button>
                         ) : null}
                       </div>
                       <small className="muted">Tệp lưu vào ngăn “Hồ sơ ban đầu” trong Tài liệu của dự án.</small>
@@ -912,11 +912,11 @@ export default function GvProjectFlow() {
                         <>
                           <div className="af">
                             <span className="af-label">{cr.routeTitle}</span>
-                            <div className="pf-route">
+                            <div className="flex items-stretch gap-0">
                               {(cr.route || []).map((n, i_n) => (
                                 <Fragment key={i_n}>
                                   {n.arrow ? (
-                                    <span className="pf-arrow">{n.sep}</span>
+                                    <span className="flex-none w-7 flex items-center justify-center text-[#9aa1ad] text-[16px]">{n.sep}</span>
                                   ) : null}
                                   <div className={n.cls}><small>{n.k}</small><b>{n.who}</b><small>{n.st}</small></div>
                                 </Fragment>
@@ -932,7 +932,7 @@ export default function GvProjectFlow() {
                             </div>
                           ) : null}
                           {cr.confirming ? (
-                            <div className="pf-confirm">
+                            <div className="flex gap-2.5 items-center py-2.5 px-3 border border-[#c9d3ea] rounded-xl bg-[#f7f9fd] text-[13px]">
                               <span className="flex-1">{cr.confirmMsg}</span>
                               <button className="btn sm" type="button" onClick={cr.cancel}>Hủy</button>
                               <button className="btn sm primary" type="button" onClick={cr.confirm}>{cr.submitLabel}</button>
@@ -951,7 +951,7 @@ export default function GvProjectFlow() {
                             <div className="af">
                               <span className="af-label">Nhận xét / Lý do trả lại <small className="muted font-normal">(bắt buộc khi Trả lại)</small></span>
                               <div className={rvd.boxCls}>{rvd.reasonT}</div>
-                              <div className="pf-chips">
+                              <div className="flex gap-2 flex-wrap items-center">
                                 <small className="muted">Chọn nhanh:</small>
                                 {(rvd.chips || []).map((c, i_c) => (
                                   <button key={i_c} className={c.cls} type="button" onClick={c.pick}>{c.t}</button>
@@ -959,12 +959,12 @@ export default function GvProjectFlow() {
                                 <button className="link" type="button" onClick={rvd.clear}>Xóa</button>
                               </div>
                               {rvd.hasErr ? (
-                                <span className="pf-err">{rvd.err}</span>
+                                <span className="text-[12px] text-[#a12a2a]">{rvd.err}</span>
                               ) : null}
                             </div>
                           ) : null}
                           {rvd.confirming ? (
-                            <div className="pf-confirm">
+                            <div className="flex gap-2.5 items-center py-2.5 px-3 border border-[#c9d3ea] rounded-xl bg-[#f7f9fd] text-[13px]">
                               <span className="flex-1">{rvd.confirmMsg}</span>
                               <button className="btn sm" type="button" onClick={rvd.cancel}>Hủy</button>
                               <button className={rvd.okCls} type="button" onClick={rvd.confirm}>{rvd.okLabel}</button>
@@ -1030,7 +1030,7 @@ export default function GvProjectFlow() {
                     <span style={{ color: `${r.eC}` }}>{r.e}</span>
                     <span><span className={r.stCls}>{r.st}</span></span>
                     {" "}
-                    <span className="pf-slot">
+                    <span className="flex gap-1.5 items-center">
                       {r.ed ? (
                         <button className="pf-pm" type="button" aria-label="Giảm 10" onClick={r.dec}>−10</button>
                       ) : null}
@@ -1038,7 +1038,7 @@ export default function GvProjectFlow() {
                       {r.ed ? (
                         <button className="pf-pm" type="button" aria-label="Tăng 10" onClick={r.inc}>+10</button>
                       ) : null}
-                      <b className="pf-v">{r.vT}</b>
+                      <b className="min-w-10 text-center font-semibold tabular-nums">{r.vT}</b>
                     </span>
                     {" "}
                     <span>
@@ -1051,7 +1051,7 @@ export default function GvProjectFlow() {
                     </span>
                   </div>
                 ))}
-                <div className="row-between pf-foot">
+                <div className="row-between py-3 px-3.5 bg-[#fbfbfc]">
                   <small className="muted">{pr.footNote}</small>
                   <span className="flex gap-2">
                     {pr.hasChanges ? (
@@ -1115,9 +1115,9 @@ export default function GvProjectFlow() {
                       <div>
                         <dt>Minh chứng</dt>
                         <dd>
-                          <span className="pf-chips">
+                          <span className="flex gap-2 flex-wrap items-center">
                             {(wa.sel.files || []).map((f, i_f) => (
-                              <a key={i_f} className="pf-file" href="#">{f}</a>
+                              <a key={i_f} className="inline-flex gap-2 items-center py-1.5 px-2.5 border border-line-strong rounded-[10px] bg-white text-[13px]" href="#">{f}</a>
                             ))}
                             {wa.sel.noFiles ? (
                               <small className="muted">Không có tệp đính kèm</small>
@@ -1126,7 +1126,7 @@ export default function GvProjectFlow() {
                         </dd>
                       </div>
                     </dl>
-                    <div className="pf-impact">{wa.impact}</div>
+                    <div className="border border-dashed border-[#c9d3ea] rounded-xl py-2.5 px-3 text-[13px] bg-[#fbfcfe] leading-[1.55]">{wa.impact}</div>
                     {wa.modeNone ? (
                       <div className="flex justify-end gap-2 items-center">
                         <button className="btn pf-danger" type="button" onClick={wa.ret}>Trả lại</button>
@@ -1138,7 +1138,7 @@ export default function GvProjectFlow() {
                         <div className="af">
                           <span className="af-label">Nhận xét (tùy chọn)</span>
                           <div className="pf-rbox">{wa.noteT}</div>
-                          <div className="pf-chips"><button className="pf-rchip" type="button" onClick={wa.noteOk}>Đạt yêu cầu, đúng phạm vi</button></div>
+                          <div className="flex gap-2 flex-wrap items-center"><button className="pf-rchip" type="button" onClick={wa.noteOk}>Đạt yêu cầu, đúng phạm vi</button></div>
                         </div>
                         <div className="flex justify-end gap-2">
                           <button className="btn" type="button" onClick={wa.cancel}>Hủy</button>
@@ -1150,26 +1150,26 @@ export default function GvProjectFlow() {
                       <div className="border-t border-t-line pt-3 flex flex-col gap-2.5">
                         <div className="af">
                           <span className="af-label">Tiến độ mới (0–99%) <span className="text-[#a12a2a]">*</span></span>
-                          <div className="pf-slot max-w-115">
+                          <div className="max-w-115 flex gap-1.5 items-center">
                             {(wa.quick || []).map((o, i_o) => (
                               <button key={i_o} className={o.cls} type="button" onClick={o.pick}>{o.t}</button>
                             ))}
                             <button className="pf-pm" type="button" onClick={wa.pDec}>−10</button>
-                            <b className="pf-v min-w-19">{wa.progT}</b>
+                            <b className="min-w-19 text-center font-semibold tabular-nums">{wa.progT}</b>
                             <button className="pf-pm" type="button" onClick={wa.pInc}>+10</button>
                           </div>
                         </div>
                         <div className="af">
                           <span className="af-label">Lý do trả lại <span className="text-[#a12a2a]">*</span></span>
                           <div className={wa.boxCls}>{wa.reasonT}</div>
-                          <div className="pf-chips">
+                          <div className="flex gap-2 flex-wrap items-center">
                             {(wa.chips || []).map((c, i_c) => (
                               <button key={i_c} className={c.cls} type="button" onClick={c.pick}>{c.t}</button>
                             ))}
                           </div>
                         </div>
                         {wa.hasErr ? (
-                          <span className="pf-err text-right">{wa.err}</span>
+                          <span className="text-right text-[12px] text-[#a12a2a]">{wa.err}</span>
                         ) : null}
                         <div className="flex justify-end gap-2">
                           <button className="btn" type="button" onClick={wa.cancel}>Hủy</button>

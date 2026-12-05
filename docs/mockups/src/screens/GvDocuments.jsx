@@ -441,24 +441,24 @@ export default function GvDocuments() {
           </div>
           {isKho ? (
             <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-3.5 items-start">
-              <aside className="gd-side" aria-label="Cây thư mục">
-                <div className="row-between"><span className="gd-h">Thư mục</span><small className="muted">2 kho</small></div>
-                <div className="gd-tree" role="tree" aria-label="Kho tài liệu">
+              <aside className="flex flex-col gap-2.5 border border-line rounded-[14px] bg-white p-3" aria-label="Cây thư mục">
+                <div className="row-between"><span className="text-[13.5px] text-strong font-semibold">Thư mục</span><small className="muted">2 kho</small></div>
+                <div className="flex flex-col gap-px" role="tree" aria-label="Kho tài liệu">
                   {(tree || []).map((n, i_n) => (
                     <button key={i_n} className={n.cls} type="button" role="treeitem" aria-selected={n.on} onClick={n.pick} style={{ paddingLeft: `${n.pad}px` }}>
-                      <span className="gd-car">{n.car}</span>
+                      <span className="w-3 text-[#9aa1ad] flex-none text-[11px]">{n.car}</span>
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={n.d} />
                       </svg>
-                      <span className="gd-tn">{n.name}</span>
+                      <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{n.name}</span>
                       <small>{n.count}</small>
                     </button>
                   ))}
                 </div>
               </aside>
-              <section className="gd-main" aria-label="Nội dung thư mục">
-                <div className="gd-bar">
-                  <nav className="gd-crumb" aria-label="Đường dẫn thư mục">
+              <section className="flex flex-col gap-2.5 min-w-0 relative" aria-label="Nội dung thư mục">
+                <div className="flex gap-2 items-center flex-wrap">
+                  <nav className="flex items-center gap-0.5 flex-wrap text-[13px] min-w-0" aria-label="Đường dẫn thư mục">
                     {(crumbs || []).map((c, i_c) => (
                       <Fragment key={i_c}>
                         <span className={c.sepCls}>›</span>
@@ -479,7 +479,7 @@ export default function GvDocuments() {
                   {" "}
                   <button className="btn sm" type="button" onClick={toggleDrop}>Tải file lên</button>
                 </div>
-                <div className="gd-qf">
+                <div className="flex gap-1.5 items-center flex-wrap">
                   <span className="small muted">Cập nhật:</span>
                   {(quick || []).map((q, i_q) => (
                     <button key={i_q} className={q.cls} type="button" aria-pressed={q.on} onClick={q.pick}>{q.label}</button>
@@ -491,10 +491,10 @@ export default function GvDocuments() {
                   ))}
                 </div>
                 {filtering ? (
-                  <div className="gd-applied">
+                  <div className="flex gap-1.5 items-center flex-wrap py-1.75 px-2.5 rounded-[10px] bg-[#f2f5fc] text-[12.5px]">
                     <span className="muted">Đang lọc:</span>
                     {(applied || []).map((a, i_a) => (
-                      <button key={i_a} className="gd-fchip" type="button" onClick={a.remove} aria-label={a.aria}>
+                      <button key={i_a} className="inline-flex gap-1.5 items-center border border-[#c9d6f0] bg-white text-primary rounded-full py-px px-2.25 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer" type="button" onClick={a.remove} aria-label={a.aria}>
                         {a.label}{" "}
                         <span aria-hidden="true">✕</span>
                       </button>
@@ -509,12 +509,12 @@ export default function GvDocuments() {
                   <span>· hạn xác nhận 15/12/2026 ·</span>
                   {rvPending ? (
                     <>
-                      <span className="gd-rv-con">bạn còn 1 hồ sơ chưa xác nhận (Văn bản đến – đi 2026)</span>
+                      <span className="text-[#8a5300] font-semibold">bạn còn 1 hồ sơ chưa xác nhận (Văn bản đến – đi 2026)</span>
                       <button className="link min-h-5 text-[12.5px]" type="button" onClick={goRoot}>Mở để xác nhận</button>
                     </>
                   ) : null}
                   {rvDone ? (
-                    <span className="gd-rv-du">bạn đã xác nhận đủ hồ sơ của mình</span>
+                    <span className="text-[#0f6b4e] font-semibold">bạn đã xác nhận đủ hồ sơ của mình</span>
                   ) : null}
                 </p>
                 <div className={listCls}>
@@ -531,7 +531,7 @@ export default function GvDocuments() {
                     <div key={i_r} className={r.cls}>
                       <span><input className="cb" type="checkbox" aria-label={r.aria} /></span>
                       {" "}
-                      <span className="gd-nm">
+                      <span className="flex items-center gap-2 min-w-0">
                         <span className={r.icCls}>
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d={r.d} />
@@ -543,17 +543,17 @@ export default function GvDocuments() {
                         ) : null}
                       </span>
                       {" "}
-                      <span className="gd-num">{r.size}</span>
+                      <span className="text-[#4b5563] tabular-nums">{r.size}</span>
                       {" "}
-                      <span className="gd-num">{r.upd}</span>
+                      <span className="text-[#4b5563] tabular-nums">{r.upd}</span>
                       {" "}
-                      <span className="gd-who">
+                      <span className="flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-ellipsis text-[12.5px]">
                         {r.hasAv ? (
-                          <span className="gd-av">{r.ini}</span>
+                          <span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ini}</span>
                         ) : null}
                         <span className="overflow-hidden text-ellipsis">{r.c5}</span>
                         {r.inh ? (
-                          <span className="gd-inh">thừa kế</span>
+                          <span className="text-[#9aa1ad] text-[11px]">thừa kế</span>
                         ) : null}
                       </span>
                       {" "}
@@ -577,7 +577,7 @@ export default function GvDocuments() {
                   {noRows ? (
                     <div className="p-6.5 text-center text-[13px] text-muted border-t border-t-line">{emptyText}</div>
                   ) : null}
-                  <div className="gd-foot"><span>{footText}</span><span>Thả tệp vào một thư mục để tải vào thư mục đó</span></div>
+                  <div className="flex justify-between items-center gap-2.5 py-2 px-3 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>{footText}</span><span>Thả tệp vào một thư mục để tải vào thư mục đó</span></div>
                 </div>
                 {notDropping ? (
                   <div className="gd-drop">
@@ -591,7 +591,7 @@ export default function GvDocuments() {
                 {dropping ? (
                   <>
                     <div className="gd-drop on">Thả tệp vào “{cur.name}”</div>
-                    <div className="gd-up">
+                    <div className="border border-line-strong rounded-xl bg-white py-2.5 px-3 flex flex-col gap-1.75">
                       <div className="row-between">
                         <b className="text-[13px] text-strong">Đang tải lên · 3 tệp</b>
                         <button className="btn sm" type="button" onClick={toggleDrop}>Đóng</button>
@@ -608,7 +608,7 @@ export default function GvDocuments() {
                   </>
                 ) : null}
                 {menuOpen ? (
-                  <div className="gd-menu" role="menu" aria-label="Thao tác">
+                  <div className="absolute right-2.5 top-47.5 w-87.5 z-[4] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-2 flex flex-col gap-px" role="menu" aria-label="Thao tác">
                     <div className="row-between pt-0.5 pb-1.5 px-1.5">
                       <b className="text-[13px] text-strong overflow-hidden text-ellipsis whitespace-nowrap">{menuName}</b>
                       <button className="icon-btn w-6.5 h-6.5" type="button" aria-label="Đóng" onClick={closeMenu}>✕</button>
@@ -619,7 +619,7 @@ export default function GvDocuments() {
                   </div>
                 ) : null}
                 {cfOpen ? (
-                  <div className="gd-pop" role="dialog" aria-label="Xác nhận rà soát">
+                  <div className="absolute right-2.5 top-24 w-85 z-[5] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3.5 flex flex-col gap-2.5" role="dialog" aria-label="Xác nhận rà soát">
                     <div className="row-between">
                       <b className="text-strong">Xác nhận rà soát · Văn bản đến – đi 2026</b>
                       <button className="icon-btn w-6.5 h-6.5" type="button" aria-label="Đóng" onClick={closeCf}>✕</button>
@@ -664,7 +664,7 @@ export default function GvDocuments() {
                         </span>
                         <span>{g.name}</span>
                       </span>
-                      <span className="gd-num">{g.files}</span>
+                      <span className="text-[#4b5563] tabular-nums">{g.files}</span>
                       <span>
                         <span className={g.chip}>{g.st}</span>
                         {g.hasNote ? (
@@ -681,8 +681,8 @@ export default function GvDocuments() {
                   </p>
                   {(ctMgr || []).map((m, i_m) => (
                     <div key={i_m} className="row-between py-2 px-2.5 border border-line rounded-[10px]">
-                      <span className="gd-who text-[13px]">
-                        <span className="gd-av">{m.ini}</span>
+                      <span className="text-[13px] flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-ellipsis">
+                        <span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{m.ini}</span>
                         <b className="font-semibold text-strong">{m.name}</b>
                         <small className="muted">{m.src}</small>
                       </span>
@@ -750,7 +750,7 @@ export default function GvDocuments() {
                 <div>
                   <b className="text-[13.5px] text-strong">Đang chia sẻ</b>
                   {(shares || []).map((x, i_x) => (
-                    <div key={i_x} className="gd-sh">
+                    <div key={i_x} className="grid grid-cols-[minmax(0,1fr)_134px_auto] gap-2 items-center py-2.25 px-0 border-t border-t-line text-[13px]">
                       <span><b className="font-semibold text-strong">{x.who}</b><small className="block text-muted">{x.sub} · {x.lvl}</small></span>
                       <span><span className={x.chip}>{x.st}</span></span>
                       <span className="flex gap-1.5 justify-end">
@@ -766,7 +766,7 @@ export default function GvDocuments() {
                 </div>
                 <p className="small muted m-0 border-t border-t-line pt-2.5">Chia sẻ tự hết hiệu lực khi đến hạn. Người chia sẻ được nhắc trước 1 ngày.</p>
               </section>
-              <section className="gd-frame" aria-label="Xem trước như người nhận">
+              <section className="border border-line-strong rounded-[14px] bg-bg p-3.5 flex flex-col gap-2.5" aria-label="Xem trước như người nhận">
                 <div className="row-between">
                   <b className="text-[13.5px] text-strong">Xem trước như người nhận</b>
                   <div className="segmented w-75" role="radiogroup" aria-label="Trạng thái đường dẫn">
@@ -775,18 +775,18 @@ export default function GvDocuments() {
                     ))}
                   </div>
                 </div>
-                <div className="gd-url">
+                <div className="flex gap-1.5 items-center text-[12px] text-muted bg-white border border-line-strong rounded-lg py-1.25 px-2.5">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" />
                   </svg>
-                  <span className="gd-old bg-transparent p-0">/p/giao-viec/chia-se/7QK2-M9TD</span>
+                  <span className="bg-transparent p-0 font-mono text-[11.5px] text-[#4b5563] rounded-md whitespace-nowrap">/p/giao-viec/chia-se/7QK2-M9TD</span>
                   <span className="grow" />
                   <span>chỉ mở sau khi đăng nhập MiraiKobo</span>
                 </div>
                 {recvOk ? (
                   <div className="card p-3.5 flex flex-col gap-2.5">
                     <div className="row-between">
-                      <span className="gd-nm">
+                      <span className="flex items-center gap-2 min-w-0">
                         <span className="gd-ic w">
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
@@ -798,15 +798,15 @@ export default function GvDocuments() {
                       <span className="chip chip-info">Hạn dùng tới 10/12 · còn 6 ngày</span>
                     </div>
                     <p className="small m-0">Lê Minh Tâm đã chia sẻ tệp này với bạn. Bạn chỉ được xem, không tải về được.</p>
-                    <div className="gd-doc">
+                    <div className="border border-line-strong rounded-[10px] bg-white py-5.5 px-6.5 flex flex-col gap-2.25 min-h-57.5">
                       <b className="text-strong text-[14px] text-center">KẾ HOẠCH TỔ CHỨC HỘI NGHỊ NGƯỜI LAO ĐỘNG NĂM 2026</b>
-                      <span className="gd-ln w-[92%]" />
-                      <span className="gd-ln w-[86%]" />
-                      <span className="gd-ln w-[95%]" />
-                      <span className="gd-ln w-[60%]" />
-                      <span className="gd-ln w-[90%] mt-2" />
-                      <span className="gd-ln w-[78%]" />
-                      <span className="gd-ln w-[84%]" />
+                      <span className="w-[92%] h-2 rounded-sm bg-line" />
+                      <span className="w-[86%] h-2 rounded-sm bg-line" />
+                      <span className="w-[95%] h-2 rounded-sm bg-line" />
+                      <span className="w-[60%] h-2 rounded-sm bg-line" />
+                      <span className="w-[90%] mt-2 h-2 rounded-sm bg-line" />
+                      <span className="w-[78%] h-2 rounded-sm bg-line" />
+                      <span className="w-[84%] h-2 rounded-sm bg-line" />
                     </div>
                   </div>
                 ) : null}
@@ -827,7 +827,7 @@ export default function GvDocuments() {
           ) : null}
           {isBc ? (
             <>
-              <div className="gd-bar">
+              <div className="flex gap-2 items-center flex-wrap">
                 <div className="tabs shadow-none" role="tablist" aria-label="Tầng báo cáo">
                   {(rTabs || []).map((t, i_t) => (
                     <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
@@ -842,7 +842,7 @@ export default function GvDocuments() {
                   ))}
                 </div>
               </div>
-              <div className="gd-bar">
+              <div className="flex gap-2 items-center flex-wrap">
                 <span className="small muted">Kho:</span>
                 <span className="chip chip-plain">Kho dùng chung · Phòng Tổng hợp</span>
                 {" "}
@@ -858,7 +858,7 @@ export default function GvDocuments() {
                 {" "}
                 <button className="btn sm" type="button" onClick={toggleKy}>{kyBtn}</button>
               </div>
-              <div className="gd-kpis">
+              <div className="grid grid-cols-7 gap-2.5">
                 {(kpis || []).map((k, i_k) => (
                   <button key={i_k} className={k.cls} type="button" aria-pressed={k.on} onClick={k.pick}><b>{k.n}</b><small>{k.label}</small></button>
                 ))}
@@ -879,8 +879,8 @@ export default function GvDocuments() {
                           <b className="text-[13px] text-strong mt-1">Còn những ai</b>
                           {(kyWho || []).map((w, i_w) => (
                             <div key={i_w} className="row-between py-1.5 px-2 border border-line rounded-[10px]">
-                              <span className="gd-who text-[13px]">
-                                <span className="gd-av">{w.ini}</span>
+                              <span className="text-[13px] flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-ellipsis">
+                                <span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{w.ini}</span>
                                 {w.name}
                                 <small className="muted">{w.n} hồ sơ chưa xác nhận</small>
                               </span>
@@ -912,7 +912,7 @@ export default function GvDocuments() {
                         <button key={i_l} className={l.cls} type="button" onClick={l.pick}>
                           <span>{l.name}</span>
                           <span className="gd-ltb"><i style={{ width: `${l.pct}%` }} /></span>
-                          <span className="gd-num text-right">{l.n}/8 thiếu</span>
+                          <span className="text-right text-[#4b5563] tabular-nums">{l.n}/8 thiếu</span>
                         </button>
                       ))}
                       <div className="callout warn"><span>“4. Biên bản nghiệm thu, bàn giao” đang thiếu ở 7/8 hồ sơ.</span></div>
@@ -934,7 +934,7 @@ export default function GvDocuments() {
                     </div>
                     {(people || []).map((p, i_p) => (
                       <div key={i_p} className="gd-pr">
-                        <span className="gd-who text-[13px]"><span className="gd-av">{p.ini}</span>{p.name}</span>
+                        <span className="text-[13px] flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-ellipsis"><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{p.ini}</span>{p.name}</span>
                         <span className="r">{p.n}</span>
                         <span className="r">{p.miss}</span>
                         <span className="r"><span className={p.staleCls}>{p.stale}</span></span>
@@ -949,7 +949,7 @@ export default function GvDocuments() {
               ) : null}
               {rIsCt ? (
                 <>
-                  <div className="gd-bar">
+                  <div className="flex gap-2 items-center flex-wrap">
                     <label className="search flex-[0_1_320px]">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
@@ -958,7 +958,7 @@ export default function GvDocuments() {
                     </label>
                     {" "}
                     {(rChips || []).map((a, i_a) => (
-                      <button key={i_a} className="gd-fchip" type="button" onClick={a.remove} aria-label={a.aria}>
+                      <button key={i_a} className="inline-flex gap-1.5 items-center border border-[#c9d6f0] bg-white text-primary rounded-full py-px px-2.25 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer" type="button" onClick={a.remove} aria-label={a.aria}>
                         {a.label}{" "}
                         <span aria-hidden="true">✕</span>
                       </button>
@@ -1039,11 +1039,11 @@ export default function GvDocuments() {
           ) : null}
           {isCv ? (
             <>
-              <div className="gd-tsk">
-                <span className="gd-old">GV-0144</span>
+              <div className="flex gap-2.5 items-center flex-wrap py-3 px-3.5 border border-line rounded-[14px] bg-white">
+                <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.75 whitespace-nowrap">GV-0144</span>
                 <b className="text-strong text-[15px]">Chuẩn bị hội nghị người lao động</b>
-                <span className="gv-st bg-[#e8edf8] text-primary">Đang thực hiện</span>
-                <span className="gv-st bg-[#e3f4ec] text-[#0f6b4e]">Bình thường</span>
+                <span className="bg-[#e8edf8] text-primary inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">Đang thực hiện</span>
+                <span className="bg-[#e3f4ec] text-[#0f6b4e] inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">Bình thường</span>
                 <span className="small muted">Chủ trì: Lê Minh Tâm · Hạn 20/12/2026 · Tiến độ 30%</span>
                 <span className="grow" />
                 <a className="link text-[13px]" href="#/GvInterface">Mở trang Chi tiết công việc</a>
@@ -1068,8 +1068,8 @@ export default function GvDocuments() {
                     </div>
                   </div>
                   {(cvNgan || []).map((g, i_g) => (
-                    <div key={i_g} className="gd-ngs">
-                      <div className="gd-ngs-h">
+                    <div key={i_g} className="border border-line rounded-xl bg-white overflow-hidden">
+                      <div className="flex gap-2 items-center py-2 px-3 bg-[#fbfbfc] border-b border-b-line text-[13px] font-semibold text-strong">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8a5300" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                         </svg>
@@ -1138,19 +1138,19 @@ export default function GvDocuments() {
                   </div>
                 </div>
                 {(kt.rows || []).map((n, i_n) => (
-                  <div key={i_n} className="gd-ng" style={{ marginLeft: `${n.ml}px` }}>
+                  <div key={i_n} className="grid grid-cols-[16px_18px_minmax(0,1fr)_auto] gap-2 items-center py-1.5 px-2 border border-line rounded-[10px] bg-white text-[13px]" style={{ marginLeft: `${n.ml}px` }}>
                     <span className="text-[#9aa1ad] cursor-grab" aria-hidden="true">⠿</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8a5300" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                     </svg>
                     <span>{n.t} <small className="muted">{n.lvl}</small></span>
                     <span className="flex gap-1">
-                      <button className="gd-mini" type="button" aria-label="Lên một bậc">↑</button>
-                      <button className="gd-mini" type="button" aria-label="Xuống một bậc">↓</button>
-                      <button className="gd-mini" type="button" aria-label="Ra ngoài một cấp">←</button>
-                      <button className="gd-mini" type="button" aria-label="Vào trong một cấp">→</button>
-                      <button className="gd-mini" type="button">+ Ngăn con</button>
-                      <button className="gd-mini" type="button">Nhân bản</button>
+                      <button className="border border-line-strong bg-white rounded-[7px] min-w-6.5 h-6.5 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] text-[#4b5563] cursor-pointer py-0 px-1.75" type="button" aria-label="Lên một bậc">↑</button>
+                      <button className="border border-line-strong bg-white rounded-[7px] min-w-6.5 h-6.5 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] text-[#4b5563] cursor-pointer py-0 px-1.75" type="button" aria-label="Xuống một bậc">↓</button>
+                      <button className="border border-line-strong bg-white rounded-[7px] min-w-6.5 h-6.5 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] text-[#4b5563] cursor-pointer py-0 px-1.75" type="button" aria-label="Ra ngoài một cấp">←</button>
+                      <button className="border border-line-strong bg-white rounded-[7px] min-w-6.5 h-6.5 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] text-[#4b5563] cursor-pointer py-0 px-1.75" type="button" aria-label="Vào trong một cấp">→</button>
+                      <button className="border border-line-strong bg-white rounded-[7px] min-w-6.5 h-6.5 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] text-[#4b5563] cursor-pointer py-0 px-1.75" type="button">+ Ngăn con</button>
+                      <button className="border border-line-strong bg-white rounded-[7px] min-w-6.5 h-6.5 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] text-[#4b5563] cursor-pointer py-0 px-1.75" type="button">Nhân bản</button>
                     </span>
                   </div>
                 ))}

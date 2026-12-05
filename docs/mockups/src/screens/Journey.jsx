@@ -106,7 +106,7 @@ function useJourney() {
 export default function Journey() {
   const { rail, s1, rows, s2, s3, over, overRows, s4, s5, urgentOver, remindedCount, s6, runNow, runDone, showNoti, notiCount, notiRows, runAt, runChip, runState, timeline, prev, step, next, panel, play, playLabel, reset, done0393, toggle0393 } = useJourney();
   return (
-    <div className="jy">
+    <div className="[font-family:'Be_Vietnam_Pro',ui-sans-serif,system-ui,sans-serif] text-fg pt-6.5 pb-10 px-8 flex flex-col gap-4">
       <header className="page-head m-0">
         <div>
           <p className="eyebrow">Tình huống xuyên suốt · Phòng Tổng hợp · 04/12/2026</p>
@@ -116,15 +116,15 @@ export default function Journey() {
           </p>
         </div>
       </header>
-      <nav className="jr" aria-label="Các chặng">
+      <nav className="flex items-stretch gap-0 bg-white border border-line rounded-2xl p-3" aria-label="Các chặng">
         {(rail || []).map((r, i_r) => (
           <Fragment key={i_r}>
             {" "}
             {r.isNode ? (
               <button className={r.cls} type="button" onClick={r.pick} aria-current={r.cur}>
                 <span className="jn-k">Chặng {r.n} · {r.k}</span>
-                <span className="jn-t">{r.t}</span>
-                <span className="jn-m">{r.m}</span>
+                <span className="text-[13.5px] font-semibold text-strong leading-[1.3]">{r.t}</span>
+                <span className="text-[11.5px] text-muted">{r.m}</span>
               </button>
             ) : null}
             {r.isArrow ? (
@@ -136,7 +136,7 @@ export default function Journey() {
       <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-4 items-start">
         <section className="flex flex-col gap-3">
           {s1 ? (
-            <div className="mini">
+            <div className="border border-line-strong rounded-[14px] bg-white overflow-hidden">
               <div className="mini-h">
                 <span>Bảng dữ liệu › Hành chính ›</span>
                 <b>Yêu cầu sửa chữa</b>
@@ -158,7 +158,7 @@ export default function Journey() {
                   <div><b>{x.ma}</b></div>
                   <div>{x.nd}</div>
                   <div>{x.md}</div>
-                  <div><span className="st" style={{ background: `${x.bg}`, color: `${x.fg}` }}>{x.tt}</span></div>
+                  <div><span className="inline-block py-px px-2 rounded-full text-[11.5px] font-medium" style={{ background: `${x.bg}`, color: `${x.fg}` }}>{x.tt}</span></div>
                   <div>{x.han}</div>
                   <div>{x.pt}</div>
                   <div>{x.nhac}</div>
@@ -169,22 +169,22 @@ export default function Journey() {
           {s2 ? (
             <>
               <div className="grid grid-cols-[1fr_1fr] gap-3">
-                <div className="mini">
+                <div className="border border-line-strong rounded-[14px] bg-white overflow-hidden">
                   <div className="mini-h"><span>Thêm trường ›</span><b>Số ngày quá hạn</b><span className="chip chip-info text-[11px]">Công thức · số</span></div>
-                  <div className="mini-b">
-                    <div className="fx mono">if(field('Trạng thái') = 'Hoàn thành', 0,<br />  max(0, date_diff('dd', field('Hạn'), today())))</div>
+                  <div className="p-3.5">
+                    <div className="mono font-mono border border-line-strong rounded-[10px] py-2 px-2.5 text-[12.5px] leading-[1.9] bg-white">if(field('Trạng thái') = 'Hoàn thành', 0,<br />  max(0, date_diff('dd', field('Hạn'), today())))</div>
                     <p className="small mt-2 mb-0 mx-0 text-[#0f6b4e]">✓ Hợp lệ · kết quả: số · phụ thuộc: Trạng thái, Hạn</p>
                   </div>
                 </div>
-                <div className="mini">
+                <div className="border border-line-strong rounded-[14px] bg-white overflow-hidden">
                   <div className="mini-h"><span>Thêm trường ›</span><b>Tình trạng</b><span className="chip chip-info text-[11px]">Công thức · văn bản</span></div>
-                  <div className="mini-b">
-                    <div className="fx mono">{"if(field('Số ngày quá hạn') > 0,"}<br />  'Quá hạn', 'Trong hạn')</div>
+                  <div className="p-3.5">
+                    <div className="mono font-mono border border-line-strong rounded-[10px] py-2 px-2.5 text-[12.5px] leading-[1.9] bg-white">{"if(field('Số ngày quá hạn') > 0,"}<br />  'Quá hạn', 'Trong hạn')</div>
                     <p className="small mt-2 mb-0 mx-0 text-[#0f6b4e]">✓ Hợp lệ · kết quả: văn bản · phụ thuộc: Số ngày quá hạn</p>
                   </div>
                 </div>
               </div>
-              <div className="mini">
+              <div className="border border-line-strong rounded-[14px] bg-white overflow-hidden">
                 <div className="mini-h">
                   <span>Bảng dữ liệu › Hành chính ›</span>
                   <b>Yêu cầu sửa chữa</b>
@@ -203,7 +203,7 @@ export default function Journey() {
                   <div key={i_x} className="jg [--cols:90px_minmax(0,1fr)_120px_80px_130px_110px]">
                     <div><b>{x.ma}</b></div>
                     <div>{x.nd}</div>
-                    <div><span className="st" style={{ background: `${x.bg}`, color: `${x.fg}` }}>{x.tt}</span></div>
+                    <div><span className="inline-block py-px px-2 rounded-full text-[11.5px] font-medium" style={{ background: `${x.bg}`, color: `${x.fg}` }}>{x.tt}</span></div>
                     <div>{x.han}</div>
                     <div className="fxcol">{x.late}</div>
                     <div className="fxcol"><span className={x.tinhCls}>{x.tinh}</span></div>
@@ -213,7 +213,7 @@ export default function Journey() {
             </>
           ) : null}
           {s3 ? (
-            <div className="mini">
+            <div className="border border-line-strong rounded-[14px] bg-white overflow-hidden">
               <div className="mini-h">
                 <span>Dịch vụ dùng chung ›</span>
                 <b>Phiếu quá hạn</b>
@@ -221,15 +221,15 @@ export default function Journey() {
                 <span className="grow" />
                 <span>Kết nối: Nội bộ</span>
               </div>
-              <div className="mini-b flex flex-col gap-2">
+              <div className="flex flex-col gap-2 p-3.5">
                 <div className="frow"><span>Bảng</span><span>Yêu cầu sửa chữa</span></div>
                 <div className="frow">
                   <span>Điều kiện</span>
-                  <span className="fx py-0.5 px-2.5"><span className="pill link">Tình trạng</span> = 'Quá hạn'</span>
+                  <span className="py-0.5 px-2.5 border border-line-strong rounded-[10px] text-[12.5px] leading-[1.9] bg-white"><span className="pill link">Tình trạng</span> = 'Quá hạn'</span>
                 </div>
                 <div className="frow">
                   <span>Sắp xếp</span>
-                  <span className="fx py-0.5 px-2.5"><span className="pill link">Số ngày quá hạn</span> giảm dần, rồi <span className="pill">Mức độ</span></span>
+                  <span className="py-0.5 px-2.5 border border-line-strong rounded-[10px] text-[12.5px] leading-[1.9] bg-white"><span className="pill link">Số ngày quá hạn</span> giảm dần, rồi <span className="pill">Mức độ</span></span>
                 </div>
                 <div className="frow">
                   <span>Trả về các trường</span>
@@ -266,7 +266,7 @@ export default function Journey() {
             </div>
           ) : null}
           {s4 ? (
-            <div className="mini">
+            <div className="border border-line-strong rounded-[14px] bg-white overflow-hidden">
               <div className="mini-h">
                 <span>Tự động hóa ›</span>
                 <b>Nhắc phiếu quá hạn</b>
@@ -274,26 +274,26 @@ export default function Journey() {
                 <span className="grow" />
                 <span>Chạy với quyền: Phạm Thu Hà (người xuất bản)</span>
               </div>
-              <div className="mini-b flex flex-col items-center bg-[#fbfbfc] [background-image:radial-gradient(#dfe3ea_1.2px,transparent_1.2px)] [background-size:16px_16px]">
-                <div className="wn">
-                  <span className="wn-l">Bắt đầu khi</span>
+              <div className="flex flex-col items-center bg-[#fbfbfc] [background-image:radial-gradient(#dfe3ea_1.2px,transparent_1.2px)] [background-size:16px_16px] p-3.5">
+                <div className="flex flex-col items-center gap-0.75">
+                  <span className="text-[11px] text-muted">Bắt đầu khi</span>
                   <div className="wn-c"><b>Theo lịch</b><span className="small muted">08:00 thứ Hai đến thứ Sáu · hoặc khi được gọi từ trang</span></div>
                 </div>
-                <span className="wl" />
-                <div className="wn">
-                  <span className="wn-l">Sau đó</span>
+                <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
+                <div className="flex flex-col items-center gap-0.75">
+                  <span className="text-[11px] text-muted">Sau đó</span>
                   <div className="wn-c hl">
                     <b>Tìm dòng</b>
                     <span>Dịch vụ: <span className="pill link">Phiếu quá hạn</span> <small className="muted">dùng chung</small></span>
                   </div>
                 </div>
-                <span className="wl" />
-                <div className="wn">
-                  <span className="wn-l">Với mỗi mục</span>
+                <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
+                <div className="flex flex-col items-center gap-0.75">
+                  <span className="text-[11px] text-muted">Với mỗi mục</span>
                   <div className="wn-c">
                     <b>Gửi thông báo</b>
                     <span>Tới <span className="pill">Mục › Phụ trách</span></span>
-                    <span className="fx py-0.5 px-2">
+                    <span className="py-0.5 px-2 border border-line-strong rounded-[10px] text-[12.5px] leading-[1.9] bg-white">
                       {"Phiếu "}
                       <span className="pill">Mã</span>
                       {" đã quá hạn "}
@@ -302,14 +302,14 @@ export default function Journey() {
                     </span>
                   </div>
                 </div>
-                <span className="wl" />
-                <div className="wn">
-                  <span className="wn-l">Nếu Mức độ là Khẩn</span>
+                <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
+                <div className="flex flex-col items-center gap-0.75">
+                  <span className="text-[11px] text-muted">Nếu Mức độ là Khẩn</span>
                   <div className="wn-c"><b>Gửi email</b><span>Tới trưởng đơn vị của <span className="pill">Mục › Phụ trách</span></span></div>
                 </div>
-                <span className="wl" />
-                <div className="wn">
-                  <span className="wn-l">Sau vòng lặp</span>
+                <span className="w-0.5 h-3.5 bg-[#d9dee7]" />
+                <div className="flex flex-col items-center gap-0.75">
+                  <span className="text-[11px] text-muted">Sau vòng lặp</span>
                   <div className="wn-c"><b>Sửa dòng hàng loạt</b><span><span className="pill">Đã nhắc lúc</span> = now() cho các dòng tìm được</span></div>
                 </div>
               </div>
@@ -317,7 +317,7 @@ export default function Journey() {
           ) : null}
           {s5 ? (
             <div className="grid grid-cols-[minmax(0,1fr)_260px] gap-3 items-start">
-              <div className="mini">
+              <div className="border border-line-strong rounded-[14px] bg-white overflow-hidden">
                 <div className="mini-h">
                   <span>Trình dựng trang ›</span>
                   <b>Theo dõi sửa chữa</b>
@@ -325,8 +325,8 @@ export default function Journey() {
                   <span className="grow" />
                   <span>Nguồn dữ liệu: <span className="pill link">Phiếu quá hạn</span></span>
                 </div>
-                <div className="mini-b">
-                  <div className="pg">
+                <div className="p-3.5">
+                  <div className="bg-bg rounded-xl p-3.5 flex flex-col gap-2.5">
                     <h3 className="m-0">Theo dõi sửa chữa · Phòng Tổng hợp</h3>
                     <div className="grid grid-cols-[repeat(3,1fr)] gap-2">
                       <div className="kpi"><small>Phiếu quá hạn</small><b>{over}</b></div>
@@ -352,8 +352,8 @@ export default function Journey() {
                       ))}
                     </div>
                     <div>
-                      <span className="sel-el">
-                        <span className="etool">Nút · đang chọn</span>
+                      <span className="relative [outline:1.5px_solid_#1746a2] rounded-[10px] p-1 inline-block">
+                        <span className="absolute -top-6 -left-px bg-primary text-white rounded-[6px_6px_6px_0] py-0.5 px-2 text-[11px] whitespace-nowrap">Nút · đang chọn</span>
                         <span className="btn primary pointer-events-none">Nhắc ngay</span>
                       </span>
                     </div>
@@ -384,9 +384,9 @@ export default function Journey() {
           {s6 ? (
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 items-start">
               <div className="flex flex-col gap-2.5">
-                <div className="mini">
+                <div className="border border-line-strong rounded-[14px] bg-white overflow-hidden">
                   <div className="mini-h"><span>Trang ›</span><b>Theo dõi sửa chữa</b><span className="chip chip-ok text-[11px]">Đã xuất bản</span></div>
-                  <div className="mini-b flex flex-col gap-2.5">
+                  <div className="flex flex-col gap-2.5 p-3.5">
                     <div className="row-between">
                       <b className="text-[13.5px] text-strong">Phiếu quá hạn · {over}</b>
                       <button className="btn primary" type="button" onClick={runNow}>Nhắc ngay</button>

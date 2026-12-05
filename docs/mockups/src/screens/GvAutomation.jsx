@@ -380,7 +380,7 @@ export default function GvAutomation() {
             <div className="flex-1 min-w-0">
               <p className="eyebrow">Phòng Tổng hợp › Tự động hóa · Bộ Giao việc · {flowTotal} luồng</p>
               <h1>{flow.name}</h1>
-              <p className="sub"><span className="gx-code text-[11.5px] mr-1.5">{flow.pack}</span>{flow.sub}</p>
+              <p className="sub"><span className="text-[11.5px] mr-1.5 font-mono text-muted bg-[#f1f2f5] rounded-md py-0 px-1.25 flex-none">{flow.pack}</span>{flow.sub}</p>
             </div>
             <div className="segmented w-67.5" role="radiogroup" aria-label="Trạng thái luồng">
               {(states || []).map((s, i_s) => (
@@ -408,9 +408,9 @@ export default function GvAutomation() {
                 <Fragment key={i_g}>
                   {" "}
                   <button className="gx-pk" type="button" onClick={g.toggle} aria-expanded={g.open}>
-                    <span className="gx-car">{g.car}</span>
+                    <span className="w-3 text-[#9aa1ad] text-[10px] flex-none">{g.car}</span>
                     <b>{g.name}</b>
-                    <span className="gx-code">{g.code}</span>
+                    <span className="font-mono text-[10.5px] text-muted bg-[#f1f2f5] rounded-md py-0 px-1.25 flex-none">{g.code}</span>
                     <small>{g.count}</small>
                   </button>
                   {" "}
@@ -446,12 +446,12 @@ export default function GvAutomation() {
               ))}
               <p className="small muted mt-1.5 mb-0 mx-0.5">Đồng bộ nhân sự eOffice là luồng của lõi, do quản trị hệ thống quản lý.</p>
             </aside>
-            <div className="wf" aria-label="Sơ đồ luồng">
-              <div className="wf-top"><span className="grow" /> <span className="chip chip-plain text-[11px]">Chạy với quyền: Nguyễn Văn An</span></div>
+            <div className="relative border border-line rounded-2xl bg-[#fbfbfc] [background-image:radial-gradient(#dfe3ea_1.2px,transparent_1.2px)] [background-size:16px_16px] pt-13 pb-15 px-3.5 flex flex-col items-center min-h-215 overflow-hidden" aria-label="Sơ đồ luồng">
+              <div className="absolute left-3.5 right-3.5 top-3 flex gap-1.5 items-center flex-wrap z-[1]"><span className="grow" /> <span className="chip chip-plain text-[11px]">Chạy với quyền: Nguyễn Văn An</span></div>
               {isNhac ? (
                 <>
-                  <div className="wn">
-                    <span className="wn-lab">Bắt đầu khi</span>
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="text-[11.5px] text-muted font-medium text-center">Bắt đầu khi</span>
                     {" "}
                     <button className={nd.trig.cls} type="button" onClick={nd.trig.pick}>
                       <span className="wn-ic trig">
@@ -460,184 +460,184 @@ export default function GvAutomation() {
                         </svg>
                       </span>
                       <span className="flex-1 min-w-0">
-                        <span className="wn-t">Theo lịch</span>
-                        <span className="wn-s">Mỗi 30 phút (phút 00 và 30) · giờ Việt Nam</span>
+                        <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Theo lịch</span>
+                        <span className="text-[11.5px] text-muted leading-[1.3]">Mỗi 30 phút (phút 00 và 30) · giờ Việt Nam</span>
                       </span>
                     </button>
                   </div>
-                  <div className="we">
+                  <div className="flex flex-col items-center">
                     <span className="we-line" />
                     <button className={edge.e1} type="button" onClick={openMenu} aria-label="Thêm bước">+</button>
                     <span className="we-line" />
                   </div>
-                  <div className="wn">
-                    <span className="wn-lab">Chỉ tiếp tục khi</span>
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="text-[11.5px] text-muted font-medium text-center">Chỉ tiếp tục khi</span>
                     {" "}
                     <button className={nd.cond.cls} type="button" onClick={nd.cond.pick}>
-                      <span className="grip">⋮⋮</span>
+                      <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                       <span className="wn-ic flow">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M3 5h18l-7 8v6l-4-2v-4z" />
                         </svg>
                       </span>
                       <span className="flex-1 min-w-0">
-                        <span className="wn-t">Đúng giờ nhắc của đơn vị</span>
-                        <span className="wn-s">Cài đặt gói · Phòng Tổng hợp: 07:00</span>
+                        <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Đúng giờ nhắc của đơn vị</span>
+                        <span className="text-[11.5px] text-muted leading-[1.3]">Cài đặt gói · Phòng Tổng hợp: 07:00</span>
                       </span>
                     </button>
                   </div>
-                  <div className="we"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
-                  <div className="wn">
-                    <span className="wn-lab">Sau đó</span>
+                  <div className="flex flex-col items-center"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="text-[11.5px] text-muted font-medium text-center">Sau đó</span>
                     {" "}
                     <button className={nd.find.cls} type="button" onClick={nd.find.pick}>
-                      <span className="grip">⋮⋮</span>
+                      <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                       <span className="wn-ic">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
                         </svg>
                       </span>
                       <span className="flex-1 min-w-0">
-                        <span className="wn-t">Tìm dòng · <span className="pill link">Việc cần nhắc</span></span>
-                        <span className="wn-s">Dịch vụ dùng chung · 4 việc ở lần thử</span>
+                        <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Tìm dòng · <span className="pill link">Việc cần nhắc</span></span>
+                        <span className="text-[11.5px] text-muted leading-[1.3]">Dịch vụ dùng chung · 4 việc ở lần thử</span>
                       </span>
                     </button>
                   </div>
-                  <div className="we"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
+                  <div className="flex flex-col items-center"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
                   <div className="loop">
-                    <div className="wn">
-                      <span className="wn-lab">Với mỗi mục</span>
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="text-[11.5px] text-muted font-medium text-center">Với mỗi mục</span>
                       {" "}
                       <button className={nd.loop.cls} type="button" onClick={nd.loop.pick}>
-                        <span className="grip">⋮⋮</span>
+                        <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                         <span className="wn-ic flow">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" />
                           </svg>
                         </span>
                         <span className="flex-1 min-w-0">
-                          <span className="wn-t">Lặp qua từng việc</span>
-                          <span className="wn-s">GV-0138, GV-0136, GV-0141, GV-0139</span>
+                          <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Lặp qua từng việc</span>
+                          <span className="text-[11.5px] text-muted leading-[1.3]">GV-0138, GV-0136, GV-0141, GV-0139</span>
                         </span>
                       </button>
                     </div>
-                    <div className="we"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
-                    <div className="wn">
-                      <span className="wn-lab">Sau đó</span>
+                    <div className="flex flex-col items-center"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="text-[11.5px] text-muted font-medium text-center">Sau đó</span>
                       {" "}
                       <button className={nd.router.cls} type="button" onClick={nd.router.pick}>
-                        <span className="grip">⋮⋮</span>
+                        <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                         <span className="wn-ic flow">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4" />
                           </svg>
                         </span>
                         <span className="flex-1 min-w-0">
-                          <span className="wn-t">Rẽ theo Tình trạng thời hạn</span>
-                          <span className="wn-s">1 trong 2 nhánh</span>
+                          <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Rẽ theo Tình trạng thời hạn</span>
+                          <span className="text-[11.5px] text-muted leading-[1.3]">1 trong 2 nhánh</span>
                         </span>
                       </button>
                     </div>
                     <span className="we-line h-4" />
-                    <div className="br">
-                      <span className="br-bar" />
-                      <div className="br-col">
+                    <div className="relative flex gap-3.5 items-start">
+                      <span className="absolute top-0 left-[25%] right-[25%] h-0.5 bg-[#d9dee7]" />
+                      <div className="flex flex-col items-center">
                         <span className="we-line h-3.5" />
-                        <div className="wn">
-                          <span className="wn-lab text-[#a12a2a]">Nếu là Quá hạn</span>
+                        <div className="flex flex-col items-center gap-1">
+                          <span className="text-[#a12a2a] text-[11.5px] font-medium text-center">Nếu là Quá hạn</span>
                           {" "}
                           <button className={nd.zalo1.cls} type="button" onClick={nd.zalo1.pick}>
-                            <span className="grip">⋮⋮</span>
+                            <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                             <span className="wn-ic zalo">
                               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M4 5h16v11H8l-4 4z" />
                               </svg>
                             </span>
                             <span className="flex-1 min-w-0">
-                              <span className="wn-t">Gửi thông báo</span>
-                              <span className="wn-s">Ứng dụng + Zalo · “Quá hạn n ngày”</span>
+                              <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Gửi thông báo</span>
+                              <span className="text-[11.5px] text-muted leading-[1.3]">Ứng dụng + Zalo · “Quá hạn n ngày”</span>
                             </span>
                           </button>
                         </div>
                       </div>
-                      <div className="br-col">
+                      <div className="flex flex-col items-center">
                         <span className="we-line h-3.5" />
-                        <div className="wn">
-                          <span className="wn-lab text-[#8a5300]">Nếu không (Sắp hết thời lượng)</span>
+                        <div className="flex flex-col items-center gap-1">
+                          <span className="text-[#8a5300] text-[11.5px] font-medium text-center">Nếu không (Sắp hết thời lượng)</span>
                           {" "}
                           <button className={nd.zalo2.cls} type="button" onClick={nd.zalo2.pick}>
-                            <span className="grip">⋮⋮</span>
+                            <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                             <span className="wn-ic zalo">
                               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M4 5h16v11H8l-4 4z" />
                               </svg>
                             </span>
                             <span className="flex-1 min-w-0">
-                              <span className="wn-t">Gửi thông báo</span>
-                              <span className="wn-s">Ứng dụng + Zalo · “Còn n ngày”</span>
+                              <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Gửi thông báo</span>
+                              <span className="text-[11.5px] text-muted leading-[1.3]">Ứng dụng + Zalo · “Còn n ngày”</span>
                             </span>
                           </button>
                         </div>
                       </div>
                     </div>
                     <span className="we-line h-4" />
-                    <div className="wn">
-                      <span className="wn-lab">Sau đó</span>
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="text-[11.5px] text-muted font-medium text-center">Sau đó</span>
                       {" "}
                       <button className={nd.upd.cls} type="button" onClick={nd.upd.pick}>
-                        <span className="grip">⋮⋮</span>
+                        <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                         <span className="wn-ic">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4" />
                           </svg>
                         </span>
-                        <span className="flex-1 min-w-0"><span className="wn-t">Sửa dòng</span><span className="wn-s">Nhắc gần nhất = hôm nay</span></span>
+                        <span className="flex-1 min-w-0"><span className="font-semibold text-[13px] text-strong leading-[1.3] block">Sửa dòng</span><span className="text-[11.5px] text-muted leading-[1.3]">Nhắc gần nhất = hôm nay</span></span>
                       </button>
                     </div>
                   </div>
-                  <div className="we"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
-                  <div className="wn">
-                    <span className="wn-lab">Nếu đơn vị dùng gói Dự án</span>
+                  <div className="flex flex-col items-center"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="text-[11.5px] text-muted font-medium text-center">Nếu đơn vị dùng gói Dự án</span>
                     {" "}
                     <button className={nd.duan.cls} type="button" onClick={nd.duan.pick}>
-                      <span className="grip">⋮⋮</span>
+                      <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                       <span className="wn-ic">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
                         </svg>
                       </span>
                       <span className="flex-1 min-w-0">
-                        <span className="wn-t">Tìm dòng · <span className="pill link">Dự án cần nhắc</span></span>
-                        <span className="wn-s">Dịch vụ của gói Dự án · 1 việc chi tiết ở lần thử</span>
+                        <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Tìm dòng · <span className="pill link">Dự án cần nhắc</span></span>
+                        <span className="text-[11.5px] text-muted leading-[1.3]">Dịch vụ của gói Dự án · 1 việc chi tiết ở lần thử</span>
                       </span>
                     </button>
                   </div>
-                  <div className="we"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
-                  <div className="wn">
-                    <span className="wn-lab">Sau đó</span>
+                  <div className="flex flex-col items-center"><span className="we-line" /><span className="plus">+</span><span className="we-line" /></div>
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="text-[11.5px] text-muted font-medium text-center">Sau đó</span>
                     {" "}
                     <button className={nd.duanmsg.cls} type="button" onClick={nd.duanmsg.pick}>
-                      <span className="grip">⋮⋮</span>
+                      <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                       <span className="wn-ic zalo">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M4 5h16v11H8l-4 4z" />
                         </svg>
                       </span>
                       <span className="flex-1 min-w-0">
-                        <span className="wn-t">Gửi thông báo</span>
-                        <span className="wn-s">Chủ trì dự án · Ứng dụng + Zalo</span>
+                        <span className="font-semibold text-[13px] text-strong leading-[1.3] block">Gửi thông báo</span>
+                        <span className="text-[11.5px] text-muted leading-[1.3]">Chủ trì dự án · Ứng dụng + Zalo</span>
                       </span>
                     </button>
                   </div>
-                  <div className="we"><span className="we-line" /><span className="plus">+</span></div>
+                  <div className="flex flex-col items-center"><span className="we-line" /><span className="plus">+</span></div>
                 </>
               ) : null}
               {isSimple ? (
                 <>
                   {(simpleNodes || []).map((n, i_n) => (
                     <Fragment key={i_n}>
-                      <div className="wn">
-                        <span className="wn-lab">{n.lab}</span>
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-[11.5px] text-muted font-medium text-center">{n.lab}</span>
                         {" "}
                         <button className={n.cls} type="button" onClick={n.pick}>
                           <span className={n.icCls}>
@@ -645,10 +645,10 @@ export default function GvAutomation() {
                               <path d={n.d} />
                             </svg>
                           </span>
-                          <span className="flex-1 min-w-0"><span className="wn-t">{n.title}</span><span className="wn-s">{n.sub}</span></span>
+                          <span className="flex-1 min-w-0"><span className="font-semibold text-[13px] text-strong leading-[1.3] block">{n.title}</span><span className="text-[11.5px] text-muted leading-[1.3]">{n.sub}</span></span>
                         </button>
                       </div>
-                      <div className="we"><span className="we-line" /><span className="plus">+</span><span className={n.tail} /></div>
+                      <div className="flex flex-col items-center"><span className="we-line" /><span className="plus">+</span><span className={n.tail} /></div>
                     </Fragment>
                   ))}
                 </>
@@ -685,13 +685,13 @@ export default function GvAutomation() {
                         <div key={i_x} className="af m-0">
                           <span className="af-label">{x.k}</span>
                           {x.isText ? (
-                            <div className="fx">{x.v}</div>
+                            <div className="border border-line-strong rounded-[10px] py-1.75 px-2.5 text-[12.5px] leading-[2] bg-white">{x.v}</div>
                           ) : null}
                           {x.isCode ? (
-                            <div className="fx mono text-[11.5px] leading-[1.6]">{x.v}</div>
+                            <div className="mono text-[11.5px] leading-[1.6] font-mono border border-line-strong rounded-[10px] py-1.75 px-2.5 bg-white">{x.v}</div>
                           ) : null}
                           {x.isPills ? (
-                            <div className="fx">
+                            <div className="border border-line-strong rounded-[10px] py-1.75 px-2.5 text-[12.5px] leading-[2] bg-white">
                               {(x.parts || []).map((p, i_p) => (
                                 <span key={i_p} className={p.cls}>{p.t}</span>
                               ))}

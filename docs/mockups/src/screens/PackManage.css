@@ -1,33 +1,21 @@
 /* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-PackManage, nằm trong lớp base sau styles.css. */
 @layer base {
   :where(.scr-PackManage) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
-  :where(.scr-PackManage) .ks { display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;align-items:start }
   :where(.scr-PackManage) .cats { list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px }
   :where(.scr-PackManage) .cat-link { width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;cursor:pointer;text-align:left }
   :where(.scr-PackManage) .cat-link:hover { background:#f5f6f8 }
   :where(.scr-PackManage) .cat-link.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
   :where(.scr-PackManage) .cat-link small { color:#9aa1ad;font-weight:500 }
-  :where(.scr-PackManage) .tsec { display:flex;flex-direction:column;gap:10px;margin-bottom:22px }
-  :where(.scr-PackManage) .tsec-h { font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;font-weight:600 }
-  :where(.scr-PackManage) .tgrid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px }
   :where(.scr-PackManage) .tcard { display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #e3e6eb;border-radius:14px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:118px }
   :where(.scr-PackManage) .tcard:hover { border-color:#b9c6e4;box-shadow:0 4px 16px rgb(16 24 40 / .06) }
-  :where(.scr-PackManage) .tcard-t { display:flex;gap:10px;align-items:center }
   :where(.scr-PackManage) .tic { width:34px;height:34px;border-radius:10px;background:#e8edf8;color:#1746a2;display:inline-flex;align-items:center;justify-content:center;flex:none }
   :where(.scr-PackManage) .tic.lg { width:48px;height:48px;border-radius:14px }
-  :where(.scr-PackManage) .tcard-n { font-weight:600;font-size:14px;color:#141820;line-height:1.3 }
-  :where(.scr-PackManage) .tcard-d { font-size:12.5px;color:#4b5563;line-height:1.45 }
-  :where(.scr-PackManage) .td { position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid #eceef2;border-radius:16px;background:#fff;overflow:hidden;min-height:760px }
-  :where(.scr-PackManage) .td-side { border-right:1px solid #eceef2;padding:16px;display:flex;flex-direction:column;gap:14px;background:#fbfbfc }
-  :where(.scr-PackManage) .td-main { padding:16px 20px;display:flex;flex-direction:column;gap:14px;min-width:0 }
   :where(.scr-PackManage) .tree { list-style:none;margin:0;padding:0;font-size:13px;line-height:1.5 }
   :where(.scr-PackManage) .tree li { padding:3px 0 }
   :where(.scr-PackManage) .tree .tk { font-weight:600;color:#141820;display:flex;gap:6px;align-items:center }
   :where(.scr-PackManage) .tree .tv { padding-left:22px;color:#4b5563 }
-  :where(.scr-PackManage) .ug { border:1px solid #eceef2;border-radius:12px }
   :where(.scr-PackManage) .ug-row { display:grid;grid-template-columns:minmax(0,1fr) 90px 230px;gap:12px;align-items:center;padding:9px 14px;border-top:1px solid #eceef2;font-size:13.5px }
   :where(.scr-PackManage) .ug-row:first-child { border-top:0 }
-  :where(.scr-PackManage) .ug-head { font-size:12px;color:#6b7280;font-weight:600;background:#fbfbfc;border-radius:12px 12px 0 0 }
   :where(.scr-PackManage) .role { position:relative }
   :where(.scr-PackManage) .role-btn { width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;height:34px;padding:0 10px;border:1px solid #e3e6eb;border-radius:10px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:#141820 }
   :where(.scr-PackManage) .role-btn.inh { color:#6b7280;border-style:dashed }
@@ -35,7 +23,6 @@
   :where(.scr-PackManage) .role-src.err { color:#c10007 }
   :where(.scr-PackManage) .role-src.warn { color:#b45309 }
   :where(.scr-PackManage) .role-btn.err { border-color:#fb2c36;background:#fef2f2 }
-  :where(.scr-PackManage) .pm-back { position:absolute;inset:0;z-index:20;background:rgb(15 23 42 / .28);display:flex;justify-content:center;align-items:flex-start;padding:110px 20px }
   :where(.scr-PackManage) .pm-dl { list-style:none;margin:2px 0 0;padding:0;border:1px solid #eceef2;border-radius:10px }
   :where(.scr-PackManage) .pm-dl li { display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #eceef2;font-size:13.5px }
   :where(.scr-PackManage) .pm-dl li:first-child { border-top:0 }
@@ -46,11 +33,9 @@
   :where(.scr-PackManage) .rv.on { background:#f2f5fc }
   :where(.scr-PackManage) .rv.h { font-size:12px;color:#6b7280;font-weight:600;cursor:default;background:#fbfbfc;border-top:0;border-radius:12px 12px 0 0 }
   :where(.scr-PackManage) .pv { border:1px solid #e3e6eb;border-radius:14px;background:#f5f6f8;padding:14px;display:flex;flex-direction:column;gap:10px }
-  :where(.scr-PackManage) .pv-nav { display:flex;gap:14px;font-size:12.5px;align-items:center }
   :where(.scr-PackManage) .pv-grid { display:grid;gap:0;border:1px solid #eceef2;border-radius:10px;background:#fff;font-size:12.5px;overflow:hidden }
   :where(.scr-PackManage) .pv-grid > div { display:grid;grid-template-columns:var(--c);gap:10px;padding:7px 10px;border-top:1px solid #f0f1f4 }
   :where(.scr-PackManage) .pv-grid > div:first-child { border-top:0;color:#6b7280;font-weight:600;background:#fbfbfc }
-  :where(.scr-PackManage) .pills { display:inline-grid;grid-auto-flow:column;grid-auto-columns:max-content }
   :where(.scr-PackManage) .pm-pick { display:flex;flex-direction:column;gap:10px;margin:2px 0 12px }
   :where(.scr-PackManage) .pm-pick > div { display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center }
   :where(.scr-PackManage) .pm-scroll { max-height:282px;overflow:auto }

@@ -238,7 +238,7 @@ export default function ApiSource() {
                 </div>
                 <div className="af m-0">
                   <span className="af-label">Kết nối</span>
-                  <div className="ddwrap">
+                  <div className="relative">
                     <div className="sel">
                       <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-expanded={integOpen} onClick={toggleInteg} aria-label="Chọn kết nối">
                         <span className="sel-val">{integLabel}</span>
@@ -271,7 +271,7 @@ export default function ApiSource() {
                   ) : null}
                 </div>
                 {integNewOpen ? (
-                  <div className="subc">
+                  <div className="border border-[#dbe3f5] rounded-xl bg-[#f8faff] p-3 flex flex-col gap-2.5">
                     <div className="row-between">
                       <b className="text-[13.5px] text-strong">Kết nối mới</b>
                       <button className="link min-h-6 text-[13px]" type="button" onClick={cancelNew}>Hủy</button>
@@ -328,7 +328,7 @@ export default function ApiSource() {
                 ) : null}
               </div>
               <div className="sec">
-                <div className="sec-t">Yêu cầu</div>
+                <div className="text-[13px] font-semibold text-strong flex gap-2 items-center">Yêu cầu</div>
                 <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-2 items-center">
                   <div className="sel">
                     <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label="Phương thức">
@@ -338,7 +338,7 @@ export default function ApiSource() {
                       </svg>
                     </button>
                   </div>
-                  <div className="fx mono"><span className="pill">{integCode}</span>/api/v1/events</div>
+                  <div className="mono border border-line-strong rounded-[10px] py-1.25 px-2.5 text-[13px] leading-[1.9] bg-white min-h-9.5 flex flex-wrap gap-1 items-center"><span className="inline-flex items-center py-px px-2 rounded-full bg-[#e8edf8] text-primary text-[12px] font-medium whitespace-nowrap">{integCode}</span>/api/v1/events</div>
                 </div>
                 <div>
                   <span className="af-label">Tham số <small className="muted">gửi kèm địa chỉ dạng ?from=…&to=…&room=…</small></span>
@@ -365,9 +365,9 @@ export default function ApiSource() {
                 <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-2.5">
                   <div>
                     <span className="af-label">Tiêu đề</span>
-                    <div className="kvl mt-1.5 grid-cols-[110px_minmax(0,1fr)]">
+                    <div className="mt-1.5 grid-cols-[110px_minmax(0,1fr)] grid gap-1.5 items-center">
                       <input className="input mono" defaultValue="Accept" aria-label="Tên tiêu đề" readOnly />
-                      <div className="fx mono">application/json</div>
+                      <div className="mono border border-line-strong rounded-[10px] py-1.25 px-2.5 text-[13px] leading-[1.9] bg-white min-h-9.5 flex flex-wrap gap-1 items-center">application/json</div>
                     </div>
                     <small className="muted">Giá trị tiêu đề bị bỏ khi xuất gói tính năng.</small>
                   </div>
@@ -378,7 +378,7 @@ export default function ApiSource() {
                 </div>
               </div>
               <div className="sec">
-                <div className="sec-t">Bản ghi trong phản hồi</div>
+                <div className="text-[13px] font-semibold text-strong flex gap-2 items-center">Bản ghi trong phản hồi</div>
                 <div className="pl-source">
                   {(recs || []).map((r, i_r) => (
                     <button key={i_r} className={`${r.cls} [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left`} type="button" onClick={r.pick}>
@@ -402,7 +402,7 @@ export default function ApiSource() {
                 ) : null}
               </div>
               <div className="sec">
-                <div className="sec-t">Cách lấy dữ liệu</div>
+                <div className="text-[13px] font-semibold text-strong flex gap-2 items-center">Cách lấy dữ liệu</div>
                 <div className="segmented" role="radiogroup" aria-label="Cách lấy dữ liệu">
                   {(modes || []).map((m, i_m) => (
                     <button key={i_m} className={m.cls} type="button" role="radio" aria-checked={m.on} onClick={m.pick}>{m.label}</button>
@@ -452,7 +452,7 @@ export default function ApiSource() {
                         <small className="muted">Bấm “Chọn” ở dòng có danh sách để lấy nó làm bản ghi.</small>
                         <button className="link min-h-6 text-[13px]" type="button" onClick={toggleExpand}>{expandLabel}</button>
                       </div>
-                      <div className="jbox">
+                      <div className="bg-bg rounded-[10px] py-2.5 px-3 max-h-110 overflow-auto">
                         {(lines || []).map((l, i_l) => (
                           <div key={i_l} className={l.cls}>
                             <span style={{ paddingLeft: `${l.pad}px` }}>{l.t}</span>
@@ -613,9 +613,9 @@ export default function ApiSource() {
             </div>
             <div className="grid grid-cols-4 gap-3">
               {(uses || []).map((u, i_u) => (
-                <div key={i_u} className="use">
-                  <div className="use-h">
-                    <span className="use-ic">
+                <div key={i_u} className="flex flex-col gap-1.5 p-3.5 border border-line rounded-[14px] bg-white">
+                  <div className="flex gap-2 items-center font-semibold text-[13.5px] text-strong">
+                    <span className="w-7 h-7 rounded-lg bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={u.d} />
                       </svg>

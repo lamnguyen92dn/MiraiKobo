@@ -246,7 +246,7 @@ export default function GvPack() {
             {" "}
             <button className="btn primary" type="button" onClick={goAssign}>Giao cho đơn vị</button>
           </header>
-          <div className="gp-stats">
+          <div className="grid grid-cols-5 gap-2.5">
             {(stats || []).map((s, i_s) => (
               <div key={i_s} className="gp-stat"><b className={s.cls}>{s.n}</b><small>{s.t}</small></div>
             ))}
@@ -258,13 +258,13 @@ export default function GvPack() {
           </div>
           {isInside ? (
             <>
-              <div className="gp-two items-stretch">
+              <div className="items-stretch grid grid-cols-[minmax(0,1fr)_330px] gap-3.5">
                 <div className="gp-box justify-center">
                   <div className="row-between">
                     <h3>Phụ thuộc giữa các gói</h3>
                     <div className="gp-legend"><span><i className="ln" />Cần gói</span><span><i className="ln o" />Mở rộng khi có</span></div>
                   </div>
-                  <svg className="gp-dia" viewBox="0 0 760 280" role="img" aria-label="Sơ đồ phụ thuộc của 10 gói">
+                  <svg className="w-full h-auto block" viewBox="0 0 760 280" role="img" aria-label="Sơ đồ phụ thuộc của 10 gói">
                     <defs>
                       <marker id="gp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                         <path d="M0 0 10 5 0 10z" fill="#1746a2" />
@@ -342,11 +342,11 @@ export default function GvPack() {
                   <a className="btn sm self-start" href="#/PackManage">Mở Quản lý gói</a>
                 </div>
               </div>
-              <div className="gp-mods">
+              <div className="grid grid-cols-5 gap-2.5">
                 {(mods || []).map((m, i_m) => (
                   <div key={i_m} className={m.cls}>
-                    <div className="gp-mod-h">
-                      <span className="gp-ic">
+                    <div className="flex gap-2 items-center">
+                      <span className="w-7 h-7 rounded-lg bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d={m.d} />
                         </svg>
@@ -354,9 +354,9 @@ export default function GvPack() {
                       <span className="grow" />
                       <span className={m.chip}>{m.state}</span>
                     </div>
-                    <div><a className="gp-mod-n" href={m.href}>{m.name}</a><small className="gp-mod-v">v{m.ver} · {m.use}</small></div>
-                    <div className="gp-mod-d">{m.desc}</div>
-                    <div className="gp-parts">
+                    <div><a className="gp-mod-n" href={m.href}>{m.name}</a><small className="block text-[11.5px] text-muted mt-px">v{m.ver} · {m.use}</small></div>
+                    <div className="text-[12.5px] text-[#4b5563] leading-[1.45]">{m.desc}</div>
+                    <div className="flex flex-wrap gap-1">
                       {(m.deps || []).map((d, i_d) => (
                         <span key={i_d} className={d.cls}>{d.t}</span>
                       ))}
@@ -383,7 +383,7 @@ export default function GvPack() {
                   <span><i className="bg-error-bg border-[#fb2c36]" />Thiếu gói cần có</span>
                 </div>
               </div>
-              <div className="gp-mx" role="grid" aria-label="Ma trận đơn vị và gói">
+              <div className="border border-line rounded-[14px] bg-white overflow-hidden" role="grid" aria-label="Ma trận đơn vị và gói">
                 <div className="gp-mr h">
                   <div>Đơn vị</div>
                   {(mxHead || []).map((h, i_h) => (
@@ -419,10 +419,10 @@ export default function GvPack() {
                   ) : null}
                 </div>
               </div>
-              <div className="gp-two">
+              <div className="grid grid-cols-[minmax(0,1fr)_330px] gap-3.5 items-start">
                 <div className="gp-box">
                   <h3>Vai trò nghiệp vụ ở Phòng Tổng hợp</h3>
-                  <div className="gp-tm">
+                  <div className="border border-line rounded-xl overflow-hidden">
                     <div className="gp-tmr h grid-cols-[minmax(0,1fr)_130px_minmax(0,1.4fr)]">
                       <span>Người</span>
                       <span>Vai trò của gói</span>
@@ -460,7 +460,7 @@ export default function GvPack() {
                       {" "}
                       <span className="gp-src">Nhắc hạn</span>
                       <br />
-                      <span>Trong ứng dụng và Zalo qua <span className="gv-mono text-[#4b5563]">zalo_gateway</span> · kế thừa Công ty Demo</span>
+                      <span>Trong ứng dụng và Zalo qua <span className="text-[#4b5563] font-mono">zalo_gateway</span> · kế thừa Công ty Demo</span>
                     </li>
                     <li>
                       <b>Hạn nộp báo cáo tuần</b>
@@ -477,15 +477,15 @@ export default function GvPack() {
           ) : null}
           {isMove ? (
             <>
-              <div className="gp-steps">
+              <div className="grid grid-cols-4 gap-2">
                 {(steps || []).map((s, i_s) => (
                   <button key={i_s} className={s.cls} type="button" onClick={s.pick}><i>{s.n}</i><span><b>{s.t}</b><small>{s.d}</small></span></button>
                 ))}
               </div>
-              <div className="gp-two">
+              <div className="grid grid-cols-[minmax(0,1fr)_330px] gap-3.5 items-start">
                 <div className="gp-box">
                   <div className="row-between"><h3>Ghép bảng nguồn với bảng của gói</h3><span className="small muted">Số dòng đọc lúc 04/12/2026 09:12</span></div>
-                  <div className="gp-tm">
+                  <div className="border border-line rounded-xl overflow-hidden">
                     <div className="gp-tmr h"><span>Bảng nguồn</span><span /><span>Bảng của gói</span><span className="n">Số dòng</span><span>Xử lý</span></div>
                     {(tmap || []).map((r, i_r) => (
                       <div key={i_r} className="gp-tmr">
@@ -500,7 +500,7 @@ export default function GvPack() {
                   <b className="text-[13px] text-strong">Ghép giá trị Trạng thái (nguồn → trường Chọn một)</b>
                   <div className="gp-vm">
                     {(vmap || []).map((v, i_v) => (
-                      <span key={i_v}><code>{v.a}</code><span className="gv-st" style={{ background: `${v.bg}`, color: `${v.fg}` }}>{v.b}</span></span>
+                      <span key={i_v}><code>{v.a}</code><span className="inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap" style={{ background: `${v.bg}`, color: `${v.fg}` }}>{v.b}</span></span>
                     ))}
                   </div>
                 </div>
@@ -509,7 +509,7 @@ export default function GvPack() {
                     <h3>Kết nối nguồn</h3>
                     <dl className="kv plain gp-kv text-[13px]">
                       <div><dt>Loại</dt><dd>PostgreSQL 16</dd></div>
-                      <div><dt>Máy chủ đã khai</dt><dd><span className="gv-mono text-[12.5px]">giaoviec_csdl</span></dd></div>
+                      <div><dt>Máy chủ đã khai</dt><dd><span className="text-[12.5px] font-mono">giaoviec_csdl</span></dd></div>
                       <div><dt>Đăng nhập</dt><dd>Đã lưu bí mật <span className="chip chip-plain">chỉ đọc</span></dd></div>
                     </dl>
                     <ul className="chk-list compact">

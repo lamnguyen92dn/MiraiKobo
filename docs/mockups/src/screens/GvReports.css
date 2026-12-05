@@ -4,17 +4,9 @@
   :where(.scr-GvReports) .nav-badge { margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#a12a2a;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center }
   :where(.scr-GvReports) .rp-rolebox { display:flex;flex-direction:column;gap:4px;align-items:flex-end }
   :where(.scr-GvReports) .rp-rolebox small { font-size:11.5px;color:#6b7280 }
-  :where(.scr-GvReports) .rp-col { display:flex;flex-direction:column;gap:12px;min-width:0 }
-  :where(.scr-GvReports) .rp-cat { display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start }
-  :where(.scr-GvReports) .rp-2 { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start }
-  :where(.scr-GvReports) .rp-side { display:flex;flex-direction:column;gap:12px;padding:16px 18px;min-width:0 }
-  :where(.scr-GvReports) .rp-bar { display:flex;gap:10px;align-items:center }
   :where(.scr-GvReports) .rp-chips { display:flex;gap:6px;align-items:center;flex-wrap:wrap }
   :where(.scr-GvReports) .rp-fb { display:inline-flex;gap:4px;align-items:center;height:28px;padding:0 10px;border:1px solid #e3e6eb;border-radius:999px;background:#fff;font:inherit;font-size:12.5px;color:#2b2f36;cursor:pointer;white-space:nowrap }
   :where(.scr-GvReports) .rp-fb.on { background:#e8edf8;border-color:#c9d3ea;color:#1746a2;font-weight:600 }
-  :where(.scr-GvReports) .rp-sec { display:flex;flex-direction:column;gap:8px }
-  :where(.scr-GvReports) .rp-sec-h { font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280 }
-  :where(.scr-GvReports) .rp-items { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px }
   :where(.scr-GvReports) .rp-it { display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:9px 11px;border:1.5px solid #eceef2;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0 }
   :where(.scr-GvReports) .rp-it:hover { border-color:#b9c6e4 }
   :where(.scr-GvReports) .rp-it.on { border:2px solid #1746a2;padding:8.5px 10.5px;background:#f7f9fd }
@@ -25,11 +17,8 @@
   :where(.scr-GvReports) .rp-kv>div { display:flex;flex-direction:column;gap:1px }
   :where(.scr-GvReports) .rp-kv dt { font-size:12px;color:#6b7280 }
   :where(.scr-GvReports) .rp-kv dd { margin:0;font-size:13px;line-height:1.5;color:#2b2f36 }
-  :where(.scr-GvReports) .rp-empty { padding:28px;text-align:center;color:#6b7280;font-size:13px }
-  :where(.scr-GvReports) .rp-filter { display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px }
   :where(.scr-GvReports) .rp-fl { display:flex;gap:6px;align-items:center;font-size:13px }
   :where(.scr-GvReports) .rp-fl>span:first-child { color:#6b7280 }
-  :where(.scr-GvReports) .rp-box { height:32px;border:1px solid #e3e6eb;border-radius:10px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;background:#fff;font-size:13px }
   :where(.scr-GvReports) .rp-stack { display:flex;height:14px;border-radius:999px;overflow:hidden;background:#eef0f3 }
   :where(.scr-GvReports) .rp-stack>span { display:block;height:100% }
   :where(.scr-GvReports) .rp-c1 { background:#0f6b4e }
@@ -46,9 +35,6 @@
   :where(.scr-GvReports) .rp-li .muted { text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px }
   :where(.scr-GvReports) .rp-mini { height:8px;border-radius:999px;background:#eef0f3;overflow:hidden }
   :where(.scr-GvReports) .rp-mini>span { display:block;height:100%;border-radius:999px;background:#1746a2 }
-  :where(.scr-GvReports) .rp-tc { border:1px solid #eceef2;border-radius:14px;background:#fff;overflow:hidden;min-width:0 }
-  :where(.scr-GvReports) .rp-th { display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid #eceef2;flex-wrap:wrap }
-  :where(.scr-GvReports) .rp-tt { font-size:14px;color:#141820;font-weight:600 }
   :where(.scr-GvReports) .rp-r { display:grid;align-items:center;font-size:13px;border-bottom:1px solid #f1f2f5;min-width:0 }
   :where(.scr-GvReports) .rp-r>span { padding:8px 10px;min-width:0;overflow:hidden }
   :where(.scr-GvReports) .rp-r.h { background:#f9fafb }
@@ -61,39 +47,21 @@
   :where(.scr-GvReports) .rp-r.f>span.muted { font-weight:400;color:#6b7280 }
   :where(.scr-GvReports) .rp-r .rp-n { text-align:right;font-variant-numeric:tabular-nums }
   :where(.scr-GvReports) .rp-r .rp-c { text-align:center;font-variant-numeric:tabular-nums }
-  :where(.scr-GvReports) .rp-gw { grid-template-columns:minmax(0,1.3fr) 76px 76px 104px 94px 76px 120px 64px minmax(0,1fr) }
-  :where(.scr-GvReports) .rp-gm { grid-template-columns:150px 54px 56px 74px 72px 60px 64px repeat(9,minmax(0,1fr)) }
-  :where(.scr-GvReports) .rp-gl { grid-template-columns:80px repeat(5,minmax(0,1fr)) }
-  :where(.scr-GvReports) .rp-ge { grid-template-columns:52px minmax(0,1.3fr) repeat(11,minmax(0,1fr)) }
-  :where(.scr-GvReports) .rp-gg { grid-template-columns:minmax(0,1fr) 70px 76px 72px 104px 70px 76px 72px 104px }
-  :where(.scr-GvReports) .rp-gg2 { grid-template-columns:minmax(0,1fr) 322px 322px }
-  :where(.scr-GvReports) .rp-ke { border-left:1px solid #eceef2 }
-  :where(.scr-GvReports) .rp-kpis { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px }
   :where(.scr-GvReports) .rp-kpi { border:1px solid #eceef2;border-radius:14px;background:#fff;padding:12px 16px;display:flex;flex-direction:column;gap:1px;min-width:0 }
   :where(.scr-GvReports) .rp-kpi b { font-size:22px;color:#141820;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3 }
   :where(.scr-GvReports) .rp-kpi small { color:#6b7280;font-size:12.5px }
   :where(.scr-GvReports) .rp-kpi.who { flex-direction:row;gap:12px;align-items:center }
   :where(.scr-GvReports) .rp-kpi.who b { font-size:15px }
-  :where(.scr-GvReports) .rp-av { width:42px;height:42px;border-radius:50%;background:#1746a2;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none }
-  :where(.scr-GvReports) .rp-lv { display:grid;grid-template-columns:40px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:12.5px }
   :where(.scr-GvReports) .rp-lv-bar { position:relative;height:14px;border-radius:6px;background:#eef0f3;overflow:hidden }
   :where(.scr-GvReports) .rp-lv-bar>span { position:absolute;left:0;top:0;bottom:0;border-radius:6px }
   :where(.scr-GvReports) .rp-lv-bar .g { background:#c9d6f0 }
   :where(.scr-GvReports) .rp-lv-bar .x { background:#1746a2 }
-  :where(.scr-GvReports) .rp-legend { display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6b7280;align-items:center }
   :where(.scr-GvReports) .rp-sw { display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px }
-  :where(.scr-GvReports) .rp-formula { font-size:17px;font-weight:700;color:#141820 }
-  :where(.scr-GvReports) .rp-3 { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px }
   :where(.scr-GvReports) .rp-part { border:1px solid #eceef2;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#4b5563;line-height:1.5 }
   :where(.scr-GvReports) .rp-part b { display:block;color:#141820;font-size:13.5px;margin-bottom:3px }
   :where(.scr-GvReports) .rp-rank { display:inline-flex;width:24px;height:24px;border-radius:999px;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:#eef0f3;color:#4b5563 }
   :where(.scr-GvReports) .rp-rank.top { background:#1746a2;color:#fff }
-  :where(.scr-GvReports) .rp-score { font-weight:700;color:#1746a2 }
-  :where(.scr-GvReports) .rp-notes { display:flex;flex-direction:column;gap:3px;font-size:12px;color:#6b7280;padding:10px 14px }
-  :where(.scr-GvReports) .rp-tog { width:20px;height:20px;border:0;background:none;cursor:pointer;color:#4b5563;padding:0;font-size:14px }
-  :where(.scr-GvReports) .rp-meta { display:block;font-size:11.5px;color:#9aa1ad }
   :where(.scr-GvReports) .rp-zero { color:#9aa1ad }
   :where(.scr-GvReports) .rp-bad { color:#a12a2a;font-weight:600 }
   :where(.scr-GvReports) .rp-roll { font-weight:600;color:#141820 }
-  :where(.scr-GvReports) .rp-dim { opacity:.5;cursor:not-allowed }
 }

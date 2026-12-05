@@ -257,7 +257,7 @@ export default function GvData() {
               Giao việc
             </button>
           </header>
-          <div className="gd-tables" role="tablist" aria-label="Các bảng của gói Giao việc">
+          <div className="flex gap-0.5 items-center border-b border-b-line-strong py-0 px-0.5 overflow-x-auto" role="tablist" aria-label="Các bảng của gói Giao việc">
             {(tables || []).map((t, i_t) => (
               <button key={i_t} className={t.cls} type="button" role="tab">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -268,8 +268,8 @@ export default function GvData() {
               </button>
             ))}
           </div>
-          <div className="gd-area">
-            <div className="gd-bar" role="toolbar" aria-label="Kiểu xem và công cụ">
+          <div className="border border-line rounded-[14px] bg-white overflow-hidden">
+            <div className="flex gap-0.5 items-center py-1.75 px-2.5 border-b border-b-line flex-wrap" role="toolbar" aria-label="Kiểu xem và công cụ">
               {(views || []).map((v, i_v) => (
                 <button key={i_v} className={v.cls} type="button" onClick={v.pick}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -279,7 +279,7 @@ export default function GvData() {
                 </button>
               ))}
               {" "}
-              <span className="gd-sep" />
+              <span className="w-px h-5 bg-line my-0 mx-1.5" />
               {" "}
               <button className="gd-tb act" type="button">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -309,7 +309,7 @@ export default function GvData() {
                 Ẩn 4 trường
               </button>
             </div>
-            <div className="gd-chips">
+            <div className="flex gap-1.5 items-center py-2 px-3 border-b border-b-line flex-wrap text-[12.5px]">
               {(chips || []).map((c, i_c) => (
                 <span key={i_c} className="gd-fchip">{c.t}<button type="button" aria-label="Gỡ bộ lọc" onClick={c.drop}>×</button></span>
               ))}
@@ -329,7 +329,7 @@ export default function GvData() {
               ) : null}
             </div>
             {isGrid ? (
-              <div className="gd-grid" role="grid" aria-label="Lưới công việc">
+              <div className="overflow-x-auto" role="grid" aria-label="Lưới công việc">
                 <div className="gd-row h">
                   <span className="n">#</span>
                   <span className="c1">Mã</span>
@@ -340,11 +340,11 @@ export default function GvData() {
                   <span>Trạng thái</span>
                   <span>Tiến độ</span>
                   {" "}
-                  <span className="fx" title="% thời gian còn lại (công thức)"><i className="gd-fxi">ƒ</i>Còn %</span>
+                  <span className="fx" title="% thời gian còn lại (công thức)"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i>Còn %</span>
                   {" "}
-                  <span className={fxHeadCls} onClick={toggleEd} title="Bấm để sửa công thức"><i className="gd-fxi">ƒ</i>Tình trạng thời hạn</span>
+                  <span className={fxHeadCls} onClick={toggleEd} title="Bấm để sửa công thức"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i>Tình trạng thời hạn</span>
                   {" "}
-                  <span className="fx"><i className="gd-fxi">ƒ</i>Trễ</span>
+                  <span className="fx"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i>Trễ</span>
                   {" "}
                   <span>Hồ sơ chờ</span>
                 </div>
@@ -356,7 +356,7 @@ export default function GvData() {
                     {" "}
                     <span className="t text-strong" title={r.name}>{r.name}</span>
                     {" "}
-                    <span><i className="gd-av not-italic">{r.av}</i>{r.owner}</span>
+                    <span><i className="not-italic w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.av}</i>{r.owner}</span>
                     {" "}
                     <span>{r.startT}</span>
                     {" "}
@@ -379,15 +379,15 @@ export default function GvData() {
                     {" "}
                     <span>
                       {r.hasPend ? (
-                        <span className="gd-tag" title="Hồ sơ đang chờ duyệt">{r.pendT}</span>
+                        <span className="inline-flex items-center py-px px-1.5 rounded-md text-[11.5px] bg-[#fdf1dc] text-[#8a5300] font-medium" title="Hồ sơ đang chờ duyệt">{r.pendT}</span>
                       ) : null}
                     </span>
                   </div>
                 ))}
-                <div className="gd-foot">
+                <div className="flex gap-2 items-center flex-wrap py-2 px-3 bg-[#f9fafb] text-[12.5px] text-muted min-w-279">
                   <b className="text-strong">{rowCount}</b>
                   <span>Tiến độ trung bình {avgProg}%</span>
-                  <span className="gd-sep" />
+                  <span className="w-px h-5 bg-line my-0 mx-1.5" />
                   {(sumDs || []).map((g, i_g) => (
                     <span key={i_g} className="gv-st" style={{ background: `${g.bg}`, color: `${g.fg}` }}>{g.t} · {g.n}</span>
                   ))}
@@ -395,17 +395,17 @@ export default function GvData() {
               </div>
             ) : null}
             {isMine ? (
-              <div className="gd-cards">
+              <div className="grid grid-cols-3 gap-3 p-3.5 bg-[#f9fafb]">
                 {(cards || []).map((c, i_c) => (
                   <div key={i_c} className="gd-card">
-                    <div className="gd-meta">
+                    <div className="flex gap-2 items-center text-[12.5px] text-[#4b5563] flex-wrap">
                       <b className="text-strong">{c.id}</b>
                       <span className="grow" />
                       <span className="gv-st" style={{ background: `${c.dsBg}`, color: `${c.dsFg}` }}>{c.ds}</span>
                     </div>
                     <h4>{c.name}</h4>
-                    <div className="gd-meta"><span>Hạn {c.dueT}</span><span>·</span><span>{c.left}</span></div>
-                    <div className="gd-meta">
+                    <div className="flex gap-2 items-center text-[12.5px] text-[#4b5563] flex-wrap"><span>Hạn {c.dueT}</span><span>·</span><span>{c.left}</span></div>
+                    <div className="flex gap-2 items-center text-[12.5px] text-[#4b5563] flex-wrap">
                       <span className="gd-bar2 h-1.75"><i style={{ width: `${c.prog}%` }} /></span>
                       <span>{c.prog}%</span>
                       <span className="gv-st" style={{ background: `${c.stBg}`, color: `${c.stFg}` }}>{c.st}</span>
@@ -413,7 +413,7 @@ export default function GvData() {
                     {c.hasNote ? (
                       <div className={c.noteCls}>{c.note}</div>
                     ) : null}
-                    <div className="gd-acts">
+                    <div className="flex gap-1.5 flex-wrap mt-0.5">
                       {(c.acts || []).map((a, i_a) => (
                         <button key={i_a} className={a.cls} type="button">{a.t}</button>
                       ))}
@@ -423,9 +423,9 @@ export default function GvData() {
               </div>
             ) : null}
             {isKanban ? (
-              <div className="gd-kb">
+              <div className="grid grid-cols-6 gap-2 p-3 bg-[#f9fafb] min-h-95 items-start">
                 {(cols || []).map((k, i_k) => (
-                  <div key={i_k} className="gd-col">
+                  <div key={i_k} className="bg-[#f1f3f6] rounded-xl p-2 flex flex-col gap-1.5 min-h-30">
                     <div className="gd-colh"><span className="gv-st" style={{ background: `${k.bg}`, color: `${k.fg}` }}>{k.name}</span><small>{k.n}</small></div>
                     {(k.cards || []).map((c, i_c) => (
                       <div key={i_c} className="gd-kc" title="Trạng thái do quy trình quản lý, không kéo được">
@@ -433,7 +433,7 @@ export default function GvData() {
                         {" "}
                         <b>{c.name}</b>
                         {" "}
-                        <span className="flex gap-1.25 items-center"><i className="gd-av not-italic">{c.av}</i>{c.owner}</span>
+                        <span className="flex gap-1.25 items-center"><i className="not-italic w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{c.av}</i>{c.owner}</span>
                         {" "}
                         <span className="gv-st" style={{ background: `${c.dsBg}`, color: `${c.dsFg}` }}>{c.ds}</span>
                       </div>
@@ -443,7 +443,7 @@ export default function GvData() {
               </div>
             ) : null}
             {isTimeline ? (
-              <div className="gd-tl">
+              <div className="pt-2.5 pb-6 px-3 grid grid-cols-[250px_minmax(0,1fr)] gap-0">
                 <div className="gd-tlh border-r border-r-line"><span className="border-l-0 pl-0">Công việc</span></div>
                 <div className="gd-tlh">
                   {(months || []).map((m, i_m) => (
@@ -461,7 +461,7 @@ export default function GvData() {
                 <div className="relative">
                   <div className="gd-today" style={{ left: `${todayL}%` }}><span>Hôm nay 04/12</span></div>
                   {(tlRows || []).map((r, i_r) => (
-                    <div key={i_r} className="gd-tlr">
+                    <div key={i_r} className="relative h-9.5 border-b border-b-[#f1f2f5]">
                       {(r.segs || []).map((g, i_g) => (
                         <div key={i_g} className={g.cls} title={g.tip} style={{ left: `${g.l}%`, width: `${g.w}%` }}>{g.t}</div>
                       ))}
@@ -471,12 +471,12 @@ export default function GvData() {
               </div>
             ) : null}
           </div>
-          <div className="gd-low">
-            <div className="gd-ed">
-              <div className="gd-edh">
-                <span className="gd-in min-w-55">Tình trạng thời hạn</span>
+          <div className="grid grid-cols-[minmax(0,1fr)_350px] gap-3.5 items-start">
+            <div className="border border-line-strong rounded-[14px] bg-white [box-shadow:0_10px_28px_rgb(16_24_40_/_.08)] flex flex-col">
+              <div className="flex gap-2.5 items-center py-3 px-3.5 border-b border-b-line flex-wrap">
+                <span className="min-w-55 h-8.5 border border-line-strong rounded-[9px] py-0 px-2.5 inline-flex items-center gap-1.5 text-[13.5px] bg-white text-strong">Tình trạng thời hạn</span>
                 {" "}
-                <span className="gd-in"><i className="gd-fxi">ƒ</i>Công thức</span>
+                <span className="h-8.5 border border-line-strong rounded-[9px] py-0 px-2.5 inline-flex items-center gap-1.5 text-[13.5px] bg-white text-strong"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i>Công thức</span>
                 {" "}
                 <span className="grow" />
                 {" "}
@@ -484,7 +484,7 @@ export default function GvData() {
                 <button className="btn sm primary" type="button">Lưu</button>
               </div>
               <div className="py-3 px-3.5 flex flex-col gap-3">
-                <pre className="gd-code" aria-label="Công thức">
+                <pre className="m-0 py-2.5 px-0 bg-[#fbfbfc] border border-line-strong rounded-[10px] font-mono text-[12.5px] leading-[1.75] overflow-x-auto" aria-label="Công thức">
                   {(fLines || []).map((l, i_l) => (
                     <span key={i_l} className={l.cls}>
                       <i>{l.n}</i>
@@ -502,24 +502,24 @@ export default function GvData() {
                     ))}
                   </span>
                 </div>
-                <p className="gd-auxh">Trường công thức được dùng</p>
+                <p className="text-[12px] font-semibold text-muted m-0">Trường công thức được dùng</p>
                 <div className="gd-aux">
-                  <span className="muted"><i className="gd-fxi">ƒ</i> % thời gian còn lại</span>
+                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i> % thời gian còn lại</span>
                   <code>
                     {"if(date_diff('dd', field('Bắt đầu'), field('Hạn')) <= 0, 0, least(100, greatest(0, round(date_diff('dd', today(), field('Hạn')) * 100 / date_diff('dd', field('Bắt đầu'), field('Hạn')), 2))))"}
                   </code>
                   {" "}
-                  <span className="muted"><i className="gd-fxi">ƒ</i> Ngưỡng cảnh báo</span>
+                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i> Ngưỡng cảnh báo</span>
                   <code>unit_setting('Ngưỡng cảnh báo')</code>
                   {" "}
-                  <span className="muted"><i className="gd-fxi">ƒ</i> Số ngày trễ</span>
+                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i> Số ngày trễ</span>
                   <code>
                     if(field('Trạng thái') = 'Đã hủy', 0, greatest(0, date_diff('dd', field('Hạn'), if(field('Trạng thái') = 'Hoàn thành', todate(field('Hoàn thành lúc')), today()))))
                   </code>
                 </div>
               </div>
             </div>
-            <div className="gd-side">
+            <div className="flex flex-col gap-3">
               <div className="gd-box">
                 <h3>Ngưỡng cảnh báo · Phòng Tổng hợp</h3>
                 <span className="small muted">Cài đặt gói theo đơn vị, đang kế thừa 25% của Công ty Demo. Xem trước các dòng đổi tình trạng trước khi lưu.</span>
@@ -552,7 +552,7 @@ export default function GvData() {
             </div>
           </div>
           <b className="text-[14.5px] text-strong">Bảng liên kết với Công việc</b>
-          <div className="gd-links">
+          <div className="grid grid-cols-4 gap-2.5">
             {(links || []).map((l, i_l) => (
               <div key={i_l} className="gd-lk"><b>{l.t}</b><span className="rel">{l.rel}</span><span>{l.d}</span><span className="to">{l.to}</span></div>
             ))}

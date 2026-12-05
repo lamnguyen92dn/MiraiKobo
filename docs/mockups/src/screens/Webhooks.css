@@ -1,17 +1,11 @@
 /* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Webhooks, nằm trong lớp base sau styles.css. */
 @layer base {
-  :where(.scr-Webhooks) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
   :where(.scr-Webhooks) .wh-bar { display:flex;gap:4px;align-items:center;padding:6px;border:1px solid #eceef2;border-radius:14px;background:#fff;flex-wrap:wrap }
   :where(.scr-Webhooks) .wh-bar .wh-tb { display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13px;color:#4b5563 }
   :where(.scr-Webhooks) .wh-bar .wh-tb.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
   :where(.scr-Webhooks) .wh-item { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;padding:12px 14px;border:1px solid #e3e6eb;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer }
   :where(.scr-Webhooks) .wh-item:hover { border-color:#b9c6e4 }
   :where(.scr-Webhooks) .wh-item.on { border:2px solid #1746a2;padding:11px 13px }
-  :where(.scr-Webhooks) .wh-name { font-weight:600;font-size:14px;color:#141820 }
-  :where(.scr-Webhooks) .wh-target { font-size:12.5px;color:#6b7280 }
-  :where(.scr-Webhooks) .wh-right { display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;color:#6b7280 }
-  :where(.scr-Webhooks) .wh-grid { display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 14px }
-  :where(.scr-Webhooks) .wh-full { grid-column:1 / -1 }
   :where(.scr-Webhooks) .wh-box { display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid #e3e6eb;border-radius:10px;background:#fff;font-size:13.5px }
   :where(.scr-Webhooks) .wh-box small { color:#6b7280 }
   :where(.scr-Webhooks) .wh-radio { display:flex;gap:10px;align-items:center;width:100%;padding:8px 10px;border:1px solid #e3e6eb;border-radius:10px;background:#fff;font:inherit;font-size:13.5px;color:inherit;cursor:pointer;text-align:left }
@@ -23,13 +17,8 @@
   :where(.scr-Webhooks) .wh-ev:last-child { border-bottom:0 }
   :where(.scr-Webhooks) .wh-ev .wh-filter { font-size:12px;border:1px solid #e3e6eb;border-radius:8px;padding:4px 8px;color:#4b5563;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
   :where(.scr-Webhooks) .wh-ev .wh-filter.off { color:#b0b6c0;background:#f7f8fa }
-  :where(.scr-Webhooks) .wh-hdr { display:grid;grid-template-columns:200px minmax(0,1fr) 32px;gap:8px;align-items:center;margin-bottom:6px }
-  :where(.scr-Webhooks) .wh-call { border:1px solid #eceef2;border-radius:12px;background:#fff;overflow:hidden }
   :where(.scr-Webhooks) .wh-call-head { display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;padding:10px 12px;border:0;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer }
   :where(.scr-Webhooks) .wh-call-head:hover { background:#fafbfc }
-  :where(.scr-Webhooks) .wh-type { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#141820;font-weight:600 }
-  :where(.scr-Webhooks) .wh-call-body { display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px }
-  :where(.scr-Webhooks) .wh-lab { font-size:11px;letter-spacing:.06em;font-weight:700;color:#9aa1ad;text-transform:uppercase }
   :where(.scr-Webhooks) .wh-sec { border-top:1px solid #eceef2;padding-top:14px;display:flex;flex-direction:column;gap:10px }
   :where(.scr-Webhooks) .wh-sec h4 { margin:0 }
 }

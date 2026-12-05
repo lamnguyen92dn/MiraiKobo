@@ -278,7 +278,7 @@ export default function GvApprovals() {
             {" "}
             <span className="chip chip-plain">Người duyệt: Nguyễn Văn An · Trưởng phòng</span>
           </header>
-          <div className="ga-q" role="tablist" aria-label="Loại hồ sơ">
+          <div className="grid grid-cols-4 gap-2.5" role="tablist" aria-label="Loại hồ sơ">
             {(tabs || []).map((t, i_t) => (
               <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
                 <b>{t.label}<span className={t.cntCls}>{t.count}</span></b>
@@ -299,15 +299,15 @@ export default function GvApprovals() {
             <a href="#/GvTaskForm">Hồi tố 0</a>
           </p>
           <div className="grid grid-cols-[262px_minmax(0,1fr)_296px] gap-3.5 items-start">
-            <nav className="card ga-list" aria-label="Danh sách hồ sơ">
+            <nav className="card flex flex-col gap-0.5 p-2.5" aria-label="Danh sách hồ sơ">
               <div className="row-between py-0 px-1.5"><b className="text-[13.5px] text-strong">{tabLabel}</b><small className="muted">{pendingText}</small></div>
               {noPending ? (
-                <div className="ga-empty">{emptyText}</div>
+                <div className="border-[1.5px] border-dashed border-line-strong rounded-[10px] p-2.5 text-[12.5px] text-muted text-center mt-0.5 mb-1.5 mx-0">{emptyText}</div>
               ) : null}
               {(items || []).map((x, i_x) => (
                 <Fragment key={i_x}>
                   {x.hasSec ? (
-                    <div className="ga-sec">{x.sec}</div>
+                    <div className="text-[11.5px] font-semibold text-[#8a909b] pt-2 pb-0.75 px-1.5">{x.sec}</div>
                   ) : null}
                   <button className={x.cls} type="button" onClick={x.pick}>
                     <span className="row-between gap-1.5"><small className="mono">{x.id}</small><span className={x.chip}>{x.st}</span></span>
@@ -318,7 +318,7 @@ export default function GvApprovals() {
                 </Fragment>
               ))}
             </nav>
-            <section className="card ga-det" aria-label="Chi tiết hồ sơ">
+            <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Chi tiết hồ sơ">
               <div className="ga-dh">
                 <div className="min-w-0"><small className="mono muted">{cur.code}</small><h3>{cur.title}</h3></div>
                 <span className={cur.chip}>{cur.st}</span>
@@ -335,14 +335,14 @@ export default function GvApprovals() {
                 <>
                   <div className="ga-f">
                     <label>Nội dung thực hiện</label>
-                    <div className="ga-ro">Thiết kế phiếu khảo sát, gửi toàn công ty qua eOffice, tổng hợp kết quả và đề xuất cải tiến.</div>
+                    <div className="flex items-center min-h-9 py-1.75 px-3 rounded-xl bg-bg text-[13.5px] text-fg leading-[1.45]">Thiết kế phiếu khảo sát, gửi toàn công ty qua eOffice, tổng hợp kết quả và đề xuất cải tiến.</div>
                   </div>
-                  <div className="ga-g2">
+                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                     <div className="ga-f">
                       <span className="ga-fl">
                         {"Ưu tiên "}
                         {dx.prioEdited ? (
-                          <span className="ga-ed">đã sửa</span>
+                          <span className="text-[10.5px] font-semibold text-[#8a5300] bg-[#fdf1dc] rounded-[5px] py-0 px-1.5">đã sửa</span>
                         ) : null}
                       </span>
                       <div className="ga-seg" role="radiogroup" aria-label="Ưu tiên">
@@ -355,7 +355,7 @@ export default function GvApprovals() {
                       <span className="ga-fl">
                         {"Hạn (bắt đầu 08/12) "}
                         {dx.hanEdited ? (
-                          <span className="ga-ed">đã sửa</span>
+                          <span className="text-[10.5px] font-semibold text-[#8a5300] bg-[#fdf1dc] rounded-[5px] py-0 px-1.5">đã sửa</span>
                         ) : null}
                       </span>
                       <div className="ga-seg" role="radiogroup" aria-label="Hạn">
@@ -369,37 +369,37 @@ export default function GvApprovals() {
                     <span className="ga-fl">
                       {"Thành viên "}
                       {dx.memEdited ? (
-                        <span className="ga-ed">đã sửa</span>
+                        <span className="text-[10.5px] font-semibold text-[#8a5300] bg-[#fdf1dc] rounded-[5px] py-0 px-1.5">đã sửa</span>
                       ) : null}
                     </span>
-                    <div className="ga-mem">
+                    <div className="flex gap-1.5 flex-wrap items-center">
                       {(dx.members || []).map((pp, i_pp) => (
                         <span key={i_pp} className="ga-chipm"><b>{pp.name}</b><small>{pp.role}</small></span>
                       ))}
                       <button className="btn sm" type="button" onClick={dx.toggleHa}>{dx.haLabel}</button>
                     </div>
                   </div>
-                  <div className="ga-mx" aria-label="Ma trận tỷ lệ thành viên theo KNL">
+                  <div className="border border-line-strong rounded-xl overflow-hidden" aria-label="Ma trận tỷ lệ thành viên theo KNL">
                     <div className="ga-mr h"><span>Thành viên</span><span>KNL01 Tổng hợp – báo cáo · 60%</span><span>KNL04 Nhân sự – đào tạo · 40%</span></div>
                     {(dx.rows || []).map((r, i_r) => (
                       <div key={i_r} className="ga-mr"><span><b>{r.name}</b><small>{r.role}</small></span><span>{r.a}</span><span>{r.b}</span></div>
                     ))}
                     <div className="ga-mr f">
                       <span><b>Tổng mỗi cột</b></span>
-                      <span><span className="ga-tot">100% · đủ</span></span>
-                      <span><span className="ga-tot">100% · đủ</span></span>
+                      <span><span className="inline-flex items-center py-px px-2 rounded-full bg-[#e3f4ec] text-[#0f6b4e] text-[11.5px] font-semibold w-fit">100% · đủ</span></span>
+                      <span><span className="inline-flex items-center py-px px-2 rounded-full bg-[#e3f4ec] text-[#0f6b4e] text-[11.5px] font-semibold w-fit">100% · đủ</span></span>
                     </div>
                   </div>
                   <div className="ga-f">
                     <label>Tài liệu đính kèm</label>
-                    <div className="ga-files">
+                    <div className="flex flex-col gap-1.5">
                       <div className="ga-file"><span className="ga-ext w">DOC</span><span>mau-phieu-khao-sat.docx</span><small>46 KB</small></div>
                     </div>
                   </div>
                   <div className="ga-edits">
                     <b>{dx.editTitle}</b>
                     {(dx.edits || []).map((d, i_d) => (
-                      <div key={i_d}>{d.k}: <span className="ga-old-v">{d.a}</span> → <span className="ga-new-v">{d.b}</span></div>
+                      <div key={i_d}>{d.k}: <span className="bg-[#fde7e7] text-[#a12a2a] line-through rounded-sm py-0 px-1">{d.a}</span> → <span className="bg-[#e3f4ec] text-[#0f6b4e] rounded-sm py-0 px-1">{d.b}</span></div>
                     ))}
                   </div>
                 </>
@@ -415,13 +415,13 @@ export default function GvApprovals() {
                       <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
                     ))}
                   </div>
-                  <div className="ga-diff">
+                  <div className="border border-line-strong rounded-xl overflow-hidden">
                     <div className="ga-dr h"><span>Nội dung</span><span>{dc.colA}</span><span>{dc.colB}</span></div>
                     {(dc.rows || []).map((d, i_d) => (
                       <div key={i_d} className="ga-dr">
                         <span>{d.k}</span>
-                        <span className="was"><span className="ga-old-v">{d.a}</span></span>
-                        <span className="now"><span className="ga-new-v">{d.b}</span></span>
+                        <span className="was"><span className="bg-[#fde7e7] text-[#a12a2a] line-through rounded-sm py-0 px-1">{d.a}</span></span>
+                        <span className="now"><span className="bg-[#e3f4ec] text-[#0f6b4e] rounded-sm py-0 px-1">{d.b}</span></span>
                       </div>
                     ))}
                   </div>
@@ -434,7 +434,7 @@ export default function GvApprovals() {
                   <dl className="kv plain m-0">
                     <div><dt>Lý do mở lại</dt><dd>Quá hạn từ 30/11; cần thêm người phối hợp và hạn mới thay cho hồ sơ gia hạn GH-0029 đã trả lại.</dd></div>
                     <div><dt>Đã báo Chủ trì</dt><dd>02/12 08:15 · trong ứng dụng và Zalo, kèm đường dẫn biểu mẫu điền sẵn</dd></div>
-                    <div><dt>Tình trạng thời hạn</dt><dd><span className="gv-st bg-[#fde7e7] text-[#a12a2a]">Quá hạn 4 ngày</span></dd></div>
+                    <div><dt>Tình trạng thời hạn</dt><dd><span className="bg-[#fde7e7] text-[#a12a2a] inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">Quá hạn 4 ngày</span></dd></div>
                   </dl>
                   <div><button className="btn sm" type="button" onClick={remind}>{remindLabel}</button></div>
                 </>
@@ -443,16 +443,16 @@ export default function GvApprovals() {
                 <>
                   <div className="ga-f">
                     <label>Nội dung báo cáo hoàn thành</label>
-                    <div className="ga-ro">Đã tổng hợp nhu cầu đào tạo 2027 của 9 phòng: 214 lượt đăng ký, gom thành 17 khóa; đề xuất ngân sách 1,26 tỷ đồng.</div>
+                    <div className="flex items-center min-h-9 py-1.75 px-3 rounded-xl bg-bg text-[13.5px] text-fg leading-[1.45]">Đã tổng hợp nhu cầu đào tạo 2027 của 9 phòng: 214 lượt đăng ký, gom thành 17 khóa; đề xuất ngân sách 1,26 tỷ đồng.</div>
                   </div>
                   <div className="ga-f">
                     <label>Kết quả đạt được</label>
-                    <div className="ga-ro">Bảng tổng hợp theo phòng và theo KNL; tờ trình ngân sách đào tạo 2027 chờ Giám đốc ký.</div>
+                    <div className="flex items-center min-h-9 py-1.75 px-3 rounded-xl bg-bg text-[13.5px] text-fg leading-[1.45]">Bảng tổng hợp theo phòng và theo KNL; tờ trình ngân sách đào tạo 2027 chờ Giám đốc ký.</div>
                   </div>
-                  <div className="ga-g2">
+                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                     <div className="ga-rate">
                       <span className="ga-fl">Tự đánh giá <small className="muted">Đỗ Văn Long</small></span>
-                      <div className="ga-stars">
+                      <div className="flex gap-0.5 items-center">
                         {(ht.self || []).map((st, i_st) => (
                           <span key={i_st} className={st.cls}>★</span>
                         ))}
@@ -461,7 +461,7 @@ export default function GvApprovals() {
                     </div>
                     <div className={ht.rateCls}>
                       <span className="ga-fl">Đánh giá mức độ hoàn thành (1–5 sao) <span className="req-star">*</span></span>
-                      <div className="ga-stars" role="radiogroup" aria-label="Lãnh đạo chấm sao">
+                      <div className="flex gap-0.5 items-center" role="radiogroup" aria-label="Lãnh đạo chấm sao">
                         {(ht.stars || []).map((st, i_st) => (
                           <button key={i_st} className={st.cls} type="button" role="radio" aria-checked={st.on} aria-label={`${st.n} sao`} onClick={st.pick}>
                             ★
@@ -476,7 +476,7 @@ export default function GvApprovals() {
                   </div>
                   <div className="ga-f">
                     <label>File đính kèm (minh chứng)</label>
-                    <div className="ga-files">
+                    <div className="flex flex-col gap-1.5">
                       <div className="ga-file"><span className="ga-ext x">XLS</span><span>tong-hop-nhu-cau-dao-tao-2027.xlsx</span><small>186 KB</small></div>
                       <div className="ga-file"><span className="ga-ext p">PDF</span><span>bien-ban-hop-phong-02-12.pdf</span><small>412 KB</small></div>
                       <div className="ga-file"><span className="ga-ext w">DOC</span><span>to-trinh-ngan-sach-dao-tao.docx</span><small>64 KB</small></div>
@@ -492,13 +492,13 @@ export default function GvApprovals() {
               ) : null}
               {isGh ? (
                 <>
-                  <div className="ga-dates">
+                  <div className="grid grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] gap-2 items-center">
                     <div className="ga-dbox old">
                       <small>Ngày kết thúc hiện tại</small>
                       <b>03/12/2026</b>
-                      <span className="gv-st bg-[#fde7e7] text-[#a12a2a] w-fit">Quá hạn 1 ngày</span>
+                      <span className="bg-[#fde7e7] text-[#a12a2a] w-fit inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">Quá hạn 1 ngày</span>
                     </div>
-                    <div className="ga-arrow">→</div>
+                    <div className="text-center text-[#9aa1ad] text-[20px]">→</div>
                     <div className="ga-dbox new"><small>Ngày kết thúc đề xuất</small><b>10/12/2026</b><small>+7 ngày · bắt đầu 15/11</small></div>
                   </div>
                   <dl className="kv plain m-0">
@@ -586,7 +586,7 @@ export default function GvApprovals() {
                 {cannotAct ? (
                   <>
                     <div className="banner info"><span>{lockText}</span></div>
-                    <div className="ga-acts ga-off" aria-hidden="true">
+                    <div className="ga-acts opacity-45 pointer-events-none" aria-hidden="true">
                       <button className="btn primary" type="button" onClick={noop}>Duyệt</button>
                       <button className="btn danger-outline border border-[#f0c4c4]" type="button" onClick={noop}>{rejectLabel}</button>
                     </div>

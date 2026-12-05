@@ -175,8 +175,8 @@ export default function Workspace() {
             </button>
           </header>
           <div className="grid gap-4 items-start" style={{ gridTemplateColumns: `${cols}` }}>
-            <div className="dash">
-              <div className="ftw" aria-label="Bộ lọc của trang">
+            <div className="relative">
+              <div className="flex gap-3 items-center py-2.5 px-3.5 border border-line rounded-[14px] bg-white mb-3.5" aria-label="Bộ lọc của trang">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 5h16l-6 8v6l-4-2v-4z" />
                 </svg>
@@ -195,18 +195,18 @@ export default function Workspace() {
                   <small className="muted">Áp dụng cho {pfCount} tiện ích</small>
                 ) : null}
               </div>
-              <div className="dgrid">
+              <div className="grid grid-cols-6 gap-3.5 items-stretch">
                 {(widgets || []).map((w, i_w) => (
                   <div key={i_w} className={w.cls} onClick={w.pick} role="group" aria-label={w.title} style={{ gridColumn: `span ${w.span}` }}>
-                    <div className="wd-h">
+                    <div className="flex gap-2 items-start">
                       {w.showGrip ? (
-                        <span className="grip" aria-hidden="true">⋮⋮</span>
+                        <span className="text-[#9aa1ad] text-[13px] tracking-[-2px] cursor-grab flex-none" aria-hidden="true">⋮⋮</span>
                       ) : null}
-                      <div className="flex-1 min-w-0"><div className="wd-t">{w.title}</div><div className="wd-d">{w.desc}</div></div>
+                      <div className="flex-1 min-w-0"><div className="font-semibold text-[14px] text-strong leading-[1.3]">{w.title}</div><div className="text-[12px] text-muted leading-[1.35]">{w.desc}</div></div>
                       {w.hasChips ? (
                         <div className="flex flex-col items-end gap-1">
                           {w.filtered ? (
-                            <span className="fstat">Lọc: {rangeLabel}</span>
+                            <span className="inline-flex gap-1 items-center text-[11.5px] text-primary bg-[#f2f5fc] rounded-full py-px px-2 whitespace-nowrap">Lọc: {rangeLabel}</span>
                           ) : null}
                           {" "}
                           {w.hasTag ? (
@@ -263,9 +263,9 @@ export default function Workspace() {
                         </div>
                       </>
                     ) : null}
-                    <div className="wd-foot">{w.src}</div>
+                    <div className="mt-auto text-[11.5px] text-[#9aa1ad]">{w.src}</div>
                     {w.showGrip ? (
-                      <span className="rsz" aria-hidden="true" />
+                      <span className="absolute right-1.5 bottom-1.5 w-2.5 h-2.5 border-r-2 border-r-[#9aa1ad] border-b-2 border-b-[#9aa1ad] rounded-[0_0_3px_0]" aria-hidden="true" />
                     ) : null}
                   </div>
                 ))}
@@ -277,8 +277,8 @@ export default function Workspace() {
               </div>
               {add ? (
                 <>
-                  <div className="scrim" onClick={closeAdd} />
-                  <div className="wmodal" role="dialog" aria-label="Thêm tiện ích">
+                  <div className="absolute -inset-2 bg-[rgb(15_23_42_/_.18)] rounded-2xl z-[4]" onClick={closeAdd} />
+                  <div className="absolute top-10 left-1/2 [transform:translateX(-50%)] w-160 max-w-[calc(100%_-_24px)] bg-white border border-line-strong rounded-2xl [box-shadow:0_16px_40px_rgb(16_24_40_/_.18)] p-4 flex flex-col gap-2.5 z-[5]" role="dialog" aria-label="Thêm tiện ích">
                     <div className="row-between">
                       <b className="text-[15px] text-strong">Thêm tiện ích</b>
                       <button className="icon-btn w-7.5 h-7.5" type="button" aria-label="Đóng" onClick={closeAdd}>
@@ -296,10 +296,10 @@ export default function Workspace() {
                     {(catalog || []).map((g, i_g) => (
                       <Fragment key={i_g}>
                         <div className="nav-label pt-1 pb-0 px-0">{g.label}</div>
-                        <div className="wcards">
+                        <div className="grid grid-cols-3 gap-2">
                           {(g.items || []).map((x, i_x) => (
                             <button key={i_x} className="wcard" type="button" onClick={closeAdd}>
-                              <span className="wic">
+                              <span className="w-7.5 h-7.5 rounded-[9px] bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d={x.d} />
                                 </svg>
@@ -358,7 +358,7 @@ export default function Workspace() {
                     <div className="flex flex-col gap-1.5">
                       <h4 className="m-0">Bộ lọc của tiện ích</h4>
                       {(s.filters || []).map((c, i_c) => (
-                        <div key={i_c} className="cond"><span className="chip chip-plain text-[11px]">Và</span>{c}</div>
+                        <div key={i_c} className="flex gap-1.5 items-center text-[12.5px] py-1.5 px-2 border border-line rounded-[10px] bg-[#fbfbfc]"><span className="chip chip-plain text-[11px]">Và</span>{c}</div>
                       ))}
                       {s.canEdit ? (
                         <button className="link self-start text-[13px]" type="button">+ Thêm điều kiện</button>

@@ -275,7 +275,7 @@ export default function GvWorkflow() {
             </div>
             <button className="btn primary" type="button">Lưu quy trình</button>
           </header>
-          <div className="gw-design">
+          <div className="grid grid-cols-[minmax(0,1fr)_336px] gap-3.5 items-start">
             <div>
               <div className="gw-cv" aria-label="Sơ đồ trạng thái công việc">
                 <svg className="ar" width="766" height="480" viewBox="0 0 766 480" aria-hidden="true">
@@ -301,7 +301,7 @@ export default function GvWorkflow() {
                   <button type="button">+ Mũi tên</button>
                   <button type="button">100%</button>
                 </div>
-                <div className="gw-entry">
+                <div className="absolute left-2.5 top-54 w-35 h-7.5 border-[1.5px] border-dashed border-[#9aa1ad] rounded-full bg-white flex items-center justify-center gap-1.5 text-[12px] text-[#4b5563] z-[2]">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 4h14v16H5zM8 9h8M8 13h8" />
                   </svg>
@@ -323,9 +323,9 @@ export default function GvWorkflow() {
                     {" "}
                   </Fragment>
                 ))}
-                <div className="gw-hint">Viền liền: qua hồ sơ có duyệt · Viền đứt: biểu mẫu, hộp thoại</div>
+                <div className="absolute left-3 bottom-2.5 text-[11.5px] text-muted bg-[rgb(255_255_255_/_.9)] rounded-lg py-0.75 px-2 z-[3]">Viền liền: qua hồ sơ có duyệt · Viền đứt: biểu mẫu, hộp thoại</div>
               </div>
-              <div className="gw-checks">
+              <div className="flex gap-1.5 flex-wrap mt-2">
                 <span className="chip chip-ok">✓ Trạng thái nào cũng đến được</span>
                 {" "}
                 <span className="chip chip-ok">✓ 2 trạng thái kết thúc: Hoàn thành, Đã hủy</span>
@@ -336,13 +336,13 @@ export default function GvWorkflow() {
               </div>
             </div>
             <div className="gw-panel">
-              <div className="gw-ft">
+              <div className="flex gap-1.5 items-center flex-wrap text-[12px]">
                 {selE.off ? (
                   <span className="chip chip-plain text-[11px] mr-1">{selE.offText}</span>
                 ) : null}
-                <span className="gv-st" style={{ background: `${selE.fromBg}`, color: `${selE.fromFg}` }}>{selE.from}</span>
+                <span className="inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap" style={{ background: `${selE.fromBg}`, color: `${selE.fromFg}` }}>{selE.from}</span>
                 <span className="muted">→</span>
-                <span className="gv-st" style={{ background: `${selE.toBg}`, color: `${selE.toFg}` }}>{selE.to}</span>
+                <span className="inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap" style={{ background: `${selE.toBg}`, color: `${selE.toFg}` }}>{selE.to}</span>
               </div>
               <h3>{selE.title}</h3>
               <dl className="gw-kv">
@@ -365,12 +365,12 @@ export default function GvWorkflow() {
             <span className="small muted">Kết quả áp vào bảng bằng luồng sau khi hồ sơ được duyệt xong</span>
           </div>
           <div className="gw-route">
-            <div className="gw-types">
+            <div className="border border-line rounded-[14px] bg-white p-1.5 flex flex-col gap-0.5">
               {(types || []).map((t, i_t) => (
                 <button key={i_t} className={t.cls} type="button" onClick={t.pick}><b>{t.name}</b><small>{t.sub}</small></button>
               ))}
             </div>
-            <div className="gw-ed">
+            <div className="border border-line rounded-[14px] bg-white p-4 flex flex-col gap-3.5">
               <div className="row-between">
                 <div><h3 className="m-0 text-[16px] text-strong">{ty.name}</h3><div className="small muted">{ty.desc}</div></div>
                 <div className="flex gap-1.5 flex-wrap">
@@ -380,12 +380,12 @@ export default function GvWorkflow() {
                 </div>
               </div>
               <div>
-                <p className="gw-h4">Tuyến duyệt · {ty.nLv}</p>
-                <div className="gw-lv">
+                <p className="text-[12px] font-semibold tracking-[.04em] uppercase text-muted mt-0 mb-1.5 mx-0">Tuyến duyệt · {ty.nLv}</p>
+                <div className="flex gap-0 items-stretch flex-nowrap overflow-x-auto">
                   <div className="gw-lvc sub"><span className="k">Người nộp</span><b>{ty.submitter}</b><span>{ty.submitNote}</span></div>
                   {(ty.levels || []).map((l, i_l) => (
                     <Fragment key={i_l}>
-                      <div className="gw-lva">
+                      <div className="w-7 flex-none flex items-center justify-center text-[#9aa1ad]">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M5 12h14M13 6l6 6-6 6" />
                         </svg>
@@ -399,16 +399,16 @@ export default function GvWorkflow() {
                       </div>
                     </Fragment>
                   ))}
-                  <div className="gw-lva" />
+                  <div className="w-7 flex-none flex items-center justify-center text-[#9aa1ad]" />
                   <div className="gw-lvc add">+ Thêm cấp</div>
                 </div>
                 {ty.hasNote ? (
                   <div className="small muted mt-1.5">{ty.routeNote}</div>
                 ) : null}
               </div>
-              <div className="gw-cols">
+              <div className="grid grid-cols-2 gap-3.5">
                 <div>
-                  <p className="gw-h4">Quy tắc khi nộp</p>
+                  <p className="text-[12px] font-semibold tracking-[.04em] uppercase text-muted mt-0 mb-1.5 mx-0">Quy tắc khi nộp</p>
                   <ul className="chk-list compact">
                     {(ty.rules || []).map((r, i_r) => (
                       <li key={i_r} className="chk chk-ok">
@@ -423,8 +423,8 @@ export default function GvWorkflow() {
                   </ul>
                 </div>
                 <div>
-                  <p className="gw-h4">Sau khi duyệt xong</p>
-                  <div className="gw-map">
+                  <p className="text-[12px] font-semibold tracking-[.04em] uppercase text-muted mt-0 mb-1.5 mx-0">Sau khi duyệt xong</p>
+                  <div className="border border-line rounded-[10px] overflow-hidden">
                     {(ty.after || []).map((a, i_a) => (
                       <div key={i_a} className="gw-mapr"><span className="t">{a.f}</span><span className="muted">←</span><span className="v">{a.v}</span></div>
                     ))}
@@ -440,12 +440,12 @@ export default function GvWorkflow() {
           ) : null}
           {hasQueue ? (
             <>
-              <div className="gw-qs">
+              <div className="grid grid-cols-5 gap-2.5">
                 {(queues || []).map((q, i_q) => (
                   <button key={i_q} className={q.cls} type="button" onClick={q.pick}><small>{q.name}</small><b>{q.n}</b><span>{q.sub}</span></button>
                 ))}
               </div>
-              <div className="gw-list">
+              <div className="border border-line rounded-[14px] bg-white overflow-hidden">
                 {(items || []).map((it, i_it) => (
                   <Fragment key={i_it}>
                     <div className={it.cls}>
@@ -455,7 +455,7 @@ export default function GvWorkflow() {
                       <span><span className={it.chip}>{it.state}</span></span>
                     </div>
                     {it.open ? (
-                      <div className="gw-det">
+                      <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-4 pt-3.5 pb-4 px-4 border-t border-t-line-strong bg-[#fbfcfe]">
                         <div className="flex flex-col gap-2.5">
                           <dl className="gw-kv">
                             {(it.kv || []).map((k, i_k) => (
@@ -464,14 +464,14 @@ export default function GvWorkflow() {
                                 <dd>
                                   {k.v}
                                   {k.editable ? (
-                                    <span className="gw-edit">✎ Sửa được</span>
+                                    <span className="inline-flex gap-1 items-center text-[11px] text-primary bg-[#e8edf8] rounded-md py-0 px-1.5 ml-1.5">✎ Sửa được</span>
                                   ) : null}
                                 </dd>
                               </div>
                             ))}
                           </dl>
                           {it.hasFile ? (
-                            <div className="gw-ev">
+                            <div className="flex gap-2 items-center border border-line rounded-[10px] py-1.75 px-2.5 text-[12.5px] bg-white">
                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
                               </svg>
@@ -480,7 +480,7 @@ export default function GvWorkflow() {
                           ) : null}
                           <div className="small muted">{it.afterText}</div>
                         </div>
-                        <div className="gw-act">
+                        <div className="border border-line-strong rounded-xl bg-white p-3 flex flex-col gap-2.5">
                           {needStars ? (
                             <div>
                               <div className="small font-semibold text-strong mb-1">Chấm hoàn thành (bắt buộc)</div>
@@ -508,7 +508,7 @@ export default function GvWorkflow() {
                             </div>
                           ) : null}
                           {hasErr ? (
-                            <div className="gw-err" role="alert">
+                            <div className="flex gap-1.5 items-center text-[12.5px] text-[#a12a2a] bg-[#fde7e7] rounded-lg py-1.5 px-2.25" role="alert">
                               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M12 3 2 20h20zM12 10v4M12 17h.01" />
                               </svg>

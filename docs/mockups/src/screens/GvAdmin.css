@@ -1,14 +1,11 @@
 /* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-GvAdmin, nằm trong lớp base sau styles.css. */
 @layer base {
   :where(.scr-GvAdmin) .page { max-width:none }
-  :where(.scr-GvAdmin) .ga-menu { display:flex;flex-direction:column;gap:2px;border:1px solid #eceef2;border-radius:14px;background:#fff;padding:10px;position:sticky;top:16px }
   :where(.scr-GvAdmin) .ga-mg { font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6b7280;padding:10px 8px 4px }
   :where(.scr-GvAdmin) .ga-mg:first-child { padding-top:2px }
   :where(.scr-GvAdmin) .ga-mi { display:flex;flex-direction:column;gap:1px;width:100%;padding:7px 9px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13px;color:#2b2f36;text-align:left;cursor:pointer }
   :where(.scr-GvAdmin) .ga-mi:hover { background:#f5f6f8 }
   :where(.scr-GvAdmin) .ga-mi.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
-  :where(.scr-GvAdmin) .ga-main { display:flex;flex-direction:column;gap:14px;min-width:0 }
-  :where(.scr-GvAdmin) .ga-tbl { border:1px solid #eceef2;border-radius:14px;background:#fff;overflow:hidden }
   :where(.scr-GvAdmin) .ga-th { display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px 10px;flex-wrap:wrap }
   :where(.scr-GvAdmin) .ga-th h3 { margin:0 }
   :where(.scr-GvAdmin) .ga-r { display:grid;gap:8px;align-items:center;padding:8px 14px;border-top:1px solid #eceef2;font-size:13px;min-height:42px;width:100%;color:inherit;text-align:left }
@@ -30,25 +27,15 @@
   :where(.scr-GvAdmin) .ga-c-knl { grid-template-columns:58px minmax(0,1fr) 120px }
   :where(.scr-GvAdmin) .ga-c-pi { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 56px 96px 96px 92px }
   :where(.scr-GvAdmin) .ga-c-u { grid-template-columns:minmax(0,1fr) 96px 120px }
-  :where(.scr-GvAdmin) .ga-c-w { grid-template-columns:28px minmax(0,1.3fr) minmax(0,1fr) 150px 120px }
-  :where(.scr-GvAdmin) .ga-c-bg { grid-template-columns:minmax(0,1fr) 78px 48px 50px }
   :where(.scr-GvAdmin) .ga-c-kdv { grid-template-columns:170px minmax(0,1fr) minmax(0,1fr) }
-  :where(.scr-GvAdmin) .ga-c-log { grid-template-columns:76px minmax(0,1fr) minmax(0,1fr) 176px }
   :where(.scr-GvAdmin) .ga-c-sync { grid-template-columns:minmax(0,1fr) 92px 48px 48px 36px }
-  :where(.scr-GvAdmin) .ga-c-aud { grid-template-columns:104px minmax(0,1fr) minmax(0,1.3fr) 150px }
-  :where(.scr-GvAdmin) .ga-c-err { grid-template-columns:104px 60px minmax(0,1fr) 150px }
-  :where(.scr-GvAdmin) .ga-c-map { grid-template-columns:112px 14px minmax(0,1fr) }
-  :where(.scr-GvAdmin) .ga-tag { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#4b5563;background:#eef0f3;border-radius:6px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100% }
-  :where(.scr-GvAdmin) .ga-foot { display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid #eceef2;font-size:12px;color:#6b7280;background:#fbfbfc }
   :where(.scr-GvAdmin) .ga-tg { border:1px solid #e3e6eb;background:#fff;border-radius:999px;padding:1px 9px;font:inherit;font-size:12px;cursor:pointer;color:#0f6b4e }
   :where(.scr-GvAdmin) .ga-tg.stop { color:#9aa1ad;background:#f5f6f8 }
-  :where(.scr-GvAdmin) .ga-pv { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px }
   :where(.scr-GvAdmin) .ga-fld { display:flex;flex-direction:column;gap:5px;min-width:0 }
   :where(.scr-GvAdmin) .ga-fld > b { font-size:12.5px;color:#141820;font-weight:600 }
   :where(.scr-GvAdmin) .ga-fld > b i { color:#a12a2a;font-style:normal }
   :where(.scr-GvAdmin) .ga-in { min-height:36px;border:1px solid #d6dae1;border-radius:10px;background:#fff;padding:7px 11px;font-size:13px;color:#9aa1ad;display:flex;align-items:center;gap:6px;flex-wrap:wrap }
   :where(.scr-GvAdmin) .ga-in.v { color:#141820 }
-  :where(.scr-GvAdmin) .ga-opt { border:1px solid #e3e6eb;border-radius:999px;padding:0 8px;font-size:12px;color:#4b5563;background:#f7f8fa }
   :where(.scr-GvAdmin) .ga-cond { font-size:11.5px;color:#1746a2;background:#f2f5fc;border-radius:6px;padding:1px 7px;align-self:flex-start }
   :where(.scr-GvAdmin) .ga-cond.base { color:#6b7280;background:#f5f6f8 }
   :where(.scr-GvAdmin) .ga-lv { display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px }
@@ -56,18 +43,12 @@
   :where(.scr-GvAdmin) .ga-lv span.t1 { background:#e3f4ec;border-color:#c9e7d8;color:#0f6b4e }
   :where(.scr-GvAdmin) .ga-lv span.t2 { background:#e8edf8;border-color:#c9d6f0;color:#1746a2 }
   :where(.scr-GvAdmin) .ga-lv span.t3 { background:#fdf1dc;border-color:#f0d9ad;color:#8a5300 }
-  :where(.scr-GvAdmin) .ga-ax { display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #eceef2;border-radius:12px;background:#fff }
   :where(.scr-GvAdmin) .ga-ax-h { display:flex;justify-content:space-between;align-items:baseline;gap:8px }
   :where(.scr-GvAdmin) .ga-ax-h b { font-size:13.5px;color:#141820 }
-  :where(.scr-GvAdmin) .ga-map { font-size:12px;color:#1746a2;background:#f2f5fc;border-radius:8px;padding:5px 8px;line-height:1.45 }
-  :where(.scr-GvAdmin) .ga-as { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 9px;border:1px solid #eceef2;border-radius:10px;font-size:13px }
-  :where(.scr-GvAdmin) .ga-av { width:24px;height:24px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none }
   :where(.scr-GvAdmin) .ga-who { display:flex;align-items:center;gap:8px;min-width:0 }
   :where(.scr-GvAdmin) .ga-who span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
-  :where(.scr-GvAdmin) .ga-pick { display:flex;gap:6px;flex-wrap:wrap }
   :where(.scr-GvAdmin) .ga-pk { border:1px solid #e3e6eb;background:#fff;border-radius:10px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;color:#2b2f36 }
   :where(.scr-GvAdmin) .ga-pk.on { border:2px solid #1746a2;padding:5px 10px;background:#f7f9fd;color:#1746a2;font-weight:600 }
-  :where(.scr-GvAdmin) .ga-steps { display:flex;flex-direction:column;gap:0;counter-reset:st }
   :where(.scr-GvAdmin) .ga-step { display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:7px 0;font-size:13px;line-height:1.45;position:relative }
   :where(.scr-GvAdmin) .ga-step > i { width:22px;height:22px;border-radius:999px;background:#e8edf8;color:#1746a2;font-style:normal;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center }
   :where(.scr-GvAdmin) .ga-step.ok > i { background:#e3f4ec;color:#0f6b4e }
@@ -89,18 +70,12 @@
   :where(.scr-GvAdmin) .ga-eff b.off { color:#a12a2a }
   :where(.scr-GvAdmin) .ga-eff b.err { color:#c10007 }
   :where(.scr-GvAdmin) .ga-eff .err { color:#c10007 }
-  :where(.scr-GvAdmin) .ga-ch { display:flex;flex-direction:column;gap:9px;padding:14px;border:1px solid #eceef2;border-radius:14px;background:#fff }
   :where(.scr-GvAdmin) .ga-ch-h { display:flex;align-items:center;gap:8px;flex-wrap:wrap }
   :where(.scr-GvAdmin) .ga-ch-h b { font-size:14.5px;color:#141820 }
   :where(.scr-GvAdmin) .ga-ln { display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px;font-size:13px;align-items:baseline }
   :where(.scr-GvAdmin) .ga-ln > span:first-child { color:#6b7280 }
-  :where(.scr-GvAdmin) .ga-sec { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#0f6b4e;background:#e3f4ec;border-radius:6px;padding:1px 7px }
-  :where(.scr-GvAdmin) .ga-qr { width:118px;height:118px;border-radius:10px;border:1px solid #e3e6eb;background-color:#fff;background-image:linear-gradient(90deg,#141820 50%,transparent 50%),linear-gradient(#141820 50%,transparent 50%);background-size:14px 14px,14px 14px;opacity:.86;flex:none }
-  :where(.scr-GvAdmin) .ga-qrbox { display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #eceef2;border-radius:12px;background:#fbfbfc }
-  :where(.scr-GvAdmin) .ga-chips { display:flex;gap:5px;flex-wrap:wrap;align-items:center }
   :where(.scr-GvAdmin) .ga-cc { border:1px solid #e3e6eb;background:#fff;border-radius:999px;padding:1px 9px;font:inherit;font-size:12px;cursor:pointer;color:#4b5563 }
   :where(.scr-GvAdmin) .ga-cc.on { background:#e8edf8;border-color:#c9d6f0;color:#1746a2;font-weight:600 }
-  :where(.scr-GvAdmin) .ga-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#6b7280 }
   :where(.scr-GvAdmin) .ga-otp { display:flex;gap:6px }
   :where(.scr-GvAdmin) .ga-otp span { width:30px;height:38px;border:1px solid #c9d6f0;background:#f7f9fd;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#1746a2;font-variant-numeric:tabular-nums }
   :where(.scr-GvAdmin) .ga-hc { display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #eceef2;border-radius:14px;background:#fff }
@@ -109,10 +84,8 @@
   :where(.scr-GvAdmin) .ga-dot.ok { background:#0f6b4e }
   :where(.scr-GvAdmin) .ga-dot.warn { background:#c98a14 }
   :where(.scr-GvAdmin) .ga-dot.err { background:#a12a2a }
-  :where(.scr-GvAdmin) .ga-frame { border:1px solid #e3e6eb;border-radius:14px;background:#f5f6f8;overflow:hidden;display:flex;flex-direction:column }
   :where(.scr-GvAdmin) .ga-fbar { display:flex;gap:6px;align-items:center;padding:7px 12px;background:#fff;border-bottom:1px solid #e3e6eb;font-size:12px;color:#6b7280 }
   :where(.scr-GvAdmin) .ga-fbar i { width:9px;height:9px;border-radius:999px;background:#e3e6eb;display:inline-block }
-  :where(.scr-GvAdmin) .ga-fbody { padding:28px;display:flex;justify-content:center;align-items:flex-start;min-height:430px }
   :where(.scr-GvAdmin) .ga-lc { width:380px;max-width:100%;background:#fff;border:1px solid #e3e6eb;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgb(16 24 40 / .06) }
   :where(.scr-GvAdmin) .ga-lc h3 { margin:0 }
   :where(.scr-GvAdmin) .ga-brand { display:flex;align-items:center;gap:10px }

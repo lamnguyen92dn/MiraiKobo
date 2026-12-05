@@ -251,9 +251,9 @@ export default function GvReportK() {
                 {" "}
                 <small className="muted">Hạn nộp 17:00 thứ Sáu · tự động nhắc lúc 15:00 hôm nay</small>
               </div>
-              <div className="kgrid">
+              <div className="grid grid-cols-4 gap-3">
                 {(wk.kpis || []).map((k, i_k) => (
-                  <div key={i_k} className={k.cls}><span className="kp-l">{k.l}</span><span className="kp-n">{k.n}</span><span className="kp-s">{k.s}</span></div>
+                  <div key={i_k} className={k.cls}><span className="text-[12px] text-muted">{k.l}</span><span className="kp-n">{k.n}</span><span className="text-[11.5px] text-[#9aa1ad]">{k.s}</span></div>
                 ))}
               </div>
               <div className="tabs">
@@ -274,7 +274,7 @@ export default function GvReportK() {
                     </div>
                     {(wk.groups || []).map((gr, i_gr) => (
                       <Fragment key={i_gr}>
-                        <div className="grp">{gr.label}</div>
+                        <div className="text-[11.5px] tracking-[.04em] uppercase text-muted font-semibold pt-2.5 pb-1 px-2.5">{gr.label}</div>
                         <div className="gx-row hd [--cols:22px_64px_minmax(0,1fr)_118px_56px_92px]">
                           <span />
                           <span>Mã</span>
@@ -286,9 +286,9 @@ export default function GvReportK() {
                         {(gr.rows || []).map((r, i_r) => (
                           <div key={i_r} className={`${r.cls} [--cols:22px_64px_minmax(0,1fr)_118px_56px_92px]`} onClick={r.open}>
                             <button className={r.cbx} type="button" onClick={r.toggle} aria-label="Chọn">✓</button>
-                            <b className="mono text-[12px]">{r.task}</b>
-                            <span className="ell">{r.name} <span className="st" style={css(r.ttCss)}>{r.tt}</span></span>
-                            <span className="ell">{r.who}</span>
+                            <b className="mono text-[12px] font-mono">{r.task}</b>
+                            <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{r.name} <span className="st" style={css(r.ttCss)}>{r.tt}</span></span>
+                            <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{r.who}</span>
                             <span className="tabular-nums">{r.pct}</span>
                             <span className="muted text-[12px]">{r.at}</span>
                           </div>
@@ -296,8 +296,8 @@ export default function GvReportK() {
                       </Fragment>
                     ))}
                   </div>
-                  <aside className="card side flex flex-col gap-2.5" aria-label="Chi tiết báo cáo tuần">
-                    <div className="row-between"><small className="mono">{wd.task} · tuần 30/11–06/12</small><span className={wd.chip}>{wd.st}</span></div>
+                  <aside className="card flex flex-col gap-2.5 sticky top-3" aria-label="Chi tiết báo cáo tuần">
+                    <div className="row-between"><small className="mono font-mono">{wd.task} · tuần 30/11–06/12</small><span className={wd.chip}>{wd.st}</span></div>
                     <h3 className="m-0">{wd.name}</h3>
                     <small className="muted">{wd.who} · gửi {wd.at}</small>
                     {(wd.fields || []).map((f, i_f) => (
@@ -316,7 +316,7 @@ export default function GvReportK() {
               {wk.isMissing ? (
                 <div className="wd">
                   <div className="row-between">
-                    <h3 className="wd-t">Chưa báo cáo tuần 30/11 – 06/12</h3>
+                    <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Chưa báo cáo tuần 30/11 – 06/12</h3>
                     <small className="muted">3 việc đang thực hiện chưa có báo cáo tuần này</small>
                   </div>
                   <div>
@@ -330,8 +330,8 @@ export default function GvReportK() {
                     {(wk.missing || []).map((m, i_m) => (
                       <div key={i_m} className="gx-row bt [--cols:minmax(0,1fr)_64px_minmax(0,1.6fr)_150px_170px]">
                         <span className="flex gap-2 items-center"><span className="avatar w-6.5 h-6.5 text-[11px]">{m.ini}</span>{m.who}</span>
-                        <b className="mono text-[12px]">{m.task}</b>
-                        <span className="ell">{m.name}</span>
+                        <b className="mono text-[12px] font-mono">{m.task}</b>
+                        <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{m.name}</span>
                         <span className="muted">{m.last}</span>
                         <span className="text-right">
                           {m.done ? (
@@ -375,18 +375,18 @@ export default function GvReportK() {
               </div>
               {k.isOv ? (
                 <>
-                  <div className="kgrid">
+                  <div className="grid grid-cols-4 gap-3">
                     {(k.kpis || []).map((x, i_x) => (
                       <div key={i_x} className={x.cls}>
-                        <span className="kp-l">{x.l}</span>
+                        <span className="text-[12px] text-muted">{x.l}</span>
                         <span className="kp-n">{x.n}</span>
-                        <span className="kp-s">{x.s}</span>
+                        <span className="text-[11.5px] text-[#9aa1ad]">{x.s}</span>
                       </div>
                     ))}
                   </div>
                   <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-3.5 items-stretch">
                     <div className="wd">
-                      <h3 className="wd-t">Thưởng và phạt theo cá nhân · Tháng 11/2026</h3>
+                      <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Thưởng và phạt theo cá nhân · Tháng 11/2026</h3>
                       <div className="pb text-[11.5px] text-muted font-semibold">
                         <span>Người</span>
                         <span className="text-right pr-1">Phạt</span>
@@ -396,7 +396,7 @@ export default function GvReportK() {
                       </div>
                       {(k.people || []).map((p, i_p) => (
                         <div key={i_p} className="pb">
-                          <span className="ell">{p.n}</span>
+                          <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{p.n}</span>
                           <span className="neg"><span className="text-[11.5px] text-[#a12a2a] mr-1.5">{p.negT}</span><i style={css(p.negW)} /></span>
                           <span className="ax" />
                           <span className="pos"><i style={css(p.posW)} /><span className="text-[11.5px] text-[#0f6b4e] ml-1.5">{p.posT}</span></span>
@@ -404,7 +404,7 @@ export default function GvReportK() {
                         </div>
                       ))}
                       <div className="border-t border-t-line pt-2.5 flex flex-col gap-1">
-                        <p className="sec-t">Điểm theo tiêu chí tháng này</p>
+                        <p className="text-[11px] tracking-[.06em] uppercase text-[#9aa1ad] font-semibold m-0">Điểm theo tiêu chí tháng này</p>
                         {(k.crit || []).map((c, i_c) => (
                           <div key={i_c} className="row-between text-[12.5px]">
                             <span><span className={`${c.chip} text-[10.5px] mr-1.5`}>{c.t}</span>{c.n}</span>
@@ -414,8 +414,8 @@ export default function GvReportK() {
                       </div>
                     </div>
                     <div className="wd">
-                      <h3 className="wd-t">Xu hướng Điểm K ròng của phòng · 6 tháng</h3>
-                      <div className="vb">
+                      <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Xu hướng Điểm K ròng của phòng · 6 tháng</h3>
+                      <div className="flex gap-3.5 items-end h-35 py-0 px-1.5 border-b border-b-line">
                         {(k.trend || []).map((v, i_v) => (
                           <div key={i_v} className="vb-c"><b className="text-[11.5px] text-strong">{v.v}</b><i className={v.cls} style={css(v.h)} /></div>
                         ))}
@@ -434,7 +434,7 @@ export default function GvReportK() {
                 <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
                   <div className="wd">
                     <div className="row-between">
-                      <h3 className="wd-t">Lập hồ sơ K · Tháng 11/2026</h3>
+                      <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Lập hồ sơ K · Tháng 11/2026</h3>
                       <span className="chip chip-plain">Người lập: Phạm Thu Hà</span>
                     </div>
                     <div className="grid grid-cols-[1fr_1fr] gap-2.5">
@@ -495,11 +495,11 @@ export default function GvReportK() {
                       <button className={k.submitCls} type="button" onClick={k.submit}>Gửi hồ sơ</button>
                     </div>
                   </div>
-                  <aside className="card side flex flex-col gap-2.5" aria-label="Quy tắc hồ sơ K">
-                    <p className="sec-t">Người duyệt</p>
+                  <aside className="card flex flex-col gap-2.5 sticky top-3" aria-label="Quy tắc hồ sơ K">
+                    <p className="text-[11px] tracking-[.06em] uppercase text-[#9aa1ad] font-semibold m-0">Người duyệt</p>
                     <small className="text-[13px]">Nguyễn Văn An · Lãnh đạo phòng</small>
-                    <p className="sec-t mt-1">Quy định</p>
-                    <ol className="rules">
+                    <p className="mt-1 text-[11px] tracking-[.06em] uppercase text-[#9aa1ad] font-semibold m-0">Quy định</p>
+                    <ol className="m-0 pl-4.5 text-[12.5px] leading-[1.6] text-[#4b5563]">
                       <li>Tổng điểm một tiêu chí trên một công việc không vượt điểm tối đa; chia thiếu vẫn hợp lệ.</li>
                       <li>Mỗi người chỉ nhận một tiêu chí một lần trên mỗi công việc trong kỳ.</li>
                       <li>Chỉ lập hồ sơ cho kỳ đang thực hiện.</li>
@@ -512,8 +512,8 @@ export default function GvReportK() {
                 <>
                   {(k.hs || []).map((h, i_h) => (
                     <div key={i_h} className="hs">
-                      <div className="hs-h">
-                        <b className="mono text-[12.5px]">{h.id}</b>
+                      <div className="flex gap-2.5 items-center py-2.5 px-3.5 bg-[#fafbfc] border-b border-b-line flex-wrap">
+                        <b className="mono text-[12.5px] font-mono">{h.id}</b>
                         <b className="text-[13.5px] text-strong">{h.task}</b>
                         <small className="muted">{h.by}</small>
                         <span className="grow" />
@@ -529,8 +529,8 @@ export default function GvReportK() {
                         </div>
                         {(h.lines || []).map((l, i_l) => (
                           <div key={i_l} className="gx-row bt [--cols:minmax(0,1.3fr)_minmax(0,1fr)_72px_132px_minmax(0,1.5fr)]">
-                            <span className="ell">{l.crit} <small className="muted">· tối đa {l.maxT}</small></span>
-                            <span className="ell">{l.who}</span>
+                            <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{l.crit} <small className="muted">· tối đa {l.maxT}</small></span>
+                            <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{l.who}</span>
                             <span className="tabular-nums">{l.prop}</span>
                             <span>
                               {h.open ? (
@@ -544,7 +544,7 @@ export default function GvReportK() {
                                 <b>{l.v}</b>
                               ) : null}
                             </span>
-                            <input className="input note-in" defaultValue={l.note} placeholder="Ghi chú riêng cho người này (tùy chọn)" aria-label="Ghi chú của lãnh đạo" />
+                            <input className="input h-7.5 text-[12.5px]" defaultValue={l.note} placeholder="Ghi chú riêng cho người này (tùy chọn)" aria-label="Ghi chú của lãnh đạo" />
                           </div>
                         ))}
                       </div>
@@ -559,7 +559,7 @@ export default function GvReportK() {
                           ) : null}
                         </div>
                       ) : null}
-                      <div className="hs-f">
+                      <div className="flex gap-2 items-center py-2.5 px-3.5 border-t border-t-line">
                         <span className={h.qCls}>{h.qText}</span>
                         <span className="grow" />
                         <small className="muted">Tổng điểm duyệt {h.total}</small>

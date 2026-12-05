@@ -242,7 +242,7 @@ export default function LinkMap() {
       </figure>
       <section className="card py-4 px-5">
         <h3 className="mt-0 mb-2 mx-0">{title}</h3>
-        <ol className="lm-steps">
+        <ol className="m-0 pl-5.5 flex flex-col gap-1.5 text-[14px] leading-[1.5]">
           {(steps || []).map((st, i_st) => (
             <li key={i_st}>{st}</li>
           ))}

@@ -1,12 +1,8 @@
 /* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Notifications, nằm trong lớp base sau styles.css. */
 @layer base {
   :where(.scr-Notifications) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
-  :where(.scr-Notifications) .nt-panel { border:1px solid #e3e6eb;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .10);display:flex;flex-direction:column;overflow:hidden }
   :where(.scr-Notifications) .nt-head { display:flex;align-items:center;gap:8px;padding:14px 16px 8px }
   :where(.scr-Notifications) .nt-head h3 { margin:0;font-size:16px }
-  :where(.scr-Notifications) .nt-badge { display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#1746a2;color:#fff;font-size:11.5px;font-weight:700 }
-  :where(.scr-Notifications) .nt-fresh { margin:0 16px 8px;padding:7px 10px;border-radius:10px;background:#f2f5fc;color:#1746a2;font-size:12.5px;display:flex;align-items:center;gap:8px }
-  :where(.scr-Notifications) .nt-group { padding:8px 16px 4px;font-size:10.5px;letter-spacing:.08em;font-weight:700;color:#9aa1ad;text-transform:uppercase }
   :where(.scr-Notifications) .nt-item { display:grid;grid-template-columns:36px minmax(0,1fr) 10px;gap:10px;align-items:start;width:100%;padding:10px 16px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer }
   :where(.scr-Notifications) .nt-item:hover { background:#f7f8fa }
   :where(.scr-Notifications) .nt-item.unread { background:#f6f8fd }
@@ -18,33 +14,17 @@
   :where(.scr-Notifications) .nt-ic.wait { background:#fdf1dc;color:#8a5300 }
   :where(.scr-Notifications) .nt-text { font-size:13px;line-height:1.5;color:#2b2f36 }
   :where(.scr-Notifications) .nt-text b { font-weight:600;color:#141820 }
-  :where(.scr-Notifications) .nt-quote { margin-top:4px;padding:6px 10px;border-left:3px solid #c9d3ea;background:#fff;border-radius:0 8px 8px 0;font-size:12.5px;color:#4b5563 }
-  :where(.scr-Notifications) .nt-time { display:block;margin-top:3px;font-size:11.5px;color:#9aa1ad }
-  :where(.scr-Notifications) .nt-dot { width:8px;height:8px;border-radius:999px;background:#1746a2;margin-top:6px }
-  :where(.scr-Notifications) .nt-foot { display:flex;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid #eceef2 }
   :where(.scr-Notifications) .nt-mx { display:grid;grid-template-columns:minmax(0,1fr) 74px 54px 54px;gap:6px 8px;align-items:center;font-size:13px }
   :where(.scr-Notifications) .nt-mx .nt-mh { font-size:11.5px;color:#6b7280;font-weight:600;text-align:center }
   :where(.scr-Notifications) .nt-mx .nt-c { display:flex;justify-content:center }
-  :where(.scr-Notifications) .sx-stage { border-radius:16px;background:rgb(15 23 42 / .22);padding:26px;display:flex;justify-content:center }
-  :where(.scr-Notifications) .sx-modal { width:100%;max-width:640px;border-radius:16px;background:#fff;box-shadow:0 24px 48px rgb(16 24 40 / .22);overflow:hidden;display:flex;flex-direction:column }
   :where(.scr-Notifications) .sx-input { display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid #eceef2;font-size:15px }
   :where(.scr-Notifications) .sx-input .sx-q { flex:1;color:#141820 }
   :where(.scr-Notifications) .sx-input .sx-ph { flex:1;color:#9aa1ad }
-  :where(.scr-Notifications) .sx-kbd { display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 5px;border:1px solid #d5dbe6;border-bottom-width:2px;border-radius:6px;background:#fff;font-size:11px;color:#4b5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
-  :where(.scr-Notifications) .sx-body { padding:8px 0;max-height:520px;overflow:auto }
-  :where(.scr-Notifications) .sx-grp { padding:8px 16px 4px;font-size:10.5px;letter-spacing:.08em;font-weight:700;color:#9aa1ad;text-transform:uppercase }
   :where(.scr-Notifications) .sx-row { display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:8px 16px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer }
   :where(.scr-Notifications) .sx-row:hover { background:#f7f8fa }
   :where(.scr-Notifications) .sx-row.on { background:#f2f5fc }
   :where(.scr-Notifications) .sx-ric { width:30px;height:30px;border-radius:8px;background:#eef0f3;color:#4b5563;display:inline-flex;align-items:center;justify-content:center }
   :where(.scr-Notifications) .sx-row.on .sx-ric { background:#1746a2;color:#fff }
-  :where(.scr-Notifications) .sx-t { font-size:13.5px;color:#141820 }
-  :where(.scr-Notifications) .sx-s { display:block;font-size:12px;color:#6b7280 }
-  :where(.scr-Notifications) .sx-hit { background:#fdf1dc;color:#141820;border-radius:3px;padding:0 1px }
-  :where(.scr-Notifications) .sx-foot { display:flex;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid #eceef2;font-size:12px;color:#6b7280;background:#fafbfc }
-  :where(.scr-Notifications) .sx-empty { padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center }
-  :where(.scr-Notifications) .dg-mail { border:1px solid #e3e6eb;border-radius:12px;overflow:hidden;background:#fff }
-  :where(.scr-Notifications) .dg-mail-h { padding:10px 14px;background:#fafbfc;border-bottom:1px solid #eceef2;font-size:12.5px;color:#4b5563;line-height:1.6 }
   :where(.scr-Notifications) .dg-mail-b { padding:12px 14px;font-size:13px;line-height:1.6 }
   :where(.scr-Notifications) .dg-mail-b ul { margin:6px 0 0;padding-left:18px }
 }

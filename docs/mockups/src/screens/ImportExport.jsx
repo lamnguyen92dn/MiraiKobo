@@ -171,8 +171,8 @@ export default function ImportExport() {
             ))}
           </div>
           {isImp ? (
-            <div className="ie-layout">
-              <section className="ie-card" aria-label="Nhập dữ liệu">
+            <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
+              <section className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Nhập dữ liệu">
                 <ol className="steps ie-steps">
                   {(steps || []).map((st, i_st) => (
                     <li key={i_st} className={st.cls} onClick={st.pick} role="button" aria-current={st.cur}>
@@ -187,11 +187,11 @@ export default function ImportExport() {
                   <>
                     <div>
                       <h3 className="mt-0 mb-2 mx-0">Nhập từ định dạng nào?</h3>
-                      <div className="ie-fmts">
+                      <div className="grid grid-cols-4 gap-2">
                         {(fmts || []).map((f, i_f) => (
                           <button key={i_f} className={f.cls} type="button" onClick={f.pick}>
                             <b>{f.name}</b>
-                            <span className="ie-ext">{f.ext}</span>
+                            <span className="font-mono text-[11px] text-primary bg-[#e8edf8] rounded-md py-px px-1.5">{f.ext}</span>
                             <small>{f.desc}</small>
                           </button>
                         ))}
@@ -205,7 +205,7 @@ export default function ImportExport() {
                         ))}
                       </div>
                       {toExisting ? (
-                        <div className="ie-tbl">
+                        <div className="flex flex-col gap-1">
                           {(tables || []).map((tb, i_tb) => (
                             <button key={i_tb} className={tb.cls} type="button" onClick={tb.pick} disabled={tb.off} title={tb.why}>
                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -232,7 +232,7 @@ export default function ImportExport() {
                 {s2 ? (
                   <>
                     {notPaste ? (
-                      <div className="ie-drop">
+                      <div className="border-[1.5px] border-dashed border-[#c9d3ea] rounded-xl bg-[#f7f9fd] p-4 flex gap-3 items-center">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1746a2" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14l3-3 3 3" />
                         </svg>
@@ -243,16 +243,16 @@ export default function ImportExport() {
                     {isPaste ? (
                       <div className="af m-0">
                         <span className="af-label">Dán dữ liệu từ bảng tính (chép các ô rồi dán vào đây)</span>
-                        <div className="ie-paste">
+                        <div className="w-full min-h-24 border border-line-strong rounded-[10px] py-2 px-2.5 font-mono text-[12px] leading-[1.6] text-fg bg-white box-border whitespace-pre">
                           {"Mã\tNội dung\tVị trí\tMức độ\tHạn\tNgười phụ trách\nYC-0369\tThay ổ cắm phòng họp 2B\tTầng 2\tThường\t28/11/2026\tĐỗ Văn Long\nYC-0370\tSửa tay nắm cửa phòng khách tầng 1\tTầng 1\tKhẩn\t27/11/2026\tĐỗ Văn Long"}
                         </div>
                       </div>
                     ) : null}
-                    <div className="ie-opts">
+                    <div className="grid grid-cols-2 gap-2.5">
                       {(opts || []).map((o, i_o) => (
                         <div key={i_o} className="af m-0">
                           <span className="af-label">{o.k}</span>
-                          <div className="ie-box">
+                          <div className="h-9.5 border border-line-strong rounded-[10px] py-0 px-2.5 flex items-center justify-between bg-white text-[13.5px]">
                             <span>{o.v}</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
@@ -278,7 +278,7 @@ export default function ImportExport() {
                 {s3 ? (
                   <>
                     <div className="row-between"><h3 className="m-0">Xem trước</h3><small className="muted">{pvNote}</small></div>
-                    <div className="ie-pv">
+                    <div className="border border-line rounded-xl overflow-hidden">
                       <div className="ie-pr h">
                         <span>#</span>
                         {(pvHead || []).map((c, i_c) => (
@@ -311,7 +311,7 @@ export default function ImportExport() {
                             <div key={i_m} className="ie-map">
                               <span className="font-medium">{m.col}</span>
                               <span className="muted">→</span>
-                              <div className="ie-box h-8 text-[13px]">
+                              <div className="h-8 text-[13px] border border-line-strong rounded-[10px] py-0 px-2.5 flex items-center justify-between bg-white">
                                 <span>{m.field}</span>
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d="M6 9l6 6 6-6" />
@@ -341,7 +341,7 @@ export default function ImportExport() {
                             <div key={i_m} className="ie-map">
                               <span className="font-medium">{m.col}</span>
                               <span className="muted">→</span>
-                              <div className="ie-box h-8 text-[13px]"><span>{m.field}</span></div>
+                              <div className="h-8 text-[13px] border border-line-strong rounded-[10px] py-0 px-2.5 flex items-center justify-between bg-white"><span>{m.field}</span></div>
                               <span className="small muted">{m.note}</span>
                             </div>
                           ))}
@@ -379,7 +379,7 @@ export default function ImportExport() {
                     <div>
                       <h3 className="mt-0 mb-1 mx-0">Các dòng không nhập được</h3>
                       {(errs || []).map((e, i_e) => (
-                        <div key={i_e} className="ie-err"><b>Dòng {e.n}</b><span>{e.why}</span></div>
+                        <div key={i_e} className="grid grid-cols-[76px_minmax(0,1fr)] gap-2 text-[13px] py-1.75 px-0 border-b border-b-[#f1f2f5]"><b>Dòng {e.n}</b><span>{e.why}</span></div>
                       ))}
                     </div>
                     <div className="actions-bar justify-start flex-wrap">
@@ -396,7 +396,7 @@ export default function ImportExport() {
                   <button className="btn primary" type="button" onClick={next} disabled={atLast}>{nextLabel}</button>
                 </div>
               </section>
-              <aside className="ie-card" aria-label="Tóm tắt lần nhập">
+              <aside className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Tóm tắt lần nhập">
                 <h3 className="m-0">Tóm tắt</h3>
                 <dl className="kv plain m-0">
                   {(summary || []).map((x, i_x) => (
@@ -414,8 +414,8 @@ export default function ImportExport() {
             </div>
           ) : null}
           {isExp ? (
-            <div className="ie-layout">
-              <section className="ie-card" aria-label="Xuất dữ liệu">
+            <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
+              <section className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Xuất dữ liệu">
                 <div>
                   <h2 className="m-0 text-[18px]">Xuất Yêu cầu sửa chữa</h2>
                   <p className="small muted mt-1 mb-0 mx-0">Chọn kiểu xem để xuất. Bộ lọc, sắp xếp, trường ẩn của kiểu xem được giữ nguyên.</p>
@@ -433,21 +433,21 @@ export default function ImportExport() {
                 </div>
                 <div>
                   <h3 className="mt-0 mb-2 mx-0">Xuất ra định dạng nào?</h3>
-                  <div className="ie-fmts">
+                  <div className="grid grid-cols-4 gap-2">
                     {(efmts || []).map((f, i_f) => (
                       <button key={i_f} className={f.cls} type="button" onClick={f.pick}>
                         <b>{f.name}</b>
-                        <span className="ie-ext">{f.ext}</span>
+                        <span className="font-mono text-[11px] text-primary bg-[#e8edf8] rounded-md py-px px-1.5">{f.ext}</span>
                         <small>{f.desc}</small>
                       </button>
                     ))}
                   </div>
                 </div>
-                <div className="ie-opts">
+                <div className="grid grid-cols-2 gap-2.5">
                   {(eopts || []).map((o, i_o) => (
                     <div key={i_o} className="af m-0">
                       <span className="af-label">{o.k}</span>
-                      <div className="ie-box">
+                      <div className="h-9.5 border border-line-strong rounded-[10px] py-0 px-2.5 flex items-center justify-between bg-white text-[13.5px]">
                         <span>{o.v}</span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M6 9l6 6 6-6" />
@@ -495,7 +495,7 @@ export default function ImportExport() {
                   </div>
                 ) : null}
               </section>
-              <aside className="ie-card" aria-label="Lịch sử xuất">
+              <aside className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Lịch sử xuất">
                 <h3 className="m-0">Lịch sử xuất</h3>
                 <ul className="mlist m-0">
                   {(recent || []).map((r, i_r) => (

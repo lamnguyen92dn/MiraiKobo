@@ -164,7 +164,7 @@ export default function Tables() {
             </button>
           </header>
           <div className="grid grid-cols-[180px_minmax(0,1fr)] gap-3 items-start">
-            <div className="kb-tree" aria-label="Nhóm bảng và bảng">
+            <div className="border border-line rounded-[14px] bg-white py-2.5 px-2 flex flex-col gap-px text-[13px]" aria-label="Nhóm bảng và bảng">
               <div className="nav-label pt-0.5 pb-1.5 px-2">Nhóm bảng</div>
               {(tree || []).map((t, i_t) => (
                 <div key={i_t} className={t.cls} title={t.tip}>
@@ -185,7 +185,7 @@ export default function Tables() {
               </div>
             </div>
             <div className={areaCls}>
-              <div className="kb-bar" role="toolbar" aria-label="Thanh công cụ kiểu xem">
+              <div className="flex gap-0.5 items-center py-2 px-2.5 border-b border-b-line relative flex-wrap" role="toolbar" aria-label="Thanh công cụ kiểu xem">
                 <button className="kb-tb view" type="button">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1746a2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M4 5h16v14H4zM4 10h16M10 10v9" />
@@ -196,7 +196,7 @@ export default function Tables() {
                   </svg>
                 </button>
                 {" "}
-                <span className="kb-sep" />
+                <span className="w-px h-5 bg-line my-0 mx-1.5" />
                 {" "}
                 {(tools || []).map((b, i_b) => (
                   <button key={i_b} className={b.cls} type="button" onClick={b.pick} aria-expanded={b.open}>
@@ -216,33 +216,33 @@ export default function Tables() {
                   <input className="input sm w-full" placeholder="Tìm trong kiểu xem" aria-label="Tìm trong kiểu xem" />
                 </label>
                 {popFilter ? (
-                  <div className="kb-pop left-49 w-117.5" role="dialog" aria-label="Bộ lọc">
+                  <div className="left-49 w-117.5 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Bộ lọc">
                     <div className="row-between">
                       <b className="text-strong">Lọc dòng</b>
                       <button className="link text-[12.5px] min-h-5.5" type="button">Chép từ kiểu xem khác</button>
                     </div>
-                    <div className="kb-fr">
+                    <div className="grid grid-cols-[64px_118px_118px_minmax(0,1fr)_20px] gap-1.5 items-center">
                       <span className="muted">Khi</span>
-                      <span className="kb-fb">Sức chứa <span>▾</span></span>
-                      <span className="kb-fb">lớn hơn hoặc bằng <span>▾</span></span>
-                      <span className="kb-fb">6</span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Sức chứa <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">lớn hơn hoặc bằng <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">6</span>
                       <span className="muted">✕</span>
                     </div>
-                    <div className="kb-fr items-start">
-                      <span className="kb-fb">Và <span>▾</span></span>
-                      <div className="kb-fg col-[2_/_5]">
-                        <div className="kb-fr grid-cols-[46px_100px_70px_minmax(0,1fr)_16px]">
+                    <div className="items-start grid grid-cols-[64px_118px_118px_minmax(0,1fr)_20px] gap-1.5">
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Và <span>▾</span></span>
+                      <div className="col-[2_/_5] border border-line-strong rounded-[10px] bg-[#f9fafb] p-2 flex flex-col gap-1.5">
+                        <div className="grid-cols-[46px_100px_70px_minmax(0,1fr)_16px] grid gap-1.5 items-center">
                           <span className="muted">Khi</span>
-                          <span className="kb-fb">Thiết bị <span>▾</span></span>
-                          <span className="kb-fb">có <span>▾</span></span>
-                          <span className="kb-fb">Màn hình</span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Thiết bị <span>▾</span></span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">có <span>▾</span></span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Màn hình</span>
                           <span className="muted">✕</span>
                         </div>
-                        <div className="kb-fr grid-cols-[46px_100px_70px_minmax(0,1fr)_16px]">
-                          <span className="kb-fb">Hoặc</span>
-                          <span className="kb-fb">Thiết bị <span>▾</span></span>
-                          <span className="kb-fb">có <span>▾</span></span>
-                          <span className="kb-fb">Máy chiếu</span>
+                        <div className="grid-cols-[46px_100px_70px_minmax(0,1fr)_16px] grid gap-1.5 items-center">
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Hoặc</span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Thiết bị <span>▾</span></span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">có <span>▾</span></span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Máy chiếu</span>
                           <span className="muted">✕</span>
                         </div>
                         <button className="link text-[12.5px] min-h-5.5 self-start" type="button">+ Thêm điều kiện vào nhóm</button>
@@ -256,25 +256,25 @@ export default function Tables() {
                   </div>
                 ) : null}
                 {popSort ? (
-                  <div className="kb-pop left-70 w-80" role="dialog" aria-label="Sắp xếp">
+                  <div className="left-70 w-80 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Sắp xếp">
                     <b className="text-strong">Chưa sắp xếp</b>
                     <p className="small muted m-0">Sắp xếp theo một hay nhiều trường. Dòng mới vẫn hiện đúng chỗ.</p>
-                    <span className="kb-fb w-50">Chọn trường để sắp xếp <span>▾</span></span>
+                    <span className="w-50 h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Chọn trường để sắp xếp <span>▾</span></span>
                   </div>
                 ) : null}
                 {popGroup ? (
-                  <div className="kb-pop left-90 w-90" role="dialog" aria-label="Gom nhóm">
+                  <div className="left-90 w-90 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Gom nhóm">
                     <b className="text-strong">Gom nhóm theo</b>
                     <div className="grid grid-cols-[minmax(0,1fr)_120px_16px] gap-1.5 items-center">
-                      <span className="kb-fb">Tầng <span>▾</span></span>
-                      <span className="kb-fb">A → Z <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Tầng <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">A → Z <span>▾</span></span>
                       <span className="muted">✕</span>
                     </div>
                     <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm cấp gom nhóm</button>
                   </div>
                 ) : null}
                 {popFields ? (
-                  <div className="kb-pop left-115 w-75" role="dialog" aria-label="Ẩn trường">
+                  <div className="left-115 w-75 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Ẩn trường">
                     <label className="search">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
@@ -304,7 +304,7 @@ export default function Tables() {
                   </div>
                 ) : null}
                 {popHeight ? (
-                  <div className="kb-pop left-140 w-65" role="dialog" aria-label="Chiều cao dòng">
+                  <div className="left-140 w-65 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Chiều cao dòng">
                     <b className="text-strong">Chiều cao dòng</b>
                     <div className="segmented" role="radiogroup" aria-label="Chiều cao dòng">
                       {(heights || []).map((h, i_h) => (
@@ -314,7 +314,7 @@ export default function Tables() {
                   </div>
                 ) : null}
                 {popShare ? (
-                  <div className="kb-pop left-150 w-82.5" role="dialog" aria-label="Chia sẻ kiểu xem">
+                  <div className="left-150 w-82.5 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Chia sẻ kiểu xem">
                     <div className="row-between">
                       <b className="text-strong">Chia sẻ kiểu xem trong công ty</b>
                       <span className="chip chip-plain text-[11.5px]">
@@ -324,10 +324,10 @@ export default function Tables() {
                         Cần đăng nhập
                       </span>
                     </div>
-                    <div className="kb-fb mono text-[12px]">kobo.local/v/phong-hop-tat-ca <span>Chép</span></div>
+                    <div className="mono text-[12px] h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden">kobo.local/v/phong-hop-tat-ca <span>Chép</span></div>
                     <div className="grid grid-cols-[70px_minmax(0,1fr)] gap-1.5 items-center">
                       <span className="muted">Hết hạn</span>
-                      <span className="kb-fb">31/12/2026 <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">31/12/2026 <span>▾</span></span>
                     </div>
                     <p className="small muted m-0">
                       Người mở phải đăng nhập MiraiKobo và có quyền xem bảng. Trường bị ẩn với họ vẫn ẩn. Hết hạn thì liên kết ngừng mở được.
@@ -353,7 +353,7 @@ export default function Tables() {
                 </div>
                 {(groups || []).map((grp, i_grp) => (
                   <Fragment key={i_grp}>
-                    <div className="kb-grp">
+                    <div className="flex gap-2 items-center min-h-8 py-0 px-2.5 bg-bg border-b border-b-line text-[12.5px] text-strong font-semibold min-w-225.5">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M6 9l6 6 6-6" />
                       </svg>
@@ -365,7 +365,7 @@ export default function Tables() {
                       <div key={i_r} className={r.cls} role="row" onClick={r.pick} aria-selected={r.on}>
                         <span className="n">
                           {r.n}
-                          <span className="kb-exp" title="Mở rộng dòng">
+                          <span className="w-5 h-5 rounded-md inline-flex items-center justify-center text-muted border border-line-strong bg-white" title="Mở rộng dòng">
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                             </svg>
@@ -384,7 +384,7 @@ export default function Tables() {
                           ))}
                         </span>
                         {" "}
-                        <span><span className="mini-av">{r.ownerInit}</span>{r.owner}</span>
+                        <span><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ownerInit}</span>{r.owner}</span>
                         {" "}
                         <span className="num">{r.bookings}</span>
                         {" "}
@@ -410,9 +410,9 @@ export default function Tables() {
                 </div>
               </div>
               {isOpen ? (
-                <div className="kb-back">
-                  <div className="kb-modal" role="dialog" aria-label="Chi tiết dòng">
-                    <div className="kb-mf">
+                <div className="absolute inset-0 bg-[rgb(20_24_32_/_.28)] rounded-[14px] z-[8] flex justify-center items-start py-6.5 px-5">
+                  <div className="w-full max-w-220 bg-white rounded-2xl [box-shadow:0_24px_60px_rgb(16_24_40_/_.25)] grid grid-cols-[minmax(0,1fr)_300px] overflow-hidden" role="dialog" aria-label="Chi tiết dòng">
+                    <div className="py-4.5 px-5.5 flex flex-col gap-3">
                       <div className="flex gap-2.5 items-start">
                         <div className="flex-1 min-w-0">
                           <small className="muted">Danh mục phòng họp · dòng {sel.n}</small>
@@ -450,7 +450,7 @@ export default function Tables() {
                       </div>
                       <div className="kb-fl">
                         <small>Phụ trách · Người</small>
-                        <div className="kb-fv"><span className="mini-av">{sel.ownerInit}</span>{sel.owner}</div>
+                        <div className="kb-fv"><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{sel.ownerInit}</span>{sel.owner}</div>
                       </div>
                       <div className="kb-fl"><small>Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng</small><div className="kb-fv ro">{sel.bookings}</div></div>
                       <div className="kb-fl"><small>Tình trạng · Công thức</small><div className="kb-fv ro"><span className={sel.stCls}>{sel.st}</span></div></div>
@@ -465,7 +465,7 @@ export default function Tables() {
                       </div>
                       <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm trường</button>
                     </div>
-                    <div className="kb-side">
+                    <div className="border-l border-l-line bg-[#fbfbfc] flex flex-col min-h-140">
                       <div className="tabs pt-1.5 pb-0 px-3">
                         {(tabs || []).map((t, i_t) => (
                           <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
@@ -475,7 +475,7 @@ export default function Tables() {
                         <div className="flex flex-col gap-3 p-3.5 flex-1">
                           {(sel.comments || []).map((c, i_c) => (
                             <div key={i_c} className="flex gap-2 items-start">
-                              <span className="mini-av w-6.5 h-6.5">{c.init}</span>
+                              <span className="w-6.5 h-6.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{c.init}</span>
                               <div className="min-w-0">
                                 <b className="text-[13px] font-semibold">{c.who}</b>
                                 {" "}
@@ -495,16 +495,16 @@ export default function Tables() {
                       {isHistory ? (
                         <div className="pt-1 pb-3.5 px-3.5 flex flex-col">
                           {(sel.history || []).map((h, i_h) => (
-                            <div key={i_h} className="kb-he">
+                            <div key={i_h} className="flex flex-col gap-0.75 py-2.5 px-0 border-b border-b-line">
                               <div className="flex gap-1.5 items-center">
-                                <span className="mini-av">{h.init}</span>
+                                <span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{h.init}</span>
                                 <b className="text-[12.5px] font-semibold">{h.who}</b>
                                 <small className="muted ml-auto">{h.at}</small>
                               </div>
                               <small className="muted pl-7">{h.field}</small>
                               <div className="pl-7 text-[12.5px] flex gap-1 flex-wrap">
-                                <span className="kb-old">{h.from}</span>
-                                <span className="kb-new">{h.to}</span>
+                                <span className="bg-[#fde7e7] text-[#a12a2a] line-through rounded-sm py-0 px-1">{h.from}</span>
+                                <span className="bg-[#e3f4ec] text-[#0f6b4e] rounded-sm py-0 px-1">{h.to}</span>
                               </div>
                             </div>
                           ))}

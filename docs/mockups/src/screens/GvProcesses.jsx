@@ -388,7 +388,7 @@ export default function GvProcesses() {
             <a className="btn" href="#/GvWorkflow">Sửa quy trình</a>
           </header>
           <div className="row-between flex-wrap gap-2.5">
-            <div className="gp-flt" role="radiogroup" aria-label="Lọc bước theo loại">
+            <div className="flex gap-1.5 items-center flex-wrap" role="radiogroup" aria-label="Lọc bước theo loại">
               {(filters || []).map((f, i_f) => (
                 <button key={i_f} className={f.cls} type="button" role="radio" aria-checked={f.on} onClick={f.pick}>
                   <i style={{ background: `${f.color}` }} />
@@ -400,7 +400,7 @@ export default function GvProcesses() {
             <span className="small muted">{statusLine}</span>
           </div>
           <div className="grid grid-cols-[224px_minmax(0,1fr)] gap-3.5 items-start">
-            <nav className="gp-list" aria-label="Danh sách quy trình">
+            <nav className="border border-line rounded-[14px] bg-white p-2 flex flex-col gap-px" aria-label="Danh sách quy trình">
               {(groups || []).map((g, i_g) => (
                 <Fragment key={i_g}>
                   <div className="gp-gl"><span>{g.label}</span><span>{g.count}</span></div>
@@ -420,14 +420,14 @@ export default function GvProcesses() {
             </nav>
             <div className="flex flex-col gap-3.5 min-w-0">
               <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-3.5 items-stretch">
-                <section className="gp-canvas" aria-label="Sơ đồ trạng thái">
+                <section className="relative border border-line rounded-[14px] bg-[#fbfbfc] [background-image:radial-gradient(#dfe3ea_1.2px,transparent_1.2px)] [background-size:16px_16px] flex flex-col min-w-0 overflow-hidden" aria-label="Sơ đồ trạng thái">
                   <div className="gp-chead">
                     <div className="flex-1 min-w-0"><b>{p.name}</b><small>{p.desc}</small></div>
-                    <span className="gp-pk" title="Gói">{p.pack}</span>
+                    <span className="font-mono text-[11px] text-[#4b5563] bg-[#f1f2f5] rounded-md py-px px-1.5 whitespace-nowrap flex-none" title="Gói">{p.pack}</span>
                     <span className={p.stChip}>{p.status}</span>
                   </div>
-                  <div className="gp-board">
-                    <svg className="gp-svg" width="580" height="330" viewBox="0 0 580 330" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <div className="relative w-145 h-82.5 mt-1 mb-0 mx-auto">
+                    <svg className="absolute left-0 top-0 pointer-events-none" width="580" height="330" viewBox="0 0 580 330" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d={dDong} stroke="#7b8494" strokeWidth="1.8" style={{ opacity: `${opDong}` }} />
                       <path d={dQuytac} stroke="#0f6b4e" strokeWidth="1.8" style={{ opacity: `${opQuytac}` }} />
                       <path d={dHoso} stroke="#1746a2" strokeWidth="2" style={{ opacity: `${opHoso}` }} />
@@ -448,7 +448,7 @@ export default function GvProcesses() {
                         ) : null}
                         {" "}
                         {n.hasBadge ? (
-                          <span className="gp-badge">{n.badge}</span>
+                          <span className="absolute -right-2 -top-3.75 inline-flex items-center py-0 px-1.5 h-4.5 rounded-full bg-[#e3f4ec] text-[#0f6b4e] text-[10px] font-semibold whitespace-nowrap border border-[#bfe5d3]">{n.badge}</span>
                         ) : null}
                       </div>
                     ))}
@@ -487,7 +487,7 @@ export default function GvProcesses() {
                   </dl>
                 </aside>
               </div>
-              <section className="gp-tbl" aria-label="Bảng bước">
+              <section className="border border-line rounded-[14px] bg-white overflow-hidden" aria-label="Bảng bước">
                 <div className="gp-thead"><b>Các bước: {p.name}</b><span className="grow" /><span className="small muted">{p.counts}</span></div>
                 <div className="gp-row h">
                   <span>Bước</span>
@@ -499,7 +499,7 @@ export default function GvProcesses() {
                 </div>
                 {(steps || []).map((s, i_s) => (
                   <div key={i_s} className={s.cls} onClick={s.pick}>
-                    <span className="gp-st"><i className="gp-n">{s.n}</i><span><span className={s.tagCls}>{s.tagLabel}</span><b>{s.t}</b></span></span>
+                    <span className="gp-st"><i className="not-italic flex-none w-5 h-5 rounded-full bg-[#eef0f3] text-[#4b5563] text-[11px] font-bold inline-flex items-center justify-center">{s.n}</i><span><span className={s.tagCls}>{s.tagLabel}</span><b>{s.t}</b></span></span>
                     {" "}
                     <span>{s.who}</span>
                     <span>{s.via}</span>

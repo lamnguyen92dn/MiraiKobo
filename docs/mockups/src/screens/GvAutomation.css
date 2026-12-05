@@ -1,21 +1,15 @@
 /* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-GvAutomation, nằm trong lớp base sau styles.css. */
 @layer base {
   :where(.scr-GvAutomation) .page { max-width:none }
-  :where(.scr-GvAutomation) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
   :where(.scr-GvAutomation) .nav-badge { margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#a12a2a;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center }
   :where(.scr-GvAutomation) .gx-pk { display:flex;gap:6px;align-items:center;width:100%;padding:7px 4px 3px;border:0;background:transparent;font:inherit;color:#4b5563;cursor:pointer;text-align:left }
   :where(.scr-GvAutomation) .gx-pk b { font-size:12.5px;color:#141820;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0 }
   :where(.scr-GvAutomation) .gx-pk small { font-size:11.5px;color:#6b7280;margin-left:auto;flex:none }
-  :where(.scr-GvAutomation) .gx-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;color:#6b7280;background:#f1f2f5;border-radius:6px;padding:0 5px;flex:none }
-  :where(.scr-GvAutomation) .gx-car { width:12px;color:#9aa1ad;font-size:10px;flex:none }
   :where(.scr-GvAutomation) .gx-fl { display:flex;flex-direction:column;gap:2px;width:100%;padding:8px 10px;border:1.5px solid #eceef2;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer }
   :where(.scr-GvAutomation) .gx-fl:hover { border-color:#b9c6e4 }
   :where(.scr-GvAutomation) .gx-fl.on { border:2px solid #1746a2;padding:7.5px 9.5px;background:#f7f9fd }
   :where(.scr-GvAutomation) .gx-fl b { font-size:13.5px;color:#141820 }
   :where(.scr-GvAutomation) .gx-fl small { font-size:11.5px;color:#6b7280;line-height:1.35 }
-  :where(.scr-GvAutomation) .wf { position:relative;border:1px solid #eceef2;border-radius:16px;background-color:#fbfbfc;background-image:radial-gradient(#dfe3ea 1.2px,transparent 1.2px);background-size:16px 16px;padding:52px 14px 60px;display:flex;flex-direction:column;align-items:center;min-height:860px;overflow:hidden }
-  :where(.scr-GvAutomation) .wn { display:flex;flex-direction:column;align-items:center;gap:4px }
-  :where(.scr-GvAutomation) .wn-lab { font-size:11.5px;color:#6b7280;font-weight:500;text-align:center }
   :where(.scr-GvAutomation) .wn-card { width:300px;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgb(16 24 40 / .05);font:inherit;color:inherit;text-align:left;cursor:pointer }
   :where(.scr-GvAutomation) .wn-card.sm { width:206px;padding:9px 10px;gap:8px }
   :where(.scr-GvAutomation) .wn-card:hover { border-color:#b9c6e4 }
@@ -25,22 +19,13 @@
   :where(.scr-GvAutomation) .wn-ic.trig { background:#fdf1dc;color:#8a5300 }
   :where(.scr-GvAutomation) .wn-ic.flow { background:#eef0f3;color:#4b5563 }
   :where(.scr-GvAutomation) .wn-ic.zalo { background:#e3f4ec;color:#0f6b4e }
-  :where(.scr-GvAutomation) .wn-t { font-weight:600;font-size:13px;color:#141820;line-height:1.3;display:block }
-  :where(.scr-GvAutomation) .wn-s { font-size:11.5px;color:#6b7280;line-height:1.3 }
-  :where(.scr-GvAutomation) .grip { color:#9aa1ad;font-size:13px;letter-spacing:-2px;flex:none;cursor:grab }
-  :where(.scr-GvAutomation) .we { display:flex;flex-direction:column;align-items:center }
   :where(.scr-GvAutomation) .we-line { width:2px;height:12px;background:#d9dee7 }
   :where(.scr-GvAutomation) .plus { width:22px;height:22px;border-radius:999px;border:1.5px solid #c9d0dc;background:#fff;color:#6b7280;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-size:14px;line-height:1 }
   :where(.scr-GvAutomation) .plus.on { background:#1746a2;border-color:#1746a2;color:#fff }
   :where(.scr-GvAutomation) .loop { border:1.5px dashed #c9d3ea;border-radius:18px;background:rgb(23 70 162 / .025);padding:12px 12px 14px;display:flex;flex-direction:column;align-items:center }
-  :where(.scr-GvAutomation) .br { position:relative;display:flex;gap:14px;align-items:flex-start }
-  :where(.scr-GvAutomation) .br-bar { position:absolute;top:0;left:25%;right:25%;height:2px;background:#d9dee7 }
-  :where(.scr-GvAutomation) .br-col { display:flex;flex-direction:column;align-items:center }
-  :where(.scr-GvAutomation) .wf-top { position:absolute;left:14px;right:14px;top:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;z-index:1 }
   :where(.scr-GvAutomation) .menu { position:absolute;right:14px;top:120px;width:290px;border:1px solid #e3e6eb;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:12px;display:flex;flex-direction:column;gap:4px;z-index:3 }
   :where(.scr-GvAutomation) .mi { display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;font-size:12.5px }
   :where(.scr-GvAutomation) .mi.no { color:#9aa1ad;cursor:not-allowed;opacity:.75 }
   :where(.scr-GvAutomation) .pill { display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:500;white-space:nowrap }
   :where(.scr-GvAutomation) .pill.link::before { content:"⛓ ";font-size:10px }
-  :where(.scr-GvAutomation) .fx { border:1px solid #e3e6eb;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:2;background:#fff }
 }

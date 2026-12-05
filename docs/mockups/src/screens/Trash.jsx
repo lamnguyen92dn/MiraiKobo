@@ -126,7 +126,7 @@ export default function Trash() {
   return (
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
-        <div className="page tr-wrap">
+        <div className="page relative">
           <header className="page-head">
             <div>
               <p className="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Thùng rác và ảnh chụp</p>
@@ -140,9 +140,9 @@ export default function Trash() {
             ))}
           </div>
           {isTrash ? (
-            <div className="tr-layout">
-              <aside className="tr-side" aria-label="Chọn nơi xem thùng rác">
-                <div className="tr-sh">Đơn vị</div>
+            <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-4 items-start">
+              <aside className="border border-line rounded-[14px] bg-white py-2.5 px-2 flex flex-col gap-0.5" aria-label="Chọn nơi xem thùng rác">
+                <div className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] pt-1.5 pb-1 px-2.5 uppercase">Đơn vị</div>
                 {(apps || []).map((a, i_a) => (
                   <button key={i_a} className={a.cls} type="button" onClick={a.pick} title={a.tip}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -154,7 +154,7 @@ export default function Trash() {
                 ))}
                 <p className="small muted mt-2.5 mb-1 mx-2.5 leading-[1.5]">Nguồn ngoài (CSDL nhân sự) chỉ đọc nên không có thùng rác.</p>
               </aside>
-              <section className="tr-main" aria-label="Các mục đã xóa">
+              <section className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5 min-h-140" aria-label="Các mục đã xóa">
                 <div className="row-between items-start gap-3">
                   <div><h2 className="m-0 text-[18px]">{cur.heading}</h2><p className="small muted mt-1 mb-0 mx-0">{cur.sub}</p></div>
                   <button className="btn sm danger-outline" type="button" onClick={askEmpty} disabled={cur.noEmpty}>{cur.emptyLabel}</button>
@@ -175,15 +175,15 @@ export default function Trash() {
                       <span className={e.avCls}>{e.ini}</span>
                       <div className="min-w-0">
                         <div className="tr-line"><b>{e.who}</b> đã xóa {e.what} <b>{e.title}</b> {e.from}</div>
-                        <div className="tr-meta"><span>{e.ago}</span><span className={e.leftCls}>{e.left}</span></div>
+                        <div className="flex gap-2 items-center flex-wrap mt-0.75 text-[12.5px] text-muted"><span>{e.ago}</span><span className={e.leftCls}>{e.left}</span></div>
                         {e.hasMore ? (
-                          <div className="tr-more">{e.more}</div>
+                          <div className="mt-1 text-[12.5px] text-[#4b5563]">{e.more}</div>
                         ) : null}
                         {e.hasDep ? (
-                          <div className="tr-dep">{e.dep}</div>
+                          <div className="mt-1.5 text-[12.5px] text-[#8a5300] bg-[#fdf1dc] rounded-lg py-1.5 px-2.25 inline-block">{e.dep}</div>
                         ) : null}
                       </div>
-                      <div className="tr-acts">
+                      <div className="flex gap-1.5 items-center">
                         {e.canRestore ? (
                           <button className="btn sm" type="button" onClick={e.restore}>Khôi phục</button>
                         ) : null}
@@ -214,9 +214,9 @@ export default function Trash() {
             </div>
           ) : null}
           {isSnap ? (
-            <div className="tr-layout">
-              <aside className="tr-side" aria-label="Chọn thứ cần chụp">
-                <div className="tr-sh">Chụp gì</div>
+            <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-4 items-start">
+              <aside className="border border-line rounded-[14px] bg-white py-2.5 px-2 flex flex-col gap-0.5" aria-label="Chọn thứ cần chụp">
+                <div className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] pt-1.5 pb-1 px-2.5 uppercase">Chụp gì</div>
                 {(targets || []).map((a, i_a) => (
                   <button key={i_a} className={a.cls} type="button" onClick={a.pick}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -228,7 +228,7 @@ export default function Trash() {
                 ))}
                 <p className="small muted mt-2.5 mb-1 mx-2.5 leading-[1.5]">Ảnh chụp tự xóa sau 30 ngày. Dữ liệu nguồn ngoài không nằm trong ảnh chụp.</p>
               </aside>
-              <section className="tr-main" aria-label="Ảnh chụp">
+              <section className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5 min-h-140" aria-label="Ảnh chụp">
                 <div>
                   <h2 className="m-0 text-[18px]">Ảnh chụp của {tg.name}</h2>
                   <p className="small muted mt-1 mb-0 mx-0">{tg.desc} Mỗi ảnh chụp giữ 30 ngày.</p>
@@ -268,14 +268,14 @@ export default function Trash() {
                             <span key={i_c} className={c.cls}>{c.t}</span>
                           ))}
                         </div>
-                        <div className="tr-meta"><span>{s.by} · {s.at}</span><span>{s.kept}</span></div>
+                        <div className="flex gap-2 items-center flex-wrap mt-0.75 text-[12.5px] text-muted"><span>{s.by} · {s.at}</span><span>{s.kept}</span></div>
                         {s.isRestored ? (
                           <div className="callout info mt-2">
                             <span>Đã khôi phục thành {tg.noun} mới “{tg.short} (khôi phục 04/12)”. Luồng tự động trong bản sao ở trạng thái Nháp.</span>
                           </div>
                         ) : null}
                       </div>
-                      <div className="tr-acts">
+                      <div className="flex gap-1.5 items-center">
                         <button className="btn sm" type="button" onClick={s.restore}>Khôi phục</button>
                         {" "}
                         <button className="icon-btn w-8 h-8" type="button" aria-label="Xóa ảnh chụp" onClick={s.del}>
@@ -298,7 +298,7 @@ export default function Trash() {
             </div>
           ) : null}
           {hasDlg ? (
-            <div className="tr-ov" role="presentation">
+            <div className="absolute inset-0 bg-[rgb(16_24_40_/_.28)] rounded-2xl flex items-start justify-center pt-37.5 z-[8]" role="presentation">
               <div className="tr-dlg" role="dialog" aria-modal="true" aria-label={dlg.title}>
                 <h3>{dlg.title}</h3>
                 <p>{dlg.body}</p>

@@ -411,15 +411,15 @@ export default function GvProjects() {
           </div>
           {isOv ? (
             <>
-              <div className="pj-kpis">
+              <div className="grid grid-cols-4 gap-3.5">
                 {(kpis || []).map((k, i_k) => (
                   <div key={i_k} className="pj-kpi">
-                    <span className="pj-ki" style={{ background: `${k.bg}`, color: `${k.fg}` }}>
+                    <span className="w-10 h-10 rounded-xl grid place-items-center flex-none" style={{ background: `${k.bg}`, color: `${k.fg}` }}>
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={k.d} />
                       </svg>
                     </span>
-                    <div className="min-w-0"><div className="pj-kn">{k.n}</div><div className="pj-kl">{k.l}</div><div className="pj-kf">{k.f}</div></div>
+                    <div className="min-w-0"><div className="text-[26px] font-semibold text-strong leading-[1.15] tabular-nums">{k.n}</div><div className="text-[13px] text-[#4b5563]">{k.l}</div><div className="text-[11.5px] text-[#9aa1ad] mt-0.5 leading-[1.35]">{k.f}</div></div>
                   </div>
                 ))}
               </div>
@@ -430,13 +430,13 @@ export default function GvProjects() {
                     <button className="link" type="button" onClick={goList}>Xem tất cả</button>
                   </div>
                   {(active || []).map((p, i_p) => (
-                    <div key={i_p} className="pj-hrow">
+                    <div key={i_p} className="grid grid-cols-[minmax(0,1fr)_150px_84px] gap-3.5 items-center py-3 px-0 border-t border-t-line">
                       <div className="min-w-0">
                         <div className="flex gap-2 items-center flex-wrap">
-                          <span className="mono pj-code">{p.code}</span>
+                          <span className="mono font-mono text-[12px] text-primary font-semibold">{p.code}</span>
                           <span className={p.hCls} title={p.hWhy}>● {p.hLabel}</span>
                         </div>
-                        <b className="pj-pt">{p.name}</b>
+                        <b className="block font-semibold text-[13.5px] text-strong leading-[1.4] mt-0.75">{p.name}</b>
                         <small className="muted">{p.lead} · Hạn {p.e} · {p.done}/{p.total} việc chi tiết</small>
                       </div>
                       <div>
@@ -478,24 +478,24 @@ export default function GvProjects() {
                     ))}
                   </div>
                 </div>
-                <div className="pj-kpis">
+                <div className="grid grid-cols-4 gap-3.5">
                   {(dd.kpis || []).map((k, i_k) => (
                     <Fragment key={i_k}>
                       {" "}
                       <button className={k.cls} type="button" onClick={k.pick} aria-pressed={k.on}>
-                        <span className="pj-ki" style={{ background: `${k.bg}`, color: `${k.fg}` }}>
+                        <span className="w-10 h-10 rounded-xl grid place-items-center flex-none" style={{ background: `${k.bg}`, color: `${k.fg}` }}>
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d={k.d} />
                           </svg>
                         </span>
-                        <span className="min-w-0"><span className="pj-kn block">{k.n}</span><span className="pj-kl">{k.l}</span></span>
+                        <span className="min-w-0"><span className="block text-[26px] font-semibold text-strong leading-[1.15] tabular-nums">{k.n}</span><span className="text-[13px] text-[#4b5563]">{k.l}</span></span>
                       </button>
                       {" "}
                     </Fragment>
                   ))}
                 </div>
                 {dd.listOpen ? (
-                  <div className="pj-panel p-0 overflow-hidden">
+                  <div className="p-0 overflow-hidden border border-line rounded-[14px] bg-white min-w-0">
                     <div className="row-between py-2.5 px-3 border-b border-b-line">
                       <b className="text-[13.5px] text-strong">{dd.listTitle}</b>
                       <button className="btn sm" type="button" onClick={closeKg}>Đóng</button>
@@ -510,7 +510,7 @@ export default function GvProjects() {
                     </div>
                     {(dd.list || []).map((w, i_w) => (
                       <div key={i_w} className="pj-li">
-                        <span className="mono">{w.pc}</span>
+                        <span className="mono font-mono">{w.pc}</span>
                         <span><small className="muted">{w.seq}.</small> {w.name}</span>
                         <span>{w.who}</span>
                         <span>{w.s} → {w.e}</span>
@@ -526,8 +526,8 @@ export default function GvProjects() {
                   </div>
                 ) : null}
                 <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4">
-                  <div className="pj-panel">
-                    <h4 className="pj-h4">Tiến độ theo khung năng lực (KNL)</h4>
+                  <div className="border border-line rounded-[14px] py-3.5 px-4 bg-white min-w-0">
+                    <h4 className="mt-0 mb-2 mx-0 text-[14px] text-strong font-semibold">Tiến độ theo khung năng lực (KNL)</h4>
                     {(dd.knl || []).map((c, i_c) => (
                       <div key={i_c} className="pj-hb" title={c.tip}>
                         <span>{c.name}</span>
@@ -537,8 +537,8 @@ export default function GvProjects() {
                       </div>
                     ))}
                   </div>
-                  <div className="pj-panel">
-                    <h4 className="pj-h4">Tiến độ theo thành viên</h4>
+                  <div className="border border-line rounded-[14px] py-3.5 px-4 bg-white min-w-0">
+                    <h4 className="mt-0 mb-2 mx-0 text-[14px] text-strong font-semibold">Tiến độ theo thành viên</h4>
                     {(dd.mem || []).map((c, i_c) => (
                       <div key={i_c} className="pj-hb" title={c.tip}>
                         <span>{c.name}</span>
@@ -549,9 +549,9 @@ export default function GvProjects() {
                     ))}
                   </div>
                 </div>
-                <div className="pj-panel">
+                <div className="border border-line rounded-[14px] py-3.5 px-4 bg-white min-w-0">
                   <div className="row-between mb-1.5">
-                    <h4 className="pj-h4 m-0">Xu hướng tiến độ theo tuần</h4>
+                    <h4 className="m-0 text-[14px] text-strong font-semibold">Xu hướng tiến độ theo tuần</h4>
                     <small className="muted">
                       {"Bảng Tiến độ dự án theo tuần · chụp 07:00 thứ Hai · Tuần 30/11 – 06/12: "}
                       <b className="text-strong">{dd.last}</b>
@@ -573,7 +573,7 @@ export default function GvProjects() {
                       ))}
                     </div>
                   </div>
-                  <div className="pj-xl">
+                  <div className="grid grid-cols-10 [margin-left:5%] text-[11px] text-muted text-center tabular-nums">
                     {(dd.trend || []).map((t, i_t) => (
                       <span key={i_t}>{t.label}</span>
                     ))}
@@ -609,11 +609,11 @@ export default function GvProjects() {
               </div>
               {isCards ? (
                 <>
-                  <div className="pj-cards">
+                  <div className="grid grid-cols-2 gap-3.5">
                     {(cards || []).map((c, i_c) => (
-                      <article key={i_c} className="card pj-card">
+                      <article key={i_c} className="card flex flex-col gap-3">
                         <div className="row-between items-start">
-                          <div className="min-w-0"><span className="mono pj-code">{c.code}</span><b className="pj-ct">{c.name}</b></div>
+                          <div className="min-w-0"><span className="mono font-mono text-[12px] text-primary font-semibold">{c.code}</span><b className="block font-semibold text-[15px] text-strong leading-[1.35] mt-0.5">{c.name}</b></div>
                           <span className={c.hCls} title={c.hWhy}>● {c.hLabel}</span>
                         </div>
                         <div className="pj-meta">
@@ -652,7 +652,7 @@ export default function GvProjects() {
                     <Fragment key={i_r}>
                       {" "}
                       <span className="py-0 px-3 text-[13px] gap-2 col-[1]">
-                        <small className="mono">{r.code}</small>
+                        <small className="mono font-mono">{r.code}</small>
                         <span className="whitespace-nowrap overflow-hidden text-ellipsis flex-1">{r.name}</span>
                       </span>
                       {" "}
@@ -686,7 +686,7 @@ export default function GvProjects() {
               </div>
               <div className="flex gap-3 items-start">
                 <div className="flex-1 min-w-0">
-                  <div className="flex gap-2 items-center"><span className="chip pj-c-gray">Dự án</span><span className="mono pj-code">DA-07</span></div>
+                  <div className="flex gap-2 items-center"><span className="chip pj-c-gray">Dự án</span><span className="mono font-mono text-[12px] text-primary font-semibold">DA-07</span></div>
                   <h2 className="mt-1.5 mb-0 mx-0 text-[22px] text-strong">Số hóa hồ sơ lưu trữ 2026</h2>
                 </div>
                 <span className="chip pj-c-blue text-[13px]">Đang thực hiện</span>
@@ -708,7 +708,7 @@ export default function GvProjects() {
                 ))}
               </div>
               {isGh ? (
-                <section className="card pj-req">
+                <section className="card flex flex-col gap-3 border-[#c9d3ea]">
                   <div className="row-between items-start">
                     <div>
                       <h3 className="m-0">Xin gia hạn dự án DA-07</h3>
@@ -716,7 +716,7 @@ export default function GvProjects() {
                     </div>
                     <button className="btn sm" type="button" onClick={closeAct}>Đóng</button>
                   </div>
-                  <div className="pj-g3">
+                  <div className="grid grid-cols-3 gap-y-2.5 gap-x-3.5">
                     <div className="af"><span className="af-label">Hạn hiện tại</span><div className="pj-fbox ro">31/12/2026</div></div>
                     <div className="af"><span className="af-label">Hạn đề nghị *</span><div className="pj-fbox">31/01/2027</div></div>
                     <div className="af"><span className="af-label">Số lần đã gia hạn</span><div className="pj-fbox ro">0</div></div>
@@ -728,7 +728,7 @@ export default function GvProjects() {
                     </div>
                   </div>
                   {gh.sent ? (
-                    <div className="pj-ok">
+                    <div className="py-2.5 px-3 rounded-xl bg-[#e3f4ec] text-[#0f6b4e] text-[13px] border border-[#b7dcc9]">
                       Đã gửi hồ sơ HS-2026-0415 “Gia hạn dự án” · DA-07, đề nghị hạn 31/01/2027. Đang chờ Lãnh đạo phòng Nguyễn Văn An duyệt.
                     </div>
                   ) : null}
@@ -739,7 +739,7 @@ export default function GvProjects() {
                 </section>
               ) : null}
               {isNt ? (
-                <section className="card pj-req">
+                <section className="card flex flex-col gap-3 border-[#c9d3ea]">
                   <div className="row-between items-start">
                     <div>
                       <h3 className="m-0">Nghiệm thu dự án DA-07</h3>
@@ -747,7 +747,7 @@ export default function GvProjects() {
                     </div>
                     <button className="btn sm" type="button" onClick={closeAct}>Đóng</button>
                   </div>
-                  <div className="pj-g3">
+                  <div className="grid grid-cols-3 gap-y-2.5 gap-x-3.5">
                     <div className="af col-span-2">
                       <span className="af-label">Sản phẩm bàn giao</span>
                       <div className="pj-fbox">Kho hồ sơ số, ứng dụng web tra cứu, quy chế khai thác, biên bản nghiệm thu.</div>
@@ -795,8 +795,8 @@ export default function GvProjects() {
                     <div className="card-head"><h3>Khung năng lực của dự án</h3><small className="muted">4 KNL</small></div>
                     <div className="grid grid-cols-4 gap-3">
                       {(det.knl || []).map((c, i_c) => (
-                        <div key={i_c} className="pj-knl">
-                          <small className="mono muted font-semibold">{c.code} · quy đổi 1</small>
+                        <div key={i_c} className="border border-line border-l-3 border-l-primary rounded-xl py-3 px-3.5 min-w-0">
+                          <small className="mono muted font-semibold font-mono">{c.code} · quy đổi 1</small>
                           <b className="block text-[13.5px] text-strong leading-[1.4] mt-1">{c.name}</b>
                           <small className="muted">{c.people} thành viên tham gia</small>
                         </div>

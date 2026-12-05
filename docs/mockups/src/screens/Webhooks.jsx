@@ -179,11 +179,11 @@ export default function Webhooks() {
                     {" "}
                     <button className={w.cls} type="button" onClick={w.pick} aria-pressed={w.on}>
                       <span className="flex flex-col gap-0.75 min-w-0">
-                        <span className="wh-name">{w.name}</span>
-                        <span className="wh-target mono">{w.method} · {w.host} › {w.path}</span>
+                        <span className="font-semibold text-[14px] text-strong">{w.name}</span>
+                        <span className="mono font-mono text-[12.5px] text-muted">{w.method} · {w.host} › {w.path}</span>
                       </span>
                       {" "}
-                      <span className="wh-right">
+                      <span className="flex flex-col items-end gap-1 text-[12px] text-muted">
                         <span>{w.trigger}</span>
                         <span>Lần gọi cuối: {w.last} <span className={w.stChip}>{w.lastSt}</span></span>
                         {w.off ? (
@@ -217,8 +217,8 @@ export default function Webhooks() {
                         <button className="btn sm" type="button" onClick={reactivate}>Bật lại</button>
                       </div>
                     ) : null}
-                    <div className="wh-grid">
-                      <div className="af wh-full m-0">
+                    <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-y-3 gap-x-3.5">
+                      <div className="af m-0 col-span-full">
                         <span className="af-label">Tên</span>
                         <input className="input" defaultValue={cur.name} aria-label="Tên webhook" readOnly />
                       </div>
@@ -228,13 +228,13 @@ export default function Webhooks() {
                       </div>
                       <div className="af m-0">
                         <span className="af-label">Máy chủ đã khai</span>
-                        <div className="wh-box"><b className="mono text-[13px]">{cur.host}</b><span className="grow" /><small>▾</small></div>
+                        <div className="wh-box"><b className="mono text-[13px] font-mono">{cur.host}</b><span className="grow" /><small>▾</small></div>
                       </div>
-                      <div className="af wh-full m-0">
+                      <div className="af m-0 col-span-full">
                         <span className="af-label">Đường dẫn</span>
-                        <input className="input mono text-[13px]" defaultValue={cur.path} aria-label="Đường dẫn" readOnly />
+                        <input className="input mono text-[13px] font-mono" defaultValue={cur.path} aria-label="Đường dẫn" readOnly />
                       </div>
-                      <div className="af wh-full m-0">
+                      <div className="af m-0 col-span-full">
                         <span className="af-label">Tên trường trong dữ liệu gửi</span>
                         <label className="setting-row py-1 px-0">
                           <input className="switch" type="checkbox" checked={cur.names} onChange={toggleNames} />
@@ -259,7 +259,7 @@ export default function Webhooks() {
                             {(events || []).map((e, i_e) => (
                               <div key={i_e} className="wh-ev">
                                 <input type="checkbox" readOnly checked={e.on} aria-label={e.name} />
-                                <span>{e.name} <small className="muted mono">{e.type}</small></span>
+                                <span>{e.name} <small className="muted mono font-mono">{e.type}</small></span>
                                 <span className={e.filterCls}>{e.filter}</span>
                               </div>
                             ))}
@@ -271,9 +271,9 @@ export default function Webhooks() {
                     <div className="wh-sec">
                       <h4>Tiêu đề bổ sung</h4>
                       {(cur.headers || []).map((h, i_h) => (
-                        <div key={i_h} className="wh-hdr">
-                          <input className="input mono text-[12.5px]" defaultValue={h.k} aria-label="Tên tiêu đề" readOnly />
-                          <input className="input mono text-[12.5px]" defaultValue={h.v} aria-label="Giá trị tiêu đề" readOnly />
+                        <div key={i_h} className="grid grid-cols-[200px_minmax(0,1fr)_32px] gap-2 items-center mb-1.5">
+                          <input className="input mono text-[12.5px] font-mono" defaultValue={h.k} aria-label="Tên tiêu đề" readOnly />
+                          <input className="input mono text-[12.5px] font-mono" defaultValue={h.v} aria-label="Giá trị tiêu đề" readOnly />
                           <button className="icon-btn w-8 h-8" type="button" aria-label="Xóa tiêu đề">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
@@ -281,7 +281,7 @@ export default function Webhooks() {
                           </button>
                         </div>
                       ))}
-                      <div className="wh-hdr">
+                      <div className="grid grid-cols-[200px_minmax(0,1fr)_32px] gap-2 items-center mb-1.5">
                         <input className="input" placeholder="Tên" aria-label="Tên tiêu đề mới" readOnly />
                         <input className="input" placeholder="Giá trị" aria-label="Giá trị tiêu đề mới" readOnly />
                         <span />
@@ -294,14 +294,14 @@ export default function Webhooks() {
                         <div>
                           <dt>Khóa ký</dt>
                           <dd>
-                            <span className="mono">whsec_••••••••3f2a</span>
+                            <span className="mono font-mono">whsec_••••••••3f2a</span>
                             {" "}
                             <small className="muted">· trong kho bí mật</small>
                             {" "}
                             <button className="link min-h-0 text-[13px]" type="button">Xoay khóa</button>
                           </dd>
                         </div>
-                        <div><dt>Tiêu đề ký</dt><dd className="mono text-[12.5px]">webhook-id · webhook-timestamp · webhook-signature</dd></div>
+                        <div><dt>Tiêu đề ký</dt><dd className="mono text-[12.5px] font-mono">webhook-id · webhook-timestamp · webhook-signature</dd></div>
                         <div><dt>Gửi lại khi lỗi</dt><dd>Mỗi sự kiện gửi tối đa 5 lần: lần đầu và 4 lần gửi lại sau 1, 5, 15, 60 phút</dd></div>
                         <div><dt>Tự tắt</dt><dd>Khi 5 sự kiện liên tiếp đều lỗi, báo người tạo webhook</dd></div>
                       </dl>
@@ -330,19 +330,19 @@ export default function Webhooks() {
                   <>
                     <div className="row-between"><small>{cur.callSummary}</small><small className="muted">Giữ nhật ký 30 ngày</small></div>
                     {(calls || []).map((c, i_c) => (
-                      <div key={i_c} className="wh-call">
+                      <div key={i_c} className="border border-line rounded-xl bg-white overflow-hidden">
                         <button className="wh-call-head" type="button" onClick={c.toggle} aria-expanded={c.open}>
                           <span className="flex flex-col gap-0.5 min-w-0">
-                            <span className="wh-type">{c.type}</span>
-                            <small className="muted mono overflow-hidden text-ellipsis whitespace-nowrap">{c.url}</small>
+                            <span className="font-mono text-[12.5px] text-strong font-semibold">{c.type}</span>
+                            <small className="muted mono overflow-hidden text-ellipsis whitespace-nowrap font-mono">{c.url}</small>
                           </span>
                           <small className="muted">{c.at} · {c.attempt}</small>
                           <span className={c.chip}>{c.st} {c.caret}</span>
                         </button>
                         {c.open ? (
-                          <div className="wh-call-body">
-                            <div><span className="wh-lab">Yêu cầu</span><pre className="pl-pre max-h-55">{c.req}</pre></div>
-                            <div><span className="wh-lab">Phản hồi</span><pre className="pl-pre max-h-55">{c.res}</pre></div>
+                          <div className="grid grid-cols-[1fr_1fr] gap-2.5 pt-0 pb-3 px-3">
+                            <div><span className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] uppercase">Yêu cầu</span><pre className="pl-pre max-h-55">{c.req}</pre></div>
+                            <div><span className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] uppercase">Phản hồi</span><pre className="pl-pre max-h-55">{c.res}</pre></div>
                           </div>
                         ) : null}
                       </div>
@@ -364,9 +364,9 @@ export default function Webhooks() {
                     {" "}
                     <small className="muted">{test.note}</small>
                     {" "}
-                    <span className="wh-lab">Yêu cầu</span>
+                    <span className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] uppercase">Yêu cầu</span>
                     <pre className="pl-pre max-h-57.5">{test.req}</pre>
-                    <span className="wh-lab">Phản hồi</span>
+                    <span className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] uppercase">Phản hồi</span>
                     <pre className="pl-pre max-h-30">{test.res}</pre>
                   </>
                 ) : null}
@@ -377,7 +377,7 @@ export default function Webhooks() {
                 ) : null}
               </section>
               <section className="card flex flex-col gap-2" aria-label="Mẫu dữ liệu gửi">
-                <div className="row-between"><h3 className="m-0">Mẫu dữ liệu gửi</h3><small className="mono muted">{payloadType}</small></div>
+                <div className="row-between"><h3 className="m-0">Mẫu dữ liệu gửi</h3><small className="mono muted font-mono">{payloadType}</small></div>
                 <pre className="pl-pre max-h-82.5">{payload}</pre>
               </section>
               <section className="card flex flex-col gap-1.5" aria-label="Giới hạn">

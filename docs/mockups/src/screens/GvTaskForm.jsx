@@ -253,7 +253,7 @@ export default function GvTaskForm() {
                 <span>Phòng quản lý <b>Phòng Tổng hợp</b></span>
                 <span>Người lập <b>Nguyễn Văn An · Lãnh đạo</b></span>
                 <span>Mã <b>{codeText}</b></span>
-                <span>Trạng thái hiện tại <span className="gv-st bg-[#eef0f3] text-[#4b5563]">{curStatus}</span></span>
+                <span>Trạng thái hiện tại <span className="bg-[#eef0f3] text-[#4b5563] inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">{curStatus}</span></span>
               </div>
               {isEdit ? (
                 <div className="callout info">
@@ -264,8 +264,8 @@ export default function GvTaskForm() {
                 </div>
               ) : null}
               <div className="grid grid-cols-[minmax(0,1fr)_576px] gap-4 items-start">
-                <div className="gf-col">
-                  <section className="card gf-blk" aria-label="Thông tin chung">
+                <div className="flex flex-col gap-3.5 min-w-0">
+                  <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Thông tin chung">
                     <div className="gf-bh"><h3>Thông tin chung</h3><span className="chip chip-ok">Đã đủ</span></div>
                     <div className="gf-g2">
                       <div className="gf-f af-wide">
@@ -314,7 +314,7 @@ export default function GvTaskForm() {
                             </svg>
                           </button>
                         </div>
-                        <span className="gf-hint">{leadHint}</span>
+                        <span className="text-[11.5px] text-muted leading-[1.4]">{leadHint}</span>
                       </div>
                       <div className="gf-f">
                         <label>Ưu tiên <span className="req-star">*</span></label>
@@ -336,7 +336,7 @@ export default function GvTaskForm() {
                       </div>
                     </div>
                   </section>
-                  <section className="card gf-blk" aria-label="Thông tin bổ sung theo Loại công việc">
+                  <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Thông tin bổ sung theo Loại công việc">
                     <div className="gf-bh"><h3>Thông tin bổ sung theo Loại công việc</h3><span className={chungChip}>{chungText}</span></div>
                     {typeChanged ? (
                       <div className="callout info py-1.75 px-2.5">
@@ -344,7 +344,7 @@ export default function GvTaskForm() {
                       </div>
                     ) : null}
                     {noExtra ? (
-                      <div className="gf-drop justify-center">Loại "Công việc thường" không có trường bổ sung.</div>
+                      <div className="justify-center border-[1.5px] border-dashed border-[#d5dbe6] rounded-xl py-2.5 px-3 text-[12.5px] text-muted flex gap-2.5 items-center">Loại "Công việc thường" không có trường bổ sung.</div>
                     ) : null}
                     <div className="gf-g2">
                       {(extra || []).map((f, i_f) => (
@@ -388,8 +388,8 @@ export default function GvTaskForm() {
                     ) : null}
                   </section>
                 </div>
-                <div className="gf-col">
-                  <section className="card gf-blk" aria-label="Thành viên, KNL và phân bổ tỷ lệ">
+                <div className="flex flex-col gap-3.5 min-w-0">
+                  <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Thành viên, KNL và phân bổ tỷ lệ">
                     <div className="gf-bh"><h3>Thành viên, KNL và phân bổ tỷ lệ</h3><span className={knlChip}>{knlChipText}</span></div>
                     <div className="gf-g2">
                       <div className="gf-f">
@@ -415,7 +415,7 @@ export default function GvTaskForm() {
                         </div>
                       </div>
                     </div>
-                    <div className="gf-mem">
+                    <div className="flex gap-1.5 flex-wrap">
                       {(people || []).map((pp, i_pp) => (
                         <span key={i_pp} className="gf-chipm">
                           <b>{pp.name}</b>
@@ -437,14 +437,14 @@ export default function GvTaskForm() {
                         </button>
                       </div>
                     </div>
-                    <p className="gf-rule">Tỷ trọng các KNL cộng lại phải bằng 100%. Trong mỗi KNL, tổng tỷ lệ của các thành viên phải bằng 100%.</p>
-                    <div className="gf-mx" role="grid" aria-label="Ma trận phân bổ KNL">
+                    <p className="m-0 py-2 px-2.5 rounded-[10px] bg-[#f7f8fa] text-[12px] text-[#4b5563] leading-[1.5]">Tỷ trọng các KNL cộng lại phải bằng 100%. Trong mỗi KNL, tổng tỷ lệ của các thành viên phải bằng 100%.</p>
+                    <div className="border border-line-strong rounded-xl overflow-hidden" role="grid" aria-label="Ma trận phân bổ KNL">
                       <div className="gf-mr gf-mh">
                         <span><b className="text-[12px]">Thành viên</b></span>
                         {(knl || []).map((k, i_k) => (
                           <span key={i_k}>
-                            <span className="gf-code">{k.code}</span>
-                            <span className="gf-kn">{k.name}</span>
+                            <span className="font-mono text-[11px] text-primary font-semibold">{k.code}</span>
+                            <span className="font-semibold text-strong text-[12px] leading-[1.25]">{k.name}</span>
                             <small>{k.level} · <button className="link text-[11px] min-h-0" type="button">Bỏ</button></small>
                           </span>
                         ))}
@@ -483,13 +483,13 @@ export default function GvTaskForm() {
                       </div>
                     </div>
                   </section>
-                  <section className="card gf-blk" aria-label="Tệp đính kèm">
+                  <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Tệp đính kèm">
                     <div className="gf-bh"><h3>Tệp đính kèm</h3><span className="chip chip-plain ml-auto">Không bắt buộc</span></div>
-                    <div className="gf-files">
+                    <div className="flex gap-1.5 flex-wrap">
                       {(files || []).map((x, i_x) => (
                         <span key={i_x} className="gf-file">{x.name} <small>{x.size}</small><button type="button" aria-label="Gỡ tệp">✕</button></span>
                       ))}
-                      <span className="gf-drop py-1 px-2.5">
+                      <span className="py-1 px-2.5 border-[1.5px] border-dashed border-[#d5dbe6] rounded-xl text-[12.5px] text-muted flex gap-2.5 items-center">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
                         </svg>
@@ -520,8 +520,8 @@ export default function GvTaskForm() {
           ) : null}
           {isDx ? (
             <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-4 items-start">
-              <div className="gf-col">
-                <section className="card gf-blk" aria-label="Đề xuất công việc">
+              <div className="flex flex-col gap-3.5 min-w-0">
+                <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Đề xuất công việc">
                   <div className="gf-bh"><h3>Thông tin chung</h3><span className="chip chip-ok">Đã đủ</span></div>
                   <div className="gf-g2">
                     <div className="gf-f af-wide">
@@ -538,18 +538,18 @@ export default function GvTaskForm() {
                     <div className="gf-f"><label>Ngày kết thúc <span className="req-star">*</span></label><div className="gf-ro">31/12/2026</div></div>
                   </div>
                 </section>
-                <section className="card gf-blk" aria-label="Thành viên và KNL của đề xuất">
+                <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Thành viên và KNL của đề xuất">
                   <div className="gf-bh"><h3>Thành viên, KNL và phân bổ tỷ lệ</h3><span className="chip chip-ok">Đã đủ</span></div>
                   <div className="gf-f">
                     <label>Chủ trì <span className="req-star">*</span></label>
                     <div className="gf-ro dis">Lê Minh Tâm</div>
-                    <span className="gf-hint">Chủ trì mặc định là người gửi đề xuất. Chỉ Lãnh đạo phòng mới đổi được.</span>
+                    <span className="text-[11.5px] text-muted leading-[1.4]">Chủ trì mặc định là người gửi đề xuất. Chỉ Lãnh đạo phòng mới đổi được.</span>
                   </div>
-                  <div className="gf-mx">
+                  <div className="border border-line-strong rounded-xl overflow-hidden">
                     <div className="gf-mr gf-mh grid-cols-[132px_repeat(2,minmax(0,1fr))]">
                       <span><b className="text-[12px]">Thành viên</b></span>
-                      <span><span className="gf-code">KNL01</span><span className="gf-kn">Tổng hợp – báo cáo</span></span>
-                      <span><span className="gf-code">KNL04</span><span className="gf-kn">Nhân sự – đào tạo</span></span>
+                      <span><span className="font-mono text-[11px] text-primary font-semibold">KNL01</span><span className="font-semibold text-strong text-[12px] leading-[1.25]">Tổng hợp – báo cáo</span></span>
+                      <span><span className="font-mono text-[11px] text-primary font-semibold">KNL04</span><span className="font-semibold text-strong text-[12px] leading-[1.25]">Nhân sự – đào tạo</span></span>
                     </div>
                     <div className="gf-mr gf-mw grid-cols-[132px_repeat(2,minmax(0,1fr))]">
                       <span><b>Tỷ trọng</b><em className="gf-ok">100% · đủ</em></span>
@@ -567,14 +567,14 @@ export default function GvTaskForm() {
                       <span className="gf-cell"><span className="gf-tot ok">100%</span></span>
                     </div>
                   </div>
-                  <div className="gf-files">
+                  <div className="flex gap-1.5 flex-wrap">
                     <span className="gf-file">mau-phieu-khao-sat.docx <small>46 KB</small><button type="button" aria-label="Gỡ tệp">✕</button></span>
                   </div>
                 </section>
               </div>
-              <aside className="card gf-blk" aria-label="Gửi đề xuất">
+              <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Gửi đề xuất">
                 <div className="gf-bh"><h3>{dx.head}</h3><span className={`${dx.chip} ml-auto`}>{dx.chipText}</span></div>
-                <div className="gf-dest">
+                <div className="flex flex-col gap-2.5">
                   {dx.showChecks ? (
                     <div>
                       <h4 className="mt-0 mb-1.5 mx-0">Kiểm tra trước khi gửi</h4>
@@ -594,7 +594,7 @@ export default function GvTaskForm() {
                   ) : null}
                   <div>
                     <h4 className="mt-0 mb-2 mx-0">Tuyến duyệt</h4>
-                    <div className="gf-route">
+                    <div className="flex flex-col gap-2">
                       <div className="gf-rs">
                         <i>1</i>
                         <div>Lãnh đạo phòng: <b>Nguyễn Văn An</b><small>Duyệt (được sửa nội dung trước khi duyệt) hoặc trả lại kèm lý do</small></div>
@@ -660,12 +660,12 @@ export default function GvTaskForm() {
                   <h3 className="m-0">Công việc hồi tố</h3>
                   <button className="btn sm primary" type="button" onClick={ht.create}>+ Tạo hồ sơ hồi tố</button>
                 </div>
-                <div className="gf-stats">
+                <div className="grid grid-cols-5 gap-1.5">
                   {(ht.stats || []).map((x, i_x) => (
                     <div key={i_x} className="gf-stat"><b>{x.n}</b>{x.k}</div>
                   ))}
                 </div>
-                <div className="gf-hl" role="listbox" aria-label="Hồ sơ hồi tố">
+                <div className="flex flex-col gap-0.5 border border-line rounded-[14px] bg-white p-2" role="listbox" aria-label="Hồ sơ hồi tố">
                   {(ht.items || []).map((h, i_h) => (
                     <button key={i_h} className={h.cls} type="button" onClick={h.pick}>
                       <span className="row-between"><small className="mono">{h.code}</small><span className={h.chip}>{h.st}</span></span>
@@ -675,7 +675,7 @@ export default function GvTaskForm() {
                   ))}
                 </div>
               </div>
-              <section className="card gf-blk" aria-label="Hồ sơ hồi tố">
+              <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Hồ sơ hồi tố">
                 <div className="gf-bh"><h3>{ht.title}</h3><span className={`${ht.chip} ml-auto`}>{ht.st}</span></div>
                 {ht.hasBanner ? (
                   <div className={ht.bannerCls}><span>{ht.banner}</span></div>
@@ -719,7 +719,7 @@ export default function GvTaskForm() {
                   </div>
                   <div className="gf-f af-wide">
                     <label>Minh chứng</label>
-                    <div className="gf-files">
+                    <div className="flex gap-1.5 flex-wrap">
                       {(ht.files || []).map((x, i_x) => (
                         <span key={i_x} className="gf-file">{x.name} <small>{x.size}</small></span>
                       ))}
@@ -728,7 +728,7 @@ export default function GvTaskForm() {
                   </div>
                 </div>
                 <div className="gf-f"><label>Thành viên, KNL và phân bổ tỷ lệ</label><div className="gf-ro">{ht.members}</div></div>
-                <div className="gf-dest border-t border-t-line pt-2.5">
+                <div className="border-t border-t-line pt-2.5 flex flex-col gap-2.5">
                   <div className="gf-rs"><i>1</i><div>Lãnh đạo phòng: <b>Nguyễn Văn An</b><small>Duyệt hoặc trả lại kèm lý do</small></div></div>
                   <div className="gf-rs">
                     <i className="m">⚡</i>

@@ -398,7 +398,7 @@ export default function PackManage() {
               <p className="sub">Cài, cập nhật, giao gói cho đơn vị và duyệt gói đơn vị gửi lên.</p>
             </div>
             <span className="grow" />
-            <div className="segmented pills" role="tablist" aria-label="Nguồn gói">
+            <div className="segmented inline-grid [grid-auto-flow:column] [grid-auto-columns:max-content]" role="tablist" aria-label="Nguồn gói">
               {(tabs || []).map((t, i_t) => (
                 <button key={i_t} className={`${t.cls} py-0 px-3.5`} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
               ))}
@@ -411,7 +411,7 @@ export default function PackManage() {
             </button>
           </header>
           {isList ? (
-            <div className="ks">
+            <div className="grid grid-cols-[232px_minmax(0,1fr)] gap-5 items-start">
               <aside>
                 <label className="search">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -428,23 +428,23 @@ export default function PackManage() {
               </aside>
               <div>
                 {(sections || []).map((sec, i_sec) => (
-                  <section key={i_sec} className="tsec">
-                    <div className="tsec-h">{sec.label}</div>
-                    <div className="tgrid">
+                  <section key={i_sec} className="flex flex-col gap-2.5 mb-5.5">
+                    <div className="text-[12px] tracking-[.06em] uppercase text-muted font-semibold">{sec.label}</div>
+                    <div className="grid grid-cols-3 gap-3">
                       {(sec.items || []).map((p, i_p) => (
                         <Fragment key={i_p}>
                           {" "}
                           <button className="tcard" type="button" onClick={p.open}>
-                            <span className="tcard-t">
+                            <span className="flex gap-2.5 items-center">
                               <span className="tic">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d={p.d} />
                                 </svg>
                               </span>
-                              <span className="flex-1 min-w-0"><span className="tcard-n block">{p.name}</span><small>{p.by}</small></span>
+                              <span className="flex-1 min-w-0"><span className="block font-semibold text-[14px] text-strong leading-[1.3]">{p.name}</span><small>{p.by}</small></span>
                             </span>
                             {" "}
-                            <span className="tcard-d">{p.desc}</span>
+                            <span className="text-[12.5px] text-[#4b5563] leading-[1.45]">{p.desc}</span>
                             {" "}
                             <span className="flex gap-1.5 mt-auto flex-wrap">
                               {(p.tags || []).map((tg, i_tg) => (
@@ -462,8 +462,8 @@ export default function PackManage() {
             </div>
           ) : null}
           {isDetail ? (
-            <div className="td">
-              <aside className="td-side">
+            <div className="relative grid grid-cols-[300px_minmax(0,1fr)] border border-line rounded-2xl bg-white overflow-hidden min-h-190">
+              <aside className="border-r border-r-line p-4 flex flex-col gap-3.5 bg-[#fbfbfc]">
                 <button className="link self-start inline-flex gap-1.5 items-center" type="button" onClick={back}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M15 6l-6 6 6 6" />
@@ -574,7 +574,7 @@ export default function PackManage() {
                   ) : null}
                 </div>
               </aside>
-              <div className="td-main">
+              <div className="py-4 px-5 flex flex-col gap-3.5 min-w-0">
                 <div className="tabs">
                   {(dtabs || []).map((t, i_t) => (
                     <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
@@ -586,8 +586,8 @@ export default function PackManage() {
                       <div><h3 className="m-0">Giao {p.name} cho đơn vị</h3><small>{assignSummary}</small></div>
                       <button className="btn sm" type="button">+ Thêm đơn vị hoặc nhóm</button>
                     </div>
-                    <div className="ug" role="table" aria-label="Quyền của đơn vị với gói">
-                      <div className="ug-row ug-head" role="row"><span>Đơn vị</span><span>Số người</span><span>Quyền với gói</span></div>
+                    <div className="border border-line rounded-xl" role="table" aria-label="Quyền của đơn vị với gói">
+                      <div className="ug-row text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]" role="row"><span>Đơn vị</span><span>Số người</span><span>Quyền với gói</span></div>
                       {(units || []).map((u, i_u) => (
                         <div key={i_u} className="ug-row" role="row">
                           <span className="flex gap-2 items-center min-w-0" style={{ paddingLeft: `${u.pad}px` }}>
@@ -637,8 +637,8 @@ export default function PackManage() {
                 {dSettings ? (
                   <>
                     <div className="row-between"><div><h3 className="m-0">Cài đặt theo đơn vị</h3><small>{setHint}</small></div></div>
-                    <div className="ug" role="table" aria-label="Cài đặt của gói theo đơn vị">
-                      <div className="ug-row ug-head" role="row" style={{ gridTemplateColumns: `${setCols}` }}>
+                    <div className="border border-line rounded-xl" role="table" aria-label="Cài đặt của gói theo đơn vị">
+                      <div className="ug-row text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]" role="row" style={{ gridTemplateColumns: `${setCols}` }}>
                         <span>Đơn vị</span>
                         {(setHead || []).map((h, i_h) => (
                           <span key={i_h}>{h}</span>
@@ -673,7 +673,7 @@ export default function PackManage() {
                       <div><h3 className="m-0">Các gói trong bộ</h3><small>{bundleSummary}</small></div>
                       <a className="btn sm" href="#/GvPack">Mở trang Bộ Giao việc</a>
                     </div>
-                    <div className="ug overflow-hidden">
+                    <div className="overflow-hidden border border-line rounded-xl">
                       <div className="rv h"><span>Gói</span><span>Cần gói</span><span>Trạng thái</span><span>Phiên bản</span></div>
                       {(bundlePacks || []).map((b, i_b) => (
                         <button key={i_b} className="rv" type="button" onClick={b.open}>
@@ -693,7 +693,7 @@ export default function PackManage() {
                       <span className="chip chip-plain">Dữ liệu mẫu</span>
                     </div>
                     <div className="pv">
-                      <div className="pv-nav">
+                      <div className="flex gap-3.5 text-[12.5px] items-center">
                         <b className="wordmark text-[14px]">{p.name}</b>
                         {(p.pages || []).map((pg, i_pg) => (
                           <span key={i_pg}>{pg}</span>
@@ -729,7 +729,7 @@ export default function PackManage() {
                   </>
                 ) : null}
                 {hasDlg ? (
-                  <div className="pm-back">
+                  <div className="absolute inset-0 z-20 bg-[rgb(15_23_42_/_.28)] flex justify-center items-start py-27.5 px-5">
                     <div className="dlg" role="alertdialog" aria-label={dlg.title}>
                       <h3>{dlg.title}</h3>
                       <p>{dlg.text}</p>
@@ -755,7 +755,7 @@ export default function PackManage() {
                           </div>
                           <div>
                             <span className="af-label">Mức</span>
-                            <div className="segmented pills justify-self-start" role="radiogroup" aria-label="Mức giao">
+                            <div className="segmented justify-self-start inline-grid [grid-auto-flow:column] [grid-auto-columns:max-content]" role="radiogroup" aria-label="Mức giao">
                               {(dlg.levelOpts || []).map((o, i_o) => (
                                 <button key={i_o} className={`${o.cls} py-0 px-3`} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>
                                   {o.label}
@@ -786,7 +786,7 @@ export default function PackManage() {
           ) : null}
           {isReview ? (
             <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-4 items-start">
-              <div className="ug overflow-hidden">
+              <div className="overflow-hidden border border-line rounded-xl">
                 <div className="rv h"><span>Gói</span><span>Đơn vị gửi</span><span>Trạng thái</span><span>Gửi lúc</span></div>
                 {(reviews || []).map((r, i_r) => (
                   <Fragment key={i_r}>

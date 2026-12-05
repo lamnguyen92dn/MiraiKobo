@@ -6,5 +6,4 @@
   :where(.scr-LinkMap) .lm .hl rect { stroke:#1746a2;stroke-width:2 }
   :where(.scr-LinkMap) .lm .hl path { color:#1746a2;stroke-width:2.2 }
   :where(.scr-LinkMap) .lm .hl text { fill:#1746a2 }
-  :where(.scr-LinkMap) .lm-steps { margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5 }
 }

@@ -219,7 +219,7 @@ export default function Main() {
             </button>
           </header>
           <div className="grid grid-cols-[290px_minmax(0,1fr)] gap-4 items-start">
-            <aside className="dbside">
+            <aside className="flex flex-col gap-3.5">
               <section className="card p-4">
                 <div className="row-between"><b className="text-[14px] text-strong">Kết nối</b><span className="chip chip-ok">Đã kết nối · 38 ms</span></div>
                 <dl className="kv plain mt-2.5 mb-0 mx-0">
@@ -235,7 +235,7 @@ export default function Main() {
                   <Fragment key={i_t}>
                     {" "}
                     <button className={t.cls} type="button" onClick={t.pick}>
-                      <svg className="sync-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg className="text-primary flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={t.ic} />
                       </svg>
                       <span className="flex-1 min-w-0"><b>{t.name}</b><small>{t.sub}</small></span>
@@ -255,8 +255,8 @@ export default function Main() {
             </aside>
             <div className="min-w-0">
               {isCreate ? (
-                <div className="mbk">
-                  <div className="modal" role="dialog" aria-label="Tạo bảng mới">
+                <div className="rounded-2xl bg-[rgb(15_23_42_/_.07)] p-5.5 flex justify-center">
+                  <div className="w-full max-w-220 bg-white border border-line-strong rounded-2xl [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] py-5.5 px-6 flex flex-col gap-4" role="dialog" aria-label="Tạo bảng mới">
                     <div className="row-between">
                       <h2 className="m-0 text-[20px]">Tạo bảng mới</h2>
                       <button className="icon-btn" type="button" aria-label="Đóng" onClick={closeModal}>
@@ -267,7 +267,7 @@ export default function Main() {
                     </div>
                     <div>
                       <span className="af-label">Lấy dữ liệu từ đâu?</span>
-                      <div className="choice mt-1.5">
+                      <div className="mt-1.5 grid grid-cols-4 gap-2">
                         {(choices || []).map((c, i_c) => (
                           <button key={i_c} className={c.cls} type="button" onClick={c.pick} title={c.why}>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -350,7 +350,7 @@ export default function Main() {
                               </div>
                               <small className="muted">Kết nối lưu mã máy chủ và bí mật đăng nhập một lần, dùng lại được cho nhiều bảng.</small>
                             </div>
-                            <div className="fgrid">
+                            <div className="grid grid-cols-3 gap-y-2.5 gap-x-3">
                               <div className="af m-0 col-span-2">
                                 <span className="af-label">Máy chủ đã khai</span>
                                 <div className="sel">
@@ -440,7 +440,7 @@ export default function Main() {
                                   </svg>
                                   <input className="input" placeholder="Tìm bảng…" aria-label="Tìm bảng nguồn" />
                                 </label>
-                                <div className="picker">
+                                <div className="flex flex-col gap-0.5 max-h-82.5 overflow-auto">
                                   {(srcTables || []).map((t, i_t) => (
                                     <button key={i_t} className={t.cls} type="button" onClick={t.pick}>
                                       <span className={t.radioCls} />
@@ -598,7 +598,7 @@ export default function Main() {
                     </svg>
                     <span>Cột có ổ khóa được đồng bộ từ nguồn và chỉ đọc. Bạn vẫn thêm được trường riêng; lần đồng bộ sau không ghi đè trường riêng.</span>
                   </div>
-                  <div className="dgw">
+                  <div className="border border-line rounded-xl overflow-hidden bg-white">
                     <div className="dgr hd" style={{ gridTemplateColumns: `${tbl.cols}` }}>
                       {(tbl.head || []).map((h, i_h) => (
                         <div key={i_h} className={h.cls}>{h.t}</div>
@@ -621,8 +621,8 @@ export default function Main() {
                 </section>
               ) : null}
               {isDiff ? (
-                <div className="mbk">
-                  <div className="modal" role="dialog" aria-label="Khác biệt cấu trúc">
+                <div className="rounded-2xl bg-[rgb(15_23_42_/_.07)] p-5.5 flex justify-center">
+                  <div className="w-full max-w-220 bg-white border border-line-strong rounded-2xl [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] py-5.5 px-6 flex flex-col gap-4" role="dialog" aria-label="Khác biệt cấu trúc">
                     <div className="row-between items-start">
                       <div>
                         <h2 className="m-0 text-[20px]">Khác biệt cấu trúc · Nhân sự</h2>
@@ -662,7 +662,7 @@ export default function Main() {
                 </div>
               ) : null}
               {isConfig ? (
-                <div className="mbk">
+                <div className="rounded-2xl bg-[rgb(15_23_42_/_.07)] p-5.5 flex justify-center">
                   <div className="cfg" role="dialog" aria-label="Cấu hình đồng bộ">
                     <div className="cfg-nav">
                       <b className="text-[13px] text-muted pt-0 pb-2 px-2.5">Đồng bộ dữ liệu · {tbl.name}</b>
@@ -710,7 +710,7 @@ export default function Main() {
                       ) : null}
                       {cfgSettings ? (
                         <>
-                          <div className="fgrid">
+                          <div className="grid grid-cols-3 gap-y-2.5 gap-x-3">
                             {(cfgConn || []).map((f, i_f) => (
                               <div key={i_f} className="af m-0">
                                 <span className="af-label">{f.k}</span>

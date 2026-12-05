@@ -1,19 +1,15 @@
 /* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-FormBuilder, nằm trong lớp base sau styles.css. */
 @layer base {
-  :where(.scr-FormBuilder) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
   :where(.scr-FormBuilder) .vh { display:flex;gap:2px;align-items:center;padding:6px;border:1px solid #eceef2;border-radius:14px;background:#fff;flex-wrap:wrap }
   :where(.scr-FormBuilder) .vh .hb { display:inline-flex;gap:6px;align-items:center;padding:7px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;cursor:pointer;white-space:nowrap }
   :where(.scr-FormBuilder) .vh .hb:hover { background:#f5f6f8 }
   :where(.scr-FormBuilder) .vh .hb.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
   :where(.scr-FormBuilder) .vh .hb.view { font-weight:600;color:#141820 }
-  :where(.scr-FormBuilder) .vsep { width:1px;height:22px;background:#eceef2;margin:0 4px }
   :where(.scr-FormBuilder) .sf { display:flex;gap:8px;align-items:center;width:100%;padding:7px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;text-align:left;cursor:pointer }
   :where(.scr-FormBuilder) .sf:hover { background:#f5f6f8 }
   :where(.scr-FormBuilder) .sf.off { color:#9aa1ad;cursor:default }
   :where(.scr-FormBuilder) .sf.off:hover { background:transparent }
   :where(.scr-FormBuilder) .sf .plus { margin-left:auto;color:#6b7280;font-size:15px }
-  :where(.scr-FormBuilder) .fp { background:#f5f6f8;border-radius:16px;padding:18px;display:flex;justify-content:center }
-  :where(.scr-FormBuilder) .fcard { width:100%;max-width:620px;background:#fff;border-radius:14px;box-shadow:0 1px 3px rgb(16 24 40 / .08);overflow:hidden }
   :where(.scr-FormBuilder) .logo { padding:0 12px;height:32px;gap:6px;border:1.5px dashed #d5dbe6;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#6b7280;font-size:12px }
   :where(.scr-FormBuilder) .edt { border:1.5px dashed transparent;border-radius:8px;padding:2px 6px;margin:0 -6px }
   :where(.scr-FormBuilder) .edt:hover, :where(.scr-FormBuilder) .edt.on { border-color:#c9d3ea }
@@ -24,10 +20,6 @@
   :where(.scr-FormBuilder) .ftool { position:absolute;right:10px;top:10px;display:flex;gap:2px }
   :where(.scr-FormBuilder) .ftool button { width:26px;height:26px;border:1px solid #e3e6eb;border-radius:8px;background:#fff;color:#6b7280;cursor:pointer;font:inherit;font-size:12px }
   :where(.scr-FormBuilder) .req { color:#d14343 }
-  :where(.scr-FormBuilder) .fopts { border-top:1px solid #eceef2;margin-top:6px;padding-top:10px;display:flex;flex-direction:column;gap:8px }
-  :where(.scr-FormBuilder) .orow { display:flex;gap:10px;align-items:center;font-size:13px }
-  :where(.scr-FormBuilder) .crow { display:grid;grid-template-columns:52px minmax(0,1fr) 70px minmax(0,1fr) 24px;gap:6px;align-items:center }
-  :where(.scr-FormBuilder) .fbox { border:1px solid #e3e6eb;border-radius:8px;padding:5px 9px;font-size:12.5px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
   :where(.scr-FormBuilder) .dest { display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;color:inherit;width:100%;padding:12px;border:1.5px solid #eceef2;border-radius:12px;background:#fff;cursor:pointer }
   :where(.scr-FormBuilder) .dest.on { border-color:#1746a2;background:#f8faff }
   :where(.scr-FormBuilder) .dest b { display:block;font-weight:600;font-size:14px;color:#141820 }

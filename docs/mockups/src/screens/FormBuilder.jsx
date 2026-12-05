@@ -115,7 +115,7 @@ export default function FormBuilder() {
             {" "}
             <span className="chip chip-warn text-[11.5px] my-0 mx-1" title="Người điền đang dùng bản xuất bản 28/11/2026">Có thay đổi chưa xuất bản</span>
             {" "}
-            <span className="vsep" />
+            <span className="w-px h-5.5 bg-line my-0 mx-1" />
             {" "}
             <button className="hb" type="button">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -193,7 +193,7 @@ export default function FormBuilder() {
                 </div>
                 <div className="border-t border-t-line mt-2 pt-2.5 pb-0 px-1.5 flex flex-col gap-1.5">
                   <button className="link text-[13px] min-h-6 self-start" type="button">Điền sẵn hoặc ẩn trường bằng đường dẫn</button>
-                  <div className="mono small bg-bg rounded-lg py-1.75 px-2.25 break-all leading-[1.5]">
+                  <div className="mono small bg-bg rounded-lg py-1.75 px-2.25 break-all leading-[1.5] font-mono">
                     ?prefill_Loại+vật+phẩm=Giấy+A4&prefill_Số+lượng=5&hide_Đính+kèm
                   </div>
                   <label className="setting-row py-1 px-0">
@@ -203,8 +203,8 @@ export default function FormBuilder() {
                 </div>
               </section>
             ) : null}
-            <div className="fp">
-              <div className="fcard">
+            <div className="bg-bg rounded-2xl p-4.5 flex justify-center">
+              <div className="w-full max-w-155 bg-white rounded-[14px] [box-shadow:0_1px_3px_rgb(16_24_40_/_.08)] overflow-hidden">
                 <div className="pt-5 pb-1.5 px-5.5 flex flex-col gap-2">
                   {isEdit ? (
                     <div className="flex gap-2">
@@ -282,36 +282,36 @@ export default function FormBuilder() {
                         <input className="input" defaultValue="" placeholder={f.name} aria-label={f.name} readOnly />
                       ) : null}
                       {f.selected ? (
-                        <div className="fopts">
+                        <div className="border-t border-t-line mt-1.5 pt-2.5 flex flex-col gap-2">
                           <input className="input text-[13px]" defaultValue={f.desc} placeholder="Mô tả" aria-label="Mô tả trường" readOnly />
                           {f.isSelect ? (
                             <>
-                              <div className="orow">
+                              <div className="flex gap-2.5 items-center text-[13px]">
                                 <span className="small muted w-22.5">Hiện dạng</span>
                                 <div className="segmented two max-w-65" role="radiogroup" aria-label="Hiện dạng">
                                   <button className="on" type="button" role="radio" aria-checked="true">Danh sách thả</button>
                                   <button type="button" role="radio" aria-checked="false">Nút chọn</button>
                                 </div>
                               </div>
-                              <div className="orow">
+                              <div className="flex gap-2.5 items-center text-[13px]">
                                 <span className="small muted w-22.5">Lựa chọn</span>
                                 <span className="small">Gồm mọi lựa chọn (Giấy A4, Bút bi, Sổ, Mực in, Kẹp tài liệu)</span>
                               </div>
                             </>
                           ) : null}
-                          <label className="orow"><input className="switch" type="checkbox" checked={f.req} onChange={noop} /><span>Bắt buộc</span></label>
+                          <label className="flex gap-2.5 items-center text-[13px]"><input className="switch" type="checkbox" checked={f.req} onChange={noop} /><span>Bắt buộc</span></label>
                           {" "}
-                          <label className="orow">
+                          <label className="flex gap-2.5 items-center text-[13px]">
                             <input className="switch" type="checkbox" checked={f.hasCond} onChange={noop} />
                             <span>Hiện khi thỏa điều kiện</span>
                           </label>
                           {f.hasCond ? (
                             <>
-                              <div className="crow">
+                              <div className="grid grid-cols-[52px_minmax(0,1fr)_70px_minmax(0,1fr)_24px] gap-1.5 items-center">
                                 <span className="small muted">Khi</span>
-                                <span className="fbox">Cần gấp?</span>
-                                <span className="fbox">là</span>
-                                <span className="fbox">Có</span>
+                                <span className="border border-line-strong rounded-lg py-1.25 px-2.25 text-[12.5px] bg-white whitespace-nowrap overflow-hidden text-ellipsis">Cần gấp?</span>
+                                <span className="border border-line-strong rounded-lg py-1.25 px-2.25 text-[12.5px] bg-white whitespace-nowrap overflow-hidden text-ellipsis">là</span>
+                                <span className="border border-line-strong rounded-lg py-1.25 px-2.25 text-[12.5px] bg-white whitespace-nowrap overflow-hidden text-ellipsis">Có</span>
                                 <button className="icon-btn w-6 h-6" type="button" aria-label="Xóa điều kiện">✕</button>
                               </div>
                               <div className="flex gap-3.5">

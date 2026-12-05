@@ -167,32 +167,32 @@ export default function PageBuilder() {
               <div className="pop left-72.5 w-90" role="dialog" aria-label="Nguồn dữ liệu">
                 <div className="nav-label p-0">Dùng chung mọi trang</div>
                 <p className="small muted -mt-1 mb-0 mx-0">Lấy một lần khi mở ứng dụng.</p>
-                <div className="act">
+                <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 bg-white">
                   <div className="act-h">Danh mục phòng <span className="chip chip-plain ml-auto text-[11px]">Tìm dòng</span></div>
                   <small>Bảng Danh mục phòng họp · bỏ phòng Ngừng dùng</small>
                 </div>
                 <div className="nav-label pt-1.5 pb-0 px-0">Riêng trang này</div>
                 <p className="small muted -mt-1 mb-0 mx-0">Lấy khi người dùng mở trang.</p>
-                <div className="act">
+                <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 bg-white">
                   <div className="act-h">Phòng <span className="chip chip-plain ml-auto text-[11px]">Đọc một dòng</span></div>
-                  <div className="mrow"><span className="muted">Bảng</span><span>Danh mục phòng họp</span></div>
-                  <div className="mrow">
+                  <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]"><span className="muted">Bảng</span><span>Danh mục phòng họp</span></div>
+                  <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]">
                     <span className="muted">Mã dòng</span>
-                    <span className="fx py-0.5 px-2 leading-[1.8]"><span className="pill">Tham số trang › ma</span></span>
+                    <span className="py-0.5 px-2 leading-[1.8] border border-line-strong rounded-[10px] text-[13px] bg-white"><span className="pill">Tham số trang › ma</span></span>
                   </div>
                 </div>
-                <div className="act">
+                <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 bg-white">
                   <div className="act-h">Lịch đặt của phòng <span className="chip chip-plain ml-auto text-[11px]">Tìm dòng</span></div>
                   <small>Bảng Lịch đặt phòng · Phòng = tham số ma · tuần này</small>
                 </div>
-                <div className="act">
+                <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 bg-white">
                   <div className="act-h">Lịch công tác <span className="chip chip-info ml-auto text-[11px]">Gọi API đã khai</span></div>
-                  <div className="mrow"><span className="muted">Dịch vụ</span><span>Lịch công tác tuần</span></div>
-                  <div className="mrow">
+                  <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]"><span className="muted">Dịch vụ</span><span>Lịch công tác tuần</span></div>
+                  <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]">
                     <span className="muted">room</span>
-                    <span className="fx py-0.5 px-2 leading-[1.8]"><span className="pill">Tham số trang › ma</span></span>
+                    <span className="py-0.5 px-2 leading-[1.8] border border-line-strong rounded-[10px] text-[13px] bg-white"><span className="pill">Tham số trang › ma</span></span>
                   </div>
-                  <div className="mrow"><span className="muted">from, to</span><span>Tuần này</span></div>
+                  <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]"><span className="muted">from, to</span><span>Tuần này</span></div>
                 </div>
                 <button className="btn sm" type="button">+ Thêm nguồn dữ liệu</button>
               </div>
@@ -227,10 +227,10 @@ export default function PageBuilder() {
                 </div>
                 <div className="af m-0">
                   <span className="af-label">Đường dẫn</span>
-                  <input className="input mono" defaultValue="/phong-hop/:ma" aria-label="Đường dẫn" readOnly />
+                  <input className="input mono font-mono" defaultValue="/phong-hop/:ma" aria-label="Đường dẫn" readOnly />
                 </div>
-                <div className="mrow"><span className="muted">Tham số</span><span><span className="pill">ma</span> văn bản · bắt buộc</span></div>
-                <div className="mrow"><span className="muted">Tham số truy vấn</span><span><span className="pill">ngay</span> ngày · tùy chọn</span></div>
+                <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]"><span className="muted">Tham số</span><span><span className="pill">ma</span> văn bản · bắt buộc</span></div>
+                <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]"><span className="muted">Tham số truy vấn</span><span><span className="pill">ngay</span> ngày · tùy chọn</span></div>
                 <div className="af m-0">
                   <span className="af-label">Ai mở được trang</span>
                   <div className="segmented two max-w-none" role="radiogroup" aria-label="Ai mở được trang">
@@ -250,7 +250,7 @@ export default function PageBuilder() {
                     <button className="link text-[13px]" type="button">+ Thêm vai trò, đơn vị</button>
                   </div>
                 ) : null}
-                <div className="mrow"><span className="muted">Hiện trong menu</span><span>Ứng dụng › Đặt phòng họp</span></div>
+                <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]"><span className="muted">Hiện trong menu</span><span>Ứng dụng › Đặt phòng họp</span></div>
               </div>
             ) : null}
             {popPublish ? (
@@ -283,7 +283,7 @@ export default function PageBuilder() {
                   </div>
                 ) : null}
                 <p className="small muted m-0">Đây là quyền mở trang trong Cài đặt trang: đổi ở đây là đổi ở đó.</p>
-                <div className="mrow"><span className="muted">Trong menu</span><span>Ứng dụng › Đặt phòng họp</span></div>
+                <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]"><span className="muted">Trong menu</span><span>Ứng dụng › Đặt phòng họp</span></div>
                 <p className="small muted m-0">Bản đang dùng (xuất bản 02/12) được lưu thành ảnh chụp, khôi phục được trong 30 ngày.</p>
                 <div className="row-between justify-end gap-2">
                   <button className="btn sm" type="button" onClick={closePop}>Hủy</button>
@@ -321,9 +321,9 @@ export default function PageBuilder() {
             ) : null}
           </div>
           <div className="grid grid-cols-[minmax(0,1fr)_348px] gap-4 items-start">
-            <div className="pb-stage">
-              <div className="frame" style={{ maxWidth: `${frameW}` }}>
-                <div className="sect">PHẦN ĐẦU CHUNG</div>
+            <div className="border border-line rounded-2xl bg-[#eef0f4] p-4.5 flex justify-center min-h-190">
+              <div className="bg-bg rounded-xl [box-shadow:0_4px_24px_rgb(16_24_40_/_.10)] overflow-hidden w-full [transition:max-width_.2s]" style={{ maxWidth: `${frameW}` }}>
+                <div className="text-[10.5px] tracking-[.08em] text-[#9aa1ad] font-semibold py-1 px-3.5">PHẦN ĐẦU CHUNG</div>
                 <div className="py-0 px-2.5">
                   <div className={el.menu.cls} onClick={el.menu.pick}>
                     {el.menu.on ? (
@@ -343,7 +343,7 @@ export default function PageBuilder() {
                     {el.heading.on ? (
                       <div className="etool"><span>⋮⋮</span><span>↑</span><span>↓</span><span>⧉</span><span>✕</span></div>
                     ) : null}
-                    <span className="etag">Tiêu đề · công thức</span>
+                    <span className="absolute right-2 -top-2.25 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted">Tiêu đề · công thức</span>
                     <h2 className="text-[24px] m-0">Phòng họp 3A</h2>
                   </div>
                   <div className="ins"><button type="button" onClick={openAdd} aria-label="Chèn phần tử">+</button></div>
@@ -355,7 +355,7 @@ export default function PageBuilder() {
                   </div>
                   <div className="ins"><button type="button" onClick={openAdd} aria-label="Chèn phần tử">+</button></div>
                   <div className="relative border border-dashed border-[#d5dbe6] rounded-xl p-2.5">
-                    <span className="etag right-auto left-2">Cột (2)</span>
+                    <span className="right-auto left-2 absolute -top-2.25 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted">Cột (2)</span>
                     <div className="grid gap-3.5 items-start" style={{ gridTemplateColumns: `${colsTpl}` }}>
                       <div className={el.table.cls} onClick={el.table.pick}>
                         {el.table.on ? (
@@ -376,7 +376,7 @@ export default function PageBuilder() {
                         </div>
                       </div>
                       <div className="relative border border-dashed border-[#d5dbe6] rounded-xl p-3 bg-white">
-                        <button className="etag cursor-pointer [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[10.5px]" type="button" onClick={el.form.pick}>
+                        <button className="cursor-pointer [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[10.5px] absolute right-2 -top-2.25 bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted" type="button" onClick={el.form.pick}>
                           Khung biểu mẫu
                         </button>
                         {el.form.on ? (
@@ -416,7 +416,7 @@ export default function PageBuilder() {
                   </div>
                   <div className="ins"><button type="button" onClick={openAdd} aria-label="Chèn phần tử">+</button></div>
                 </div>
-                <div className="sect pb-2.5">PHẦN CUỐI CHUNG</div>
+                <div className="pb-2.5 text-[10.5px] tracking-[.08em] text-[#9aa1ad] font-semibold py-1 px-3.5">PHẦN CUỐI CHUNG</div>
               </div>
             </div>
             <aside className="card flex flex-col gap-3.5" aria-label="Thuộc tính phần tử">
@@ -432,10 +432,10 @@ export default function PageBuilder() {
                     <div key={i_f} className="af m-0">
                       <span className="af-label">{f.k}</span>
                       {f.isText ? (
-                        <div className="fx">{f.v}</div>
+                        <div className="border border-line-strong rounded-[10px] py-1.75 px-2.5 text-[13px] leading-[2] bg-white">{f.v}</div>
                       ) : null}
                       {f.isPills ? (
-                        <div className="fx">
+                        <div className="border border-line-strong rounded-[10px] py-1.75 px-2.5 text-[13px] leading-[2] bg-white">
                           {(f.parts || []).map((p, i_p) => (
                             <span key={i_p} className={p.cls}>{p.t}</span>
                           ))}
@@ -501,7 +501,7 @@ export default function PageBuilder() {
                   </div>
                   <div className="af m-0">
                     <span className="af-label">Chỉ hiện khi</span>
-                    <div className="fx mono text-[12px] leading-[1.6]">get('data_source.Phòng.Tình trạng') != 'Bảo trì'</div>
+                    <div className="mono text-[12px] leading-[1.6] font-mono border border-line-strong rounded-[10px] py-1.75 px-2.5 bg-white">get('data_source.Phòng.Tình trạng') != 'Bảo trì'</div>
                   </div>
                   <label className="setting-row py-1 px-0">
                     <span><b>Xem thử như phòng đang bảo trì</b><small>Đổi giá trị mẫu để kiểm tra điều kiện</small></span>
@@ -518,28 +518,28 @@ export default function PageBuilder() {
                         <b className="text-[13.5px] text-strong">{sel.eventName}</b>
                         <span className="chip chip-plain">3 hành động · chạy lần lượt</span>
                       </div>
-                      <div className="act">
+                      <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 bg-white">
                         <div className="act-h"><i>1</i>Tạo dòng</div>
-                        <div className="mrow"><span className="muted">Bảng</span><span>Lịch đặt phòng</span></div>
-                        <div className="mrow">
+                        <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]"><span className="muted">Bảng</span><span>Lịch đặt phòng</span></div>
+                        <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]">
                           <span className="muted">Phòng</span>
-                          <span className="fx py-0.5 px-2 leading-[1.8]"><span className="pill">Tham số trang › ma</span></span>
+                          <span className="py-0.5 px-2 leading-[1.8] border border-line-strong rounded-[10px] text-[13px] bg-white"><span className="pill">Tham số trang › ma</span></span>
                         </div>
-                        <div className="mrow">
+                        <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]">
                           <span className="muted">Ngày, khung giờ</span>
-                          <span className="fx py-0.5 px-2 leading-[1.8]">
+                          <span className="py-0.5 px-2 leading-[1.8] border border-line-strong rounded-[10px] text-[13px] bg-white">
                             <span className="pill">Biểu mẫu › Ngày</span>
                             {" "}
                             <span className="pill">Khung giờ</span>
                           </span>
                         </div>
-                        <div className="mrow">
+                        <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-1.5 items-center text-[12.5px]">
                           <span className="muted">Người đặt</span>
-                          <span className="fx py-0.5 px-2 leading-[1.8]"><span className="pill">Người dùng hiện tại</span></span>
+                          <span className="py-0.5 px-2 leading-[1.8] border border-line-strong rounded-[10px] text-[13px] bg-white"><span className="pill">Người dùng hiện tại</span></span>
                         </div>
                       </div>
-                      <div className="act"><div className="act-h"><i>2</i>Hiện thông báo</div><small>“Đã đặt phòng họp 3A chiều 08/12”</small></div>
-                      <div className="act"><div className="act-h"><i>3</i>Làm mới nguồn dữ liệu</div><small>Lịch đặt của phòng</small></div>
+                      <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 bg-white"><div className="act-h"><i>2</i>Hiện thông báo</div><small>“Đã đặt phòng họp 3A chiều 08/12”</small></div>
+                      <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 bg-white"><div className="act-h"><i>3</i>Làm mới nguồn dữ liệu</div><small>Lịch đặt của phòng</small></div>
                       <button className="link text-[13px] self-start" type="button">+ Thêm hành động</button>
                       {" "}
                     </>
