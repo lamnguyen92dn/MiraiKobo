@@ -109,16 +109,16 @@ Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt c
 - Hàm tra cứu giá trị theo ngày hiệu lực trên bảng lịch sử đã có trong G3 (bổ sung từ §11.2); màn này chưa vẽ ví dụ dùng hàm đó.
 
 ## Nghiệm thu
-- [ ] Tạo trường công thức "Tình trạng" như mockup. Lưới hiện đúng Trống / Có lịch / Bảo trì; Phòng họp 2C hiện "Bảo trì" khi Bảo trì đến còn sau hôm nay.
-- [ ] Công thức dùng trường không có, hoặc thiếu ")", báo lỗi đúng vị trí (dòng, cột, gạch chân) và không tạo được trường.
-- [ ] Trình soạn hiện kết quả công thức trên 5 dòng đầu, đúng như lưới sau khi tạo trường.
-- [ ] Bật "Bắt buộc" cho trường Phụ trách: thêm dòng trống Phụ trách bị chặn ở lưới, biểu mẫu, nhập tệp (4b), API và luồng.
-- [ ] Tắt "Cho trợ lý đọc trường này": trợ lý không đọc được trường đó, kể cả khi người hỏi có quyền xem.
-- [ ] Bộ kiểm thử tấn công: không chèn được SQL qua công thức hay giá trị.
-- [ ] 118 hàm có kiểm thử đối chiếu với ví dụ trong kiểm thử MIT của Baserow. Đợt 1 khoảng 60 hàm.
-- [ ] Trường Đếm của Phòng họp 3A là 27. Thêm một dòng Lịch đặt phòng liên kết tới 3A thì thành 28, không phải sửa cấu hình.
-- [ ] Trường nhạy cảm không hiện với nhân viên ở lưới, chi tiết dòng, tệp xuất (4b), webhook (4c) và trợ lý.
-- [ ] Đã bật "Không cho trùng giá trị": nhập giá trị đã có thì báo lỗi.
-- [ ] Đổi kiểu một trường đã có dữ liệu thì chạy nền và tạo ảnh chụp "Trước khi đổi kiểu trường …" ở 4a.
-- [ ] Trường hệ thống (Tạo lúc, Số tự tăng) không sửa được qua lưới hay API.
-- [ ] Mọi lệnh đổi cấu trúc chạy bằng role `kobo_ddl` trong schema `kobo_data` và ghi `audit_events`.
+- [ ] `NT-3b-01` Tạo trường công thức "Tình trạng" như mockup. Lưới hiện đúng Trống / Có lịch / Bảo trì; Phòng họp 2C hiện "Bảo trì" khi Bảo trì đến còn sau hôm nay.
+- [ ] `NT-3b-02` Công thức dùng trường không có, hoặc thiếu ")", báo lỗi đúng vị trí (dòng, cột, gạch chân) và không tạo được trường.
+- [ ] `NT-3b-03` Trình soạn hiện kết quả công thức trên 5 dòng đầu, đúng như lưới sau khi tạo trường.
+- [ ] `NT-3b-04` Bật "Bắt buộc" cho trường Phụ trách: thêm dòng trống Phụ trách bị chặn ở lưới, biểu mẫu, nhập tệp (4b), API và luồng.
+- [ ] `NT-3b-05` Tắt "Cho trợ lý đọc trường này": trợ lý không đọc được trường đó, kể cả khi người hỏi có quyền xem.
+- [ ] `NT-3b-06` Bộ kiểm thử tấn công: không chèn được SQL qua công thức hay giá trị.
+- [ ] `NT-3b-07` 118 hàm có kiểm thử đối chiếu với ví dụ trong kiểm thử MIT của Baserow. Đợt 1 khoảng 60 hàm.
+- [ ] `NT-3b-08` Trường Đếm của Phòng họp 3A là 27. Thêm một dòng Lịch đặt phòng liên kết tới 3A thì thành 28, không phải sửa cấu hình.
+- [ ] `NT-3b-09` Trường nhạy cảm không hiện với nhân viên ở lưới, chi tiết dòng, tệp xuất (4b), webhook (4c) và trợ lý.
+- [ ] `NT-3b-10` Đã bật "Không cho trùng giá trị": nhập giá trị đã có thì báo lỗi.
+- [ ] `NT-3b-11` Đổi kiểu một trường đã có dữ liệu thì chạy nền và tạo ảnh chụp "Trước khi đổi kiểu trường …" ở 4a.
+- [ ] `NT-3b-12` Trường hệ thống (Tạo lúc, Số tự tăng) không sửa được qua lưới hay API.
+- [ ] `NT-3b-13` Mọi lệnh đổi cấu trúc chạy bằng role `kobo_ddl` trong schema `kobo_data` và ghi `audit_events`.

@@ -105,16 +105,16 @@ Lãnh đạo giao việc cho người trong phòng và chia tỷ lệ theo KNL. 
 - Màn GIAOVIEC cũ: `/tasks/create`, `/tasks/:id/edit`, `/tasks/retrospective`, `/tasks/retrospective/create`, `/tasks/retrospective/:id/edit`.
 
 ## Nghiệm thu
-- [ ] Mặc định: thanh đáy "Còn 3 mục chưa hợp lệ"; bấm Giao việc hiện băng lỗi và bảng Công việc không có dòng mới.
-- [ ] Đổi loại sang "Công việc thường": khối bổ sung báo không có trường; giá trị trường bổ sung cũ bị xóa khỏi dòng.
-- [ ] Chọn "Có khách mời ngoài = Có": hiện "Danh sách khách mời" và trường này bắt buộc.
-- [ ] Điền "Ngày diễn ra", đưa KNL07 và KNL02 về 100%: thanh "Đã đủ thông tin"; Giao việc ghi dòng Đang thực hiện và các ô Phân bổ KNL lớn hơn 0 trong cùng giao dịch; Chủ trì và Phối hợp nhận thông báo.
-- [ ] Lưu nháp với chỉ Tên công việc: dòng Trạng thái Nháp, không có thông báo nào.
-- [ ] Chủ trì 0% ở mọi KNL: không giao được, báo "Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL".
-- [ ] Sửa công việc Đang thực hiện qua API bị từ chối (chỉ Nháp sửa được).
-- [ ] Đề xuất của Lê Minh Tâm: Chủ trì tự điền, không đổi được; gửi xong có hồ sơ chờ Nguyễn Văn An ở hàng "Duyệt công việc" và dòng GV-0147 ở trạng thái Chờ duyệt; dòng chỉ chuyển sang Đang thực hiện sau khi Nguyễn Văn An bấm duyệt.
-- [ ] Tab Đề xuất và Hồi tố: khối người dùng thanh bên là Chuyên viên (Lê Minh Tâm, Phạm Thu Hà), menu không có "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp.
-- [ ] Trợ lý điền sẵn được biểu mẫu Đề xuất nhưng không gửi được (D3).
-- [ ] HT-0013 có ngày kết thúc 05/12/2026: không gửi được; đổi thành 03/12/2026 thì gửi được và hồ sơ khóa ở Chờ duyệt.
-- [ ] Hồi tố được duyệt tạo dòng Hoàn thành, Hồi tố = Có, không sửa được.
-- [ ] Đơn vị không có `hoi_to` không thấy tab Hồi tố; Giám đốc không mở được màn.
+- [ ] `NT-6a-01` Mặc định: thanh đáy "Còn 3 mục chưa hợp lệ"; bấm Giao việc hiện băng lỗi và bảng Công việc không có dòng mới.
+- [ ] `NT-6a-02` Đổi loại sang "Công việc thường": khối bổ sung báo không có trường; giá trị trường bổ sung cũ bị xóa khỏi dòng.
+- [ ] `NT-6a-03` Chọn "Có khách mời ngoài = Có": hiện "Danh sách khách mời" và trường này bắt buộc.
+- [ ] `NT-6a-04` Điền "Ngày diễn ra", đưa KNL07 và KNL02 về 100%: thanh "Đã đủ thông tin"; Giao việc ghi dòng Đang thực hiện và các ô Phân bổ KNL lớn hơn 0 trong cùng giao dịch; Chủ trì và Phối hợp nhận thông báo.
+- [ ] `NT-6a-05` Lưu nháp với chỉ Tên công việc: dòng Trạng thái Nháp, không có thông báo nào.
+- [ ] `NT-6a-06` Chủ trì 0% ở mọi KNL: không giao được, báo "Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL".
+- [ ] `NT-6a-07` Sửa công việc Đang thực hiện qua API bị từ chối (chỉ Nháp sửa được).
+- [ ] `NT-6a-08` Đề xuất của Lê Minh Tâm: Chủ trì tự điền, không đổi được; gửi xong có hồ sơ chờ Nguyễn Văn An ở hàng "Duyệt công việc" và dòng GV-0147 ở trạng thái Chờ duyệt; dòng chỉ chuyển sang Đang thực hiện sau khi Nguyễn Văn An bấm duyệt.
+- [ ] `NT-6a-09` Tab Đề xuất và Hồi tố: khối người dùng thanh bên là Chuyên viên (Lê Minh Tâm, Phạm Thu Hà), menu không có "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp.
+- [ ] `NT-6a-10` Trợ lý điền sẵn được biểu mẫu Đề xuất nhưng không gửi được (D3).
+- [ ] `NT-6a-11` HT-0013 có ngày kết thúc 05/12/2026: không gửi được; đổi thành 03/12/2026 thì gửi được và hồ sơ khóa ở Chờ duyệt.
+- [ ] `NT-6a-12` Hồi tố được duyệt tạo dòng Hoàn thành, Hồi tố = Có, không sửa được.
+- [ ] `NT-6a-13` Đơn vị không có `hoi_to` không thấy tab Hồi tố; Giám đốc không mở được màn.

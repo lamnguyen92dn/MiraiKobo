@@ -100,16 +100,16 @@ Quản trị xem mọi gói tính năng ở dạng lưới (đã cài, có bản
 - Học từ Baserow (MIT): kho mẫu `modules/core/components/template`, mẫu do người dùng gửi có duyệt.
 
 ## Nghiệm thu
-- [ ] Cài "Bộ Giao việc": đủ 10 gói được cài, mỗi gói có phiên bản riêng và cập nhật riêng được; chip bộ gói đếm đúng ("10/10 gói đã cài").
-- [ ] Cập nhật Hồi tố 1.0.0 lên 1.1.0 khi Giao việc đang 1.0.2: hệ thống báo cập nhật kèm Giao việc 1.0.2 → 1.1.0; sau khi xác nhận cả hai ở 1.1.0; bấm Hủy thì không gói nào đổi.
-- [ ] Cài `nhac_han` khi chưa có `giao_viec`: hệ thống đề nghị cài kèm `giao_viec`; từ chối thì không có gì được cài.
-- [ ] Cài `knl` khi chưa có `giao_viec`: cài được; ma trận KNL không có trong biểu mẫu Giao việc. Cài `giao_viec` rồi giao cả hai cho Phòng Tổng hợp: ma trận hiện.
-- [ ] Chọn "Bộ Giao việc": "Các gói trong bộ" liệt kê đủ 10 gói với phiên bản, loại phụ thuộc và trạng thái đang cài thật.
-- [ ] "Giao cả bộ" mức Sử dụng cho Phòng Kỹ thuật: cả 10 gói có dòng giao Sử dụng ở Phòng Kỹ thuật; sửa riêng một gói sau đó không ảnh hưởng 9 gói còn lại.
-- [ ] Đơn vị chỉ cài `giao_viec`, `nhac_han`, `bao_cao_tuan`: các phần cần `du_an` không hiện; Danh mục báo cáo của `bao_cao_tong_hop` (nếu cài) ẩn báo cáo cần gói chưa có.
-- [ ] Gói vừa cài không hiện trên thanh bên của đơn vị nào cho tới khi giao.
-- [ ] Cập nhật "Lịch công tác" lên 1.3.0: có ảnh chụp trước; trang đơn vị đã sửa giữ nguyên; khôi phục được bản cũ.
-- [ ] Gói nhập từ tệp có bước gọi máy chủ chưa khai bị từ chối ở bước kiểm tra tự động.
-- [ ] Không lưu được mức ngoài Kế thừa, Sử dụng, Quản lý, Ẩn.
-- [ ] Trạng thái, phiên bản và nguồn của mỗi gói giống hệt 2d.
-- [ ] Người không phải quản trị không mở được Kho tính năng.
+- [ ] `NT-2b-01` Cài "Bộ Giao việc": đủ 10 gói được cài, mỗi gói có phiên bản riêng và cập nhật riêng được; chip bộ gói đếm đúng ("10/10 gói đã cài").
+- [ ] `NT-2b-02` Cập nhật Hồi tố 1.0.0 lên 1.1.0 khi Giao việc đang 1.0.2: hệ thống báo cập nhật kèm Giao việc 1.0.2 → 1.1.0; sau khi xác nhận cả hai ở 1.1.0; bấm Hủy thì không gói nào đổi.
+- [ ] `NT-2b-03` Cài `nhac_han` khi chưa có `giao_viec`: hệ thống đề nghị cài kèm `giao_viec`; từ chối thì không có gì được cài.
+- [ ] `NT-2b-04` Cài `knl` khi chưa có `giao_viec`: cài được; ma trận KNL không có trong biểu mẫu Giao việc. Cài `giao_viec` rồi giao cả hai cho Phòng Tổng hợp: ma trận hiện.
+- [ ] `NT-2b-05` Chọn "Bộ Giao việc": "Các gói trong bộ" liệt kê đủ 10 gói với phiên bản, loại phụ thuộc và trạng thái đang cài thật.
+- [ ] `NT-2b-06` "Giao cả bộ" mức Sử dụng cho Phòng Kỹ thuật: cả 10 gói có dòng giao Sử dụng ở Phòng Kỹ thuật; sửa riêng một gói sau đó không ảnh hưởng 9 gói còn lại.
+- [ ] `NT-2b-07` Đơn vị chỉ cài `giao_viec`, `nhac_han`, `bao_cao_tuan`: các phần cần `du_an` không hiện; Danh mục báo cáo của `bao_cao_tong_hop` (nếu cài) ẩn báo cáo cần gói chưa có.
+- [ ] `NT-2b-08` Gói vừa cài không hiện trên thanh bên của đơn vị nào cho tới khi giao.
+- [ ] `NT-2b-09` Cập nhật "Lịch công tác" lên 1.3.0: có ảnh chụp trước; trang đơn vị đã sửa giữ nguyên; khôi phục được bản cũ.
+- [ ] `NT-2b-10` Gói nhập từ tệp có bước gọi máy chủ chưa khai bị từ chối ở bước kiểm tra tự động.
+- [ ] `NT-2b-11` Không lưu được mức ngoài Kế thừa, Sử dụng, Quản lý, Ẩn.
+- [ ] `NT-2b-12` Trạng thái, phiên bản và nguồn của mỗi gói giống hệt 2d.
+- [ ] `NT-2b-13` Người không phải quản trị không mở được Kho tính năng.

@@ -101,17 +101,17 @@ Người quản lý gói vẽ 6 trạng thái công việc và các mũi tên ch
 - Màn GIAOVIEC cũ: `/ho-so-cho-duyet`, `/tasks/proposals`, `/tasks/adjustments`, `/adjustments/:id/edit`, `/tasks/completions`, `/tasks/extensions`, `/projects/approvals`, `/projects/work-item-approvals`, `/knl/approvals`, `/k/approvals`. Module "Quy trình kéo thả" đã gỡ ngày 01/10/2026.
 
 ## Nghiệm thu
-- [ ] Duyệt GV-0133 khi chưa chấm sao: hiện "Chọn số sao (1–5) trước khi duyệt hoàn thành.", không đổi gì. Chấm 5 sao rồi Duyệt: luồng "Áp kết quả hoàn thành" đặt GV-0133 Hoàn thành, Hoàn thành lúc 04/12/2026, Tình trạng thời hạn Đã kết thúc.
-- [ ] "Gửi trả lại" khi ô lý do trống hiện "Nhập lý do trả lại."; có lý do thì hồ sơ về người nộp, người nộp nhận thông báo kèm lý do.
-- [ ] Duyệt GH-0034: luồng "Áp kết quả gia hạn" chạy sau quyết định, đặt Hạn GV-0136 = 10/12, Số lần gia hạn = 1; lịch sử luồng có đủ bước.
-- [ ] Gửi hồ sơ Gia hạn thứ hai cho GV-0136 khi GH-0034 còn chờ bị chặn với "Công việc này đã có hồ sơ gia hạn đang chờ duyệt."
-- [ ] Gửi đề xuất mới: dòng được tạo ngay ở Chờ duyệt. Duyệt GV-0147 sau khi sửa Hạn: luồng "Áp kết quả đề xuất" chuyển dòng sang Đang thực hiện với Hạn đã sửa; hồ sơ lưu bản trước và sau.
-- [ ] Hủy một việc còn hồ sơ đang chờ: hủy được; hồ sơ chuyển "Đã đóng vì việc bị hủy", người gửi nhận thông báo; không có luồng nào chạy cho việc này.
-- [ ] Sau khi bấm Duyệt hay Gửi trả lại không có nút hoàn tác; gọi API đảo quyết định bị từ chối.
-- [ ] Không luồng, công cụ trợ lý hay khóa API nào chuyển được hồ sơ sang Đã duyệt hoặc Đã trả lại (D3).
-- [ ] Hàng chờ của Nguyễn Văn An đúng 1 · 0 · 1 · 1 · 1 · 2 · 0 · 3 · 0 (Hồi tố), tên trùng 6b; thẻ 0 mờ, không bấm được; badge thanh bên = 9.
-- [ ] Xem trước với vai trò Chuyên viên: chỉ Gửi đề xuất, Báo hoàn thành, "↻ Gia hạn · Điều chỉnh" sáng; khối người dùng là Lê Minh Tâm; thanh bên không có "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp. Giám đốc: mọi mũi tên mờ, thanh bên có "Tổng hợp đơn vị".
-- [ ] Hồ sơ Hoàn thành việc chi tiết do Chủ trì dự án gửi, Lãnh đạo phòng duyệt; Đề nghị DA-11 có đúng 1 cấp; Trần Quốc Bảo nhận thông báo theo dõi, không có nút Duyệt.
-- [ ] Duyệt K-1107: tổng K07 trên GV-0127 không vượt 3,0; nâng điểm của một người làm tổng vượt 3,0 thì không duyệt được.
-- [ ] "Lưu quy trình" bị chặn khi có trạng thái không đến được; Chuyên viên mở màn nhận 404.
-- [ ] Ở đơn vị đang Ẩn gói `hoi_to`, loại Hồi tố không có trong danh sách và không có hàng chờ.
+- [ ] `NT-5c-01` Duyệt GV-0133 khi chưa chấm sao: hiện "Chọn số sao (1–5) trước khi duyệt hoàn thành.", không đổi gì. Chấm 5 sao rồi Duyệt: luồng "Áp kết quả hoàn thành" đặt GV-0133 Hoàn thành, Hoàn thành lúc 04/12/2026, Tình trạng thời hạn Đã kết thúc.
+- [ ] `NT-5c-02` "Gửi trả lại" khi ô lý do trống hiện "Nhập lý do trả lại."; có lý do thì hồ sơ về người nộp, người nộp nhận thông báo kèm lý do.
+- [ ] `NT-5c-03` Duyệt GH-0034: luồng "Áp kết quả gia hạn" chạy sau quyết định, đặt Hạn GV-0136 = 10/12, Số lần gia hạn = 1; lịch sử luồng có đủ bước.
+- [ ] `NT-5c-04` Gửi hồ sơ Gia hạn thứ hai cho GV-0136 khi GH-0034 còn chờ bị chặn với "Công việc này đã có hồ sơ gia hạn đang chờ duyệt."
+- [ ] `NT-5c-05` Gửi đề xuất mới: dòng được tạo ngay ở Chờ duyệt. Duyệt GV-0147 sau khi sửa Hạn: luồng "Áp kết quả đề xuất" chuyển dòng sang Đang thực hiện với Hạn đã sửa; hồ sơ lưu bản trước và sau.
+- [ ] `NT-5c-06` Hủy một việc còn hồ sơ đang chờ: hủy được; hồ sơ chuyển "Đã đóng vì việc bị hủy", người gửi nhận thông báo; không có luồng nào chạy cho việc này.
+- [ ] `NT-5c-07` Sau khi bấm Duyệt hay Gửi trả lại không có nút hoàn tác; gọi API đảo quyết định bị từ chối.
+- [ ] `NT-5c-08` Không luồng, công cụ trợ lý hay khóa API nào chuyển được hồ sơ sang Đã duyệt hoặc Đã trả lại (D3).
+- [ ] `NT-5c-09` Hàng chờ của Nguyễn Văn An đúng 1 · 0 · 1 · 1 · 1 · 2 · 0 · 3 · 0 (Hồi tố), tên trùng 6b; thẻ 0 mờ, không bấm được; badge thanh bên = 9.
+- [ ] `NT-5c-10` Xem trước với vai trò Chuyên viên: chỉ Gửi đề xuất, Báo hoàn thành, "↻ Gia hạn · Điều chỉnh" sáng; khối người dùng là Lê Minh Tâm; thanh bên không có "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp. Giám đốc: mọi mũi tên mờ, thanh bên có "Tổng hợp đơn vị".
+- [ ] `NT-5c-11` Hồ sơ Hoàn thành việc chi tiết do Chủ trì dự án gửi, Lãnh đạo phòng duyệt; Đề nghị DA-11 có đúng 1 cấp; Trần Quốc Bảo nhận thông báo theo dõi, không có nút Duyệt.
+- [ ] `NT-5c-12` Duyệt K-1107: tổng K07 trên GV-0127 không vượt 3,0; nâng điểm của một người làm tổng vượt 3,0 thì không duyệt được.
+- [ ] `NT-5c-13` "Lưu quy trình" bị chặn khi có trạng thái không đến được; Chuyên viên mở màn nhận 404.
+- [ ] `NT-5c-14` Ở đơn vị đang Ẩn gói `hoi_to`, loại Hồi tố không có trong danh sách và không có hàng chờ.

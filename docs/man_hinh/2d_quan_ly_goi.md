@@ -132,19 +132,19 @@ Quản trị duyệt danh sách gói theo nguồn và danh mục, xem bên trong
 - Cần bổ sung: giá trị cài đặt theo ngày hiệu lực, ví dụ ngưỡng cảnh báo theo thời kỳ (§11.2, G3) chưa có chỗ hiện trên thẻ "Cài đặt theo đơn vị".
 
 ## Nghiệm thu
-- [ ] Gói Đặt phòng họp (gói lõi, đã cài) giao Phòng Tổng hợp mức Quản lý: phòng đó tự sửa danh mục phòng và trang; phòng khác chỉ đặt được.
-- [ ] Tổ Lễ tân hiện "Kế thừa từ Phòng Tổng hợp"; đặt riêng "Sử dụng" thì thắng mức kế thừa. Đơn vị đặt "Ẩn" không thấy gói trên thanh bên dù Công ty Demo được "Sử dụng".
-- [ ] Dự án đặt riêng "Sử dụng" ở Phòng Kinh doanh khi Giao việc Ẩn ở đó: ô báo "Cần gói Giao việc (đang Ẩn ở đơn vị này)", nút "Lưu quyền đã giao" khóa, API lưu cũng trả lỗi. Cùng thao tác ở đơn vị chưa được giao Giao việc thì chữ là "chưa giao cho đơn vị này".
-- [ ] Chi nhánh Miền Trung chỉ kế thừa "Sử dụng" Dự án nhưng Ẩn Giao việc: ô hiện "Không dùng được", người trong chi nhánh không thấy Dự án; lưu vẫn được.
-- [ ] Cập nhật Hồi tố 1.0.0 → 1.1.0 khi Giao việc đang 1.0.2: hộp nêu "nâng kèm Giao việc 1.0.2 → 1.1.0", nút "Triển khai 2 gói"; đơn vị nào nâng Hồi tố thì Giao việc của đơn vị đó lên 1.1.0 trước; bấm "Hủy" thì không gói nào đổi.
-- [ ] Triển khai Dự án 1.1.0 theo đợt: sau đợt 1, Phòng Tổng hợp và Phòng PTPM ở 1.1.0, đơn vị khác vẫn 1.0.0; ma trận giao hiện đúng bản từng đơn vị; người đang mở trang Dự án không bị tải lại.
-- [ ] "Giao cả bộ" mức Sử dụng cho Phòng Kỹ thuật: 10 gói đều có dòng giao Sử dụng ở Phòng Kỹ thuật; không tạo dòng giao nào cho bộ.
-- [ ] Gỡ Giao việc khi 6 gói đã cài đang cần: hộp "Không gỡ được Giao việc" nêu đủ 6 gói, chỉ có nút "Đóng"; API gỡ cũng bị chặn.
-- [ ] Gỡ Kho tài liệu: hộp nêu thẻ Tài liệu ở Chi tiết công việc và Chi tiết dự án ("Gỡ cùng"); sau khi gỡ, hai thẻ biến mất, đối tượng vào thùng rác và khôi phục được trong 72 giờ; sau 72 giờ khôi phục được từ ảnh chụp (giữ 30 ngày).
-- [ ] Phần mở rộng của `bao_cao_tuan` trong Chi tiết công việc chỉ hiện ở đơn vị được giao cả `giao_viec` và `bao_cao_tuan`.
-- [ ] Ngưỡng cảnh báo Công ty Demo 25%, Phòng Kỹ thuật đặt riêng 20%: Tình trạng thời hạn của việc do Phòng Kỹ thuật phụ trách dùng 20%, việc của Phòng Tổng hợp dùng 25% (kế thừa).
-- [ ] Giờ nhắc: Phòng Tổng hợp kế thừa 07:00, Phòng Kỹ thuật đặt riêng 07:30; luồng Nhắc hạn chạy đúng giờ của từng đơn vị.
-- [ ] Hạn nộp báo cáo tuần 17:00 thứ Sáu đọc từ cài đặt gói theo đơn vị, không từ bảng nào trong gói.
-- [ ] Gói "Theo dõi đào tạo" gọi máy chủ chưa khai: nút "Duyệt, đưa lên kho" khóa. "Trả lại kèm lý do" không nhập lý do thì không gửi được.
-- [ ] Hạ Phòng Tổng hợp từ Dự án 1.1.0 về 1.0.0: dữ liệu nhập ở 1.1.0 còn nguyên; trang đơn vị đã sửa còn nguyên.
-- [ ] Người của đơn vị Quản lý vẫn chỉ thấy dòng theo phạm vi dòng của mình (mức giao gói không mở rộng quyền dữ liệu).
+- [ ] `NT-2d-01` Gói Đặt phòng họp (gói lõi, đã cài) giao Phòng Tổng hợp mức Quản lý: phòng đó tự sửa danh mục phòng và trang; phòng khác chỉ đặt được.
+- [ ] `NT-2d-02` Tổ Lễ tân hiện "Kế thừa từ Phòng Tổng hợp"; đặt riêng "Sử dụng" thì thắng mức kế thừa. Đơn vị đặt "Ẩn" không thấy gói trên thanh bên dù Công ty Demo được "Sử dụng".
+- [ ] `NT-2d-03` Dự án đặt riêng "Sử dụng" ở Phòng Kinh doanh khi Giao việc Ẩn ở đó: ô báo "Cần gói Giao việc (đang Ẩn ở đơn vị này)", nút "Lưu quyền đã giao" khóa, API lưu cũng trả lỗi. Cùng thao tác ở đơn vị chưa được giao Giao việc thì chữ là "chưa giao cho đơn vị này".
+- [ ] `NT-2d-04` Chi nhánh Miền Trung chỉ kế thừa "Sử dụng" Dự án nhưng Ẩn Giao việc: ô hiện "Không dùng được", người trong chi nhánh không thấy Dự án; lưu vẫn được.
+- [ ] `NT-2d-05` Cập nhật Hồi tố 1.0.0 → 1.1.0 khi Giao việc đang 1.0.2: hộp nêu "nâng kèm Giao việc 1.0.2 → 1.1.0", nút "Triển khai 2 gói"; đơn vị nào nâng Hồi tố thì Giao việc của đơn vị đó lên 1.1.0 trước; bấm "Hủy" thì không gói nào đổi.
+- [ ] `NT-2d-06` Triển khai Dự án 1.1.0 theo đợt: sau đợt 1, Phòng Tổng hợp và Phòng PTPM ở 1.1.0, đơn vị khác vẫn 1.0.0; ma trận giao hiện đúng bản từng đơn vị; người đang mở trang Dự án không bị tải lại.
+- [ ] `NT-2d-07` "Giao cả bộ" mức Sử dụng cho Phòng Kỹ thuật: 10 gói đều có dòng giao Sử dụng ở Phòng Kỹ thuật; không tạo dòng giao nào cho bộ.
+- [ ] `NT-2d-08` Gỡ Giao việc khi 6 gói đã cài đang cần: hộp "Không gỡ được Giao việc" nêu đủ 6 gói, chỉ có nút "Đóng"; API gỡ cũng bị chặn.
+- [ ] `NT-2d-09` Gỡ Kho tài liệu: hộp nêu thẻ Tài liệu ở Chi tiết công việc và Chi tiết dự án ("Gỡ cùng"); sau khi gỡ, hai thẻ biến mất, đối tượng vào thùng rác và khôi phục được trong 72 giờ; sau 72 giờ khôi phục được từ ảnh chụp (giữ 30 ngày).
+- [ ] `NT-2d-10` Phần mở rộng của `bao_cao_tuan` trong Chi tiết công việc chỉ hiện ở đơn vị được giao cả `giao_viec` và `bao_cao_tuan`.
+- [ ] `NT-2d-11` Ngưỡng cảnh báo Công ty Demo 25%, Phòng Kỹ thuật đặt riêng 20%: Tình trạng thời hạn của việc do Phòng Kỹ thuật phụ trách dùng 20%, việc của Phòng Tổng hợp dùng 25% (kế thừa).
+- [ ] `NT-2d-12` Giờ nhắc: Phòng Tổng hợp kế thừa 07:00, Phòng Kỹ thuật đặt riêng 07:30; luồng Nhắc hạn chạy đúng giờ của từng đơn vị.
+- [ ] `NT-2d-13` Hạn nộp báo cáo tuần 17:00 thứ Sáu đọc từ cài đặt gói theo đơn vị, không từ bảng nào trong gói.
+- [ ] `NT-2d-14` Gói "Theo dõi đào tạo" gọi máy chủ chưa khai: nút "Duyệt, đưa lên kho" khóa. "Trả lại kèm lý do" không nhập lý do thì không gửi được.
+- [ ] `NT-2d-15` Hạ Phòng Tổng hợp từ Dự án 1.1.0 về 1.0.0: dữ liệu nhập ở 1.1.0 còn nguyên; trang đơn vị đã sửa còn nguyên.
+- [ ] `NT-2d-16` Người của đơn vị Quản lý vẫn chỉ thấy dòng theo phạm vi dòng của mình (mức giao gói không mở rộng quyền dữ liệu).

@@ -104,15 +104,15 @@ Cho đơn vị thấy ai dùng Claude Code, dùng bao nhiêu, dùng skill nào, 
   - Công việc AI (`/tasks`) chưa có trong §11.4: màn đọc trực tiếp từ nguồn, không lưu bảng; cần chốt giữ cách này hay thêm bảng đồng bộ.
 
 ## Nghiệm thu
-- [ ] Bảng Phiên AI không có cột nội dung hội thoại; API đồng bộ không đọc điểm cuối nội dung.
-- [ ] Tạo, sửa, xóa dòng ở bảng đồng bộ bị chặn (chỉ đọc); khóa nguồn không hiện trên giao diện.
-- [ ] Lệnh hệ thống `clear`, `model`, `help` không vào Skill AI và không tính vào tỷ lệ dùng skill.
-- [ ] Phạm Thu Hà (Chuyên viên) mở Báo cáo thấy "Bạn không có quyền xem báo cáo này"; ở Thành viên chỉ thấy dòng của mình. Gọi API phiên của người khác trả 404.
-- [ ] Nguyễn Văn An gắn phiên 01/12 10:02 vào GV-0141: thẻ GV-0141 từ 14 phiên, 6 giờ 40 phút, 9 ngày thành 15 phiên, 7 giờ 05 phút, 10 ngày. "Hoàn tác" trả về như cũ.
-- [ ] Không gắn được phiên vào việc mình không phải Chủ trì hay Phối hợp; một phiên không gắn được hai việc.
-- [ ] Sau khi gắn, dữ liệu cổng AI không đổi. Dòng gắn chỉ nằm ở bảng Gắn phiên AI (D4).
-- [ ] Giấy phép ngày 04/12/2026: An và Hà "Sắp hết hạn", Vũ Thị Lan "Chưa dùng", Long và Tâm "Đang hiệu lực"; thẻ "Cần gia hạn trong 90 ngày" = 4.
-- [ ] Luồng "Nhắc giấy phép sắp hết" 08:00 chỉ gửi thông báo, không tự gia hạn (D3).
-- [ ] Nguyễn Văn An (Trưởng phòng Phòng Tổng hợp) chỉ thấy 5 thành viên của phòng; tổng số phiên 30 ngày (129) bằng tổng cột Phiên ở Thành viên.
-- [ ] Lần đồng bộ có 2 phiên chưa ghép người dùng vẫn ghi các dòng còn lại và ghi vào nhật ký.
-- [ ] Danh sách người và người đóng góp luôn sắp theo tên, không có cột hạng.
+- [ ] `NT-6i-01` Bảng Phiên AI không có cột nội dung hội thoại; API đồng bộ không đọc điểm cuối nội dung.
+- [ ] `NT-6i-02` Tạo, sửa, xóa dòng ở bảng đồng bộ bị chặn (chỉ đọc); khóa nguồn không hiện trên giao diện.
+- [ ] `NT-6i-03` Lệnh hệ thống `clear`, `model`, `help` không vào Skill AI và không tính vào tỷ lệ dùng skill.
+- [ ] `NT-6i-04` Phạm Thu Hà (Chuyên viên) mở Báo cáo thấy "Bạn không có quyền xem báo cáo này"; ở Thành viên chỉ thấy dòng của mình. Gọi API phiên của người khác trả 404.
+- [ ] `NT-6i-05` Nguyễn Văn An gắn phiên 01/12 10:02 vào GV-0141: thẻ GV-0141 từ 14 phiên, 6 giờ 40 phút, 9 ngày thành 15 phiên, 7 giờ 05 phút, 10 ngày. "Hoàn tác" trả về như cũ.
+- [ ] `NT-6i-06` Không gắn được phiên vào việc mình không phải Chủ trì hay Phối hợp; một phiên không gắn được hai việc.
+- [ ] `NT-6i-07` Sau khi gắn, dữ liệu cổng AI không đổi. Dòng gắn chỉ nằm ở bảng Gắn phiên AI (D4).
+- [ ] `NT-6i-08` Giấy phép ngày 04/12/2026: An và Hà "Sắp hết hạn", Vũ Thị Lan "Chưa dùng", Long và Tâm "Đang hiệu lực"; thẻ "Cần gia hạn trong 90 ngày" = 4.
+- [ ] `NT-6i-09` Luồng "Nhắc giấy phép sắp hết" 08:00 chỉ gửi thông báo, không tự gia hạn (D3).
+- [ ] `NT-6i-10` Nguyễn Văn An (Trưởng phòng Phòng Tổng hợp) chỉ thấy 5 thành viên của phòng; tổng số phiên 30 ngày (129) bằng tổng cột Phiên ở Thành viên.
+- [ ] `NT-6i-11` Lần đồng bộ có 2 phiên chưa ghép người dùng vẫn ghi các dòng còn lại và ghi vào nhật ký.
+- [ ] `NT-6i-12` Danh sách người và người đóng góp luôn sắp theo tên, không có cột hạng.

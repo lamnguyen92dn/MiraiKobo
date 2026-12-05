@@ -93,15 +93,15 @@
 - Kế hoạch G7 đã thêm phần tử "Lưới nhập" (bảng con lưu cùng dòng cha, quy tắc tổng theo cột), phần tử bảng cây và dịch vụ gom theo cây đơn vị (§11.2); trang mẫu này không dùng nên mockup không vẽ.
 
 ## Nghiệm thu
-- [ ] Phòng Tổng hợp dựng trang "Chi tiết phòng họp" bằng kéo thả: tiêu đề lấy từ nguồn "Phòng" (`ma` = P3A cho "Phòng họp 3A"), bảng lịch đặt, khung biểu mẫu có sự kiện Tạo dòng rồi làm mới bảng; gửi biểu mẫu thì bảng hiện lượt mới.
-- [ ] Người có vai trò "Cộng tác viên" hoặc "Thực tập sinh" không thấy phần tử bị loại trừ, kể cả trong dữ liệu trả về trình duyệt.
-- [ ] Đổi Tình trạng phòng P3A thành "Bảo trì": khung biểu mẫu ẩn; đổi lại thì hiện.
-- [ ] Người không có quyền đọc bảng "Lịch đặt phòng": nguồn dữ liệu trả lỗi quyền dù phần tử vẫn trên trang.
-- [ ] Trang hiện đúng ở ba khổ: máy tính 2 cột, máy tính bảng 620px 2 cột, điện thoại 380px 1 cột.
-- [ ] Xuất bản, sửa tiếp, rồi khôi phục bản trước từ ảnh chụp: người dùng thấy lại bản trước.
-- [ ] Trong hộp "Xuất bản cho…" chuyển sang "Chọn vai trò, đơn vị" và bỏ Ban Giám đốc: mở Cài đặt trang thấy đúng danh sách mới; sau khi xuất bản, người Ban Giám đốc không mở được `/phong-hop/P3A`. Chỉ có một bản ghi quyền mở trang trong `pages`.
-- [ ] Đổi bộ lọc của dịch vụ "Lịch công tác tuần" ở 1b: trang đã xuất bản thấy kết quả mới ngay, không cần xuất bản lại; `room` vẫn lấy từ tham số `ma` của trang.
-- [ ] Menu "+ Thêm hành động" không có gửi hồ sơ, phê duyệt, ghi nguồn ngoài; gọi API lưu hành động như vậy bị từ chối.
-- [ ] Phản hồi của nguồn "Phòng" chỉ chứa các trường trang dùng.
-- [ ] Người chỉ có quyền Sử dụng với gói không mở được trình dựng; người của đơn vị không được giao gói không mở được `/phong-hop/P3A`.
-- [ ] Thẻ Kiểu dáng không có ô màu, phông, bo góc.
+- [ ] `NT-2a-01` Phòng Tổng hợp dựng trang "Chi tiết phòng họp" bằng kéo thả: tiêu đề lấy từ nguồn "Phòng" (`ma` = P3A cho "Phòng họp 3A"), bảng lịch đặt, khung biểu mẫu có sự kiện Tạo dòng rồi làm mới bảng; gửi biểu mẫu thì bảng hiện lượt mới.
+- [ ] `NT-2a-02` Người có vai trò "Cộng tác viên" hoặc "Thực tập sinh" không thấy phần tử bị loại trừ, kể cả trong dữ liệu trả về trình duyệt.
+- [ ] `NT-2a-03` Đổi Tình trạng phòng P3A thành "Bảo trì": khung biểu mẫu ẩn; đổi lại thì hiện.
+- [ ] `NT-2a-04` Người không có quyền đọc bảng "Lịch đặt phòng": nguồn dữ liệu trả lỗi quyền dù phần tử vẫn trên trang.
+- [ ] `NT-2a-05` Trang hiện đúng ở ba khổ: máy tính 2 cột, máy tính bảng 620px 2 cột, điện thoại 380px 1 cột.
+- [ ] `NT-2a-06` Xuất bản, sửa tiếp, rồi khôi phục bản trước từ ảnh chụp: người dùng thấy lại bản trước.
+- [ ] `NT-2a-07` Trong hộp "Xuất bản cho…" chuyển sang "Chọn vai trò, đơn vị" và bỏ Ban Giám đốc: mở Cài đặt trang thấy đúng danh sách mới; sau khi xuất bản, người Ban Giám đốc không mở được `/phong-hop/P3A`. Chỉ có một bản ghi quyền mở trang trong `pages`.
+- [ ] `NT-2a-08` Đổi bộ lọc của dịch vụ "Lịch công tác tuần" ở 1b: trang đã xuất bản thấy kết quả mới ngay, không cần xuất bản lại; `room` vẫn lấy từ tham số `ma` của trang.
+- [ ] `NT-2a-09` Menu "+ Thêm hành động" không có gửi hồ sơ, phê duyệt, ghi nguồn ngoài; gọi API lưu hành động như vậy bị từ chối.
+- [ ] `NT-2a-10` Phản hồi của nguồn "Phòng" chỉ chứa các trường trang dùng.
+- [ ] `NT-2a-11` Người chỉ có quyền Sử dụng với gói không mở được trình dựng; người của đơn vị không được giao gói không mở được `/phong-hop/P3A`.
+- [ ] `NT-2a-12` Thẻ Kiểu dáng không có ô màu, phông, bo góc.

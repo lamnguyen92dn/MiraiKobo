@@ -100,14 +100,14 @@ Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của một b
 - Cần bổ sung: Không có.
 
 ## Nghiệm thu
-- [ ] Không tạo được webhook tới địa chỉ ngoài danh sách máy chủ đã khai. Giao diện không có ô URL; API từ chối.
-- [ ] Đổi Trạng thái YC-0393 từ "Đang xử lý" sang "Chờ vật tư": webhook "Báo hệ thống quản lý tài sản" gửi `rows.updated` có `items` và `old_items`. Đổi trường Vị trí thì không gửi.
-- [ ] Chữ ký kiểm đúng bằng thư viện Standard Webhooks với khóa đang dùng. Sau "Xoay khóa", chữ ký dùng khóa mới.
-- [ ] Máy chủ trả 502: gửi lại sau 1, 5, 15, 60 phút, tối đa 5 lần mỗi sự kiện, giữ nguyên `webhook-id`, nhật ký ghi "lần n/5" cho từng lần.
-- [ ] 5 sự kiện liên tiếp đều lỗi (mỗi sự kiện đã gửi đủ 5 lần): webhook tự tắt; người tạo nhận thông báo "Webhook bị tắt" ở 4d. Một sự kiện gửi được ở giữa thì đếm lại từ 0.
-- [ ] Dữ liệu gửi có `group_id`, `unit_id`, không có `database_id`, `workspace_id`.
-- [ ] Trường nhạy cảm không có trong dữ liệu gửi, kể cả ở chế độ "Gửi mọi sự kiện".
-- [ ] Người tạo mất quyền xem bảng: lần gửi kế tiếp không gửi dữ liệu và ghi nhật ký.
-- [ ] Bảng đã có 10 webhook thì không tạo thêm được.
-- [ ] "Gọi thử" không thêm mục nào vào thẻ "Nhật ký gọi".
-- [ ] Giá trị tiêu đề và khóa ký không bao giờ trả về qua API, không có trong tệp xuất gói.
+- [ ] `NT-4c-01` Không tạo được webhook tới địa chỉ ngoài danh sách máy chủ đã khai. Giao diện không có ô URL; API từ chối.
+- [ ] `NT-4c-02` Đổi Trạng thái YC-0393 từ "Đang xử lý" sang "Chờ vật tư": webhook "Báo hệ thống quản lý tài sản" gửi `rows.updated` có `items` và `old_items`. Đổi trường Vị trí thì không gửi.
+- [ ] `NT-4c-03` Chữ ký kiểm đúng bằng thư viện Standard Webhooks với khóa đang dùng. Sau "Xoay khóa", chữ ký dùng khóa mới.
+- [ ] `NT-4c-04` Máy chủ trả 502: gửi lại sau 1, 5, 15, 60 phút, tối đa 5 lần mỗi sự kiện, giữ nguyên `webhook-id`, nhật ký ghi "lần n/5" cho từng lần.
+- [ ] `NT-4c-05` 5 sự kiện liên tiếp đều lỗi (mỗi sự kiện đã gửi đủ 5 lần): webhook tự tắt; người tạo nhận thông báo "Webhook bị tắt" ở 4d. Một sự kiện gửi được ở giữa thì đếm lại từ 0.
+- [ ] `NT-4c-06` Dữ liệu gửi có `group_id`, `unit_id`, không có `database_id`, `workspace_id`.
+- [ ] `NT-4c-07` Trường nhạy cảm không có trong dữ liệu gửi, kể cả ở chế độ "Gửi mọi sự kiện".
+- [ ] `NT-4c-08` Người tạo mất quyền xem bảng: lần gửi kế tiếp không gửi dữ liệu và ghi nhật ký.
+- [ ] `NT-4c-09` Bảng đã có 10 webhook thì không tạo thêm được.
+- [ ] `NT-4c-10` "Gọi thử" không thêm mục nào vào thẻ "Nhật ký gọi".
+- [ ] `NT-4c-11` Giá trị tiêu đề và khóa ký không bao giờ trả về qua API, không có trong tệp xuất gói.

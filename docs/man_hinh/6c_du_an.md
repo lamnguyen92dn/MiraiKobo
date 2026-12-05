@@ -111,19 +111,19 @@ Theo dõi dự án của phòng: tiến độ, dự án cần chú ý, việc ch
 - Màn cũ có panel "Mốc kế hoạch" và "Rủi ro" nhưng không có dữ liệu, nên không dựng.
 
 ## Nghiệm thu
-- [ ] Thẻ số Tổng quan: 2 dự án đang triển khai, tiến độ trung bình 61%, 1 dự án cần chú ý, 17/27 việc chi tiết hoàn thành.
-- [ ] ƒ Tiến độ DA-07 = 66,67% (12/18); không đổi khi 2.4 lên 100% mà chưa duyệt; duyệt 2.4 ở 6d thì thành 72,22%.
-- [ ] ƒ Tình trạng tiến độ: DA-07 Cần chú ý (còn 8,88% ≤ 25%), DA-09 Đúng tiến độ, DA-11 Chưa triển khai, DA-04 Đúng tiến độ.
-- [ ] Đi sâu DA-07: thẻ "Quá hạn" 1 (2.6, hạn 30/11/2026), "Sắp hết thời lượng" 1 (2.7); bấm thẻ ra đúng bấy nhiêu dòng.
-- [ ] Theo KNL, DA-07: KNL01 2/4, KNL02 3/3, KNL05 1/1, KNL06 5/7, Chưa gán KNL 1/3.
-- [ ] Gộp DA-07 và DA-09: Phạm Thu Hà hiện 5/8, không lấy trung bình hai tỷ lệ.
-- [ ] Lọc "Chờ duyệt" chỉ còn DA-11; thẻ DA-11 không có nút "Báo cáo tiến độ".
-- [ ] Lưới Việc chi tiết: dòng nhóm II hiện 18/05/2026 → 31/12/2026 và "90% (tự động)", không sửa được; bấm dòng nhóm thì thu gọn.
-- [ ] Dự án Đang thực hiện: API thêm, sửa, xóa việc chi tiết trực tiếp bị từ chối; "Mở lại để điều chỉnh" chỉ đặt cờ và gửi thông báo, không mở khóa lưới.
-- [ ] Chủ trì gửi "Xin gia hạn dự án": có hồ sơ Gia hạn dự án chờ Nguyễn Văn An; gửi lần hai khi hồ sơ trước còn chờ bị chặn; hạn đề nghị không sau hạn hiện tại bị chặn.
-- [ ] "Nghiệm thu dự án" bị chặn khi còn việc chi tiết chưa Hoàn thành hoặc chưa có biên bản; đủ điều kiện thì tạo hồ sơ Nghiệm thu dự án, duyệt xong dự án chuyển Hoàn thành.
-- [ ] Lãnh đạo không phải thành viên DA-07 không thấy nút Báo cáo tiến độ, Xin gia hạn dự án, Nghiệm thu dự án; gọi API trực tiếp cũng bị từ chối.
-- [ ] Chủ trì gửi báo cáo tuần: có dòng mới trong bảng Báo cáo tuần (Dự án = DA-07, Chưa rà soát); Lãnh đạo bấm Rà soát thì thành Đã rà soát.
-- [ ] Biểu đồ xu hướng đọc từ bảng "Tiến độ dự án theo tuần"; tuần mới có thêm một điểm sau lượt chụp 07:00 thứ Hai.
-- [ ] Đơn vị không có `tai_lieu` không thấy thẻ Tài liệu; không có `bao_cao_tuan` không thấy thẻ Báo cáo tuần.
-- [ ] Người phòng khác không thấy dự án của Phòng Tổng hợp.
+- [ ] `NT-6c-01` Thẻ số Tổng quan: 2 dự án đang triển khai, tiến độ trung bình 61%, 1 dự án cần chú ý, 17/27 việc chi tiết hoàn thành.
+- [ ] `NT-6c-02` ƒ Tiến độ DA-07 = 66,67% (12/18); không đổi khi 2.4 lên 100% mà chưa duyệt; duyệt 2.4 ở 6d thì thành 72,22%.
+- [ ] `NT-6c-03` ƒ Tình trạng tiến độ: DA-07 Cần chú ý (còn 8,88% ≤ 25%), DA-09 Đúng tiến độ, DA-11 Chưa triển khai, DA-04 Đúng tiến độ.
+- [ ] `NT-6c-04` Đi sâu DA-07: thẻ "Quá hạn" 1 (2.6, hạn 30/11/2026), "Sắp hết thời lượng" 1 (2.7); bấm thẻ ra đúng bấy nhiêu dòng.
+- [ ] `NT-6c-05` Theo KNL, DA-07: KNL01 2/4, KNL02 3/3, KNL05 1/1, KNL06 5/7, Chưa gán KNL 1/3.
+- [ ] `NT-6c-06` Gộp DA-07 và DA-09: Phạm Thu Hà hiện 5/8, không lấy trung bình hai tỷ lệ.
+- [ ] `NT-6c-07` Lọc "Chờ duyệt" chỉ còn DA-11; thẻ DA-11 không có nút "Báo cáo tiến độ".
+- [ ] `NT-6c-08` Lưới Việc chi tiết: dòng nhóm II hiện 18/05/2026 → 31/12/2026 và "90% (tự động)", không sửa được; bấm dòng nhóm thì thu gọn.
+- [ ] `NT-6c-09` Dự án Đang thực hiện: API thêm, sửa, xóa việc chi tiết trực tiếp bị từ chối; "Mở lại để điều chỉnh" chỉ đặt cờ và gửi thông báo, không mở khóa lưới.
+- [ ] `NT-6c-10` Chủ trì gửi "Xin gia hạn dự án": có hồ sơ Gia hạn dự án chờ Nguyễn Văn An; gửi lần hai khi hồ sơ trước còn chờ bị chặn; hạn đề nghị không sau hạn hiện tại bị chặn.
+- [ ] `NT-6c-11` "Nghiệm thu dự án" bị chặn khi còn việc chi tiết chưa Hoàn thành hoặc chưa có biên bản; đủ điều kiện thì tạo hồ sơ Nghiệm thu dự án, duyệt xong dự án chuyển Hoàn thành.
+- [ ] `NT-6c-12` Lãnh đạo không phải thành viên DA-07 không thấy nút Báo cáo tiến độ, Xin gia hạn dự án, Nghiệm thu dự án; gọi API trực tiếp cũng bị từ chối.
+- [ ] `NT-6c-13` Chủ trì gửi báo cáo tuần: có dòng mới trong bảng Báo cáo tuần (Dự án = DA-07, Chưa rà soát); Lãnh đạo bấm Rà soát thì thành Đã rà soát.
+- [ ] `NT-6c-14` Biểu đồ xu hướng đọc từ bảng "Tiến độ dự án theo tuần"; tuần mới có thêm một điểm sau lượt chụp 07:00 thứ Hai.
+- [ ] `NT-6c-15` Đơn vị không có `tai_lieu` không thấy thẻ Tài liệu; không có `bao_cao_tuan` không thấy thẻ Báo cáo tuần.
+- [ ] `NT-6c-16` Người phòng khác không thấy dự án của Phòng Tổng hợp.

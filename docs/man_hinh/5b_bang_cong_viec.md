@@ -93,13 +93,13 @@ Lãnh đạo và chuyên viên xem, lọc công việc ở bốn kiểu xem, nh�
 - Màn GIAOVIEC cũ: `/tasks` (danh sách), `/tasks/my` (của tôi). Ngưỡng cảnh báo không có màn, nằm ở bảng `cau_hinh_canh_bao_phong`.
 
 ## Nghiệm thu
-- [ ] Với dữ liệu mẫu ngày 04/12/2026: GV-0138, GV-0136 Quá hạn; GV-0141, GV-0139, GV-0133 Sắp hết thời lượng; GV-0144, GV-0147 Bình thường; GV-0129 Hoàn thành muộn, Trễ = 3; GV-0120 Đã kết thúc.
-- [ ] GV-0141 còn 25,00% nên Sắp hết ở ngưỡng 25%. Chọn 20%: xem trước báo GV-0141 → Bình thường. Chọn 60%: báo GV-0144 → Sắp hết thời lượng. Chưa lưu thì dữ liệu không đổi.
-- [ ] GV-0147 (bắt đầu 08/12) có % còn lại = 100; việc có Hạn ≤ Bắt đầu có % còn lại = 0.
-- [ ] Đặt riêng ngưỡng cho Phòng Tổng hợp: đơn vị con chưa đặt riêng nhận giá trị mới, lượt quét kế tiếp của luồng Nhắc hạn dùng giá trị mới, có bản ghi `audit_events`. Khi Phòng Tổng hợp còn kế thừa, đổi ngưỡng của Công ty Demo thì Phòng Tổng hợp nhận giá trị mới.
-- [ ] Dải tab bảng chỉ có Công việc, Loại việc, Phiên bản công việc; không có bảng phòng ban.
-- [ ] Không sửa được Trạng thái trên lưới; kéo thẻ kanban không đổi gì; gọi API ghi Trạng thái bị từ chối.
-- [ ] Chuyên viên chỉ thấy việc mình là Chủ trì hoặc Phối hợp; người phòng khác không thấy dòng nào của Phòng Tổng hợp.
-- [ ] Chuyên viên và Giám đốc không thấy trình soạn công thức, ô Ngưỡng, nút "Giao việc"; gọi API sửa trường công thức bị từ chối.
-- [ ] Thẻ GV-0136 không có nút "Xin gia hạn" và hiện ghi chú về GH-0034.
-- [ ] Công thức sai cú pháp báo lỗi đúng vị trí và "Lưu" không ghi gì.
+- [ ] `NT-5b-01` Với dữ liệu mẫu ngày 04/12/2026: GV-0138, GV-0136 Quá hạn; GV-0141, GV-0139, GV-0133 Sắp hết thời lượng; GV-0144, GV-0147 Bình thường; GV-0129 Hoàn thành muộn, Trễ = 3; GV-0120 Đã kết thúc.
+- [ ] `NT-5b-02` GV-0141 còn 25,00% nên Sắp hết ở ngưỡng 25%. Chọn 20%: xem trước báo GV-0141 → Bình thường. Chọn 60%: báo GV-0144 → Sắp hết thời lượng. Chưa lưu thì dữ liệu không đổi.
+- [ ] `NT-5b-03` GV-0147 (bắt đầu 08/12) có % còn lại = 100; việc có Hạn ≤ Bắt đầu có % còn lại = 0.
+- [ ] `NT-5b-04` Đặt riêng ngưỡng cho Phòng Tổng hợp: đơn vị con chưa đặt riêng nhận giá trị mới, lượt quét kế tiếp của luồng Nhắc hạn dùng giá trị mới, có bản ghi `audit_events`. Khi Phòng Tổng hợp còn kế thừa, đổi ngưỡng của Công ty Demo thì Phòng Tổng hợp nhận giá trị mới.
+- [ ] `NT-5b-05` Dải tab bảng chỉ có Công việc, Loại việc, Phiên bản công việc; không có bảng phòng ban.
+- [ ] `NT-5b-06` Không sửa được Trạng thái trên lưới; kéo thẻ kanban không đổi gì; gọi API ghi Trạng thái bị từ chối.
+- [ ] `NT-5b-07` Chuyên viên chỉ thấy việc mình là Chủ trì hoặc Phối hợp; người phòng khác không thấy dòng nào của Phòng Tổng hợp.
+- [ ] `NT-5b-08` Chuyên viên và Giám đốc không thấy trình soạn công thức, ô Ngưỡng, nút "Giao việc"; gọi API sửa trường công thức bị từ chối.
+- [ ] `NT-5b-09` Thẻ GV-0136 không có nút "Xin gia hạn" và hiện ghi chú về GH-0034.
+- [ ] `NT-5b-10` Công thức sai cú pháp báo lỗi đúng vị trí và "Lưu" không ghi gì.

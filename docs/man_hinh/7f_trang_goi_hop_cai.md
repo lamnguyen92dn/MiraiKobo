@@ -86,6 +86,6 @@ Khi cài, quản trị thấy từng quyền gói xin và cấp từng quyền. 
 2b, 2d, 7e, 7g; 4.7 (quyền trang); ADR 0011; G9.
 
 ## Nghiệm thu
-- [ ] Không cấp quyền Zalo thì luồng Báo lái xe không chạy, trang và biểu mẫu vẫn dùng được.
-- [ ] Luồng của gói ghi vào bảng ngoài gói thì bị chặn khi chạy.
-- [ ] Bản cập nhật xin thêm quyền chỉ bật phần mới sau khi quản trị cấp.
+- [ ] `NT-7f-01` Không cấp quyền Zalo thì luồng Báo lái xe không chạy, trang và biểu mẫu vẫn dùng được.
+- [ ] `NT-7f-02` Luồng của gói ghi vào bảng ngoài gói thì bị chặn khi chạy.
+- [ ] `NT-7f-03` Bản cập nhật xin thêm quyền chỉ bật phần mới sau khi quản trị cấp.

@@ -103,16 +103,16 @@ Quản trị thấy cả Bộ Giao việc trên một màn: 10 gói, gói nào c
 - Màn GIAOVIEC cũ: `/admin/unit-features` (TinhNangDonVi, bật tắt 9 module theo đơn vị). Chuyển dữ liệu không có màn cũ.
 
 ## Nghiệm thu
-- [ ] Cài "Bộ Giao việc" trên hệ thống chưa có gói nào: đủ 10 gói, mỗi gói có phiên bản riêng; cập nhật `giao_viec` không đổi phiên bản gói khác.
-- [ ] Cập nhật Hồi tố lên 1.1.0 khi Giao việc đang 1.0.2: màn báo "cập nhật kèm Giao việc 1.0.2 → 1.1.0"; không đồng ý thì không cập nhật, Hồi tố 1.0.0 vẫn chạy.
-- [ ] Gỡ `giao_viec` khi còn gói cần nó: bị chặn, thông báo nêu tên các gói đang cần.
-- [ ] Gỡ `knl`: Phân bổ KNL biến khỏi biểu mẫu Giao việc và Đề nghị dự án, dữ liệu vào thùng rác; giao việc vẫn chạy.
-- [ ] Phòng Kinh doanh Ẩn Giao việc, Báo cáo tuần đặt Sử dụng: ô báo "Cần Giao việc", hộp lỗi ghi "Phòng Kinh doanh: Báo cáo tuần cần gói Giao việc cho đơn vị này…", "Lưu thay đổi" khóa; gọi API lưu cũng bị từ chối.
-- [ ] Đổi ô đó về Kế thừa: hết lỗi, ô ghi mức thực "Ẩn", lưu được; Phòng Kinh doanh không dùng được Báo cáo tuần. `knl` không cần gói nào nên đặt Sử dụng được ở Phòng Kinh doanh.
-- [ ] Tổ Văn thư – Lưu trữ để Kế thừa: nhận mức của Phòng Tổng hợp (ví dụ Hồi tố Sử dụng), không phải của Công ty Demo.
-- [ ] Đơn vị Sử dụng `giao_viec` nhưng Ẩn `bao_cao_tuan`: Chi tiết công việc không có thẻ Báo cáo tuần, bảng Công việc không có trường đếm.
-- [ ] Đơn vị chỉ dùng `giao_viec`, `nhac_han`, `bao_cao_tuan`: nhắc hạn và báo cáo tuần chạy đủ; menu không có Dự án, Điểm K tháng.
-- [ ] Ngưỡng cảnh báo của Công ty Demo 25%: Phòng Tổng hợp để kế thừa nhận 25%. Giờ nhắc Công ty Demo 07:00: Phòng Tổng hợp kế thừa 07:00, Phòng Kỹ thuật đặt riêng 07:30; đổi giờ ở Công ty Demo không ghi đè 07:30.
-- [ ] Kết nối nguồn GIAOVIEC: mọi lệnh ghi vào nguồn bị từ chối; "Chạy thử" không đổi dữ liệu của gói.
-- [ ] Trong thời gian đồng bộ, sửa dòng Công việc trên MiraiKobo bị từ chối; mỗi lượt 15 phút có bản ghi `sync_runs`. Ngày chuyển: Tổng quan Phòng Tổng hợp khớp 46 / 31 / 11 / 3 / 2 và số hồ sơ đang chờ khớp nguồn thì mới mở ghi; lệch thì chưa mở ghi.
-- [ ] GH-0034 sau khi chuyển vẫn chờ Nguyễn Văn An duyệt, người gửi Phạm Thu Hà, lịch sử hồ sơ đủ.
+- [ ] `NT-5a-01` Cài "Bộ Giao việc" trên hệ thống chưa có gói nào: đủ 10 gói, mỗi gói có phiên bản riêng; cập nhật `giao_viec` không đổi phiên bản gói khác.
+- [ ] `NT-5a-02` Cập nhật Hồi tố lên 1.1.0 khi Giao việc đang 1.0.2: màn báo "cập nhật kèm Giao việc 1.0.2 → 1.1.0"; không đồng ý thì không cập nhật, Hồi tố 1.0.0 vẫn chạy.
+- [ ] `NT-5a-03` Gỡ `giao_viec` khi còn gói cần nó: bị chặn, thông báo nêu tên các gói đang cần.
+- [ ] `NT-5a-04` Gỡ `knl`: Phân bổ KNL biến khỏi biểu mẫu Giao việc và Đề nghị dự án, dữ liệu vào thùng rác; giao việc vẫn chạy.
+- [ ] `NT-5a-05` Phòng Kinh doanh Ẩn Giao việc, Báo cáo tuần đặt Sử dụng: ô báo "Cần Giao việc", hộp lỗi ghi "Phòng Kinh doanh: Báo cáo tuần cần gói Giao việc cho đơn vị này…", "Lưu thay đổi" khóa; gọi API lưu cũng bị từ chối.
+- [ ] `NT-5a-06` Đổi ô đó về Kế thừa: hết lỗi, ô ghi mức thực "Ẩn", lưu được; Phòng Kinh doanh không dùng được Báo cáo tuần. `knl` không cần gói nào nên đặt Sử dụng được ở Phòng Kinh doanh.
+- [ ] `NT-5a-07` Tổ Văn thư – Lưu trữ để Kế thừa: nhận mức của Phòng Tổng hợp (ví dụ Hồi tố Sử dụng), không phải của Công ty Demo.
+- [ ] `NT-5a-08` Đơn vị Sử dụng `giao_viec` nhưng Ẩn `bao_cao_tuan`: Chi tiết công việc không có thẻ Báo cáo tuần, bảng Công việc không có trường đếm.
+- [ ] `NT-5a-09` Đơn vị chỉ dùng `giao_viec`, `nhac_han`, `bao_cao_tuan`: nhắc hạn và báo cáo tuần chạy đủ; menu không có Dự án, Điểm K tháng.
+- [ ] `NT-5a-10` Ngưỡng cảnh báo của Công ty Demo 25%: Phòng Tổng hợp để kế thừa nhận 25%. Giờ nhắc Công ty Demo 07:00: Phòng Tổng hợp kế thừa 07:00, Phòng Kỹ thuật đặt riêng 07:30; đổi giờ ở Công ty Demo không ghi đè 07:30.
+- [ ] `NT-5a-11` Kết nối nguồn GIAOVIEC: mọi lệnh ghi vào nguồn bị từ chối; "Chạy thử" không đổi dữ liệu của gói.
+- [ ] `NT-5a-12` Trong thời gian đồng bộ, sửa dòng Công việc trên MiraiKobo bị từ chối; mỗi lượt 15 phút có bản ghi `sync_runs`. Ngày chuyển: Tổng quan Phòng Tổng hợp khớp 46 / 31 / 11 / 3 / 2 và số hồ sơ đang chờ khớp nguồn thì mới mở ghi; lệch thì chưa mở ghi.
+- [ ] `NT-5a-13` GH-0034 sau khi chuyển vẫn chờ Nguyễn Văn An duyệt, người gửi Phạm Thu Hà, lịch sử hồ sơ đủ.

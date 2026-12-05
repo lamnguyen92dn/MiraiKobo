@@ -86,6 +86,6 @@ Một chỗ cho người dựng thấy mọi gói mình phụ trách: mỗi gói
 7b, 7c, 7f, 7g; 2d (thẻ Chờ duyệt); ADR 0010, 0011; G9 ở kế hoạch.
 
 ## Nghiệm thu
-- [ ] Người dựng thấy đúng các gói mình dựng hoặc bảo trì, kèm tầng và phiên bản.
-- [ ] Số lỗi và phản hồi khớp với 7g và 7f.
-- [ ] Người không có quyền dựng không thấy nhóm "Dựng gói".
+- [ ] `NT-7a-01` Người dựng thấy đúng các gói mình dựng hoặc bảo trì, kèm tầng và phiên bản.
+- [ ] `NT-7a-02` Số lỗi và phản hồi khớp với 7g và 7f.
+- [ ] `NT-7a-03` Người không có quyền dựng không thấy nhóm "Dựng gói".

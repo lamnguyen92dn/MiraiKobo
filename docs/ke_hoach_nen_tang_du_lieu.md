@@ -334,14 +334,14 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
   - **phát hành không gián đoạn** (4.9, ADR 0013): hai bản backend sau nginx và kịch bản thay lần lượt; worker dừng êm; frontend báo có bản mới; công tắc tính năng;
   - **vận hành** (mục 12): chỉ số lõi và cảnh báo, sao lưu CSDL hằng đêm cộng lưu nhật ký giao dịch liên tục.
 - **Nghiệm thu:**
-  - toàn bộ kiểm thử cũ vẫn qua;
-  - phát hành một bản backend mới trong lúc chạy tải thử 50 người dùng ảo: không yêu cầu nào lỗi, việc nền đang chạy không mất;
-  - bộ kiểm thử của bản trước chạy qua trên CSDL đã nâng;
-  - khôi phục CSDL về một thời điểm cho trước trên môi trường thử;
-  - xưởng chạy trọn một việc mẫu: lập kế hoạch → viết kiểm thử (đỏ) → lập trình → cổng máy → đánh giá → tự gộp → CI ghi trạng thái đạt;
-  - các lần gian lận cố ý đều bị cổng chặn: sửa kiểm thử đã khóa, thêm kiểm thử bị bỏ qua, viết mã riêng cho đúng đầu vào của kiểm thử, sửa tệp ngoài phạm vi việc;
-  - một việc nền mẫu chạy, thử lại, rồi ghi nhật ký;
-  - tải lên và tải về một tệp có kiểm quyền.
+  - `NT-G0-01` toàn bộ kiểm thử cũ vẫn qua;
+  - `NT-G0-02` phát hành một bản backend mới trong lúc chạy tải thử 50 người dùng ảo: không yêu cầu nào lỗi, việc nền đang chạy không mất;
+  - `NT-G0-03` bộ kiểm thử của bản trước chạy qua trên CSDL đã nâng;
+  - `NT-G0-04` khôi phục CSDL về một thời điểm cho trước trên môi trường thử;
+  - `NT-G0-05` xưởng chạy trọn một việc mẫu: lập kế hoạch → viết kiểm thử (đỏ) → lập trình → cổng máy → đánh giá → tự gộp → CI ghi trạng thái đạt;
+  - `NT-G0-06` các lần gian lận cố ý đều bị cổng chặn: sửa kiểm thử đã khóa, thêm kiểm thử bị bỏ qua, viết mã riêng cho đúng đầu vào của kiểm thử, sửa tệp ngoài phạm vi việc;
+  - `NT-G0-07` một việc nền mẫu chạy, thử lại, rồi ghi nhật ký;
+  - `NT-G0-08` tải lên và tải về một tệp có kiểm quyền.
 
 ### G1. Bảng nội bộ, kiểu xem lưới (XL). Mockup 3a, 3b, 4a (thùng rác), 4b (nhập)
 - **Nền cho phiên bản gói** (ADR 0015): cột hệ thống `_unit_id`, `_created_*`, `_updated_*`, `_pack_version_id` trên mọi bảng nội bộ; cột `pack_id`, khoảng phiên bản, `stable_key` trên bảng cấu hình; hàm `config.objects_for`; thao tác "Chuyển đơn vị" của một dòng.
@@ -363,10 +363,10 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
   - Bình luận dòng là phần premium của Baserow: chỉ học giao diện, MiraiKobo tự viết.
 - **Trợ lý:** có công cụ đọc tự sinh cho bảng.
 - **Nghiệm thu:**
-  - một phòng tự tạo bảng "Danh mục phòng họp", nhập từ Excel, sửa trên lưới;
-  - người phòng khác không thấy bảng;
-  - trường nhạy cảm bị ẩn với nhân viên;
-  - trợ lý trả lời đúng câu "phòng nào chứa trên 10 người".
+  - `NT-G1-01` một phòng tự tạo bảng "Danh mục phòng họp", nhập từ Excel, sửa trên lưới;
+  - `NT-G1-02` người phòng khác không thấy bảng;
+  - `NT-G1-03` trường nhạy cảm bị ẩn với nhân viên;
+  - `NT-G1-04` trợ lý trả lời đúng câu "phòng nào chứa trên 10 người".
 
 ### G2. Kết nối nguồn ngoài (L). Mockup 1a, 1b
 - **Việc:**
@@ -386,11 +386,11 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
   - mục "Dùng ở" liệt kê trang, luồng, tiện ích, công cụ trợ lý đang dùng nguồn.
   - Đồng bộ định kỳ, đồng bộ hai chiều và các nguồn Jira, GitHub, GitLab, HubSpot nằm trong `enterprise/` của Baserow: chỉ học giao diện. Đồng bộ hai chiều không làm (D4).
 - **Nghiệm thu:**
-  - nối được CSDL nhân sự thử nghiệm và chọn 3 bảng cùng 1 view;
-  - bảng nhạy cảm bị khóa;
-  - cột đổi kiểu ở nguồn thì hiện khác biệt và chờ quản trị duyệt;
-  - không có lệnh ghi nào đi tới nguồn (kiểm bằng log truy vấn);
-  - một dịch vụ "tìm dòng" dùng chung cho một trang, một luồng và một tiện ích: đổi bộ lọc ở dịch vụ thì cả ba thấy kết quả mới, và mục "Dùng ở" liệt kê đủ ba nơi.
+  - `NT-G2-01` nối được CSDL nhân sự thử nghiệm và chọn 3 bảng cùng 1 view;
+  - `NT-G2-02` bảng nhạy cảm bị khóa;
+  - `NT-G2-03` cột đổi kiểu ở nguồn thì hiện khác biệt và chờ quản trị duyệt;
+  - `NT-G2-04` không có lệnh ghi nào đi tới nguồn (kiểm bằng log truy vấn);
+  - `NT-G2-05` một dịch vụ "tìm dòng" dùng chung cho một trang, một luồng và một tiện ích: đổi bộ lọc ở dịch vụ thì cả ba thấy kết quả mới, và mục "Dùng ở" liệt kê đủ ba nơi.
 
 ### G3. Trường tính toán và công thức (XL). Mockup 3b
 - **Việc:**
@@ -403,9 +403,9 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
   - trình soạn công thức nâng cao: ô công thức lớn, dòng báo hợp lệ hoặc lỗi, cột trái liệt kê trường, hàm, toán tử, cột phải mô tả hàm kèm cú pháp và ví dụ (dịch từ `formula/functions.js`).
 - **Bổ sung từ bài thử GIAOVIEC (§11.2):** hàm tra cứu giá trị theo ngày hiệu lực trên bảng lịch sử (ví dụ ngưỡng cảnh báo theo thời kỳ).
 - **Nghiệm thu:**
-  - 118 hàm có kiểm thử đối chiếu với kết quả mẫu (lấy bộ ví dụ trong kiểm thử MIT của Baserow làm chuẩn);
-  - công thức sai báo lỗi đúng chỗ;
-  - không chèn được SQL (có kiểm thử tấn công).
+  - `NT-G3-01` 118 hàm có kiểm thử đối chiếu với kết quả mẫu (lấy bộ ví dụ trong kiểm thử MIT của Baserow làm chuẩn);
+  - `NT-G3-02` công thức sai báo lỗi đúng chỗ;
+  - `NT-G3-03` không chèn được SQL (có kiểm thử tấn công).
 
 ### G4. Các kiểu xem và xuất dữ liệu (L). Mockup 3c, 4b (xuất)
 - **Việc:**
@@ -421,9 +421,9 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
   - Lưới, thẻ, biểu mẫu là mã MIT, chép được. Kanban, lịch, dòng thời gian, kiểu xem riêng và tô màu dòng là phần premium của Baserow: chỉ học giao diện, MiraiKobo tự viết.
 - **Bổ sung từ bài thử GIAOVIEC (§11.2):** kiểu xem cây dựa trên trường liên kết cha (thư mục tài liệu, cây đơn vị); liên kết chia sẻ kiểu xem có ngày hết hạn, người mở vẫn phải đăng nhập (không có liên kết công khai); quyền theo dòng có hạn cho một người hoặc một phòng.
 - **Nghiệm thu:**
-  - cùng một bộ dữ liệu hiện đúng ở 6 kiểu xem;
-  - kéo thẻ kanban thì cập nhật trường trạng thái và ghi lịch sử;
-  - tệp ICS mở được trong Outlook.
+  - `NT-G4-01` cùng một bộ dữ liệu hiện đúng ở 6 kiểu xem;
+  - `NT-G4-02` kéo thẻ kanban thì cập nhật trường trạng thái và ghi lịch sử;
+  - `NT-G4-03` tệp ICS mở được trong Outlook.
 
 ### G5. Biểu mẫu hai đích (L). Mockup 3d
 - **Việc:**
@@ -444,9 +444,9 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
 - **Trợ lý:** mở và điền sẵn được mọi biểu mẫu người dùng có quyền.
 - **Bổ sung từ bài thử GIAOVIEC (§11.2):** biểu mẫu nhiều bước có kiểm từng bước và lưu nháp; người duyệt sửa trường được phép trước khi duyệt, lưu bản trước và sau; hồ sơ tự đóng khi dòng gốc bị hủy (quy tắc lõi, không phải luồng).
 - **Nghiệm thu:**
-  - biểu mẫu "Đề nghị cấp văn phòng phẩm" (đích hồ sơ) đi đủ luồng duyệt hai cấp;
-  - biểu mẫu "Đăng ký tham gia đào tạo" (đích dòng) ghi vào bảng;
-  - trợ lý không gửi được thay người.
+  - `NT-G5-01` biểu mẫu "Đề nghị cấp văn phòng phẩm" (đích hồ sơ) đi đủ luồng duyệt hai cấp;
+  - `NT-G5-02` biểu mẫu "Đăng ký tham gia đào tạo" (đích dòng) ghi vào bảng;
+  - `NT-G5-03` trợ lý không gửi được thay người.
 
 ### G6. Tự động hóa và webhook gửi ra (L). Mockup 3e, 4c
 Lấy trình tự động hóa của Baserow làm chuẩn, vì phần này nằm trong mã MIT (`backend/src/baserow/contrib/automation`, `web-frontend/modules/automation`).
@@ -481,9 +481,9 @@ Lấy trình tự động hóa của Baserow làm chuẩn, vì phần này nằm
   - 5 lần chạy lỗi liên tiếp thì luồng chuyển sang trạng thái "Bị hệ thống tắt" và báo người xuất bản cùng quản trị đơn vị; bật lại bằng tay;
   - kích hoạt dây chuyền tối đa 3 tầng.
 - **Nghiệm thu:**
-  - dựng luồng "Nhắc phiếu quá hạn" bằng kéo thả, bước tìm dòng dùng dịch vụ "Phiếu quá hạn", có nhánh theo mức độ, chạy thử từng bước, xuất bản, rồi chạy đúng lịch;
-  - kéo đổi vị trí một bước thì đồ thị và nhật ký vẫn đúng;
-  - luồng cố gọi máy chủ chưa khai bị từ chối ngay lúc lưu.
+  - `NT-G6-01` dựng luồng "Nhắc phiếu quá hạn" bằng kéo thả, bước tìm dòng dùng dịch vụ "Phiếu quá hạn", có nhánh theo mức độ, chạy thử từng bước, xuất bản, rồi chạy đúng lịch;
+  - `NT-G6-02` kéo đổi vị trí một bước thì đồ thị và nhật ký vẫn đúng;
+  - `NT-G6-03` luồng cố gọi máy chủ chưa khai bị từ chối ngay lúc lưu.
 
 ### G7. Trình dựng trang, kho tính năng, giao gói, menu động (XL). Mockup 2a, 2b, 2d, 2e, 4a (ảnh chụp)
 Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi nằm trong mã MIT (`backend/src/baserow/contrib/builder`, `web-frontend/modules/builder`). Phần nằm trong `enterprise/` (đăng nhập riêng cho trang, tệp, HTML tùy ý, mã tùy chỉnh, biểu đồ) không chép.
@@ -551,16 +551,16 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
 - Hai thủ tục hiện có (nghỉ phép, quyền truy cập) và module đặt phòng họp được đóng lại thành gói lõi.
 - **Bổ sung từ bài thử GIAOVIEC (§11.2):** phần tử "Lưới nhập" cho bảng con, lưu cùng dòng cha, quy tắc tổng theo cột; móc của gói vào sự kiện lõi (ví dụ chặn đổi phòng khi chưa bàn giao); dịch vụ gom theo cây đơn vị và phần tử bảng cây.
 - **Nghiệm thu:**
-  - Phòng Tổng hợp tự dựng trang "Chi tiết phòng họp" bằng kéo thả: tiêu đề lấy từ nguồn dữ liệu, bảng lịch đặt, khung biểu mẫu đặt phòng có sự kiện tạo dòng rồi làm mới bảng;
-  - phần tử ẩn với vai trò bị loại trừ; điều kiện hiển thị đúng khi đổi dữ liệu;
-  - người không có quyền đọc bộ dữ liệu thì nguồn dữ liệu trả lỗi quyền, dù phần tử vẫn nằm trên trang;
-  - xem đúng ở ba khổ màn hình; xuất bản rồi khôi phục bản trước được;
-  - cài gói Đặt phòng họp và giao cho Phòng Tổng hợp quyền Quản lý: phòng đó tự sửa danh mục phòng và trang, phòng khác chỉ đặt được;
-  - gỡ gói không mất dữ liệu (dữ liệu vào thùng rác hoặc ảnh chụp);
-  - cập nhật Đặt phòng họp 1.2.0 → 2.0.0 (trường Phòng đổi từ Chọn một sang Liên kết): Phòng Tổng hợp nâng trước, Phòng Kế toán vẫn ở 1.2.0; hai phòng đặt cùng một phòng họp thì cả hai bản đều thấy lượt đặt của nhau;
-  - hạ Phòng Tổng hợp về 1.2.0: lượt đặt nhập ở 2.0.0 vẫn còn;
-  - luồng Nhắc lịch họp chạy đúng một lần cho mỗi lượt đặt, dù hai bản cùng cài;
-  - biểu mẫu mở từ trước lúc đổi bản vẫn gửi được.
+  - `NT-G7-09` Phòng Tổng hợp tự dựng trang "Chi tiết phòng họp" bằng kéo thả: tiêu đề lấy từ nguồn dữ liệu, bảng lịch đặt, khung biểu mẫu đặt phòng có sự kiện tạo dòng rồi làm mới bảng;
+  - `NT-G7-10` phần tử ẩn với vai trò bị loại trừ; điều kiện hiển thị đúng khi đổi dữ liệu;
+  - `NT-G7-11` người không có quyền đọc bộ dữ liệu thì nguồn dữ liệu trả lỗi quyền, dù phần tử vẫn nằm trên trang;
+  - `NT-G7-12` xem đúng ở ba khổ màn hình; xuất bản rồi khôi phục bản trước được;
+  - `NT-G7-13` cài gói Đặt phòng họp và giao cho Phòng Tổng hợp quyền Quản lý: phòng đó tự sửa danh mục phòng và trang, phòng khác chỉ đặt được;
+  - `NT-G7-14` gỡ gói không mất dữ liệu (dữ liệu vào thùng rác hoặc ảnh chụp);
+  - `NT-G7-15` cập nhật Đặt phòng họp 1.2.0 → 2.0.0 (trường Phòng đổi từ Chọn một sang Liên kết): Phòng Tổng hợp nâng trước, Phòng Kế toán vẫn ở 1.2.0; hai phòng đặt cùng một phòng họp thì cả hai bản đều thấy lượt đặt của nhau;
+  - `NT-G7-16` hạ Phòng Tổng hợp về 1.2.0: lượt đặt nhập ở 2.0.0 vẫn còn;
+  - `NT-G7-17` luồng Nhắc lịch họp chạy đúng một lần cho mỗi lượt đặt, dù hai bản cùng cài;
+  - `NT-G7-18` biểu mẫu mở từ trước lúc đổi bản vẫn gửi được.
 
 ### G8. Trang của tôi và thông báo (M). Mockup 2c, 4d
 - **Việc:**
@@ -582,9 +582,9 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - Tiện ích biểu đồ là phần premium của Baserow: chỉ học giao diện, MiraiKobo tự viết.
   - MiraiKobo thêm: tiện ích đơn vị ghim (không có menu, không xóa được), nhãn "Trợ lý vừa thêm".
 - **Nghiệm thu:**
-  - đổi bố cục không ảnh hưởng người khác;
-  - nhân viên không ẩn được khối đơn vị ghim;
-  - câu "thêm lịch họp tuần này của phòng tôi" tạo đúng khối.
+  - `NT-G8-01` đổi bố cục không ảnh hưởng người khác;
+  - `NT-G8-02` nhân viên không ẩn được khối đơn vị ghim;
+  - `NT-G8-03` câu "thêm lịch họp tuần này của phòng tôi" tạo đúng khối.
 
 ### G9. Xưởng dựng gói và kho mở cho người dùng (XL). Mockup 7a–7h
 Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi đưa lên kho, không cần lập trình viên. Đội phát triển chỉ viết **loại** mới bằng mã (ADR 0010). Gói chạy bằng quyền được cấp lúc cài, không bằng quyền người dựng (ADR 0011).
@@ -666,13 +666,13 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - 7g Sức khỏe gói: cho chủ gói và cho quản trị hệ thống, có Tạm dừng gói và phân bố phiên bản;
   - 7h Triển khai phiên bản: các đợt, đơn vị theo bản, so bản mới với bản cũ, ngưỡng tự dừng, tạm dừng và hạ bản.
 - **Nghiệm thu:**
-  - Phạm Thu Hà (chuyên viên Phòng Tổng hợp) đóng gói "Đăng ký suất ăn" từ bảng, biểu mẫu, luồng mà phòng đang dùng, không cần lập trình viên. Gói chạy trong đơn vị, mời Phòng Kỹ thuật dùng thử (0.9.2), rồi gửi bản 1.0.0 lên tầng Toàn công ty. Gói được duyệt; quản trị cài, cấp quyền rồi giao cho đơn vị khác;
-  - gói xin gọi máy chủ chưa khai thì bị kiểm tự động chặn;
-  - người dựng nghỉ việc, luồng của gói vẫn chạy;
-  - bản cập nhật chỉ thêm trường thì tự duyệt; bản xóa trường phải duyệt và có bước chuyển dữ liệu;
-  - tạm dừng gói thì mọi luồng của gói dừng trong 1 phút;
-  - Nghỉ phép 2.4.0 triển khai theo 3 đợt; cho lỗi của bản mới tăng ở đợt 2 thì triển khai tự dừng, không đơn vị nào bị chuyển thêm, chủ gói và quản trị nhận thông báo;
-  - chủ gói thấy số người dùng theo bản và theo đơn vị, không thấy từng người; quản trị hệ thống xem theo người phải nhập lý do và có nhật ký.
+  - `NT-G9-01` Phạm Thu Hà (chuyên viên Phòng Tổng hợp) đóng gói "Đăng ký suất ăn" từ bảng, biểu mẫu, luồng mà phòng đang dùng, không cần lập trình viên. Gói chạy trong đơn vị, mời Phòng Kỹ thuật dùng thử (0.9.2), rồi gửi bản 1.0.0 lên tầng Toàn công ty. Gói được duyệt; quản trị cài, cấp quyền rồi giao cho đơn vị khác;
+  - `NT-G9-02` gói xin gọi máy chủ chưa khai thì bị kiểm tự động chặn;
+  - `NT-G9-03` người dựng nghỉ việc, luồng của gói vẫn chạy;
+  - `NT-G9-04` bản cập nhật chỉ thêm trường thì tự duyệt; bản xóa trường phải duyệt và có bước chuyển dữ liệu;
+  - `NT-G9-05` tạm dừng gói thì mọi luồng của gói dừng trong 1 phút;
+  - `NT-G9-06` Nghỉ phép 2.4.0 triển khai theo 3 đợt; cho lỗi của bản mới tăng ở đợt 2 thì triển khai tự dừng, không đơn vị nào bị chuyển thêm, chủ gói và quản trị nhận thông báo;
+  - `NT-G9-07` chủ gói thấy số người dùng theo bản và theo đơn vị, không thấy từng người; quản trị hệ thống xem theo người phải nhập lý do và có nhật ký.
 
 ### Phụ thuộc
 - **G1, G2** cần G0.
@@ -697,14 +697,14 @@ G0 → G1 → G3
 
 ### Nghiệm thu liên thông (mockup 1d)
 Sau G8, chạy lại đúng ví dụ ở màn 1d trên dữ liệu thật để chứng minh các phần nối với nhau bằng tham chiếu, không chép cấu hình:
-1. Bảng nội bộ "Yêu cầu sửa chữa" (G1).
-2. Hai trường công thức "Số ngày quá hạn", "Tình trạng" (G3).
-3. Dịch vụ "Phiếu quá hạn" lọc theo trường công thức (G2, mục 4.7).
-4. Luồng "Nhắc phiếu quá hạn": bước Tìm dòng trỏ tới dịch vụ, nội dung thông báo dùng trường công thức (G6).
-5. Trang "Theo dõi sửa chữa" và tiện ích trên Trang của tôi dùng cùng dịch vụ; nút "Nhắc ngay" chạy luồng (G7, G8).
-6. Bấm "Nhắc ngay": lịch sử luồng có đủ các bước, thông báo tới đúng người, cột "Đã nhắc lúc" được ghi, trang làm mới.
-7. Chuyển một phiếu sang "Hoàn thành": không sửa cấu hình nào, mà dịch vụ, trang, tiện ích và lần chạy theo lịch kế tiếp đều bớt phiếu đó.
-8. Sửa công thức hoặc điều kiện của dịch vụ: màn sửa liệt kê đủ luồng, trang, tiện ích bị ảnh hưởng trước khi lưu.
+1. `NT-LT-01` Bảng nội bộ "Yêu cầu sửa chữa" (G1).
+2. `NT-LT-02` Hai trường công thức "Số ngày quá hạn", "Tình trạng" (G3).
+3. `NT-LT-03` Dịch vụ "Phiếu quá hạn" lọc theo trường công thức (G2, mục 4.7).
+4. `NT-LT-04` Luồng "Nhắc phiếu quá hạn": bước Tìm dòng trỏ tới dịch vụ, nội dung thông báo dùng trường công thức (G6).
+5. `NT-LT-05` Trang "Theo dõi sửa chữa" và tiện ích trên Trang của tôi dùng cùng dịch vụ; nút "Nhắc ngay" chạy luồng (G7, G8).
+6. `NT-LT-06` Bấm "Nhắc ngay": lịch sử luồng có đủ các bước, thông báo tới đúng người, cột "Đã nhắc lúc" được ghi, trang làm mới.
+7. `NT-LT-07` Chuyển một phiếu sang "Hoàn thành": không sửa cấu hình nào, mà dịch vụ, trang, tiện ích và lần chạy theo lịch kế tiếp đều bớt phiếu đó.
+8. `NT-LT-08` Sửa công thức hoặc điều kiện của dịch vụ: màn sửa liệt kê đủ luồng, trang, tiện ích bị ảnh hưởng trước khi lưu.
 
 ## 7. Frontend
 - **Module mới** trong `frontend/src/modules/`, mỗi module là một `ui.tsx`, tự nạp như hiện nay:
@@ -856,15 +856,15 @@ Những khoảng trống có ích cho mọi gói nên làm trong giai đoạn t�
 
 ### 11.5. Nghiệm thu
 Gói "Giao việc" chạy được sau G7, khi các khoảng trống ở 11.2 dành cho G4, G5, G7 đã xong. Nghiệm thu bằng các kịch bản của mockup 5g:
-- giao việc;
-- đề xuất rồi duyệt có sửa;
-- gia hạn khi đã có hồ sơ chờ thì bị chặn;
-- báo hoàn thành, chấm sao;
-- lượt nhắc 07:00 của Phòng Tổng hợp (kế thừa giờ mặc định của công ty) nhắc đúng 4 việc (GV-0138, GV-0136, GV-0141, GV-0139), bỏ GV-0133 vì đang chờ duyệt hoàn thành; Phòng Kỹ thuật đặt riêng 07:30 thì nhắc lúc 07:30;
-- hủy việc khi còn hồ sơ chờ thì hồ sơ tự đóng, người gửi được báo;
-- lập hồ sơ K vượt trần thì bị chặn;
-- đề nghị dự án 6 bước;
-- Giám đốc chỉ xem.
+- `NT-GV-01` giao việc;
+- `NT-GV-02` đề xuất rồi duyệt có sửa;
+- `NT-GV-03` gia hạn khi đã có hồ sơ chờ thì bị chặn;
+- `NT-GV-04` báo hoàn thành, chấm sao;
+- `NT-GV-05` lượt nhắc 07:00 của Phòng Tổng hợp (kế thừa giờ mặc định của công ty) nhắc đúng 4 việc (GV-0138, GV-0136, GV-0141, GV-0139), bỏ GV-0133 vì đang chờ duyệt hoàn thành; Phòng Kỹ thuật đặt riêng 07:30 thì nhắc lúc 07:30;
+- `NT-GV-06` hủy việc khi còn hồ sơ chờ thì hồ sơ tự đóng, người gửi được báo;
+- `NT-GV-07` lập hồ sơ K vượt trần thì bị chặn;
+- `NT-GV-08` đề nghị dự án 6 bước;
+- `NT-GV-09` Giám đốc chỉ xem.
 
 Kết quả phải khớp GIAOVIEC trên cùng dữ liệu.
 
@@ -930,12 +930,17 @@ AGENTS.md, CLAUDE.md        # bản đồ ngắn cho tác tử (~100 dòng): đ�
 init.sh                     # dựng và chạy ứng dụng, nạp dữ liệu mẫu chuẩn, chạy kiểm thử khói
 tien_do.md                  # nhật ký tiến độ: mỗi phiên tác tử ghi một mục
 lo_trinh/
-├── yeu_cau.json            # mọi mã NT: giai đoạn, nguồn, nội dung, mã băm kiểm thử, trạng thái đạt, bằng chứng. Chỉ CI ghi
+├── yeu_cau.json            # mọi mã NT: giai đoạn, nguồn, nội dung, trạng thái đạt, kiểm thử, bằng chứng. Chỉ CI ghi
 ├── do_thi.json             # G0–G9, phụ thuộc, trạng thái cổng giai đoạn
+├── khoa_kiem_thu.json      # mã băm của kiểm thử nghiệm thu đã khóa
+├── nhat_ky.jsonl           # mỗi bước của điều phối: bước, việc, kết quả, chi phí
+├── soat_dac_ta.md          # báo cáo soát mâu thuẫn đặc tả trước khi đóng băng
 └── bao_cao/                # báo cáo tuần
-exec-plans/active/, completed/  # kế hoạch thực thi từng việc, nhật ký quyết định
+exec-plans/active/, completed/  # tệp việc: phần đầu TOML (trạng thái do điều phối giữ) và kế hoạch thực thi
+exec-plans/nhat_ky/         # nhật ký quyết định kỹ thuật của tác tử theo từng việc
 docs/quyet_dinh_tac_tu/     # quyết định của trọng tài đặc tả (QĐ-001…)
-tests/nghiem_thu/           # kiểm thử nghiệm thu, mỗi kiểm thử ghi mã NT; khóa bằng mã băm
+backend/tests/nghiem_thu/   # kiểm thử nghiệm thu qua API (pytest, marker nt); khóa bằng mã băm
+frontend/e2e/nghiem_thu/    # kiểm thử nghiệm thu giao diện (Playwright, tên bắt đầu bằng mã NT)
 xuong/
 ├── dieu_phoi/              # chương trình điều phối
 ├── vai/                    # lời nhắc của từng vai

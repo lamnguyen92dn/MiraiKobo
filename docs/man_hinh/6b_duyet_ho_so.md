@@ -96,15 +96,15 @@ Lãnh đạo phòng xử lý bốn loại hồ sơ công việc: xem nội dung,
   - mở lại để nhập lại hồ sơ (cờ trên dòng, thông báo kèm biểu mẫu điền sẵn): mới có ở §11.2, chưa gắn vào giai đoạn nào.
 
 ## Nghiệm thu
-- [ ] Huy hiệu menu của Nguyễn Văn An bằng tổng các hàng chờ (8 hàng và Hồi tố) là 9; thẻ Điều chỉnh hiện 0 và mờ.
-- [ ] Trả lại GV-0147 khi ô lý do trống: báo "Vui lòng nhập lý do trả lại.", hồ sơ không đổi trạng thái.
-- [ ] Đổi Ưu tiên thành Cao, thêm Phạm Thu Hà rồi Duyệt: GV-0147 chuyển từ Chờ duyệt sang Đang thực hiện theo bản đã sửa (KNL04: Tâm 60%, Hà 40%); hồ sơ lưu bản trước và sau; lịch sử hồ sơ ghi từng chỗ sửa; Tâm và Hà nhận thông báo.
-- [ ] Duyệt GV-0133 khi chưa chấm sao bị chặn; chấm 4 sao rồi duyệt: Hoàn thành, Hoàn thành lúc 04/12, Tình trạng thời hạn Đã kết thúc.
-- [ ] Trả lại GV-0133: công việc về Đang thực hiện, Đỗ Văn Long được báo.
-- [ ] Duyệt GH-0034 với 10/12: Hạn 10/12/2026, Số lần gia hạn 1, Tình trạng thời hạn Sắp hết thời lượng (còn 24%, ngưỡng 25%). Chọn 12/12 thì thành Bình thường.
-- [ ] Khi GH-0034 đang chờ, Phạm Thu Hà gửi thêm hồ sơ gia hạn cho GV-0136 bị chặn ở bước kiểm tra.
-- [ ] Trả lại GH-0034: hạn giữ 03/12, Phạm Thu Hà sửa và gửi lại được trên chính hồ sơ; người duyệt thấy so sánh bản trước và bản gửi lại.
-- [ ] Không lưu được luồng có bước duyệt hồ sơ (D3); lịch sử mọi hồ sơ đã duyệt luôn ghi tên người bấm.
-- [ ] GV-0138 đã mở lại: không có hồ sơ nào được tạo tự động; nút Duyệt / Trả lại không bấm được.
-- [ ] Gọi API duyệt lần hai trên hồ sơ đã quyết định bị chặn.
-- [ ] Người ngoài tuyến mở đường dẫn hồ sơ nhận 404, nhật ký có `ACCESS_DENIED`.
+- [ ] `NT-6b-01` Huy hiệu menu của Nguyễn Văn An bằng tổng các hàng chờ (8 hàng và Hồi tố) là 9; thẻ Điều chỉnh hiện 0 và mờ.
+- [ ] `NT-6b-02` Trả lại GV-0147 khi ô lý do trống: báo "Vui lòng nhập lý do trả lại.", hồ sơ không đổi trạng thái.
+- [ ] `NT-6b-03` Đổi Ưu tiên thành Cao, thêm Phạm Thu Hà rồi Duyệt: GV-0147 chuyển từ Chờ duyệt sang Đang thực hiện theo bản đã sửa (KNL04: Tâm 60%, Hà 40%); hồ sơ lưu bản trước và sau; lịch sử hồ sơ ghi từng chỗ sửa; Tâm và Hà nhận thông báo.
+- [ ] `NT-6b-04` Duyệt GV-0133 khi chưa chấm sao bị chặn; chấm 4 sao rồi duyệt: Hoàn thành, Hoàn thành lúc 04/12, Tình trạng thời hạn Đã kết thúc.
+- [ ] `NT-6b-05` Trả lại GV-0133: công việc về Đang thực hiện, Đỗ Văn Long được báo.
+- [ ] `NT-6b-06` Duyệt GH-0034 với 10/12: Hạn 10/12/2026, Số lần gia hạn 1, Tình trạng thời hạn Sắp hết thời lượng (còn 24%, ngưỡng 25%). Chọn 12/12 thì thành Bình thường.
+- [ ] `NT-6b-07` Khi GH-0034 đang chờ, Phạm Thu Hà gửi thêm hồ sơ gia hạn cho GV-0136 bị chặn ở bước kiểm tra.
+- [ ] `NT-6b-08` Trả lại GH-0034: hạn giữ 03/12, Phạm Thu Hà sửa và gửi lại được trên chính hồ sơ; người duyệt thấy so sánh bản trước và bản gửi lại.
+- [ ] `NT-6b-09` Không lưu được luồng có bước duyệt hồ sơ (D3); lịch sử mọi hồ sơ đã duyệt luôn ghi tên người bấm.
+- [ ] `NT-6b-10` GV-0138 đã mở lại: không có hồ sơ nào được tạo tự động; nút Duyệt / Trả lại không bấm được.
+- [ ] `NT-6b-11` Gọi API duyệt lần hai trên hồ sơ đã quyết định bị chặn.
+- [ ] `NT-6b-12` Người ngoài tuyến mở đường dẫn hồ sơ nhận 404, nhật ký có `ACCESS_DENIED`.

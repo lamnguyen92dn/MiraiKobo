@@ -106,16 +106,16 @@ Quản trị nối một CSDL PostgreSQL hoặc MySQL ngoài ở chế độ ch�
 - §11.3: chuyển dữ liệu GIAOVIEC dùng chính luồng kết nối PostgreSQL chỉ đọc (máy chủ `giaoviec_csdl`), nhập một lần rồi đồng bộ 15 phút.
 
 ## Nghiệm thu
-- [ ] Nối được CSDL nhân sự thử nghiệm qua máy chủ `hrm_csdl`, tạo được 3 bảng và 1 view (`nhan_vien`, `don_vi`, `cham_cong`, `v_tong_hop_phep`).
-- [ ] Màn không có ô gõ tên máy, cổng, địa chỉ hay tài khoản CSDL; "Máy chủ đã khai" chỉ liệt kê mã trong cấu hình đúng loại kết nối.
-- [ ] `luong_thang` có chip "Nhạy cảm", không chọn được, nút "Tạo và đồng bộ bảng" khóa.
-- [ ] Log truy vấn phía nguồn chỉ có lệnh đọc trong giao dịch chỉ đọc, sau khi tạo bảng, "Đồng bộ ngay", đổi cột và áp dụng khác biệt cấu trúc (D4).
-- [ ] Lưu kết nối với máy chủ không có trong danh sách mã đã khai bị từ chối; đường dẫn iCal trỏ ra máy chủ khác bị từ chối.
-- [ ] Cột khóa chính không tắt được; `luong_co_ban`, `so_cccd` tắt sẵn. Bật `luong_co_ban` thì trường có cờ nhạy cảm và nhân viên không thấy.
-- [ ] Đổi kiểu `ngay_vao_lam` ở nguồn: lần đồng bộ sau dừng, ghi khác biệt vào `sync_runs`, bảng có chip "Chờ duyệt" và banner; dữ liệu cũ không đổi cho tới khi bấm "Áp dụng".
-- [ ] Bấm "Áp dụng": có ảnh chụp bảng, trường đổi sang Ngày giờ, cột mới đã chọn thành trường mới, đồng bộ lại; bỏ chọn cột mới thì cột đó không vào bộ dữ liệu.
-- [ ] Thêm trường công thức "Đi muộn" vào Chấm công, bấm "Đồng bộ ngay": giá trị trường riêng không bị ghi đè.
-- [ ] Tắt cột `ghi_chu` trong "Trường đồng bộ": lần đồng bộ sau trường vào thùng rác và khôi phục được.
-- [ ] Cho nguồn lỗi 5 lần liên tiếp: đồng bộ định kỳ tự tắt, người quản lý kết nối nhận thông báo; "Đồng bộ ngay" thành công thì bật lại.
-- [ ] Bộ dữ liệu vừa tạo chỉ quản trị đọc được; nhân viên gọi API đọc nhận lỗi quyền.
-- [ ] Bí mật không xuất hiện trong phản hồi API, nhật ký hay tệp xuất gói.
+- [ ] `NT-1a-01` Nối được CSDL nhân sự thử nghiệm qua máy chủ `hrm_csdl`, tạo được 3 bảng và 1 view (`nhan_vien`, `don_vi`, `cham_cong`, `v_tong_hop_phep`).
+- [ ] `NT-1a-02` Màn không có ô gõ tên máy, cổng, địa chỉ hay tài khoản CSDL; "Máy chủ đã khai" chỉ liệt kê mã trong cấu hình đúng loại kết nối.
+- [ ] `NT-1a-03` `luong_thang` có chip "Nhạy cảm", không chọn được, nút "Tạo và đồng bộ bảng" khóa.
+- [ ] `NT-1a-04` Log truy vấn phía nguồn chỉ có lệnh đọc trong giao dịch chỉ đọc, sau khi tạo bảng, "Đồng bộ ngay", đổi cột và áp dụng khác biệt cấu trúc (D4).
+- [ ] `NT-1a-05` Lưu kết nối với máy chủ không có trong danh sách mã đã khai bị từ chối; đường dẫn iCal trỏ ra máy chủ khác bị từ chối.
+- [ ] `NT-1a-06` Cột khóa chính không tắt được; `luong_co_ban`, `so_cccd` tắt sẵn. Bật `luong_co_ban` thì trường có cờ nhạy cảm và nhân viên không thấy.
+- [ ] `NT-1a-07` Đổi kiểu `ngay_vao_lam` ở nguồn: lần đồng bộ sau dừng, ghi khác biệt vào `sync_runs`, bảng có chip "Chờ duyệt" và banner; dữ liệu cũ không đổi cho tới khi bấm "Áp dụng".
+- [ ] `NT-1a-08` Bấm "Áp dụng": có ảnh chụp bảng, trường đổi sang Ngày giờ, cột mới đã chọn thành trường mới, đồng bộ lại; bỏ chọn cột mới thì cột đó không vào bộ dữ liệu.
+- [ ] `NT-1a-09` Thêm trường công thức "Đi muộn" vào Chấm công, bấm "Đồng bộ ngay": giá trị trường riêng không bị ghi đè.
+- [ ] `NT-1a-10` Tắt cột `ghi_chu` trong "Trường đồng bộ": lần đồng bộ sau trường vào thùng rác và khôi phục được.
+- [ ] `NT-1a-11` Cho nguồn lỗi 5 lần liên tiếp: đồng bộ định kỳ tự tắt, người quản lý kết nối nhận thông báo; "Đồng bộ ngay" thành công thì bật lại.
+- [ ] `NT-1a-12` Bộ dữ liệu vừa tạo chỉ quản trị đọc được; nhân viên gọi API đọc nhận lỗi quyền.
+- [ ] `NT-1a-13` Bí mật không xuất hiện trong phản hồi API, nhật ký hay tệp xuất gói.

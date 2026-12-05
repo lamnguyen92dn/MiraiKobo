@@ -138,18 +138,18 @@ Một chỗ để quản trị Giao việc. Quản trị sửa danh mục của 
   - đơn vị có quyền Quản lý thêm trường vào bảng Công việc dùng chung của gói: kế hoạch chưa nói phạm vi (G7).
 
 ## Nghiệm thu
-- [ ] Ngừng trường "Có khách mời ngoài đơn vị": biểu mẫu Giao việc loại HOI_NGHI không còn trường này; công việc cũ vẫn giữ giá trị và lọc được.
-- [ ] Trường "Kỳ báo cáo" chỉ hiện và bắt buộc khi Loại = BAO_CAO.
-- [ ] Không xóa được tiêu chí K21 (77 hồ sơ), chỉ vô hiệu hóa; biểu mẫu lập hồ sơ K (5f) không còn liệt kê tiêu chí đã vô hiệu hóa.
-- [ ] Hai hồ sơ K cùng tiêu chí K07 trên một công việc trong kỳ, tổng vượt 3,0, thì hồ sơ sau bị chặn.
-- [ ] Không xóa được KNL đang phân bổ trên công việc chưa xong, chỉ vô hiệu hóa.
-- [ ] Thêm giai đoạn Pi 2,00 bị chặn; Pi 1,00 cho Đỗ Văn Long KNL05 từ 01/12/2026 lưu được và giai đoạn Pi 0,94 tự đóng ngày 30/11/2026.
-- [ ] Chuyển Đỗ Văn Long sang Phòng Kế hoạch: lõi không đổi đơn vị trước khi hồ sơ "Bàn giao khi chuyển phòng" được duyệt; sau duyệt, 4 việc (GV-0138, GV-0133, GV-0141, GV-0144) sang người nhận, giữ vai trò và % KNL.
-- [ ] Phòng Kinh doanh đặt `giao_viec` Ẩn: các ô `du_an`, `diem_k`, `nhac_han`, `bao_cao_tuan`, `hoi_to`, `bao_cao_tong_hop` không đặt được Sử dụng, báo lỗi trên ô; `tai_lieu`, `knl`, `muc_do_dung_ai` vẫn đặt được.
-- [ ] Hồi tố hiện Sử dụng ở Phòng Tổng hợp, Tổ Văn thư – Lưu trữ kế thừa Sử dụng, các đơn vị khác kế thừa Ẩn từ Công ty Demo.
-- [ ] Phòng con để Kế thừa nhận mức của đơn vị cha; đặt riêng rồi trả về Kế thừa thì mức hiệu lực đổi lại theo cha.
-- [ ] Phòng Tổng hợp để trống giờ nhắc thì lượt nhắc chạy lúc 07:00 theo Công ty Demo; Phòng Kỹ thuật đặt 07:30 thì nhắc lúc 07:30.
-- [ ] Hạn nộp báo cáo tuần của Phòng Tổng hợp hiện 17:00 thứ Sáu, kế thừa từ Công ty Demo.
-- [ ] Quản trị đơn vị không sửa được máy chủ đã khai; khóa bí mật không bao giờ trả về giao diện hay nhật ký.
-- [ ] Lần đồng bộ có mã đơn vị chưa ghép vẫn ghi các dòng khác; 2 người lỗi giữ dữ liệu cũ, Nhật ký lỗi có 1 dòng chưa xử lý.
-- [ ] Người đăng nhập SSO chưa có vai trò vào trang "Chưa phân quyền"; bấm "Thử lại" nhiều lần trong 24 giờ chỉ gửi 1 thông báo cho quản trị.
+- [ ] `NT-6h-01` Ngừng trường "Có khách mời ngoài đơn vị": biểu mẫu Giao việc loại HOI_NGHI không còn trường này; công việc cũ vẫn giữ giá trị và lọc được.
+- [ ] `NT-6h-02` Trường "Kỳ báo cáo" chỉ hiện và bắt buộc khi Loại = BAO_CAO.
+- [ ] `NT-6h-03` Không xóa được tiêu chí K21 (77 hồ sơ), chỉ vô hiệu hóa; biểu mẫu lập hồ sơ K (5f) không còn liệt kê tiêu chí đã vô hiệu hóa.
+- [ ] `NT-6h-04` Hai hồ sơ K cùng tiêu chí K07 trên một công việc trong kỳ, tổng vượt 3,0, thì hồ sơ sau bị chặn.
+- [ ] `NT-6h-05` Không xóa được KNL đang phân bổ trên công việc chưa xong, chỉ vô hiệu hóa.
+- [ ] `NT-6h-06` Thêm giai đoạn Pi 2,00 bị chặn; Pi 1,00 cho Đỗ Văn Long KNL05 từ 01/12/2026 lưu được và giai đoạn Pi 0,94 tự đóng ngày 30/11/2026.
+- [ ] `NT-6h-07` Chuyển Đỗ Văn Long sang Phòng Kế hoạch: lõi không đổi đơn vị trước khi hồ sơ "Bàn giao khi chuyển phòng" được duyệt; sau duyệt, 4 việc (GV-0138, GV-0133, GV-0141, GV-0144) sang người nhận, giữ vai trò và % KNL.
+- [ ] `NT-6h-08` Phòng Kinh doanh đặt `giao_viec` Ẩn: các ô `du_an`, `diem_k`, `nhac_han`, `bao_cao_tuan`, `hoi_to`, `bao_cao_tong_hop` không đặt được Sử dụng, báo lỗi trên ô; `tai_lieu`, `knl`, `muc_do_dung_ai` vẫn đặt được.
+- [ ] `NT-6h-09` Hồi tố hiện Sử dụng ở Phòng Tổng hợp, Tổ Văn thư – Lưu trữ kế thừa Sử dụng, các đơn vị khác kế thừa Ẩn từ Công ty Demo.
+- [ ] `NT-6h-10` Phòng con để Kế thừa nhận mức của đơn vị cha; đặt riêng rồi trả về Kế thừa thì mức hiệu lực đổi lại theo cha.
+- [ ] `NT-6h-11` Phòng Tổng hợp để trống giờ nhắc thì lượt nhắc chạy lúc 07:00 theo Công ty Demo; Phòng Kỹ thuật đặt 07:30 thì nhắc lúc 07:30.
+- [ ] `NT-6h-12` Hạn nộp báo cáo tuần của Phòng Tổng hợp hiện 17:00 thứ Sáu, kế thừa từ Công ty Demo.
+- [ ] `NT-6h-13` Quản trị đơn vị không sửa được máy chủ đã khai; khóa bí mật không bao giờ trả về giao diện hay nhật ký.
+- [ ] `NT-6h-14` Lần đồng bộ có mã đơn vị chưa ghép vẫn ghi các dòng khác; 2 người lỗi giữ dữ liệu cũ, Nhật ký lỗi có 1 dòng chưa xử lý.
+- [ ] `NT-6h-15` Người đăng nhập SSO chưa có vai trò vào trang "Chưa phân quyền"; bấm "Thử lại" nhiều lần trong 24 giờ chỉ gửi 1 thông báo cho quản trị.

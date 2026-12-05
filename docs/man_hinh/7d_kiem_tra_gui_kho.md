@@ -97,6 +97,6 @@ Trước khi một phiên bản đến tay đơn vị khác, máy kiểm toàn b
 7b, 7e, 2d (thẻ Chờ duyệt); D3, D4; ADR 0010, 0011; G9.
 
 ## Nghiệm thu
-- [ ] Gói có bước gọi máy chủ chưa khai thì phiếu kiểm báo lỗi và không gửi được.
-- [ ] Bản chỉ thêm trường, không thêm quyền thì được tự duyệt.
-- [ ] Gói gọi máy chủ ngoài thì có thêm người duyệt an toàn thông tin.
+- [ ] `NT-7d-01` Gói có bước gọi máy chủ chưa khai thì phiếu kiểm báo lỗi và không gửi được.
+- [ ] `NT-7d-02` Bản chỉ thêm trường, không thêm quyền thì được tự duyệt.
+- [ ] `NT-7d-03` Gói gọi máy chủ ngoài thì có thêm người duyệt an toàn thông tin.

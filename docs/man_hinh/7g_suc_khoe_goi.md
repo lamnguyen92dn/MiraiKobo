@@ -123,8 +123,8 @@ Gói vượt hạn mức thì báo chủ gói. Có sự cố thì quản trị h
 7a, 7b, 7f, 7h; 2d; 5a (số liệu Bộ Giao việc); 3e, 5d (luồng); ADR 0011, 0012, 0014; G9.
 
 ## Nghiệm thu
-- [ ] Tạm dừng gói thì mọi luồng của gói dừng trong 1 phút, trang hiện "Đang bảo trì", dữ liệu giữ nguyên.
-- [ ] Luồng lỗi 3 lần thì chủ gói nhận thông báo.
-- [ ] Góc nhìn "Chủ gói" chỉ thấy gói của đơn vị mình, không có nút Tạm dừng.
-- [ ] Gói đang chạy hai bản hiện đủ hai bản, số đơn vị và người dùng của từng bản cộng lại bằng số của gói.
-- [ ] Chủ gói không xem được số liệu theo người; quản trị hệ thống xem phải nhập lý do, và lần xem có trong nhật ký.
+- [ ] `NT-7g-01` Tạm dừng gói thì mọi luồng của gói dừng trong 1 phút, trang hiện "Đang bảo trì", dữ liệu giữ nguyên.
+- [ ] `NT-7g-02` Luồng lỗi 3 lần thì chủ gói nhận thông báo.
+- [ ] `NT-7g-03` Góc nhìn "Chủ gói" chỉ thấy gói của đơn vị mình, không có nút Tạm dừng.
+- [ ] `NT-7g-04` Gói đang chạy hai bản hiện đủ hai bản, số đơn vị và người dùng của từng bản cộng lại bằng số của gói.
+- [ ] `NT-7g-05` Chủ gói không xem được số liệu theo người; quản trị hệ thống xem phải nhập lý do, và lần xem có trong nhật ký.

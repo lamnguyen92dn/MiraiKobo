@@ -105,16 +105,16 @@ Giữ hồ sơ tài liệu của phòng theo cây thư mục và các ngăn chu�
   - trình soạn Khung thư mục (đổi bậc ↑ ↓ ← →, ngăn con, nhân bản cả nhánh) dựa trên kiểu xem cây: G4 chưa ghi thao tác đổi cha và chặn vòng.
 
 ## Nghiệm thu
-- [ ] Mở DA-07: cây giãn tới DA-07; ngăn "4. Biên bản nghiệm thu, bàn giao" ghi "trống"; ngăn "3. Sản phẩm, báo cáo" không trống vì có 3 ảnh ở thư mục con.
-- [ ] Lọc "Ảnh" ở DA-07 tìm cả nhánh, cột "Nằm trong" ghi "Ảnh chụp kho tầng 2".
-- [ ] Tải tệp 60 MB bị chặn ("Vượt 50 MB"); tệp hợp lệ thành một dòng Tài liệu với Hồ sơ = DA-07 và Ngăn điền đúng.
-- [ ] Đỗ Văn Long (không phụ trách DA-07) không tải lên, xóa được trong DA-07, vẫn xem và tải về được.
-- [ ] Giao việc mới tạo thư mục "GV-xxxx · Tên" với 4 ngăn theo khung "Hồ sơ công việc", Người phụ trách = Chủ trì.
-- [ ] Báo cáo theo dõi (ngưỡng 6 tháng): Tổng 10, Đang thiếu ngăn 7, Chưa dựng khung 2, Chưa cập nhật 2, Chưa xác nhận 6, Chưa phân người phụ trách 1, Tệp 182.
-- [ ] Kỳ "Rà soát hồ sơ 2026": 3 / 9 đã xác nhận, còn 4 người. Nguyễn Văn An xác nhận "Không có bản mới" cho "Văn bản đến – đi 2026" thì thành 4 / 9.
-- [ ] Bấm "4. Biên bản nghiệm thu, bàn giao" ở Thiếu theo loại: tab Chi tiết lọc còn 7 hồ sơ; tìm "bàn giao" khớp theo tên ngăn đang thiếu.
-- [ ] Đóng kỳ rà soát chốt số liệu; mở lại kỳ cũ vẫn thấy đúng số đã chốt.
-- [ ] Đường dẫn 7QK2-M9TD sau 10/12/2026 hoặc sau "Thu hồi" không mở được tệp; người chưa đăng nhập không mở được; không tạo được chia sẻ thiếu Hạn dùng.
-- [ ] Xóa một tệp: tệp vào thùng rác, khôi phục được trong 72 giờ.
-- [ ] Đóng kỳ rà soát ghi một dòng Ảnh chụp kỳ; luồng "Nhắc kỳ rà soát" chạy khi mở kỳ và 08:00 ba ngày trước hạn.
-- [ ] Áp khung "Hồ sơ công việc" cho Phòng Kế hoạch lần hai không tạo thêm ngăn, không đổi tên hay xóa ngăn và tài liệu đã có.
+- [ ] `NT-6g-01` Mở DA-07: cây giãn tới DA-07; ngăn "4. Biên bản nghiệm thu, bàn giao" ghi "trống"; ngăn "3. Sản phẩm, báo cáo" không trống vì có 3 ảnh ở thư mục con.
+- [ ] `NT-6g-02` Lọc "Ảnh" ở DA-07 tìm cả nhánh, cột "Nằm trong" ghi "Ảnh chụp kho tầng 2".
+- [ ] `NT-6g-03` Tải tệp 60 MB bị chặn ("Vượt 50 MB"); tệp hợp lệ thành một dòng Tài liệu với Hồ sơ = DA-07 và Ngăn điền đúng.
+- [ ] `NT-6g-04` Đỗ Văn Long (không phụ trách DA-07) không tải lên, xóa được trong DA-07, vẫn xem và tải về được.
+- [ ] `NT-6g-05` Giao việc mới tạo thư mục "GV-xxxx · Tên" với 4 ngăn theo khung "Hồ sơ công việc", Người phụ trách = Chủ trì.
+- [ ] `NT-6g-06` Báo cáo theo dõi (ngưỡng 6 tháng): Tổng 10, Đang thiếu ngăn 7, Chưa dựng khung 2, Chưa cập nhật 2, Chưa xác nhận 6, Chưa phân người phụ trách 1, Tệp 182.
+- [ ] `NT-6g-07` Kỳ "Rà soát hồ sơ 2026": 3 / 9 đã xác nhận, còn 4 người. Nguyễn Văn An xác nhận "Không có bản mới" cho "Văn bản đến – đi 2026" thì thành 4 / 9.
+- [ ] `NT-6g-08` Bấm "4. Biên bản nghiệm thu, bàn giao" ở Thiếu theo loại: tab Chi tiết lọc còn 7 hồ sơ; tìm "bàn giao" khớp theo tên ngăn đang thiếu.
+- [ ] `NT-6g-09` Đóng kỳ rà soát chốt số liệu; mở lại kỳ cũ vẫn thấy đúng số đã chốt.
+- [ ] `NT-6g-10` Đường dẫn 7QK2-M9TD sau 10/12/2026 hoặc sau "Thu hồi" không mở được tệp; người chưa đăng nhập không mở được; không tạo được chia sẻ thiếu Hạn dùng.
+- [ ] `NT-6g-11` Xóa một tệp: tệp vào thùng rác, khôi phục được trong 72 giờ.
+- [ ] `NT-6g-12` Đóng kỳ rà soát ghi một dòng Ảnh chụp kỳ; luồng "Nhắc kỳ rà soát" chạy khi mở kỳ và 08:00 ba ngày trước hạn.
+- [ ] `NT-6g-13` Áp khung "Hồ sơ công việc" cho Phòng Kế hoạch lần hai không tạo thêm ngăn, không đổi tên hay xóa ngăn và tài liệu đã có.

@@ -95,15 +95,15 @@ Trang chủ riêng của mỗi người: tiện ích do đơn vị ghim cộng t
 - Loại "dịch vụ gộp" chưa có trong danh sách `service_types` ở §4.1; cần khai khi làm G8.
 
 ## Nghiệm thu
-- [ ] Nam kéo, đổi cỡ, xóa tiện ích; Trang của tôi của người khác cùng Phòng PTPM không đổi.
-- [ ] Nam không xóa được "Thông báo của đơn vị" và "Lịch tuần này": nút "Xóa tiện ích" khóa và API xóa trả lỗi quyền.
-- [ ] Quản trị Phòng PTPM ghim một tiện ích mới ở chế độ "Bố cục đơn vị" thì mọi người trong phòng thấy ngay, không ẩn được; bỏ ghim thì tiện ích biến mất ở mọi người.
-- [ ] Câu "thêm lịch họp tuần này của phòng tôi" dựng tiện ích Danh sách, dịch vụ "Lịch công tác tuần", điều kiện "Đơn vị tham dự chứa Phòng PTPM", nhãn "Trợ lý vừa thêm"; chưa có gì trong `home_layouts` cho tới khi Nam bấm "Xong"; bấm "Hủy" thì không lưu.
-- [ ] Mỗi tiện ích trong `home_layouts` trỏ tới đúng một dịch vụ; tiện ích Tháng 12/2026 dùng dịch vụ gộp "Lịch họp và công tác".
-- [ ] Chọn "Hôm nay": tiện ích Lịch họp của phòng chỉ còn "Họp nhanh dự án HRM"; dịch vụ nhận `from` = `to` = 04/12; các tiện ích không nhận bộ lọc trang giữ nguyên.
-- [ ] Đổi bộ lọc của dịch vụ "Lịch công tác tuần" ở 1b: cả "Lịch tuần này" và "Lịch họp của phòng" thấy kết quả mới ngay.
-- [ ] Tiện ích "Phép năm còn lại" của Nam trả 9 ngày; dữ liệu trả về chỉ có dòng của Nam.
-- [ ] Hộp "Thêm tiện ích" chỉ liệt kê dịch vụ Nam đọc được; mục "Từ gói được giao" chỉ có khối của gói giao cho Phòng PTPM.
-- [ ] Không lưu được tiện ích rộng 1, 5 hay 6 cột.
-- [ ] API Lịch công tác lỗi: hai tiện ích dùng "Lịch công tác tuần" và tiện ích lịch tháng báo lỗi; các tiện ích khác vẫn hiện.
-- [ ] "Đặt lại mặc định" đưa bố cục về mặc định của đơn vị và giữ đủ tiện ích ghim.
+- [ ] `NT-2c-01` Nam kéo, đổi cỡ, xóa tiện ích; Trang của tôi của người khác cùng Phòng PTPM không đổi.
+- [ ] `NT-2c-02` Nam không xóa được "Thông báo của đơn vị" và "Lịch tuần này": nút "Xóa tiện ích" khóa và API xóa trả lỗi quyền.
+- [ ] `NT-2c-03` Quản trị Phòng PTPM ghim một tiện ích mới ở chế độ "Bố cục đơn vị" thì mọi người trong phòng thấy ngay, không ẩn được; bỏ ghim thì tiện ích biến mất ở mọi người.
+- [ ] `NT-2c-04` Câu "thêm lịch họp tuần này của phòng tôi" dựng tiện ích Danh sách, dịch vụ "Lịch công tác tuần", điều kiện "Đơn vị tham dự chứa Phòng PTPM", nhãn "Trợ lý vừa thêm"; chưa có gì trong `home_layouts` cho tới khi Nam bấm "Xong"; bấm "Hủy" thì không lưu.
+- [ ] `NT-2c-05` Mỗi tiện ích trong `home_layouts` trỏ tới đúng một dịch vụ; tiện ích Tháng 12/2026 dùng dịch vụ gộp "Lịch họp và công tác".
+- [ ] `NT-2c-06` Chọn "Hôm nay": tiện ích Lịch họp của phòng chỉ còn "Họp nhanh dự án HRM"; dịch vụ nhận `from` = `to` = 04/12; các tiện ích không nhận bộ lọc trang giữ nguyên.
+- [ ] `NT-2c-07` Đổi bộ lọc của dịch vụ "Lịch công tác tuần" ở 1b: cả "Lịch tuần này" và "Lịch họp của phòng" thấy kết quả mới ngay.
+- [ ] `NT-2c-08` Tiện ích "Phép năm còn lại" của Nam trả 9 ngày; dữ liệu trả về chỉ có dòng của Nam.
+- [ ] `NT-2c-09` Hộp "Thêm tiện ích" chỉ liệt kê dịch vụ Nam đọc được; mục "Từ gói được giao" chỉ có khối của gói giao cho Phòng PTPM.
+- [ ] `NT-2c-10` Không lưu được tiện ích rộng 1, 5 hay 6 cột.
+- [ ] `NT-2c-11` API Lịch công tác lỗi: hai tiện ích dùng "Lịch công tác tuần" và tiện ích lịch tháng báo lỗi; các tiện ích khác vẫn hiện.
+- [ ] `NT-2c-12` "Đặt lại mặc định" đưa bố cục về mặc định của đơn vị và giữ đủ tiện ích ghim.

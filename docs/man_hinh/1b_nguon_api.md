@@ -97,16 +97,16 @@ Khai một nguồn dữ liệu đọc từ máy chủ đã khai: chọn kết n�
 - Học từ Baserow: `DataSourceForm`, `HTTPResponsePicker` của App Builder, `http_get` (mục 6 G2). Plugin hiện có: `plugins/connector.py`, `probe.py` được mở rộng thêm `list_path` (G2); kho bí mật và cách lấy mẫu theo `docs/chuan_plugin.md` mục 5a, 8.
 
 ## Nghiệm thu
-- [ ] Chạy thử nguồn mẫu với `from` 07/12, `to` 11/12 trả 12 bản ghi, chọn danh sách `data`, nhận diện 7 trường; `data[].id` không bỏ chọn được.
-- [ ] Màn không hiện tên máy hay địa chỉ gốc; đường dẫn trỏ sang máy chủ chưa khai bị từ chối cả lúc chạy thử và lúc lưu.
-- [ ] Phản hồi API và tệp xuất gói không chứa giá trị `LCT_TOKEN` hay giá trị tiêu đề.
-- [ ] Phản hồi 3 trang được lấy hết; nguồn trả quá 1.000 bản ghi thì dừng và báo.
-- [ ] Đọc trực tiếp: hai lần xem trong 60 giây chỉ gọi API một lần (log máy chủ giả).
-- [ ] Log máy chủ giả chỉ có lệnh GET từ MiraiKobo (D4).
-- [ ] "Dùng ở" liệt kê đủ 4 nơi kèm giá trị mỗi nơi truyền cho `from`, `to`, `room`; log máy chủ giả cho thấy trang gửi `room` theo tham số trang, luồng gửi từng mã phòng, tiện ích không gửi `room`.
-- [ ] Đổi đường dẫn hoặc trường của dịch vụ rồi lưu: banner liệt kê 4 nơi trước khi lưu; sau khi lưu cả trang đã xuất bản, luồng và tiện ích dùng cấu hình mới ngay, không cần xuất bản lại.
-- [ ] "Nhân bản" tạo dịch vụ mới không có nơi dùng; sửa bản sao không ảnh hưởng 4 nơi đang dùng bản gốc.
-- [ ] Hai người khác phòng hỏi trợ lý cùng câu về lịch công tác: mỗi người chỉ nhận bản ghi mình được xem.
-- [ ] API trả lỗi 500: chạy thử báo lỗi; trang dùng nguồn hiện lỗi, không hiện danh sách rỗng.
-- [ ] Sau khi bật "Dùng cho toàn công ty", người quản lý gói Đặt phòng họp không sửa, không xóa được kết nối.
-- [ ] Chế độ "Đồng bộ 15 phút" ghi dữ liệu vào bảng nội bộ và mỗi lần chạy có một dòng `sync_runs`.
+- [ ] `NT-1b-01` Chạy thử nguồn mẫu với `from` 07/12, `to` 11/12 trả 12 bản ghi, chọn danh sách `data`, nhận diện 7 trường; `data[].id` không bỏ chọn được.
+- [ ] `NT-1b-02` Màn không hiện tên máy hay địa chỉ gốc; đường dẫn trỏ sang máy chủ chưa khai bị từ chối cả lúc chạy thử và lúc lưu.
+- [ ] `NT-1b-03` Phản hồi API và tệp xuất gói không chứa giá trị `LCT_TOKEN` hay giá trị tiêu đề.
+- [ ] `NT-1b-04` Phản hồi 3 trang được lấy hết; nguồn trả quá 1.000 bản ghi thì dừng và báo.
+- [ ] `NT-1b-05` Đọc trực tiếp: hai lần xem trong 60 giây chỉ gọi API một lần (log máy chủ giả).
+- [ ] `NT-1b-06` Log máy chủ giả chỉ có lệnh GET từ MiraiKobo (D4).
+- [ ] `NT-1b-07` "Dùng ở" liệt kê đủ 4 nơi kèm giá trị mỗi nơi truyền cho `from`, `to`, `room`; log máy chủ giả cho thấy trang gửi `room` theo tham số trang, luồng gửi từng mã phòng, tiện ích không gửi `room`.
+- [ ] `NT-1b-08` Đổi đường dẫn hoặc trường của dịch vụ rồi lưu: banner liệt kê 4 nơi trước khi lưu; sau khi lưu cả trang đã xuất bản, luồng và tiện ích dùng cấu hình mới ngay, không cần xuất bản lại.
+- [ ] `NT-1b-09` "Nhân bản" tạo dịch vụ mới không có nơi dùng; sửa bản sao không ảnh hưởng 4 nơi đang dùng bản gốc.
+- [ ] `NT-1b-10` Hai người khác phòng hỏi trợ lý cùng câu về lịch công tác: mỗi người chỉ nhận bản ghi mình được xem.
+- [ ] `NT-1b-11` API trả lỗi 500: chạy thử báo lỗi; trang dùng nguồn hiện lỗi, không hiện danh sách rỗng.
+- [ ] `NT-1b-12` Sau khi bật "Dùng cho toàn công ty", người quản lý gói Đặt phòng họp không sửa, không xóa được kết nối.
+- [ ] `NT-1b-13` Chế độ "Đồng bộ 15 phút" ghi dữ liệu vào bảng nội bộ và mỗi lần chạy có một dòng `sync_runs`.

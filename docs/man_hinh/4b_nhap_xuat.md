@@ -100,16 +100,16 @@
 - Cần bổ sung: Không có.
 
 ## Nghiệm thu
-- [ ] Nhập `phong_hop.xlsx` thành bảng mới "Danh mục phòng họp": kiểu trường được đoán đúng, sửa được trên lưới ngay sau khi nhập.
-- [ ] Nhập `yeu_cau_sua_chua_T11.xlsx` (126 dòng, YC-0245 đến YC-0370) vào Yêu cầu sửa chữa: 123 dòng vào; 3 dòng 17, 58, 102 lỗi đúng lý do (dòng 102 thiếu Phụ trách, trường bắt buộc của bảng); báo cáo lỗi CSV tải được.
-- [ ] Trước khi ghi dòng nào, hệ thống đã tạo ảnh chụp "Trước khi nhập yeu_cau_sua_chua_T11.xlsx" ở 4a, giữ 30 ngày.
-- [ ] Trước khi bấm "Nhập 126 dòng", bảng đích không có dòng mới nào.
-- [ ] Bảng Nhân viên không chọn được làm đích. API nhập vào bảng đồng bộ bị từ chối.
-- [ ] "Hoàn tác lần nhập" đưa 123 dòng vào thùng rác thành một mục, khôi phục được trong 72 giờ.
-- [ ] Công tắc luồng tắt: luồng "Khi dòng được thêm" không chạy cho dòng nhập. Bật: luồng chạy và vẫn chịu giới hạn 60 lần/giờ.
-- [ ] Tệp 16 MB hoặc 5.001 dòng bị từ chối, có thông báo giới hạn.
-- [ ] Xuất "Lịch · Hạn xử lý" ra ICS được 38 sự kiện, mở được trong Outlook.
-- [ ] Nhân viên không có quyền trường nhạy cảm bấm "Xuất cả bảng": tệp không có cột đó, không có dòng ngoài phạm vi dòng. Lần xuất ghi `audit_events`.
-- [ ] Xuất tới 5.000 dòng tải được ngay; xuất 5.001 dòng chạy nền và gửi tệp vào Thông báo.
-- [ ] Sau 7 ngày tệp xuất không tải được nữa, trạng thái là "Hết hạn".
-- [ ] Không có lựa chọn XML ở cả nhập và xuất.
+- [ ] `NT-4b-01` Nhập `phong_hop.xlsx` thành bảng mới "Danh mục phòng họp": kiểu trường được đoán đúng, sửa được trên lưới ngay sau khi nhập.
+- [ ] `NT-4b-02` Nhập `yeu_cau_sua_chua_T11.xlsx` (126 dòng, YC-0245 đến YC-0370) vào Yêu cầu sửa chữa: 123 dòng vào; 3 dòng 17, 58, 102 lỗi đúng lý do (dòng 102 thiếu Phụ trách, trường bắt buộc của bảng); báo cáo lỗi CSV tải được.
+- [ ] `NT-4b-03` Trước khi ghi dòng nào, hệ thống đã tạo ảnh chụp "Trước khi nhập yeu_cau_sua_chua_T11.xlsx" ở 4a, giữ 30 ngày.
+- [ ] `NT-4b-04` Trước khi bấm "Nhập 126 dòng", bảng đích không có dòng mới nào.
+- [ ] `NT-4b-05` Bảng Nhân viên không chọn được làm đích. API nhập vào bảng đồng bộ bị từ chối.
+- [ ] `NT-4b-06` "Hoàn tác lần nhập" đưa 123 dòng vào thùng rác thành một mục, khôi phục được trong 72 giờ.
+- [ ] `NT-4b-07` Công tắc luồng tắt: luồng "Khi dòng được thêm" không chạy cho dòng nhập. Bật: luồng chạy và vẫn chịu giới hạn 60 lần/giờ.
+- [ ] `NT-4b-08` Tệp 16 MB hoặc 5.001 dòng bị từ chối, có thông báo giới hạn.
+- [ ] `NT-4b-09` Xuất "Lịch · Hạn xử lý" ra ICS được 38 sự kiện, mở được trong Outlook.
+- [ ] `NT-4b-10` Nhân viên không có quyền trường nhạy cảm bấm "Xuất cả bảng": tệp không có cột đó, không có dòng ngoài phạm vi dòng. Lần xuất ghi `audit_events`.
+- [ ] `NT-4b-11` Xuất tới 5.000 dòng tải được ngay; xuất 5.001 dòng chạy nền và gửi tệp vào Thông báo.
+- [ ] `NT-4b-12` Sau 7 ngày tệp xuất không tải được nữa, trạng thái là "Hết hạn".
+- [ ] `NT-4b-13` Không có lựa chọn XML ở cả nhập và xuất.

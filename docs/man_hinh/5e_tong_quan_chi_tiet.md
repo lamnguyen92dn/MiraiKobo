@@ -102,15 +102,15 @@ Mỗi người mở một trang và thấy đúng phần của mình: số liệ
 - Kế hoạch đã có: dịch vụ gom theo cây đơn vị và phần tử bảng cây (§11.2, G2 + G7); hàm `user()`, `user_role()`, `is_member()`, `unit_setting()` (§11.2, G3).
 
 ## Nghiệm thu
-- [ ] Lãnh đạo Phòng Tổng hợp thấy 46 / 31 / 11 / 3 / 2 / 2, vành khuyên 67,4% (31/46); khớp số đối soát §11.3.
-- [ ] "Việc sắp và quá hạn" của Lãnh đạo có đúng GV-0138, GV-0136, GV-0139, GV-0141; không có GV-0133.
-- [ ] Chuyên viên không thấy hàng chờ, nút tạo là "Đề xuất công việc"; Giám đốc không có nút tạo, thấy "Tổng hợp đơn vị" và hàng chờ chỉ xem (tổng 25).
-- [ ] Chuyên viên gọi thẳng nguồn "Hồ sơ chờ tôi duyệt" hoặc "Tổng hợp đơn vị" bị máy chủ từ chối, dù phần tử đã ẩn.
-- [ ] Phạm Thu Hà mở GV-0136: "Xin gia hạn" mờ; bấm thì hiện thông báo không thể xin gia hạn, không tạo hồ sơ nào.
-- [ ] Gửi báo cáo tuần ghi một dòng bảng Báo cáo tuần; sửa được tới khi dòng được rà soát, sau đó chỉ đọc.
-- [ ] "Gửi hồ sơ" Báo hoàn thành khi không có tệp minh chứng và không có ghi chú kết quả bị chặn; có một trong hai thì tạo hồ sơ Hoàn thành công việc chờ Nguyễn Văn An.
-- [ ] Nguyễn Văn An hủy GV-0136 khi GH-0034 đang chờ: hộp xác nhận báo GH-0034 sẽ tự đóng; xác nhận có lý do thì GV-0136 Đã hủy, GH-0034 "Đã đóng vì việc bị hủy", Phạm Thu Hà nhận thông báo.
-- [ ] Xem trước Chuyên viên: khối người dùng là Phạm Thu Hà, thanh bên không có "Hồ sơ chờ duyệt"; Giám đốc: Trần Quốc Bảo, thanh bên có "Tổng hợp đơn vị".
-- [ ] Ở đơn vị chưa được giao `knl`, hai phần tử KNL không xuất hiện; chưa giao `du_an` thì không có thẻ "Dự án đang triển khai".
-- [ ] Sửa trang rồi "Xuất bản": người dùng chỉ thấy bản mới sau khi xuất bản; khôi phục được bản trước.
-- [ ] Đơn vị chỉ có quyền Sử dụng không thấy nút "Sửa trang"; gọi API sửa trang bị từ chối.
+- [ ] `NT-5e-01` Lãnh đạo Phòng Tổng hợp thấy 46 / 31 / 11 / 3 / 2 / 2, vành khuyên 67,4% (31/46); khớp số đối soát §11.3.
+- [ ] `NT-5e-02` "Việc sắp và quá hạn" của Lãnh đạo có đúng GV-0138, GV-0136, GV-0139, GV-0141; không có GV-0133.
+- [ ] `NT-5e-03` Chuyên viên không thấy hàng chờ, nút tạo là "Đề xuất công việc"; Giám đốc không có nút tạo, thấy "Tổng hợp đơn vị" và hàng chờ chỉ xem (tổng 25).
+- [ ] `NT-5e-04` Chuyên viên gọi thẳng nguồn "Hồ sơ chờ tôi duyệt" hoặc "Tổng hợp đơn vị" bị máy chủ từ chối, dù phần tử đã ẩn.
+- [ ] `NT-5e-05` Phạm Thu Hà mở GV-0136: "Xin gia hạn" mờ; bấm thì hiện thông báo không thể xin gia hạn, không tạo hồ sơ nào.
+- [ ] `NT-5e-06` Gửi báo cáo tuần ghi một dòng bảng Báo cáo tuần; sửa được tới khi dòng được rà soát, sau đó chỉ đọc.
+- [ ] `NT-5e-07` "Gửi hồ sơ" Báo hoàn thành khi không có tệp minh chứng và không có ghi chú kết quả bị chặn; có một trong hai thì tạo hồ sơ Hoàn thành công việc chờ Nguyễn Văn An.
+- [ ] `NT-5e-08` Nguyễn Văn An hủy GV-0136 khi GH-0034 đang chờ: hộp xác nhận báo GH-0034 sẽ tự đóng; xác nhận có lý do thì GV-0136 Đã hủy, GH-0034 "Đã đóng vì việc bị hủy", Phạm Thu Hà nhận thông báo.
+- [ ] `NT-5e-09` Xem trước Chuyên viên: khối người dùng là Phạm Thu Hà, thanh bên không có "Hồ sơ chờ duyệt"; Giám đốc: Trần Quốc Bảo, thanh bên có "Tổng hợp đơn vị".
+- [ ] `NT-5e-10` Ở đơn vị chưa được giao `knl`, hai phần tử KNL không xuất hiện; chưa giao `du_an` thì không có thẻ "Dự án đang triển khai".
+- [ ] `NT-5e-11` Sửa trang rồi "Xuất bản": người dùng chỉ thấy bản mới sau khi xuất bản; khôi phục được bản trước.
+- [ ] `NT-5e-12` Đơn vị chỉ có quyền Sử dụng không thấy nút "Sửa trang"; gọi API sửa trang bị từ chối.

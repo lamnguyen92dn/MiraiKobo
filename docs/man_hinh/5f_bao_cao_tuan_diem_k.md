@@ -100,15 +100,15 @@
   - Chọn nhiều dòng trên trang rồi sửa một trường hàng loạt (rà soát hàng loạt): chưa có trong §11.2 và G7.
 
 ## Nghiệm thu
-- [ ] Tuần 30/11–06/12 ở Phòng Tổng hợp hiện 9 / 6 / 4 / 3; thẻ Chưa báo cáo có đúng GV-0138, GV-0144, DA-09.
-- [ ] Chọn tất cả rồi "Đánh dấu đã rà soát (4)": 4 dòng sang nhóm Đã rà soát, có người và giờ rà soát; Phạm Thu Hà không sửa được báo cáo GV-0136 nữa.
-- [ ] Chuyên viên gọi API đổi trường Rà soát bị từ chối.
-- [ ] Ở đơn vị không dùng `du_an`, DA-07 và DA-09 không xuất hiện, Phải nộp chỉ tính công việc.
-- [ ] Lập hồ sơ GV-0134 với "K07 Hoàn thành trước hạn" 1,5 + 0,5 + 1,5 = 3,5: "Gửi hồ sơ" hiện "Không gửi được…" và không tạo hồ sơ; giảm Lê Minh Tâm còn 0,5 thì gửi được, hồ sơ K-1111 chờ Nguyễn Văn An.
-- [ ] Gọi thẳng API tạo hồ sơ K vượt trần bị máy chủ chặn (§11.5).
-- [ ] Hồ sơ thứ hai cho cùng người, cùng tiêu chí, cùng GV-0134 trong kỳ Tháng 11/2026 bị chặn; hồ sơ thứ hai cho người khác mà tổng K07 của GV-0134 vượt 3,0 cũng bị chặn.
-- [ ] Duyệt K-1107 sau khi giảm Lê Minh Tâm 1,0 → 0,5: Tổng điểm duyệt từ +5,0 còn +4,5, luồng "Áp kết quả Duyệt K" ghi 0,5 vào bảng Hồ sơ K; hồ sơ giữ cả 1,0 đề xuất và 0,5 đã duyệt.
-- [ ] Tăng Điểm duyệt để tổng một tiêu chí vượt trần: nút "Duyệt hồ sơ" mờ, API duyệt bị từ chối.
-- [ ] "Gửi trả lại" khi lý do trống bị chặn; có lý do thì hồ sơ về người lập ở trạng thái Đã trả lại; Giám đốc không thấy "Duyệt hồ sơ", "Đóng kỳ", "Nhắc ngay".
-- [ ] Nhãn trường báo cáo tuần ở 5e và 5f giống hệt nhau.
-- [ ] Sau "Đóng kỳ" Tháng 11/2026, không lập và không duyệt thêm hồ sơ của kỳ đó.
+- [ ] `NT-5f-01` Tuần 30/11–06/12 ở Phòng Tổng hợp hiện 9 / 6 / 4 / 3; thẻ Chưa báo cáo có đúng GV-0138, GV-0144, DA-09.
+- [ ] `NT-5f-02` Chọn tất cả rồi "Đánh dấu đã rà soát (4)": 4 dòng sang nhóm Đã rà soát, có người và giờ rà soát; Phạm Thu Hà không sửa được báo cáo GV-0136 nữa.
+- [ ] `NT-5f-03` Chuyên viên gọi API đổi trường Rà soát bị từ chối.
+- [ ] `NT-5f-04` Ở đơn vị không dùng `du_an`, DA-07 và DA-09 không xuất hiện, Phải nộp chỉ tính công việc.
+- [ ] `NT-5f-05` Lập hồ sơ GV-0134 với "K07 Hoàn thành trước hạn" 1,5 + 0,5 + 1,5 = 3,5: "Gửi hồ sơ" hiện "Không gửi được…" và không tạo hồ sơ; giảm Lê Minh Tâm còn 0,5 thì gửi được, hồ sơ K-1111 chờ Nguyễn Văn An.
+- [ ] `NT-5f-06` Gọi thẳng API tạo hồ sơ K vượt trần bị máy chủ chặn (§11.5).
+- [ ] `NT-5f-07` Hồ sơ thứ hai cho cùng người, cùng tiêu chí, cùng GV-0134 trong kỳ Tháng 11/2026 bị chặn; hồ sơ thứ hai cho người khác mà tổng K07 của GV-0134 vượt 3,0 cũng bị chặn.
+- [ ] `NT-5f-08` Duyệt K-1107 sau khi giảm Lê Minh Tâm 1,0 → 0,5: Tổng điểm duyệt từ +5,0 còn +4,5, luồng "Áp kết quả Duyệt K" ghi 0,5 vào bảng Hồ sơ K; hồ sơ giữ cả 1,0 đề xuất và 0,5 đã duyệt.
+- [ ] `NT-5f-09` Tăng Điểm duyệt để tổng một tiêu chí vượt trần: nút "Duyệt hồ sơ" mờ, API duyệt bị từ chối.
+- [ ] `NT-5f-10` "Gửi trả lại" khi lý do trống bị chặn; có lý do thì hồ sơ về người lập ở trạng thái Đã trả lại; Giám đốc không thấy "Duyệt hồ sơ", "Đóng kỳ", "Nhắc ngay".
+- [ ] `NT-5f-11` Nhãn trường báo cáo tuần ở 5e và 5f giống hệt nhau.
+- [ ] `NT-5f-12` Sau "Đóng kỳ" Tháng 11/2026, không lập và không duyệt thêm hồ sơ của kỳ đó.

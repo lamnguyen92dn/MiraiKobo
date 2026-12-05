@@ -145,8 +145,8 @@ Khi có vấn đề, người phụ trách tạm dừng triển khai hoặc hạ
 2d (Phiên bản, ma trận giao có cột phiên bản), 7g (Phiên bản đang dùng), 7d, 7e (bản mới từ duyệt kho); mục 4.8, 12 của kế hoạch; ADR 0012, 0014; G7, G9.
 
 ## Nghiệm thu
-- [ ] Đợt 2 chỉ bắt đầu khi đợt 1 đã theo dõi đủ thời gian và trong ngưỡng.
-- [ ] Cho lỗi bản mới tăng quá ngưỡng thì triển khai tự dừng, không đơn vị nào bị chuyển thêm, chủ gói và quản trị nhận thông báo.
-- [ ] Hạ Phòng Kỹ thuật về 2.3.0: đơn nghỉ tạo ở 2.4.0 vẫn còn và vẫn duyệt được; trường Người nhận bàn giao không hiện ở 2.3.0.
-- [ ] Người đang mở trang Đơn nghỉ lúc đơn vị đổi bản vẫn gửi được đơn của bản cũ.
-- [ ] Đặt phòng họp 2.0.0: bước thu gọn không chạy khi còn đơn vị ở 1.2.0.
+- [ ] `NT-7h-01` Đợt 2 chỉ bắt đầu khi đợt 1 đã theo dõi đủ thời gian và trong ngưỡng.
+- [ ] `NT-7h-02` Cho lỗi bản mới tăng quá ngưỡng thì triển khai tự dừng, không đơn vị nào bị chuyển thêm, chủ gói và quản trị nhận thông báo.
+- [ ] `NT-7h-03` Hạ Phòng Kỹ thuật về 2.3.0: đơn nghỉ tạo ở 2.4.0 vẫn còn và vẫn duyệt được; trường Người nhận bàn giao không hiện ở 2.3.0.
+- [ ] `NT-7h-04` Người đang mở trang Đơn nghỉ lúc đơn vị đổi bản vẫn gửi được đơn của bản cũ.
+- [ ] `NT-7h-05` Đặt phòng họp 2.0.0: bước thu gọn không chạy khi còn đơn vị ở 1.2.0.

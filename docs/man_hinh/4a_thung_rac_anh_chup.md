@@ -92,14 +92,14 @@ Cho đơn vị lấy lại thứ đã xóa trong 72 giờ. Cho đơn vị quay v
 - Cần bổ sung: số ảnh chụp tối đa mỗi đối tượng hoặc hạn mức dung lượng, và có cho giữ một ảnh lâu hơn 30 ngày hay không. Kế hoạch chỉ ghi "giữ 30 ngày".
 
 ## Nghiệm thu
-- [ ] Xóa bảng "Nhà cung cấp cũ" (6 trường, 2 kiểu xem, 23 dòng): mục hiện ở thùng rác của nhóm bảng Hành chính. "Khôi phục" trả lại đủ trường, kiểu xem, dòng.
-- [ ] Hết 72 giờ, việc nền xóa hẳn mục. Quản trị viên đổi được thời hạn, người khác không đổi được.
-- [ ] Xóa trường "Mã tài sản" của Danh mục phòng họp: khối hiện trường đó trên trang Chi tiết phòng họp báo lỗi, mục thùng rác có cảnh báo phụ thuộc. Khôi phục trường thì hết lỗi.
-- [ ] Mọi chip "còn N giờ" đúng bằng lúc xóa + 72 giờ − giờ hiện tại.
-- [ ] Khôi phục luồng "Nhắc gia hạn hợp đồng": luồng ở trạng thái Nháp, không chạy cho tới khi bấm Xuất bản.
-- [ ] Gỡ gói "Khảo sát nội bộ": hệ thống tự chụp ảnh gói và dữ liệu (giữ 30 ngày), rồi 2 bảng, 1 trang, 1 luồng vào thùng rác. Khôi phục trong 72 giờ thì gói được cài lại với dữ liệu cũ; sau 72 giờ thì khôi phục từ ảnh chụp.
-- [ ] Người phòng khác không thấy mục nào của Phòng Tổng hợp, ở cả giao diện và API.
-- [ ] Dọn thùng rác có hỏi lại. Sau khi dọn, `audit_events` ghi người dọn.
-- [ ] Khôi phục ảnh "Hành chính · cuối tháng 11" tạo nhóm bảng mới "Hành chính (khôi phục 04/12)" gồm cấu trúc và dữ liệu các bảng trong nhóm. Bản đang dùng không đổi, luồng trong bản sao ở trạng thái Nháp.
-- [ ] Ảnh chụp quá 30 ngày tự bị xóa.
-- [ ] Đổi kiểu trường Hạn tạo ảnh "Trước khi đổi kiểu trường Hạn" trước khi đổi; nhập dữ liệu (4b) tạo ảnh "Trước khi nhập …".
+- [ ] `NT-4a-01` Xóa bảng "Nhà cung cấp cũ" (6 trường, 2 kiểu xem, 23 dòng): mục hiện ở thùng rác của nhóm bảng Hành chính. "Khôi phục" trả lại đủ trường, kiểu xem, dòng.
+- [ ] `NT-4a-02` Hết 72 giờ, việc nền xóa hẳn mục. Quản trị viên đổi được thời hạn, người khác không đổi được.
+- [ ] `NT-4a-03` Xóa trường "Mã tài sản" của Danh mục phòng họp: khối hiện trường đó trên trang Chi tiết phòng họp báo lỗi, mục thùng rác có cảnh báo phụ thuộc. Khôi phục trường thì hết lỗi.
+- [ ] `NT-4a-04` Mọi chip "còn N giờ" đúng bằng lúc xóa + 72 giờ − giờ hiện tại.
+- [ ] `NT-4a-05` Khôi phục luồng "Nhắc gia hạn hợp đồng": luồng ở trạng thái Nháp, không chạy cho tới khi bấm Xuất bản.
+- [ ] `NT-4a-06` Gỡ gói "Khảo sát nội bộ": hệ thống tự chụp ảnh gói và dữ liệu (giữ 30 ngày), rồi 2 bảng, 1 trang, 1 luồng vào thùng rác. Khôi phục trong 72 giờ thì gói được cài lại với dữ liệu cũ; sau 72 giờ thì khôi phục từ ảnh chụp.
+- [ ] `NT-4a-07` Người phòng khác không thấy mục nào của Phòng Tổng hợp, ở cả giao diện và API.
+- [ ] `NT-4a-08` Dọn thùng rác có hỏi lại. Sau khi dọn, `audit_events` ghi người dọn.
+- [ ] `NT-4a-09` Khôi phục ảnh "Hành chính · cuối tháng 11" tạo nhóm bảng mới "Hành chính (khôi phục 04/12)" gồm cấu trúc và dữ liệu các bảng trong nhóm. Bản đang dùng không đổi, luồng trong bản sao ở trạng thái Nháp.
+- [ ] `NT-4a-10` Ảnh chụp quá 30 ngày tự bị xóa.
+- [ ] `NT-4a-11` Đổi kiểu trường Hạn tạo ảnh "Trước khi đổi kiểu trường Hạn" trước khi đổi; nhập dữ liệu (4b) tạo ảnh "Trước khi nhập …".

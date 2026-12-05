@@ -82,13 +82,13 @@ Theo một phiếu sửa chữa quá hạn đi qua 6 chặng: bảng, công th�
 - Kế hoạch: mục 6 "Nghiệm thu liên thông (mockup 1d)", nghiệm thu G6 (luồng "Nhắc phiếu quá hạn" có nhánh theo mức độ), §4.7. Quyết định D3, D5.
 
 ## Nghiệm thu
-- [ ] Ngày 04/12/2026, hai trường công thức cho Số ngày quá hạn lần lượt 2, 3, 3, 0, 0 và Tình trạng "Quá hạn" cho YC-0386, YC-0390, YC-0393.
-- [ ] Dịch vụ "Phiếu quá hạn" chạy thử trả 3 dòng theo thứ tự YC-0393, YC-0390, YC-0386.
-- [ ] Trong CSDL, bước Tìm dòng, nguồn dữ liệu của trang và tiện ích cùng trỏ một bản ghi `services`; không nơi nào lưu bản sao điều kiện.
-- [ ] Nguyễn Văn An (Trưởng phòng) bấm "Nhắc ngay": lịch sử luồng có đủ 5 bước; Đỗ Văn Long nhận 2 thông báo riêng cho YC-0390, YC-0386; Lê Minh Tâm nhận 1 thông báo cho YC-0393; Nguyễn Văn An (trưởng đơn vị của Lê Minh Tâm) nhận 1 email.
-- [ ] Sau lần chạy, "Đã nhắc lúc" của 3 dòng bằng thời điểm chạy, lịch sử dòng ghi lại, trang và tiện ích hiện giá trị mới mà không tải lại tay.
-- [ ] Chuyển YC-0393 sang "Hoàn thành", không sửa cấu hình: dịch vụ, trang, tiện ích và lần chạy 08:00 kế tiếp (thứ Hai 07/12) đều chỉ còn 2 phiếu.
-- [ ] Sửa điều kiện dịch vụ: màn sửa liệt kê đủ luồng, trang, tiện ích, công cụ trợ lý bị ảnh hưởng trước khi lưu; sau khi lưu cả bốn nơi dùng điều kiện mới ngay.
-- [ ] Người phòng khác mở trang "Theo dõi sửa chữa" không thấy dòng nào của Phòng Tổng hợp.
-- [ ] Người không phải Trưởng phòng hay người phụ trách (ví dụ Phạm Thu Hà) không thấy nút; gọi thẳng hành động "Chạy luồng" bị máy chủ từ chối.
-- [ ] Luồng không có bước nào gửi hay duyệt hồ sơ; thêm bước như vậy bị từ chối lúc lưu (D3).
+- [ ] `NT-1d-01` Ngày 04/12/2026, hai trường công thức cho Số ngày quá hạn lần lượt 2, 3, 3, 0, 0 và Tình trạng "Quá hạn" cho YC-0386, YC-0390, YC-0393.
+- [ ] `NT-1d-02` Dịch vụ "Phiếu quá hạn" chạy thử trả 3 dòng theo thứ tự YC-0393, YC-0390, YC-0386.
+- [ ] `NT-1d-03` Trong CSDL, bước Tìm dòng, nguồn dữ liệu của trang và tiện ích cùng trỏ một bản ghi `services`; không nơi nào lưu bản sao điều kiện.
+- [ ] `NT-1d-04` Nguyễn Văn An (Trưởng phòng) bấm "Nhắc ngay": lịch sử luồng có đủ 5 bước; Đỗ Văn Long nhận 2 thông báo riêng cho YC-0390, YC-0386; Lê Minh Tâm nhận 1 thông báo cho YC-0393; Nguyễn Văn An (trưởng đơn vị của Lê Minh Tâm) nhận 1 email.
+- [ ] `NT-1d-05` Sau lần chạy, "Đã nhắc lúc" của 3 dòng bằng thời điểm chạy, lịch sử dòng ghi lại, trang và tiện ích hiện giá trị mới mà không tải lại tay.
+- [ ] `NT-1d-06` Chuyển YC-0393 sang "Hoàn thành", không sửa cấu hình: dịch vụ, trang, tiện ích và lần chạy 08:00 kế tiếp (thứ Hai 07/12) đều chỉ còn 2 phiếu.
+- [ ] `NT-1d-07` Sửa điều kiện dịch vụ: màn sửa liệt kê đủ luồng, trang, tiện ích, công cụ trợ lý bị ảnh hưởng trước khi lưu; sau khi lưu cả bốn nơi dùng điều kiện mới ngay.
+- [ ] `NT-1d-08` Người phòng khác mở trang "Theo dõi sửa chữa" không thấy dòng nào của Phòng Tổng hợp.
+- [ ] `NT-1d-09` Người không phải Trưởng phòng hay người phụ trách (ví dụ Phạm Thu Hà) không thấy nút; gọi thẳng hành động "Chạy luồng" bị máy chủ từ chối.
+- [ ] `NT-1d-10` Luồng không có bước nào gửi hay duyệt hồ sơ; thêm bước như vậy bị từ chối lúc lưu (D3).

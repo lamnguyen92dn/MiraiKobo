@@ -93,13 +93,13 @@ Cho đơn vị xem và sửa dữ liệu của bảng nội bộ trên lưới n
 - Cần bổ sung: Không có.
 
 ## Nghiệm thu
-- [ ] Phòng Tổng hợp tạo bảng "Danh mục phòng họp", nhập `phong_hop.xlsx` (4b) rồi sửa Sức chứa Phòng họp 3A từ 10 thành 12. Thẻ Lịch sử có mục "Sức chứa 10 → 12" kèm người và lúc.
-- [ ] Chưa giao gói (G1): người phòng khác không thấy bảng trong cây, API trả lỗi quyền.
-- [ ] Sau khi giao gói Đặt phòng họp quyền Sử dụng (G7): phòng khác thấy đúng 6 trường. Ghi chú nội bộ không có ở lưới, chi tiết dòng, API và câu trả lời của trợ lý.
-- [ ] Trường nhạy cảm bị ẩn với nhân viên. Kiểm bằng gọi API, không chỉ nhìn giao diện.
-- [ ] Bảng Nhân viên không sửa được ô nào nhưng thêm được trường công thức. Log truy vấn không có lệnh ghi nào tới CSDL nhân sự.
-- [ ] Áp lọc "Sức chứa ≥ 6 và (Thiết bị có Màn hình hoặc có Máy chiếu)", gom theo Tầng: hiện 4 nhóm, chân lưới ra "Tổng 144" và "TB 13,3".
-- [ ] Bình luận "@Phạm Thu Hà …" ở Phòng họp 3A tạo thông báo cho Phạm Thu Hà ở 4d.
-- [ ] Xóa một dòng: dòng hiện ở thùng rác 4a và khôi phục được trong 72 giờ.
-- [ ] Người chưa đăng nhập hoặc không có quyền xem bảng không mở được đường dẫn chia sẻ kiểu xem. Quá ngày hết hạn hoặc sau "Thu hồi liên kết" thì không ai mở được.
-- [ ] Trợ lý trả lời đúng câu "phòng nào chứa trên 10 người": Phòng họp 1A, Phòng họp 3A, Hội trường.
+- [ ] `NT-3a-01` Phòng Tổng hợp tạo bảng "Danh mục phòng họp", nhập `phong_hop.xlsx` (4b) rồi sửa Sức chứa Phòng họp 3A từ 10 thành 12. Thẻ Lịch sử có mục "Sức chứa 10 → 12" kèm người và lúc.
+- [ ] `NT-3a-02` Chưa giao gói (G1): người phòng khác không thấy bảng trong cây, API trả lỗi quyền.
+- [ ] `NT-3a-03` Sau khi giao gói Đặt phòng họp quyền Sử dụng (G7): phòng khác thấy đúng 6 trường. Ghi chú nội bộ không có ở lưới, chi tiết dòng, API và câu trả lời của trợ lý.
+- [ ] `NT-3a-04` Trường nhạy cảm bị ẩn với nhân viên. Kiểm bằng gọi API, không chỉ nhìn giao diện.
+- [ ] `NT-3a-05` Bảng Nhân viên không sửa được ô nào nhưng thêm được trường công thức. Log truy vấn không có lệnh ghi nào tới CSDL nhân sự.
+- [ ] `NT-3a-06` Áp lọc "Sức chứa ≥ 6 và (Thiết bị có Màn hình hoặc có Máy chiếu)", gom theo Tầng: hiện 4 nhóm, chân lưới ra "Tổng 144" và "TB 13,3".
+- [ ] `NT-3a-07` Bình luận "@Phạm Thu Hà …" ở Phòng họp 3A tạo thông báo cho Phạm Thu Hà ở 4d.
+- [ ] `NT-3a-08` Xóa một dòng: dòng hiện ở thùng rác 4a và khôi phục được trong 72 giờ.
+- [ ] `NT-3a-09` Người chưa đăng nhập hoặc không có quyền xem bảng không mở được đường dẫn chia sẻ kiểu xem. Quá ngày hết hạn hoặc sau "Thu hồi liên kết" thì không ai mở được.
+- [ ] `NT-3a-10` Trợ lý trả lời đúng câu "phòng nào chứa trên 10 người": Phòng họp 1A, Phòng họp 3A, Hội trường.

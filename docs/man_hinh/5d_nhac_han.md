@@ -111,17 +111,17 @@ Người quản lý gói ở đơn vị xem và chỉnh các luồng tự độn
 - Kế hoạch đã có: kênh Zalo và eOffice qua máy chủ đã khai (`notification_channels`, §4.1); đơn vị chỉ chọn trong danh sách đã khai (§11.2).
 
 ## Nghiệm thu
-- [ ] Lượt 07:00 ngày 04/12 ở Phòng Tổng hợp nhắc đúng 4 việc: GV-0138, GV-0136 (nhánh Quá hạn), GV-0141, GV-0139 (nhánh Sắp hết); không nhắc GV-0133.
-- [ ] Lượt 06:30 và 08:00 dừng ở bước "Đúng giờ nhắc của đơn vị" với kết quả Bỏ qua, ghi chú lần chạy khớp bước bị bỏ qua; chạy lại trong ngày không nhắc trùng.
-- [ ] Phòng Kỹ thuật (đặt riêng 07:30) được nhắc ở lượt 07:30; Phòng Tổng hợp và Tổ Văn thư – Lưu trữ (kế thừa 07:00) ở lượt 07:00.
-- [ ] Lượt 07:00 ngày 04/12 có nhánh dự án: nhắc Phạm Thu Hà 1 việc chi tiết của DA-07; đơn vị không dùng `du_an` không có nhánh này.
-- [ ] Sau lượt 07:00, 4 dòng có Nhắc gần nhất = 04/12/2026; phần tử "Việc sắp và quá hạn" trên Tổng quan vẫn hiện đủ 4 việc.
-- [ ] Đặt riêng giờ nhắc của Phòng Tổng hợp là 08:00: lượt 07:00 hôm sau bỏ qua, lượt 08:00 chạy; đơn vị khác không bị ảnh hưởng.
-- [ ] Sửa điều kiện dịch vụ "Việc cần nhắc": màn sửa liệt kê luồng Nhắc hạn và trang Tổng quan trước khi lưu.
-- [ ] Không thêm được bước Duyệt hồ sơ, Gửi hồ sơ thay người, Sửa dòng nguồn ngoài; luồng nhập từ tệp có các bước này bị từ chối lúc lưu và lúc chạy.
-- [ ] Bước gọi HTTP tới mã máy chủ chưa khai bị từ chối ngay khi lưu.
-- [ ] Chạy thử bước Gửi thông báo không gửi tin thật, chỉ ghi nhật ký thử.
-- [ ] Luồng lỗi 5 lần liên tiếp chuyển Bị hệ thống tắt và báo người quản lý gói.
-- [ ] Danh sách có đúng 25 luồng xếp theo 9 gói, không có Đồng bộ nhân sự eOffice; tên luồng trùng với 5c và 5g.
-- [ ] "Đẩy việc sang eOffice" chỉ chọn được máy chủ `eoffice_api` đã khai; GV-0146 chuyển sang Đang thực hiện thì eOffice nhận việc và dòng có Đã gửi eOffice = Có.
-- [ ] Người xuất bản mất quyền đọc bảng Công việc: lượt kế tiếp dừng, báo lỗi, không gửi tin nào.
+- [ ] `NT-5d-01` Lượt 07:00 ngày 04/12 ở Phòng Tổng hợp nhắc đúng 4 việc: GV-0138, GV-0136 (nhánh Quá hạn), GV-0141, GV-0139 (nhánh Sắp hết); không nhắc GV-0133.
+- [ ] `NT-5d-02` Lượt 06:30 và 08:00 dừng ở bước "Đúng giờ nhắc của đơn vị" với kết quả Bỏ qua, ghi chú lần chạy khớp bước bị bỏ qua; chạy lại trong ngày không nhắc trùng.
+- [ ] `NT-5d-03` Phòng Kỹ thuật (đặt riêng 07:30) được nhắc ở lượt 07:30; Phòng Tổng hợp và Tổ Văn thư – Lưu trữ (kế thừa 07:00) ở lượt 07:00.
+- [ ] `NT-5d-04` Lượt 07:00 ngày 04/12 có nhánh dự án: nhắc Phạm Thu Hà 1 việc chi tiết của DA-07; đơn vị không dùng `du_an` không có nhánh này.
+- [ ] `NT-5d-05` Sau lượt 07:00, 4 dòng có Nhắc gần nhất = 04/12/2026; phần tử "Việc sắp và quá hạn" trên Tổng quan vẫn hiện đủ 4 việc.
+- [ ] `NT-5d-06` Đặt riêng giờ nhắc của Phòng Tổng hợp là 08:00: lượt 07:00 hôm sau bỏ qua, lượt 08:00 chạy; đơn vị khác không bị ảnh hưởng.
+- [ ] `NT-5d-07` Sửa điều kiện dịch vụ "Việc cần nhắc": màn sửa liệt kê luồng Nhắc hạn và trang Tổng quan trước khi lưu.
+- [ ] `NT-5d-08` Không thêm được bước Duyệt hồ sơ, Gửi hồ sơ thay người, Sửa dòng nguồn ngoài; luồng nhập từ tệp có các bước này bị từ chối lúc lưu và lúc chạy.
+- [ ] `NT-5d-09` Bước gọi HTTP tới mã máy chủ chưa khai bị từ chối ngay khi lưu.
+- [ ] `NT-5d-10` Chạy thử bước Gửi thông báo không gửi tin thật, chỉ ghi nhật ký thử.
+- [ ] `NT-5d-11` Luồng lỗi 5 lần liên tiếp chuyển Bị hệ thống tắt và báo người quản lý gói.
+- [ ] `NT-5d-12` Danh sách có đúng 25 luồng xếp theo 9 gói, không có Đồng bộ nhân sự eOffice; tên luồng trùng với 5c và 5g.
+- [ ] `NT-5d-13` "Đẩy việc sang eOffice" chỉ chọn được máy chủ `eoffice_api` đã khai; GV-0146 chuyển sang Đang thực hiện thì eOffice nhận việc và dòng có Đã gửi eOffice = Có.
+- [ ] `NT-5d-14` Người xuất bản mất quyền đọc bảng Công việc: lượt kế tiếp dừng, báo lỗi, không gửi tin nào.

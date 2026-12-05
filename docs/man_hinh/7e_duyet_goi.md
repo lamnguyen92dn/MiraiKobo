@@ -87,6 +87,6 @@ Xong thì người duyệt nhận xét theo từng đối tượng và Duyệt h
 2d (thẻ Chờ duyệt), 7d, 7f; 6b (cách duyệt hồ sơ); ADR 0010, 0011; G9.
 
 ## Nghiệm thu
-- [ ] Gói gọi máy chủ ngoài thì có người duyệt an toàn thông tin, và nút Duyệt khóa đến khi họ đồng ý.
-- [ ] Thẻ "So với bản trước" nêu đúng trường bị xóa, trường đổi kiểu và quyền mới.
-- [ ] Trả lại bắt buộc có lý do; người dựng thấy lý do.
+- [ ] `NT-7e-01` Gói gọi máy chủ ngoài thì có người duyệt an toàn thông tin, và nút Duyệt khóa đến khi họ đồng ý.
+- [ ] `NT-7e-02` Thẻ "So với bản trước" nêu đúng trường bị xóa, trường đổi kiểu và quyền mới.
+- [ ] `NT-7e-03` Trả lại bắt buộc có lý do; người dựng thấy lý do.

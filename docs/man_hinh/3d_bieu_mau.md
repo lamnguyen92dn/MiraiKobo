@@ -94,14 +94,14 @@ Cho đơn vị tự dựng biểu mẫu nhập liệu và chọn nơi dữ liệ
 - Biểu mẫu nhiều bước (kiểm từng bước, lưu nháp) và người duyệt sửa trường trước khi duyệt đã có trong G5 (bổ sung từ §11.2); vẽ ở 6d (Đề nghị dự án) và 6b (Duyệt hồ sơ), màn này không vẽ.
 
 ## Nghiệm thu
-- [ ] Biểu mẫu "Đề nghị cấp văn phòng phẩm" (đích hồ sơ) đi đủ tuyến duyệt hai cấp. Hồ sơ của Phạm Thu Hà: cấp 1 Nguyễn Văn An, cấp 2 Vũ Thị Lan. Có lịch sử hồ sơ.
-- [ ] Biểu mẫu "Đăng ký tham gia đào tạo" (đích dòng) ghi một dòng vào bảng Đăng ký đào tạo. Người nhận có thông báo ở 4d.
-- [ ] Số lượng 5 ram khi định mức còn 3: hiện lưu ý "Vượt định mức tháng của đơn vị", hồ sơ vẫn gửi được, người duyệt cấp 1 thấy lưu ý.
-- [ ] Cần gấp? = Có, Ngày cần quá 3 ngày làm việc: hồ sơ vẫn gửi được, người duyệt thấy lưu ý.
-- [ ] Ngày cần chỉ hiện và chỉ bắt buộc khi Cần gấp? = Có.
-- [ ] Đường dẫn có `prefill_Người+đề+nghị=…` không đổi được người đề nghị. Ba trường tự điền luôn lấy từ tài khoản.
-- [ ] Người chưa đăng nhập mở đường dẫn biểu mẫu thì bị chuyển tới trang đăng nhập.
-- [ ] Trợ lý mở được biểu mẫu điền sẵn nhưng không gửi được. Hồ sơ chỉ được gửi khi người dùng bấm xác nhận gửi.
-- [ ] Gửi ở chế độ xem trước không tạo dòng hay hồ sơ nào.
-- [ ] Sửa biểu mẫu mà chưa bấm "Xuất bản": người điền vẫn thấy bản xuất bản trước.
-- [ ] Gửi biểu mẫu đích dòng kích hoạt đúng luồng "biểu mẫu được gửi" một lần.
+- [ ] `NT-3d-01` Biểu mẫu "Đề nghị cấp văn phòng phẩm" (đích hồ sơ) đi đủ tuyến duyệt hai cấp. Hồ sơ của Phạm Thu Hà: cấp 1 Nguyễn Văn An, cấp 2 Vũ Thị Lan. Có lịch sử hồ sơ.
+- [ ] `NT-3d-02` Biểu mẫu "Đăng ký tham gia đào tạo" (đích dòng) ghi một dòng vào bảng Đăng ký đào tạo. Người nhận có thông báo ở 4d.
+- [ ] `NT-3d-03` Số lượng 5 ram khi định mức còn 3: hiện lưu ý "Vượt định mức tháng của đơn vị", hồ sơ vẫn gửi được, người duyệt cấp 1 thấy lưu ý.
+- [ ] `NT-3d-04` Cần gấp? = Có, Ngày cần quá 3 ngày làm việc: hồ sơ vẫn gửi được, người duyệt thấy lưu ý.
+- [ ] `NT-3d-05` Ngày cần chỉ hiện và chỉ bắt buộc khi Cần gấp? = Có.
+- [ ] `NT-3d-06` Đường dẫn có `prefill_Người+đề+nghị=…` không đổi được người đề nghị. Ba trường tự điền luôn lấy từ tài khoản.
+- [ ] `NT-3d-07` Người chưa đăng nhập mở đường dẫn biểu mẫu thì bị chuyển tới trang đăng nhập.
+- [ ] `NT-3d-08` Trợ lý mở được biểu mẫu điền sẵn nhưng không gửi được. Hồ sơ chỉ được gửi khi người dùng bấm xác nhận gửi.
+- [ ] `NT-3d-09` Gửi ở chế độ xem trước không tạo dòng hay hồ sơ nào.
+- [ ] `NT-3d-10` Sửa biểu mẫu mà chưa bấm "Xuất bản": người điền vẫn thấy bản xuất bản trước.
+- [ ] `NT-3d-11` Gửi biểu mẫu đích dòng kích hoạt đúng luồng "biểu mẫu được gửi" một lần.

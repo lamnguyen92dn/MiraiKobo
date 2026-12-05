@@ -90,7 +90,7 @@ Nơi dựng một gói từ các loại có sẵn, không viết mã: xem gói g
 7a, 7c, 7d; 3a, 3d, 3e, 2a (trình dựng); §4.6 (trợ lý chỉ tạo nháp); ADR 0010, 0011.
 
 ## Nghiệm thu
-- [ ] Bản nháp chỉ ghi vào bảng thử trong `kobo_dev`; dữ liệu thật không đổi.
-- [ ] Đổi kiểu trường thì máy đề nghị bản lớn và đòi bước chuyển dữ liệu.
-- [ ] Thêm một bước gọi máy chủ chưa có trong quyền xin thì kiểm tự động báo lỗi khi lưu.
-- [ ] Chạy thử với vai trò Nhân viên chỉ thấy dòng của mình.
+- [ ] `NT-7b-01` Bản nháp chỉ ghi vào bảng thử trong `kobo_dev`; dữ liệu thật không đổi.
+- [ ] `NT-7b-02` Đổi kiểu trường thì máy đề nghị bản lớn và đòi bước chuyển dữ liệu.
+- [ ] `NT-7b-03` Thêm một bước gọi máy chủ chưa có trong quyền xin thì kiểm tự động báo lỗi khi lưu.
+- [ ] `NT-7b-04` Chạy thử với vai trò Nhân viên chỉ thấy dòng của mình.

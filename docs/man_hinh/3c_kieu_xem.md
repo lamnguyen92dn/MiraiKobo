@@ -99,15 +99,15 @@ Cho người dùng xem cùng một bảng theo nhiều cách: lưới, thẻ, ka
 - Kiểu xem cây và liên kết chia sẻ có hạn (§6 G4, phần bổ sung từ §11.2) vẽ ở 6g (cây thư mục, chia sẻ có hạn).
 
 ## Nghiệm thu
-- [ ] Bảng Yêu cầu sửa chữa (41 dòng) với bộ lọc mẫu hiện đúng 9 phiếu ở cả 6 kiểu xem.
-- [ ] Kéo YC-0412 từ Mới sang Đang xử lý: Trạng thái đổi, lịch sử dòng ghi người và lúc. Người chỉ đọc trường Trạng thái không kéo được.
-- [ ] Bộ lọc mẫu ("đơn vị của tôi và cấp dưới", Trạng thái khác Đã hủy, nhóm Trạng thái khác Hoàn thành hoặc Hạn trong 7 ngày qua) cho "9 / 41 dòng khớp", và kanban hiện đúng 9 thẻ đó. Ngày 04/12/2026: YC-0398 (Hạn 30/11) và YC-0403 (Hạn 02/12) đã Hoàn thành vẫn khớp nhờ Hạn trong 7 ngày qua.
-- [ ] Kiểu xem riêng "Việc tôi phụ trách" của Phạm Thu Hà cho "2 / 41 dòng khớp": YC-0412 (Mới) và YC-0409 (Đang xử lý).
-- [ ] Kiểu xem riêng "Việc tôi phụ trách" của Phạm Thu Hà không xuất hiện với người khác, kể cả qua API.
-- [ ] Kiểu xem khóa "Báo cáo tuần": chuyên viên không sửa được bộ lọc và cột, người quản lý gói sửa được.
-- [ ] Toán tử "đơn vị của tôi và cấp dưới" lấy đúng đơn vị con theo `units.parent_id`.
-- [ ] Bỏ mọi bộ lọc vẫn không thấy dòng ngoài phạm vi dòng.
-- [ ] Tệp ICS xuất từ kiểu xem "Lịch hạn xử lý" mở được trong Outlook, mỗi phiếu là một sự kiện ở ngày Hạn.
-- [ ] Liên kết "Chia sẻ kiểu xem" bắt người mở đăng nhập và hết hiệu lực sau ngày hết hạn.
-- [ ] "Chép cấu hình từ kiểu xem khác" chép đủ bộ lọc lồng nhóm, sắp xếp, trường ẩn.
-- [ ] Xóa một kiểu xem: kiểu xem vào thùng rác 4a và khôi phục được trong 72 giờ.
+- [ ] `NT-3c-01` Bảng Yêu cầu sửa chữa (41 dòng) với bộ lọc mẫu hiện đúng 9 phiếu ở cả 6 kiểu xem.
+- [ ] `NT-3c-02` Kéo YC-0412 từ Mới sang Đang xử lý: Trạng thái đổi, lịch sử dòng ghi người và lúc. Người chỉ đọc trường Trạng thái không kéo được.
+- [ ] `NT-3c-03` Bộ lọc mẫu ("đơn vị của tôi và cấp dưới", Trạng thái khác Đã hủy, nhóm Trạng thái khác Hoàn thành hoặc Hạn trong 7 ngày qua) cho "9 / 41 dòng khớp", và kanban hiện đúng 9 thẻ đó. Ngày 04/12/2026: YC-0398 (Hạn 30/11) và YC-0403 (Hạn 02/12) đã Hoàn thành vẫn khớp nhờ Hạn trong 7 ngày qua.
+- [ ] `NT-3c-04` Kiểu xem riêng "Việc tôi phụ trách" của Phạm Thu Hà cho "2 / 41 dòng khớp": YC-0412 (Mới) và YC-0409 (Đang xử lý).
+- [ ] `NT-3c-05` Kiểu xem riêng "Việc tôi phụ trách" của Phạm Thu Hà không xuất hiện với người khác, kể cả qua API.
+- [ ] `NT-3c-06` Kiểu xem khóa "Báo cáo tuần": chuyên viên không sửa được bộ lọc và cột, người quản lý gói sửa được.
+- [ ] `NT-3c-07` Toán tử "đơn vị của tôi và cấp dưới" lấy đúng đơn vị con theo `units.parent_id`.
+- [ ] `NT-3c-08` Bỏ mọi bộ lọc vẫn không thấy dòng ngoài phạm vi dòng.
+- [ ] `NT-3c-09` Tệp ICS xuất từ kiểu xem "Lịch hạn xử lý" mở được trong Outlook, mỗi phiếu là một sự kiện ở ngày Hạn.
+- [ ] `NT-3c-10` Liên kết "Chia sẻ kiểu xem" bắt người mở đăng nhập và hết hiệu lực sau ngày hết hạn.
+- [ ] `NT-3c-11` "Chép cấu hình từ kiểu xem khác" chép đủ bộ lọc lồng nhóm, sắp xếp, trường ẩn.
+- [ ] `NT-3c-12` Xóa một kiểu xem: kiểu xem vào thùng rác 4a và khôi phục được trong 72 giờ.

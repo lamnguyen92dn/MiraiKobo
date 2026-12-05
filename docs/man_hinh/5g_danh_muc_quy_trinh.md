@@ -95,14 +95,14 @@ Một trang chỉ đọc gom mọi quy trình của Bộ Giao việc. Mỗi quy 
 - Kế hoạch đã có (§11.2): biểu mẫu nhiều bước, lưới nhập, kiểu xem cây, liên kết chia sẻ có hạn, chia sẻ một dòng có hạn; sửa khi duyệt; tự đóng hồ sơ khi việc bị hủy; mở lại bằng cờ trên dòng; móc của gói vào sự kiện lõi; máy trạng thái trên trường chọn một; đối tượng "Quy trình" và phần tử sơ đồ trạng thái chỉ đọc (G7); quy tắc khóa dòng theo điều kiện (G1).
 
 ## Nghiệm thu
-- [ ] Mở trang: chọn sẵn Gia hạn, bước 1; bảng ghi "5 bước · 3 hồ sơ · 1 luồng · 1 quy tắc · 0 dòng".
-- [ ] Dòng trạng thái ghi "18 quy trình · 17 đang áp dụng · 1 bản nháp"; bộ lọc ghi 92 / 35 / 26 / 12 / 19; danh sách xếp theo 9 nhóm gói, đầu khung ghi mã gói.
-- [ ] Chọn "Luồng tự động": chỉ mũi tên, nhãn, dòng bảng loại luồng còn rõ; số đếm không đổi.
-- [ ] Bấm nhãn số 3 ở Gia hạn: thẻ bên ghi "Bước 3 / 5", "Hồ sơ · cần duyệt", tuyến "Cấp 1: Lãnh đạo phòng".
-- [ ] Ở cả 18 quy trình không có bước Luồng nào duyệt, trả lại hay gửi hồ sơ; mọi luồng "Áp kết quả…" chỉ chạy sau khi hồ sơ Đã duyệt; không còn tên "Tạo việc từ đề xuất", "Áp điều chỉnh", "Nhắc đóng kỳ K".
-- [ ] Đề xuất công việc: gửi tạo GV-0147 ở Chờ duyệt; duyệt thì luồng "Áp kết quả đề xuất" chuyển sang Đang thực hiện.
-- [ ] Hủy công việc không có luồng gắn nhãn hồ sơ; bước "Tự đóng hồ sơ đang chờ" là quy tắc của lõi.
-- [ ] Tên luồng ở đây trùng tên ở 5d; "Đẩy việc sang eOffice" chỉ gọi `eoffice_api`.
-- [ ] Đổi tuyến Phê duyệt dự án ở 5c (thêm cấp Giám đốc): Đề nghị dự án ở đây hiện 2 cấp mà không sửa tay.
-- [ ] Đơn vị chưa cài `tai_lieu`: danh mục không có nhóm Kho tài liệu; số quy trình giảm còn 17.
-- [ ] Người không có quyền Quản lý gói mở đường dẫn nhận 404; trang không có nút sửa nào ngoài "Sửa quy trình".
+- [ ] `NT-5g-01` Mở trang: chọn sẵn Gia hạn, bước 1; bảng ghi "5 bước · 3 hồ sơ · 1 luồng · 1 quy tắc · 0 dòng".
+- [ ] `NT-5g-02` Dòng trạng thái ghi "18 quy trình · 17 đang áp dụng · 1 bản nháp"; bộ lọc ghi 92 / 35 / 26 / 12 / 19; danh sách xếp theo 9 nhóm gói, đầu khung ghi mã gói.
+- [ ] `NT-5g-03` Chọn "Luồng tự động": chỉ mũi tên, nhãn, dòng bảng loại luồng còn rõ; số đếm không đổi.
+- [ ] `NT-5g-04` Bấm nhãn số 3 ở Gia hạn: thẻ bên ghi "Bước 3 / 5", "Hồ sơ · cần duyệt", tuyến "Cấp 1: Lãnh đạo phòng".
+- [ ] `NT-5g-05` Ở cả 18 quy trình không có bước Luồng nào duyệt, trả lại hay gửi hồ sơ; mọi luồng "Áp kết quả…" chỉ chạy sau khi hồ sơ Đã duyệt; không còn tên "Tạo việc từ đề xuất", "Áp điều chỉnh", "Nhắc đóng kỳ K".
+- [ ] `NT-5g-06` Đề xuất công việc: gửi tạo GV-0147 ở Chờ duyệt; duyệt thì luồng "Áp kết quả đề xuất" chuyển sang Đang thực hiện.
+- [ ] `NT-5g-07` Hủy công việc không có luồng gắn nhãn hồ sơ; bước "Tự đóng hồ sơ đang chờ" là quy tắc của lõi.
+- [ ] `NT-5g-08` Tên luồng ở đây trùng tên ở 5d; "Đẩy việc sang eOffice" chỉ gọi `eoffice_api`.
+- [ ] `NT-5g-09` Đổi tuyến Phê duyệt dự án ở 5c (thêm cấp Giám đốc): Đề nghị dự án ở đây hiện 2 cấp mà không sửa tay.
+- [ ] `NT-5g-10` Đơn vị chưa cài `tai_lieu`: danh mục không có nhóm Kho tài liệu; số quy trình giảm còn 17.
+- [ ] `NT-5g-11` Người không có quyền Quản lý gói mở đường dẫn nhận 404; trang không có nút sửa nào ngoài "Sửa quy trình".

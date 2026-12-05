@@ -91,6 +91,6 @@ Biến những gì đơn vị đã tự dựng (bảng, biểu mẫu, luồng, t
 7a, 7b; G1–G8 (đối tượng nguồn); D5 (đọc công thức bằng cây cú pháp); ADR 0010, 0011.
 
 ## Nghiệm thu
-- [ ] Đóng gói "Đăng ký suất ăn" phát hiện đủ 9 mục như bảng trên.
-- [ ] Gói nháp không chứa tên người thật hay dữ liệu thật.
-- [ ] Đối tượng gốc của Phòng Tổng hợp vẫn chạy như cũ sau khi đóng gói.
+- [ ] `NT-7c-01` Đóng gói "Đăng ký suất ăn" phát hiện đủ 9 mục như bảng trên.
+- [ ] `NT-7c-02` Gói nháp không chứa tên người thật hay dữ liệu thật.
+- [ ] `NT-7c-03` Đối tượng gốc của Phòng Tổng hợp vẫn chạy như cũ sau khi đóng gói.

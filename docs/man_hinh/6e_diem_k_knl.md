@@ -97,17 +97,17 @@ Quản lý kỳ chấm Điểm K tháng và kỳ đánh giá KNL 6 tháng của 
   - điểm "Công ty duyệt" của K phòng do ai nhập và nhập ở đâu (hồ sơ K hay bảng riêng): kế hoạch chưa nói.
 
 ## Nghiệm thu
-- [ ] "Đóng kỳ" Tháng 11/2026 khi còn 3 hồ sơ chờ: hộp thoại báo điều kiện ✕, xác nhận báo "Chưa đóng được: còn 3 hồ sơ chờ duyệt.", kỳ không đổi.
-- [ ] "Mở lại" Tháng 09/2026 không lý do bị chặn; có lý do thì kỳ thành Đang điều chỉnh và Lịch sử kỳ ghi người, giờ, lý do.
-- [ ] "Tạo kỳ" Tháng 12/2026 lần hai bị chặn (mỗi phòng một kỳ mỗi tháng).
-- [ ] Lập hồ sơ K phòng mới với K10 trên GV-0133 quá 0,5 điểm bị chặn khi gửi (trần 5,0, đã dùng 4,5 qua K-1105 và K-1106).
-- [ ] Lập hồ sơ mới với K07 trên GV-0127 bị chặn (K-1107 đang chờ đã dùng đủ 3,0).
-- [ ] Lập hồ sơ trùng Người lập + Công việc + Tiêu chí bị chặn.
-- [ ] Bảng K phòng (Tất cả): 4 hồ sơ, tổng Đề xuất 10,5, Điểm HĐ 10,5, Công ty duyệt 3,5; lọc Phạm Thu Hà còn 2 hồ sơ.
-- [ ] Ba hồ sơ chờ duyệt (K-1107, K-1109, K-1110) trùng hàng chờ Duyệt K của Nguyễn Văn An ở 5f và 6b.
-- [ ] Luồng "Nhắc hạn đề xuất K" chạy 07:00 ngày 5, gửi mọi chuyên viên của phòng; không tạo hay gửi hồ sơ nào.
-- [ ] "+ Mở kỳ đánh giá mới" không dùng được khi phòng còn kỳ KNL mở.
-- [ ] Gửi phiếu khi mới chấm 3/5 KNL: báo "Còn 3 mục chưa hợp lệ"; chấm đủ và có nhận xét chung thì gửi được, phiếu khóa, hàng chờ Xét duyệt phiếu thành 1.
-- [ ] Lãnh đạo hạ mức An toàn lao động 1 bậc rồi Hoàn tất: Lịch sử KNL của Phạm Thu Hà có kỳ 6 tháng cuối năm 2026 với mức đã duyệt; người gửi thấy mức bị sửa (bản trước và sau được lưu).
-- [ ] Trả lại phiếu không có lý do bị chặn; có lý do thì phiếu Đã trả lại, Phạm Thu Hà thấy lý do và sửa được.
-- [ ] Chuyên viên gọi API đóng kỳ hoặc xét duyệt phiếu bị từ chối; chỉ xem được lịch sử KNL của chính mình.
+- [ ] `NT-6e-01` "Đóng kỳ" Tháng 11/2026 khi còn 3 hồ sơ chờ: hộp thoại báo điều kiện ✕, xác nhận báo "Chưa đóng được: còn 3 hồ sơ chờ duyệt.", kỳ không đổi.
+- [ ] `NT-6e-02` "Mở lại" Tháng 09/2026 không lý do bị chặn; có lý do thì kỳ thành Đang điều chỉnh và Lịch sử kỳ ghi người, giờ, lý do.
+- [ ] `NT-6e-03` "Tạo kỳ" Tháng 12/2026 lần hai bị chặn (mỗi phòng một kỳ mỗi tháng).
+- [ ] `NT-6e-04` Lập hồ sơ K phòng mới với K10 trên GV-0133 quá 0,5 điểm bị chặn khi gửi (trần 5,0, đã dùng 4,5 qua K-1105 và K-1106).
+- [ ] `NT-6e-05` Lập hồ sơ mới với K07 trên GV-0127 bị chặn (K-1107 đang chờ đã dùng đủ 3,0).
+- [ ] `NT-6e-06` Lập hồ sơ trùng Người lập + Công việc + Tiêu chí bị chặn.
+- [ ] `NT-6e-07` Bảng K phòng (Tất cả): 4 hồ sơ, tổng Đề xuất 10,5, Điểm HĐ 10,5, Công ty duyệt 3,5; lọc Phạm Thu Hà còn 2 hồ sơ.
+- [ ] `NT-6e-08` Ba hồ sơ chờ duyệt (K-1107, K-1109, K-1110) trùng hàng chờ Duyệt K của Nguyễn Văn An ở 5f và 6b.
+- [ ] `NT-6e-09` Luồng "Nhắc hạn đề xuất K" chạy 07:00 ngày 5, gửi mọi chuyên viên của phòng; không tạo hay gửi hồ sơ nào.
+- [ ] `NT-6e-10` "+ Mở kỳ đánh giá mới" không dùng được khi phòng còn kỳ KNL mở.
+- [ ] `NT-6e-11` Gửi phiếu khi mới chấm 3/5 KNL: báo "Còn 3 mục chưa hợp lệ"; chấm đủ và có nhận xét chung thì gửi được, phiếu khóa, hàng chờ Xét duyệt phiếu thành 1.
+- [ ] `NT-6e-12` Lãnh đạo hạ mức An toàn lao động 1 bậc rồi Hoàn tất: Lịch sử KNL của Phạm Thu Hà có kỳ 6 tháng cuối năm 2026 với mức đã duyệt; người gửi thấy mức bị sửa (bản trước và sau được lưu).
+- [ ] `NT-6e-13` Trả lại phiếu không có lý do bị chặn; có lý do thì phiếu Đã trả lại, Phạm Thu Hà thấy lý do và sửa được.
+- [ ] `NT-6e-14` Chuyên viên gọi API đóng kỳ hoặc xét duyệt phiếu bị từ chối; chỉ xem được lịch sử KNL của chính mình.

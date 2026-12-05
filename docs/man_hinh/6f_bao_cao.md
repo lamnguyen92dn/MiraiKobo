@@ -81,13 +81,13 @@ Một chỗ tìm các báo cáo của Bộ Giao việc và mở báo cáo đúng
   - hệ số hiệu quả Pi lưu ở bảng nào (KNL cá nhân hay bảng riêng theo ngày hiệu lực): §11.4 chưa ghi.
 
 ## Nghiệm thu
-- [ ] Danh mục có 22 báo cáo, không có báo cáo phân quyền, đồng bộ eOffice, lỗi hệ thống; gõ "knl" chỉ còn các báo cáo có KNL trong tên, nguồn hoặc cột; gõ chữ không dấu vẫn khớp.
-- [ ] Đơn vị không có `du_an`: không thấy nhóm Dự án; không có `bao_cao_tuan`: không thấy nhóm Báo cáo tuần; không có `knl`: không có tab Kết quả công việc và các báo cáo KNL.
-- [ ] Thẻ bên của "Kết quả công việc" ghi "Dữ liệu từ gói: Giao việc, Dự án, Khung năng lực và đánh giá KNL".
-- [ ] Tình hình công việc Năm 2026 của Phòng Tổng hợp: tổng 46, Hoàn thành 31, Đang thực hiện 11, Sắp hết thời lượng 3, Quá hạn 2; khớp Tổng quan (§11.3).
-- [ ] Hoàn thành muộn Năm 2026 = 4 / 31 = 12,9%; bảng nhân sự có tổng Chủ trì 46, Phối hợp 27.
-- [ ] Hiệu quả 6 tháng cuối 2026: Phạm Thu Hà 90,55 (C 94,25, Sao TB 4,33, tỷ lệ trễ 16,67%), Lê Minh Tâm 88,74, Đỗ Văn Long 72,48; Nguyễn Văn An không có trong bảng.
-- [ ] Thống kê phòng: Tổng khối lượng 1.900, đã hoàn thành 59,5%, Pi bình quân 1,03; Pi từng người 1,12 / 1,05 / 0,94 / 1,00.
-- [ ] Chuyên viên Lê Minh Tâm không xem được số liệu phòng khác, kể cả khi sửa tham số đường dẫn (trả 404 theo QD09).
-- [ ] Giám đốc Trần Quốc Bảo thấy Công ty Demo cộng dồn 484 công việc (Quá hạn 15) và 26 dự án; tên và mã đơn vị đúng cây đơn vị; Lãnh đạo phòng không mở được Tổng hợp đơn vị.
-- [ ] "Xuất Excel" tạo tệp đúng phạm vi người xem; xuất trên 5.000 dòng chạy nền và tệp có ở Lịch sử xuất trong 7 ngày; báo cáo chip "Không xuất" không có nút xuất.
+- [ ] `NT-6f-01` Danh mục có 22 báo cáo, không có báo cáo phân quyền, đồng bộ eOffice, lỗi hệ thống; gõ "knl" chỉ còn các báo cáo có KNL trong tên, nguồn hoặc cột; gõ chữ không dấu vẫn khớp.
+- [ ] `NT-6f-02` Đơn vị không có `du_an`: không thấy nhóm Dự án; không có `bao_cao_tuan`: không thấy nhóm Báo cáo tuần; không có `knl`: không có tab Kết quả công việc và các báo cáo KNL.
+- [ ] `NT-6f-03` Thẻ bên của "Kết quả công việc" ghi "Dữ liệu từ gói: Giao việc, Dự án, Khung năng lực và đánh giá KNL".
+- [ ] `NT-6f-04` Tình hình công việc Năm 2026 của Phòng Tổng hợp: tổng 46, Hoàn thành 31, Đang thực hiện 11, Sắp hết thời lượng 3, Quá hạn 2; khớp Tổng quan (§11.3).
+- [ ] `NT-6f-05` Hoàn thành muộn Năm 2026 = 4 / 31 = 12,9%; bảng nhân sự có tổng Chủ trì 46, Phối hợp 27.
+- [ ] `NT-6f-06` Hiệu quả 6 tháng cuối 2026: Phạm Thu Hà 90,55 (C 94,25, Sao TB 4,33, tỷ lệ trễ 16,67%), Lê Minh Tâm 88,74, Đỗ Văn Long 72,48; Nguyễn Văn An không có trong bảng.
+- [ ] `NT-6f-07` Thống kê phòng: Tổng khối lượng 1.900, đã hoàn thành 59,5%, Pi bình quân 1,03; Pi từng người 1,12 / 1,05 / 0,94 / 1,00.
+- [ ] `NT-6f-08` Chuyên viên Lê Minh Tâm không xem được số liệu phòng khác, kể cả khi sửa tham số đường dẫn (trả 404 theo QD09).
+- [ ] `NT-6f-09` Giám đốc Trần Quốc Bảo thấy Công ty Demo cộng dồn 484 công việc (Quá hạn 15) và 26 dự án; tên và mã đơn vị đúng cây đơn vị; Lãnh đạo phòng không mở được Tổng hợp đơn vị.
+- [ ] `NT-6f-10` "Xuất Excel" tạo tệp đúng phạm vi người xem; xuất trên 5.000 dòng chạy nền và tệp có ở Lịch sử xuất trong 7 ngày; báo cáo chip "Không xuất" không có nút xuất.

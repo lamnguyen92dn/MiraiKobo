@@ -70,14 +70,14 @@ Năm tình huống (đúng nội dung trên mockup, rút gọn):
 - Cần bổ sung: kế hoạch có kích hoạt "webhook vào" (§4.1) nhưng chưa ghi cách xác thực lời gọi vào (khóa bí mật riêng mỗi luồng như sơ đồ vẽ, có giới hạn theo máy chủ đã khai hay không, nhật ký lời gọi bị từ chối) và giới hạn số lần gọi.
 
 ## Nghiệm thu
-- [ ] Kiểm thử tĩnh: ngoài `data/` và lớp dịch vụ, không module nào mở truy vấn tới schema `kobo_data` hay tới kết nối ngoài.
-- [ ] Một dịch vụ "tìm dòng" dùng cho một trang, một luồng, một tiện ích: đổi bộ lọc ở dịch vụ thì cả ba thấy kết quả mới ngay, không phải xuất bản lại; "Dùng ở" liệt kê đủ ba nơi.
-- [ ] Cùng một dịch vụ có tham số, trang, luồng và tiện ích truyền ba giá trị khác nhau và nhận ba kết quả khác nhau.
-- [ ] Cùng một dịch vụ, hai người xem ở hai đơn vị nhận hai tập dòng khác nhau theo phạm vi dòng.
-- [ ] Rút quyền ghi bảng của người xuất bản luồng: lần chạy kế tiếp dừng, luồng báo người xuất bản.
-- [ ] `service_types` không có loại gửi hồ sơ, phê duyệt, ghi nguồn ngoài, chạy mã; lưu dịch vụ hay bước Gọi HTTP tới máy chủ chưa khai bị từ chối.
-- [ ] Lời gọi webhook vào sai khóa bí mật bị từ chối và ghi nhật ký; đúng khóa thì luồng chạy với quyền người xuất bản.
-- [ ] Phản hồi dịch vụ cho tiện ích chỉ chứa trường tiện ích hiển thị (kiểm payload).
-- [ ] Thêm dòng vào bảng "Lịch đặt phòng" khởi chạy đúng luồng báo người phụ trách; dây chuyền kích hoạt quá 3 tầng bị chặn và ghi nhật ký.
-- [ ] Trợ lý gọi công cụ đọc với quyền người hỏi; công cụ ghi chỉ tạo nháp, không lưu thẳng.
-- [ ] Đăng ký một loại dịch vụ mẫu mới trong registry, dùng được ở trang và luồng mà không sửa mã lõi.
+- [ ] `NT-1c-01` Kiểm thử tĩnh: ngoài `data/` và lớp dịch vụ, không module nào mở truy vấn tới schema `kobo_data` hay tới kết nối ngoài.
+- [ ] `NT-1c-02` Một dịch vụ "tìm dòng" dùng cho một trang, một luồng, một tiện ích: đổi bộ lọc ở dịch vụ thì cả ba thấy kết quả mới ngay, không phải xuất bản lại; "Dùng ở" liệt kê đủ ba nơi.
+- [ ] `NT-1c-03` Cùng một dịch vụ có tham số, trang, luồng và tiện ích truyền ba giá trị khác nhau và nhận ba kết quả khác nhau.
+- [ ] `NT-1c-04` Cùng một dịch vụ, hai người xem ở hai đơn vị nhận hai tập dòng khác nhau theo phạm vi dòng.
+- [ ] `NT-1c-05` Rút quyền ghi bảng của người xuất bản luồng: lần chạy kế tiếp dừng, luồng báo người xuất bản.
+- [ ] `NT-1c-06` `service_types` không có loại gửi hồ sơ, phê duyệt, ghi nguồn ngoài, chạy mã; lưu dịch vụ hay bước Gọi HTTP tới máy chủ chưa khai bị từ chối.
+- [ ] `NT-1c-07` Lời gọi webhook vào sai khóa bí mật bị từ chối và ghi nhật ký; đúng khóa thì luồng chạy với quyền người xuất bản.
+- [ ] `NT-1c-08` Phản hồi dịch vụ cho tiện ích chỉ chứa trường tiện ích hiển thị (kiểm payload).
+- [ ] `NT-1c-09` Thêm dòng vào bảng "Lịch đặt phòng" khởi chạy đúng luồng báo người phụ trách; dây chuyền kích hoạt quá 3 tầng bị chặn và ghi nhật ký.
+- [ ] `NT-1c-10` Trợ lý gọi công cụ đọc với quyền người hỏi; công cụ ghi chỉ tạo nháp, không lưu thẳng.
+- [ ] `NT-1c-11` Đăng ký một loại dịch vụ mẫu mới trong registry, dùng được ở trang và luồng mà không sửa mã lõi.

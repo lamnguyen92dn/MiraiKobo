@@ -128,19 +128,19 @@ Lập dự án mới qua 6 bước rồi gửi Lãnh đạo phòng duyệt, ho�
   - trường Kinh phí dự kiến của bảng Dự án chưa ghi ở §11.4.
 
 ## Nghiệm thu
-- [ ] DA-12 mặc định: bước 6 báo "Còn 3 mục chưa hợp lệ" (Mô tả, KNL06 90%, việc 2.3); nút Gửi duyệt mờ; vẫn chuyển bước và Lưu nháp được.
-- [ ] Sửa đủ ba lỗi: chip "Hợp lệ, gửi được"; Gửi duyệt → xác nhận → có hồ sơ Đề nghị dự án ở hàng chờ "Phê duyệt dự án" của Nguyễn Văn An; biểu mẫu khóa; chưa có dòng Dự án Đang thực hiện.
-- [ ] Bỏ Phạm Thu Hà ở Bước 2: tỷ lệ của Hà không còn tính ở Bước 3, có cảnh báo.
-- [ ] Lãnh đạo dùng "Giao dự án": ghi ngay dòng Dự án Đang thực hiện, không tạo hồ sơ; Chủ trì và Phối hợp nhận thông báo.
-- [ ] Tuyến hồ sơ đề nghị chỉ 1 cấp. Giám đốc mở hồ sơ thấy đủ 6 bước, không có nút Duyệt, Trả lại, Sửa trước khi duyệt; gọi API duyệt bằng tài khoản Giám đốc bị từ chối.
-- [ ] Đổi tuyến của loại hồ sơ thêm một cấp (5c): hồ sơ gửi sau đó đi 2 cấp, không sửa biểu mẫu, bảng hay luồng.
-- [ ] Sửa khi duyệt DA-11: đổi Ngày kết thúc 31/03/2027 → 30/04/2027 và KNL01 (Đỗ Văn Long 80% → 70%, Phạm Thu Hà 0% → 10%); thẻ "Thay đổi của người duyệt" có 3 dòng; Duyệt → dòng Dự án mang giá trị đã sửa; lịch sử hồ sơ có bản trước và sau của 3 trường.
-- [ ] Sửa trường không được phép (ví dụ Tên dự án) qua API khi duyệt bị từ chối.
-- [ ] Sửa làm tổng KNL khác 100%: không duyệt được cho tới khi sửa lại.
-- [ ] Trả lại DA-11 khi chưa có lý do: báo "Vui lòng nhập lý do trả lại ở Bước 6."; có lý do: hồ sơ về Nháp, thay đổi của người duyệt bị bỏ, Đỗ Văn Long nhận thông báo kèm lý do.
-- [ ] Duyệt DA-11: dự án Đang thực hiện với 7 việc chi tiết; Giám đốc nhận thông báo; hàng chờ "Phê duyệt dự án" về 0.
-- [ ] Bước 5 không hiện trạng thái quét tệp; tệp vào ngăn "Hồ sơ ban đầu" của dự án.
-- [ ] Báo cáo tiến độ: tăng 3.5 lên 20% rồi Lưu báo cáo: 3.5 chuyển Đang làm; ƒ Tiến độ DA-07 vẫn 66,67%.
-- [ ] Đưa 2.7 lên 100%: nút "Gửi duyệt hoàn thành" chỉ hiện sau khi lưu; gửi xong việc vào hàng chờ ở Chờ duyệt hoàn thành.
-- [ ] Duyệt 2.4: Hoàn thành, Tiến độ 100, ƒ Tiến độ DA-07 thành 72,22% (13/18). Trả lại 2.5 cần tiến độ mới 0–99 và lý do; việc về Đang làm.
-- [ ] Người không phải Chủ trì DA-07 không lưu được tiến độ, kể cả gọi API.
+- [ ] `NT-6d-01` DA-12 mặc định: bước 6 báo "Còn 3 mục chưa hợp lệ" (Mô tả, KNL06 90%, việc 2.3); nút Gửi duyệt mờ; vẫn chuyển bước và Lưu nháp được.
+- [ ] `NT-6d-02` Sửa đủ ba lỗi: chip "Hợp lệ, gửi được"; Gửi duyệt → xác nhận → có hồ sơ Đề nghị dự án ở hàng chờ "Phê duyệt dự án" của Nguyễn Văn An; biểu mẫu khóa; chưa có dòng Dự án Đang thực hiện.
+- [ ] `NT-6d-03` Bỏ Phạm Thu Hà ở Bước 2: tỷ lệ của Hà không còn tính ở Bước 3, có cảnh báo.
+- [ ] `NT-6d-04` Lãnh đạo dùng "Giao dự án": ghi ngay dòng Dự án Đang thực hiện, không tạo hồ sơ; Chủ trì và Phối hợp nhận thông báo.
+- [ ] `NT-6d-05` Tuyến hồ sơ đề nghị chỉ 1 cấp. Giám đốc mở hồ sơ thấy đủ 6 bước, không có nút Duyệt, Trả lại, Sửa trước khi duyệt; gọi API duyệt bằng tài khoản Giám đốc bị từ chối.
+- [ ] `NT-6d-06` Đổi tuyến của loại hồ sơ thêm một cấp (5c): hồ sơ gửi sau đó đi 2 cấp, không sửa biểu mẫu, bảng hay luồng.
+- [ ] `NT-6d-07` Sửa khi duyệt DA-11: đổi Ngày kết thúc 31/03/2027 → 30/04/2027 và KNL01 (Đỗ Văn Long 80% → 70%, Phạm Thu Hà 0% → 10%); thẻ "Thay đổi của người duyệt" có 3 dòng; Duyệt → dòng Dự án mang giá trị đã sửa; lịch sử hồ sơ có bản trước và sau của 3 trường.
+- [ ] `NT-6d-08` Sửa trường không được phép (ví dụ Tên dự án) qua API khi duyệt bị từ chối.
+- [ ] `NT-6d-09` Sửa làm tổng KNL khác 100%: không duyệt được cho tới khi sửa lại.
+- [ ] `NT-6d-10` Trả lại DA-11 khi chưa có lý do: báo "Vui lòng nhập lý do trả lại ở Bước 6."; có lý do: hồ sơ về Nháp, thay đổi của người duyệt bị bỏ, Đỗ Văn Long nhận thông báo kèm lý do.
+- [ ] `NT-6d-11` Duyệt DA-11: dự án Đang thực hiện với 7 việc chi tiết; Giám đốc nhận thông báo; hàng chờ "Phê duyệt dự án" về 0.
+- [ ] `NT-6d-12` Bước 5 không hiện trạng thái quét tệp; tệp vào ngăn "Hồ sơ ban đầu" của dự án.
+- [ ] `NT-6d-13` Báo cáo tiến độ: tăng 3.5 lên 20% rồi Lưu báo cáo: 3.5 chuyển Đang làm; ƒ Tiến độ DA-07 vẫn 66,67%.
+- [ ] `NT-6d-14` Đưa 2.7 lên 100%: nút "Gửi duyệt hoàn thành" chỉ hiện sau khi lưu; gửi xong việc vào hàng chờ ở Chờ duyệt hoàn thành.
+- [ ] `NT-6d-15` Duyệt 2.4: Hoàn thành, Tiến độ 100, ƒ Tiến độ DA-07 thành 72,22% (13/18). Trả lại 2.5 cần tiến độ mới 0–99 và lý do; việc về Đang làm.
+- [ ] `NT-6d-16` Người không phải Chủ trì DA-07 không lưu được tiến độ, kể cả gọi API.

@@ -109,15 +109,15 @@ Cho đơn vị dựng luồng tự động bằng kéo thả: nhắc việc, th�
 - Cần bổ sung: §6 G6 ghi "tự tạm dừng sau 5 lần lỗi liên tiếp", còn §5 có trạng thái "Bị hệ thống tắt". Mockup coi hai việc là một (lỗi liên tiếp hoặc mất quyền → Bị hệ thống tắt, báo người xuất bản). Cần chốt trong kế hoạch, kể cả người nhận thông báo. Menu của từng bước (Cấu hình, Thay, Nhân bản, Xóa) chưa vẽ.
 
 ## Nghiệm thu
-- [ ] Dựng luồng "Nhắc phiếu quá hạn" bằng kéo thả, bước Tìm dòng dùng dịch vụ "Phiếu quá hạn", có nhánh theo Mức độ. Chạy thử từng bước, xuất bản, rồi luồng chạy đúng 08:00 các ngày làm việc, bỏ ngày lễ.
-- [ ] Lần chạy thử có 3 phiếu quá hạn: nhánh Khẩn 1 mục (YC-0393), nhánh mặc định 2 mục (YC-0390, YC-0386). Không có thông báo hay email thật nào được gửi.
-- [ ] Bước Tìm dòng chỉ lưu khóa dịch vụ. Sửa điều kiện của dịch vụ "Phiếu quá hạn": lần chạy kế tiếp dùng điều kiện mới mà không phải xuất bản lại luồng; màn sửa dịch vụ liệt kê luồng này trong "Dùng ở".
-- [ ] Kéo ⋮⋮ một bước: các cạnh hiện ô "Thả vào đây" (trừ hai cạnh sát bước), thả vào ô khác thì đổi vị trí; `graph` đúng, nhật ký các lần chạy sau vẫn đúng. Esc hủy kéo.
-- [ ] Bước gọi HTTP tới máy chủ chưa khai bị từ chối ngay lúc lưu. Gọi API để tạo bước gửi hồ sơ hoặc phê duyệt bị từ chối.
-- [ ] Luồng có bước thứ 21 không lưu được. Lần chạy quá 5 phút bị dừng và ghi nhật ký.
-- [ ] Lỗi 5 lần chạy liên tiếp: luồng chuyển sang Bị hệ thống tắt, hiện băng cảnh báo, người xuất bản nhận thông báo "Luồng tự động lỗi" ở 4d. Chọn Đang chạy thì luồng bật lại.
-- [ ] Thu quyền đọc bảng Yêu cầu sửa chữa của người xuất bản: lần chạy kế tiếp dừng và báo, không đọc dữ liệu bằng quyền cũ.
-- [ ] Sửa luồng sau khi xuất bản: lần chạy theo lịch vẫn dùng bản đã xuất bản cho tới khi bấm "Xuất bản".
-- [ ] Chuỗi luồng A kích hoạt B, B kích hoạt C, C kích hoạt D: tầng thứ tư bị chặn và ghi nhật ký.
-- [ ] Chuyển một phiếu sang Hoàn thành: lần chạy kế tiếp không nhắc phiếu đó, không phải sửa cấu hình nào (1d bước 7).
-- [ ] Sau mỗi lần chạy, cột "Đã nhắc lúc" của đúng các phiếu được nhắc có giá trị.
+- [ ] `NT-3e-01` Dựng luồng "Nhắc phiếu quá hạn" bằng kéo thả, bước Tìm dòng dùng dịch vụ "Phiếu quá hạn", có nhánh theo Mức độ. Chạy thử từng bước, xuất bản, rồi luồng chạy đúng 08:00 các ngày làm việc, bỏ ngày lễ.
+- [ ] `NT-3e-02` Lần chạy thử có 3 phiếu quá hạn: nhánh Khẩn 1 mục (YC-0393), nhánh mặc định 2 mục (YC-0390, YC-0386). Không có thông báo hay email thật nào được gửi.
+- [ ] `NT-3e-03` Bước Tìm dòng chỉ lưu khóa dịch vụ. Sửa điều kiện của dịch vụ "Phiếu quá hạn": lần chạy kế tiếp dùng điều kiện mới mà không phải xuất bản lại luồng; màn sửa dịch vụ liệt kê luồng này trong "Dùng ở".
+- [ ] `NT-3e-04` Kéo ⋮⋮ một bước: các cạnh hiện ô "Thả vào đây" (trừ hai cạnh sát bước), thả vào ô khác thì đổi vị trí; `graph` đúng, nhật ký các lần chạy sau vẫn đúng. Esc hủy kéo.
+- [ ] `NT-3e-05` Bước gọi HTTP tới máy chủ chưa khai bị từ chối ngay lúc lưu. Gọi API để tạo bước gửi hồ sơ hoặc phê duyệt bị từ chối.
+- [ ] `NT-3e-06` Luồng có bước thứ 21 không lưu được. Lần chạy quá 5 phút bị dừng và ghi nhật ký.
+- [ ] `NT-3e-07` Lỗi 5 lần chạy liên tiếp: luồng chuyển sang Bị hệ thống tắt, hiện băng cảnh báo, người xuất bản nhận thông báo "Luồng tự động lỗi" ở 4d. Chọn Đang chạy thì luồng bật lại.
+- [ ] `NT-3e-08` Thu quyền đọc bảng Yêu cầu sửa chữa của người xuất bản: lần chạy kế tiếp dừng và báo, không đọc dữ liệu bằng quyền cũ.
+- [ ] `NT-3e-09` Sửa luồng sau khi xuất bản: lần chạy theo lịch vẫn dùng bản đã xuất bản cho tới khi bấm "Xuất bản".
+- [ ] `NT-3e-10` Chuỗi luồng A kích hoạt B, B kích hoạt C, C kích hoạt D: tầng thứ tư bị chặn và ghi nhật ký.
+- [ ] `NT-3e-11` Chuyển một phiếu sang Hoàn thành: lần chạy kế tiếp không nhắc phiếu đó, không phải sửa cấu hình nào (1d bước 7).
+- [ ] `NT-3e-12` Sau mỗi lần chạy, cột "Đã nhắc lúc" của đúng các phiếu được nhắc có giá trị.

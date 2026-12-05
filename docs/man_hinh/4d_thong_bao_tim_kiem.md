@@ -99,14 +99,14 @@ Gom mọi tin cần người dùng chú ý vào một chỗ: nhắc tên, đư�
 - Cần bổ sung: danh sách loại đối tượng của Ctrl K ở G8 (mục menu, trang, bảng, dòng, hồ sơ, người) chưa gồm trường, dịch vụ, biểu mẫu, luồng, tiện ích, bình luận, lần chạy luồng mà mockup đang vẽ. Cần chốt có đánh chỉ mục các loại này không. Ngược lại, mockup chưa có ví dụ kết quả loại "Hồ sơ" và "Người".
 
 ## Nghiệm thu
-- [ ] Lê Minh Tâm bình luận "@Phạm Thu Hà …" ở dòng YC-0393: Phạm Thu Hà nhận thông báo trong ứng dụng, và nhận email, Teams theo cài đặt của mình.
-- [ ] Phạm Thu Hà gửi hồ sơ Đề nghị cấp văn phòng phẩm: chị nhận thông báo "đang chờ Nguyễn Văn An duyệt cấp 1"; Nguyễn Văn An nhận thông báo hồ sơ chờ duyệt. Chuyên viên không bao giờ nhận thông báo chờ mình duyệt.
-- [ ] Không tắt được kênh "Trong ứng dụng" của "Hồ sơ chờ duyệt", ở cả giao diện và API.
-- [ ] Nhịp Hằng ngày gửi đúng một email lúc 17:00 ngày làm việc, gom các thông báo chưa đọc. Hằng tuần: 17:00 thứ Sáu. Không gửi: không có email nào.
-- [ ] "Đánh dấu đã đọc hết": huy hiệu về 0, lọc "Chưa đọc" hiện trạng thái rỗng.
-- [ ] Luồng lỗi ở bước Gửi email tạo thông báo cho người xuất bản luồng; webhook tự tắt (5 sự kiện liên tiếp lỗi) tạo thông báo cho người tạo webhook. Cả hai có liên kết tới luồng hoặc webhook.
-- [ ] Mỗi người chỉ đọc được thông báo của mình. Gọi API với mã thông báo của người khác thì bị từ chối.
-- [ ] Tìm "phòng họp" ra bảng Danh mục phòng họp (7 dòng) và Lịch đặt phòng (128 dòng) trong nhóm bảng Hành chính, mục menu Đặt phòng họp, trang Chi tiết phòng họp.
-- [ ] Tìm "quá hạn" ra trường, dịch vụ, luồng, tiện ích liên quan. Người không có quyền trên bảng Yêu cầu sửa chữa không thấy các kết quả đó.
-- [ ] Nhân viên không có quyền trường nhạy cảm tìm "lương" thì thấy "Không tìm thấy kết quả cho “lương”".
-- [ ] Ctrl K mở hộp tìm; ↑ ↓ đổi kết quả đang chọn; ↵ mở; Esc đóng.
+- [ ] `NT-4d-01` Lê Minh Tâm bình luận "@Phạm Thu Hà …" ở dòng YC-0393: Phạm Thu Hà nhận thông báo trong ứng dụng, và nhận email, Teams theo cài đặt của mình.
+- [ ] `NT-4d-02` Phạm Thu Hà gửi hồ sơ Đề nghị cấp văn phòng phẩm: chị nhận thông báo "đang chờ Nguyễn Văn An duyệt cấp 1"; Nguyễn Văn An nhận thông báo hồ sơ chờ duyệt. Chuyên viên không bao giờ nhận thông báo chờ mình duyệt.
+- [ ] `NT-4d-03` Không tắt được kênh "Trong ứng dụng" của "Hồ sơ chờ duyệt", ở cả giao diện và API.
+- [ ] `NT-4d-04` Nhịp Hằng ngày gửi đúng một email lúc 17:00 ngày làm việc, gom các thông báo chưa đọc. Hằng tuần: 17:00 thứ Sáu. Không gửi: không có email nào.
+- [ ] `NT-4d-05` "Đánh dấu đã đọc hết": huy hiệu về 0, lọc "Chưa đọc" hiện trạng thái rỗng.
+- [ ] `NT-4d-06` Luồng lỗi ở bước Gửi email tạo thông báo cho người xuất bản luồng; webhook tự tắt (5 sự kiện liên tiếp lỗi) tạo thông báo cho người tạo webhook. Cả hai có liên kết tới luồng hoặc webhook.
+- [ ] `NT-4d-07` Mỗi người chỉ đọc được thông báo của mình. Gọi API với mã thông báo của người khác thì bị từ chối.
+- [ ] `NT-4d-08` Tìm "phòng họp" ra bảng Danh mục phòng họp (7 dòng) và Lịch đặt phòng (128 dòng) trong nhóm bảng Hành chính, mục menu Đặt phòng họp, trang Chi tiết phòng họp.
+- [ ] `NT-4d-09` Tìm "quá hạn" ra trường, dịch vụ, luồng, tiện ích liên quan. Người không có quyền trên bảng Yêu cầu sửa chữa không thấy các kết quả đó.
+- [ ] `NT-4d-10` Nhân viên không có quyền trường nhạy cảm tìm "lương" thì thấy "Không tìm thấy kết quả cho “lương”".
+- [ ] `NT-4d-11` Ctrl K mở hộp tìm; ↑ ↓ đổi kết quả đang chọn; ↵ mở; Esc đóng.
