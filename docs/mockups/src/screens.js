@@ -49,6 +49,8 @@ export const ROWS = [
   { title: "7 · Xưởng dựng gói và kho mở", screens: [
     ["MakerPacks", "7a", "Gói của tôi", 800],
     ["MakerStudio", "7b", "Xưởng dựng gói", 970],
+    ["MakerPackage", "7c", "Đóng gói từ có sẵn", 1122],
+    ["MakerSubmit", "7d", "Kiểm tra và gửi lên kho", 1280],
   ] },
 ].map((r) => ({ ...r, screens: r.screens.map(([name, code, title, h]) => ({ name, code, title, h })) }));
 

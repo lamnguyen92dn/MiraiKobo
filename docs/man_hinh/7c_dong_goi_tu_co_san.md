@@ -10,35 +10,50 @@ Biến những gì đơn vị đã tự dựng (bảng, biểu mẫu, luồng, t
 
 ## Bố cục
 - **Đầu trang:**
-  - đường dẫn "Dựng gói › Đóng gói từ có sẵn", tiêu đề "Đóng gói từ có sẵn";
-  - các bước: "1 Chọn đối tượng" · "2 Phụ thuộc và tham số" · "3 Thông tin gói". Mockup mở bước 2.
+  - đường dẫn "Dựng gói › Gói của tôi › Đóng gói từ có sẵn" ("Gói của tôi" về 7a), tiêu đề "Đóng gói từ có sẵn";
+  - bên phải: "Đã lưu 10:02" và nút "Hủy" (về 7a);
+  - các bước: "1 Chọn đối tượng" · "2 Phụ thuộc và tham số" · "3 Thông tin gói". Mỗi bước có dòng phụ ("7 đối tượng · 1 thêm tự động", "9 phát hiện · đã xử lý hết", "Tên, mô tả, người bảo trì"); bấm để chuyển qua lại. Mockup mở bước 2.
 - **Bước 1, chọn đối tượng:**
-  - danh sách đối tượng của Phòng Tổng hợp, có ô chọn;
+  - danh sách đối tượng của Phòng Tổng hợp theo nhóm Bảng, Biểu mẫu, Luồng tự động, Trang, có ô chọn và ô tìm;
   - đã chọn:
     - Bảng Suất ăn (412 dòng);
-    - Bảng Thực đơn, chip "Thêm tự động vì Suất ăn liên kết tới";
+    - Bảng Thực đơn, chip "Thêm tự động vì Suất ăn liên kết tới"; ô chọn khóa khi Suất ăn còn được chọn;
     - Biểu mẫu Đăng ký suất ăn;
     - Luồng Tổng hợp gửi bếp, Luồng Nhắc đăng ký;
     - Trang Suất ăn hôm nay, Trang Thực đơn tuần;
   - không chọn:
-    - Bảng Chấm công, chip "Thuộc gói Theo dõi chấm công";
+    - Bảng Chấm công, chip "Thuộc gói Theo dõi chấm công", không chọn được;
     - Trang Lịch phòng họp.
-- **Bước 2, phụ thuộc và tham số.** Bảng "Máy phát hiện" với cột Phát hiện, Ở đâu, Cách xử lý (chọn):
+  - chân: "7 đối tượng đã chọn, 1 thêm tự động", nút "Tiếp: Phụ thuộc và tham số".
+- **Bước 2, phụ thuộc và tham số.** Đầu thẻ: "Dò lúc 10:02 · 7 đối tượng", nút "Dò lại". Bảng "Máy phát hiện" với cột Phát hiện, Ở đâu, Cách xử lý (ô chọn thả xuống, mỗi phương án có dòng ghi chú):
 
   | Phát hiện | Ở đâu | Cách xử lý (đang chọn) |
   |---|---|---|
   | Người cụ thể: Vũ Thị Lan | Luồng Tổng hợp gửi bếp › bước Gửi bản tổng hợp | Tham số khi cài "Người nhận bản tổng hợp" |
   | Giá trị riêng: 09:30 | Luồng Tổng hợp gửi bếp › lịch chạy | Cài đặt theo đơn vị "Giờ chốt danh sách" |
   | Giá trị riêng: 35.000 đ | Công thức Thành tiền | Cài đặt theo đơn vị "Đơn giá suất" |
-  | Máy chủ đã khai: zalo_gateway | Luồng Tổng hợp gửi bếp › bước Gửi Zalo | Quyền gói xin "Gửi qua kênh Zalo" |
+  | Máy chủ đã khai: zalo_gateway | Luồng Tổng hợp gửi bếp › bước Gửi Zalo | Quyền gói xin "Gửi qua kênh Zalo", kèm tham số khi cài "Số Zalo của bếp" |
   | Bí mật: zalo_bep_token | Luồng Tổng hợp gửi bếp › bước Gửi Zalo | Quyền xin tên bí mật; người cài chọn bí mật của họ |
   | Bảng lõi: Tài khoản (tên, đơn vị) | Trường Người đăng ký | Quyền gói xin "Đọc Tài khoản" |
   | Bảng lõi: Cây đơn vị | Trang Suất ăn hôm nay › nhóm theo phòng | Quyền gói xin "Đọc Cây đơn vị" |
   | Bảng của gói khác: Chấm công | Trường Ca làm (tra cứu) | Bỏ trường (phương án khác: thêm "Theo dõi chấm công 1.0" vào Gói cần) |
   | Dữ liệu thật: 412 dòng | Bảng Suất ăn | Không mang theo; tạo 40 dòng mẫu đã xóa tên |
 
-  Dưới bảng: "Còn 0 mục chưa xử lý." Nút "Quay lại" và nút chính "Tiếp: Thông tin gói".
-- **Bước 3, thông tin gói:** tên gói, mô tả, danh mục, biểu tượng, chủ gói ("Phòng Tổng hợp"), người bảo trì.
+  Phương án khác trong ô chọn:
+  - người cụ thể: cài đặt theo đơn vị; thay bằng vai trò "Trưởng phòng của đơn vị cài";
+  - giá trị riêng: đổi qua lại giữa cài đặt theo đơn vị và tham số khi cài;
+  - máy chủ zalo_gateway: bỏ bước Gửi Zalo. Khi đó dòng bí mật thành "Không cần · Bước Gửi Zalo đã bỏ";
+  - bí mật: "Mang theo giá trị bí mật" hiện nhưng khóa, ghi "Không cho phép";
+  - Tài khoản: chỉ đọc tên;
+  - Cây đơn vị: bỏ nhóm theo phòng ở trang Suất ăn hôm nay;
+  - Chấm công: thêm "Theo dõi chấm công 1.0" vào Gói cần, kèm quyền đọc bảng Chấm công;
+  - dữ liệu thật: không có dữ liệu mẫu; "Mang theo 412 dòng thật" hiện nhưng khóa.
+
+  Bỏ chọn một đối tượng ở bước 1 thì các phát hiện nằm trong đối tượng đó biến mất. Dưới bảng: "Còn 0 mục chưa xử lý." Nút "Quay lại" và nút chính "Tiếp: Thông tin gói".
+- **Bước 3, thông tin gói:**
+  - tên gói ("Đăng ký suất ăn"), mã gói tự sinh từ tên (`dang_ky_suat_an`, chỉ đọc), mô tả, danh mục ("Hành chính"), biểu tượng, chủ gói ("Phòng Tổng hợp", chỉ đọc);
+  - người bảo trì: Phạm Thu Hà (bạn), Lê Minh Tâm, nút "Thêm" mở hộp chọn người;
+  - chân: nút "Quay lại", dòng kiểm "Không chứa tên người thật · Không mang dữ liệu thật".
 - **Cột phải, "Gói sẽ gồm"** (cập nhật theo lựa chọn):
   - "2 bảng · 1 biểu mẫu · 2 luồng · 2 trang";
   - "Quyền gói xin: 4" (Tài khoản, Cây đơn vị, Gửi qua kênh Zalo, tên bí mật). Công cụ trợ lý thêm sau ở xưởng (7b) là quyền thứ 5;
@@ -46,7 +61,7 @@ Biến những gì đơn vị đã tự dựng (bảng, biểu mẫu, luồng, t
   - "Cài đặt theo đơn vị: 2";
   - "Gói cần: không";
   - "Dữ liệu: 40 dòng mẫu";
-  - nút "Tạo gói nháp" ở bước 3, sang 7b.
+  - nút "Tạo gói nháp" ở chân cột: khóa ở bước 1 và 2, mở ở bước 3, sang 7b. Dưới nút: "Chép sang bảng thử trong kobo_dev rồi mở xưởng. Đối tượng gốc của Phòng Tổng hợp không đổi."
 
 ## Dữ liệu
 Đọc các đối tượng của đơn vị: bảng, trường, công thức, biểu mẫu, luồng, trang, ở G1–G8. Máy dò bằng cây cú pháp của công thức (D5) và cấu hình từng bước luồng. Kết quả ghi vào `pack_workspaces` và `pack_permissions` khi bấm "Tạo gói nháp".
