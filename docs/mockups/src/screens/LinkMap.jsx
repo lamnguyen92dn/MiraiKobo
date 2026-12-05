@@ -1,5 +1,4 @@
 import { useMergeState } from "../shared/dc.js";
-import "./LinkMap.css";
 
 const KEYS = ["src_int", "src_core", "src_ext", "src_api", "src_mail", "src_in", "c_int", "c_db", "c_http", "c_mail", "u_page", "u_flow", "u_home", "u_form", "u_ai", "s_find", "s_get", "s_agg", "s_api", "s_write", "s_http", "s_send", "t_row", "t_sched", "t_hook", "t_form", "e_page", "e_flow", "e_home", "e_form", "e_ai", "e_trig", "e_btn", "g_int", "g_db", "g_http", "g_mail", "l_int", "l_core", "l_db", "l_http", "l_mail", "sig", "e_hook", "formula"];
 const SCEN = {"book": {"label": "Đặt phòng từ trang", "keys": ["u_page", "e_page", "s_write", "g_int", "c_int", "l_int", "src_int", "sig", "t_row", "e_trig", "u_flow", "e_flow", "s_send", "g_mail", "c_mail", "l_mail", "src_mail", "s_find", "formula"], "steps": ["Người dùng bấm “Đặt phòng” trên trang 2a. Sự kiện “Khi gửi biểu mẫu” chạy hành động Tạo dòng, tức là gọi dịch vụ ghi.", "Chuỗi kiểm quyền xác nhận chính người đang xem được ghi vào bảng Lịch đặt phòng.", "Dòng mới vào bảng nội bộ qua kết nối nội bộ.", "Bảng phát tín hiệu “dòng được thêm”. Dịch vụ kích hoạt khởi chạy luồng báo người phụ trách phòng.", "Luồng gọi dịch vụ Gửi thông báo. Dữ liệu dòng mới đi vào bước gửi qua công thức.", "Trang chạy tiếp hành động Làm mới nguồn dữ liệu: dịch vụ Tìm dòng trả về lịch đặt có dòng vừa thêm."]}, "remind": {"label": "Nhắc phiếu quá hạn", "keys": ["t_sched", "e_trig", "u_flow", "e_flow", "s_find", "s_write", "s_send", "g_int", "c_int", "l_int", "src_int", "g_mail", "c_mail", "l_mail", "src_mail", "formula"], "steps": ["Dịch vụ kích hoạt Theo lịch, 08:00 thứ Hai đến thứ Sáu, khởi chạy luồng “Nhắc phiếu quá hạn” ở màn 3e.", "Bước Tìm dòng trỏ tới dịch vụ “Phiếu quá hạn”. Luồng chạy với quyền của người xuất bản luồng, kiểm lại mỗi lần chạy.", "Với mỗi phiếu tìm được, luồng gửi một thông báo tới người phụ trách; phiếu khẩn thêm một email. Dữ liệu giữa các bước đi qua công thức (kết quả bước trước).", "Email đi qua kết nối thư đã khai.", "Bước Sửa dòng hàng loạt ghi “Đã nhắc lúc” vào bảng nội bộ."]}, "home": {"label": "Tiện ích trên Trang của tôi", "keys": ["u_home", "e_home", "s_find", "s_api", "g_int", "c_int", "l_int", "src_int", "g_http", "c_http", "l_http", "src_api"], "steps": ["Tiện ích “Phiếu quá hạn” trỏ tới dịch vụ Tìm dòng “Phiếu quá hạn”, cùng dịch vụ với trang “Theo dõi sửa chữa” và luồng “Nhắc phiếu quá hạn”. Dịch vụ chạy với quyền của người đang xem.", "Tiện ích “Lịch tuần này” trỏ tới dịch vụ “Lịch công tác tuần” (Gọi API đã khai) và tự truyền tham số from, to theo bộ lọc ngày của Trang của tôi. Trang và luồng dùng cùng dịch vụ, mỗi nơi truyền tham số của mình; màn 1b liệt kê đủ ở mục “Dùng ở”.", "Sửa dịch vụ thì mọi nơi dùng thấy kết quả mới ngay. Chỉ những trường tiện ích thực sự hiển thị được trả về trình duyệt."]}, "stock": {"label": "Trao đổi với kho vật tư", "keys": ["src_int", "c_int", "sig", "t_row", "e_trig", "u_flow", "e_flow", "s_http", "g_http", "c_http", "l_http", "src_api", "src_in", "e_hook", "t_hook", "s_write", "g_int", "l_int", "formula"], "steps": ["Phiếu sửa chữa chuyển sang “Chờ vật tư”. Bảng phát tín hiệu “dòng được sửa”, dịch vụ kích hoạt khởi chạy luồng đề nghị vật tư.", "Luồng gọi dịch vụ Gọi HTTP: gửi phiếu tới máy chủ đã khai của kho vật tư qua kết nối HTTP có khóa bí mật. Luồng gọi tới máy chủ chưa khai bị từ chối ngay lúc lưu.", "Khi xuất vật tư, kho gọi địa chỉ webhook của luồng nhận vật tư. Dịch vụ kích hoạt Webhook vào kiểm khóa bí mật rồi khởi chạy luồng.", "Luồng sửa dòng trong bảng nội bộ: Trạng thái về “Đang xử lý”, ghi “Đã nhận vật tư lúc”. Không có lệnh ghi nào vào CSDL của kho."]}, "ai": {"label": "Trợ lý trả lời", "keys": ["u_ai", "e_ai", "s_find", "s_agg", "g_int", "c_int", "l_int", "src_int", "src_core", "l_core"], "steps": ["Trợ lý chọn công cụ theo câu hỏi. Mỗi công cụ đọc là một dịch vụ đọc sinh theo bộ dữ liệu.", "Công cụ chạy với quyền của người hỏi, qua cùng chuỗi kiểm quyền.", "Muốn ghi thì trợ lý chỉ tạo nháp. Người dùng xem rồi tự bấm lưu, gửi hoặc bật."]}};
@@ -11,13 +10,16 @@ const ALL_STEPS = [
   "Dữ liệu chảy giữa các phần qua công thức chạy lúc dùng. Chọn một tình huống ở trên để xem đường đi."
 ];
 
+// Khối được chọn tô xanh, khối khác làm mờ.
+const HL = "[&_rect]:stroke-primary [&_rect]:stroke-2 [&_path]:text-primary [&_path]:stroke-[2.2] [&_text]:fill-primary";
+
 function useLinkMap() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
   const cur = s.cur || null;
   const on = cur ? new Set(SCEN[cur].keys) : null;
   const c = {};
-  KEYS.forEach((k) => { c[k] = on ? (on.has(k) ? 'hl' : 'dim') : ''; });
+  KEYS.forEach((k) => { c[k] = on ? (on.has(k) ? HL : 'opacity-16') : ''; });
   const scen = [{ id: null, label: 'Cả sơ đồ' }].concat(Object.keys(SCEN).map((id) => ({ id, label: SCEN[id].label })));
   return {
     c,
@@ -30,7 +32,7 @@ function useLinkMap() {
 export default function LinkMap() {
   const { scen, c, title, steps } = useLinkMap();
   return (
-    <div className="lm">
+    <div className="bg-bg font-['Be_Vietnam_Pro',ui-sans-serif,system-ui,sans-serif] text-fg py-7 px-9 flex flex-col gap-4">
       <header className="page-head m-0">
         <div>
           <p className="eyebrow">Kiến trúc</p>

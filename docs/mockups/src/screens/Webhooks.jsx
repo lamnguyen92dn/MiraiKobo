@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./Webhooks.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -64,6 +63,18 @@ const OLD_IDS = '    {\n      "id": 393,\n      "field_1024": "Đang xử lý"\n
 const payloadFor = (names, hookNo) => '{\n  "table_id": 112,\n  "group_id": 7,\n  "unit_id": 3,\n  "webhook_id": ' + hookNo + ',\n  "event_id": "0f5d3c4e-9a71-4c1b-8d2e-6b0f2a7c1e93",\n  "event_type": "rows.updated",\n  "items": [\n' + (names ? ROW_NAMED : ROW_IDS) + '\n  ],\n  "old_items": [\n' + (names ? OLD_NAMED : OLD_IDS) + '\n  ]\n}';
 const ST = (ok) => 'chip ' + (ok ? 'chip-ok' : 'chip-err');
 
+// Lớp Tailwind dùng chung của màn.
+const TB = 'inline-flex gap-1.5 items-center py-1.5 px-2.5 rounded-[9px] text-[13px]';
+const FONT_INHERIT = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
+const itemCls = (on) => `grid grid-cols-[minmax(0,1fr)_auto] gap-y-1 gap-x-4 items-center w-full rounded-xl bg-white ${FONT_INHERIT} text-inherit text-left cursor-pointer `
+  + (on ? 'border-2 border-primary py-2.75 px-3.25' : 'py-3 px-3.5 border border-line-strong hover:border-[#b9c6e4]');
+const radioCls = (on) => 'flex gap-2.5 items-center w-full py-2 px-2.5 border rounded-[10px] [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-inherit cursor-pointer text-left '
+  + (on ? 'border-primary bg-[#f6f8fd]' : 'border-line-strong bg-white');
+const dotCls = (on) => 'size-4 rounded-full border-[1.5px] flex-none inline-flex items-center justify-center '
+  + (on ? "border-primary after:content-[''] after:size-2 after:rounded-full after:bg-primary" : 'border-[#9aa1ad]');
+const BOX = 'flex items-center gap-2 min-h-9.5 py-0 px-3 border border-line-strong rounded-[10px] bg-white text-[13.5px]';
+const SEC = 'border-t border-t-line pt-3.5 flex flex-col gap-2.5';
+
 function useWebhooks() {
   const [state, setState] = useMergeState(() => ({}));
   
@@ -88,7 +99,7 @@ function useWebhooks() {
     hooks: HOOKS.map((w) => {
       const wm = modes[w.id] || w.mode;
       const wa = actives[w.id] === undefined ? w.active : actives[w.id];
-      return { ...w, on: w.id === selId, cls: 'wh-item' + (w.id === selId ? ' on' : ''), pick: () => set({ sel: w.id, call: w.calls[0].id }),
+      return { ...w, on: w.id === selId, cls: itemCls(w.id === selId), pick: () => set({ sel: w.id, call: w.calls[0].id }),
         trigger: wm === 'all' ? 'Gửi mọi sự kiện' : 'Gửi khi có ' + w.events.length + ' sự kiện', stChip: ST(w.ok), off: !wa && w.auto };
     }),
     cur: { ...h, names: useNames, active, showDeact: !active && h.auto,
@@ -96,14 +107,14 @@ function useWebhooks() {
       callSummary: h.calls.length + ' lần gọi gần nhất · ' + h.calls.filter((c) => c.ok).length + ' thành công' + (h.auto ? ' · 5 sự kiện lỗi liên tiếp' : '') },
     tabs: [['edit', 'Sửa'], ['log', 'Nhật ký gọi']].map(([id, label]) => ({ label, cls: id === tab ? 'on' : '', pick: () => set({ tab: id }) })),
     tabEdit: tab === 'edit', tabLog: tab === 'log',
-    modeAll: { on: mode === 'all', cls: 'wh-radio' + (mode === 'all' ? ' on' : ''), pick: () => set({ modes: { ...modes, [h.id]: 'all' } }) },
-    modeCustom: { on: mode === 'custom', cls: 'wh-radio' + (mode === 'custom' ? ' on' : ''), pick: () => set({ modes: { ...modes, [h.id]: 'custom' } }) },
+    modeAll: { on: mode === 'all', cls: radioCls(mode === 'all'), dotCls: dotCls(mode === 'all'), pick: () => set({ modes: { ...modes, [h.id]: 'all' } }) },
+    modeCustom: { on: mode === 'custom', cls: radioCls(mode === 'custom'), dotCls: dotCls(mode === 'custom'), pick: () => set({ modes: { ...modes, [h.id]: 'custom' } }) },
     events: EVENTS.map(([type, name, kind]) => {
       const on = h.events.includes(type);
       let filter = '';
       if (kind === 'fields') filter = on && h.fields ? 'Khi đổi: ' + h.fields : 'Chỉ khi các trường này đổi…';
       if (kind === 'view') filter = 'Chọn kiểu xem…';
-      return { type, name, on, filter, filterCls: kind ? 'wh-filter' + (on ? '' : ' off') : '' };
+      return { type, name, on, filter, filterCls: kind ? 'text-[12px] border border-line-strong rounded-lg py-1 px-2 whitespace-nowrap overflow-hidden text-ellipsis ' + (on ? 'text-[#4b5563] bg-white' : 'text-[#b0b6c0] bg-[#f7f8fa]') : '' };
     }),
     toggleNames: () => set({ names: { ...names, [h.id]: !useNames } }),
     toggleActive: () => set({ actives: { ...actives, [h.id]: !active } }),
@@ -144,8 +155,8 @@ export default function Webhooks() {
               Tạo webhook
             </button>
           </header>
-          <div className="wh-bar" role="toolbar" aria-label="Thanh công cụ bảng">
-            <span className="wh-tb font-semibold text-strong">
+          <div className="flex gap-1 items-center p-1.5 border border-line rounded-[14px] bg-white flex-wrap" role="toolbar" aria-label="Thanh công cụ bảng">
+            <span className={TB + " font-semibold text-strong"}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 5h16v14H4zM4 10h16M10 10v9" />
               </svg>
@@ -154,16 +165,16 @@ export default function Webhooks() {
             {" "}
             <span className="w-px h-5 bg-line my-0 mx-1" />
             {" "}
-            <span className="wh-tb">Lọc</span>
-            <span className="wh-tb">Sắp xếp</span>
-            <span className="wh-tb">Gom nhóm</span>
-            <span className="wh-tb">Ẩn trường</span>
+            <span className={TB + " text-[#4b5563]"}>Lọc</span>
+            <span className={TB + " text-[#4b5563]"}>Sắp xếp</span>
+            <span className={TB + " text-[#4b5563]"}>Gom nhóm</span>
+            <span className={TB + " text-[#4b5563]"}>Ẩn trường</span>
             {" "}
             <span className="grow" />
             {" "}
-            <span className="wh-tb">Chia sẻ kiểu xem</span>
+            <span className={TB + " text-[#4b5563]"}>Chia sẻ kiểu xem</span>
             {" "}
-            <span className="wh-tb on">
+            <span className={TB + " bg-[#f2f5fc] text-primary font-semibold"}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
               </svg>
@@ -224,11 +235,11 @@ export default function Webhooks() {
                       </div>
                       <div className="af m-0">
                         <span className="af-label">Phương thức</span>
-                        <div className="wh-box"><b>{cur.method}</b><span className="grow" /><small>▾</small></div>
+                        <div className={BOX}><b>{cur.method}</b><span className="grow" /><small className="text-muted">▾</small></div>
                       </div>
                       <div className="af m-0">
                         <span className="af-label">Máy chủ đã khai</span>
-                        <div className="wh-box"><b className="mono text-[13px] font-mono">{cur.host}</b><span className="grow" /><small>▾</small></div>
+                        <div className={BOX}><b className="mono text-[13px] font-mono">{cur.host}</b><span className="grow" /><small className="text-muted">▾</small></div>
                       </div>
                       <div className="af m-0 col-span-full">
                         <span className="af-label">Đường dẫn</span>
@@ -242,22 +253,22 @@ export default function Webhooks() {
                         </label>
                       </div>
                     </div>
-                    <div className="wh-sec">
-                      <h4>Sự kiện nào gửi webhook?</h4>
+                    <div className={SEC}>
+                      <h4 className="m-0">Sự kiện nào gửi webhook?</h4>
                       <button className={modeAll.cls} type="button" onClick={modeAll.pick} role="radio" aria-checked={modeAll.on}>
-                        <span className="wh-dot" />
+                        <span className={modeAll.dotCls} />
                         Gửi mọi sự kiện
                       </button>
                       {" "}
                       <button className={modeCustom.cls} type="button" onClick={modeCustom.pick} role="radio" aria-checked={modeCustom.on}>
-                        <span className="wh-dot" />
+                        <span className={modeCustom.dotCls} />
                         Tự chọn từng sự kiện
                       </button>
                       {modeCustom.on ? (
                         <>
                           <div className="border border-line rounded-xl py-1 px-2.5">
                             {(events || []).map((e, i_e) => (
-                              <div key={i_e} className="wh-ev">
+                              <div key={i_e} className="grid grid-cols-[20px_minmax(0,1fr)_230px] gap-2 items-center py-1.5 px-1 border-b border-b-[#f0f1f4] text-[13px] last:border-b-0">
                                 <input type="checkbox" readOnly checked={e.on} aria-label={e.name} />
                                 <span>{e.name} <small className="muted mono font-mono">{e.type}</small></span>
                                 <span className={e.filterCls}>{e.filter}</span>
@@ -268,8 +279,8 @@ export default function Webhooks() {
                         </>
                       ) : null}
                     </div>
-                    <div className="wh-sec">
-                      <h4>Tiêu đề bổ sung</h4>
+                    <div className={SEC}>
+                      <h4 className="m-0">Tiêu đề bổ sung</h4>
                       {(cur.headers || []).map((h, i_h) => (
                         <div key={i_h} className="grid grid-cols-[200px_minmax(0,1fr)_32px] gap-2 items-center mb-1.5">
                           <input className="input mono text-[12.5px] font-mono" defaultValue={h.k} aria-label="Tên tiêu đề" readOnly />
@@ -288,8 +299,8 @@ export default function Webhooks() {
                       </div>
                       <p className="small muted m-0">Giá trị tiêu đề lưu mã hóa và không đi theo khi xuất gói. Muốn dùng mã bí mật thì chọn từ kho bí mật.</p>
                     </div>
-                    <div className="wh-sec">
-                      <h4>Ký và gửi lại</h4>
+                    <div className={SEC}>
+                      <h4 className="m-0">Ký và gửi lại</h4>
                       <dl className="kv plain m-0">
                         <div>
                           <dt>Khóa ký</dt>
@@ -331,7 +342,7 @@ export default function Webhooks() {
                     <div className="row-between"><small>{cur.callSummary}</small><small className="muted">Giữ nhật ký 30 ngày</small></div>
                     {(calls || []).map((c, i_c) => (
                       <div key={i_c} className="border border-line rounded-xl bg-white overflow-hidden">
-                        <button className="wh-call-head" type="button" onClick={c.toggle} aria-expanded={c.open}>
+                        <button className={`grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 items-center w-full py-2.5 px-3 border-0 bg-white hover:bg-[#fafbfc] ${FONT_INHERIT} text-inherit text-left cursor-pointer`} type="button" onClick={c.toggle} aria-expanded={c.open}>
                           <span className="flex flex-col gap-0.5 min-w-0">
                             <span className="font-mono text-[12.5px] text-strong font-semibold">{c.type}</span>
                             <small className="muted mono overflow-hidden text-ellipsis whitespace-nowrap font-mono">{c.url}</small>

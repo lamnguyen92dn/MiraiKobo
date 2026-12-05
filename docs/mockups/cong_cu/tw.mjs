@@ -40,7 +40,7 @@ export function space(v, { auto = false, neg = true } = {}) {
   const m = t.match(/^(-?)(\d+(?:\.\d+)?)px$/);
   if (m) {
     const px = parseFloat(m[2]);
-    if (px * 4 !== Math.round(px * 4) || (m[1] && !neg)) return null;
+    if (!Number.isInteger(px) || (m[1] && !neg)) return null; // Tailwind 4 chỉ sinh bội của 0.25 bậc (= 1px)
     const n = px / 4;
     const s = px === 1 ? "px" : String(+n.toFixed(4));
     return (m[1] ? "-" : "") + s;
@@ -59,7 +59,8 @@ function size(p, v) {
 function boxSides(p, v, opts) {
   const parts = v.trim().split(/\s+/);
   const [t, r = t, b = t, l = r] = parts;
-  const conv = (x) => space(x, opts);
+  // Số lẻ px (9.5px) không có trên thang Tailwind: dùng giá trị tùy ý cho từng cạnh
+  const conv = (x) => space(x, opts) ?? (/^-?\d+(\.\d+)?px$/.test(x) && !(x.startsWith("-") && opts && opts.neg === false) ? `[${x}]` : null);
   const T = conv(t), R = conv(r), B = conv(b), L = conv(l);
   if ([T, R, B, L].some((x) => x == null)) return null;
   if (T === R && R === B && B === L) return pre(p, T);

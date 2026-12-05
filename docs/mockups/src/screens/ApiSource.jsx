@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./ApiSource.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -77,6 +76,16 @@ const USES = [
   { kind: 'Trợ lý', d: I.chat, name: 'Công cụ lich_cong_tac.tim', how: 'Chỉ đọc · chỉ trả bản ghi người hỏi được xem', binds: B([['from', 'Theo câu hỏi'], ['to', 'Theo câu hỏi'], ['room', 'Theo câu hỏi']]), link: 'Xem trong danh mục công cụ', href: '#' }
 ];
 
+// Lớp Tailwind dùng chung của màn.
+const SEC = "border-t border-t-line pt-3.5 flex flex-col gap-2.5 first:border-t-0 first:pt-0";
+const DD_I = "flex gap-2 items-center py-1.75 px-2 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] text-left cursor-pointer w-full";
+const ddiCls = (on) => DD_I + (on ? " bg-[#f2f5fc] text-primary font-semibold" : " bg-transparent hover:bg-bg text-inherit [font-weight:inherit]");
+const JT = "[font:12px/1.7_ui-monospace,SFMono-Regular,Menlo,monospace] whitespace-pre flex gap-2 items-center rounded-md pr-1.5";
+const pickCls = (on) => "ml-auto [font-weight:inherit] [font-style:inherit] font-['Be_Vietnam_Pro',ui-sans-serif,system-ui,sans-serif] text-[11px] border rounded-full py-0 px-2 cursor-pointer leading-[18px] "
+  + (on ? "bg-primary border-primary text-white" : "border-[#c9d3ea] bg-white text-primary");
+const SCH = "grid grid-cols-[36px_minmax(0,1.2fr)_minmax(0,.8fr)_minmax(0,1.4fr)] gap-2 items-center py-1.75 px-1.5 border-b border-b-[#f0f1f4]";
+const PRM = "grid grid-cols-[92px_104px_minmax(0,1fr)_28px] gap-1.5 items-center";
+
 function useApiSource() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -94,7 +103,7 @@ function useApiSource() {
   const skip = s.skip || {};
   const cur = ALL_INTEG.find((x) => x.id === integ);
   const isList = rec === 'list';
-  const L = (t, pad, extra) => ({ t, pad, cls: 'jt' + (extra && extra.sel ? ' sel' : ''), hasPick: !!(extra && extra.pick), pickLabel: extra && extra.pickLabel, pickCls: 'pk' + (extra && extra.on ? ' on' : ''), pick: extra && extra.pick });
+  const L = (t, pad, extra) => ({ t, pad, cls: JT + (extra && extra.sel ? ' sel bg-[#eef3fc]' : ''), hasPick: !!(extra && extra.pick), pickLabel: extra && extra.pickLabel, pickCls: pickCls(extra && extra.on), pick: extra && extra.pick });
   const inList = isList;
   const lines = [
     L('{', 0, { sel: !isList, pick: () => setState({ rec: 'one' }), pickLabel: !isList ? 'Đang chọn: một bản ghi' : 'Chọn cả phản hồi', on: !isList }),
@@ -138,7 +147,7 @@ function useApiSource() {
     askSave: () => setState({ saveAsk: true, saved: false }),
     cancelSave: () => setState({ saveAsk: false }),
     doSave: () => setState({ saveAsk: false, saved: true }),
-    integGroups: INTEG.map((g) => ({ label: g.label, items: g.items.map((x) => ({ ...x, cls: 'dd-i' + (x.id === integ && !integNew ? ' on' : ''), pick: () => setState({ integ: x.id, integOpen: false, integNew: false }) })) })),
+    integGroups: INTEG.map((g) => ({ label: g.label, items: g.items.map((x) => ({ ...x, cls: ddiCls(x.id === integ && !integNew), pick: () => setState({ integ: x.id, integOpen: false, integNew: false }) })) })),
     newInteg: () => setState({ integNew: true, integOpen: false }),
     cancelNew: () => setState({ integNew: false }),
     integNewOpen: integNew, integSummary: !integNew, integHint: cur.hint,
@@ -201,7 +210,7 @@ export default function ApiSource() {
               <span className="flex-1">
                 <b>Lưu thay đổi?</b>
                 {" Có hiệu lực ngay ở 4 nơi: trang “Lịch họp phòng PTPM”, luồng “Nhắc họp sáng thứ Hai”, tiện ích “Lịch tuần này”, công cụ trợ lý "}
-                <span className="mono">lich_cong_tac.tim</span>
+                <span className="mono font-mono">lich_cong_tac.tim</span>
                 .
               </span>
               <button className="btn sm" type="button" onClick={cancelSave}>Hủy</button>
@@ -218,7 +227,7 @@ export default function ApiSource() {
           ) : null}
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 items-start">
             <section className="card flex flex-col gap-3.5" aria-label="Cấu hình nguồn dữ liệu">
-              <div className="sec">
+              <div className={SEC}>
                 <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2.5">
                   <div className="af m-0">
                     <span className="af-label">Tên</span>
@@ -248,21 +257,21 @@ export default function ApiSource() {
                       </button>
                     </div>
                     {integOpen ? (
-                      <div className="dd" role="listbox" aria-label="Kết nối">
+                      <div className="absolute left-0 right-0 top-11 z-5 border border-line-strong rounded-xl bg-white shadow-[0_12px_32px_rgb(16_24_40_/_.14)] p-2 flex flex-col gap-0.5" role="listbox" aria-label="Kết nối">
                         {(integGroups || []).map((gr, i_gr) => (
                           <Fragment key={i_gr}>
                             <div className="nav-label pt-1 pb-0.5 px-2">{gr.label}</div>
                             {(gr.items || []).map((x, i_x) => (
                               <button key={i_x} className={x.cls} type="button" onClick={x.pick}>
                                 <span className="flex-1">{x.name}</span>
-                                <small className="mono muted">{x.host}</small>
+                                <small className="mono font-mono muted">{x.host}</small>
                               </button>
                             ))}
                             {" "}
                           </Fragment>
                         ))}
                         {" "}
-                        <button className="dd-i text-primary font-medium" type="button" onClick={newInteg}>+ Thêm kết nối mới</button>
+                        <button className={DD_I + " bg-transparent hover:bg-bg text-primary font-medium"} type="button" onClick={newInteg}>+ Thêm kết nối mới</button>
                       </div>
                     ) : null}
                   </div>
@@ -285,7 +294,7 @@ export default function ApiSource() {
                         <span className="af-label">Máy chủ đã khai</span>
                         <div className="sel">
                           <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label="Máy chủ đã khai">
-                            <span className="sel-val"><span className="mono">thiet_bi_api</span> · Danh mục thiết bị</span>
+                            <span className="sel-val"><span className="mono font-mono">thiet_bi_api</span> · Danh mục thiết bị</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
                             </svg>
@@ -306,7 +315,7 @@ export default function ApiSource() {
                         <span className="af-label">Bí mật</span>
                         <div className="sel">
                           <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label="Bí mật">
-                            <span className="sel-val mono">TBI_TOKEN · đặt lúc 02/12 bởi Trần Minh Quân</span>
+                            <span className="sel-val mono font-mono">TBI_TOKEN · đặt lúc 02/12 bởi Trần Minh Quân</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
                             </svg>
@@ -327,7 +336,7 @@ export default function ApiSource() {
                   </div>
                 ) : null}
               </div>
-              <div className="sec">
+              <div className={SEC}>
                 <div className="text-[13px] font-semibold text-strong flex gap-2 items-center">Yêu cầu</div>
                 <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-2 items-center">
                   <div className="sel">
@@ -338,15 +347,15 @@ export default function ApiSource() {
                       </svg>
                     </button>
                   </div>
-                  <div className="mono border border-line-strong rounded-[10px] py-1.25 px-2.5 text-[13px] leading-[1.9] bg-white min-h-9.5 flex flex-wrap gap-1 items-center"><span className="inline-flex items-center py-px px-2 rounded-full bg-[#e8edf8] text-primary text-[12px] font-medium whitespace-nowrap">{integCode}</span>/api/v1/events</div>
+                  <div className="mono font-mono border border-line-strong rounded-[10px] py-1.25 px-2.5 text-[13px] leading-[1.9] bg-white min-h-9.5 flex flex-wrap gap-1 items-center"><span className="inline-flex items-center py-px px-2 rounded-full bg-[#e8edf8] text-primary text-[12px] font-medium whitespace-nowrap">{integCode}</span>/api/v1/events</div>
                 </div>
                 <div>
                   <span className="af-label">Tham số <small className="muted">gửi kèm địa chỉ dạng ?from=…&to=…&room=…</small></span>
                   <div className="flex flex-col gap-1.5 mt-1.5">
-                    <div className="prm head"><span>Tên</span><span>Kiểu</span><span>Giá trị chạy thử</span><span /></div>
+                    <div className={PRM + " text-[11.5px] text-muted font-semibold"}><span>Tên</span><span>Kiểu</span><span>Giá trị chạy thử</span><span /></div>
                     {(params || []).map((p, i_p) => (
-                      <div key={i_p} className="prm">
-                        <input className="input mono" defaultValue={p.k} aria-label="Tên tham số" readOnly />
+                      <div key={i_p} className={PRM}>
+                        <input className="input mono font-mono" defaultValue={p.k} aria-label="Tên tham số" readOnly />
                         <input className="input" defaultValue={p.type} aria-label="Kiểu tham số" readOnly />
                         <input className="input" defaultValue={p.test} placeholder={p.ph} aria-label="Giá trị chạy thử" readOnly />
                         <button className="icon-btn w-7 h-7" type="button" aria-label="Xóa tham số">
@@ -366,8 +375,8 @@ export default function ApiSource() {
                   <div>
                     <span className="af-label">Tiêu đề</span>
                     <div className="mt-1.5 grid-cols-[110px_minmax(0,1fr)] grid gap-1.5 items-center">
-                      <input className="input mono" defaultValue="Accept" aria-label="Tên tiêu đề" readOnly />
-                      <div className="mono border border-line-strong rounded-[10px] py-1.25 px-2.5 text-[13px] leading-[1.9] bg-white min-h-9.5 flex flex-wrap gap-1 items-center">application/json</div>
+                      <input className="input mono font-mono" defaultValue="Accept" aria-label="Tên tiêu đề" readOnly />
+                      <div className="mono font-mono border border-line-strong rounded-[10px] py-1.25 px-2.5 text-[13px] leading-[1.9] bg-white min-h-9.5 flex flex-wrap gap-1 items-center">application/json</div>
                     </div>
                     <small className="muted">Giá trị tiêu đề bị bỏ khi xuất gói tính năng.</small>
                   </div>
@@ -377,7 +386,7 @@ export default function ApiSource() {
                   </div>
                 </div>
               </div>
-              <div className="sec">
+              <div className={SEC}>
                 <div className="text-[13px] font-semibold text-strong flex gap-2 items-center">Bản ghi trong phản hồi</div>
                 <div className="pl-source">
                   {(recs || []).map((r, i_r) => (
@@ -390,18 +399,18 @@ export default function ApiSource() {
                   <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2.5">
                     <div className="af m-0">
                       <span className="af-label">Đường dẫn tới danh sách</span>
-                      <input className="input mono" defaultValue="data" aria-label="Đường dẫn tới danh sách" readOnly />
+                      <input className="input mono font-mono" defaultValue="data" aria-label="Đường dẫn tới danh sách" readOnly />
                       <small className="muted">Các khóa cách nhau bằng dấu chấm. Để trống nếu phản hồi là danh sách.</small>
                     </div>
                     <div className="af m-0">
                       <span className="af-label">Phân trang</span>
-                      <input className="input mono" defaultValue="paging.page · tự lấy hết các trang" aria-label="Phân trang" readOnly />
+                      <input className="input mono font-mono" defaultValue="paging.page · tự lấy hết các trang" aria-label="Phân trang" readOnly />
                       <small className="muted">Tối đa 1.000 bản ghi mỗi lần đọc.</small>
                     </div>
                   </div>
                 ) : null}
               </div>
-              <div className="sec">
+              <div className={SEC}>
                 <div className="text-[13px] font-semibold text-strong flex gap-2 items-center">Cách lấy dữ liệu</div>
                 <div className="segmented" role="radiogroup" aria-label="Cách lấy dữ liệu">
                   {(modes || []).map((m, i_m) => (
@@ -471,11 +480,11 @@ export default function ApiSource() {
                         <span className="chip chip-info">{usedCount} / {fieldCount} trường dùng</span>
                       </div>
                       <div>
-                        <div className="sch head"><span>Dùng</span><span>Đường dẫn</span><span>Kiểu</span><span>Dùng làm</span></div>
+                        <div className={SCH + " text-[11.5px] text-muted font-semibold"}><span>Dùng</span><span>Đường dẫn</span><span>Kiểu</span><span>Dùng làm</span></div>
                         {(schema || []).map((f, i_f) => (
-                          <div key={i_f} className="sch">
+                          <div key={i_f} className={SCH + " text-[13px]"}>
                             <input className="cb" type="checkbox" checked={f.on} disabled={f.key} onChange={f.toggle} aria-label={f.aria} />
-                            <span className="mono text-[12.5px]">{f.p}</span>
+                            <span className="mono font-mono text-[12.5px]">{f.p}</span>
                             <span>{f.t}</span>
                             <span><span className={f.roleCls}>{f.role}</span><small className="block muted">{f.note}</small></span>
                           </div>
@@ -485,10 +494,10 @@ export default function ApiSource() {
                   ) : null}
                   {tabHead ? (
                     <dl className="kv plain m-0">
-                      <div><dt className="mono">content-type</dt><dd className="mono">application/json; charset=utf-8</dd></div>
-                      <div><dt className="mono">x-total-count</dt><dd className="mono">12</dd></div>
-                      <div><dt className="mono">cache-control</dt><dd className="mono">max-age=60</dd></div>
-                      <div><dt className="mono">x-request-id</dt><dd className="mono">7f3c1e9a-2b04-4d6e</dd></div>
+                      <div><dt className="mono font-mono">content-type</dt><dd className="mono font-mono">application/json; charset=utf-8</dd></div>
+                      <div><dt className="mono font-mono">x-total-count</dt><dd className="mono font-mono">12</dd></div>
+                      <div><dt className="mono font-mono">cache-control</dt><dd className="mono font-mono">max-age=60</dd></div>
+                      <div><dt className="mono font-mono">x-request-id</dt><dd className="mono font-mono">7f3c1e9a-2b04-4d6e</dd></div>
                     </dl>
                   ) : null}
                 </>
@@ -597,7 +606,7 @@ export default function ApiSource() {
                       <div><dt>Thời gian</dt><dd>Thứ Hai 07/12/2026 · 08:00–09:00</dd></div>
                       <div><dt>Địa điểm</dt><dd>Phòng họp 3A</dd></div>
                       <div><dt>Người tham dự</dt><dd>Lê Thị Hoa, Vũ Hoàng Nam, Hoàng Văn Em</dd></div>
-                      <div><dt>Nguồn</dt><dd className="mono">EV-2026-1207-01</dd></div>
+                      <div><dt>Nguồn</dt><dd className="mono font-mono">EV-2026-1207-01</dd></div>
                     </dl>
                   </div>
                 </div>
@@ -627,7 +636,7 @@ export default function ApiSource() {
                   <small className="muted">{u.how}</small>
                   <div className="flex flex-col gap-0.5 pt-1.5 pb-0.5 px-0 border-t border-t-[#f0f1f4]">
                     {(u.binds || []).map((b, i_b) => (
-                      <div key={i_b} className="bind"><span className="mono">{b.k}</span><span>{b.v}</span></div>
+                      <div key={i_b} className="grid grid-cols-[44px_minmax(0,1fr)] gap-1.5 items-baseline text-[12px] leading-[1.5]"><span className="mono font-mono text-primary">{b.k}</span><span>{b.v}</span></div>
                     ))}
                   </div>
                   <a className="text-[13px] font-medium" href={u.href}>{u.link}</a>

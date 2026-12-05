@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./Main.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -70,7 +69,7 @@ const COLS = {
   ngay_le: [K('ngay', 'date', 'Ngày', 'Khóa chính, bắt buộc', { key: 1 }), K('ten', 'varchar(80)', 'Văn bản'), K('nghi_bu', 'boolean', 'Đúng/sai'), K('ghi_chu', 'text', 'Văn bản dài')]
 };
 const MODES = [['live', 'Đọc trực tiếp', 'Mỗi lần xem truy vấn xuống nguồn. Hợp bảng nhỏ, cần số liệu tức thời.'], ['sync', 'Đồng bộ', 'Chép vào bảng của hệ thống theo lịch (mặc định 15 phút). Hợp bảng lớn như chấm công.'], ['once', 'Nhập một lần', 'Chép một lần rồi thành bảng nội bộ sửa được, không nối với nguồn nữa.']];
-const H = (t, own) => ({ t: (own ? '' : '🔒 ') + t, cls: own ? 'own' : '' });
+const H = (t, own) => ({ t: (own ? '' : '🔒 ') + t, cls: own ? 'text-primary' : '' });
 const C = (arr) => arr.map((t) => (typeof t === 'object' ? t : { t, cls: '' }));
 const TBL = {
   nhan_vien: { name: 'Nhân sự', src: 'nhan_vien', mode: 'sync', meta: 'Đồng bộ mỗi 15 phút · lần cuối 04/12 08:30 · 1.240 dòng', cols: '78px 1.1fr 96px 1fr 134px 1.1fr 92px', head: [H('ma_nv'), H('ho_ten'), H('don_vi_id'), H('chuc_danh'), H('ngay_vao_lam'), H('Đơn vị', 1), H('Số năm làm', 1)],
@@ -98,6 +97,25 @@ const DIFFS = [
   { id: 'add', kind: 'Cột mới', chip: 'chip chip-info', col: 'email_cong_viec', before: '—', after: 'varchar(120)', field: '+ Trường Văn bản', note: 'Bỏ chọn thì không đồng bộ cột này', lock: false, title: '' }
 ];
 const SIDE_BASE = ['nhan_vien', 'don_vi', 'v_tong_hop_phep'];
+
+// Lớp Tailwind dùng chung của màn.
+const FONT_INHERIT = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
+const tblItemCls = (on) => `flex gap-2 items-center w-full py-2 px-2.5 border-0 rounded-[10px] ${FONT_INHERIT} text-inherit text-left cursor-pointer ` + (on ? 'bg-line' : 'bg-transparent hover:bg-bg');
+const ciCls = (on, dis) => 'flex gap-2 items-center py-2.25 px-2.5 border rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] text-left '
+  + (on ? 'border-primary bg-[#f2f5fc] font-semibold' : 'border-line-strong bg-white hover:bg-bg [font-weight:inherit]')
+  + (dis ? ' text-[#9aa1ad] cursor-default' : (on ? ' text-primary cursor-pointer' : ' text-fg cursor-pointer'));
+const pkCls = (on, dis) => `flex gap-2 items-center w-full py-2 px-2.5 border-0 rounded-[10px] ${FONT_INHERIT} text-inherit text-left `
+  + (on ? 'bg-[#f2f5fc] shadow-[inset_0_0_0_1.5px_#1746a2]' : 'bg-transparent hover:bg-bg')
+  + (dis ? ' opacity-60 cursor-default' : ' cursor-pointer');
+const radioCls = (on) => 'size-4 rounded-full flex-none bg-white ' + (on ? 'border-5 border-primary' : 'border-[1.5px] border-[#c9d0dc]');
+const cfgNavCls = (on) => 'flex gap-2 items-center py-2 px-2.5 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-left cursor-pointer '
+  + (on ? 'bg-white text-primary font-semibold shadow-[0_1px_2px_rgb(16_24_40_/_.06)]' : 'bg-transparent text-fg [font-weight:inherit]');
+const PROP = 'grid grid-cols-[40px_minmax(0,1.2fr)_minmax(0,.9fr)_18px_minmax(0,1fr)_minmax(0,1.3fr)] gap-2 items-center py-1.5 px-2 rounded-lg';
+const PROP_HEAD = PROP + ' pt-0 text-[11.5px] text-muted font-semibold';
+const PROP_ROW = PROP + ' text-[13px] hover:bg-bg';
+const DGR = 'grid border-b border-b-line';
+const DGR_CELL = 'py-2 px-2.5 border-r border-r-[#f0f1f4] whitespace-nowrap overflow-hidden text-ellipsis min-w-0 last:border-r-0';
+const DFR = 'grid grid-cols-[28px_96px_minmax(0,1fr)_minmax(0,.7fr)_minmax(0,.8fr)_minmax(0,1.5fr)] gap-2 items-center py-2.25 px-2 border-b border-b-[#f0f1f4]';
 
 function useMain() {
   const [state, setState] = useMergeState(() => ({}));
@@ -142,18 +160,18 @@ function useMain() {
     openConn: () => setState({ screen: 'create', step: 'conn', src: 'pg' }),
     closeModal: () => setState({ screen: 'synced', tbl: created ? tblId : 'nhan_vien' }),
     tblCount: sideIds.length,
-    sideTables: sideIds.map((id) => ({ name: TBL[id].name, sub: TBL[id].mode === 'live' ? 'Đọc trực tiếp' : TBL[id].meta.split(' · ')[1], ic: TBL[id].mode === 'live' ? I.eye : I.sync, isNew: id === 'cham_cong', hasDiff: id === 'nhan_vien' && !diffApplied, cls: 'tbl-item' + (screen !== 'create' && id === tblId ? ' on' : ''), pick: () => setState({ screen: 'synced', tbl: id, diffJust: false }) })),
+    sideTables: sideIds.map((id) => ({ name: TBL[id].name, sub: TBL[id].mode === 'live' ? 'Đọc trực tiếp' : TBL[id].meta.split(' · ')[1], ic: TBL[id].mode === 'live' ? I.eye : I.sync, isNew: id === 'cham_cong', hasDiff: id === 'nhan_vien' && !diffApplied, cls: tblItemCls(screen !== 'create' && id === tblId), pick: () => setState({ screen: 'synced', tbl: id, diffJust: false }) })),
     isCreate: screen === 'create', isSynced: screen === 'synced', isConfig: screen === 'config', isDiff: screen === 'diff',
-    choices: CHOICES.map(([id, label, ic, why]) => ({ label, d: I[ic], why, cls: 'ci' + (id === src ? ' on' : '') + (id === 'plug' ? ' dis' : ''), pick: () => setState({ src: id }) })),
+    choices: CHOICES.map(([id, label, ic, why]) => ({ label, d: I[ic], why, cls: ciCls(id === src, id === 'plug'), pick: () => setState({ src: id }) })),
     srcPg: src === 'pg', srcOther: src !== 'pg', srcApi: src === 'api', srcIcal: src === 'ical', srcNote: SRC_NOTE[src] || '',
     steps: [['conn', 'Kết nối', 'Máy chủ, bí mật'], ['pick', 'Chọn bảng và trường', 'Cột nào, kiểu gì'], ['run', 'Đồng bộ', 'Tạo bộ dữ liệu']].map(([id, label, sub], i) => ({ label, sub, cls: id === step ? 'current' : ((id === 'conn' && step === 'pick') ? 'done' : ''), pick: () => id !== 'run' && setState({ step: id }) })),
     stepConn: step === 'conn', stepPick: step === 'pick',
     goPick: () => setState({ step: 'pick' }), goConn: () => setState({ step: 'conn' }),
     host, hostOpen, toggleHost: () => setState({ hostOpen: !hostOpen }),
     hosts: HOSTS.map((h) => ({ ...h, on: h.code === host.code, cls: 'sel-opt' + (h.code === host.code ? ' on' : ''), pick: () => setState({ host: h.code, hostOpen: false }) })),
-    connFields: [['Cơ sở dữ liệu', host.db], ['Lược đồ', 'public']].map(([k, v]) => ({ k, v, cls: 'input mono' })),
-    cfgConn: [['Máy chủ đã khai', 'hrm_csdl · CSDL nhân sự', 'input'], ['Cơ sở dữ liệu', 'hrm', 'input mono'], ['Lược đồ', 'public', 'input mono'], ['Bảng nguồn', t.src, 'input mono']].map(([k, v, cls]) => ({ k, v, cls })),
-    srcTables: SRC.map((x) => ({ ...x, hasTag: !!x.tag, cls: 'pk' + (x.id === pick ? ' on' : '') + (x.locked ? ' dis' : ''), radioCls: 'radio' + (x.id === pick ? ' on' : ''), pick: () => setState({ pick: x.id }) })),
+    connFields: [['Cơ sở dữ liệu', host.db], ['Lược đồ', 'public']].map(([k, v]) => ({ k, v, cls: 'input mono font-mono' })),
+    cfgConn: [['Máy chủ đã khai', 'hrm_csdl · CSDL nhân sự', 'input'], ['Cơ sở dữ liệu', 'hrm', 'input mono font-mono'], ['Lược đồ', 'public', 'input mono font-mono'], ['Bảng nguồn', t.src, 'input mono font-mono']].map(([k, v, cls]) => ({ k, v, cls })),
+    srcTables: SRC.map((x) => ({ ...x, hasTag: !!x.tag, cls: pkCls(x.id === pick, x.locked), radioCls: radioCls(x.id === pick), pick: () => setState({ pick: x.id }) })),
     pickHasCols: cols.length > 0,
     pickMsg: cols.length === 0,
     pickMsgTitle: srcRow && srcRow.locked ? 'Bảng nhạy cảm' : (already ? 'Bảng này đã được đồng bộ' : 'Chưa tải cột'),
@@ -180,7 +198,7 @@ function useMain() {
     syncNow: () => setState({ syncing: true, just: false }),
     openConfig: () => setState({ screen: 'config', syncing: false }),
     closeConfig: () => setState({ screen: 'synced' }),
-    cfgPages: [['fields', 'Trường đồng bộ'], ['settings', 'Cài đặt đồng bộ'], ['history', 'Lịch sử đồng bộ'], ['interval', 'Đồng bộ định kỳ']].map(([id, label]) => ({ label, cls: id === cfg ? 'on' : '', pick: () => setState({ cfg: id }) })),
+    cfgPages: [['fields', 'Trường đồng bộ'], ['settings', 'Cài đặt đồng bộ'], ['history', 'Lịch sử đồng bộ'], ['interval', 'Đồng bộ định kỳ']].map(([id, label]) => ({ label, cls: cfgNavCls(id === cfg), pick: () => setState({ cfg: id }) })),
     cfgTitle: { fields: 'Trường đồng bộ', settings: 'Cài đặt đồng bộ', history: 'Lịch sử đồng bộ', interval: 'Đồng bộ định kỳ' }[cfg],
     cfgFields: cfg === 'fields', cfgSettings: cfg === 'settings', cfgHistory: cfg === 'history', cfgInterval: cfg === 'interval',
     cfgCols: cfgColsSrc.map((p) => ({ ...p, on: p.key ? true : !p.off, key: !!p.key, aria: 'Đồng bộ cột ' + p.c, noteCls: 'small' + (p.warn ? ' warn-text' : ' muted') })),
@@ -224,8 +242,8 @@ export default function Main() {
                 <div className="row-between"><b className="text-[14px] text-strong">Kết nối</b><span className="chip chip-ok">Đã kết nối · 38 ms</span></div>
                 <dl className="kv plain mt-2.5 mb-0 mx-0">
                   <div><dt>Loại</dt><dd>PostgreSQL 16</dd></div>
-                  <div><dt>Máy chủ</dt><dd className="mono">hrm_csdl</dd></div>
-                  <div><dt>Cơ sở dữ liệu</dt><dd className="mono">hrm · public</dd></div>
+                  <div><dt>Máy chủ</dt><dd className="mono font-mono">hrm_csdl</dd></div>
+                  <div><dt>Cơ sở dữ liệu</dt><dd className="mono font-mono">hrm · public</dd></div>
                   <div><dt>Bí mật</dt><dd>Đã mã hóa</dd></div>
                 </dl>
               </section>
@@ -238,7 +256,7 @@ export default function Main() {
                       <svg className="text-primary flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={t.ic} />
                       </svg>
-                      <span className="flex-1 min-w-0"><b>{t.name}</b><small>{t.sub}</small></span>
+                      <span className="flex-1 min-w-0"><b className="font-medium text-[13.5px] text-strong block">{t.name}</b><small className="block text-[11.5px] text-muted">{t.sub}</small></span>
                       {t.isNew ? (
                         <span className="chip chip-info text-[11px]">Mới</span>
                       ) : null}
@@ -270,7 +288,7 @@ export default function Main() {
                       <div className="mt-1.5 grid grid-cols-4 gap-2">
                         {(choices || []).map((c, i_c) => (
                           <button key={i_c} className={c.cls} type="button" onClick={c.pick} title={c.why}>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <svg className="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={c.d} />
                             </svg>
                             <span>{c.label}</span>
@@ -296,7 +314,7 @@ export default function Main() {
                                 <span className="af-label">Máy chủ đã khai</span>
                                 <div className="sel">
                                   <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label="Máy chủ đã khai">
-                                    <span className="sel-val"><span className="mono">lich_cong_tac</span> · Lịch công tác</span>
+                                    <span className="sel-val"><span className="mono font-mono">lich_cong_tac</span> · Lịch công tác</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                       <path d="M6 9l6 6 6-6" />
                                     </svg>
@@ -305,7 +323,7 @@ export default function Main() {
                               </div>
                               <div className="af m-0">
                                 <span className="af-label">Đường dẫn tệp lịch</span>
-                                <input className="input mono" defaultValue="/ical/cong-tac-cong-ty.ics" aria-label="Đường dẫn tệp lịch" readOnly />
+                                <input className="input mono font-mono" defaultValue="/ical/cong-tac-cong-ty.ics" aria-label="Đường dẫn tệp lịch" readOnly />
                                 <small className="muted">Tính từ địa chỉ của máy chủ đã chọn.</small>
                               </div>
                             </div>
@@ -342,7 +360,7 @@ export default function Main() {
                               <span className="af-label">Kết nối</span>
                               <div className="sel">
                                 <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label="Chọn kết nối">
-                                  <span className="sel-val">CSDL nhân sự · <span className="mono">hrm_csdl</span> (dùng chung)</span>
+                                  <span className="sel-val">CSDL nhân sự · <span className="mono font-mono">hrm_csdl</span> (dùng chung)</span>
                                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                     <path d="M6 9l6 6 6-6" />
                                   </svg>
@@ -355,7 +373,7 @@ export default function Main() {
                                 <span className="af-label">Máy chủ đã khai</span>
                                 <div className="sel">
                                   <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-expanded={hostOpen} onClick={toggleHost} aria-label="Máy chủ đã khai">
-                                    <span className="sel-val"><span className="mono">{host.code}</span> · {host.name}</span>
+                                    <span className="sel-val"><span className="mono font-mono">{host.code}</span> · {host.name}</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                       <path d="M6 9l6 6 6-6" />
                                     </svg>
@@ -366,7 +384,7 @@ export default function Main() {
                                       <ul className="sel-list">
                                         {(hosts || []).map((h, i_h) => (
                                           <li key={i_h} className={h.cls} role="option" aria-selected={h.on} onClick={h.pick}>
-                                            <span><span className="mono">{h.code}</span> · {h.name}</span>
+                                            <span><span className="mono font-mono">{h.code}</span> · {h.name}</span>
                                             {h.on ? (
                                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                                 <path d="M5 12l5 5 9-11" />
@@ -389,7 +407,7 @@ export default function Main() {
                                 <span className="af-label">Bí mật đăng nhập</span>
                                 <div className="sel">
                                   <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label="Bí mật đăng nhập">
-                                    <span className="sel-val mono">{host.secret}</span>
+                                    <span className="sel-val mono font-mono">{host.secret}</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                       <path d="M6 9l6 6 6-6" />
                                     </svg>
@@ -444,7 +462,7 @@ export default function Main() {
                                   {(srcTables || []).map((t, i_t) => (
                                     <button key={i_t} className={t.cls} type="button" onClick={t.pick}>
                                       <span className={t.radioCls} />
-                                      <span className="flex-1 min-w-0"><b className="mono">{t.id}</b><small>{t.meta}</small></span>
+                                      <span className="flex-1 min-w-0"><b className="mono font-mono text-[13px] font-medium block">{t.id}</b><small className="text-[11.5px] text-muted block">{t.meta}</small></span>
                                       {t.hasTag ? (
                                         <span className={`${t.tagCls} text-[11px]`}>{t.tag}</span>
                                       ) : null}
@@ -460,7 +478,7 @@ export default function Main() {
                                       <small className="muted">{onCount} / {colCount} cột</small>
                                     </div>
                                     <div className="mt-1.5">
-                                      <div className="prop head">
+                                      <div className={PROP_HEAD}>
                                         <span>Dùng</span>
                                         <span>Cột nguồn</span>
                                         <span>Kiểu nguồn</span>
@@ -469,10 +487,10 @@ export default function Main() {
                                         <span>Lưu ý</span>
                                       </div>
                                       {(cols || []).map((p, i_p) => (
-                                        <div key={i_p} className="prop">
+                                        <div key={i_p} className={PROP_ROW}>
                                           <input className="switch" type="checkbox" checked={p.on} disabled={p.key} onChange={p.toggle} aria-label={p.aria} />
-                                          <span className="mono font-medium">{p.c}</span>
-                                          <span className="mono muted text-[12px]">{p.t}</span>
+                                          <span className="mono font-mono font-medium">{p.c}</span>
+                                          <span className="mono font-mono muted text-[12px]">{p.t}</span>
                                           <span className="muted">→</span>
                                           <span><span className="chip chip-plain text-[11.5px]">{p.f}</span></span>
                                           <span className={p.noteCls}>{p.note}</span>
@@ -599,15 +617,15 @@ export default function Main() {
                     <span>Cột có ổ khóa được đồng bộ từ nguồn và chỉ đọc. Bạn vẫn thêm được trường riêng; lần đồng bộ sau không ghi đè trường riêng.</span>
                   </div>
                   <div className="border border-line rounded-xl overflow-hidden bg-white">
-                    <div className="dgr hd" style={{ gridTemplateColumns: `${tbl.cols}` }}>
+                    <div className={DGR + " bg-[#f8f9fb] text-[12px] text-[#4b5563] font-semibold"} style={{ gridTemplateColumns: `${tbl.cols}` }}>
                       {(tbl.head || []).map((h, i_h) => (
-                        <div key={i_h} className={h.cls}>{h.t}</div>
+                        <div key={i_h} className={`${DGR_CELL} ${h.cls}`}>{h.t}</div>
                       ))}
                     </div>
                     {(tbl.rows || []).map((r, i_r) => (
-                      <div key={i_r} className="dgr" style={{ gridTemplateColumns: `${tbl.cols}` }}>
+                      <div key={i_r} className={DGR + " text-[13px] last:border-b-0"} style={{ gridTemplateColumns: `${tbl.cols}` }}>
                         {(r.cells || []).map((c, i_c) => (
-                          <div key={i_c} className={c.cls}>{c.t}</div>
+                          <div key={i_c} className={`${DGR_CELL} ${c.cls}`}>{c.t}</div>
                         ))}
                       </div>
                     ))}
@@ -628,7 +646,7 @@ export default function Main() {
                         <h2 className="m-0 text-[20px]">Khác biệt cấu trúc · Nhân sự</h2>
                         <p className="small muted mt-1 mb-0 mx-0">
                           {"Bảng nguồn "}
-                          <span className="mono">nhan_vien</span>
+                          <span className="mono font-mono">nhan_vien</span>
                           {" · phát hiện lúc 04/12 08:45 khi đồng bộ định kỳ"}
                         </p>
                       </div>
@@ -639,14 +657,14 @@ export default function Main() {
                       </button>
                     </div>
                     <div>
-                      <div className="dfr head"><span /><span>Thay đổi</span><span>Cột nguồn</span><span>Trước</span><span>Sau</span><span>Trường</span></div>
+                      <div className={DFR + " pt-0 text-[11.5px] text-muted font-semibold"}><span /><span>Thay đổi</span><span>Cột nguồn</span><span>Trước</span><span>Sau</span><span>Trường</span></div>
                       {(diffs || []).map((d, i_d) => (
-                        <div key={i_d} className="dfr">
+                        <div key={i_d} className={DFR + " text-[13px] last:border-b-0"}>
                           <input className="cb" type="checkbox" checked={d.on} disabled={d.lock} onChange={d.toggle} aria-label={d.aria} title={d.title} />
                           <span><span className={d.chip}>{d.kind}</span></span>
-                          <span className="mono font-medium">{d.col}</span>
-                          <span className="mono muted text-[12px]">{d.before}</span>
-                          <span className="mono text-[12px]">{d.after}</span>
+                          <span className="mono font-mono font-medium">{d.col}</span>
+                          <span className="mono font-mono muted text-[12px]">{d.before}</span>
+                          <span className="mono font-mono text-[12px]">{d.after}</span>
                           <span>{d.field}<small className="muted block">{d.note}</small></span>
                         </div>
                       ))}
@@ -663,8 +681,8 @@ export default function Main() {
               ) : null}
               {isConfig ? (
                 <div className="rounded-2xl bg-[rgb(15_23_42_/_.07)] p-5.5 flex justify-center">
-                  <div className="cfg" role="dialog" aria-label="Cấu hình đồng bộ">
-                    <div className="cfg-nav">
+                  <div className="grid grid-cols-[200px_minmax(0,1fr)] gap-0 border border-line-strong rounded-2xl bg-white shadow-[0_12px_32px_rgb(16_24_40_/_.14)] overflow-hidden w-full max-w-220" role="dialog" aria-label="Cấu hình đồng bộ">
+                    <div className="bg-[#f8f9fb] border-r border-r-line py-4 px-2.5 flex flex-col gap-0.5">
                       <b className="text-[13px] text-muted pt-0 pb-2 px-2.5">Đồng bộ dữ liệu · {tbl.name}</b>
                       {" "}
                       {(cfgPages || []).map((c, i_c) => (
@@ -683,7 +701,7 @@ export default function Main() {
                       {cfgFields ? (
                         <>
                           <p className="small muted m-0">Tắt một cột thì trường tương ứng bị xóa ở lần đồng bộ sau và chuyển vào thùng rác.</p>
-                          <div className="prop head">
+                          <div className={PROP_HEAD}>
                             <span>Dùng</span>
                             <span>Cột nguồn</span>
                             <span>Kiểu nguồn</span>
@@ -692,10 +710,10 @@ export default function Main() {
                             <span>Lưu ý</span>
                           </div>
                           {(cfgCols || []).map((p, i_p) => (
-                            <div key={i_p} className="prop">
+                            <div key={i_p} className={PROP_ROW}>
                               <input className="switch" type="checkbox" readOnly checked={p.on} disabled={p.key} aria-label={p.aria} />
-                              <span className="mono font-medium">{p.c}</span>
-                              <span className="mono muted text-[12px]">{p.t}</span>
+                              <span className="mono font-mono font-medium">{p.c}</span>
+                              <span className="mono font-mono muted text-[12px]">{p.t}</span>
                               <span className="muted">→</span>
                               <span><span className="chip chip-plain text-[11.5px]">{p.f}</span></span>
                               <span className={p.noteCls}>{p.note}</span>
@@ -726,7 +744,7 @@ export default function Main() {
                           {hasRuns ? (
                             <div>
                               {(runs || []).map((r, i_r) => (
-                                <div key={i_r} className="run">
+                                <div key={i_r} className="grid grid-cols-[120px_minmax(0,1fr)_80px_auto] gap-2.5 items-center py-2.5 px-1 border-b border-b-[#f0f1f4] text-[13px] last:border-b-0">
                                   <b className="font-medium">{r.at}</b>
                                   <span>{r.who}<small className="block muted">{r.note}</small></span>
                                   <span className="muted">{r.dur}</span>
