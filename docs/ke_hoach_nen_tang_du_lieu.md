@@ -5,6 +5,7 @@ Mục tiêu: chuyển MiraiKobo từ "ứng dụng hai thủ tục có trợ lý
 - quản trị kết nối CSDL hoặc API, chọn bảng, xem trước dữ liệu;
 - đơn vị tự tạo bảng, biểu mẫu, trang và luồng tự động;
 - tính năng được đóng gói, giao cho đơn vị dùng và tự quản lý;
+- người dùng nghiệp vụ tự dựng gói và đưa lên kho, không cần lập trình viên (G9);
 - mỗi người tự sắp xếp trang của mình.
 
 Lõi hiện có vẫn giữ nguyên: trợ lý, quy tắc, phê duyệt, nhật ký, phân quyền.
@@ -14,7 +15,7 @@ Tài liệu tham khảo:
   - hàng 1–4: nền tảng;
   - hàng 5–6: GIAOVIEC trên MiraiKobo.
   - Xem nhanh bằng ảnh trong `docs/mockups/anh/` hoặc HTML tĩnh trong `docs/mockups/xem_tinh/`. Mô tả từng màn nằm ở `docs/man_hinh/`.
-- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động).
+- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài; 0010 và 0011 đang ở dạng đề xuất).
 - Phân tích Baserow (develop, a26c5ce, 03/12/2026) và NocoDB (develop, fed0676, 04/12/2026): tóm tắt ở mục 10.
 
 ## 1. Quyết định đã chốt
@@ -172,7 +173,8 @@ MiraiKobo làm theo đúng cách này:
 - Thêm bảng `services` và danh sách `service_types` dùng chung (G2). Trang (G7), luồng (G6), Trang của tôi (G8), biểu mẫu đích "dòng" (G5) và trợ lý đều gọi dịch vụ. Không nơi nào tự viết truy vấn riêng.
 - **Mọi dịch vụ chạy qua chuỗi kiểm quyền (4.5).** Khác Baserow ở chỗ chạy với quyền của ai:
   - trang và Trang của tôi: quyền của người đang xem. Baserow dùng người được ủy quyền của kết nối, vì khách xem trang Baserow không phải người dùng Baserow;
-  - luồng tự động: quyền của người xuất bản luồng, kiểm lại mỗi lần chạy; mất quyền thì luồng dừng và báo;
+  - luồng tự động của đơn vị: quyền của người xuất bản luồng, kiểm lại mỗi lần chạy; mất quyền thì luồng dừng và báo;
+  - luồng của gói đã cài: danh tính gói, chỉ với quyền quản trị đã cấp lúc cài (G9, ADR 0011);
   - trợ lý: quyền của người hỏi.
 - Chỉ trả về những trường nơi dùng thực sự cần (học `formula_property_extractor` của Baserow).
 - Mỗi dịch vụ có mục "Dùng ở" (màn 1b). Sửa hoặc xóa dịch vụ thì báo trước những trang, luồng, tiện ích bị ảnh hưởng.
@@ -214,6 +216,14 @@ Chỉ liệt kê bảng và cột chính. Chi tiết viết khi làm từng giai
 | G7 | `user_nav_prefs` | người, mục ghim, mục ẩn, nhóm thu gọn, thứ tự riêng, bật "Gần đây" |
 | G7 | `snapshots` | ảnh chụp để khôi phục: cấu hình gói, trang, bảng, kèm dữ liệu các bảng nội bộ liên quan (không gồm dữ liệu nguồn ngoài). Tự chụp trước khi nhập dữ liệu, cập nhật hay gỡ gói; giữ 30 ngày, tối đa 20 ảnh mỗi đối tượng (quá thì xóa ảnh cũ nhất). Muốn giữ lâu hơn thì xuất gói ra tệp |
 | G8 | `home_layouts`, `unit_pinned_blocks` | bố cục Trang của tôi theo người; khối đơn vị ghim |
+| G9 | `pack_workspaces` | gói đang dựng: chủ gói (đơn vị), người dựng, người bảo trì, schema thử, dữ liệu mẫu, người được mời thử |
+| G9 | `feature_pack_versions` (thêm cột) | tầng phát hành (nháp, trong đơn vị, chia sẻ có mời, toàn công ty, chính thức), nhật ký thay đổi, bước chuyển dữ liệu, tham số khi cài |
+| G9 | `pack_permissions` | quyền gói xin theo phiên bản: bộ dữ liệu ngoài gói, máy chủ đã khai, kênh gửi, tên bí mật, công cụ trợ lý |
+| G9 | `pack_install_grants` | quyền quản trị đã cấp khi cài, người cấp, lúc cấp, thu hồi |
+| G9 | `pack_check_runs` | phiếu kiểm tự động: luật, kết quả từng mục, kịch bản chạy thử |
+| G9 | `pack_reviews` (mở rộng) | người duyệt, vai trò duyệt (kho, chủ dữ liệu, an toàn thông tin), nhận xét theo đối tượng, quyết định, hạn |
+| G9 | `pack_customizations` | lớp tùy biến của đơn vị trên gói đã cài |
+| G9 | `pack_feedback`, `pack_health_daily` | hỏi đáp, báo lỗi, đánh giá; số đơn vị, người dùng, lượt chạy, lỗi, dung lượng theo ngày |
 
 ## 6. Các giai đoạn
 Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớn), XL (rất lớn). Mỗi giai đoạn chỉ coi là xong khi đạt đủ tiêu chí nghiệm thu, có kiểm thử pytest và kiểm thử giao diện.
@@ -397,7 +407,7 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
 - **Kho tính năng và giao gói:**
   - gói tính năng (manifest, phiên bản, cài, cập nhật, gỡ). Gói chứa cả trang;
   - giao gói cho đơn vị với quyền Sử dụng / Quản lý / Ẩn. Đơn vị có quyền Quản lý thì tự sửa trang của gói;
-  - đơn vị gửi gói tự làm lên và quản trị duyệt (học "mẫu do người dùng tạo có bước duyệt" của Baserow). Khi duyệt, máy tự kiểm các luật D3 (chỉ máy chủ đã khai, không gửi hay duyệt thay người, chỉ ghi bảng nội bộ, công cụ trợ lý chỉ đọc hoặc nháp); dữ liệu cá nhân do người kiểm. Có lỗi thì không bấm Duyệt được;
+  - đơn vị gửi gói tự làm lên kho: G7 chỉ làm nhập và xuất gói bằng tệp; xưởng dựng gói, tầng phát hành, quyền gói xin, kiểm tự động và duyệt kho làm ở G9;
   - nhân bản trang và gói;
   - **giao diện kho theo kho mẫu của Baserow** (`modules/core/components/template`, MIT): thẻ Gói chính thức / Gói đơn vị chia sẻ / Chờ duyệt; danh sách có tìm kiếm và nhóm danh mục; trang chi tiết gói có cây "Bên trong có" (bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý, nguồn cần có), thẻ Giao cho đơn vị / Xem trước / Phiên bản;
   - **giao quyền theo cây đơn vị:** mỗi đơn vị chọn Kế thừa / Quản lý / Sử dụng / Ẩn; đơn vị con kế thừa từ đơn vị cha trừ khi đặt riêng. Màn vai trò của Baserow nằm trong `enterprise/`: chỉ học giao diện;
@@ -464,6 +474,88 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - nhân viên không ẩn được khối đơn vị ghim;
   - câu "thêm lịch họp tuần này của phòng tôi" tạo đúng khối.
 
+### G9. Xưởng dựng gói và kho mở cho người dùng (XL). Mockup 7a–7g (chưa dựng)
+Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi đưa lên kho, không cần lập trình viên. Đội phát triển chỉ viết **loại** mới bằng mã (ADR 0010). Gói chạy bằng quyền được cấp lúc cài, không bằng quyền người dựng (ADR 0011).
+
+- **Hai tầng dựng:**
+
+  | Ai | Làm gì | Bằng gì | Đi qua |
+  |---|---|---|---|
+  | Người dựng: người được đơn vị cấp quyền dựng | Gói: bảng, biểu mẫu, loại hồ sơ, luồng, trang, mục menu, cài đặt đơn vị, công cụ trợ lý | Kéo thả, công thức | Xưởng dựng gói → kiểm tự động → duyệt kho |
+  | Đội phát triển | Loại mới trong danh sách loại (4.1): loại trường, phần tử, dịch vụ, kết nối, bước luồng; móc lõi | Mã Python, TypeScript | Pull request, kiểm thử, phát hành bản MiraiKobo |
+
+  Gói chính thức (Bộ Giao việc, gói lõi) cũng đi đúng đường của người dựng, chỉ khác tầng phát hành. Người dựng cần một loại chưa có thì gửi đề nghị cho đội phát triển; không có đường viết mã riêng trong gói.
+
+- **Tầng phát hành:** càng nhiều người dùng thì càng phải kiểm nhiều.
+
+  | Tầng | Ai dùng được | Cần |
+  |---|---|---|
+  | Nháp | Người dựng và người được mời thử | Kiểm tự động khi lưu |
+  | Trong đơn vị | Đơn vị của chủ gói và đơn vị con | Kiểm tự động đạt; quản trị đơn vị bật |
+  | Chia sẻ có mời | Các đơn vị chủ gói mời dùng thử | Kiểm tự động đạt; quản trị đơn vị được mời đồng ý cài và cấp quyền |
+  | Toàn công ty | Mọi đơn vị, ở thẻ "Gói đơn vị chia sẻ" của kho | Duyệt kho |
+  | Chính thức | Như trên, có cam kết hỗ trợ | Duyệt kho; đội CNTT nhận bảo trì |
+
+- **Xưởng dựng gói:**
+  - mỗi gói đang dựng có không gian riêng; bảng của bản nháp nằm trong schema thử `kobo_dev`, có dữ liệu mẫu, không đụng dữ liệu thật;
+  - tạo gói từ đầu, từ mẫu, hoặc **đóng gói từ những gì đơn vị đã dựng**:
+    - chọn bảng, biểu mẫu, trang, luồng;
+    - máy dò phụ thuộc: trường liên kết, dịch vụ, máy chủ đã khai, bí mật, người cụ thể, giá trị riêng của đơn vị;
+    - máy đề nghị biến các thứ đó thành **tham số khi cài** (ví dụ "người duyệt cấp 2", "máy chủ kho vật tư");
+  - manifest tự sinh, người dựng không viết tay; xem được dạng cây và dạng văn bản;
+  - chạy thử với từng vai trò trên dữ liệu mẫu; khai kịch bản thử (ví dụ "gửi hồ sơ rồi duyệt") để kiểm tự động chạy lại mỗi lần gửi;
+  - phiên bản: máy so bản mới với bản trước và đề nghị số phiên bản. Thêm trường là bản nhỏ. Xóa trường hoặc đổi kiểu là bản lớn, phải kèm bước chuyển dữ liệu;
+  - nhật ký thay đổi bắt buộc khi gửi;
+  - trợ lý dựng gói: dựng nháp bảng, biểu mẫu, luồng từ mô tả bằng lời; người dựng xem và sửa (4.6, chỉ tạo nháp).
+- **Quyền gói xin và danh tính gói** (ADR 0011):
+  - manifest liệt kê quyền gói cần:
+    - đọc bộ dữ liệu ngoài gói: bảng lõi, bảng của gói khác qua `requires`;
+    - máy chủ đã khai, kênh gửi;
+    - tên bí mật (không bao giờ mang giá trị);
+    - công cụ trợ lý ghi nháp;
+  - lúc cài, quản trị thấy danh sách quyền và cấp từng quyền. Quyền nào không cấp thì phần dùng quyền đó tắt, gói vẫn cài được;
+  - luồng của gói đã cài chạy bằng **danh tính gói**: chỉ ghi được bảng của gói và chỉ dùng quyền đã cấp. Người dựng nghỉ việc thì gói vẫn chạy;
+  - trang của gói vẫn chạy với quyền người xem (4.7);
+  - gói không mang dữ liệu thật, chỉ mang dữ liệu mẫu và danh mục đi kèm có đánh dấu.
+- **Kiểm tự động:** chạy khi lưu và khi gửi, ra một phiếu kiểm.
+  - luật D3, D4: không có bước gửi hay duyệt hồ sơ, không ghi nguồn ngoài, gọi HTTP chỉ tới máy chủ đã khai, không chạy mã;
+  - quyền: mọi truy cập ra ngoài gói đều có trong quyền xin; trường nhạy cảm đã đánh dấu;
+  - chi phí: công thức không lồng quá sâu, luồng trong giới hạn G6, truy vấn có chỉ mục; ước tính số dòng và lượt chạy;
+  - phụ thuộc: gói `requires` có trong kho, đúng phiên bản; tên không trùng;
+  - chạy lại các kịch bản thử trên dữ liệu mẫu.
+- **Duyệt kho:**
+  - hàng chờ cho nhóm duyệt kho (quản trị hệ thống và người được giao);
+  - thêm người duyệt theo nội dung gói: chủ dữ liệu khi gói đọc bảng lõi hay bảng nhạy cảm, an toàn thông tin khi gói gọi máy chủ ngoài;
+  - màn duyệt hiện phiếu kiểm, quyền xin, so sánh với bản trước, và cho chạy thử trong không gian xem trước. Người duyệt nhận xét theo từng đối tượng, rồi Duyệt hoặc Trả lại kèm lý do, như hồ sơ;
+  - **bản cập nhật nhỏ tự duyệt** khi không thêm quyền, không thêm máy chủ, không xóa trường và kiểm tự động đạt;
+  - hạn duyệt 3 ngày làm việc; quá hạn thì báo trưởng nhóm duyệt.
+- **Cài, cập nhật và tùy biến:**
+  - cập nhật thì chụp ảnh trước, rồi chạy bước chuyển dữ liệu của bản mới;
+  - đơn vị có mức Quản lý sửa gói đã cài thành **lớp tùy biến**: đổi nhãn, ẩn trường, thêm trường, sửa trang. Bản cập nhật áp lên gói gốc, lớp tùy biến giữ nguyên, chỗ đụng nhau hiện ra để chọn;
+  - muốn đổi nhiều thì nhân bản thành gói mới, ghi rõ gói nguồn.
+- **Vận hành:**
+  - mỗi gói từ tầng Toàn công ty trở lên có chủ gói (một đơn vị) và ít nhất 2 người bảo trì. Người bảo trì nghỉ thì quản trị đơn vị chủ gói nhận thay;
+  - trang gói có hỏi đáp và báo lỗi; chủ gói nhận thông báo;
+  - sức khỏe gói: số đơn vị và người dùng, lượt chạy luồng, lỗi, thời gian chạy, dung lượng, phản hồi. Vượt hạn mức thì báo chủ gói, nặng thì tạm dừng luồng của gói;
+  - **tạm dừng gói** (quản trị hệ thống): tắt mọi luồng của gói trên toàn công ty, trang hiện "Đang bảo trì", dữ liệu giữ nguyên. Dùng khi có sự cố;
+  - **ngừng phát triển:** gói không nhận cài mới; đơn vị đang dùng được báo và có hạn chuyển; chủ gói chuyển được cho đơn vị khác;
+  - mọi lần gửi, duyệt, cài, cấp quyền, tạm dừng đều ghi nhật ký lõi;
+  - hỗ trợ người dựng: mẫu khởi đầu, hướng dẫn ngay trong xưởng, kênh hỏi đáp của người dựng.
+- **Màn** (mockup chưa dựng):
+  - 7a Gói của tôi: các gói người dựng đang làm, tầng, phiên bản, đơn vị dùng, lỗi, phản hồi; nút Tạo gói;
+  - 7b Xưởng dựng gói: cây đối tượng của gói, phụ thuộc, quyền xin, dữ liệu mẫu, chạy thử với vai trò, phiên bản;
+  - 7c Đóng gói từ có sẵn: chọn đối tượng, máy dò phụ thuộc, biến thành tham số khi cài;
+  - 7d Kiểm tra và gửi lên kho: phiếu kiểm, chọn tầng phát hành, nhật ký thay đổi;
+  - 7e Duyệt gói: hàng chờ và màn duyệt;
+  - 7f Trang gói trong kho và hộp cài có cấp quyền (bổ sung cho 2b, 2d);
+  - 7g Sức khỏe gói: cho chủ gói và cho quản trị hệ thống, có Tạm dừng gói.
+- **Nghiệm thu:**
+  - một chuyên viên Phòng Hành chính đóng gói "Đăng ký xe công tác" từ bảng, biểu mẫu, luồng của phòng mà không cần lập trình viên. Gói chạy thử trong đơn vị, mời Phòng Kỹ thuật dùng thử, rồi gửi lên kho. Gói được duyệt, đơn vị khác cài và cấp quyền;
+  - gói xin gọi máy chủ chưa khai thì bị kiểm tự động chặn;
+  - người dựng nghỉ việc, luồng của gói vẫn chạy;
+  - bản cập nhật chỉ thêm trường thì tự duyệt; bản xóa trường phải duyệt và có bước chuyển dữ liệu;
+  - tạm dừng gói thì mọi luồng của gói dừng trong 1 phút.
+
 ### Phụ thuộc
 - **G1, G2** cần G0.
   - Phần kết nối, xem trước, đọc trực tiếp của G2 làm song song với G1.
@@ -475,10 +567,12 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
 - **G6, G7, G8** đều dùng lại lớp Kết nối và Dịch vụ của G2, không tự viết truy vấn riêng.
 - **G7** cần G4, G5, G6, vì gói tính năng đóng gói tất cả.
 - **G8** cần G7.
+- **G9** cần G7 (kho, manifest, giao gói) và G6 (luồng). Làm song song với G8. Bộ Giao việc không chờ G9: đội phát triển dựng bằng công cụ của G1–G7 rồi xuất gói; khi G9 xong thì bảo trì Bộ Giao việc trong xưởng như mọi gói khác.
 
 ```text
 G0 → G1 → G3
  │    ├──→ G4 → G5 → G6 → G7 → G8
+ │                        └──→ G9
  └──→ G2 ────────────┘
       Lớp Kết nối và Dịch vụ của G2 được G6, G7, G8 dùng lại. Phần đồng bộ của G2 cần G1.
 ```

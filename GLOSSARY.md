@@ -132,6 +132,38 @@ _Tránh_: bật/tắt tính năng, phân quyền gói
 Giá trị gói cho từng đơn vị tự đặt, như ngưỡng cảnh báo hay giờ nhắc hạn, kế thừa theo cây đơn vị.
 _Tránh_: cấu hình phòng
 
+**Người dựng**:
+Người được đơn vị cấp quyền dựng gói bằng các loại có sẵn, không viết mã.
+_Tránh_: dev, citizen developer, lập trình viên (khi không viết mã)
+
+**Chủ gói**:
+Đơn vị chịu trách nhiệm một gói trong kho, có ít nhất hai người bảo trì.
+_Tránh_: tác giả gói (khi nói về trách nhiệm)
+
+**Xưởng dựng gói**:
+Nơi người dựng tạo, thử và gửi gói, với bảng thử và dữ liệu mẫu tách khỏi dữ liệu thật.
+_Tránh_: môi trường dev, sandbox
+
+**Tầng phát hành**:
+Phạm vi một phiên bản gói được dùng: nháp, trong đơn vị, chia sẻ có mời, toàn công ty, chính thức. Tầng càng rộng càng phải kiểm nhiều.
+_Tránh_: kênh phát hành, môi trường
+
+**Quyền gói xin**:
+Những thứ ngoài gói mà gói cần đụng tới, như bảng lõi, máy chủ đã khai, kênh gửi. Quản trị cấp từng quyền lúc cài.
+_Tránh_: permission (khi nói với người dùng)
+
+**Danh tính gói**:
+Danh tính luồng của gói dùng khi chạy, chỉ có quyền được cấp lúc cài, không phụ thuộc người dựng.
+_Tránh_: tài khoản dịch vụ, bot
+
+**Lớp tùy biến**:
+Những chỗ đơn vị sửa trên gói đã cài. Bản cập nhật gói áp lên gói gốc và giữ nguyên lớp này.
+_Tránh_: bản sửa riêng, fork (khi chưa nhân bản thành gói mới)
+
+**Loại**:
+Một thứ có trong danh sách loại của lõi, như loại trường, loại phần tử, loại dịch vụ. Chỉ đội phát triển thêm loại mới bằng mã; người dựng ghép các loại có sẵn.
+_Tránh_: plugin (plugin là kết nối dữ liệu ngoài kiểu cũ), component
+
 ### Giao việc
 
 **Công việc**:
