@@ -10,7 +10,7 @@ export const ROWS = [
     ["PageBuilder", "2a", "Trình dựng trang", 990],
     ["FeatureStore", "2b", "Kho tính năng", 2384],
     ["Workspace", "2c", "Trang của tôi", 1372],
-    ["PackManage", "2d", "Quản lý gói", 1233],
+    ["PackManage", "2d", "Quản lý gói", 1300],
     ["MenuConfig", "2e", "Cấu hình menu", 1510],
   ] },
   { title: "3 · Bảng dữ liệu, công thức, kiểu xem, biểu mẫu và tự động hóa", screens: [
@@ -53,7 +53,8 @@ export const ROWS = [
     ["MakerSubmit", "7d", "Kiểm tra và gửi lên kho", 1280],
     ["StoreReview", "7e", "Duyệt gói", 1276],
     ["StoreInstall", "7f", "Trang gói trong kho và hộp cài", 1084],
-    ["PackHealth", "7g", "Sức khỏe gói", 1476],
+    ["PackHealth", "7g", "Sức khỏe gói", 1590],
+    ["PackRollout", "7h", "Triển khai phiên bản", 2216],
   ] },
 ].map((r) => ({ ...r, screens: r.screens.map(([name, code, title, h]) => ({ name, code, title, h })) }));
 

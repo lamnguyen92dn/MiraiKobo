@@ -40,6 +40,7 @@ const D = {
   info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01",
   users: "M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 3.65a3.5 3.5 0 0 1 0 6.7",
   box: "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",
+  layers: "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5",
 };
 
 function Ic({ d, s = 18, w = 1.8, className }) {
@@ -102,19 +103,23 @@ const MAIN = [
     q: { ...Q0, size: 2048, raised: "Dung lượng nâng lên 2 GB ngày 20/11" }, errs: [], fb: [],
     log: [["25/11", "Trần Minh Quân cập nhật 1.0.0 → 1.0.2"], ...GV_LOG] },
   { id: "nhac_han", name: "Nhắc hạn", ic: D.bell, ver: "1.0.1", src: "official", owner: PCN, units: 37, users: "1.120", dur: "0,8 s", size: 12, st: "ok",
-    note: "cài 20/11", s: series({ kind: "daily", wk: 780, we: 150, k: 2, last7: 4212 }), flows: "Nhắc việc sắp hết thời lượng · Nhắc quá hạn",
-    errs: [], fb: [], log: GV_LOG },
+    note: "cập nhật 02/12", s: series({ kind: "daily", wk: 780, we: 150, k: 2, last7: 4212 }), flows: "Nhắc việc sắp hết thời lượng · Nhắc quá hạn",
+    errs: [], fb: [], log: [["02/12 02:14", "Bản vá 1.0.1 thay 1.0.0 ở 37/37 đơn vị, tự động ban đêm"], ...GV_LOG] },
   { id: "leave", name: "Nghỉ phép", ic: D.cal, ver: "2.3.0", src: "official", owner: PCN, units: 38, users: "1.204", dur: "0,6 s", size: 64, st: "ok",
-    note: "cập nhật 18/11", s: series({ kind: "daily", wk: 250, we: 65, k: 3, last7: 1380 }), flows: "Nhắc người duyệt sau 24 giờ · Báo kết quả duyệt", mark: { day: "18/11", t: "2.3.0" },
+    note: "cập nhật 18/11", s: series({ kind: "daily", wk: 250, we: 65, k: 3, last7: 1380 }), flows: "Nhắc người duyệt sau 24 giờ · Báo kết quả duyệt", mark: [{ day: "18/11", t: "2.3.0" }, { day: "01/12", t: "2.4.0" }],
+    rid: "leave", roll: ["Đang triển khai", "chip chip-info"],
+    vers: [{ v: "2.4.0", st: "Đang triển khai, đợt 2/3", cls: "chip chip-info", units: 10, users: 223, errs: 0 }, { v: "2.3.0", st: "Hiện hành", cls: "chip chip-ok", units: 28, users: 981, errs: 1 }],
     errs: [
       { day: "02/12", at: "02/12 14:05", flow: "Nhắc người duyệt sau 24 giờ", msg: "Người duyệt của một đơn đã chuyển phòng, không còn trong tuyến duyệt.", fix: "Đã chuyển cho trưởng phòng mới", n: 1 },
       { day: "17/11", at: "17/11 08:30", flow: "Báo kết quả duyệt", msg: "Kênh thông báo quá thời gian chờ.", fix: "Lần chạy lại thành công", n: 2 },
     ],
-    fb: [], log: [["02/12 14:05", "Hệ thống ghi lỗi luồng Nhắc người duyệt sau 24 giờ"], ["18/11", "Trần Minh Quân cập nhật 2.2.1 → 2.3.0"]] },
+    fb: [], log: [["03/12 20:14", "Chuyển 6 đơn vị đợt 2 lên 2.4.0"], ["02/12 14:05", "Hệ thống ghi lỗi luồng Nhắc người duyệt sau 24 giờ"], ["01/12 14:10", "Bản 2.4.0 tự duyệt, triển khai theo đợt"], ["18/11", "Trần Minh Quân cập nhật 2.2.1 → 2.3.0"]] },
   { id: "room", name: "Đặt phòng họp", ic: D.room, ver: "1.2.0", src: "official", owner: PCN, units: 38, users: "860", dur: "0,4 s", size: 18, st: "ok",
-    note: "cập nhật 26/11", s: series({ kind: "daily", wk: 80, we: 6, k: 4, last7: 412 }), flows: "Nhắc trước giờ họp 15 phút", mark: { day: "26/11", t: "1.2.0" },
+    note: "2.0.0 hiện hành từ 01/12", s: series({ kind: "daily", wk: 80, we: 6, k: 4, last7: 412 }), flows: "Nhắc trước giờ họp 15 phút", mark: [{ day: "26/11", t: "1.2.0" }, { day: "28/11", t: "2.0.0" }],
+    rid: "room", roll: ["Hai bản", "chip chip-plain"],
+    vers: [{ v: "2.0.0", st: "Hiện hành", cls: "chip chip-ok", units: 9, users: 157, errs: 0 }, { v: "1.2.0", st: "Cũ, hạn chuyển 31/12", cls: "chip chip-plain", units: 29, users: 703, errs: 0 }],
     errs: [{ day: "12/11", at: "12/11 07:45", flow: "Nhắc trước giờ họp 15 phút", msg: <>Nguồn Lịch công tác <Code>lich_cong_tac</Code> không trả lời.</>, fix: "Lần chạy lại thành công", n: 1 }],
-    fb: [], log: [["26/11", "Trần Minh Quân cập nhật 1.1.0 → 1.2.0"], ["12/11 07:45", "Hệ thống ghi lỗi luồng Nhắc trước giờ họp 15 phút"]] },
+    fb: [], log: [["04/12 20:05", "Phòng Kinh doanh, Phòng Hành chính nâng lên 2.0.0"], ["01/12", "2.0.0 thành bản hiện hành; 1.2.0 hạn chuyển 31/12"], ["28/11", "Bản 2.0.0 qua duyệt kho, xong bước mở rộng"], ["26/11", "Trần Minh Quân cập nhật 1.1.0 → 1.2.0"], ["12/11 07:45", "Hệ thống ghi lỗi luồng Nhắc trước giờ họp 15 phút"]] },
   { id: "att", name: "Theo dõi chấm công", ic: D.clock, ver: "1.0.2", src: "shared", tier: "company", owner: "Phòng Tổng hợp", units: 38, users: "1.180", dur: "1,2 s", size: 180, st: "warn",
     note: "tự duyệt 28/11", flows: "Nhắc chấm công", mark: { day: "28/11", t: "1.0.2" },
     s: series({ kind: "daily", wk: 470, we: 55, k: 5, tail: [58, 47, 476, 489, 470, 481, 462, 64, 52, 498, 486, 471, 482, 467] }),
@@ -133,7 +138,7 @@ const MAIN = [
 /* Gói còn lại, gộp một dòng. Số đơn vị như 5a và 2d. */
 const OTHERS = [
   ["bao_cao_tuan", "Báo cáo tuần", D.report, "1.0.0", 36, "1.090", "0,9 s", 140, { kind: "fri", v: 312, k: 7, last7: 312 }, "Nhắc nộp báo cáo tuần"],
-  ["du_an", "Dự án", D.folder, "1.0.0", 37, "980", "1,4 s", 96, { kind: "fri", v: 96, k: 8, last7: 96 }, "Chụp tiến độ hằng tuần"],
+  ["du_an", "Dự án", D.folder, "1.0.0", 30, "980", "1,4 s", 96, { kind: "fri", v: 96, k: 8, last7: 96 }, "Chụp tiến độ hằng tuần"],
   ["diem_k", "Điểm K tháng", D.award, "1.0.0", 37, "1.120", "2,6 s", 52, { kind: "month", v: 37 }, "Mở kỳ đánh giá tháng"],
   ["knl", "Khung năng lực và đánh giá KNL", D.star, "1.0.0", 4, "160", null, 24, {}, ""],
   ["hoi_to", "Hồi tố", D.back, "1.0.0", 3, "140", "0,7 s", 8, { kind: "daily", wk: 4, we: 0, k: 9, last7: 18 }, "Nhắc lãnh đạo duyệt hồi tố"],
@@ -147,6 +152,7 @@ const OTHERS = [
   const gv = !["access", "cal", "sd"].includes(id);
   const log = {
     hoi_to: [["03/12", "Kho có bản 1.1.0, cần Giao việc 1.1.0"], ...GV_LOG],
+    du_an: [["03/12 20:05", "Chuyển 2 đơn vị đợt 1 lên 1.1.0"], ["03/12 11:20", "Bản 1.1.0 tự duyệt, triển khai theo đợt"], ...GV_LOG],
     access: [["16/11", "Trần Minh Quân cập nhật 1.7.2 → 1.8.0"]],
     cal: [["01/12", "Kho có bản 1.3.0"]],
     sd: [["10/11", "Trần Minh Quân cập nhật 2.9.0 → 3.0.1"]],
@@ -156,8 +162,22 @@ const OTHERS = [
     note: id === "hoi_to" ? "có bản 1.1.0" : id === "cal" ? "có bản 1.3.0" : null,
     s: series(ser), errs: [], fb: [], log,
     noFlow: "Gói không có luồng tự động.",
+    ...(id === "du_an" ? {
+      rid: "du_an", roll: ["Đang triển khai", "chip chip-info"],
+      vers: [{ v: "1.1.0", st: "Đang triển khai, đợt 1/3", cls: "chip chip-info", units: 2, users: 58, errs: 0 }, { v: "1.0.0", st: "Hiện hành", cls: "chip chip-ok", units: 28, users: 922, errs: 0 }],
+    } : {}),
   };
 });
+
+/* Xem theo người (ADR 0014): chỉ quản trị hệ thống, có lý do và nhật ký. Người trong dữ liệu mẫu, đều ở Phòng Tổng hợp. */
+const PEOPLE = [
+  ["PH", "Phạm Thu Hà", 14, "04/12 16:52"],
+  ["LT", "Lê Minh Tâm", 11, "04/12 08:05"],
+  ["ĐL", "Đỗ Văn Long", 9, "04/12 07:58"],
+  ["NA", "Nguyễn Văn An", 6, "03/12 17:20"],
+  ["VL", "Vũ Thị Lan", 3, "02/12 08:10"],
+];
+const VER_TH = { leave: "2.4.0", room: "2.0.0", du_an: "1.1.0" }; // bản Phòng Tổng hợp đang ghim
 
 const ALL = [...MAIN, ...OTHERS];
 const BY = Object.fromEntries(ALL.map((p) => [p.id, p]));
@@ -165,6 +185,7 @@ const MINE = ["att", "meal"];
 const MINE_UNITS = 40; // 38 đơn vị dùng Theo dõi chấm công + 2 đơn vị dùng Đăng ký suất ăn, như 7a
 
 const runsOf = (p, r) => sum(p.s.slice(-r));
+const verLine = (p) => (p.vers ? p.vers.map((v) => v.v).reverse().join(" · ") : p.ver);
 const errsIn = (p, r) => p.errs.filter((e) => dayIdx(e.day) >= 30 - r);
 const errsOf = (p, r) => sum(errsIn(p, r).map((e) => e.n));
 
@@ -188,10 +209,10 @@ const H4 = "m-0 text-[13.5px] font-semibold text-strong";
 const NUM = "tabular-nums";
 const ICB = "w-8 h-8 rounded-[9px] inline-flex items-center justify-center flex-none";
 
-function Dialog({ title, sub, icon, tone, children, onClose }) {
+function Dialog({ title, sub, icon, tone, w = "w-[520px]", children, onClose }) {
   return (
     <div className="dlg-backdrop" onClick={onClose}>
-      <div className="dlg w-[520px] max-w-full" role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <div className={`dlg ${w} max-w-full`} role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start gap-3">
           {icon ? <span className={`w-9 h-9 rounded-[10px] inline-flex items-center justify-center flex-none ${tone === "err" ? "bg-error-bg text-error" : "bg-[#e8edf8] text-primary"}`}><Ic d={icon} s={18} /></span> : null}
           <div className="flex-1 min-w-0 flex flex-col gap-0.5 pt-px">
@@ -230,13 +251,13 @@ function RunChart({ p, n, hov, onHov }) {
             const end = d.wd === 0 || d.wd === 6;
             const h = (v / top) * 100;
             const e = errAt[d.lab];
-            const mark = p.mark && p.mark.day === d.lab;
+            const mark = [].concat(p.mark || []).find((m) => m.day === d.lab);
             const on = hov === i;
             return (
               <div key={d.lab} className="relative flex-1 h-full flex items-end justify-center cursor-default" onMouseEnter={() => onHov(i)} onMouseLeave={() => onHov(null)}>
                 {mark ? (
                   <span className="absolute -left-[5px] top-0 bottom-0 border-l border-l-[#8a95ab] [border-left-style:dashed]">
-                    <span className="absolute -top-0.5 left-1 whitespace-nowrap text-[10.5px] font-semibold text-[#5b6578] bg-white px-1 rounded">{p.mark.t}</span>
+                    <span className="absolute -top-0.5 left-1 whitespace-nowrap text-[10.5px] font-semibold text-[#5b6578] bg-white px-1 rounded">{mark.t}</span>
                   </span>
                 ) : null}
                 <span className={`block w-full rounded-t-[4px] ${on ? "bg-primary-hover" : end ? "bg-[#b8c6e6]" : "bg-[#3d68c4]"} ${n === 14 ? "max-w-[30px]" : "max-w-[14px]"}`} style={{ height: `${Math.max(h, v ? 1.5 : 0)}%` }} />
@@ -295,7 +316,7 @@ export default function PackHealth() {
   const [s, set] = useMergeState({
     f: "all", rng: 7, sel: "att", more: false, hov: null,
     paused: {}, retired: {}, told: {}, replied: {}, logs: {},
-    dlg: null, why: "", msg: "", rWhy: "", rDue: "31/01/2027", replyTo: null, reply: "", toast: "",
+    dlg: null, why: "", msg: "", rWhy: "", rDue: "31/01/2027", replyTo: null, reply: "", toast: "", pWhy: "", pSeen: null,
   });
   useEffect(() => {
     if (!s.toast) return undefined;
@@ -397,6 +418,16 @@ export default function PackHealth() {
     addLog(P.id, `Phạm Thu Hà trả lời phản hồi “${fb.t}”`);
   };
 
+  const openPeople = () => set({ dlg: "people", pWhy: "", pSeen: null });
+  const seePeople = () => {
+    if (!s.pWhy.trim()) return;
+    const why = s.pWhy.trim();
+    set({ pSeen: { why, at: NOW } });
+    addLog(P.id, `Trần Minh Quân xem số liệu theo người · lý do: ${why}`);
+  };
+  const fmtU = (u) => (typeof u === "number" ? (owner && u < 5 ? "< 5" : nf(u)) : u);
+  const versOf = (p) => p.vers || [{ v: p.ver, st: "Hiện hành", cls: "chip chip-ok", units: p.units, users: p.users, errs: errsOf(p, 7) }];
+
   const renderRow = (p) => {
     const on = P && P.id === p.id;
     const sp = stOf(p);
@@ -410,7 +441,10 @@ export default function PackHealth() {
             <span className={`${ICB} ${sp === "pause" ? "bg-error-bg text-error" : "bg-[#e8edf8] text-primary"}`}><Ic d={p.ic} s={16} /></span>
             <span className="min-w-0 leading-[1.35]">
               <b className="block font-semibold text-[13.5px] text-strong truncate">{p.name}</b>
-              <small className={`text-[12px] ${NUM}`}>{p.ver}{s.retired[p.id] ? " · ngừng phát triển" : ""}</small>
+              <small className={`flex items-center gap-1.5 text-[12px] ${NUM}`}>
+                <span className="truncate">{verLine(p)}{s.retired[p.id] ? " · ngừng phát triển" : ""}</span>
+                {p.roll ? <span className={p.roll[1] + " text-[10.5px] px-1.5 py-0 leading-[1.6] flex-none"}>{p.roll[0]}</span> : null}
+              </small>
             </span>
           </span>
           {owner ? (
@@ -541,7 +575,7 @@ export default function PackHealth() {
                 <span className={`w-11 h-11 rounded-xl inline-flex items-center justify-center flex-none ${st === "pause" ? "bg-error-bg text-error" : "bg-[#e8edf8] text-primary"}`}><Ic d={P.ic} s={22} /></span>
                 <div className="flex-1 min-w-0 flex flex-col gap-1">
                   <h2 className="m-0 flex gap-2 items-center flex-wrap text-[19px] font-bold text-strong leading-[1.3]">
-                    {P.name} <span className={NUM}>{P.ver}</span>
+                    {P.name} <span className={NUM}>{verLine(P)}</span>
                     {P.tier ? <span className={TIER[P.tier][1] + " text-[12px]"}>{TIER[P.tier][0]}</span> : <span className="chip chip-plain text-[12px]">Chính thức</span>}
                     <span className={STATE[st][1] + " text-[12px]"}>{STATE[st][0]}</span>
                     {ret ? <span className="chip chip-plain text-[12px]"><Ic d={D.archive} s={12} w={2} />Ngừng phát triển</span> : null}
@@ -648,6 +682,35 @@ export default function PackHealth() {
                     ) : (
                       <p className="m-0 flex gap-2 items-center text-[13px] text-muted px-3.5 py-3 rounded-xl border border-line"><Ic d={D.check} s={14} w={2.2} className="text-success" />Không có lỗi trong {r} ngày.</p>
                     )}
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center gap-2 min-h-8">
+                      <h4 className={H4}>Phiên bản đang dùng</h4>
+                      <span className="text-[12px] text-muted">số gộp theo đơn vị</span>
+                      <span className="grow" />
+                      {owner ? null : <button className="btn sm" type="button" onClick={openPeople}><Ic d={D.users} s={15} />Xem theo người…</button>}
+                    </div>
+                    <div className="border border-line rounded-xl overflow-hidden" role="table" aria-label="Phiên bản đang dùng">
+                      <div className="grid grid-cols-[64px_minmax(0,1fr)_64px_92px_64px] gap-3 items-end px-3.5 py-2 bg-[#fbfbfc] text-[12px] font-medium text-muted leading-[1.35]" role="row">
+                        <span>Bản</span><span>Trạng thái</span><span className="text-right">Đơn vị<br />dùng</span><span className="text-right">Người dùng<br />30 ngày</span><span className="text-right">Lỗi<br />7 ngày</span>
+                      </div>
+                      {versOf(P).map((v) => (
+                        <div key={v.v} className="grid grid-cols-[64px_minmax(0,1fr)_64px_92px_64px] gap-3 items-center px-3.5 py-2.5 border-t border-t-line text-[13.5px]" role="row">
+                          <b className={`font-semibold text-strong ${NUM}`}>{v.v}</b>
+                          <span className="min-w-0"><span className={v.cls + " text-[12px]"}>{v.st}</span></span>
+                          <span className={`text-right ${NUM}`}>{v.units}</span>
+                          <span className={`text-right ${NUM}`}>{fmtU(v.users)}</span>
+                          <span className="text-right">{v.errs ? <span className={`chip chip-err font-semibold ${NUM}`}>{v.errs}</span> : <span className={`text-muted ${NUM}`}>0</span>}</span>
+                        </div>
+                      ))}
+                      {P.rid ? (
+                        <a className="flex items-center gap-2 px-3.5 py-2.5 border-t border-t-line bg-[#fbfbfc] text-[13px] font-medium no-underline hover:bg-[#f5f7fc]" href={`#/PackRollout?r=${P.rid}`}>
+                          <Ic d={D.layers} s={15} className="flex-none" />Mở triển khai<span className="grow" /><Ic d={D.arrow} s={14} w={2} className="flex-none" />
+                        </a>
+                      ) : null}
+                    </div>
+                    {owner ? <span className="text-[12px] text-muted">Nhóm dưới 5 người hiện “&lt; 5”.</span> : null}
                   </div>
 
                   <div className="flex flex-col gap-2">
@@ -796,6 +859,47 @@ export default function PackHealth() {
             <button className="btn primary" type="button" onClick={doTell}><Ic d={D.send} s={16} />Gửi thông báo</button>
           </div>
         </Dialog>
+      ) : null}
+
+      {s.dlg === "people" && P ? (
+        s.pSeen ? (
+          <Dialog title="Số liệu theo người" sub={`${P.name} · lần xem đã ghi nhật ký lúc ${s.pSeen.at}`} icon={D.users} w="w-[680px]" onClose={() => set({ dlg: null })}>
+            <p className="text-[13px] text-muted">Lý do: <span className="text-fg">{s.pSeen.why}</span></p>
+            <div className="border border-line rounded-xl overflow-hidden" role="table" aria-label="Số liệu theo người">
+              <div className="grid grid-cols-[minmax(0,1fr)_120px_76px_96px_112px] gap-3 px-3.5 py-2 bg-[#fbfbfc] text-[12px] font-medium text-muted leading-[1.35] items-end" role="row">
+                <span>Người</span><span>Đơn vị</span><span>Phiên bản</span><span className="text-right">Lượt mở trang 7 ngày</span><span className="text-right">Lần dùng gần nhất</span>
+              </div>
+              {PEOPLE.map(([av, n, k, at]) => (
+                <div key={n} className="grid grid-cols-[minmax(0,1fr)_120px_76px_96px_112px] gap-3 items-center px-3.5 py-2 border-t border-t-line text-[13.5px]" role="row">
+                  <span className="flex gap-2.5 items-center min-w-0"><span className="avatar w-7 h-7 text-[10.5px] flex-none">{av}</span><span className="truncate text-fg">{n}</span></span>
+                  <span className="text-[13px] truncate">Phòng Tổng hợp</span>
+                  <span><span className={`chip chip-plain ${NUM}`}>{VER_TH[P.id] || P.ver}</span></span>
+                  <span className={`text-right ${NUM}`}>{k}</span>
+                  <span className={`text-right text-[13px] ${NUM}`}>{at}</span>
+                </div>
+              ))}
+              <div className={`px-3.5 py-2 border-t border-t-line bg-[#fbfbfc] text-[12.5px] text-muted ${NUM}`}>Sắp theo lần dùng gần nhất · 5 trong {P.users} người dùng 30 ngày</div>
+            </div>
+            <div className="dlg-actions">
+              <button className="btn" type="button" onClick={() => set({ dlg: null })}>Đóng</button>
+            </div>
+          </Dialog>
+        ) : (
+          <Dialog title="Xem số liệu theo người" sub={`${P.name} · ${P.units} đơn vị · ${P.users} người dùng 30 ngày`} icon={D.users} onClose={() => set({ dlg: null })}>
+            <div className="flex gap-2.5 items-start px-3.5 py-3 rounded-xl bg-warning-bg border border-warning-line text-[13.5px] leading-[1.5]">
+              <Ic d={D.alert} s={16} className="text-warning flex-none mt-0.5" />
+              <span>Số liệu theo từng người là thông tin cá nhân. Chỉ xem khi cần hỗ trợ hoặc xử lý sự cố. Lần xem này được ghi vào nhật ký.</span>
+            </div>
+            <label className="af mt-1">
+              <span className="af-label">Lý do<span className="req-star"> *</span></span>
+              <textarea className="input text-[13.5px] py-2 h-auto" rows={3} aria-label="Lý do xem theo người" placeholder="Hỗ trợ hoặc sự cố cần xem" value={s.pWhy} onChange={(e) => set({ pWhy: e.target.value })} />
+            </label>
+            <div className="dlg-actions">
+              <button className="btn" type="button" onClick={() => set({ dlg: null })}>Hủy</button>
+              <button className="btn primary" type="button" disabled={!s.pWhy.trim()} onClick={seePeople}>Xem</button>
+            </div>
+          </Dialog>
+        )
       ) : null}
 
       {s.dlg === "retire" && P ? (

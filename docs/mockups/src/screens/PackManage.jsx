@@ -38,7 +38,11 @@ const I = {
   plus: "M12 5v14M5 12h14",
   layers: "M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5",
   sliders: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",
-  menu: "M4 4h6v16H4zM13 7h7M13 12h7M13 17h5"
+  menu: "M4 4h6v16H4zM13 7h7M13 12h7M13 17h5",
+  up: "M12 19V5M6 11l6-6 6 6",
+  undo: "M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3",
+  more: "M5 12h.01M12 12h.01M19 12h.01",
+  arrow: "M5 12h14M13 6l6 6-6 6"
 };
 const ACTIVE = 'packs';
 const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
@@ -165,11 +169,48 @@ const SETS = {
   nhac_han: { head: ['Giờ nhắc', 'Kênh'], hint: 'Mỗi ngày nhắc một lần vào giờ này, chỉ việc sắp hết thời lượng và quá hạn. Zalo gửi qua cổng đã khai zalo_gateway.', cols: 'minmax(0,1fr) 170px 230px', keys: ['hour', 'ch'], val: { hour: { co: '07:00', kt: '07:30' }, ch: { co: 'Trong ứng dụng, Zalo' } } },
   bao_cao_tuan: { head: ['Hạn nộp báo cáo tuần'], hint: 'Người được giao việc nộp báo cáo tuần trước giờ này; quá hạn thì vào danh sách Chưa báo cáo.', cols: 'minmax(0,1fr) 250px', keys: ['due'], val: { due: { co: '17:00 thứ Sáu' } } }
 };
-const VER = (p) => p.st === 'update'
-  ? [{ v: p.next, at: '01/12/2026', note: p.chg, tag: 'Mới', chip: 'chip chip-warn' }, { v: p.ver, at: '15/10/2026', note: 'Bản đang cài', tag: 'Đang cài', chip: 'chip chip-ok' }]
-  : p.st === 'installed'
-    ? [{ v: p.ver, at: '20/11/2026', note: 'Bản đang cài', tag: 'Đang cài', chip: 'chip chip-ok' }].concat(p.prev ? [{ v: p.prev, at: '02/09/2026', note: 'Bản trước, khôi phục được từ ảnh chụp', tag: 'Cũ', chip: 'chip chip-plain' }] : [])
-    : [{ v: p.ver, at: '20/11/2026', note: 'Bản mới nhất', tag: 'Mới nhất', chip: 'chip chip-plain' }];
+// Phiên bản theo đơn vị (mục 4.8, ADR 0012). Bây giờ: 05/12 10:30, như 7h.
+const NOW = '05/12 10:30';
+const vKind = (v) => { const [, b, c] = String(v).split('.').map(Number); return c ? 'Bản vá' : b ? 'Bản nhỏ' : 'Bản lớn'; };
+// Số đơn vị đang dùng gói, như 7g.
+const NUNITS = { leave: 38, access: 38, room: 38, cal: 38, sd: 38, att: 38, giao_viec: 37, nhac_han: 37, bao_cao_tuan: 36, du_an: 30, diem_k: 37, knl: 4, hoi_to: 3, tai_lieu: 37, bao_cao_tong_hop: 37, muc_do_dung_ai: 3 };
+// Lần triển khai đang chạy, như 7h. pins: đơn vị trong cây đặt riêng bản [bản, dòng nguồn, lúc đổi, ghi chú lịch sử].
+const W1_LEAVE = ['2.4.0', 'Đợt 1 · nâng 01/12', '01/12 20:06', 'Đợt 1, triển khai 2.4.0'];
+const W2_LEAVE = ['2.4.0', 'Đợt 2 · nâng 03/12', '03/12 20:14', 'Đợt 2, triển khai 2.4.0'];
+const W1_DA = ['1.1.0', 'Đợt 1 · nâng 03/12', '03/12 20:05', 'Đợt 1, triển khai 1.1.0'];
+const ROOM_UP = (d, at) => ['2.0.0', 'Nâng ' + d, at, 'Quản trị đơn vị chọn ngày nâng'];
+const ROLL = {
+  leave: { rid: 'leave', from: '2.3.0', to: '2.4.0', cur: '2.3.0', mode: 'wave', wave: 2, done: 10, total: 38,
+    keep: 'Dữ liệu nhập ở 2.4.0 giữ nguyên; trường mới chỉ ẩn ở bản 2.3.0.',
+    pins: { cntt: W1_LEAVE, th: W1_LEAVE, bgd: W2_LEAVE, vp: W2_LEAVE, kt: W2_LEAVE, ptpm: W2_LEAVE, kd: W2_LEAVE } },
+  du_an: { rid: 'du_an', from: '1.0.0', to: '1.1.0', cur: '1.0.0', mode: 'wave', wave: 1, done: 2, total: 30,
+    keep: 'Dữ liệu nhập ở 1.1.0 giữ nguyên; trường mới chỉ ẩn ở bản 1.0.0.',
+    pins: { th: W1_DA, ptpm: W1_DA, lt: ['1.0.0', 'Đợt 3 · dự kiến 07/12', '03/12 20:05', 'Giữ ở 1.0.0 khi Phòng Tổng hợp lên 1.1.0; nâng ở đợt 3'] } },
+  room: { rid: 'room', from: '1.2.0', to: '2.0.0', cur: '2.0.0', mode: 'pick', due: '31/12', curAt: '01/12/2026', done: 9, total: 38,
+    keep: 'Dữ liệu nhập ở 2.0.0 giữ nguyên; cầu nối giữ cột Phòng và Phòng họp khớp nhau.',
+    pins: { th: ROOM_UP('28/11', '28/11 20:06'), cntt: ROOM_UP('28/11', '28/11 20:06'), bgd: ROOM_UP('02/12', '02/12 20:03'), vp: ROOM_UP('02/12', '02/12 20:03'), ptpm: ROOM_UP('03/12', '03/12 20:04'), kd: ROOM_UP('04/12', '04/12 20:05'), kt: ['1.2.0', 'Hẹn nâng 15/12'], cnmt: ['1.2.0', 'Chưa chọn ngày · hạn 31/12'] } }
+};
+// Danh sách phiên bản: [bản, ngày, ghi chú, trạng thái]. Trạng thái: cur hiện hành, roll đang triển khai, old cũ còn hạn chuyển, gone đã thu gọn, swap đã thay bằng bản vá, latest có trong kho chưa triển khai, fresh chưa cài.
+const VERS = {
+  leave: [['2.4.0', '01/12/2026', 'Thêm loại nghỉ Nghỉ bù, số ngày phép còn lại theo tháng, trường Người nhận bàn giao', 'roll'], ['2.3.0', '18/11/2026', 'Cập nhật cả công ty từ 2.2.1', 'cur'], ['2.2.1', '02/09/2026', 'Không còn đơn vị nào dùng', 'gone']],
+  room: [['2.0.0', '27/11/2026', 'Trường Phòng thành liên kết tới bảng Phòng họp; hiện hành từ 01/12', 'cur'], ['1.2.0', '26/11/2026', 'Hết hạn chuyển thì đơn vị tự được nâng', 'old'], ['1.1.0', '02/09/2026', 'Không còn đơn vị nào dùng', 'gone']],
+  du_an: [['1.1.0', '03/12/2026', 'Thêm kiểu xem Tiến độ theo tuần cho Việc chi tiết, trường Ngân sách dự kiến', 'roll'], ['1.0.0', '20/11/2026', 'Cài cùng Bộ Giao việc', 'cur']],
+  nhac_han: [['1.0.1', '01/12/2026', 'Sửa giờ nhắc lệch 1 giờ, sửa nhãn trong tin Zalo; thay 1.0.0 tại chỗ', 'cur'], ['1.0.0', '20/11/2026', 'Bản vá 1.0.1 thay xong 02/12', 'swap']]
+};
+const VDATE = { access: ['16/11/2026', '04/08/2026'], sd: ['10/11/2026', '18/08/2026'], att: ['28/11/2026', '30/10/2026'], cal: ['14/10/2026'], giao_viec: ['25/11/2026', '20/11/2026'], tai_lieu: ['20/11/2026', '15/10/2026'] };
+const NEXT_AT = { cal: '01/12/2026', giao_viec: '03/12/2026', hoi_to: '03/12/2026' };
+const NEXT_NOTES = {
+  cal: ['Thêm tiện ích lịch tháng.', 'Sửa lỗi múi giờ.'],
+  giao_viec: ['Chặn đổi phòng khi người dùng còn việc chưa bàn giao.', 'Thêm chỗ nối cho gói Hồi tố.'],
+  hoi_to: ['Khai hồi tố nhiều việc trong một hồ sơ.', 'Cần Giao việc 1.1.0 trở lên.']
+};
+const MODES = [
+  ['night', 'Tự động ban đêm', 'Mọi đơn vị được nâng trong khung 20:00–06:00.'],
+  ['wave', 'Theo đợt', 'Nhóm dùng thử và đơn vị chủ gói → khoảng 30% đơn vị → còn lại. Theo dõi 24 giờ mỗi đợt, tự dừng khi vượt ngưỡng lỗi.'],
+  ['pick', 'Đơn vị chọn ngày', 'Quản trị đơn vị chọn ngày nâng trong hạn chuyển 30 ngày.']
+];
+const VST = { cur: ['Hiện hành', 'chip chip-ok'], gone: ['Đã thu gọn', 'chip chip-plain'], swap: ['Đã thay', 'chip chip-plain'], latest: ['Mới nhất', 'chip chip-warn'], fresh: ['Mới nhất', 'chip chip-plain'] };
+const rollHref = (r) => '#/PackRollout' + (r.rid ? '?r=' + r.rid : '');
 const UNITS = [
   { id: 'co', name: 'Công ty Demo', parent: null, depth: 0, n: '1.240', ab: 'CT', sub: 'Toàn hệ thống' },
   { id: 'bgd', name: 'Ban Giám đốc', parent: 'co', depth: 1, n: 5, ab: 'GĐ', sub: 'Thuộc Công ty Demo' },
@@ -207,6 +248,13 @@ const ROLE_BTN = { '': ROLE_BTN_BASE + ' border-line-strong bg-white text-strong
 const ROLE_SRC = { '': 'text-[11.5px] mt-0.75 text-muted', err: 'text-[11.5px] mt-0.75 text-error', warn: 'text-[11.5px] mt-0.75 text-[#b45309]' };
 const UG_ROW = 'grid grid-cols-[minmax(0,1fr)_90px_230px] gap-3 items-center py-2.25 px-3.5 border-t border-t-line first:border-t-0';
 const UG_HEAD = UG_ROW + ' text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]';
+const UGA_ROW = 'grid grid-cols-[minmax(0,1fr)_64px_230px_164px] gap-3 items-center py-2.25 px-3.5 border-t border-t-line first:border-t-0';
+const UGA_HEAD = UGA_ROW + ' text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]';
+const VR_ROW = 'grid grid-cols-[minmax(0,1fr)_76px_124px_212px] gap-3 items-center py-2.5 px-3.5 border-t border-t-line first:border-t-0';
+const VR_HEAD = VR_ROW + ' text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]';
+const VMENU = 'absolute right-0 z-40 w-65 p-1 rounded-xl border border-line bg-white [box-shadow:var(--elevation-popover)] flex flex-col';
+const VMI = 'flex gap-2.5 items-center w-full min-h-9 px-2.5 py-1.5 rounded-lg border-0 bg-transparent text-left [font:inherit] text-[13.5px] text-fg cursor-pointer hover:bg-hover disabled:text-muted disabled:cursor-not-allowed disabled:hover:bg-transparent';
+const DOTS = 'w-8 h-8 rounded-lg border-0 inline-flex items-center justify-center cursor-pointer text-muted hover:bg-hover hover:text-fg';
 const RV_GRID = 'grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_120px_90px] gap-3 items-center py-2.5 px-3.5 w-full [font-family:inherit] text-left';
 const RV_HEAD = RV_GRID + ' border-0 bg-[#fbfbfc] text-[12px] text-muted font-semibold cursor-default rounded-[12px_12px_0_0]';
 const rvRow = (on) => RV_GRID + ' border-t border-t-line border-l-0 border-r-0 border-b-0 text-[13.5px] text-inherit cursor-pointer ' + (on ? 'bg-[#f2f5fc]' : 'bg-white hover:bg-[#fbfbfc]');
@@ -229,6 +277,10 @@ function usePackManage() {
   const over = s.over || {};
   const inst = s.inst || {};
   const dlgS = s.dlg || null;
+  const verMenu = s.verMenu || null;
+  const rollS = s.roll || {};
+  const vpin = s.vpin || {};
+  const vlog = s.vlog || {};
   const P = (id) => { const p = ALL.find((x) => x.id === id); return { ...p, ...(inst[id] || {}) }; };
   const GVL = () => GV_PACKS.map((p) => P(p.id));
   const missing = (p) => (p.req || []).map(([tid, min]) => { const t = P(tid); const ok = isOn(t) && verGe(t.ver, min); if (ok) return null; const to = t.next && verGe(t.next, min) ? t.next : t.ver; return { id: tid, name: nm(t), min, to, from: isOn(t) ? t.ver : null }; }).filter(Boolean);
@@ -236,11 +288,64 @@ function usePackManage() {
   const dependents = (id) => GVL().filter((x) => isOn(x) && (x.req || []).some((r) => r[0] === id));
   const enhancers = (id) => GVL().filter((x) => (x.ext || []).some((e) => e.to === id));
   const setInst = (patch) => setState({ inst: { ...inst, ...patch }, dlg: null });
-  const updatePatch = (p, miss) => { const patch = { [p.id]: { st: 'installed', ver: p.next, prev: p.ver, next: null, req: p.nextReq || p.req, nextReq: null } }; miss.forEach((m) => { patch[m.id] = { st: 'installed', ver: m.to, prev: m.from, next: null }; }); return patch; };
   const installPatch = (ids, miss) => { const patch = {}; miss.forEach((m) => { const t = P(m.id); patch[m.id] = { st: 'installed', ver: m.to, prev: t.ver }; }); ids.forEach((id) => { patch[id] = { st: 'installed' }; }); return patch; };
+  // Lần triển khai của gói: có sẵn (như 7h) hoặc vừa bắt đầu trong phiên.
+  const rollOf = (id) => { const p = P(id); if (!isOn(p)) return null; return rollS[id] || (inst[id] ? null : ROLL[id]) || null; };
+  const pinsFor = (pid) => ({ ...(((inst[pid] ? null : ROLL[pid]) || {}).pins || {}), ...(vpin[pid] || {}) });
+  // Bản đơn vị đang ghim: đặt riêng, hoặc kế thừa đơn vị cha; gốc là bản hiện hành.
+  const verAt = (pid, u, pins) => {
+    if (pins[u.id]) return { v: pins[u.id][0], src: pins[u.id][1], own: true };
+    if (!u.parent) { const r = rollOf(pid); return { v: r ? r.cur : P(pid).ver, src: 'Bản hiện hành', own: true }; }
+    const pu = UNITS.find((x) => x.id === u.parent);
+    const e = verAt(pid, pu, pins);
+    // gốc chưa giao gói thì không có ô phiên bản: đơn vị con ghi "Bản hiện hành"
+    const src = !e.own ? e.src : (!pu.parent && !usesPack(pid, pu) ? e.src : 'Kế thừa từ ' + pu.name);
+    return { v: e.v, src, own: false };
+  };
+  const usesPack = (pid, u) => { const e = effOf(pid, u).r; return (e === 'use' || e === 'manage') && !blockedBy(pid, u); };
+  const rollDone = (pid) => {
+    const r = rollOf(pid);
+    if (!r) return 0;
+    const base = (((inst[pid] ? null : ROLL[pid]) || {}).pins) || {};
+    const now = pinsFor(pid);
+    let d = 0;
+    UNITS.forEach((u) => { if (u.parent && usesPack(pid, u)) d += (verAt(pid, u, now).v === r.to ? 1 : 0) - (verAt(pid, u, base).v === r.to ? 1 : 0); });
+    return Math.max(0, Math.min(r.total, r.done + d));
+  };
+  const stripOf = (pid) => {
+    const r = rollOf(pid);
+    const n = rollDone(pid) + '/' + r.total + ' đơn vị';
+    if (r.withOf) return { main: 'Đang triển khai ' + r.to + ' kèm ' + r.withOf, rest: [n] };
+    if (r.mode === 'wave') return { main: 'Đang triển khai ' + r.to + ' theo đợt', rest: [r.started ? 'đợt 1/3 bắt đầu 05/12 20:00' : 'đợt ' + r.wave + '/3', n] };
+    if (r.mode === 'night') return { main: 'Đang triển khai ' + r.to + ' tự động ban đêm', rest: ['bắt đầu 05/12 20:00', n] };
+    return { main: 'Đang triển khai ' + r.to + ' · đơn vị chọn ngày', rest: ['hạn chuyển ' + r.due, n] };
+  };
+  const baseVers = (p) => {
+    if (VERS[p.id] && !inst[p.id]) return VERS[p.id];
+    if (!isOn(p)) return [[p.ver, '20/11/2026', 'Bản mới nhất trong kho', 'fresh']];
+    const d = inst[p.id] ? ['05/12/2026'] : (VDATE[p.id] || ['20/11/2026']);
+    const note = inst[p.id] ? 'Cài hôm nay' : p.prev ? 'Cập nhật cả công ty từ ' + p.prev : (p.by === GVB ? 'Cài cùng Bộ Giao việc' : 'Bản đang chạy');
+    return [].concat(p.next ? [[p.next, NEXT_AT[p.id], p.chg, 'latest']] : [], [[p.ver, d[0], note, 'cur']], p.prev && p.prev !== p.ver ? [[p.prev, d[1] || '02/09/2026', 'Không còn đơn vị nào dùng', 'gone']] : []);
+  };
+  const versionsOf = (p) => {
+    const r = rollOf(p.id);
+    const done = r ? rollDone(p.id) : 0;
+    return baseVers(p).map(([v, at, note, st0]) => {
+      const st = st0 === 'latest' && r && r.to === v ? 'roll' : st0;
+      let tag, chip;
+      if (st === 'roll') { tag = 'Đang triển khai · ' + (r.mode === 'wave' ? 'đợt ' + (r.started ? 1 : r.wave) + '/3' : r.mode === 'night' ? 'đêm nay' : 'hạn ' + r.due.slice(0, 5)); chip = 'chip chip-info'; }
+      else if (st === 'old') { tag = 'Cũ · hạn chuyển ' + (r ? r.due : ''); chip = 'chip chip-plain'; }
+      else [tag, chip] = VST[st];
+      const nUse = NUNITS[p.id] != null ? NUNITS[p.id] : UNITS.filter((u) => u.parent && usesPack(p.id, u)).length;
+      const n = r && v === r.to ? done : r && v === r.from ? r.total - done : st === 'cur' ? nUse : null;
+      return { v, at, note, kind: vKind(v), n, units: n != null ? n + ' đơn vị' : st === 'latest' ? 'Chưa triển khai' : st === 'fresh' ? 'Chưa cài' : '–', tag, chip, href: r && v === r.to ? rollHref(r) : null };
+    });
+  };
+  const addLog = (log, pid, uid, x) => ({ ...log, [pid]: { ...(log[pid] || {}), [uid]: [x].concat((log[pid] || {})[uid] || []) } });
   const ST2 = {
     installed: { chip: 'chip chip-ok', status: (p) => 'Đã cài · v' + p.ver, action: () => 'Lưu quyền đã giao', note: () => 'Gói đang chạy. Khi gỡ, hệ thống chụp ảnh gói và dữ liệu (giữ 30 ngày); đối tượng bị gỡ vào thùng rác 72 giờ.' },
-    update: { chip: 'chip chip-warn', status: (p) => 'Có bản ' + p.next, action: (p) => 'Cập nhật lên ' + p.next, note: (p) => { const nm2 = nextMissing(p); return nm2.length ? 'Bản ' + p.next + ' cần ' + nm2.map((m) => m.name + ' ' + m.min).join(', ') + ' trở lên: cập nhật kèm ' + nm2.map((m) => m.name + ' ' + m.from + ' → ' + m.to).join(', ') + '.' : p.upNote; } },
+    roll: { chip: 'chip chip-info', status: (p) => 'Đang triển khai ' + rollOf(p.id).to, action: () => 'Lưu quyền đã giao', note: () => 'Gói đang chạy. Khi gỡ, hệ thống chụp ảnh gói và dữ liệu (giữ 30 ngày); đối tượng bị gỡ vào thùng rác 72 giờ.' },
+    update: { chip: 'chip chip-warn', status: (p) => 'Có bản ' + p.next, action: (p) => 'Triển khai bản ' + p.next + '…', note: (p) => { const nm2 = nextMissing(p); return nm2.length ? 'Bản ' + p.next + ' cần ' + nm2.map((m) => m.name + ' ' + m.min).join(', ') + ' trở lên: nâng kèm ' + nm2.map((m) => m.name + ' ' + m.from + ' → ' + m.to).join(', ') + '.' : p.upNote; } },
     new: { chip: 'chip chip-plain', status: () => 'Chưa cài', action: () => 'Cài gói', note: (p) => missing(p).length ? 'Cần ' + missing(p).map((m) => m.name + ' ' + m.min).join(', ') + ' trở lên. Hệ thống đề nghị cài cùng lúc.' : 'Cài xong chưa ai thấy gói cho tới khi bạn giao cho đơn vị.' }
   };
   const rolesOf = (pid) => ({ ...P(pid).roles, ...(over[pid] || {}) });
@@ -255,14 +360,15 @@ function usePackManage() {
       const g = gvSet();
       const miss = [];
       g.todo.forEach((x) => missing(x).forEach((m) => { if (!miss.some((y) => y.id === m.id)) miss.push(m); }));
-      return { ...p, d: I[p.ic], chip: 'chip chip-info', status: g.n + '/10 gói đã cài', action: g.todo.length ? 'Cài gói còn thiếu (' + g.todo.length + ')' : 'Giao cả bộ', installNote: 'Mỗi gói trong bộ giao cho đơn vị và cập nhật riêng.', catLabel: CAT_LABEL[p.cat], versions: [{ v: p.ver, at: '20/11/2026', note: 'Bản đang cài · 10 gói', tag: 'Đang cài', chip: 'chip chip-ok' }],
+      return { ...p, d: I[p.ic], chip: 'chip chip-info', status: g.n + '/10 gói đã cài', action: g.todo.length ? 'Cài gói còn thiếu (' + g.todo.length + ')' : 'Giao cả bộ', installNote: 'Mỗi gói trong bộ giao cho đơn vị và cập nhật riêng.', catLabel: CAT_LABEL[p.cat], verLabel: p.ver, versions: [{ v: p.ver, at: '20/11/2026', note: 'Cài một lần 10 gói', kind: 'Bộ gói', n: null, units: '–', tag: 'Hiện hành', chip: 'chip chip-ok', href: null }],
         tags: [{ t: g.n + '/10 gói đã cài', cls: 'chip chip-info' }], reqs: [], hasReq: false, exts: [], hasExt: false, rels: [], hasRel: false, canRemove: false,
         go: () => { if (g.todo.length) setState({ dlg: { k: 'install', ids: g.todo.map((x) => x.id) } }); else setState({ dlg: { k: 'bundle', uid: 'kt', lv: 'use' } }); } };
     }
-    const m = ST2[p.st];
+    const r = rollOf(p.id);
+    const m = r ? ST2.roll : ST2[p.st];
     const miss = missing(p);
     const reqs = (p.req || []).map(([tid, min]) => { const t = P(tid); const ok = isOn(t) && verGe(t.ver, min); return { t: nm(t) + ' ' + min + ' trở lên', hint: ok ? 'Đã cài ' + t.ver : (isOn(t) ? 'Đang cài ' + t.ver + ', cần nâng lên ' + (t.next || min) : 'Chưa cài'), cls: 'chk ' + (ok ? 'chk-ok' : 'chk-bad'), d: ok ? I.check : I.alert }; })
-      .concat(nextMissing(p).map((m) => ({ t: 'Bản ' + p.next + ' cần ' + m.name + ' ' + m.min + ' trở lên', hint: 'Cập nhật kèm ' + m.name + ' ' + m.from + ' → ' + m.to, cls: 'chk chk-wait', d: I.alert })));
+      .concat(nextMissing(p).map((m) => ({ t: 'Bản ' + p.next + ' cần ' + m.name + ' ' + m.min + ' trở lên', hint: r ? 'Nâng kèm ' + m.name + ' ' + m.to + ' ở đơn vị nâng ' + nm(p) : 'Cập nhật kèm ' + m.name + ' ' + m.from + ' → ' + m.to, cls: 'chk chk-wait', d: I.alert })));
     const exts = (p.ext || []).map((e) => ({ k: e.k, v: e.v + (isOn(P(e.to)) ? '' : ' (bật khi cài ' + nm(P(e.to)) + ')'), d: I.plus }));
     const deps = GVL().filter((x) => (x.req || []).some((r) => r[0] === p.id));
     const enh = enhancers(p.id);
@@ -274,18 +380,35 @@ function usePackManage() {
     else if ((p.ext || []).length) tags.push({ t: 'Mở rộng: ' + [...new Set(p.ext.map((e) => nm(P(e.to))))].join(', '), cls: 'chip chip-plain' });
     const go = () => {
       if (p.st === 'new') { if (miss.length) setState({ dlg: { k: 'install', ids: [p.id] } }); else setInst(installPatch([p.id], [])); }
-      else if (p.st === 'update') { if (nextMissing(p).length) setState({ dlg: { k: 'update', id: p.id } }); else setInst(updatePatch(p, [])); }
+      else if (p.st === 'update' && !r) setState({ dlg: { k: nextMissing(p).length ? 'update' : 'deploy', id: p.id }, verMenu: null, openRole: null });
     };
-    return { ...p, d: I[p.ic], chip: m.chip, status: m.status(p), action: m.action(p), installNote: m.note(p), catLabel: CAT_LABEL[p.cat], versions: VER(p), tags, reqs, hasReq: reqs.length > 0, exts, hasExt: exts.length > 0, rels, hasRel: rels.length > 0, canRemove: isOn(p), go };
+    return { ...p, d: I[p.ic], chip: m.chip, status: m.status(p), action: m.action(p), installNote: m.note(p), catLabel: CAT_LABEL[p.cat], verLabel: r ? r.cur : p.ver, rollHref: r ? rollHref(r) : null, versions: versionsOf(p), tags, reqs, hasReq: reqs.length > 0, exts, hasExt: exts.length > 0, rels, hasRel: rels.length > 0, canRemove: isOn(p), go };
   };
   const inTab = ALL.filter((p) => p.src === (tab === 'shared' ? 'shared' : 'official'));
   const shown = inTab.filter((p) => cat === 'all' || p.cat === cat);
-  const sections = (cat === 'all' ? ['hc', 'ns', 'it', 'tt', 'gv'] : [cat]).map((c) => ({ label: CAT_LABEL[c], items: shown.filter((p) => p.cat === c).map((p) => ({ ...deco(p), open: () => setState({ view: 'detail', cur: p.id, openRole: null, dlg: null }) })) })).filter((x) => x.items.length);
+  const sections = (cat === 'all' ? ['hc', 'ns', 'it', 'tt', 'gv'] : [cat]).map((c) => ({ label: CAT_LABEL[c], items: shown.filter((p) => p.cat === c).map((p) => ({ ...deco(p), open: () => setState({ view: 'detail', cur: p.id, openRole: null, verMenu: null, dlg: null }) })) })).filter((x) => x.items.length);
   const roles = rolesOf(cur);
   const setRole = (uid, r) => setState({ over: { ...over, [cur]: { ...(over[cur] || {}), [uid]: r } }, openRole: null });
   const counts = { use: 0, manage: 0, hide: 0 };
   let errs = 0;
   const errUnits = [];
+  const curRoll = pack.bundle ? null : rollOf(cur);
+  const curPins = pinsFor(cur);
+  // Nâng ngay một đơn vị; gói cần mới hơn thì nâng kèm cho chính đơn vị đó.
+  const upUnit = (u) => {
+    const from = verAt(cur, u, curPins).v;
+    let np = { ...vpin, [cur]: { ...(vpin[cur] || {}), [u.id]: [curRoll.to, 'Nâng ngay ' + NOW] } };
+    let nl = addLog(vlog, cur, u.id, { t: from + ' → ' + curRoll.to, s: NOW + ' · Nâng ngay · Trần Minh Quân', tag: 'Nâng', chip: 'chip chip-info' });
+    const w = curRoll.withId ? rollOf(curRoll.withId) : null;
+    if (w) {
+      const wv = verAt(curRoll.withId, u, pinsFor(curRoll.withId)).v;
+      if (wv !== w.to) {
+        np = { ...np, [curRoll.withId]: { ...(vpin[curRoll.withId] || {}), [u.id]: [w.to, 'Nâng kèm ' + nm(pack) + ' ' + NOW] } };
+        nl = addLog(nl, curRoll.withId, u.id, { t: wv + ' → ' + w.to, s: NOW + ' · Nâng kèm ' + nm(pack) + ' ' + curRoll.to, tag: 'Nâng', chip: 'chip chip-info' });
+      }
+    }
+    setState({ vpin: np, vlog: nl, verMenu: null });
+  };
   const units = UNITS.map((u) => {
     const e = effOf(cur, u);
     const isRoot = !u.parent;
@@ -301,9 +424,26 @@ function usePackManage() {
     }
     const optIds = isRoot ? ['manage', 'use', 'none'] : ['inherit', 'manage', 'use', 'hide'];
     const curSel = roles[u.id] && roles[u.id] !== 'inherit' ? roles[u.id] : (isRoot ? 'none' : 'inherit');
+    // cột Phiên bản: chỉ đơn vị đang dùng được gói
+    let ver = null;
+    if (isOn(pack) && (e.r === 'use' || e.r === 'manage') && !blk) {
+      const vr = verAt(cur, u, curPins);
+      const items = [];
+      if (curRoll) {
+        const lock = isRoot ? 'theo lần triển khai' : '';
+        items.push({ label: 'Nâng lên ' + curRoll.to, d: I.up, dis: isRoot || vr.v === curRoll.to, hint: lock, act: () => upUnit(u) });
+        items.push({ label: 'Hạ về ' + curRoll.from, d: I.undo, dis: isRoot || vr.v === curRoll.from, hint: lock, act: () => setState({ dlg: { k: 'down', uid: u.id }, verMenu: null, why: '' }) });
+      } else {
+        if (pack.next) items.push({ label: 'Nâng lên ' + pack.next, d: I.up, dis: true, hint: 'chưa triển khai' });
+        if (pack.prev && pack.prev !== pack.ver) items.push({ label: 'Hạ về ' + pack.prev, d: I.undo, dis: true, hint: (VERS[cur] || []).some((x) => x[0] === pack.prev && x[3] === 'swap') ? 'đã thay' : 'đã thu gọn' });
+      }
+      items.push({ label: 'Lịch sử đổi bản', d: I.back, dis: false, hint: '', act: () => setState({ dlg: { k: 'hist', uid: u.id }, verMenu: null }) });
+      ver = { v: vr.v, src: vr.src, chip: 'chip tabular-nums ' + (curRoll && vr.v === curRoll.to ? 'chip-info' : 'chip-plain'), srcCls: /^Hạ bản/.test(vr.src) ? ROLE_SRC.warn : ROLE_SRC[''], open: verMenu === u.id, up: UNITS.indexOf(u) >= UNITS.length - 2, items,
+        toggle: () => setState({ verMenu: verMenu === u.id ? null : u.id, openRole: null }) };
+    }
     return {
-      ...u, pad: u.depth * 22, label, chip, src, srcCls, btnCls, open: openRole === u.id,
-      toggle: () => setState({ openRole: openRole === u.id ? null : u.id }),
+      ...u, pad: u.depth * 22, label, chip, src, srcCls, btnCls, open: openRole === u.id, ver,
+      toggle: () => setState({ openRole: openRole === u.id ? null : u.id, verMenu: null }),
       opts: optIds.map((id) => {
         const pe = id === 'inherit' ? effOf(cur, UNITS.find((x) => x.id === u.parent)) : null;
         return { label: id === 'inherit' ? 'Kế thừa (' + RM[pe.r].label + ')' : RM[id].label, desc: id === 'inherit' ? 'Theo quyền của đơn vị cha' : RM[id].desc, on: id === curSel, cls: 'sel-opt' + (id === curSel ? ' on hl' : ''), pick: () => setRole(u.id, id) };
@@ -331,7 +471,7 @@ function usePackManage() {
     return { name: u.name, sub: u.sub, ab: u.ab, pad: u.depth * 22, cells };
   }) : [];
   // hộp thoại
-  let dlg = { title: '', text: '', items: [], hasItems: false, hasOk: false, ok: null, okLabel: '', okCls: 'btn primary', cancelLabel: 'Hủy', cancel: () => setState({ dlg: null }), listCls: PM_DL, hasPick: false, unitOpen: false, unitName: '', unitOpts: [], levelOpts: [], toggleUnit: null };
+  let dlg = { title: '', sub: '', text: '', notes: [], items: [], hasItems: false, modes: null, why: null, foot: '', w: '', hasOk: false, ok: null, okLabel: '', okCls: 'btn primary', okDisabled: false, cancelLabel: 'Hủy', cancel: () => setState({ dlg: null }), listCls: PM_DL, hasPick: false, unitOpen: false, unitName: '', unitOpts: [], levelOpts: [], toggleUnit: null };
   if (dlgS && dlgS.k === 'install') {
     const targets = dlgS.ids.map(P);
     const miss = [];
@@ -357,7 +497,54 @@ function usePackManage() {
     const miss = nextMissing(t);
     const items = [{ t: nm(t) + ' ' + t.ver + ' → ' + t.next, s: 'Gói bạn chọn', tag: 'Cập nhật', chip: 'chip chip-info' }]
       .concat(miss.map((m) => ({ t: m.name + ' ' + m.from + ' → ' + m.to, s: 'Giữ nguyên dữ liệu và phần đơn vị đã sửa', tag: 'Cập nhật kèm', chip: 'chip chip-warn' })));
-    dlg = { ...dlg, title: 'Cập nhật ' + nm(t) + ' lên ' + t.next, text: nm(t) + ' ' + t.next + ' cần ' + miss.map((m) => m.name + ' ' + m.min).join(', ') + ' trở lên. Hệ thống sẽ cập nhật kèm ' + miss.map((m) => m.name + ' ' + m.from + ' → ' + m.to).join(', ') + ' và chụp ảnh các gói trước khi cập nhật.', items, hasItems: true, hasOk: true, okLabel: 'Cập nhật ' + items.length + ' gói', ok: () => setInst(updatePatch(t, miss)) };
+    dlg = { ...dlg, title: 'Cập nhật ' + nm(t) + ' lên ' + t.next, text: nm(t) + ' ' + t.next + ' cần ' + miss.map((m) => m.name + ' ' + m.min).join(', ') + ' trở lên. Đơn vị nào nâng ' + nm(t) + ' thì được nâng kèm ' + miss.map((m) => m.name + ' ' + m.from + ' → ' + m.to).join(', ') + ' trước.', items, hasItems: true, hasOk: true, okLabel: 'Triển khai ' + items.length + ' gói', ok: () => setState({ dlg: { k: 'deploy', id: t.id } }) };
+  } else if (dlgS && dlgS.k === 'deploy') {
+    const t = P(dlgS.id);
+    const kind = vKind(t.next);
+    const miss = nextMissing(t);
+    const def = kind === 'Bản vá' ? 'night' : kind === 'Bản nhỏ' ? 'wave' : 'pick';
+    const mode = dlgS.mode || def;
+    const start = () => {
+      const mk = (pid, from, to, extra) => ({ from, to, cur: from, mode, wave: 1, done: 0, total: NUNITS[pid] || 0, due: mode === 'pick' ? '04/01/2027' : null, started: true, ...extra });
+      const roll = { ...rollS, [t.id]: mk(t.id, t.ver, t.next, miss.length ? { withId: miss[0].id } : {}) };
+      miss.forEach((m) => { roll[m.id] = mk(m.id, m.from, m.to, { withOf: nm(t) + ' ' + t.next }); });
+      setState({ roll, dlg: null, dtab: 'assign' });
+    };
+    dlg = { ...dlg, w: 'w-130', title: 'Triển khai ' + nm(t) + ' ' + t.next, sub: t.ver + ' → ' + t.next + ' · ' + kind, notes: NEXT_NOTES[t.id] || [t.chg + '.'],
+      items: miss.map((m) => ({ t: m.name + ' ' + m.from + ' → ' + m.to, s: 'Nâng trước ' + nm(t) + ' ở từng đơn vị', tag: 'Nâng kèm', chip: 'chip chip-warn' })), hasItems: miss.length > 0,
+      modes: MODES.map(([id, label, desc]) => ({ label, desc, tag: id !== def ? '' : kind === 'Bản lớn' ? 'Bắt buộc cho bản lớn' : 'Mặc định cho ' + kind.toLowerCase(), on: id === mode, dis: kind === 'Bản lớn' && id !== 'pick', pick: () => setState({ dlg: { ...dlgS, mode: id } }) })),
+      foot: 'Đơn vị đang dùng không bị cắt ngang: bản mới có hiệu lực ở lần mở trang kế tiếp. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy.',
+      hasOk: true, okLabel: 'Bắt đầu triển khai', ok: start };
+  } else if (dlgS && dlgS.k === 'down' && curRoll) {
+    const u = UNITS.find((x) => x.id === dlgS.uid);
+    const vNow = verAt(cur, u, curPins).v;
+    const kids = UNITS.filter((x) => x.parent === u.id && !curPins[x.id] && usesPack(cur, x)).map((x) => x.name);
+    const why = s.why || '';
+    dlg = { ...dlg, title: 'Hạ ' + u.name + ' về ' + curRoll.from, sub: nm(pack) + ' ' + vNow + ' → ' + curRoll.from,
+      text: 'Đơn vị về ' + curRoll.from + ' từ lần mở trang kế tiếp. ' + (curRoll.keep || 'Dữ liệu nhập ở ' + curRoll.to + ' giữ nguyên; trường mới chỉ ẩn ở bản ' + curRoll.from + '.') + (kids.length ? ' ' + kids.join(', ') + ' kế thừa bản của đơn vị này nên cũng về ' + curRoll.from + '.' : ''),
+      why: { value: why, set: (v) => setState({ why: v }) }, hasOk: true, okLabel: 'Hạ về ' + curRoll.from, okDisabled: !why.trim(),
+      ok: () => { if (!why.trim()) return; setState({ vpin: { ...vpin, [cur]: { ...(vpin[cur] || {}), [u.id]: [curRoll.from, 'Hạ bản ' + NOW] } }, vlog: addLog(vlog, cur, u.id, { t: vNow + ' → ' + curRoll.from, s: NOW + ' · Hạ bản · Trần Minh Quân · lý do: ' + why.trim(), tag: 'Hạ', chip: 'chip chip-warn' }), dlg: null, why: '' }); } };
+  } else if (dlgS && dlgS.k === 'hist') {
+    const u = UNITS.find((x) => x.id === dlgS.uid);
+    const vr = verAt(cur, u, curPins);
+    const items = (((vlog[cur] || {})[u.id]) || []).slice();
+    const basePins = (((inst[cur] ? null : ROLL[cur]) || {}).pins) || {};
+    let x = u;
+    while (x && !basePins[x.id]) x = x.parent ? UNITS.find((y) => y.id === x.parent) : null;
+    const bp = x ? basePins[x.id] : null;
+    if (bp && bp[2] && curRoll) {
+      const upd = bp[0] === curRoll.to;
+      items.push({ t: upd ? curRoll.from + ' → ' + curRoll.to : 'Giữ ở ' + bp[0], s: bp[2] + ' · ' + (x === u ? bp[3] : 'kế thừa từ ' + x.name + ', ' + bp[3].charAt(0).toLowerCase() + bp[3].slice(1)), tag: upd ? 'Nâng' : 'Giữ', chip: upd ? 'chip chip-info' : 'chip chip-plain' });
+    }
+    if (!u.parent && curRoll && curRoll.curAt) items.push({ t: curRoll.from + ' → ' + curRoll.to, s: curRoll.curAt + ' · ' + curRoll.to + ' thành bản hiện hành; ' + curRoll.from + ' hạn chuyển ' + curRoll.due, tag: 'Cả công ty', chip: 'chip chip-plain' });
+    const list = baseVers(pack);
+    const bv = curRoll ? curRoll.from : pack.ver;
+    const i = list.findIndex((y) => y[0] === bv);
+    if (i >= 0) {
+      const older = list[i + 1];
+      items.push({ t: older ? older[0] + ' → ' + bv : 'Bản ' + bv, s: list[i][1] + ' · ' + (older ? (older[3] === 'swap' ? 'bản vá thay tại chỗ' : 'cập nhật cả công ty') : (pack.by === GVB ? 'cài Bộ Giao việc' : 'cài gói')), tag: older ? 'Cả công ty' : 'Cài', chip: 'chip chip-plain' });
+    }
+    dlg = { ...dlg, title: 'Lịch sử đổi bản', sub: u.name + ' · ' + nm(pack) + ' · đang ở ' + vr.v, items, hasItems: items.length > 0, foot: 'Đổi bản có hiệu lực ở lần mở trang kế tiếp. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy.', cancelLabel: 'Đóng' };
   } else if (dlgS && dlgS.k === 'blocked') {
     const t = P(dlgS.id);
     const deps = dependents(t.id);
@@ -366,9 +553,9 @@ function usePackManage() {
     const t = P(dlgS.id);
     const items = (t.ext || []).filter((e) => isOn(P(e.to))).map((e) => ({ t: e.k, s: e.v.replace(/^Thêm t/, 'T').replace(/^Thêm /, ''), tag: 'Gỡ cùng', chip: 'chip chip-plain' }))
       .concat(enhancers(t.id).filter(isOn).map((x) => ({ t: nm(x), s: 'Tắt phần mở rộng cho ' + nm(t), tag: 'Vẫn chạy', chip: 'chip chip-ok' })));
-    dlg = { ...dlg, title: 'Gỡ ' + nm(t) + '?', text: 'Trước khi gỡ, hệ thống chụp ảnh gói và dữ liệu, giữ 30 ngày. Đối tượng bị gỡ vào thùng rác, khôi phục được trong 72 giờ.', items, hasItems: items.length > 0, hasOk: true, okLabel: 'Gỡ gói', okCls: 'btn danger', ok: () => setInst({ [t.id]: { st: 'new' } }) };
+    dlg = { ...dlg, title: 'Gỡ ' + nm(t) + '?', text: 'Trước khi gỡ, hệ thống chụp ảnh gói và dữ liệu, giữ 30 ngày. Đối tượng bị gỡ vào thùng rác, khôi phục được trong 72 giờ.', items, hasItems: items.length > 0, hasOk: true, okLabel: 'Gỡ gói', okCls: 'btn danger', ok: () => { const roll = { ...rollS }; const vp = { ...vpin }; delete roll[t.id]; delete vp[t.id]; setState({ inst: { ...inst, [t.id]: { st: 'new' } }, roll, vpin: vp, dlg: null }); } };
   }
-  const bundlePacks = GVL().map((x) => { const dx = deco(x); return { name: nm(x), ext: x.desc, req: (x.req || []).length ? 'Cần ' + x.req.map(([tid, min]) => nm(P(tid)) + ' ' + min).join(', ') : ((x.ext || []).length ? 'Tùy chọn' : 'Gói chính'), chip: dx.chip, status: x.st === 'update' ? dx.status : (isOn(x) ? 'Đã cài' : 'Chưa cài'), ver: x.ver, open: () => setState({ cur: x.id, openRole: null, dtab: 'assign' }) }; });
+  const bundlePacks = GVL().map((x) => { const dx = deco(x); return { name: nm(x), ext: x.desc, req: (x.req || []).length ? 'Cần ' + x.req.map(([tid, min]) => nm(P(tid)) + ' ' + min).join(', ') : ((x.ext || []).length ? 'Tùy chọn' : 'Gói chính'), chip: dx.chip, status: rollOf(x.id) || x.st === 'update' ? dx.status : (isOn(x) ? 'Đã cài' : 'Chưa cài'), ver: x.ver, open: () => setState({ cur: x.id, openRole: null, verMenu: null, dtab: 'assign' }) }; });
   const g = gvSet();
   const rid = s.rev || 'meal';
   const r0 = REVIEWS.find((r) => r.id === rid);
@@ -382,11 +569,13 @@ function usePackManage() {
     cats: CATS.map(([id, label]) => ({ label, n: id === 'all' ? inTab.length : inTab.filter((x) => x.cat === id).length, cls: 'w-full flex justify-between items-center py-2 px-2.5 border-0 rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] cursor-pointer text-left ' + (id === cat ? 'bg-[#f2f5fc] text-primary font-semibold' : 'bg-transparent hover:bg-bg text-fg [font-weight:inherit]'), pick: () => setState({ cat: id }) })),
     listHint: tab === 'shared' ? 'Gói do đơn vị tự làm, đã qua duyệt. Cài bản sao; đơn vị làm gói vẫn giữ bản gốc.' : 'Gói do MiraiKobo và plugin đã cài cung cấp.',
     sections,
-    back: () => setState({ view: 'list', openRole: null, dlg: null }),
+    back: () => setState({ view: 'list', openRole: null, verMenu: null, dlg: null }),
     p: { ...p, canAct: !actBlocked, actBlocked, remove: () => setState({ dlg: { k: dependents(cur).length ? 'blocked' : 'remove', id: cur } }) },
-    dtabs: dIds.map((id) => ({ label: DL[id], cls: id === dtab ? 'on' : '', pick: () => setState({ dtab: id, openRole: null }) })),
+    dtabs: dIds.map((id) => ({ label: DL[id], cls: id === dtab ? 'on' : '', pick: () => setState({ dtab: id, openRole: null, verMenu: null }) })),
     dAssign: dtab === 'assign', dPreview: dtab === 'preview', dVersions: dtab === 'versions', dSettings: dtab === 'settings', dPacks: dtab === 'packs',
     units,
+    strip: curRoll ? { ...stripOf(cur), href: rollHref(curRoll) } : null,
+    verFoot: pack.bundle ? 'Mỗi gói trong bộ có phiên bản riêng, giao cho đơn vị và cập nhật riêng.' : 'Bản mới chạy bên cạnh bản cũ, tối đa hai bản. Mỗi đơn vị ở một bản; đơn vị con kế thừa bản của đơn vị cha. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy.',
     assignSummary: 'Sử dụng: ' + counts.use + ' đơn vị · Quản lý: ' + counts.manage + ' · Ẩn: ' + counts.hide,
     hasAssignErr: errs > 0,
     assignErr: 'Chưa lưu được: ' + nm(pack) + ' cần gói ' + (pack.req || []).map((r) => nm(P(r[0]))).join(', ') + ', nhưng ' + errUnits.join('; ') + '. Giao gói cần có cho đơn vị đó, hoặc đổi ô báo lỗi về Kế thừa hay Ẩn.',
@@ -399,7 +588,7 @@ function usePackManage() {
 }
 
 export default function PackManage() {
-  const { nav, tabs, isList, cats, listHint, sections, isDetail, back, p, dtabs, dAssign, assignSummary, units, hasAssignErr, assignErr, dSettings, setHint, setCols, setHead, setRows, dPacks, bundleSummary, bundlePacks, dPreview, dVersions, hasDlg, dlg, isReview, reviews, rv } = usePackManage();
+  const { nav, tabs, isList, cats, listHint, sections, isDetail, back, p, dtabs, dAssign, assignSummary, strip, units, hasAssignErr, assignErr, dSettings, setHint, setCols, setHead, setRows, dPacks, bundleSummary, bundlePacks, dPreview, dVersions, verFoot, hasDlg, dlg, isReview, reviews, rv } = usePackManage();
   return (
     <Shell nav={nav} who={{ av: "TQ", name: "Trần Minh Quân", sub: "Quản trị hệ thống · Phòng CNTT" }}>
       <main className="content">
@@ -489,7 +678,7 @@ export default function PackManage() {
                       <path d={p.d} />
                     </svg>
                   </span>
-                  <div className="min-w-0"><h2 className="text-[18px] m-0">{p.name}</h2><small>{p.by} · v{p.ver}</small></div>
+                  <div className="min-w-0"><h2 className="text-[18px] m-0">{p.name}</h2><small>{p.by} · v{p.verLabel}</small></div>
                 </div>
                 <p className="m-0 text-[13.5px]">{p.desc}</p>
                 <div className="flex gap-1.5 flex-wrap"><span className="chip chip-plain">{p.catLabel}</span><span className={p.chip}>{p.status}</span></div>
@@ -579,6 +768,9 @@ export default function PackManage() {
                   {p.actBlocked ? (
                     <button className="btn primary" type="button" disabled title="Còn ô báo lỗi trong quyền đã giao">{p.action}</button>
                   ) : null}
+                  {p.rollHref ? (
+                    <a className="btn" href={p.rollHref}>Mở triển khai</a>
+                  ) : null}
                   {" "}
                   <small className="muted">{p.installNote}</small>
                   {" "}
@@ -599,10 +791,29 @@ export default function PackManage() {
                       <div><h3 className="m-0">Giao {p.name} cho đơn vị</h3><small>{assignSummary}</small></div>
                       <button className="btn sm" type="button">+ Thêm đơn vị hoặc nhóm</button>
                     </div>
-                    <div className="border border-line rounded-xl" role="table" aria-label="Quyền của đơn vị với gói">
-                      <div className={UG_HEAD} role="row"><span>Đơn vị</span><span>Số người</span><span>Quyền với gói</span></div>
+                    {strip ? (
+                      <div className="flex items-center gap-2.5 py-2.5 px-3.5 rounded-xl border border-[#d6e0f5] bg-[#f2f5fc] text-[13.5px]">
+                        <svg className="text-primary flex-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d={I.layers} />
+                        </svg>
+                        <span className="grow min-w-0">
+                          <b className="font-semibold text-strong">{strip.main}</b>
+                          {(strip.rest || []).map((x, i_x) => (
+                            <span key={i_x} className="text-[#4b5563] tabular-nums"> · {x}</span>
+                          ))}
+                        </span>
+                        <a className="link inline-flex items-center gap-1 font-medium whitespace-nowrap" href={strip.href}>
+                          Mở triển khai
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d={I.arrow} />
+                          </svg>
+                        </a>
+                      </div>
+                    ) : null}
+                    <div className="border border-line rounded-xl" role="table" aria-label="Quyền và phiên bản của đơn vị với gói">
+                      <div className={UGA_HEAD} role="row"><span>Đơn vị</span><span>Số người</span><span>Quyền với gói</span><span>Phiên bản</span></div>
                       {(units || []).map((u, i_u) => (
-                        <div key={i_u} className={`${UG_ROW} text-[13.5px]`} role="row">
+                        <div key={i_u} className={`${UGA_ROW} text-[13.5px]`} role="row">
                           <span className="flex gap-2 items-center min-w-0" style={{ paddingLeft: `${u.pad}px` }}>
                             <span className="avatar w-6.5 h-6.5 text-[11px] flex-none">{u.ab}</span>
                             <span className="min-w-0"><b className="font-medium block">{u.name}</b><small>{u.sub}</small></span>
@@ -628,6 +839,38 @@ export default function PackManage() {
                               </div>
                             ) : null}
                           </div>
+                          {u.ver ? (
+                            <div>
+                              <div className="relative flex items-center justify-between gap-1 h-8.5">
+                                <span className={u.ver.chip}>{u.ver.v}</span>
+                                <button className={`${DOTS} ${u.ver.open ? 'bg-hover text-fg' : 'bg-transparent'}`} type="button" aria-label={`Phiên bản của ${u.name}`} aria-haspopup="menu" aria-expanded={u.ver.open} onClick={u.ver.toggle}>
+                                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <path d={I.more} />
+                                  </svg>
+                                </button>
+                                {u.ver.open ? (
+                                  <div className={`${VMENU} ${u.ver.up ? 'bottom-[calc(100%+4px)]' : 'top-[calc(100%+4px)]'}`} role="menu" aria-label={`Phiên bản của ${u.name}`}>
+                                    <div className="px-2.5 pt-1.5 pb-1.5 mb-0.5 border-b border-b-line leading-[1.35]">
+                                      <b className="block text-[13px] font-semibold text-strong truncate">{u.name}</b>
+                                      <small className="text-[12px] tabular-nums">Đang ở {u.ver.v}</small>
+                                    </div>
+                                    {(u.ver.items || []).map((it2, i_it) => (
+                                      <button key={i_it} className={VMI} type="button" role="menuitem" disabled={it2.dis} onClick={it2.act}>
+                                        <svg className="text-muted flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                          <path d={it2.d} />
+                                        </svg>
+                                        <span className="flex-1 tabular-nums">{it2.label}</span>
+                                        {it2.hint ? <span className="text-[11.5px] text-muted">{it2.hint}</span> : null}
+                                      </button>
+                                    ))}
+                                  </div>
+                                ) : null}
+                              </div>
+                              <div className={u.ver.srcCls}>{u.ver.src}</div>
+                            </div>
+                          ) : (
+                            <span className="text-muted">–</span>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -728,24 +971,40 @@ export default function PackManage() {
                 {dVersions ? (
                   <>
                     <h3 className="m-0">Phiên bản</h3>
-                    <ul className="bucket-list m-0">
+                    <div className="border border-line rounded-xl" role="table" aria-label="Phiên bản của gói">
+                      <div className={VR_HEAD} role="row"><span>Phiên bản</span><span>Loại</span><span>Đơn vị đang ghim</span><span>Trạng thái</span></div>
                       {(p.versions || []).map((v, i_v) => (
-                        <li key={i_v}>
-                          <span><b className="font-medium block">v{v.v} · {v.at}</b><small>{v.note}</small></span>
-                          <span className={v.chip}>{v.tag}</span>
-                        </li>
+                        <div key={i_v} className={`${VR_ROW} text-[13.5px]`} role="row">
+                          <span className="min-w-0"><b className="font-medium block tabular-nums">v{v.v} · {v.at}</b><small>{v.note}</small></span>
+                          <span className="text-[13px]">{v.kind}</span>
+                          <span className={`text-[13px] tabular-nums ${v.n != null ? '' : 'text-muted'}`}>{v.units}</span>
+                          <span className="flex flex-col items-start gap-1">
+                            <span className={v.chip}>{v.tag}</span>
+                            {v.href ? (
+                              <a className="link text-[13px] font-medium whitespace-nowrap" href={v.href}>Mở triển khai</a>
+                            ) : null}
+                          </span>
+                        </div>
                       ))}
-                    </ul>
-                    <p className="small muted m-0">
-                      Cập nhật gói giữ dữ liệu và phần đơn vị đã sửa. Trước khi cập nhật, hệ thống chụp lại cấu hình để khôi phục nếu cần.
-                    </p>
+                    </div>
+                    <p className="small muted m-0">{verFoot}</p>
                   </>
                 ) : null}
                 {hasDlg ? (
                   <div className="absolute inset-0 z-20 bg-[rgb(15_23_42_/_.28)] flex justify-center items-start py-27.5 px-5">
-                    <div className="dlg" role="alertdialog" aria-label={dlg.title}>
-                      <h3>{dlg.title}</h3>
-                      <p>{dlg.text}</p>
+                    <div className={`dlg ${dlg.w}`} role="alertdialog" aria-label={dlg.title}>
+                      <div className="flex flex-col gap-0.5">
+                        <h3>{dlg.title}</h3>
+                        {dlg.sub ? <span className="text-[12.5px] text-muted tabular-nums">{dlg.sub}</span> : null}
+                      </div>
+                      {dlg.text ? <p>{dlg.text}</p> : null}
+                      {(dlg.notes || []).length ? (
+                        <ul className="m-0 pl-4.5 text-[13.5px] leading-[1.55] flex flex-col gap-0.5">
+                          {dlg.notes.map((n, i_n) => (
+                            <li key={i_n}>{n}</li>
+                          ))}
+                        </ul>
+                      ) : null}
                       {dlg.hasPick ? (
                         <div className="flex flex-col gap-2.5 mt-0.5 mb-3 mx-0">
                           <div className={PM_PICK_ROW}>
@@ -785,10 +1044,35 @@ export default function PackManage() {
                           ))}
                         </ul>
                       ) : null}
+                      {dlg.modes ? (
+                        <div className="flex flex-col gap-2">
+                          <span className="af-label">Cách triển khai</span>
+                          <div className="flex flex-col gap-2" role="radiogroup" aria-label="Cách triển khai">
+                            {dlg.modes.map((o, i_o) => (
+                              <button key={i_o} className={`flex gap-2.5 items-start w-full py-2.5 px-3 border rounded-xl [font:inherit] text-inherit text-left ${o.on ? 'border-primary bg-[#f2f5fc]' : 'border-line-strong bg-white'} ${o.dis ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'}`} type="button" role="radio" aria-checked={o.on} disabled={o.dis} onClick={o.pick}>
+                                <span className={`w-4 h-4 mt-0.5 rounded-full border-[1.5px] flex-none inline-flex items-center justify-center ${o.on ? 'border-primary' : 'border-[#c3c8d1]'}`}>
+                                  {o.on ? <span className="w-2 h-2 rounded-full bg-primary" /> : null}
+                                </span>
+                                <span className="min-w-0 flex flex-col gap-0.5">
+                                  <span className="flex gap-2 items-center flex-wrap"><b className="font-semibold text-[13.5px] text-strong">{o.label}</b>{o.tag ? <span className="chip chip-plain">{o.tag}</span> : null}</span>
+                                  <small className="text-[12.5px] leading-[1.45]">{o.desc}</small>
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+                      {dlg.why ? (
+                        <label className="flex flex-col gap-1.5">
+                          <span className="af-label">Lý do</span>
+                          <textarea className="input text-[13.5px] py-2 h-auto" rows={3} aria-label="Lý do hạ bản" placeholder="Quản trị đơn vị thấy lý do này" value={dlg.why.value} onChange={(e) => dlg.why.set(e.target.value)} />
+                        </label>
+                      ) : null}
+                      {dlg.foot ? <p className="m-0 text-[12.5px] text-muted leading-[1.5]">{dlg.foot}</p> : null}
                       <div className="dlg-actions">
                         <button className="btn" type="button" onClick={dlg.cancel}>{dlg.cancelLabel}</button>
                         {dlg.hasOk ? (
-                          <button className={dlg.okCls} type="button" onClick={dlg.ok}>{dlg.okLabel}</button>
+                          <button className={dlg.okCls} type="button" disabled={dlg.okDisabled} onClick={dlg.ok}>{dlg.okLabel}</button>
                         ) : null}
                       </div>
                     </div>
