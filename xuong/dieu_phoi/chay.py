@@ -138,7 +138,8 @@ def ap_hoan(nc: NguCanh, gd: str) -> None:
     for h in doc_json(p, []):
         e = nc.yc["muc"].get(h.get("ma"))
         thu_tu = [g["ma"] for g in nc.do_thi["giai_doan"]]
-        if (e and e["giai_doan"] == gd and h.get("den") in e["giai_doan_lien_quan"]
+        # Hoãn sang bất kỳ giai đoạn nào muộn hơn, có lý do. Kiểm kế hoạch và báo cáo tuần thấy mọi lần hoãn.
+        if (e and e["giai_doan"] == gd and h.get("den") in thu_tu
                 and thu_tu.index(h["den"]) > thu_tu.index(gd) and h.get("ly_do")):
             e["hoan"] = {"den": h["den"], "ly_do": h["ly_do"], "tu": gd}
             e["giai_doan"] = h["den"]

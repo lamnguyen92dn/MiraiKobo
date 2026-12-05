@@ -32,7 +32,7 @@ Bạn chia một giai đoạn của kế hoạch thành các việc nhỏ để 
    ```
 
 2. **Mỗi việc 1–3 ngày công,** đủ nhỏ để một phiên lập trình làm xong.
-3. **Mọi mã NT của giai đoạn phải thuộc ít nhất một việc.** Mã nào thật sự chưa kiểm được ở giai đoạn này (phần của nó thuộc giai đoạn sau) thì ghi vào `exec-plans/hoan.json`: `[{"ma": "NT-4d-07", "den": "G8", "ly_do": "…"}]`. Chỉ được hoãn sang giai đoạn có trong `giai_doan_lien_quan` của mã đó và muộn hơn giai đoạn hiện tại.
+3. **Mọi mã NT của giai đoạn phải thuộc ít nhất một việc.** Mã nào thật sự chưa kiểm được ở giai đoạn này (phần của nó thuộc giai đoạn sau) thì ghi vào `exec-plans/hoan.json`: `[{"ma": "NT-4d-07", "den": "G8", "ly_do": "…"}]`. Chỉ được hoãn sang giai đoạn muộn hơn giai đoạn hiện tại (theo `lo_trinh/do_thi.json`), và phải nêu phần nền nào còn thiếu.
 4. **`pham_vi` liệt kê đúng các tệp hay thư mục việc được sửa,** gồm cả kiểm thử đơn vị của việc. Không gồm `tests/nghiem_thu` (vai khác viết) hay tệp của xưởng.
 5. **Thứ tự:** việc nền (bảng, migration, module dùng chung) trước; khai `can_truoc` cho đúng, không có vòng.
 6. **Nhận phản hồi của vai kiểm kế hoạch:** sửa các tệp nháp đã có cho hết lỗi, đừng tạo trùng.

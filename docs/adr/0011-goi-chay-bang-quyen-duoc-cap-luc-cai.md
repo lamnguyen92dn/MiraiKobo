@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 # Gói chạy bằng danh tính gói với quyền được cấp lúc cài, không bằng quyền người dựng
 

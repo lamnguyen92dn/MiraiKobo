@@ -150,3 +150,14 @@ def test_ghi_ket_qua(tmp_path):
     assert any("hong" in d for d in doi)
     assert chi_kiem(kq, ["NT-G0-01"]) == []
     assert len(chi_kiem(kq, ["NT-G0-02", "NT-G0-04"])) == 2
+
+
+def test_nhan_giai_doan_rieng():
+    man = MAN.replace("- [ ] Dòng ba.", "- [ ] `NT-2d-09` **[G9]** Dòng ba.")
+    _, muc = xu_ly_man(man, "2d", "x")
+    m = next(x for x in muc if x.ma == "NT-2d-09")
+    assert (m.giai_doan, m.noi_dung) == ("G9", "Dòng ba.") and "G9" in m.giai_doan_lien_quan
+    kh = KE_HOACH.replace("  - tải lên một tệp.", "  - **[G8]** tải lên một tệp.")
+    moi, muc = xu_ly_ke_hoach(kh)
+    m = next(x for x in muc if x.ma == "NT-G0-02")
+    assert m.giai_doan == "G8" and "`NT-G0-02` **[G8]** tải lên" in moi

@@ -7,6 +7,7 @@ Nguồn:
 - kế hoạch, "### 11.5. Nghiệm thu", dòng "- …"                           → NT-GV-NN
 
 Mã đã có thì giữ nguyên; dòng mới nhận số kế tiếp (không đánh số lại). Mã ghi dạng `NT-2d-05` ngay đầu nội dung dòng.
+Dòng thuộc giai đoạn khác giai đoạn chính của màn thì ghi nhãn ngay sau mã: `NT-2d-06` **[G9]** … (đặc tả quyết định, không phải xưởng).
 
     python -m xuong.cong.gan_ma_nt          # gắn mã vào tệp
     python -m xuong.cong.gan_ma_nt --kiem   # chỉ kiểm: thoát 1 nếu còn dòng nghiệm thu chưa có mã
@@ -39,18 +40,24 @@ def _so_tiep(ma_co: list[str], tien_to: str) -> int:
     return max(so, default=0) + 1
 
 
-def _gan_dong(dong: str, mo_dau: re.Pattern, tien_to: str, ma_co: list[str]) -> tuple[str, str, str]:
-    """Trả về (dòng mới, mã, nội dung không mã). mo_dau bắt phần đầu dòng (gạch, ô chọn)."""
+# Nhãn giai đoạn riêng của một dòng, viết ngay sau mã: `NT-2d-06` **[G9]** …
+NHAN_GD = re.compile(r"^\*\*\[(G\d|GV)\]\*\*\s*")
+
+
+def _gan_dong(dong: str, mo_dau: re.Pattern, tien_to: str, ma_co: list[str]) -> tuple[str, str, str, str | None]:
+    """Trả về (dòng mới, mã, nội dung không mã và nhãn, giai đoạn riêng hoặc None)."""
     m = mo_dau.match(dong)
     dau, than = dong[: m.end()], dong[m.end():]
     co = MA_NT.match(than.strip("` "))
     if co and than.lstrip().startswith("`"):
         ma = co.group(0)
         noi_dung = than.split("`", 2)[2].strip() if than.count("`") >= 2 else than
-        return dong, ma, noi_dung
-    ma = f"{tien_to}{_so_tiep(ma_co, tien_to):02d}"
-    ma_co.append(ma)
-    return f"{dau}`{ma}` {than.lstrip()}", ma, than.strip()
+    else:
+        ma = f"{tien_to}{_so_tiep(ma_co, tien_to):02d}"
+        ma_co.append(ma)
+        dong, noi_dung = f"{dau}`{ma}` {than.lstrip()}", than.strip()
+    nhan = NHAN_GD.match(noi_dung)
+    return dong, ma, (noi_dung[nhan.end():] if nhan else noi_dung), (nhan.group(1) if nhan else None)
 
 
 
@@ -97,8 +104,8 @@ def xu_ly_man(text: str, ma_man: str, nguon: str) -> tuple[str, list[Muc]]:
             trong = d.strip() == "## Nghiệm thu"
             continue
         if trong and CHECK.match(d):
-            dong[i], ma, nd = _gan_dong(d, CHECK, tien_to, ma_co)
-            muc.append(Muc(ma, gd, nguon, nd, lien_quan))
+            dong[i], ma, nd, rieng = _gan_dong(d, CHECK, tien_to, ma_co)
+            muc.append(Muc(ma, rieng or gd, nguon, nd, sorted(set(lien_quan) | ({rieng} if rieng else set()))))
     return nl.join(dong), muc
 
 
@@ -138,14 +145,14 @@ def xu_ly_ke_hoach(text: str, nguon: str = "docs/ke_hoach_nen_tang_du_lieu.md") 
             if trong_nt and d and not d.startswith(" "):
                 trong_nt = False
             if trong_nt and CON.match(d):
-                dong[i], ma, nd = _gan_dong(d, CON, f"NT-{ma_vung}-", ma_co)
-                muc.append(Muc(ma, ma_vung, nguon, nd, [ma_vung]))
+                dong[i], ma, nd, rieng = _gan_dong(d, CON, f"NT-{ma_vung}-", ma_co)
+                muc.append(Muc(ma, rieng or ma_vung, nguon, nd, sorted({ma_vung} | ({rieng} if rieng else set()))))
         elif loai == "lt" and SO_THU_TU.match(d):
-            dong[i], ma, nd = _gan_dong(d, SO_THU_TU, "NT-LT-", ma_co)
-            muc.append(Muc(ma, "G8", nguon, nd, [f"G{x}" for x in range(1, 9)]))
+            dong[i], ma, nd, rieng = _gan_dong(d, SO_THU_TU, "NT-LT-", ma_co)
+            muc.append(Muc(ma, rieng or "G8", nguon, nd, [f"G{x}" for x in range(1, 9)]))
         elif loai == "gv" and GACH.match(d):
-            dong[i], ma, nd = _gan_dong(d, GACH, "NT-GV-", ma_co)
-            muc.append(Muc(ma, "GV", nguon, nd, ["G7", "GV"]))
+            dong[i], ma, nd, rieng = _gan_dong(d, GACH, "NT-GV-", ma_co)
+            muc.append(Muc(ma, rieng or "GV", nguon, nd, ["G7", "GV"]))
     return nl.join(dong), muc
 
 

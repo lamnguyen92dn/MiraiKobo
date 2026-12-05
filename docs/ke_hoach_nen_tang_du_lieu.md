@@ -16,7 +16,7 @@ Tài liệu tham khảo:
   - hàng 5–6: GIAOVIEC trên MiraiKobo;
   - hàng 7: xưởng dựng gói và kho mở (G9).
   - Xem nhanh bằng ảnh trong `docs/mockups/anh/`, hoặc chạy `npm run dev` trong `docs/mockups` để bấm thử. Mô tả từng màn nằm ở `docs/man_hinh/`.
-- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài, 0012 bản gói chạy song song, 0013 phát hành lõi không gián đoạn, 0014 số liệu dùng gói, 0015 cấu hình mang khoảng phiên bản và dòng có đơn vị sở hữu, 0016 xưởng phát triển tự động; 0010 và 0011 đang ở dạng đề xuất).
+- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài, 0012 bản gói chạy song song, 0013 phát hành lõi không gián đoạn, 0014 số liệu dùng gói, 0015 cấu hình mang khoảng phiên bản và dòng có đơn vị sở hữu, 0016 xưởng phát triển tự động).
 - Phân tích Baserow (develop, a26c5ce, 03/12/2026) và NocoDB (develop, fed0676, 04/12/2026): tóm tắt ở mục 10.
 
 ## 1. Quyết định đã chốt

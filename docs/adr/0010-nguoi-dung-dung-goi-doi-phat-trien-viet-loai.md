@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 # Người dùng dựng gói bằng loại có sẵn; chỉ đội phát triển viết loại mới bằng mã
 
