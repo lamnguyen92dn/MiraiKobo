@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./GvDocuments.css";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -142,7 +141,55 @@ const ROOTS = ['r1', 'r2'];
 const cntOf = (n) => n.kids.length + n.files.length + (EXTRA[n.id] || 0);
 const pathOf = (id) => { const p = []; let c = id; while (c) { p.unshift(c); c = N[c].parent; } return p; };
 const subtreeFiles = (id, out) => { const n = N[id]; n.files.forEach((f) => out.push(Object.assign({ inName: n.name }, f))); n.kids.forEach((k) => subtreeFiles(k, out)); return out; };
-const EXT_CLS = { pdf: 'gd-ic p', xlsx: 'gd-ic x', docx: 'gd-ic w', jpg: 'gd-ic i' };
+/* ---------- Lớp Tailwind dùng chung trong màn ---------- */
+// Ô biểu tượng (cỡ đặt riêng) và màu theo loại: fd thư mục, w Word, x Excel, p PDF, i ảnh.
+const IC = 'inline-flex items-center justify-center flex-none';
+const ICT = { fd: 'bg-[#fdf1dc] text-[#8a5300]', w: 'bg-[#e8edf8] text-primary', x: 'bg-[#e3f4ec] text-[#0f6b4e]', p: 'bg-[#fde7e7] text-[#a12a2a]', i: 'bg-[#eef0f3] text-[#4b5563]' };
+const EXT_CLS = { pdf: ICT.p, xlsx: ICT.x, docx: ICT.w, jpg: ICT.i };
+// Mục cây thư mục; TI_ON là thư mục đang mở.
+const TI = 'flex items-center gap-1.5 w-full min-h-7.5 py-0 px-2 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] text-left cursor-pointer';
+const TI_OFF = ' bg-transparent text-fg [font-weight:inherit] hover:bg-[#f5f6f8]';
+const TI_ON = ' bg-[#f2f5fc] text-primary font-semibold';
+// Mục đường dẫn thư mục.
+const CB = 'border-0 bg-transparent [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] py-0.75 px-1.5 rounded-md cursor-pointer max-w-65 overflow-hidden text-ellipsis whitespace-nowrap hover:bg-[#f5f6f8]';
+// Nút lọc nhanh; Q_ON là đang chọn.
+const Q = 'border rounded-full py-0.75 px-2.75 [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] cursor-pointer';
+const Q_OFF = ' border-line-strong bg-white text-[#4b5563] [font-weight:inherit]';
+const Q_ON = ' bg-[#e8edf8] border-[#c9d6f0] text-primary font-semibold';
+// Hàng bảng nội dung thư mục và ô của nó (con trực tiếp của hàng).
+const ROW = 'grid grid-cols-[36px_minmax(0,1fr)_88px_106px_176px_118px_40px] items-center';
+const CELL = 'px-2 min-w-0';
+// Tên thư mục / tệp trên hàng.
+const NMB = 'border-0 bg-transparent p-0 [font-family:inherit] [font-size:inherit] [font-style:inherit] leading-[inherit] text-strong text-left cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap min-w-0 hover:text-primary hover:underline';
+// Nút xác nhận rà soát; RVB_CHUA là chưa xác nhận.
+const RVB = 'border rounded-lg py-0.5 px-2 [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer';
+const RVB_OK = ' border-line-strong bg-white text-[#0f6b4e] [font-weight:inherit]';
+const RVB_CHUA = ' border-[#f0c98a] bg-[#fdf1dc] text-[#8a5300] font-semibold';
+// Thanh tiến độ (cao, màu đặt riêng) và phần đã đạt.
+const BAR = 'rounded-full bg-line overflow-hidden';
+const BAR_I = 'block h-full rounded-full';
+// Thẻ chỉ số của báo cáo; KPI_ON là thẻ đang lọc. Số đổi màu theo mức.
+const KPI = 'flex flex-col gap-0.5 rounded-xl [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left text-inherit';
+const KPI_OFF = ' py-2.75 px-3 border border-line-strong bg-white hover:border-[#b9c6e4]';
+const KPI_ON = ' py-2.5 px-2.75 border-2 border-primary bg-[#f7f9fd]';
+const KPI_B = 'text-[22px] font-bold tabular-nums leading-[1.2]';
+const KPI_TONE = { ok: ' text-[#0f6b4e]', warn: ' text-[#8a5300]', err: ' text-[#a12a2a]' };
+// Dòng "thiếu theo loại hồ sơ".
+const LT = 'grid grid-cols-[minmax(0,1fr)_180px_88px] gap-2.5 items-center py-1.75 px-2 rounded-lg border-0 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13px] text-left cursor-pointer w-full text-inherit';
+// Bảng theo người phụ trách (PR) và bảng chi tiết hồ sơ (DR): TR_H hàng tiêu đề, TR_D hàng dữ liệu, NUM số căn phải.
+const PR = 'grid grid-cols-[minmax(0,1.3fr)_56px_76px_96px_96px_56px_88px_92px] gap-2 items-center py-2 px-2.5';
+const DR = 'grid grid-cols-[30px_minmax(0,1.5fr)_148px_minmax(0,1.5fr)_50px_104px_128px_132px] gap-2 items-center py-2 px-2.5';
+const TR_H = ' text-muted text-[12px] font-semibold bg-[#fbfbfc]';
+const TR_D = ' border-t border-t-line text-[13px]';
+const NUM = 'text-right tabular-nums';
+// Hàng ngăn ở Chi tiết thư mục.
+const NGL = 'grid grid-cols-[minmax(0,1fr)_170px_230px] gap-2 items-center py-2 px-2.5 border-t border-t-line';
+// Thẻ khung thư mục; KC_ON là khung đang xem.
+const KC = 'flex flex-col gap-1.5 rounded-xl [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer text-inherit w-full';
+const KC_OFF = ' p-3 border border-line-strong bg-white hover:border-[#b9c6e4]';
+const KC_ON = ' p-2.75 border-2 border-primary bg-[#f7f9fd]';
+// Dòng tệp trong một ngăn của công việc.
+const FL = 'flex gap-2 items-center py-1.75 px-3 text-[13px] border-t border-t-[#f1f2f5]';
 const QUICK = [['today', 'Hôm nay'], ['7', '7 ngày'], ['30', '30 ngày'], ['y26', 'Năm 2026'], ['y25', 'Năm 2025']];
 const FTYPES = [['pdf', 'PDF'], ['docx', 'Word'], ['xlsx', 'Excel'], ['jpg', 'Ảnh']];
 const qMatch = (q, f) => q === 'today' ? f.days === 0 : q === '7' ? f.days <= 7 : q === '30' ? f.days <= 30 : q === 'y26' ? f.upd.slice(-4) === '2026' : q === 'y25' ? f.upd.slice(-4) === '2025' : true;
@@ -152,9 +199,9 @@ const MENU_ALL = [
   ['Di chuyển tới…', 'chọn thư mục đích', 'all'], ['Xóa', 'vào thùng rác, khôi phục được trong 72 giờ', 'all']
 ];
 const UPLOADS = [
-  { n: 'Bien_ban_ban_giao_dot1.pdf', pct: 100, st: 'Đã tải lên', chip: 'chip chip-ok', pb: 'gd-pb ok' },
-  { n: 'Danh_muc_ho_so_bo_sung.xlsx', pct: 64, st: 'Đang tải 64%', chip: 'chip chip-info', pb: 'gd-pb' },
-  { n: 'Video_kho_luu_tru.mp4', pct: 0, st: 'Vượt 50 MB', chip: 'chip chip-err', pb: 'gd-pb' }
+  { n: 'Bien_ban_ban_giao_dot1.pdf', pct: 100, st: 'Đã tải lên', chip: 'chip chip-ok', pb: 'bg-[#0f6b4e]' },
+  { n: 'Danh_muc_ho_so_bo_sung.xlsx', pct: 64, st: 'Đang tải 64%', chip: 'chip chip-info', pb: 'bg-primary' },
+  { n: 'Video_kho_luu_tru.mp4', pct: 0, st: 'Vượt 50 MB', chip: 'chip chip-err', pb: 'bg-primary' }
 ];
 const CT_FIELDS = [
   ['Thư mục cha', 'Kho dùng chung · Phòng Tổng hợp'], ['Đường dẫn', 'Kho dùng chung / DA-07 · Số hóa hồ sơ lưu trữ 2026'], ['Gắn với', 'Dự án DA-07'], ['Khung đã áp', 'Hồ sơ công việc · 4 ngăn cấp 2'],
@@ -193,7 +240,7 @@ const hlParts = (text, term) => {
   if (!term) return [{ t: text, cls: '' }];
   const i = text.toLowerCase().indexOf(term.toLowerCase());
   if (i < 0) return [{ t: text, cls: '' }];
-  return [{ t: text.slice(0, i), cls: '' }, { t: text.slice(i, i + term.length), cls: 'gd-hl' }, { t: text.slice(i + term.length), cls: '' }];
+  return [{ t: text.slice(0, i), cls: '' }, { t: text.slice(i, i + term.length), cls: 'bg-[#fdf1dc] text-[#8a5300] rounded-[3px] py-0 px-0.5 font-semibold' }, { t: text.slice(i + term.length), cls: '' }];
 };
 const relDays = (d) => d === 0 ? 'Hôm nay' : d < 31 ? d + ' ngày trước' : d < 365 ? Math.round(d / 30) + ' tháng trước' : 'hơn 1 năm trước';
 
@@ -217,14 +264,14 @@ function useGvDocuments() {
     const n = N[id];
     const isOpen = !!expanded[id];
     const missing = n.kind === 'ngan' && n.missing;
-    tree.push({ name: n.name, pad: 6 + depth * 14, car: n.kids.length ? (isOpen ? '▾' : '▸') : '', d: n.kind === 'root' ? (id === 'r2' ? DI.user : DI.home) : DI.folder, count: missing ? 'trống' : String(cntOf(n)), on: id === curId, cls: 'gd-ti' + (id === curId ? ' on' : '') + (n.kind === 'root' ? ' root' : '') + (missing ? ' miss' : ''), pick: () => set({ cur: id, menu: null, cf: false }) });
+    tree.push({ name: n.name, pad: 6 + depth * 14, car: n.kids.length ? (isOpen ? '▾' : '▸') : '', d: n.kind === 'root' ? (id === 'r2' ? DI.user : DI.home) : DI.folder, count: missing ? 'trống' : String(cntOf(n)), on: id === curId, cls: TI + (id === curId ? TI_ON : TI_OFF), icCls: n.kind === 'root' ? 'text-primary' : 'text-[#8a5300]', cntCls: missing ? 'text-[#a12a2a]' : 'text-[#9aa1ad]', pick: () => set({ cur: id, menu: null, cf: false }) });
     if (isOpen) n.kids.forEach((k) => walk(k, depth + 1));
   };
   ROOTS.forEach((r) => walk(r, 0));
-  const crumbs = path.map((id, i) => ({ name: N[id].name, sepCls: 'gd-sep' + (i === 0 ? ' no' : ''), cls: 'gd-cb' + (id === curId ? ' cur' : ''), pick: () => set({ cur: id, menu: null }) }));
+  const crumbs = path.map((id, i) => ({ name: N[id].name, sepCls: 'text-[#9aa1ad]' + (i === 0 ? ' hidden' : ''), cls: CB + (id === curId ? ' text-strong font-semibold' : ' text-[#4b5563] [font-weight:inherit]'), pick: () => set({ cur: id, menu: null }) }));
   let rows = [];
   if (filtering) {
-    rows = subtreeFiles(curId, []).filter((f) => qMatch(q, f) && (!ft || f.ext === ft)).map((f, i) => ({ key: 'f' + i, name: f.name, kind: 'file', size: f.size, upd: f.upd, c5: f.inName, ini: '', hasAv: false, inh: false, d: f.ext === 'jpg' ? DI.img : DI.file, icCls: EXT_CLS[f.ext] || 'gd-ic w', open: () => {} }));
+    rows = subtreeFiles(curId, []).filter((f) => qMatch(q, f) && (!ft || f.ext === ft)).map((f, i) => ({ key: 'f' + i, name: f.name, kind: 'file', size: f.size, upd: f.upd, c5: f.inName, ini: '', hasAv: false, inh: false, d: f.ext === 'jpg' ? DI.img : DI.file, icCls: EXT_CLS[f.ext] || ICT.w, open: () => {} }));
   } else {
     rows = cur.kids.map((k) => {
       const n = N[k];
@@ -232,15 +279,15 @@ function useGvDocuments() {
       const owner = n.owner || ('Chưa phân · người tạo ' + n.hs.creator);
       const mine = isHs && n.owner === 'Nguyễn Văn An';
       const missing = n.kind === 'ngan' && n.missing;
-      return { key: k, name: n.name, kind: 'folder', size: cntOf(n) + ' mục', upd: n.upd, c5: owner, ini: n.owner ? INI[n.owner] : '?', hasAv: true, inh: !!n.inh, d: DI.folder, icCls: 'gd-ic', hasTag: missing, tag: 'Đang thiếu', tagCls: 'chip chip-err', open: () => set({ cur: k, menu: null }), mine };
-    }).concat(cur.files.map((f, i) => ({ key: curId + 'f' + i, name: f.name, kind: 'file', size: f.size, upd: f.upd, c5: f.owner, ini: INI[f.owner] || '', hasAv: true, inh: false, d: f.ext === 'jpg' ? DI.img : DI.file, icCls: EXT_CLS[f.ext] || 'gd-ic w', open: () => {} })));
+      return { key: k, name: n.name, kind: 'folder', size: cntOf(n) + ' mục', upd: n.upd, c5: owner, ini: n.owner ? INI[n.owner] : '?', hasAv: true, inh: !!n.inh, d: DI.folder, icCls: ICT.fd, hasTag: missing, tag: 'Đang thiếu', tagCls: 'chip chip-err', open: () => set({ cur: k, menu: null }), mine };
+    }).concat(cur.files.map((f, i) => ({ key: curId + 'f' + i, name: f.name, kind: 'file', size: f.size, upd: f.upd, c5: f.owner, ini: INI[f.owner] || '', hasAv: true, inh: false, d: f.ext === 'jpg' ? DI.img : DI.file, icCls: EXT_CLS[f.ext] || ICT.w, open: () => {} })));
   }
   const menuKey = s.menu || null;
   const menuRow = rows.find((r) => r.key === menuKey);
   rows = rows.map((r) => Object.assign({}, r, {
-    cls: 'gd-row' + (r.kind === 'folder' ? ' fd' : '') + (r.key === menuKey ? ' act' : ''),
+    cls: ROW + ' border-t border-t-line text-[13px] min-h-11' + (r.key === menuKey ? ' bg-[#f2f5fc]' : ''), nmbCls: NMB + (r.kind === 'folder' ? ' font-semibold' : ' [font-weight:inherit]'),
     aria: 'Chọn ' + r.name, hasTag: !!r.hasTag, tag: r.tag || '', tagCls: r.tagCls || 'chip chip-plain',
-    hasRv: !!r.mine, rv: vbOk ? (vbOk === 'cn' ? 'Đã cập nhật' : 'Không có bản mới') : 'Xác nhận…', rvCls: 'gd-rvb' + (vbOk ? '' : ' chua'), rvPick: () => set({ cf: true, menu: null }),
+    hasRv: !!r.mine, rv: vbOk ? (vbOk === 'cn' ? 'Đã cập nhật' : 'Không có bản mới') : 'Xác nhận…', rvCls: RVB + (vbOk ? RVB_OK : RVB_CHUA), rvPick: () => set({ cf: true, menu: null }),
     menu: () => set({ menu: r.key === menuKey ? null : r.key, cf: false })
   }));
   const shownN = rows.length;
@@ -266,12 +313,11 @@ function useGvDocuments() {
     all: R.length, miss: R.filter((x) => x.missN > 0).length, nok: R.filter((x) => x.h.miss === null).length, stale: R.filter((x) => x.stale).length,
     un: R.filter((x) => x.rv === 'chua').length, noown: R.filter((x) => !x.h.owner).length
   };
-  const kc = (n, bad) => 'gd-kpi' + (n === 0 ? ' ok' : ' ' + bad);
   const kpiDefs = [['all', cnt.all, 'Tổng hồ sơ', ''], ['miss', cnt.miss, 'Đang thiếu ngăn', 'warn'], ['nok', cnt.nok, 'Chưa dựng khung', 'warn'], ['stale', cnt.stale, 'Chưa cập nhật', 'err']];
   if (kyOpen) kpiDefs.push(['un', cnt.un, 'Chưa xác nhận', 'warn']);
   kpiDefs.push(['noown', cnt.noown, 'Chưa phân người phụ trách', 'warn']);
-  const kpis = kpiDefs.map(([id, n, label, bad]) => ({ n: String(n), label, on: kf === id, cls: (id === 'all' ? 'gd-kpi' : kc(n, bad)) + (kf === id ? ' on' : ''), pick: () => set({ kf: id, rtab: id === 'all' ? rtab : 'ct' }) }));
-  kpis.push({ n: String(HOSO.reduce((a, h) => a + h.files, 0)), label: 'Tệp · 1,5 GB', on: false, cls: 'gd-kpi na', pick: () => {} });
+  const kpis = kpiDefs.map(([id, n, label, bad]) => ({ n: String(n), label, on: kf === id, cls: KPI + (kf === id ? KPI_ON : KPI_OFF) + ' cursor-pointer', bCls: KPI_B + ((id !== 'all' && KPI_TONE[n === 0 ? 'ok' : bad]) || ' text-strong'), pick: () => set({ kf: id, rtab: id === 'all' ? rtab : 'ct' }) }));
+  kpis.push({ n: String(HOSO.reduce((a, h) => a + h.files, 0)), label: 'Tệp · 1,5 GB', on: false, cls: KPI + KPI_OFF + ' cursor-default', bCls: KPI_B + ' text-strong', pick: () => {} });
   const kyTotal = R.filter((x) => x.h.owner).length;
   const kyCn = R.filter((x) => x.rv === 'cn').length;
   const kyKm = R.filter((x) => x.rv === 'km').length;
@@ -292,7 +338,7 @@ function useGvDocuments() {
   const ky = { total: kyTotal, done: kyCn + kyKm, cn: kyCn, km: kyKm, left: kyTotal - kyCn - kyKm, people: kyWho.length, pct: Math.round((kyCn + kyKm) * 100 / kyTotal) };
   const lt = KHUNG.map((k, i) => {
     const n = R.filter((x) => x.h.miss && x.h.miss.indexOf(i + 1) >= 0).length;
-    return { name: k, n: String(n), pct: Math.round(n * 100 / 8), cls: 'gd-lt' + (nf === i + 1 ? ' on' : ''), pick: () => set({ nf: i + 1, rtab: 'ct', kf: 'all', of: null }) };
+    return { name: k, n: String(n), pct: Math.round(n * 100 / 8), cls: LT + (nf === i + 1 ? ' bg-[#f2f5fc]' : ' bg-transparent hover:bg-[#f5f6f8]'), pick: () => set({ nf: i + 1, rtab: 'ct', kf: 'all', of: null }) };
   });
   const term = srch.trim();
   const dAll = R.filter((x) => {
@@ -317,7 +363,7 @@ function useGvDocuments() {
     const missNames = term ? missNames0.filter((m) => m.toLowerCase().indexOf(tl) >= 0).concat(missNames0.filter((m) => m.toLowerCase().indexOf(tl) < 0)) : missNames0;
     let missParts;
     if (h.miss === null) missParts = [{ t: 'Chưa dựng khung', cls: 'chip chip-plain' }];
-    else if (!missNames.length) missParts = [{ t: 'Đủ 4 ngăn', cls: 'gd-new' }];
+    else if (!missNames.length) missParts = [{ t: 'Đủ 4 ngăn', cls: 'text-[#0f6b4e] bg-[#e3f4ec] rounded-sm py-0 px-1' }];
     else {
       const shown = missNames.slice(0, 2);
       missParts = [];
@@ -348,7 +394,7 @@ function useGvDocuments() {
   const h44 = N.h44;
   const cvNgan = h44.kids.map((k) => {
     const n = N[k];
-    return { name: n.name, chip: n.missing ? 'chip chip-err' : 'chip chip-ok', st: n.missing ? 'Đang thiếu' : n.files.length + ' tệp', empty: !n.files.length, files: n.files.map((f) => ({ name: f.name, size: f.size, owner: f.owner, upd: f.upd.slice(0, 5), icCls: EXT_CLS[f.ext] || 'gd-ic w' })) };
+    return { name: n.name, chip: n.missing ? 'chip chip-err' : 'chip chip-ok', st: n.missing ? 'Đang thiếu' : n.files.length + ' tệp', empty: !n.files.length, files: n.files.map((f) => ({ name: f.name, size: f.size, owner: f.owner, upd: f.upd.slice(0, 5), icCls: EXT_CLS[f.ext] || ICT.w })) };
   });
   const shares = [
     { who: 'Trần Quốc Bảo', sub: 'Giám đốc · một người', lvl: 'Xem và tải về', st: 'đến 31/12/2026', chip: 'chip chip-ok', isLink: false, canRevoke: true, revoke: () => {} },
@@ -363,14 +409,14 @@ function useGvDocuments() {
     goUpload: () => set({ screen: 'kho', drop: true, menu: null, cf: false }),
     isKho: screen === 'kho', isCt: screen === 'ct', isCs: screen === 'cs', isBc: screen === 'bc', isCv: screen === 'cv', isKt: screen === 'kt',
     tree, crumbs, cur: { name: cur.name },
-    quick: QUICK.map(([id, label]) => ({ label, on: q === id, cls: 'gd-q' + (q === id ? ' on' : ''), pick: () => set({ q: q === id ? null : id, menu: null }) })),
-    ftypes: FTYPES.map(([id, label]) => ({ label, on: ft === id, cls: 'gd-q' + (ft === id ? ' on' : ''), pick: () => set({ ft: ft === id ? null : id, menu: null }) })),
+    quick: QUICK.map(([id, label]) => ({ label, on: q === id, cls: Q + (q === id ? Q_ON : Q_OFF), pick: () => set({ q: q === id ? null : id, menu: null }) })),
+    ftypes: FTYPES.map(([id, label]) => ({ label, on: ft === id, cls: Q + (ft === id ? Q_ON : Q_OFF), pick: () => set({ ft: ft === id ? null : id, menu: null }) })),
     filtering,
     applied: [q ? { label: 'Cập nhật: ' + QUICK.find((x) => x[0] === q)[1], aria: 'Bỏ lọc ngày', remove: () => set({ q: null }) } : null, ft ? { label: 'Loại tệp: ' + FTYPES.find((x) => x[0] === ft)[1], aria: 'Bỏ lọc loại tệp', remove: () => set({ ft: null }) } : null].filter(Boolean),
     clearFilters: () => set({ q: null, ft: null }),
     rowCount: String(rows.length),
     rvPending: !vbOk, rvDone: !!vbOk, goRoot: () => set({ cur: 'r1', menu: null }),
-    listCls: 'gd-list' + (s.drop ? ' over' : ''),
+    listCls: 'rounded-[14px] overflow-hidden relative' + (s.drop ? ' border-2 border-dashed border-primary bg-[#f7f9fd]' : ' border border-line bg-white'),
     col5: filtering ? 'Nằm trong' : 'Phụ trách',
     rows, noRows: rows.length === 0,
     emptyText: filtering ? 'Không tìm thấy mục nào khớp bộ lọc hiện tại.' : 'Thư mục trống. Kéo tệp từ máy thả vào đây, hoặc bấm “Tải file lên”.',
@@ -378,7 +424,7 @@ function useGvDocuments() {
     dropping: !!s.drop, notDropping: !s.drop, toggleDrop: () => set({ drop: !s.drop, menu: null, cf: false }),
     uploads: UPLOADS.map((u) => ({ n: u.n, pct: u.pct, st: u.st, chip: u.chip, pbCls: u.pb })),
     menuOpen: !!menuRow, menuName: menuRow ? menuRow.name : '',
-    menuItems: MENU_ALL.filter((m) => m[2] === 'all' || (menuRow && m[2] === menuRow.kind)).map((m) => ({ t: m[0], v: m[1], cls: 'gd-mi' + (m[0] === 'Xóa' ? ' dan' : '') })),
+    menuItems: MENU_ALL.filter((m) => m[2] === 'all' || (menuRow && m[2] === menuRow.kind)).map((m) => ({ t: m[0], v: m[1], cls: 'flex flex-col py-1.25 px-2 rounded-lg text-[13px] hover:bg-[#f5f6f8]' + (m[0] === 'Xóa' ? ' text-[#a12a2a]' : ' text-strong') })),
     closeMenu: () => set({ menu: null }),
     cfOpen: !!s.cf && screen === 'kho',
     cfOpts: [['cn', 'Đã cập nhật'], ['km', 'Không có bản mới']].map(([id, label]) => ({ label, on: (s.cfRes || 'cn') === id, cls: (s.cfRes || 'cn') === id ? 'on' : '', pick: () => set({ cfRes: id }) })),
@@ -404,7 +450,7 @@ function useGvDocuments() {
     srch, setSrch: (e) => set({ srch: (e && e.target && typeof e.target.value === 'string') ? e.target.value : '' }), rChips, rCount: String(dRows.length), dRows, rNone: dRows.length === 0,
     openH44: () => set({ screen: 'kho', cur: 'h44' }),
     cvNgan, cvAtt: CV_ATT,
-    kts: KT.map((k) => ({ name: k.name, owner: k.owner, desc: k.desc, count: String(k.rows.length), appliedN: String(k.applied.length), isOff: k.off, cls: 'gd-kc' + (k.id === kt.id ? ' on' : '') + (k.off ? ' off' : ''), pick: () => set({ kt: k.id, ap: false }) })),
+    kts: KT.map((k) => ({ name: k.name, owner: k.owner, desc: k.desc, count: String(k.rows.length), appliedN: String(k.applied.length), isOff: k.off, cls: KC + (k.id === kt.id ? KC_ON : KC_OFF) + (k.off ? ' opacity-62' : ''), pick: () => set({ kt: k.id, ap: false }) })),
     kt: { name: kt.name, owner: kt.owner, desc: kt.desc, rows: ktRows, kept: String(kt.rows.length - 2), created: kt.created, applied: kt.applied.map((t) => ({ t })) },
     apOpen: !!s.ap, toggleAp: () => set({ ap: !s.ap })
   };
@@ -415,7 +461,7 @@ export default function GvDocuments() {
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="chip">
       <main className="content">
-        <div className="page gap-3.5">
+        <div className="page max-w-none gap-3.5">
           <header className="page-head">
             <div className="flex-1 min-w-0"><p className="eyebrow">Giao việc › Kho tài liệu</p><h1>{scr.title}</h1><p className="sub">{scr.sub}</p></div>
             <div className="flex gap-2 flex-none">
@@ -447,11 +493,11 @@ export default function GvDocuments() {
                   {(tree || []).map((n, i_n) => (
                     <button key={i_n} className={n.cls} type="button" role="treeitem" aria-selected={n.on} onClick={n.pick} style={{ paddingLeft: `${n.pad}px` }}>
                       <span className="w-3 text-[#9aa1ad] flex-none text-[11px]">{n.car}</span>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg className={`flex-none ${n.icCls}`} width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={n.d} />
                       </svg>
                       <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{n.name}</span>
-                      <small>{n.count}</small>
+                      <small className={`ml-auto text-[11px] font-medium flex-none ${n.cntCls}`}>{n.count}</small>
                     </button>
                   ))}
                 </div>
@@ -504,8 +550,8 @@ export default function GvDocuments() {
                     <span className="muted">Tìm trong toàn bộ “{cur.name}” và các thư mục con · {rowCount} kết quả</span>
                   </div>
                 ) : null}
-                <p className="gd-rv">
-                  <b>Rà soát hồ sơ 2026</b>
+                <p className="m-0 text-[12.5px] text-[#4b5563] py-1.75 px-2.5 border border-[#f3e2bf] bg-[#fffaf0] rounded-[10px] flex gap-1.5 items-center flex-wrap">
+                  <b className="text-strong">Rà soát hồ sơ 2026</b>
                   <span>· hạn xác nhận 15/12/2026 ·</span>
                   {rvPending ? (
                     <>
@@ -518,36 +564,36 @@ export default function GvDocuments() {
                   ) : null}
                 </p>
                 <div className={listCls}>
-                  <div className="gd-row gd-head">
-                    <span><input className="cb" type="checkbox" aria-label="Chọn tất cả mục đang hiện" /></span>
-                    <span>Tên thư mục / tệp</span>
-                    <span>Kích thước</span>
-                    <span>Cập nhật</span>
-                    <span>{col5}</span>
-                    <span>Rà soát</span>
-                    <span />
+                  <div className={`${ROW} bg-[#fbfbfc] text-muted text-[12px] font-semibold min-h-9`}>
+                    <span className={CELL}><input className="cb" type="checkbox" aria-label="Chọn tất cả mục đang hiện" /></span>
+                    <span className={CELL}>Tên thư mục / tệp</span>
+                    <span className={CELL}>Kích thước</span>
+                    <span className={CELL}>Cập nhật</span>
+                    <span className={CELL}>{col5}</span>
+                    <span className={CELL}>Rà soát</span>
+                    <span className={CELL} />
                   </div>
                   {(rows || []).map((r, i_r) => (
                     <div key={i_r} className={r.cls}>
-                      <span><input className="cb" type="checkbox" aria-label={r.aria} /></span>
+                      <span className={CELL}><input className="cb" type="checkbox" aria-label={r.aria} /></span>
                       {" "}
-                      <span className="flex items-center gap-2 min-w-0">
-                        <span className={r.icCls}>
+                      <span className="flex items-center gap-2 px-2 min-w-0">
+                        <span className={`${IC} w-7 h-7 rounded-lg ${r.icCls}`}>
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d={r.d} />
                           </svg>
                         </span>
-                        <button className="gd-nmb" type="button" onClick={r.open} title={r.name}>{r.name}</button>
+                        <button className={r.nmbCls} type="button" onClick={r.open} title={r.name}>{r.name}</button>
                         {r.hasTag ? (
                           <span className={`${r.tagCls} text-[10.5px]`}>{r.tag}</span>
                         ) : null}
                       </span>
                       {" "}
-                      <span className="text-[#4b5563] tabular-nums">{r.size}</span>
+                      <span className={`${CELL} text-[#4b5563] tabular-nums`}>{r.size}</span>
                       {" "}
-                      <span className="text-[#4b5563] tabular-nums">{r.upd}</span>
+                      <span className={`${CELL} text-[#4b5563] tabular-nums`}>{r.upd}</span>
                       {" "}
-                      <span className="flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-ellipsis text-[12.5px]">
+                      <span className={`${CELL} flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-ellipsis text-[12.5px]`}>
                         {r.hasAv ? (
                           <span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ini}</span>
                         ) : null}
@@ -557,13 +603,13 @@ export default function GvDocuments() {
                         ) : null}
                       </span>
                       {" "}
-                      <span>
+                      <span className={CELL}>
                         {r.hasRv ? (
                           <button className={r.rvCls} type="button" onClick={r.rvPick}>{r.rv}</button>
                         ) : null}
                       </span>
                       {" "}
-                      <span>
+                      <span className={CELL}>
                         <button className="icon-btn w-7 h-7" type="button" aria-label="Thao tác" onClick={r.menu}>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <circle cx="12" cy="5" r="1.6" />
@@ -580,7 +626,7 @@ export default function GvDocuments() {
                   <div className="flex justify-between items-center gap-2.5 py-2 px-3 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>{footText}</span><span>Thả tệp vào một thư mục để tải vào thư mục đó</span></div>
                 </div>
                 {notDropping ? (
-                  <div className="gd-drop">
+                  <div className="flex gap-3 items-center border-[1.5px] border-dashed border-[#c9d0dc] rounded-xl py-3 px-3.5 bg-[#fbfbfc] text-[12.5px] text-[#4b5563]">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3" />
                     </svg>
@@ -590,17 +636,17 @@ export default function GvDocuments() {
                 ) : null}
                 {dropping ? (
                   <>
-                    <div className="gd-drop on">Thả tệp vào “{cur.name}”</div>
+                    <div className="flex gap-3 items-center justify-center border-[1.5px] border-dashed border-primary rounded-xl p-4 bg-[#f2f5fc] text-[14px] font-semibold text-primary">Thả tệp vào “{cur.name}”</div>
                     <div className="border border-line-strong rounded-xl bg-white py-2.5 px-3 flex flex-col gap-1.75">
                       <div className="row-between">
                         <b className="text-[13px] text-strong">Đang tải lên · 3 tệp</b>
                         <button className="btn sm" type="button" onClick={toggleDrop}>Đóng</button>
                       </div>
                       {(uploads || []).map((u, i_u) => (
-                        <div key={i_u} className="gd-up-r">
+                        <div key={i_u} className="grid grid-cols-[minmax(0,1fr)_170px_130px] gap-2.5 items-center text-[12.5px]">
                           <span className="overflow-hidden text-ellipsis whitespace-nowrap">{u.n}</span>
-                          <span className={u.pbCls}><i style={{ width: `${u.pct}%` }} /></span>
-                          <span className={u.chip}>{u.st}</span>
+                          <span className={`h-1.5 ${BAR}`}><i className={`${BAR_I} ${u.pbCls}`} style={{ width: `${u.pct}%` }} /></span>
+                          <span className={`${u.chip} justify-self-start`}>{u.st}</span>
                         </div>
                       ))}
                       <small className="muted">Tệp quá 50 MB không tải lên được.</small>
@@ -614,7 +660,7 @@ export default function GvDocuments() {
                       <button className="icon-btn w-6.5 h-6.5" type="button" aria-label="Đóng" onClick={closeMenu}>✕</button>
                     </div>
                     {(menuItems || []).map((m, i_m) => (
-                      <div key={i_m} className={m.cls} role="menuitem"><span>{m.t}</span><small>{m.v}</small></div>
+                      <div key={i_m} className={m.cls} role="menuitem"><span>{m.t}</span><small className="text-muted text-[11.5px]">{m.v}</small></div>
                     ))}
                   </div>
                 ) : null}
@@ -653,11 +699,11 @@ export default function GvDocuments() {
                 </section>
                 <section className="card p-0 overflow-hidden">
                   <div className="row-between pt-3.5 pb-2 px-4"><h3 className="m-0">Các ngăn</h3><small className="muted">Đếm cả tệp trong thư mục con</small></div>
-                  <div className="gd-ngl bg-[#fbfbfc] text-muted text-[12px] font-semibold"><span>Ngăn (cấp 2)</span><span>Tệp</span><span>Tình trạng</span></div>
+                  <div className={`${NGL} bg-[#fbfbfc] text-muted text-[12px] font-semibold`}><span>Ngăn (cấp 2)</span><span>Tệp</span><span>Tình trạng</span></div>
                   {(ctNgan || []).map((g, i_g) => (
-                    <div key={i_g} className="gd-ngl">
+                    <div key={i_g} className={`${NGL} text-[13px]`}>
                       <span className="flex gap-2 items-center">
-                        <span className="gd-ic">
+                        <span className={`${IC} w-7 h-7 rounded-lg ${ICT.fd}`}>
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                           </svg>
@@ -709,9 +755,9 @@ export default function GvDocuments() {
                 </section>
                 <section className="card flex flex-col gap-1.5">
                   <h3 className="m-0">Lịch sử</h3>
-                  <ul className="gd-hist">
+                  <ul className="list-none m-0 p-0 flex flex-col">
                     {(ctHist || []).map((h, i_h) => (
-                      <li key={i_h}><small>{h.at}</small><span><b className="font-semibold text-strong">{h.who}</b> {h.t}</span></li>
+                      <li key={i_h} className="grid grid-cols-[92px_minmax(0,1fr)] gap-2.5 py-2 px-0 border-t border-t-line text-[12.5px] leading-[1.45] first:border-t-0"><small className="text-muted">{h.at}</small><span><b className="font-semibold text-strong">{h.who}</b> {h.t}</span></li>
                     ))}
                   </ul>
                 </section>
@@ -787,7 +833,7 @@ export default function GvDocuments() {
                   <div className="card p-3.5 flex flex-col gap-2.5">
                     <div className="row-between">
                       <span className="flex items-center gap-2 min-w-0">
-                        <span className="gd-ic w">
+                        <span className={`${IC} w-7 h-7 rounded-lg ${ICT.w}`}>
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
                           </svg>
@@ -812,7 +858,7 @@ export default function GvDocuments() {
                 ) : null}
                 {recvBad ? (
                   <div className="card py-8.5 px-6 text-center flex flex-col gap-2.5 items-center">
-                    <span className="gd-ic p w-11 h-11 rounded-[14px]">
+                    <span className={`${IC} w-11 h-11 rounded-[14px] ${ICT.p}`}>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" />
                       </svg>
@@ -860,7 +906,7 @@ export default function GvDocuments() {
               </div>
               <div className="grid grid-cols-7 gap-2.5">
                 {(kpis || []).map((k, i_k) => (
-                  <button key={i_k} className={k.cls} type="button" aria-pressed={k.on} onClick={k.pick}><b>{k.n}</b><small>{k.label}</small></button>
+                  <button key={i_k} className={k.cls} type="button" aria-pressed={k.on} onClick={k.pick}><b className={k.bCls}>{k.n}</b><small className="text-[12px] text-muted leading-[1.3]">{k.label}</small></button>
                 ))}
               </div>
               {rIsTq ? (
@@ -873,7 +919,7 @@ export default function GvDocuments() {
                             <div><h3 className="m-0">Rà soát hồ sơ 2026</h3><small className="muted">Đang mở từ 01/12 · hạn xác nhận 15/12/2026</small></div>
                             <b className="text-[18px] text-strong">{ky.done} / {ky.total} <small className="muted text-[12px] font-medium">đã xác nhận</small></b>
                           </div>
-                          <div className="gd-prog"><i style={{ width: `${ky.pct}%` }} /></div>
+                          <div className={`h-2 ${BAR}`}><i className={`${BAR_I} bg-[#0f6b4e]`} style={{ width: `${ky.pct}%` }} /></div>
                           <small className="muted">Đã cập nhật {ky.cn} · Không có bản mới {ky.km} · còn {ky.left} hồ sơ thuộc {ky.people} người</small>
                           {" "}
                           <b className="text-[13px] text-strong mt-1">Còn những ai</b>
@@ -911,7 +957,7 @@ export default function GvDocuments() {
                       {(lt || []).map((l, i_l) => (
                         <button key={i_l} className={l.cls} type="button" onClick={l.pick}>
                           <span>{l.name}</span>
-                          <span className="gd-ltb"><i style={{ width: `${l.pct}%` }} /></span>
+                          <span className={`h-2 ${BAR}`}><i className={`${BAR_I} bg-[#a12a2a]`} style={{ width: `${l.pct}%` }} /></span>
                           <span className="text-right text-[#4b5563] tabular-nums">{l.n}/8 thiếu</span>
                         </button>
                       ))}
@@ -922,25 +968,25 @@ export default function GvDocuments() {
                     <div className="row-between pt-3.5 pb-2 px-4">
                       <div><h3 className="m-0">Theo người phụ trách</h3><small className="muted">Sắp theo số hồ sơ chưa xác nhận</small></div>
                     </div>
-                    <div className="gd-pr h">
+                    <div className={PR + TR_H}>
                       <span>Người phụ trách</span>
-                      <span className="r">Hồ sơ</span>
-                      <span className="r">Thiếu ngăn</span>
-                      <span className="r">Chưa cập nhật</span>
-                      <span className="r">Chưa xác nhận</span>
-                      <span className="r">Tệp</span>
-                      <span className="r">Gần nhất</span>
+                      <span className={NUM}>Hồ sơ</span>
+                      <span className={NUM}>Thiếu ngăn</span>
+                      <span className={NUM}>Chưa cập nhật</span>
+                      <span className={NUM}>Chưa xác nhận</span>
+                      <span className={NUM}>Tệp</span>
+                      <span className={NUM}>Gần nhất</span>
                       <span />
                     </div>
                     {(people || []).map((p, i_p) => (
-                      <div key={i_p} className="gd-pr">
+                      <div key={i_p} className={PR + TR_D}>
                         <span className="text-[13px] flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-ellipsis"><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{p.ini}</span>{p.name}</span>
-                        <span className="r">{p.n}</span>
-                        <span className="r">{p.miss}</span>
-                        <span className="r"><span className={p.staleCls}>{p.stale}</span></span>
-                        <span className="r"><span className={p.unCls}>{p.un}</span></span>
-                        <span className="r">{p.files}</span>
-                        <span className="r">{p.last}</span>
+                        <span className={NUM}>{p.n}</span>
+                        <span className={NUM}>{p.miss}</span>
+                        <span className={NUM}><span className={p.staleCls}>{p.stale}</span></span>
+                        <span className={NUM}><span className={p.unCls}>{p.un}</span></span>
+                        <span className={NUM}>{p.files}</span>
+                        <span className={NUM}>{p.last}</span>
                         <span className="text-right"><button className="link min-h-5.5 text-[12.5px]" type="button" onClick={p.open}>Xem hồ sơ</button></span>
                       </div>
                     ))}
@@ -969,18 +1015,18 @@ export default function GvDocuments() {
                     <span className="small muted">{rCount} / 10 hồ sơ</span>
                   </div>
                   <section className="card p-0 overflow-hidden">
-                    <div className="gd-dr h">
+                    <div className={DR + TR_H}>
                       <span>STT</span>
                       <span>Hồ sơ</span>
                       <span>Người phụ trách</span>
                       <span>Đang thiếu</span>
-                      <span className="r">Tệp</span>
+                      <span className={NUM}>Tệp</span>
                       <span>Cập nhật gần nhất</span>
                       <span>Tình trạng</span>
                       <span>Kỳ rà soát</span>
                     </div>
                     {(dRows || []).map((r, i_r) => (
-                      <div key={i_r} className="gd-dr">
+                      <div key={i_r} className={DR + TR_D}>
                         <span className="muted">{r.i}</span>
                         {" "}
                         <span className="min-w-0">
@@ -1010,7 +1056,7 @@ export default function GvDocuments() {
                           <small className="muted">{r.missSub}</small>
                         </span>
                         {" "}
-                        <span className="r">{r.files}</span>
+                        <span className={NUM}>{r.files}</span>
                         {" "}
                         <span><span className="block">{r.updRel}</span><small className="muted">{r.upd}</small></span>
                         {" "}
@@ -1018,7 +1064,7 @@ export default function GvDocuments() {
                         {" "}
                         <span>
                           {r.rvBtn ? (
-                            <button className="gd-rvb chua" type="button" onClick={r.rvPick}>Xác nhận…</button>
+                            <button className={RVB + RVB_CHUA} type="button" onClick={r.rvPick}>Xác nhận…</button>
                           ) : null}
                           {r.rvChipOn ? (
                             <>
@@ -1077,8 +1123,8 @@ export default function GvDocuments() {
                         <span className={g.chip}>{g.st}</span>
                       </div>
                       {(g.files || []).map((f, i_f) => (
-                        <div key={i_f} className="gd-fl">
-                          <span className={`${f.icCls} w-6 h-6`}>
+                        <div key={i_f} className={FL}>
+                          <span className={`${IC} w-6 h-6 rounded-lg ${f.icCls}`}>
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
                             </svg>
@@ -1088,7 +1134,7 @@ export default function GvDocuments() {
                         </div>
                       ))}
                       {g.empty ? (
-                        <div className="gd-fl text-muted">Chưa có tệp. Thả tệp vào đây để tải vào đúng ngăn.</div>
+                        <div className={`${FL} text-muted`}>Chưa có tệp. Thả tệp vào đây để tải vào đúng ngăn.</div>
                       ) : null}
                     </div>
                   ))}

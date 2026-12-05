@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./GvAdmin.css";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -69,6 +68,63 @@ const WHO6 = {
   admin: { ini: 'TQ', name: 'Trần Minh Quân', sub: 'Quản trị hệ thống · Phòng CNTT' }
 };
 const INI = { 'Phạm Thu Hà': 'PH', 'Đỗ Văn Long': 'ĐL', 'Lê Minh Tâm': 'LT', 'Nguyễn Văn An': 'NA', 'Vũ Thị Lan': 'VL', 'Trần Quốc Bảo': 'TB', 'Trần Minh Quân': 'TQ', 'Hoàng Gia Huy': 'HH', 'Hệ thống': 'HT' };
+/* ---------- Lớp Tailwind dùng chung trong màn ---------- */
+// Đầu bảng (tiêu đề, nút) phía trên các hàng.
+const TH = 'flex gap-2.5 items-center justify-between pt-3 pb-2.5 px-3.5 flex-wrap';
+// Hàng bảng (cột đặt riêng, COLS): ROW_H là hàng tiêu đề. rowCls cho hàng dữ liệu: btn hàng bấm được, on đang chọn, dim mờ.
+const ROW = 'grid gap-2 items-center py-2 px-3.5 border-t border-t-line w-full text-left [&>span]:min-w-0';
+const ROW_H = ROW + ' bg-[#fbfbfc] text-muted text-[12px] font-semibold min-h-8.5';
+const ON = ' bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]';
+const rowCls = (cols, btn, on, dim) => ROW + ' text-[13px] min-h-10.5 ' + cols
+  + (btn ? ' border-0 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] cursor-pointer' + (on ? '' : ' bg-transparent hover:bg-[#f7f8fa]') : '')
+  + (on ? ON : '') + (dim ? ' text-[#9aa1ad]' : ' text-inherit');
+const COLS = {
+  fld: 'grid-cols-[128px_minmax(0,1fr)_84px_62px_90px]', k: 'grid-cols-[50px_minmax(0,1fr)_70px_56px_96px]', knl: 'grid-cols-[58px_minmax(0,1fr)_120px]',
+  pi: 'grid-cols-[minmax(0,1fr)_minmax(0,1fr)_56px_96px_96px_92px]', u: 'grid-cols-[minmax(0,1fr)_96px_120px]', kdv: 'grid-cols-[170px_minmax(0,1fr)_minmax(0,1fr)]',
+  sync: 'grid-cols-[minmax(0,1fr)_92px_48px_48px_36px]'
+};
+// Số căn phải trong hàng bảng.
+const NUM = 'text-right tabular-nums';
+// Người: ảnh đại diện và tên, cắt bớt chữ khi hẹp.
+const WHO = 'flex items-center gap-2 min-w-0 [&_span]:overflow-hidden [&_span]:text-ellipsis [&_span]:whitespace-nowrap';
+// Mục menu quản trị; MI_ON là mục đang mở.
+const MI = 'flex flex-col gap-px w-full py-1.75 px-2.25 border-0 rounded-[9px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] text-left cursor-pointer';
+const MI_OFF = ' bg-transparent text-fg [font-weight:inherit] hover:bg-[#f5f6f8]';
+const MI_ON = ' bg-[#f2f5fc] text-primary font-semibold';
+// Mục danh sách loại công việc.
+const LI = 'flex flex-col gap-0.75 w-full py-2.5 px-3.5 border-0 border-t border-t-line [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer text-inherit';
+// Nút trạng thái trường mở rộng.
+const TG = 'border border-line-strong rounded-full py-px px-2.25 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer';
+// Ô nhập giả trên biểu mẫu xem trước (IN_PV) và điều kiện hiện trường.
+const IN = 'border border-[#d6dae1] rounded-[10px] bg-white py-1.75 px-2.75 text-[13px] flex gap-1.5 flex-wrap';
+const IN_PV = IN + ' min-h-9 items-center';
+const COND = 'text-[11.5px] rounded-md py-px px-1.75 self-start';
+// Nút chọn người nhận bàn giao.
+const PK = 'rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer';
+// Bước của quy trình: số thứ tự đổi màu theo STEP_T.
+const STEP = 'grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 py-1.75 px-0 text-[13px] leading-[1.45] relative';
+const STEP_I = 'w-5.5 h-5.5 rounded-full not-italic text-[11.5px] font-bold inline-flex items-center justify-center';
+const STEP_T = { '': ' bg-[#e8edf8] text-primary', ok: ' bg-[#e3f4ec] text-[#0f6b4e]', wait: ' bg-[#fdf1dc] text-[#8a5300]' };
+// Ô vai trò gói theo đơn vị (bấm để đổi): màu theo giá trị, viền theo giá trị hoặc báo lỗi.
+const ROLE = 'h-7 rounded-lg border [font-family:inherit] [font-style:inherit] leading-[inherit] text-[11.5px] cursor-pointer py-0 px-2 text-left whitespace-nowrap overflow-hidden text-ellipsis';
+const ROLE_V = { inh: ' bg-white text-muted border-dashed font-medium', use: ' bg-[#e3f4ec] text-[#0f6b4e] font-semibold', mgr: ' bg-[#e8edf8] text-primary font-semibold', off: ' bg-[#fde7e7] text-[#a12a2a] font-semibold' };
+const ROLE_BD = { inh: ' border-line-strong', use: ' border-[#c9e7d8]', mgr: ' border-[#c9d6f0]', off: ' border-[#f3c9c9]' };
+const ROLE_ERR = ' border-[#fb2c36] [box-shadow:0_0_0_2px_#fef2f2]';
+// Giá trị hiệu lực của gói.
+const EFF_B = { use: 'font-semibold text-[#0f6b4e]', mgr: 'font-semibold text-primary', off: 'font-semibold text-[#a12a2a]', err: 'font-semibold text-error' };
+// Nút chọn dạng viên thuốc (đơn vị, kênh, bộ lọc); CC_ON là đang chọn.
+const CC = 'border rounded-full py-px px-2.25 [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer';
+const CC_OFF = ' border-line-strong bg-white text-[#4b5563] [font-weight:inherit]';
+const CC_ON = ' bg-[#e8edf8] border-[#c9d6f0] text-primary font-semibold';
+// Dòng nhãn và giá trị.
+const LN = 'grid grid-cols-[128px_minmax(0,1fr)] gap-2 text-[13px] items-baseline';
+// Chấm tròn 9px (màu đặt riêng).
+const DOT = 'w-2.25 h-2.25 rounded-full inline-block';
+// Ô một chữ số của mã liên kết.
+const OTP = 'w-7.5 h-9.5 border border-[#c9d6f0] bg-[#f7f9fd] rounded-lg inline-flex items-center justify-center text-[18px] font-bold text-primary tabular-nums';
+// Khung trang đăng nhập xem trước và biểu trưng.
+const LC = 'w-95 max-w-full bg-white border border-line-strong rounded-2xl p-6 flex flex-col gap-3 [box-shadow:0_8px_24px_rgb(16_24_40_/_.06)]';
+const MK = 'w-8.5 h-8.5 rounded-[10px] bg-primary text-white font-bold inline-flex items-center justify-center';
 const seg = (opts, cur, pick) => opts.map(([id, label]) => ({ label, on: cur === id, cls: cur === id ? 'on' : '', pick: () => pick(id) }));
 const MENU = [
   { label: 'Danh mục', items: [['loai', 'Phân loại công việc'], ['k', 'Tiêu chí Điểm K'], ['knl', 'Danh mục KNL'], ['knlcn', 'KNL cá nhân']] },
@@ -235,7 +291,7 @@ function useGvAdmin() {
   const set = (p) => setState(p);
   const secId = s.sec || 'loai';
   const sec = SECS[secId];
-  const menu = MENU.map((g) => ({ label: g.label, items: g.items.map(([id, label]) => ({ label, cur: id === secId ? 'page' : 'false', cls: 'ga-mi' + (id === secId ? ' on' : ''), pick: () => set({ sec: id }) })) }));
+  const menu = MENU.map((g) => ({ label: g.label, items: g.items.map(([id, label]) => ({ label, cur: id === secId ? 'page' : 'false', cls: MI + (id === secId ? MI_ON : MI_OFF), pick: () => set({ sec: id }) })) }));
   // loai
   const lst = s.lst || 'on';
   const loaisF = LOAI.filter((l) => (lst === 'on') === l.on);
@@ -244,32 +300,32 @@ function useGvAdmin() {
   const fstop = Object.assign({}, FSTOP0, s.fstop || {});
   const flds = lsel.fields.map(([code, label, type, opts, req]) => {
     const stop = !!fstop[code];
-    return { code, label, type, opts: opts.length ? opts.join(' · ') : 'không có lựa chọn', req: req ? 'Có' : '—', cls: 'ga-r ga-c-fld' + (stop ? ' dim' : ''), tg: stop ? 'Ngừng' : 'Đang dùng', tgCls: 'ga-tg' + (stop ? ' stop' : ''), toggle: () => set({ fstop: Object.assign({}, fstop, { [code]: !stop }) }) };
+    return { code, label, type, opts: opts.length ? opts.join(' · ') : 'không có lựa chọn', req: req ? 'Có' : '—', cls: rowCls(COLS.fld, false, false, stop), tg: stop ? 'Ngừng' : 'Đang dùng', tgCls: TG + (stop ? ' text-[#9aa1ad] bg-[#f5f6f8]' : ' bg-white text-[#0f6b4e]'), toggle: () => set({ fstop: Object.assign({}, fstop, { [code]: !stop }) }) };
   });
   const cond = 'Hiện khi Loại = ' + lsel.code;
   const pv = [
-    { label: 'Tên công việc', req: true, ph: 'Nhập tên công việc', inCls: 'ga-in', opts: [], cond: '' },
-    { label: 'Loại công việc', req: true, ph: lsel.name, inCls: 'ga-in v', opts: [], cond: '' },
-    { label: 'Ban/Phòng chủ trì', req: lsel.req, ph: lsel.req ? 'Bắt buộc với loại này' : 'Không bắt buộc với loại này', inCls: 'ga-in', opts: [], cond: '' },
-    { label: 'Hạn hoàn thành', req: true, ph: 'dd/mm/yyyy', inCls: 'ga-in', opts: [], cond: '' }
-  ].map((f) => Object.assign(f, { condCls: 'ga-cond base' })).concat(lsel.fields.filter((f) => !fstop[f[0]]).map(([code, label, type, opts, req]) => ({ label, req, ph: PH[type], inCls: 'ga-in', opts: opts.map((t) => ({ t })), cond: cond + (req ? ' · bắt buộc' : ''), condCls: 'ga-cond' })))
+    { label: 'Tên công việc', req: true, ph: 'Nhập tên công việc', inCls: IN_PV + ' text-[#9aa1ad]', opts: [], cond: '' },
+    { label: 'Loại công việc', req: true, ph: lsel.name, inCls: IN_PV + ' text-strong', opts: [], cond: '' },
+    { label: 'Ban/Phòng chủ trì', req: lsel.req, ph: lsel.req ? 'Bắt buộc với loại này' : 'Không bắt buộc với loại này', inCls: IN_PV + ' text-[#9aa1ad]', opts: [], cond: '' },
+    { label: 'Hạn hoàn thành', req: true, ph: 'dd/mm/yyyy', inCls: IN_PV + ' text-[#9aa1ad]', opts: [], cond: '' }
+  ].map((f) => Object.assign(f, { condCls: COND + ' text-muted bg-[#f5f6f8]' })).concat(lsel.fields.filter((f) => !fstop[f[0]]).map(([code, label, type, opts, req]) => ({ label, req, ph: PH[type], inCls: IN_PV + ' text-[#9aa1ad]', opts: opts.map((t) => ({ t })), cond: cond + (req ? ' · bắt buộc' : ''), condCls: COND + ' text-primary bg-[#f2f5fc]' })))
     .map((f) => Object.assign(f, { hasOpts: f.opts.length > 0, noOpts: f.opts.length === 0, hasCond: !!f.cond }));
   // k
   const kf = s.kf || 'all';
   const kselId = s.ksel || 'K21';
   const kList = KC.filter((k) => kf === 'all' || k[2] === kf);
   const kRow = (k) => ({ code: k[0], name: k[1], type: k[2] === 'th' ? 'Thưởng' : 'Phạt', typeChip: k[2] === 'th' ? 'chip chip-ok' : 'chip chip-err', max: (k[2] === 'th' ? '+' : '−') + k[3] + ',0', scope: k[4], st: k[5] ? 'Hoạt động' : 'Vô hiệu hóa', stChip: k[5] ? 'chip chip-ok' : 'chip chip-plain' });
-  const kRows = kList.map((k) => Object.assign(kRow(k), { cls: 'ga-r ga-rb ga-c-k' + (k[0] === kselId ? ' on' : '') + (k[5] ? '' : ' dim'), pick: () => set({ ksel: k[0] }) }));
+  const kRows = kList.map((k) => Object.assign(kRow(k), { cls: rowCls(COLS.k, true, k[0] === kselId, !k[5]), pick: () => set({ ksel: k[0] }) }));
   const kc = KC.find((k) => k[0] === kselId);
   const ksel = Object.assign(kRow(kc), { desc: kc[6], maxN: kc[3] + ',0', types: [['th', 'Thưởng'], ['ph', 'Phạt']].map(([id, label]) => ({ label, cls: kc[2] === id ? 'on' : '' })), scopes: ['K cá nhân', 'K phòng', 'Cả hai'].map((x) => ({ label: x, cls: kc[4] === x ? 'on' : '' })), used: 'Đã có ' + kc[7] + ' hồ sơ K dùng tiêu chí này trong năm 2026 nên không xóa được, chỉ vô hiệu hóa. Hồ sơ cũ giữ nguyên.', toggleLabel: kc[5] ? 'Vô hiệu hóa' : 'Kích hoạt lại' });
   // knl
   const knlId = s.knlSel || 'KNL01';
   const knlSt = (k) => (k[3] === '01/07/2026' ? ['Mới từ 01/07', 'chip chip-info'] : ['Đang dùng', 'chip chip-ok']);
-  const knlRows = KNL.map((k) => ({ code: k[0], name: k[1], eff: k[3] + ' → không thời hạn', st: knlSt(k)[0], stChip: knlSt(k)[1], cls: 'ga-r ga-rb ga-c-knl' + (k[0] === knlId ? ' on' : ''), pick: () => set({ knlSel: k[0] }) }));
+  const knlRows = KNL.map((k) => ({ code: k[0], name: k[1], eff: k[3] + ' → không thời hạn', st: knlSt(k)[0], stChip: knlSt(k)[1], cls: rowCls(COLS.knl, true, k[0] === knlId), pick: () => set({ knlSel: k[0] }) }));
   const kk = KNL.find((k) => k[0] === knlId);
   const knl = { code: kk[0], name: kk[1], desc: kk[2], from: kk[3], to: 'Không thời hạn', live: 'Có', st: knlSt(kk)[0], stChip: knlSt(kk)[1], used: 'Đang phân bổ trên ' + kk[4] + ' công việc chưa xong nên không xóa được, chỉ vô hiệu hóa. Phân bổ cũ giữ nguyên.' };
-  const LV_CLS = ['t1', 't2', 't3'];
-  const levels = LEVELS.map((t, i) => ({ t, cls: LV_CLS[Math.floor(i / 3)] }));
+  const LV_CLS = [' bg-[#e3f4ec] border-[#c9e7d8] text-[#0f6b4e]', ' bg-[#e8edf8] border-[#c9d6f0] text-primary', ' bg-[#fdf1dc] border-[#f0d9ad] text-[#8a5300]'];
+  const levels = LEVELS.map((t, i) => ({ t, cls: 'text-center py-1.5 px-0 rounded-lg border text-[12.5px] font-semibold tabular-nums' + LV_CLS[Math.floor(i / 3)] }));
   // knlcn
   const ev = (e) => (e && e.target && typeof e.target.value === 'string') ? e.target.value : '';
   const pcKnl = s.pcKnl || 'KNL05';
@@ -291,7 +347,7 @@ function useGvAdmin() {
   const piRows = piList.map((p) => {
     const future = p.from.slice(-4) === '2027';
     const st = p.isNew ? ['Mới thêm', 'chip chip-info'] : p.closedNow ? ['Vừa tự đóng', 'chip chip-warn'] : p.to ? ['Đã đóng', 'chip chip-plain'] : future ? ['Kỳ sau', 'chip chip-plain'] : ['Hiện tại', 'chip chip-ok'];
-    return { who: p.who, ini: INI[p.who], knl: p.knl, pi: p.pi, from: p.from, to: p.to || 'Hiện tại', st: st[0], stChip: st[1], cls: 'ga-r ga-c-pi' + (p.isNew ? ' on' : '') + (p.to && !p.closedNow ? ' dim' : '') };
+    return { who: p.who, ini: INI[p.who], knl: p.knl, pi: p.pi, from: p.from, to: p.to || 'Hiện tại', st: st[0], stChip: st[1], cls: rowCls(COLS.pi, false, p.isNew, p.to && !p.closedNow) };
   });
   const pcOkMsg = pcKnl === 'KNL05' ? 'Hợp lệ. Giai đoạn đang mở của Đỗ Văn Long cho KNL05 (Pi 0,94 từ 01/01/2026) sẽ tự đóng vào ' + prevDay + '.' : 'Hợp lệ. Đỗ Văn Long chưa có giai đoạn KNL04 nào đang mở.';
   const pcSavedMsg = sv && sv.knl === 'KNL05' ? 'Đã lưu. Giai đoạn Pi 0,94 của KNL05 đã đóng vào ' + sv.prev + '.' : 'Đã lưu giai đoạn mới.';
@@ -300,7 +356,7 @@ function useGvAdmin() {
   const uOver = s.uOver || {};
   const uOf = (u) => Object.assign({}, u, uOver[u.id] || {});
   const usId = s.usel || 'long';
-  const users = USERS.map(uOf).map((u) => ({ name: u.name, code: u.code, ini: INI[u.name], unit: u.unit, role: ROLE_L[u.role], adm: ADM_L[u.adm], st: 'Hoạt động', stChip: 'chip chip-ok', cls: 'ga-r ga-rb ga-c-u' + (u.id === usId ? ' on' : ''), pick: () => set({ usel: u.id, bg: false, bgSent: false }) }));
+  const users = USERS.map(uOf).map((u) => ({ name: u.name, code: u.code, ini: INI[u.name], unit: u.unit, role: ROLE_L[u.role], adm: ADM_L[u.adm], st: 'Hoạt động', stChip: 'chip chip-ok', cls: rowCls(COLS.u, true, u.id === usId), pick: () => set({ usel: u.id, bg: false, bgSent: false }) }));
   const uu = uOf(USERS.find((u) => u.id === usId));
   const setU = (p) => set({ uOver: Object.assign({}, uOver, { [uu.id]: Object.assign({}, uOver[uu.id] || {}, p) }) });
   const us = {
@@ -312,9 +368,9 @@ function useGvAdmin() {
   const bgTo = s.bgTo || 'an';
   const bgSent = !!s.bgSent;
   const bgSteps = [
-    { n: '1', t: 'Gửi hồ sơ “Bàn giao khi chuyển phòng”', sub: 'người chuyển, phòng mới, ngày chuyển, người nhận', cls: 'ga-step' + (bgSent ? ' ok' : '') },
-    { n: '2', t: 'Lãnh đạo Phòng Tổng hợp duyệt', sub: 'tuyến 1 cấp · được đổi người nhận trước khi duyệt', cls: 'ga-step' + (bgSent ? ' wait' : '') },
-    { n: '3', t: 'Luồng “Áp kết quả bàn giao” chạy sau khi duyệt', sub: 'chuyển 4 việc cho người nhận, giữ vai trò và %; phân công cũ kết thúc 04/12, phân công Phòng Kế hoạch bắt đầu 05/12; báo người nhận và người chuyển', cls: 'ga-step' }
+    { n: '1', t: 'Gửi hồ sơ “Bàn giao khi chuyển phòng”', sub: 'người chuyển, phòng mới, ngày chuyển, người nhận', tone: bgSent ? 'ok' : '' },
+    { n: '2', t: 'Lãnh đạo Phòng Tổng hợp duyệt', sub: 'tuyến 1 cấp · được đổi người nhận trước khi duyệt', tone: bgSent ? 'wait' : '' },
+    { n: '3', t: 'Luồng “Áp kết quả bàn giao” chạy sau khi duyệt', sub: 'chuyển 4 việc cho người nhận, giữ vai trò và %; phân công cũ kết thúc 04/12, phân công Phòng Kế hoạch bắt đầu 05/12; báo người nhận và người chuyển', tone: '' }
   ];
   const waitsDone = !!s.actDone;
   // tn
@@ -328,7 +384,7 @@ function useGvAdmin() {
   const hourEff = (uid) => { let u = uid; while (u) { if (hours[u]) return { v: hours[u], from: u }; u = UNITS.find((x) => x.id === u).parent; } return { v: '07:00', from: 'all' }; };
   const nextNew = { inh: 'use', use: 'mgr', mgr: 'off', off: 'inh' };
   const tu = UNITS.find((x) => x.id === tnu);
-  const tnUnits = UNITS.map((u) => ({ name: u.name, cls: 'ga-cc' + (u.id === tnu ? ' on' : ''), pick: () => set({ tnu: u.id }) }));
+  const tnUnits = UNITS.map((u) => ({ name: u.name, cls: CC + (u.id === tnu ? CC_ON : CC_OFF), pick: () => set({ tnu: u.id }) }));
   const gvOffAt = effOf(tnu, 0).v === 'off';
   const tnErrs = [];
   const tnPacks = MODS.map((m, mi) => {
@@ -337,9 +393,9 @@ function useGvAdmin() {
     const role = v === 'inh' ? 'Kế thừa (' + R_LABEL[pe ? pe.v : 'off'] + ')' : R_LABEL[v];
     const blocked = m[2] && gvOffAt && ['use', 'mgr'].indexOf(e.v) >= 0;
     const base = { name: m[0], dep: m[1], role, pick: () => setV(tnu, mi, nextNew[v]), tip: 'Bấm để đổi: Kế thừa → Sử dụng → Quản lý → Ẩn' };
-    if (blocked && v !== 'inh') { tnErrs.push(m[0]); return { ...base, cls: 'ga-role ' + v + ' err', effPre: '', eff: 'Cần gói Giao việc', effCls: 'err', hasNote: true, note: 'cho đơn vị này', noteCls: 'err' }; }
-    if (blocked) return { ...base, cls: 'ga-role ' + v, effPre: 'Hiệu lực: ', eff: 'Ẩn', effCls: 'off', hasNote: true, note: 'Giao việc đang Ẩn', noteCls: '' };
-    return { ...base, cls: 'ga-role ' + v, effPre: 'Hiệu lực: ', eff: R_LABEL[e.v], effCls: e.v, hasNote: v === 'inh' && !!e.from, note: e.from ? 'từ ' + uName(e.from) : '', noteCls: '' };
+    if (blocked && v !== 'inh') { tnErrs.push(m[0]); return { ...base, cls: ROLE + ROLE_V[v] + ROLE_ERR, effPre: '', eff: 'Cần gói Giao việc', effCls: EFF_B.err, hasNote: true, note: 'cho đơn vị này', noteCls: 'text-error' }; }
+    if (blocked) return { ...base, cls: ROLE + ROLE_V[v] + ROLE_BD[v], effPre: 'Hiệu lực: ', eff: 'Ẩn', effCls: EFF_B.off, hasNote: true, note: 'Giao việc đang Ẩn', noteCls: '' };
+    return { ...base, cls: ROLE + ROLE_V[v] + ROLE_BD[v], effPre: 'Hiệu lực: ', eff: R_LABEL[e.v], effCls: EFF_B[e.v], hasNote: v === 'inh' && !!e.from, note: e.from ? 'từ ' + uName(e.from) : '', noteCls: '' };
   });
   const nhEff = effOf(tnu, 1).v;
   const nhOn = !gvOffAt && ['use', 'mgr'].indexOf(nhEff) >= 0;
@@ -365,7 +421,7 @@ function useGvAdmin() {
   const chipsOf = (arr, inhText) => arr === null ? [{ t: inhText, cls: 'chip chip-plain' }] : (arr.length ? arr.map((c) => ({ t: chName(c), cls: 'chip chip-info' })) : [{ t: 'Chỉ trong ứng dụng', cls: 'chip chip-warn' }]);
   const kdvSel = s.kdvSel || 'th';
   const depth = (u) => (u.parent ? 1 + depth(UNITS.find((x) => x.id === u.parent)) : 0);
-  const kdvRows = UNITS.map((u) => { const own = kdvOf(u.id); const e = kdvEff(u.id); return { name: u.name, pad: depth(u) * 16, set: chipsOf(own, 'Kế thừa'), eff: chipsOf(e.v, ''), by: e.from ? 'do ' + uName(e.from) + ' quyết định' : '', cls: 'ga-r ga-rb ga-c-kdv' + (u.id === kdvSel ? ' on' : ''), pick: () => set({ kdvSel: u.id }) }; });
+  const kdvRows = UNITS.map((u) => { const own = kdvOf(u.id); const e = kdvEff(u.id); return { name: u.name, pad: depth(u) * 16, set: chipsOf(own, 'Kế thừa'), eff: chipsOf(e.v, ''), by: e.from ? 'do ' + uName(e.from) + ' quyết định' : '', cls: rowCls(COLS.kdv, true, u.id === kdvSel), pick: () => set({ kdvSel: u.id }) }; });
   const chUseOf = (id) => { const l = UNITS.filter((u) => (kdvOf(u.id) || []).indexOf(id) >= 0).map((u) => (u.parent ? u.name : 'Cấp công ty, đơn vị con kế thừa')); return l.length ? l.join(', ') : 'Chưa đơn vị nào chọn'; };
   const chUse = { eo: chUseOf('eo'), zl: chUseOf('zl') };
   const ko = kdvOf(kdvSel);
@@ -375,13 +431,13 @@ function useGvAdmin() {
     name: uName(kdvSel),
     modes: seg([['inh', 'Kế thừa'], ['app', 'Chỉ trong ứng dụng'], ['pick', 'Chọn kênh']], kMode, (id) => setK(id === 'inh' ? null : id === 'app' ? [] : ['eo'])),
     isPick: kMode === 'pick',
-    chs: CH.map(([id, t]) => { const on = kMode === 'pick' && ko.indexOf(id) >= 0; return { t, on, cls: 'ga-cc' + (on ? ' on' : ''), pick: () => { const cur = ko || []; const nxt = on ? cur.filter((x) => x !== id) : cur.concat([id]); setK(nxt.length ? nxt : []); } }; })
+    chs: CH.map(([id, t]) => { const on = kMode === 'pick' && ko.indexOf(id) >= 0; return { t, on, cls: CC + (on ? CC_ON : CC_OFF), pick: () => { const cur = ko || []; const nxt = on ? cur.filter((x) => x !== id) : cur.concat([id]); setK(nxt.length ? nxt : []); } }; })
   };
   const lk = s.lk || 0;
   const lkSteps = [
-    { n: '1', t: 'Lấy mã liên kết', sub: 'mã 6 số, chỉ hiện cho chính chủ', cls: 'ga-step' + (lk >= 1 ? ' ok' : '') },
-    { n: '2', t: 'Gửi mã cho tài khoản Zalo của Giao việc', sub: 'trong 15 phút', cls: 'ga-step' + (lk >= 2 ? ' ok' : (lk === 1 ? ' wait' : '')) },
-    { n: '3', t: lk >= 2 ? 'Đã xác minh · nhận được tin qua Zalo' : 'Xác minh', sub: lk >= 2 ? 'liên kết lúc 04/12 09:06' : 'cổng nhận đúng mã thì liên kết mới được dùng', cls: 'ga-step' + (lk >= 2 ? ' ok' : '') }
+    { n: '1', t: 'Lấy mã liên kết', sub: 'mã 6 số, chỉ hiện cho chính chủ', tone: lk >= 1 ? 'ok' : '' },
+    { n: '2', t: 'Gửi mã cho tài khoản Zalo của Giao việc', sub: 'trong 15 phút', tone: lk >= 2 ? 'ok' : (lk === 1 ? 'wait' : '') },
+    { n: '3', t: lk >= 2 ? 'Đã xác minh · nhận được tin qua Zalo' : 'Xác minh', sub: lk >= 2 ? 'liên kết lúc 04/12 09:06' : 'cổng nhận đúng mã thì liên kết mới được dùng', tone: lk >= 2 ? 'ok' : '' }
   ];
   // vh
   const vt = s.vt || 'sync';
@@ -398,7 +454,7 @@ function useGvAdmin() {
     isLoai: secId === 'loai', isK: secId === 'k', isKnl: secId === 'knl', isKnlcn: secId === 'knlcn', isUser: secId === 'user', isTn: secId === 'tn', isKenh: secId === 'kenh', isVh: secId === 'vh', isSso: secId === 'sso',
     loaiCount: String(loaisF.length),
     lstOpts: seg([['on', 'Đang hoạt động'], ['off', 'Đã tạm ngừng']], lst, (id) => set({ lst: id, lt: null })),
-    loais: loaisF.map((l) => ({ code: l.code, name: l.name, meta: 'Áp dụng: ' + l.scope + ' · ' + (l.req ? 'bắt buộc Ban/Phòng chủ trì' : 'không bắt buộc chủ trì') + ' · ' + l.fields.length + ' trường', cls: 'ga-li' + (l.code === ltId ? ' on' : '') + (l.on ? '' : ' dim'), pick: () => set({ lt: l.code }) })),
+    loais: loaisF.map((l) => ({ code: l.code, name: l.name, meta: 'Áp dụng: ' + l.scope + ' · ' + (l.req ? 'bắt buộc Ban/Phòng chủ trì' : 'không bắt buộc chủ trì') + ' · ' + l.fields.length + ' trường', cls: LI + (l.code === ltId ? ON : ' bg-transparent hover:bg-[#f7f8fa]'), bCls: 'font-semibold text-[13.5px]' + (l.on ? ' text-strong' : ' text-[#9aa1ad]'), pick: () => set({ lt: l.code }) })),
     lsel: { name: lsel.name }, flds, noFld: flds.length === 0, pv,
     kfOpts: seg([['all', 'Tất cả'], ['th', 'Thưởng'], ['ph', 'Phạt']], kf, (id) => set({ kf: id })),
     kRows, kShown: String(kRows.length), kTotal: kf === 'all' ? '33' : kf === 'th' ? '19' : '14', ksel,
@@ -413,7 +469,7 @@ function useGvAdmin() {
     openBg: () => set({ bg: true, usel: 'long' }), closeBg: () => set({ bg: false }), bgOpen: !!s.bg && usId === 'long',
     bgTasks: BG_TASKS.map((t) => Object.assign({}, t, { roleChip: t.role === 'Chủ trì' ? 'chip chip-info' : 'chip chip-plain' })),
     bgTo: { name: BG_TO.find((x) => x[0] === bgTo)[1].replace('★ Trưởng phòng · ', '') },
-    bgPicks: BG_TO.map(([id, label]) => ({ label, on: id === bgTo, cls: 'ga-pk' + (id === bgTo ? ' on' : ''), pick: () => set({ bgTo: id, bgSent: false }) })),
+    bgPicks: BG_TO.map(([id, label]) => ({ label, on: id === bgTo, cls: PK + (id === bgTo ? ' border-2 border-primary py-1.25 px-2.5 bg-[#f7f9fd] text-primary font-semibold' : ' border border-line-strong bg-white py-1.5 px-2.75 text-fg [font-weight:inherit]'), pick: () => set({ bgTo: id, bgSent: false }) })),
     bgSteps, bgSent, bgNotSent: !bgSent, sendBg: () => set({ bgSent: true }),
     waits: WAITS.map((w) => ({ name: w.name, code: w.code, ini: w.name.split(' ').slice(-2).map((x) => x[0]).join(''), unit: w.unit, at: '04/12/2026 01:00', aria: 'Chọn ' + w.name, st: waitsDone ? 'Đã kích hoạt' : 'Chờ kích hoạt', stChip: waitsDone ? 'chip chip-ok' : 'chip chip-warn' })),
     activate: () => set({ actDone: true }), actLabel: waitsDone ? 'Đã kích hoạt 3 người' : 'Kích hoạt 3 người đã chọn',
@@ -436,14 +492,14 @@ function useGvAdmin() {
     logs: LOGS,
     vTabs: seg([['sync', 'Đồng bộ eOffice / HRM'], ['audit', 'Nhật ký thao tác'], ['err', 'Nhật ký lỗi'], ['health', 'Tình trạng hệ thống']], vt, (id) => set({ vt: id })),
     vIsSync: vt === 'sync', vIsAudit: vt === 'audit', vIsErr: vt === 'err', vIsHealth: vt === 'health',
-    runs: RUNS.map((r) => ({ id: r.id, at: r.at, st: r.st, chip: r.chip, n: String(r.n), ok: String(r.ok), err: String(r.err), cls: 'ga-r ga-rb ga-c-sync' + (r.id === runId ? ' on' : ''), pick: () => set({ run: r.id }) })),
+    runs: RUNS.map((r) => ({ id: r.id, at: r.at, st: r.st, chip: r.chip, n: String(r.n), ok: String(r.ok), err: String(r.err), cls: rowCls(COLS.sync, true, r.id === runId), pick: () => set({ run: r.id }) })),
     run: { id: run.id, st: run.st, lines: run.lines.map((t) => ({ t })) },
     goWait: () => set({ sec: 'user', ut: 'wait' }),
     maps: MAPS.map((m) => ({ code: m.code, unit: m.unit, ok: !!m.unit, no: !m.unit })),
-    audF: seg([['all', 'Tất cả'], ['data', 'Dữ liệu'], ['admin', 'Quản trị'], ['sync', 'Đồng bộ']], audF0, (id) => set({ audF: id })).map((c) => ({ t: c.label, cls: 'ga-cc' + (c.on ? ' on' : ''), pick: c.pick })),
+    audF: seg([['all', 'Tất cả'], ['data', 'Dữ liệu'], ['admin', 'Quản trị'], ['sync', 'Đồng bộ']], audF0, (id) => set({ audF: id })).map((c) => ({ t: c.label, cls: CC + (c.on ? CC_ON : CC_OFF), pick: c.pick })),
     auds: AUDS.filter((a) => audF0 === 'all' || a[4] === audF0).map((a) => ({ at: a[0], obj: a[1], act: a[2], who: a[3], ini: INI[a[3]] || '?' })),
     errs, errOpen: String(errs.filter((e) => e.open).length),
-    health: HEALTH.map(([st, name, v, src]) => ({ name, v, src, dot: 'ga-dot ' + st, cls: 'ga-hc' })),
+    health: HEALTH.map(([st, name, v, src]) => ({ name, v, src, dot: DOT + ' flex-none ' + (st === 'ok' ? 'bg-[#0f6b4e]' : 'bg-[#c98a14]'), cls: 'flex flex-col gap-1 p-3.5 border border-line rounded-[14px] bg-white' })),
     ssOpts: seg([['login', 'Trang đăng nhập'], ['local', 'Đăng nhập dự phòng'], ['loop', 'Lỗi phiên SSO'], ['no', 'Chưa phân quyền']], ss, (id) => set({ ss: id, retry: 0 })),
     ssUrl: ss === 'no' ? '/chua-phan-quyen' : ss === 'loop' ? '/dang-nhap?sso=loi' : '/dang-nhap',
     ssLogin: ss === 'login', ssLocal: ss === 'local', ssLoop: ss === 'loop', ssNo: ss === 'no',
@@ -460,7 +516,7 @@ export default function GvAdmin() {
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="chip">
       <main className="content">
-        <div className="page gap-3.5">
+        <div className="page max-w-none gap-3.5">
           <header className="page-head">
             <div className="flex-1 min-w-0">
               <p className="eyebrow">Quản trị › Quản trị Giao việc · {sec.group}</p>
@@ -472,7 +528,7 @@ export default function GvAdmin() {
             <nav className="flex flex-col gap-0.5 border border-line rounded-[14px] bg-white p-2.5 sticky top-4" aria-label="Menu quản trị Giao việc">
               {(menu || []).map((g, i_g) => (
                 <Fragment key={i_g}>
-                  <div className="ga-mg">{g.label}</div>
+                  <div className="text-[11px] font-semibold tracking-[.05em] uppercase text-muted pt-2.5 pb-1 px-2 first:pt-0.5">{g.label}</div>
                   {(g.items || []).map((m, i_m) => (
                     <button key={i_m} className={m.cls} type="button" aria-current={m.cur} onClick={m.pick}><span>{m.label}</span></button>
                   ))}
@@ -484,8 +540,8 @@ export default function GvAdmin() {
                 <>
                   <div className="grid grid-cols-[290px_minmax(0,1fr)] gap-3.5 items-start">
                     <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                      <div className="ga-th flex-col items-stretch">
-                        <div className="row-between"><h3>Loại công việc · {loaiCount}</h3><button className="btn sm" type="button">Thêm loại</button></div>
+                      <div className="flex flex-col gap-2.5 items-stretch justify-between pt-3 pb-2.5 px-3.5 flex-wrap">
+                        <div className="row-between"><h3 className="m-0">Loại công việc · {loaiCount}</h3><button className="btn sm" type="button">Thêm loại</button></div>
                         <div className="segmented grid-cols-[1fr_1fr]" role="radiogroup" aria-label="Trạng thái">
                           {(lstOpts || []).map((o, i_o) => (
                             <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
@@ -494,20 +550,20 @@ export default function GvAdmin() {
                       </div>
                       {(loais || []).map((l, i_l) => (
                         <button key={i_l} className={l.cls} type="button" onClick={l.pick}>
-                          <span className="row-between gap-2"><b>{l.name}</b><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{l.code}</span></span>
-                          <small>{l.meta}</small>
+                          <span className="row-between gap-2"><b className={l.bCls}>{l.name}</b><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{l.code}</span></span>
+                          <small className="text-muted text-[12px]">{l.meta}</small>
                         </button>
                       ))}
                     </section>
                     <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                      <div className="ga-th">
+                      <div className={TH}>
                         <div>
-                          <h3>Trường mở rộng — {lsel.name}</h3>
+                          <h3 className="m-0">Trường mở rộng — {lsel.name}</h3>
                           <small className="muted">Chỉ hiện trên biểu mẫu giao việc khi Loại công việc là “{lsel.name}”</small>
                         </div>
                         <button className="btn sm" type="button">Thêm trường</button>
                       </div>
-                      <div className="ga-r ga-c-fld h">
+                      <div className={`${ROW_H} ${COLS.fld}`}>
                         <span>Mã trường</span>
                         <span>Nhãn hiển thị · lựa chọn</span>
                         <span>Kiểu</span>
@@ -538,11 +594,11 @@ export default function GvAdmin() {
                     <div><h3 className="m-0">Xem trước biểu mẫu Giao việc</h3><small className="muted">Loại công việc: {lsel.name}</small></div>
                     <div className="grid grid-cols-3 gap-y-3 gap-x-4">
                       {(pv || []).map((f, i_f) => (
-                        <div key={i_f} className="ga-fld">
-                          <b>
+                        <div key={i_f} className="flex flex-col gap-1.25 min-w-0">
+                          <b className="text-[12.5px] text-strong font-semibold">
                             {f.label}
                             {f.req ? (
-                              <i> *</i>
+                              <i className="text-[#a12a2a] not-italic"> *</i>
                             ) : null}
                           </b>
                           <div className={f.inCls}>
@@ -571,19 +627,19 @@ export default function GvAdmin() {
               {isK ? (
                 <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-3.5 items-start">
                   <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                    <div className="ga-th">
-                      <div><h3>Danh mục tiêu chí Điểm K · 33</h3><small className="muted">19 tiêu chí thưởng · 14 tiêu chí phạt · 1 đã vô hiệu hóa</small></div>
+                    <div className={TH}>
+                      <div><h3 className="m-0">Danh mục tiêu chí Điểm K · 33</h3><small className="muted">19 tiêu chí thưởng · 14 tiêu chí phạt · 1 đã vô hiệu hóa</small></div>
                       <div className="segmented w-62.5" role="radiogroup" aria-label="Lọc loại">
                         {(kfOpts || []).map((o, i_o) => (
                           <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
                         ))}
                       </div>
                     </div>
-                    <div className="ga-r ga-c-k h">
+                    <div className={`${ROW_H} ${COLS.k}`}>
                       <span>Mã</span>
                       <span>Tên tiêu chí · phạm vi</span>
                       <span>Loại</span>
-                      <span className="r">Tối đa</span>
+                      <span className={NUM}>Tối đa</span>
                       <span>Trạng thái</span>
                     </div>
                     {(kRows || []).map((k, i_k) => (
@@ -591,7 +647,7 @@ export default function GvAdmin() {
                         <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{k.code}</span>
                         <span><span className="block">{k.name}</span><small className="muted">{k.scope}</small></span>
                         <span><span className={k.typeChip}>{k.type}</span></span>
-                        <span className="r font-semibold">{k.max}</span>
+                        <span className={`${NUM} font-semibold`}>{k.max}</span>
                         <span><span className={k.stChip}>{k.st}</span></span>
                       </button>
                     ))}
@@ -606,7 +662,7 @@ export default function GvAdmin() {
                       <span className="af-label">Tên tiêu chí</span>
                       <input className="input" defaultValue={ksel.name} aria-label="Tên tiêu chí" readOnly />
                     </div>
-                    <div className="af m-0"><span className="af-label">Mô tả</span><div className="ga-in v min-h-13 items-start">{ksel.desc}</div></div>
+                    <div className="af m-0"><span className="af-label">Mô tả</span><div className={`${IN} text-strong min-h-13 items-start`}>{ksel.desc}</div></div>
                     <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-2.5 items-end">
                       <div className="af m-0">
                         <span className="af-label">Điểm tối đa</span>
@@ -643,11 +699,11 @@ export default function GvAdmin() {
               {isKnl ? (
                 <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-3.5 items-start">
                   <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                    <div className="ga-th">
-                      <div><h3>Danh mục KNL · 7</h3><small className="muted">Khung năng lực dùng để phân bổ trên công việc và đánh giá 6 tháng</small></div>
+                    <div className={TH}>
+                      <div><h3 className="m-0">Danh mục KNL · 7</h3><small className="muted">Khung năng lực dùng để phân bổ trên công việc và đánh giá 6 tháng</small></div>
                       <button className="btn sm" type="button">Thêm KNL</button>
                     </div>
-                    <div className="ga-r ga-c-knl h"><span>Mã</span><span>Tên KNL · hiệu lực</span><span>Trạng thái</span></div>
+                    <div className={`${ROW_H} ${COLS.knl}`}><span>Mã</span><span>Tên KNL · hiệu lực</span><span>Trạng thái</span></div>
                     {(knlRows || []).map((k, i_k) => (
                       <button key={i_k} className={k.cls} type="button" onClick={k.pick}>
                         <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{k.code}</span>
@@ -665,7 +721,7 @@ export default function GvAdmin() {
                       <div><dt>Còn hiệu lực</dt><dd>{knl.live}</dd></div>
                     </dl>
                     <b className="text-[13px] text-strong">Mức KNL · 9 mức</b>
-                    <div className="ga-lv">
+                    <div className="grid grid-cols-9 gap-1.5">
                       {(levels || []).map((l, i_l) => (
                         <span key={i_l} className={l.cls}>{l.t}</span>
                       ))}
@@ -681,9 +737,9 @@ export default function GvAdmin() {
               {isKnlcn ? (
                 <>
                   <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                    <div className="ga-th">
+                    <div className={TH}>
                       <div>
-                        <h3>KNL & hệ số Pi cá nhân · Phòng Tổng hợp</h3>
+                        <h3 className="m-0">KNL & hệ số Pi cá nhân · Phòng Tổng hợp</h3>
                         <small className="muted">Mỗi dòng là một giai đoạn: một người, một KNL, một hệ số Pi trong một khoảng ngày</small>
                       </div>
                       <div className="flex gap-2">
@@ -691,19 +747,19 @@ export default function GvAdmin() {
                         <button className="btn sm primary" type="button" onClick={toggleAdd}>Thêm giai đoạn</button>
                       </div>
                     </div>
-                    <div className="ga-r ga-c-pi h">
+                    <div className={`${ROW_H} ${COLS.pi}`}>
                       <span>Cán bộ</span>
                       <span>KNL</span>
-                      <span className="r">Pi</span>
+                      <span className={NUM}>Pi</span>
                       <span>Từ ngày</span>
                       <span>Đến ngày</span>
                       <span>Tình trạng</span>
                     </div>
                     {(piRows || []).map((p, i_p) => (
                       <div key={i_p} className={p.cls}>
-                        <span className="ga-who"><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{p.ini}</span><span>{p.who}</span></span>
+                        <span className={WHO}><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{p.ini}</span><span>{p.who}</span></span>
                         <span>{p.knl}</span>
-                        <span className="r font-semibold">{p.pi}</span>
+                        <span className={`${NUM} font-semibold`}>{p.pi}</span>
                         <span>{p.from}</span>
                         <span>{p.to}</span>
                         <span><span className={p.stChip}>{p.st}</span></span>
@@ -767,7 +823,7 @@ export default function GvAdmin() {
                     <>
                       <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-3.5 items-start">
                         <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                          <div className="ga-th">
+                          <div className={TH}>
                             <label className="search flex-[0_1_300px]">
                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
@@ -776,10 +832,10 @@ export default function GvAdmin() {
                             </label>
                             <small className="muted">Đồng bộ từ eOffice/HRM lúc 01:00 hằng ngày</small>
                           </div>
-                          <div className="ga-r ga-c-u h"><span>Người dùng · phòng hiện tại</span><span>Vai trò</span><span>Quản trị</span></div>
+                          <div className={`${ROW_H} ${COLS.u}`}><span>Người dùng · phòng hiện tại</span><span>Vai trò</span><span>Quản trị</span></div>
                           {(users || []).map((u, i_u) => (
                             <button key={i_u} className={u.cls} type="button" onClick={u.pick}>
-                              <span className="ga-who">
+                              <span className={WHO}>
                                 <span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{u.ini}</span>
                                 <span>
                                   <span className="block overflow-hidden text-ellipsis">{u.name}</span>
@@ -802,7 +858,7 @@ export default function GvAdmin() {
                             <span className={us.stChip}>{us.st}</span>
                           </div>
                           <div className="flex flex-col gap-2 p-3 border border-line rounded-xl bg-white">
-                            <div className="ga-ax-h"><b>Vai trò nghiệp vụ</b></div>
+                            <div className="flex justify-between items-baseline gap-2"><b className="text-[13.5px] text-strong">Vai trò nghiệp vụ</b></div>
                             <div className="segmented" role="radiogroup" aria-label="Vai trò nghiệp vụ">
                               {(us.roles || []).map((o, i_o) => (
                                 <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
@@ -811,7 +867,7 @@ export default function GvAdmin() {
                             <div className="text-[12px] text-primary bg-[#f2f5fc] rounded-lg py-1.25 px-2 leading-[1.45]">{us.roleMap}</div>
                           </div>
                           <div className="flex flex-col gap-2 p-3 border border-line rounded-xl bg-white">
-                            <div className="ga-ax-h"><b>Quyền quản trị</b></div>
+                            <div className="flex justify-between items-baseline gap-2"><b className="text-[13.5px] text-strong">Quyền quản trị</b></div>
                             <div className="segmented" role="radiogroup" aria-label="Quyền quản trị">
                               {(us.adms || []).map((o, i_o) => (
                                 <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
@@ -820,7 +876,7 @@ export default function GvAdmin() {
                             <div className="text-[12px] text-primary bg-[#f2f5fc] rounded-lg py-1.25 px-2 leading-[1.45]">{us.admMap}</div>
                           </div>
                           <div className="flex flex-col gap-2 p-3 border border-line rounded-xl bg-white">
-                            <div className="ga-ax-h"><b>Đơn vị công tác</b></div>
+                            <div className="flex justify-between items-baseline gap-2"><b className="text-[13.5px] text-strong">Đơn vị công tác</b></div>
                             {(us.asg || []).map((a, i_a) => (
                               <div key={i_a} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center py-1.75 px-2.25 border border-line rounded-[10px] text-[13px]">
                                 <span><b className="font-semibold text-strong">{a.unit}</b><small className="muted block">{a.range}</small></span>
@@ -849,15 +905,15 @@ export default function GvAdmin() {
                           </div>
                           <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-3.5 items-start">
                             <div className="border border-line rounded-[14px] bg-white overflow-hidden">
-                              <div className="ga-r h grid-cols-[minmax(0,1fr)_78px_48px_50px]"><span>Công việc</span><span>Vai trò</span><span className="r">% KNL</span><span>Hạn</span></div>
+                              <div className={`${ROW_H} grid-cols-[minmax(0,1fr)_78px_48px_50px]`}><span>Công việc</span><span>Vai trò</span><span className={NUM}>% KNL</span><span>Hạn</span></div>
                               {(bgTasks || []).map((t, i_t) => (
-                                <div key={i_t} className="ga-r grid-cols-[minmax(0,1fr)_78px_48px_50px]">
+                                <div key={i_t} className={rowCls('grid-cols-[minmax(0,1fr)_78px_48px_50px]')}>
                                   <span>
                                     <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{t.code}</span>
                                     <span className="block overflow-hidden text-ellipsis whitespace-nowrap">{t.name}</span>
                                   </span>
                                   <span><span className={t.roleChip}>{t.role}</span></span>
-                                  <span className="r">{t.pct}</span>
+                                  <span className={NUM}>{t.pct}</span>
                                   <span>{t.due}</span>
                                 </div>
                               ))}
@@ -873,7 +929,7 @@ export default function GvAdmin() {
                               <small className="muted">Mặc định là trưởng phòng.</small>
                               <div className="flex flex-col gap-0 [counter-reset:st]">
                                 {(bgSteps || []).map((s, i_s) => (
-                                  <div key={i_s} className={s.cls}><i>{s.n}</i><span>{s.t}<small>{s.sub}</small></span></div>
+                                  <div key={i_s} className={STEP}><i className={STEP_I + STEP_T[s.tone]}>{s.n}</i><span>{s.t}<small className="block text-muted text-[12px]">{s.sub}</small></span></div>
                                 ))}
                               </div>
                               {bgNotSent ? (
@@ -896,9 +952,9 @@ export default function GvAdmin() {
                   ) : null}
                   {uWait ? (
                     <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                      <div className="ga-th">
+                      <div className={TH}>
                         <div>
-                          <h3>Chờ kích hoạt · 3</h3>
+                          <h3 className="m-0">Chờ kích hoạt · 3</h3>
                           <small className="muted">Tài khoản mới từ lần đồng bộ HRM 04/12 01:00 chưa được kích hoạt. Kích hoạt hàng loạt theo đơn vị.</small>
                         </div>
                         <div className="flex gap-2">
@@ -906,7 +962,7 @@ export default function GvAdmin() {
                           <button className="btn sm primary" type="button" onClick={activate}>{actLabel}</button>
                         </div>
                       </div>
-                      <div className="ga-r h grid-cols-[28px_minmax(0,1.3fr)_minmax(0,1fr)_150px_120px]">
+                      <div className={`${ROW_H} grid-cols-[28px_minmax(0,1.3fr)_minmax(0,1fr)_150px_120px]`}>
                         <span />
                         <span>Người dùng</span>
                         <span>Đơn vị (eOffice)</span>
@@ -914,9 +970,9 @@ export default function GvAdmin() {
                         <span>Trạng thái</span>
                       </div>
                       {(waits || []).map((w, i_w) => (
-                        <div key={i_w} className="ga-r grid-cols-[28px_minmax(0,1.3fr)_minmax(0,1fr)_150px_120px]">
+                        <div key={i_w} className={rowCls('grid-cols-[28px_minmax(0,1.3fr)_minmax(0,1fr)_150px_120px]')}>
                           <span><input className="cb" type="checkbox" aria-label={w.aria} defaultChecked /></span>
-                          <span className="ga-who"><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{w.ini}</span><span>{w.name} <small className="muted">{w.code}</small></span></span>
+                          <span className={WHO}><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{w.ini}</span><span>{w.name} <small className="muted">{w.code}</small></span></span>
                           <span>{w.unit}</span>
                           <span className="small">{w.at}</span>
                           <span><span className={w.stChip}>{w.st}</span></span>
@@ -946,10 +1002,10 @@ export default function GvAdmin() {
                       </div>
                       <div>
                         {(tnPacks || []).map((p, i_p) => (
-                          <div key={i_p} className="ga-pr">
-                            <span>{p.name}<small>{p.dep}</small></span>
+                          <div key={i_p} className="grid grid-cols-[minmax(0,1fr)_136px_112px] gap-2 items-center py-1.5 px-0 border-t border-t-line text-[13px] first:border-t-0">
+                            <span>{p.name}<small className="block text-[#9aa1ad] text-[11px]">{p.dep}</small></span>
                             <button className={p.cls} type="button" onClick={p.pick} title={p.tip}>{p.role}</button>
-                            <span className="ga-eff">
+                            <span className="text-[12px] text-[#4b5563] leading-[1.35]">
                               {p.effPre}
                               <b className={p.effCls}>{p.eff}</b>
                               {p.hasNote ? (
@@ -978,13 +1034,13 @@ export default function GvAdmin() {
                     <section className="card flex flex-col gap-2">
                       <h3 className="m-0">Cài đặt theo đơn vị</h3>
                       <p className="eyebrow mt-1 mb-0 mx-0">Giao việc</p>
-                      <div className="ga-ln"><span>Ngưỡng cảnh báo</span><span><b>{tnWarn.v}</b> <small className="muted">{tnWarn.src}</small></span></div>
+                      <div className={LN}><span className="text-muted">Ngưỡng cảnh báo</span><span><b>{tnWarn.v}</b> <small className="muted">{tnWarn.src}</small></span></div>
                       <p className="eyebrow mt-1.5 mb-0 mx-0">Nhắc hạn</p>
-                      <div className="ga-ln"><span>Giờ nhắc</span><span><b>{tnHour.v}</b> <small className="muted">{tnHour.src}</small></span></div>
-                      <div className="ga-ln"><span>Kênh</span><span><b>{tnCh.v}</b> <small className="muted">{tnCh.src}</small></span></div>
-                      <div className="ga-ln"><span>Gửi nhắc</span><span>{tnRemind}</span></div>
+                      <div className={LN}><span className="text-muted">Giờ nhắc</span><span><b>{tnHour.v}</b> <small className="muted">{tnHour.src}</small></span></div>
+                      <div className={LN}><span className="text-muted">Kênh</span><span><b>{tnCh.v}</b> <small className="muted">{tnCh.src}</small></span></div>
+                      <div className={LN}><span className="text-muted">Gửi nhắc</span><span>{tnRemind}</span></div>
                       <p className="eyebrow mt-1.5 mb-0 mx-0">Báo cáo tuần</p>
-                      <div className="ga-ln"><span>Hạn nộp</span><span><b>{tnBct.v}</b> <small className="muted">{tnBct.src}</small></span></div>
+                      <div className={LN}><span className="text-muted">Hạn nộp</span><span><b>{tnBct.v}</b> <small className="muted">{tnBct.src}</small></span></div>
                       <div className="row-between border-t border-t-line pt-2.5">
                         <small className="muted">Để trống thì dùng giá trị của đơn vị cấp trên.</small>
                         {tnHourCan ? (
@@ -1011,17 +1067,17 @@ export default function GvAdmin() {
                       </div>
                       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3.5 items-start">
                         <section className="flex flex-col gap-2.25 p-3.5 border border-line rounded-[14px] bg-white">
-                          <div className="ga-ch-h">
-                            <b>eOffice</b>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <b className="text-[14.5px] text-strong">eOffice</b>
                             <span className="chip chip-ok">Chính thức</span>
                             <span className="grow" />
                             <span className="chip chip-ok">Đang chạy</span>
                           </div>
-                          <div className="ga-ln"><span>Máy chủ đã khai</span><span><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">eoffice_api</span></span></div>
-                          <div className="ga-ln"><span>Mã ứng dụng</span><span>MIRAIKOBO-GV</span></div>
-                          <div className="ga-ln"><span>Đơn vị chọn kênh</span><span>{chUse.eo}</span></div>
-                          <div className="ga-ln">
-                            <span>Khóa bí mật</span>
+                          <div className={LN}><span className="text-muted">Máy chủ đã khai</span><span><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">eoffice_api</span></span></div>
+                          <div className={LN}><span className="text-muted">Mã ứng dụng</span><span>MIRAIKOBO-GV</span></div>
+                          <div className={LN}><span className="text-muted">Đơn vị chọn kênh</span><span>{chUse.eo}</span></div>
+                          <div className={LN}>
+                            <span className="text-muted">Khóa bí mật</span>
                             <span><span className="font-mono text-[12px] text-[#0f6b4e] bg-[#e3f4ec] rounded-md py-px px-1.75">đã cấu hình</span> <small className="muted">không bao giờ hiện lại; để trống = giữ nguyên</small></span>
                           </div>
                           <div className="row-between">
@@ -1030,18 +1086,18 @@ export default function GvAdmin() {
                           </div>
                         </section>
                         <section className="flex flex-col gap-2.25 p-3.5 border border-line rounded-[14px] bg-white">
-                          <div className="ga-ch-h">
-                            <b>Zalo</b>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <b className="text-[14.5px] text-strong">Zalo</b>
                             <span className="chip chip-plain">Qua cổng</span>
                             <span className="grow" />
                             <span className={zalo.stChip}>{zalo.st}</span>
                           </div>
-                          <div className="ga-ln"><span>Máy chủ đã khai</span><span><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">zalo_gateway</span></span></div>
-                          <div className="ga-ln">
-                            <span>Khóa gọi cổng</span>
+                          <div className={LN}><span className="text-muted">Máy chủ đã khai</span><span><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">zalo_gateway</span></span></div>
+                          <div className={LN}>
+                            <span className="text-muted">Khóa gọi cổng</span>
                             <span><span className="font-mono text-[12px] text-[#0f6b4e] bg-[#e3f4ec] rounded-md py-px px-1.75">đã cấu hình</span> <small className="muted">không bao giờ hiện lại</small></span>
                           </div>
-                          <div className="ga-ln"><span>Đơn vị chọn kênh</span><span>{chUse.zl}</span></div>
+                          <div className={LN}><span className="text-muted">Đơn vị chọn kênh</span><span>{chUse.zl}</span></div>
                           <b className="text-[13px] text-strong mt-0.5">Đăng nhập Zalo bằng QR</b>
                           <div className="flex gap-3 items-center p-2.5 border border-line rounded-xl bg-[#fbfbfc]">
                             {zalo.isQr ? (
@@ -1064,7 +1120,7 @@ export default function GvAdmin() {
                   {kIsDv ? (
                     <>
                       <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                        <div className="ga-r ga-c-kdv h"><span>Đơn vị</span><span>Đặt tại đơn vị này</span><span>Đang áp dụng</span></div>
+                        <div className={`${ROW_H} ${COLS.kdv}`}><span>Đơn vị</span><span>Đặt tại đơn vị này</span><span>Đang áp dụng</span></div>
                         {(kdvRows || []).map((r, i_r) => (
                           <button key={i_r} className={r.cls} type="button" onClick={r.pick}>
                             <span className="font-semibold text-strong" style={{ paddingLeft: `${r.pad}px` }}>{r.name}</span>
@@ -1109,18 +1165,18 @@ export default function GvAdmin() {
                         <p className="small muted m-0">Trần Minh Quân · nhận tin của Giao việc qua Zalo, tài khoản gửi “Giao việc · Công ty Demo”</p>
                         <div className="flex flex-col gap-0 [counter-reset:st]">
                           {(lkSteps || []).map((s, i_s) => (
-                            <div key={i_s} className={s.cls}><i>{s.n}</i><span>{s.t}<small>{s.sub}</small></span></div>
+                            <div key={i_s} className={STEP}><i className={STEP_I + STEP_T[s.tone]}>{s.n}</i><span>{s.t}<small className="block text-muted text-[12px]">{s.sub}</small></span></div>
                           ))}
                         </div>
                         {lkCode ? (
                           <>
-                            <div className="ga-otp" aria-label="Mã liên kết">
-                              <span>4</span>
-                              <span>8</span>
-                              <span>2</span>
-                              <span>9</span>
-                              <span>1</span>
-                              <span>3</span>
+                            <div className="flex gap-1.5" aria-label="Mã liên kết">
+                              <span className={OTP}>4</span>
+                              <span className={OTP}>8</span>
+                              <span className={OTP}>2</span>
+                              <span className={OTP}>9</span>
+                              <span className={OTP}>1</span>
+                              <span className={OTP}>3</span>
                             </div>
                             <small className="muted">Hết hạn sau 15 phút · gửi mã này cho tài khoản Zalo “Giao việc · Công ty Demo”</small>
                           </>
@@ -1131,15 +1187,15 @@ export default function GvAdmin() {
                         <small className="muted">Chỉ liên kết đã xác minh mới nhận được tin. Mã chỉ hiện cho chính chủ.</small>
                       </section>
                       <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                        <div className="ga-th"><div><h3>Nhật ký gửi</h3><small className="muted">Tin gửi qua kênh ngoài ứng dụng</small></div></div>
-                        <div className="ga-r h grid-cols-[76px_minmax(0,1fr)_minmax(0,1fr)_176px]">
+                        <div className={TH}><div><h3 className="m-0">Nhật ký gửi</h3><small className="muted">Tin gửi qua kênh ngoài ứng dụng</small></div></div>
+                        <div className={`${ROW_H} grid-cols-[76px_minmax(0,1fr)_minmax(0,1fr)_176px]`}>
                           <span>Thời gian</span>
                           <span>Người nhận · loại tin</span>
                           <span>Kênh · chi tiết</span>
                           <span>Kết quả</span>
                         </div>
                         {(logs || []).map((l, i_l) => (
-                          <div key={i_l} className="ga-r grid-cols-[76px_minmax(0,1fr)_minmax(0,1fr)_176px]">
+                          <div key={i_l} className={rowCls('grid-cols-[76px_minmax(0,1fr)_minmax(0,1fr)_176px]')}>
                             <span className="small">{l.at}</span>
                             <span><span className="block">{l.to}</span><small className="muted">{l.kind}</small></span>
                             <span><span className="block text-[12.5px]">{l.ch}</span><small className="muted">{l.note}</small></span>
@@ -1161,9 +1217,9 @@ export default function GvAdmin() {
                   {vIsSync ? (
                     <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-3.5 items-start">
                       <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                        <div className="ga-th">
+                        <div className={TH}>
                           <div>
-                            <h3>Đồng bộ nhân sự eOffice</h3>
+                            <h3 className="m-0">Đồng bộ nhân sự eOffice</h3>
                             <small className="muted">Nguồn chỉ đọc “Nhân sự eOffice” · chạy 01:00 hằng ngày · <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">eoffice_api</span></small>
                           </div>
                           <div className="flex gap-2">
@@ -1171,20 +1227,20 @@ export default function GvAdmin() {
                             <button className="btn sm primary" type="button">Chạy ngay</button>
                           </div>
                         </div>
-                        <div className="ga-r ga-c-sync h">
+                        <div className={`${ROW_H} ${COLS.sync}`}>
                           <span>Lần chạy</span>
                           <span>Trạng thái</span>
-                          <span className="r">Xử lý</span>
-                          <span className="r">Đạt</span>
-                          <span className="r">Lỗi</span>
+                          <span className={NUM}>Xử lý</span>
+                          <span className={NUM}>Đạt</span>
+                          <span className={NUM}>Lỗi</span>
                         </div>
                         {(runs || []).map((r, i_r) => (
                           <button key={i_r} className={r.cls} type="button" onClick={r.pick}>
                             <span><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{r.id}</span> <span className="small">{r.at}</span></span>
                             <span><span className={r.chip}>{r.st}</span></span>
-                            <span className="r">{r.n}</span>
-                            <span className="r">{r.ok}</span>
-                            <span className="r">{r.err}</span>
+                            <span className={NUM}>{r.n}</span>
+                            <span className={NUM}>{r.ok}</span>
+                            <span className={NUM}>{r.err}</span>
                           </button>
                         ))}
                         <div className="py-3 px-3.5 border-t border-t-line bg-[#fbfbfc] flex flex-col gap-1">
@@ -1201,14 +1257,14 @@ export default function GvAdmin() {
                           <button className="btn sm self-start" type="button" onClick={goWait}>Xem 3 người chờ kích hoạt</button>
                         </div>
                         <div className="border border-line rounded-[14px] bg-white overflow-hidden">
-                          <div className="ga-th">
+                          <div className={TH}>
                             <div>
                               <b className="text-strong">Ghép đơn vị eOffice</b>
                               <small className="muted block">Cây đơn vị: 38 đơn vị · 1 mã chưa ghép</small>
                             </div>
                           </div>
                           {(maps || []).map((m, i_m) => (
-                            <div key={i_m} className="ga-r grid-cols-[112px_14px_minmax(0,1fr)]">
+                            <div key={i_m} className={rowCls('grid-cols-[112px_14px_minmax(0,1fr)]')}>
                               <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{m.code}</span>
                               <span className="muted">→</span>
                               <span>
@@ -1233,9 +1289,9 @@ export default function GvAdmin() {
                   ) : null}
                   {vIsAudit ? (
                     <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                      <div className="ga-th">
+                      <div className={TH}>
                         <div>
-                          <h3>Nhật ký thao tác</h3>
+                          <h3 className="m-0">Nhật ký thao tác</h3>
                           <small className="muted">Thay đổi dữ liệu và thao tác quản trị (giao gói, quyền, máy chủ đã khai)</small>
                         </div>
                         <div className="flex gap-1.25 flex-wrap items-center">
@@ -1244,26 +1300,26 @@ export default function GvAdmin() {
                           ))}
                         </div>
                       </div>
-                      <div className="ga-r h grid-cols-[104px_minmax(0,1fr)_minmax(0,1.3fr)_150px]"><span>Thời gian</span><span>Đối tượng</span><span>Hành động</span><span>Người thực hiện</span></div>
+                      <div className={`${ROW_H} grid-cols-[104px_minmax(0,1fr)_minmax(0,1.3fr)_150px]`}><span>Thời gian</span><span>Đối tượng</span><span>Hành động</span><span>Người thực hiện</span></div>
                       {(auds || []).map((a, i_a) => (
-                        <div key={i_a} className="ga-r grid-cols-[104px_minmax(0,1fr)_minmax(0,1.3fr)_150px]">
+                        <div key={i_a} className={rowCls('grid-cols-[104px_minmax(0,1fr)_minmax(0,1.3fr)_150px]')}>
                           <span className="small">{a.at}</span>
                           <span>{a.obj}</span>
                           <span className="small">{a.act}</span>
-                          <span className="ga-who"><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{a.ini}</span><span>{a.who}</span></span>
+                          <span className={WHO}><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{a.ini}</span><span>{a.who}</span></span>
                         </div>
                       ))}
                     </section>
                   ) : null}
                   {vIsErr ? (
                     <section className="border border-line rounded-[14px] bg-white overflow-hidden">
-                      <div className="ga-th">
-                        <div><h3>Nhật ký lỗi</h3><small className="muted">Lỗi của luồng tự động, nguồn ngoài và máy chủ</small></div>
+                      <div className={TH}>
+                        <div><h3 className="m-0">Nhật ký lỗi</h3><small className="muted">Lỗi của luồng tự động, nguồn ngoài và máy chủ</small></div>
                         <span className="chip chip-warn">{errOpen} chưa xử lý</span>
                       </div>
-                      <div className="ga-r h grid-cols-[104px_60px_minmax(0,1fr)_150px]"><span>Thời gian</span><span>Mã</span><span>Thông báo</span><span>Trạng thái xử lý</span></div>
+                      <div className={`${ROW_H} grid-cols-[104px_60px_minmax(0,1fr)_150px]`}><span>Thời gian</span><span>Mã</span><span>Thông báo</span><span>Trạng thái xử lý</span></div>
                       {(errs || []).map((e, i_e) => (
-                        <div key={i_e} className="ga-r grid-cols-[104px_60px_minmax(0,1fr)_150px]">
+                        <div key={i_e} className={rowCls('grid-cols-[104px_60px_minmax(0,1fr)_150px]')}>
                           <span className="small">{e.at}</span>
                           <span><span className={e.codeChip}>{e.code}</span></span>
                           <span className="small">{e.msg}</span>
@@ -1283,7 +1339,7 @@ export default function GvAdmin() {
                     <div className="grid grid-cols-4 gap-3">
                       {(health || []).map((h, i_h) => (
                         <div key={i_h} className={h.cls}>
-                          <span className="flex gap-2 items-center"><span className={h.dot} /><b>{h.name}</b></span>
+                          <span className="flex gap-2 items-center"><span className={h.dot} /><b className="text-[14px] text-strong">{h.name}</b></span>
                           <span className="small">{h.v}</span>
                           <small className="muted">{h.src}</small>
                         </div>
@@ -1304,24 +1360,24 @@ export default function GvAdmin() {
                   </div>
                   <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3.5 items-start">
                     <div className="border border-line-strong rounded-[14px] bg-bg overflow-hidden flex flex-col">
-                      <div className="ga-fbar"><i /><i /><i /><span className="ml-2">{ssUrl}</span></div>
+                      <div className="flex gap-1.5 items-center py-1.75 px-3 bg-white border-b border-b-line-strong text-[12px] text-muted"><i className={`${DOT} bg-line-strong`} /><i className={`${DOT} bg-line-strong`} /><i className={`${DOT} bg-line-strong`} /><span className="ml-2">{ssUrl}</span></div>
                       <div className="p-7 flex justify-center items-start min-h-107.5">
                         {ssLogin ? (
-                          <div className="ga-lc">
-                            <div className="ga-brand">
-                              <span className="mk">M</span>
+                          <div className={LC}>
+                            <div className="flex items-center gap-2.5">
+                              <span className={MK}>M</span>
                               <span><b className="text-strong">MiraiKobo</b><small className="muted block">Công ty Demo</small></span>
                             </div>
-                            <h3>Đăng nhập</h3>
+                            <h3 className="m-0">Đăng nhập</h3>
                             <p className="small muted m-0">Dùng tài khoản công ty để đăng nhập.</p>
                             <button className="btn primary justify-center" type="button">Đăng nhập bằng SSO của Công ty Demo</button>
                             <span className="small muted text-center">Đăng nhập tài khoản nội bộ chỉ mở khi SSO gặp sự cố</span>
                           </div>
                         ) : null}
                         {ssLocal ? (
-                          <div className="ga-lc">
-                            <div className="ga-brand">
-                              <span className="mk">M</span>
+                          <div className={LC}>
+                            <div className="flex items-center gap-2.5">
+                              <span className={MK}>M</span>
                               <span><b className="text-strong">MiraiKobo</b><small className="muted block">Công ty Demo</small></span>
                             </div>
                             <div className="callout warn"><span>SSO đang tạm gián đoạn. Vui lòng đăng nhập bằng tài khoản nội bộ.</span></div>
@@ -1337,24 +1393,24 @@ export default function GvAdmin() {
                           </div>
                         ) : null}
                         {ssLoop ? (
-                          <div className="ga-lc">
-                            <div className="ga-brand">
-                              <span className="mk">M</span>
+                          <div className={LC}>
+                            <div className="flex items-center gap-2.5">
+                              <span className={MK}>M</span>
                               <span><b className="text-strong">MiraiKobo</b><small className="muted block">Công ty Demo</small></span>
                             </div>
-                            <div className="ga-err">
-                              <b>Không nhận được phiên đăng nhập SSO</b>
+                            <div className="border border-[#f3c9c9] bg-[#fde7e7] text-[#a12a2a] rounded-[10px] py-2.25 px-2.75 text-[12.5px] leading-[1.45]">
+                              <b className="block mb-0.5">Không nhận được phiên đăng nhập SSO</b>
                               Bạn đã đăng nhập ở cổng SSO nhưng MiraiKobo chưa nhận được phiên đăng nhập. Hãy thử lại hoặc liên hệ quản trị.
                             </div>
                             <button className="btn justify-center" type="button">Thử đăng nhập lại</button>
                           </div>
                         ) : null}
                         {ssNo ? (
-                          <div className="ga-lc">
+                          <div className={LC}>
                             {ssNoWait ? (
                               <>
                                 <span className="w-11 h-11 text-[14px] bg-[#fdf1dc] text-[#8a5300] rounded-full font-semibold inline-flex items-center justify-center flex-none">!</span>
-                                <h3>Tài khoản chưa được phân quyền</h3>
+                                <h3 className="m-0">Tài khoản chưa được phân quyền</h3>
                                 <p className="small m-0">
                                   Bạn đã đăng nhập thành công bằng SSO, hệ thống nhận ra bạn là nhân viên của Công ty Demo, nhưng tài khoản chưa được cấp quyền dùng Giao việc.
                                 </p>
@@ -1371,7 +1427,7 @@ export default function GvAdmin() {
                             {ssIn ? (
                               <>
                                 <span className="w-11 h-11 text-[14px] bg-[#e3f4ec] text-[#0f6b4e] rounded-full font-semibold inline-flex items-center justify-center flex-none">✓</span>
-                                <h3>Đã được cấp quyền</h3>
+                                <h3 className="m-0">Đã được cấp quyền</h3>
                                 <p className="small m-0">Tài khoản của bạn đã được cấp quyền dùng Giao việc. Đang chuyển tới Trang của tôi…</p>
                               </>
                             ) : null}
@@ -1382,13 +1438,13 @@ export default function GvAdmin() {
                     <section className="card flex flex-col gap-2.5">
                       <div className="row-between"><h3 className="m-0">Cấu hình đăng nhập</h3><span className={ssChip}>{ssChipText}</span></div>
                       {(ssConf || []).map((l, i_l) => (
-                        <div key={i_l} className="ga-ln"><span>{l.k}</span><span>{l.v}</span></div>
+                        <div key={i_l} className={LN}><span className="text-muted">{l.k}</span><span>{l.v}</span></div>
                       ))}
                       {ssNo ? (
                         <div className="border-t border-t-line pt-2.5 flex flex-col gap-2">
                           <b className="text-[13px] text-strong">Đang chờ cấp quyền · 1</b>
                           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center py-1.75 px-2.25 border border-line rounded-[10px] text-[13px]">
-                            <span className="ga-who">
+                            <span className={WHO}>
                               <span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">BT</span>
                               <span>Bùi Đức Thắng <small className="muted">NV-0611 · Phòng Kỹ thuật</small></span>
                             </span>
