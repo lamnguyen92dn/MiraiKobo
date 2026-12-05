@@ -1,0 +1,34 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Trash, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-Trash) .tr-wrap { position:relative }
+  :where(.scr-Trash) .tr-layout { display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start }
+  :where(.scr-Trash) .tr-side { border:1px solid #eceef2;border-radius:14px;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:2px }
+  :where(.scr-Trash) .tr-sh { font-size:11px;letter-spacing:.06em;font-weight:700;color:#9aa1ad;padding:6px 10px 4px;text-transform:uppercase }
+  :where(.scr-Trash) .tr-si { display:flex;gap:9px;align-items:center;width:100%;padding:8px 10px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;text-align:left;cursor:pointer }
+  :where(.scr-Trash) .tr-si:hover { background:#f5f6f8 }
+  :where(.scr-Trash) .tr-si.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-Trash) .tr-si.sub { padding-left:28px }
+  :where(.scr-Trash) .tr-si.gone span.t { text-decoration:line-through;color:#9aa1ad }
+  :where(.scr-Trash) .tr-si .n { margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:#eef0f3;color:#4b5563;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center }
+  :where(.scr-Trash) .tr-si.on .n { background:#dfe6f7;color:#1746a2 }
+  :where(.scr-Trash) .tr-main { border:1px solid #eceef2;border-radius:14px;background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-height:560px }
+  :where(.scr-Trash) .tr-ent { display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid #f1f2f5 }
+  :where(.scr-Trash) .tr-ent:first-child { border-top:0 }
+  :where(.scr-Trash) .tr-av { width:34px;height:34px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center }
+  :where(.scr-Trash) .tr-av.sys { background:#eef0f3;color:#4b5563 }
+  :where(.scr-Trash) .tr-line { font-size:13.5px;line-height:1.5;color:#2b2f36 }
+  :where(.scr-Trash) .tr-line b { color:#141820;font-weight:600 }
+  :where(.scr-Trash) .tr-meta { display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:12.5px;color:#6b7280 }
+  :where(.scr-Trash) .tr-more { margin-top:4px;font-size:12.5px;color:#4b5563 }
+  :where(.scr-Trash) .tr-dep { margin-top:6px;font-size:12.5px;color:#8a5300;background:#fdf1dc;border-radius:8px;padding:6px 9px;display:inline-block }
+  :where(.scr-Trash) .tr-ov { position:absolute;inset:0;background:rgb(16 24 40 / .28);border-radius:16px;display:flex;align-items:flex-start;justify-content:center;padding-top:150px;z-index:8 }
+  :where(.scr-Trash) .tr-dlg { width:460px;background:#fff;border-radius:16px;box-shadow:0 20px 48px rgb(16 24 40 / .22);padding:20px 22px;display:flex;flex-direction:column;gap:12px }
+  :where(.scr-Trash) .tr-dlg h3 { margin:0;font-size:17px;color:#141820 }
+  :where(.scr-Trash) .tr-dlg p { margin:0;font-size:13.5px;color:#4b5563;line-height:1.55 }
+  :where(.scr-Trash) .tr-bar { height:8px;border-radius:999px;background:#eef0f3;overflow:hidden }
+  :where(.scr-Trash) .tr-bar span { display:block;height:100%;border-radius:999px;background:#1746a2 }
+  :where(.scr-Trash) .tr-snap { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid #eceef2;border-radius:12px }
+  :where(.scr-Trash) .tr-snap.run { border-color:#c9d3ea;background:#f7f9fd }
+  :where(.scr-Trash) .tr-snap .nm { font-weight:600;font-size:13.5px;color:#141820 }
+  :where(.scr-Trash) .tr-acts { display:flex;gap:6px;align-items:center }
+}

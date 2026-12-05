@@ -1,0 +1,530 @@
+import { Fragment } from "react";
+import { useMergeState } from "../shared/dc.js";
+import Shell from "../shared/Shell.jsx";
+import "./Tables.css";
+
+const I = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  folder: "M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z",
+  db: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6",
+  sync: "M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5",
+  plus: "M12 5v14M5 12h14",
+  link: "M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1",
+  text: "M5 6h14M12 6v13M9 19h6",
+  para: "M4 6h16M4 10h16M4 14h16M4 18h10",
+  one: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 12l2 2 4-4",
+  num: "M5 9h14M5 15h14M10 4 8 20M16 4l-2 16",
+  many: "M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  count: "M4 20h16M7 16V9M12 16V5M17 16v-4",
+  fx: "M9 20c2 0 2-2 2.5-5L13 6c.5-2 1-3 3-3M7 10h8",
+  filter: "M4 5h16l-6 8v5l-4 2v-7z",
+  sort: "M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4",
+  group: "M4 6h16M4 12h10M4 18h6",
+  hide: "M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.4-1",
+  height: "M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4",
+  share: "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4"
+};
+const ACTIVE = 'tables';
+const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
+const NAV = [
+  { label: 'Không gian', items: [it('home', 'Trang của tôi', 'home', '#/Workspace')] },
+  { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
+  { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', '#/Tables'), it('forms', 'Biểu mẫu', 'form', '#/FormBuilder'), it('auto', 'Tự động hóa', 'bolt', '#/Automations'), it('page', 'Trang của đơn vị', 'grid', '#/PageBuilder')] }
+];
+const TI = (name, ic, kind, mark, tip) => ({ name, d: I[ic], cls: 'kb-ti ' + kind, mark: mark || '', tip: tip || name });
+const TREE = [
+  TI('Hành chính', 'folder', 'db', '⋯', 'Nhóm bảng Hành chính'),
+  TI('Danh mục phòng họp', 'table', 'sub on'),
+  TI('Lịch đặt phòng', 'table', 'sub'),
+  TI('Văn phòng phẩm', 'table', 'sub'),
+  TI('Yêu cầu sửa chữa', 'table', 'sub'),
+  TI('Nhà cung cấp', 'table', 'sub'),
+  TI('+ Tạo bảng', 'plus', 'add'),
+  TI('Nhân sự (nguồn ngoài)', 'db', 'db', '🔒', 'Đồng bộ một chiều từ CSDL nhân sự, chỉ đọc'),
+  TI('Nhân viên', 'sync', 'sub', '🔒', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán'),
+  TI('Phòng ban', 'sync', 'sub', '🔒', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán')
+];
+const FLOOR = { 'Tầng 1': 'kb-sel fl1', 'Tầng 2': 'kb-sel fl2', 'Tầng 3': 'kb-sel fl3', 'Tầng 4': 'kb-sel fl4' };
+const ST = { 'Trống': 'chip chip-ok', 'Có lịch': 'chip chip-warn', 'Bảo trì': 'chip chip-err' };
+const INIT = { 'Phạm Thu Hà': 'PH', 'Đỗ Văn Long': 'ĐL' };
+const COLS = [
+  { id: 'name', name: 'Tên phòng', ic: 'text', tip: 'Trường chính · Văn bản', cls: 'c1' },
+  { id: 'floor', name: 'Tầng', ic: 'one', tip: 'Chọn một' },
+  { id: 'seats', name: 'Sức chứa', ic: 'num', tip: 'Số' },
+  { id: 'eq', name: 'Thiết bị', ic: 'many', tip: 'Chọn nhiều' },
+  { id: 'owner', name: 'Phụ trách', ic: 'user', tip: 'Người' },
+  { id: 'bookings', name: 'Lượt đặt', ic: 'count', tip: 'Đếm · từ liên kết Lịch đặt phòng' },
+  { id: 'st', name: 'Tình trạng', ic: 'fx', tip: 'Công thức' }
+];
+const HIDDEN = [{ id: 'maint', name: 'Bảo trì đến', ic: 'cal' }, { id: 'link', name: 'Lịch đặt phòng', ic: 'link' }, { id: 'note', name: 'Ghi chú nội bộ', ic: 'para' }];
+const ROWS = [
+  { n: 1, name: 'Phòng họp 1A', floor: 'Tầng 1', seats: 20, eq: ['Máy chiếu', 'Họp trực tuyến'], owner: 'Phạm Thu Hà', st: 'Trống', bookings: 14, links: 19, maint: '—', note: 'Chìa khóa dự phòng ở bàn lễ tân' },
+  { n: 2, name: 'Phòng khách tầng 1', floor: 'Tầng 1', seats: 6, eq: ['Màn hình'], owner: 'Phạm Thu Hà', st: 'Có lịch', stAt: ' 10:00', bookings: 9, links: 12, maint: '—', note: 'Ưu tiên tiếp khách của Ban Giám đốc' },
+  { n: 3, name: 'Phòng họp 2B', floor: 'Tầng 2', seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', st: 'Trống', bookings: 21, links: 29, maint: '—', note: '—' },
+  { n: 4, name: 'Phòng họp 2C', floor: 'Tầng 2', seats: 10, eq: ['Máy chiếu'], owner: 'Đỗ Văn Long', st: 'Bảo trì', bookings: 6, links: 8, maint: '09/12/2026', note: 'Thay điều hòa đến 09/12' },
+  { n: 5, name: 'Phòng họp 3A', floor: 'Tầng 3', seats: 12, eq: ['Họp trực tuyến', 'Màn hình'], owner: 'Đỗ Văn Long', st: 'Có lịch', stAt: ' 13:30', bookings: 27, links: 37, maint: '—', note: 'Loa đang rè, đã báo sửa YC-0412',
+    comments: [
+      { init: 'ĐL', who: 'Đỗ Văn Long', at: '03/12 16:20', mention: '@Phạm Thu Hà ', text: 'loa phòng này bị rè, chiều nay họp trực tuyến nghe không rõ.' },
+      { init: 'PH', who: 'Phạm Thu Hà', at: '03/12 16:45', mention: '', text: 'Đã tạo yêu cầu sửa chữa YC-0412, hẹn thay loa sáng thứ Hai.' }
+    ],
+    history: [
+      { who: 'Phạm Thu Hà', at: '03/12 16:46', field: 'Ghi chú nội bộ', from: '—', to: 'Loa đang rè, đã báo sửa YC-0412' },
+      { who: 'Đỗ Văn Long', at: '02/12 10:05', field: 'Thiết bị', from: 'Màn hình', to: 'Họp trực tuyến, Màn hình' },
+      { who: 'Phạm Thu Hà', at: '28/11 09:14', field: 'Sức chứa', from: '10', to: '12' },
+      { who: 'Phạm Thu Hà', at: '20/11 14:00', field: 'Tạo dòng', from: '(chưa có)', to: 'Nhập từ tệp phong_hop.xlsx' }
+    ] },
+  { n: 6, name: 'Phòng họp 3B', floor: 'Tầng 3', seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', st: 'Trống', bookings: 11, links: 15, maint: '—', note: '—' },
+  { n: 7, name: 'Hội trường', floor: 'Tầng 4', seats: 80, eq: ['Âm thanh', 'Máy chiếu'], owner: 'Phạm Thu Hà', st: 'Có lịch', stAt: ' 15:00', bookings: 5, links: 8, maint: '—', note: 'Đặt trước tối thiểu 2 ngày' }
+];
+const deco = (r) => ({
+  ...r,
+  ownerInit: INIT[r.owner],
+  floorCls: FLOOR[r.floor],
+  stCls: ST[r.st],
+  st: r.st + (r.stAt || ''),
+  comments: r.comments || [],
+  noComments: !(r.comments && r.comments.length),
+  history: (r.history || [{ who: 'Phạm Thu Hà', at: '20/11 14:00', field: 'Tạo dòng', from: '(chưa có)', to: 'Nhập từ tệp phong_hop.xlsx' }]).map((h) => ({ ...h, init: INIT[h.who] }))
+});
+const TOOLS = [
+  ['filter', 'Lọc 3', 'filter', true], ['sort', 'Sắp xếp', 'sort', false], ['group', 'Gom nhóm 1', 'group', true],
+  ['fields', 'Ẩn 3 trường', 'hide', true], ['height', 'Chiều cao', 'height', false], ['share', 'Chia sẻ kiểu xem', 'share', false]
+];
+
+function useTables() {
+  const [state, setState] = useMergeState(() => ({}));
+  const s = state || {};
+  const sel = s.sel || 5;
+  const open = !!s.open;
+  const tab = s.tab || 'history';
+  const pop = s.pop === undefined ? 'filter' : s.pop;
+  const rh = s.rh || 's';
+  const hidden = s.hidden || { maint: true, link: true, note: true };
+  const floors = ['Tầng 1', 'Tầng 2', 'Tầng 3', 'Tầng 4'];
+  const groups = floors.map((f) => {
+    const rows = ROWS.filter((r) => r.floor === f);
+    return {
+      name: f, count: rows.length, seats: rows.reduce((a, r) => a + r.seats, 0), cls: FLOOR[f],
+      rows: rows.map((r) => ({ ...deco(r), on: r.n === sel, cls: 'kb-row d' + (r.n === sel ? ' sel' : ''), pick: () => setState({ sel: r.n, open: true, pop: null }) }))
+    };
+  });
+  const cur = deco(ROWS.find((r) => r.n === sel));
+  const go = (d) => () => setState({ sel: ((sel - 1 + d + ROWS.length) % ROWS.length) + 1 });
+  return {
+    nav: NAV,
+    tree: TREE,
+    tools: TOOLS.map(([id, label, ic, act]) => ({ label, d: I[ic], open: pop === id, cls: 'kb-tb' + (pop === id ? ' on' : act ? ' act' : ''), pick: () => setState({ pop: pop === id ? null : id }) })),
+    popFilter: pop === 'filter', popSort: pop === 'sort', popGroup: pop === 'group', popFields: pop === 'fields', popHeight: pop === 'height', popShare: pop === 'share',
+    fieldList: COLS.slice(1).concat(HIDDEN).map((c) => ({ name: c.name, d: I[c.ic], on: !hidden[c.id], toggle: () => setState({ hidden: { ...hidden, [c.id]: !hidden[c.id] } }) })),
+    heights: [['s', 'Nhỏ'], ['m', 'Vừa'], ['l', 'Lớn']].map(([id, label]) => ({ label, on: id === rh, cls: id === rh ? 'on' : '', pick: () => setState({ rh: id }) })),
+    gridCls: 'kb-grid' + (rh === 'm' ? ' rh-m' : rh === 'l' ? ' rh-l' : ''),
+    cols: COLS.map((c) => ({ name: c.name, d: I[c.ic], tip: c.tip, cls: c.cls || '' })),
+    groups,
+    sel: cur,
+    isOpen: open,
+    areaCls: 'kb-area' + (open ? ' tall' : ''),
+    closeRow: () => setState({ open: false }),
+    prevRow: go(-1), nextRow: go(1),
+    tabs: [
+      { label: 'Bình luận (' + cur.comments.length + ')', cls: tab === 'comments' ? 'on' : '', pick: () => setState({ tab: 'comments' }) },
+      { label: 'Lịch sử (' + cur.history.length + ')', cls: tab === 'history' ? 'on' : '', pick: () => setState({ tab: 'history' }) }
+    ],
+    isComments: tab === 'comments',
+    isHistory: tab === 'history'
+  };
+}
+
+export default function Tables() {
+  const { nav, tree, areaCls, tools, popFilter, popSort, popGroup, popFields, fieldList, popHeight, heights, popShare, gridCls, cols, groups, isOpen, sel, prevRow, nextRow, closeRow, tabs, isComments, isHistory } = useTables();
+  return (
+    <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
+      <main className="content">
+        <div className="page gap-3.5">
+          <header className="page-head">
+            <div>
+              <p className="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Hành chính</p>
+              <h1 className="flex gap-2.5 items-center">Danh mục phòng họp <span className="chip chip-info text-[12px]">Thuộc gói Đặt phòng họp</span></h1>
+              <p className="sub">Bảng nội bộ của Phòng Tổng hợp. Phòng khác chỉ xem được 6 trường.</p>
+            </div>
+            <span className="grow" />
+            {" "}
+            <button className="btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />
+              </svg>
+              Quyền
+            </button>
+          </header>
+          <div className="grid grid-cols-[180px_minmax(0,1fr)] gap-3 items-start">
+            <div className="kb-tree" aria-label="Nhóm bảng và bảng">
+              <div className="nav-label pt-0.5 pb-1.5 px-2">Nhóm bảng</div>
+              {(tree || []).map((t, i_t) => (
+                <div key={i_t} className={t.cls} title={t.tip}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={t.d} />
+                  </svg>
+                  <span className="overflow-hidden text-ellipsis">{t.name}</span>
+                  <span className="r">{t.mark}</span>
+                </div>
+              ))}
+              <div className="border-t border-t-line mt-2 pt-1.5">
+                <div className="kb-ti">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                  </svg>
+                  Thùng rác
+                </div>
+              </div>
+            </div>
+            <div className={areaCls}>
+              <div className="kb-bar" role="toolbar" aria-label="Thanh công cụ kiểu xem">
+                <button className="kb-tb view" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1746a2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 5h16v14H4zM4 10h16M10 10v9" />
+                  </svg>
+                  Lưới · Tất cả phòng
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                {" "}
+                <span className="kb-sep" />
+                {" "}
+                {(tools || []).map((b, i_b) => (
+                  <button key={i_b} className={b.cls} type="button" onClick={b.pick} aria-expanded={b.open}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d={b.d} />
+                    </svg>
+                    {b.label}
+                  </button>
+                ))}
+                {" "}
+                <span className="grow" />
+                {" "}
+                <label className="search flex-[0_1_190px]">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
+                  </svg>
+                  <input className="input sm w-full" placeholder="Tìm trong kiểu xem" aria-label="Tìm trong kiểu xem" />
+                </label>
+                {popFilter ? (
+                  <div className="kb-pop left-49 w-117.5" role="dialog" aria-label="Bộ lọc">
+                    <div className="row-between">
+                      <b className="text-strong">Lọc dòng</b>
+                      <button className="link text-[12.5px] min-h-5.5" type="button">Chép từ kiểu xem khác</button>
+                    </div>
+                    <div className="kb-fr">
+                      <span className="muted">Khi</span>
+                      <span className="kb-fb">Sức chứa <span>▾</span></span>
+                      <span className="kb-fb">lớn hơn hoặc bằng <span>▾</span></span>
+                      <span className="kb-fb">6</span>
+                      <span className="muted">✕</span>
+                    </div>
+                    <div className="kb-fr items-start">
+                      <span className="kb-fb">Và <span>▾</span></span>
+                      <div className="kb-fg col-[2_/_5]">
+                        <div className="kb-fr grid-cols-[46px_100px_70px_minmax(0,1fr)_16px]">
+                          <span className="muted">Khi</span>
+                          <span className="kb-fb">Thiết bị <span>▾</span></span>
+                          <span className="kb-fb">có <span>▾</span></span>
+                          <span className="kb-fb">Màn hình</span>
+                          <span className="muted">✕</span>
+                        </div>
+                        <div className="kb-fr grid-cols-[46px_100px_70px_minmax(0,1fr)_16px]">
+                          <span className="kb-fb">Hoặc</span>
+                          <span className="kb-fb">Thiết bị <span>▾</span></span>
+                          <span className="kb-fb">có <span>▾</span></span>
+                          <span className="kb-fb">Máy chiếu</span>
+                          <span className="muted">✕</span>
+                        </div>
+                        <button className="link text-[12.5px] min-h-5.5 self-start" type="button">+ Thêm điều kiện vào nhóm</button>
+                      </div>
+                      <span className="muted">✕</span>
+                    </div>
+                    <div className="flex gap-3.5 border-t border-t-line pt-2">
+                      <button className="link text-[13px] min-h-6" type="button">+ Thêm điều kiện</button>
+                      <button className="link text-[13px] min-h-6" type="button">+ Thêm nhóm điều kiện</button>
+                    </div>
+                  </div>
+                ) : null}
+                {popSort ? (
+                  <div className="kb-pop left-70 w-80" role="dialog" aria-label="Sắp xếp">
+                    <b className="text-strong">Chưa sắp xếp</b>
+                    <p className="small muted m-0">Sắp xếp theo một hay nhiều trường. Dòng mới vẫn hiện đúng chỗ.</p>
+                    <span className="kb-fb w-50">Chọn trường để sắp xếp <span>▾</span></span>
+                  </div>
+                ) : null}
+                {popGroup ? (
+                  <div className="kb-pop left-90 w-90" role="dialog" aria-label="Gom nhóm">
+                    <b className="text-strong">Gom nhóm theo</b>
+                    <div className="grid grid-cols-[minmax(0,1fr)_120px_16px] gap-1.5 items-center">
+                      <span className="kb-fb">Tầng <span>▾</span></span>
+                      <span className="kb-fb">A → Z <span>▾</span></span>
+                      <span className="muted">✕</span>
+                    </div>
+                    <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm cấp gom nhóm</button>
+                  </div>
+                ) : null}
+                {popFields ? (
+                  <div className="kb-pop left-115 w-75" role="dialog" aria-label="Ẩn trường">
+                    <label className="search">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
+                      </svg>
+                      <input className="input sm w-full" placeholder="Tìm trường" aria-label="Tìm trường" />
+                    </label>
+                    {" "}
+                    {(fieldList || []).map((f, i_f) => (
+                      <Fragment key={i_f}>
+                        {" "}
+                        <label className="setting-row py-0.75 px-0">
+                          <span className="flex gap-2 items-center">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d={f.d} />
+                            </svg>
+                            {f.name}
+                          </span>
+                          <input className="switch" type="checkbox" checked={f.on} onChange={f.toggle} />
+                        </label>
+                        {" "}
+                      </Fragment>
+                    ))}
+                    <div className="row-between border-t border-t-line pt-2">
+                      <button className="link text-[13px] min-h-6" type="button">Ẩn hết</button>
+                      <button className="link text-[13px] min-h-6" type="button">Hiện hết</button>
+                    </div>
+                  </div>
+                ) : null}
+                {popHeight ? (
+                  <div className="kb-pop left-140 w-65" role="dialog" aria-label="Chiều cao dòng">
+                    <b className="text-strong">Chiều cao dòng</b>
+                    <div className="segmented" role="radiogroup" aria-label="Chiều cao dòng">
+                      {(heights || []).map((h, i_h) => (
+                        <button key={i_h} className={h.cls} type="button" role="radio" aria-checked={h.on} onClick={h.pick}>{h.label}</button>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+                {popShare ? (
+                  <div className="kb-pop left-150 w-82.5" role="dialog" aria-label="Chia sẻ kiểu xem">
+                    <div className="row-between">
+                      <b className="text-strong">Chia sẻ kiểu xem trong công ty</b>
+                      <span className="chip chip-plain text-[11.5px]">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4" />
+                        </svg>
+                        Cần đăng nhập
+                      </span>
+                    </div>
+                    <div className="kb-fb mono text-[12px]">kobo.local/v/phong-hop-tat-ca <span>Chép</span></div>
+                    <div className="grid grid-cols-[70px_minmax(0,1fr)] gap-1.5 items-center">
+                      <span className="muted">Hết hạn</span>
+                      <span className="kb-fb">31/12/2026 <span>▾</span></span>
+                    </div>
+                    <p className="small muted m-0">
+                      Người mở phải đăng nhập MiraiKobo và có quyền xem bảng. Trường bị ẩn với họ vẫn ẩn. Hết hạn thì liên kết ngừng mở được.
+                    </p>
+                    <button className="link text-[12.5px] min-h-5.5 self-start text-[#a12a2a]" type="button">Thu hồi liên kết</button>
+                  </div>
+                ) : null}
+              </div>
+              <div className={gridCls} role="grid" aria-label="Danh mục phòng họp">
+                <div className="kb-row h" role="row">
+                  <span className="n">#</span>
+                  {" "}
+                  {(cols || []).map((c, i_c) => (
+                    <span key={i_c} className={c.cls} title={c.tip}>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d={c.d} />
+                      </svg>
+                      {c.name}
+                    </span>
+                  ))}
+                  {" "}
+                  <span className="add" title="Thêm trường">+</span>
+                </div>
+                {(groups || []).map((grp, i_grp) => (
+                  <Fragment key={i_grp}>
+                    <div className="kb-grp">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                      <span className="muted font-medium">Tầng</span>
+                      <span className={grp.cls}>{grp.name}</span>
+                      <span className="muted font-normal">{grp.count} dòng · tổng {grp.seats} chỗ</span>
+                    </div>
+                    {(grp.rows || []).map((r, i_r) => (
+                      <div key={i_r} className={r.cls} role="row" onClick={r.pick} aria-selected={r.on}>
+                        <span className="n">
+                          {r.n}
+                          <span className="kb-exp" title="Mở rộng dòng">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                            </svg>
+                          </span>
+                        </span>
+                        {" "}
+                        <span className="c1 font-medium text-strong">{r.name}</span>
+                        {" "}
+                        <span><span className={r.floorCls}>{r.floor}</span></span>
+                        {" "}
+                        <span className="num">{r.seats}</span>
+                        {" "}
+                        <span>
+                          {(r.eq || []).map((q, i_q) => (
+                            <span key={i_q} className="kb-sel bg-[#eef0f3] text-[#4b5563]">{q}</span>
+                          ))}
+                        </span>
+                        {" "}
+                        <span><span className="mini-av">{r.ownerInit}</span>{r.owner}</span>
+                        {" "}
+                        <span className="num">{r.bookings}</span>
+                        {" "}
+                        <span><span className={`${r.stCls} text-[11.5px]`}>{r.st}</span></span>
+                        {" "}
+                        <span />
+                      </div>
+                    ))}
+                  </Fragment>
+                ))}
+                <div className="kb-row addr" role="row"><span>+</span><span className="c1" /><span /><span /><span /><span /><span /><span /><span /></div>
+                <div className="kb-row f" role="row">
+                  <span className="justify-start text-[#4b5563]">7</span>
+                  <span className="c1 justify-start">dòng</span>
+                  {" "}
+                  <span>Duy nhất<b>4</b></span>
+                  <span>Tổng<b>144</b></span>
+                  <span>Có giá trị<b>100%</b></span>
+                  <span>Duy nhất<b>2</b></span>
+                  <span>TB<b>13,3</b></span>
+                  <span>Trống<b>3</b></span>
+                  <span />
+                </div>
+              </div>
+              {isOpen ? (
+                <div className="kb-back">
+                  <div className="kb-modal" role="dialog" aria-label="Chi tiết dòng">
+                    <div className="kb-mf">
+                      <div className="flex gap-2.5 items-start">
+                        <div className="flex-1 min-w-0">
+                          <small className="muted">Danh mục phòng họp · dòng {sel.n}</small>
+                          <h2 className="text-[20px] mt-0.5 mb-0 mx-0">{sel.name}</h2>
+                        </div>
+                        <button className="icon-btn w-8 h-8" type="button" aria-label="Dòng trước" onClick={prevRow}>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M15 6l-6 6 6 6" />
+                          </svg>
+                        </button>
+                        {" "}
+                        <button className="icon-btn w-8 h-8" type="button" aria-label="Dòng sau" onClick={nextRow}>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M9 6l6 6-6 6" />
+                          </svg>
+                        </button>
+                        {" "}
+                        <button className="icon-btn w-8 h-8" type="button" aria-label="Thêm thao tác">⋯</button>
+                        {" "}
+                        <button className="icon-btn w-8 h-8" type="button" aria-label="Đóng" onClick={closeRow}>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18" />
+                          </svg>
+                        </button>
+                      </div>
+                      <div className="kb-fl"><small>Tầng · Chọn một</small><div className="kb-fv"><span className={sel.floorCls}>{sel.floor}</span></div></div>
+                      <div className="kb-fl"><small>Sức chứa · Số</small><div className="kb-fv">{sel.seats}</div></div>
+                      <div className="kb-fl">
+                        <small>Thiết bị · Chọn nhiều</small>
+                        <div className="kb-fv">
+                          {(sel.eq || []).map((q, i_q) => (
+                            <span key={i_q} className="kb-sel bg-[#eef0f3] text-[#4b5563]">{q}</span>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="kb-fl">
+                        <small>Phụ trách · Người</small>
+                        <div className="kb-fv"><span className="mini-av">{sel.ownerInit}</span>{sel.owner}</div>
+                      </div>
+                      <div className="kb-fl"><small>Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng</small><div className="kb-fv ro">{sel.bookings}</div></div>
+                      <div className="kb-fl"><small>Tình trạng · Công thức</small><div className="kb-fv ro"><span className={sel.stCls}>{sel.st}</span></div></div>
+                      <div className="border-t border-dashed border-t-line-strong pt-2.5">
+                        <button className="link text-[13px] min-h-6" type="button">▾ Trường ẩn trong kiểu xem này (3)</button>
+                        <div className="kb-fl mt-1.5"><small>Bảo trì đến · Ngày</small><div className="kb-fv">{sel.maint}</div></div>
+                        <div className="kb-fl mt-2.5"><small>Lịch đặt phòng · Liên kết tới bảng</small><div className="kb-fv">{sel.links} lịch đặt</div></div>
+                        <div className="kb-fl mt-2.5">
+                          <small>Ghi chú nội bộ · Văn bản dài · chỉ Phòng Tổng hợp thấy</small>
+                          <div className="kb-fv">{sel.note}</div>
+                        </div>
+                      </div>
+                      <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm trường</button>
+                    </div>
+                    <div className="kb-side">
+                      <div className="tabs pt-1.5 pb-0 px-3">
+                        {(tabs || []).map((t, i_t) => (
+                          <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
+                        ))}
+                      </div>
+                      {isComments ? (
+                        <div className="flex flex-col gap-3 p-3.5 flex-1">
+                          {(sel.comments || []).map((c, i_c) => (
+                            <div key={i_c} className="flex gap-2 items-start">
+                              <span className="mini-av w-6.5 h-6.5">{c.init}</span>
+                              <div className="min-w-0">
+                                <b className="text-[13px] font-semibold">{c.who}</b>
+                                {" "}
+                                <small className="muted">{c.at}</small>
+                                <p className="mt-0.5 mb-0 mx-0 text-[13px]"><span className="text-primary font-medium">{c.mention}</span>{c.text}</p>
+                              </div>
+                            </div>
+                          ))}
+                          {sel.noComments ? (
+                            <p className="small muted m-0">Chưa có bình luận về dòng này.</p>
+                          ) : null}
+                          <span className="grow" />
+                          {" "}
+                          <input className="input" placeholder="Bình luận, gõ @ để nhắc tên…" aria-label="Viết bình luận" />
+                        </div>
+                      ) : null}
+                      {isHistory ? (
+                        <div className="pt-1 pb-3.5 px-3.5 flex flex-col">
+                          {(sel.history || []).map((h, i_h) => (
+                            <div key={i_h} className="kb-he">
+                              <div className="flex gap-1.5 items-center">
+                                <span className="mini-av">{h.init}</span>
+                                <b className="text-[12.5px] font-semibold">{h.who}</b>
+                                <small className="muted ml-auto">{h.at}</small>
+                              </div>
+                              <small className="muted pl-7">{h.field}</small>
+                              <div className="pl-7 text-[12.5px] flex gap-1 flex-wrap">
+                                <span className="kb-old">{h.from}</span>
+                                <span className="kb-new">{h.to}</span>
+                              </div>
+                            </div>
+                          ))}
+                          <p className="small muted mt-2.5 mb-0 mx-0">Lịch sử thay đổi được lưu 180 ngày.</p>
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </main>
+      <button className="chat-fab" type="button" aria-label="Mở trợ lý">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 5h16v11H8l-4 4z" />
+        </svg>
+        <span>Trợ lý</span>
+      </button>
+    </Shell>
+  );
+}

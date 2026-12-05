@@ -1,0 +1,69 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Journey, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-Journey) { margin:0;background:#f5f6f8 }
+  :where(.scr-Journey) .jy { font-family:'Be Vietnam Pro',ui-sans-serif,system-ui,sans-serif;color:#2b2f36;padding:26px 32px 40px;display:flex;flex-direction:column;gap:16px }
+  :where(.scr-Journey) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
+  :where(.scr-Journey) .jr { display:flex;align-items:stretch;gap:0;background:#fff;border:1px solid #eceef2;border-radius:16px;padding:12px }
+  :where(.scr-Journey) .jn { flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid #e3e6eb;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer }
+  :where(.scr-Journey) .jn:hover { border-color:#b9c6e4 }
+  :where(.scr-Journey) .jn.cur { border:2px solid #1746a2;padding:9.5px 11.5px;box-shadow:0 0 0 4px rgb(23 70 162 / .08) }
+  :where(.scr-Journey) .jn.past { background:#f7f9fd }
+  :where(.scr-Journey) .jn.next { opacity:.55 }
+  :where(.scr-Journey) .jn-k { font-size:11px;font-weight:700;letter-spacing:.06em;color:#9aa1ad;text-transform:uppercase }
+  :where(.scr-Journey) .jn.cur .jn-k { color:#1746a2 }
+  :where(.scr-Journey) .jn-t { font-size:13.5px;font-weight:600;color:#141820;line-height:1.3 }
+  :where(.scr-Journey) .jn-m { font-size:11.5px;color:#6b7280 }
+  :where(.scr-Journey) .ja { flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 4px;text-align:center }
+  :where(.scr-Journey) .ja span { font-size:10.5px;color:#6b7280;line-height:1.25 }
+  :where(.scr-Journey) .ja i { display:block;width:100%;height:2px;background:#c9d0dc;position:relative }
+  :where(.scr-Journey) .ja i::after { content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #c9d0dc;border-right:0 }
+  :where(.scr-Journey) .ja.on i { background:#1746a2 }
+  :where(.scr-Journey) .ja.on i::after { border-left-color:#1746a2 }
+  :where(.scr-Journey) .ja.on span { color:#1746a2;font-weight:500 }
+  :where(.scr-Journey) .mini { border:1px solid #e3e6eb;border-radius:14px;background:#fff;overflow:hidden }
+  :where(.scr-Journey) .mini-h { display:flex;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid #eceef2;background:#fafbfc;font-size:12.5px;color:#6b7280 }
+  :where(.scr-Journey) .mini-h b { color:#141820;font-weight:600 }
+  :where(.scr-Journey) .mini-b { padding:14px }
+  :where(.scr-Journey) .jg { display:grid;grid-template-columns:var(--cols);font-size:12.5px }
+  :where(.scr-Journey) .jg>div { padding:7px 10px;border-bottom:1px solid #f0f1f4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+  :where(.scr-Journey) .jg.head>div { background:#fafbfc;color:#6b7280;font-weight:600;font-size:11.5px }
+  :where(.scr-Journey) .jg .fxcol { background:#f2f5fc }
+  :where(.scr-Journey) .jg.head .fxcol { color:#1746a2 }
+  :where(.scr-Journey) .jg.dim { opacity:.4 }
+  :where(.scr-Journey) .st { display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500 }
+  :where(.scr-Journey) .late { display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#fde7e7;color:#a12a2a }
+  :where(.scr-Journey) .ok0 { color:#9aa1ad }
+  :where(.scr-Journey) .pill { display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:500;white-space:nowrap }
+  :where(.scr-Journey) .pill.link::before { content:"⛓";font-size:10px }
+  :where(.scr-Journey) .fx { border:1px solid #e3e6eb;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.9;background:#fff }
+  :where(.scr-Journey) .frow { display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px }
+  :where(.scr-Journey) .frow>span:first-child { color:#6b7280 }
+  :where(.scr-Journey) .wn { display:flex;flex-direction:column;align-items:center;gap:3px }
+  :where(.scr-Journey) .wn-l { font-size:11px;color:#6b7280 }
+  :where(.scr-Journey) .wn-c { width:360px;border:1.5px solid #e3e6eb;border-radius:12px;background:#fff;padding:9px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px }
+  :where(.scr-Journey) .wn-c b { font-size:13px;color:#141820 }
+  :where(.scr-Journey) .wn-c.hl { border:2px solid #1746a2;box-shadow:0 0 0 4px rgb(23 70 162 / .08) }
+  :where(.scr-Journey) .wl { width:2px;height:14px;background:#d9dee7 }
+  :where(.scr-Journey) .pg { background:#f5f6f8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px }
+  :where(.scr-Journey) .kpi { background:#fff;border:1px solid #eceef2;border-radius:12px;padding:10px 12px }
+  :where(.scr-Journey) .kpi b { display:block;font-size:24px;color:#141820;line-height:1.2 }
+  :where(.scr-Journey) .kpi small { color:#6b7280 }
+  :where(.scr-Journey) .sel-el { position:relative;outline:1.5px solid #1746a2;border-radius:10px;padding:4px;display:inline-block }
+  :where(.scr-Journey) .etool { position:absolute;top:-24px;left:-1px;background:#1746a2;color:#fff;border-radius:6px 6px 6px 0;padding:2px 8px;font-size:11px;white-space:nowrap }
+  :where(.scr-Journey) .tl { display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none }
+  :where(.scr-Journey) .tl li { display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:0 0 12px;position:relative }
+  :where(.scr-Journey) .tl li::before { content:"";position:absolute;left:12px;top:24px;bottom:0;width:2px;background:#e3e6eb }
+  :where(.scr-Journey) .tl li:last-child::before { display:none }
+  :where(.scr-Journey) .tl .dot { width:26px;height:26px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center }
+  :where(.scr-Journey) .tl li.todo { opacity:.35 }
+  :where(.scr-Journey) .tl li.done .dot { background:#1746a2;color:#fff }
+  :where(.scr-Journey) .tl b { font-size:13px;color:#141820 }
+  :where(.scr-Journey) .tl p { margin:2px 0 0;font-size:12.5px;color:#4b5563;line-height:1.5 }
+  :where(.scr-Journey) .side h4 { margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9aa1ad }
+  :where(.scr-Journey) .side ul { margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px }
+  :where(.scr-Journey) .side li { font-size:13px;line-height:1.45;display:flex;gap:8px;align-items:flex-start }
+  :where(.scr-Journey) .side li .from { flex:none;font-size:11px;color:#6b7280;border:1px solid #e3e6eb;border-radius:999px;padding:0 6px;margin-top:1px }
+  :where(.scr-Journey) .side li.wait { color:#9aa1ad }
+  :where(.scr-Journey) .noti { border:1px solid #e3e6eb;border-radius:12px;background:#fff;padding:10px 12px;display:flex;gap:10px;box-shadow:0 6px 18px rgb(16 24 40 / .08) }
+  :where(.scr-Journey) .noti .av { width:30px;height:30px;border-radius:999px;background:#fdf1dc;color:#8a5300;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none }
+}

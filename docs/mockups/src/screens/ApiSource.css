@@ -1,0 +1,30 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-ApiSource, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-ApiSource) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
+  :where(.scr-ApiSource) .fx { border:1px solid #e3e6eb;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.9;background:#fff;min-height:38px;display:flex;flex-wrap:wrap;gap:4px;align-items:center }
+  :where(.scr-ApiSource) .pill { display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:500;white-space:nowrap }
+  :where(.scr-ApiSource) .kvl { display:grid;grid-template-columns:120px minmax(0,1fr) 28px;gap:6px;align-items:center }
+  :where(.scr-ApiSource) .sec { border-top:1px solid #eceef2;padding-top:14px;display:flex;flex-direction:column;gap:10px }
+  :where(.scr-ApiSource) .sec:first-child { border-top:0;padding-top:0 }
+  :where(.scr-ApiSource) .sec-t { font-size:13px;font-weight:600;color:#141820;display:flex;gap:8px;align-items:center }
+  :where(.scr-ApiSource) .ddwrap { position:relative }
+  :where(.scr-ApiSource) .dd { position:absolute;left:0;right:0;top:44px;z-index:5;border:1px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:8px;display:flex;flex-direction:column;gap:2px }
+  :where(.scr-ApiSource) .dd-i { display:flex;gap:8px;align-items:center;padding:7px 8px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13px;color:inherit;text-align:left;cursor:pointer;width:100% }
+  :where(.scr-ApiSource) .dd-i:hover { background:#f5f6f8 }
+  :where(.scr-ApiSource) .dd-i.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-ApiSource) .subc { border:1px solid #dbe3f5;border-radius:12px;background:#f8faff;padding:12px;display:flex;flex-direction:column;gap:10px }
+  :where(.scr-ApiSource) .jt { font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;display:flex;gap:8px;align-items:center;border-radius:6px;padding-right:6px }
+  :where(.scr-ApiSource) .jt.sel { background:#eef3fc }
+  :where(.scr-ApiSource) .jt .pk { margin-left:auto;font:inherit;font-family:'Be Vietnam Pro',ui-sans-serif,system-ui,sans-serif;font-size:11px;border:1px solid #c9d3ea;border-radius:999px;background:#fff;color:#1746a2;padding:0 8px;cursor:pointer;line-height:18px }
+  :where(.scr-ApiSource) .jt .pk.on { background:#1746a2;border-color:#1746a2;color:#fff }
+  :where(.scr-ApiSource) .jbox { background:#f5f6f8;border-radius:10px;padding:10px 12px;max-height:440px;overflow:auto }
+  :where(.scr-ApiSource) .sch { display:grid;grid-template-columns:36px minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.4fr);gap:8px;align-items:center;padding:7px 6px;border-bottom:1px solid #f0f1f4;font-size:13px }
+  :where(.scr-ApiSource) .sch.head { font-size:11.5px;color:#6b7280;font-weight:600 }
+  :where(.scr-ApiSource) .use { display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid #eceef2;border-radius:14px;background:#fff }
+  :where(.scr-ApiSource) .use-h { display:flex;gap:8px;align-items:center;font-weight:600;font-size:13.5px;color:#141820 }
+  :where(.scr-ApiSource) .use-ic { width:28px;height:28px;border-radius:8px;background:#e8edf8;color:#1746a2;display:inline-flex;align-items:center;justify-content:center;flex:none }
+  :where(.scr-ApiSource) .prm { display:grid;grid-template-columns:92px 104px minmax(0,1fr) 28px;gap:6px;align-items:center }
+  :where(.scr-ApiSource) .prm.head { font-size:11.5px;color:#6b7280;font-weight:600 }
+  :where(.scr-ApiSource) .bind { display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:baseline;font-size:12px;line-height:1.5 }
+  :where(.scr-ApiSource) .bind .mono { color:#1746a2 }
+}

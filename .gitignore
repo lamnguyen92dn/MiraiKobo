@@ -12,3 +12,5 @@ __pycache__/
 .pytest_cache/
 # Bản sao lưu
 backups/
+docs/mockups/node_modules/
+docs/mockups/dist/

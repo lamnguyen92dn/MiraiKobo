@@ -1,0 +1,37 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Workspace, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-Workspace) .dash { position:relative }
+  :where(.scr-Workspace) .dgrid { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:stretch }
+  :where(.scr-Workspace) .wd { position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #eceef2;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgb(16 24 40 / .04),0 4px 16px rgb(16 24 40 / .04);min-width:0;font:inherit;color:inherit;text-align:left }
+  :where(.scr-Workspace) .wd.ed { border:1.5px dashed #c9d0dc;cursor:pointer }
+  :where(.scr-Workspace) .wd.ed:hover { border-color:#8fa5d6 }
+  :where(.scr-Workspace) .wd.on { border:2px solid #1746a2;box-shadow:0 0 0 4px rgb(23 70 162 / .08) }
+  :where(.scr-Workspace) .wd-h { display:flex;gap:8px;align-items:flex-start }
+  :where(.scr-Workspace) .wd-t { font-weight:600;font-size:14px;color:#141820;line-height:1.3 }
+  :where(.scr-Workspace) .wd-d { font-size:12px;color:#6b7280;line-height:1.35 }
+  :where(.scr-Workspace) .wd-num { font-size:34px;font-weight:600;color:#141820;font-variant-numeric:tabular-nums;line-height:1.1 }
+  :where(.scr-Workspace) .wd-num span { font-size:14px;font-weight:500;color:#6b7280;margin-left:6px }
+  :where(.scr-Workspace) .wd-foot { margin-top:auto;font-size:11.5px;color:#9aa1ad }
+  :where(.scr-Workspace) .grip { color:#9aa1ad;font-size:13px;letter-spacing:-2px;cursor:grab;flex:none }
+  :where(.scr-Workspace) .rsz { position:absolute;right:6px;bottom:6px;width:10px;height:10px;border-right:2px solid #9aa1ad;border-bottom:2px solid #9aa1ad;border-radius:0 0 3px 0 }
+  :where(.scr-Workspace) .fstat { display:inline-flex;gap:4px;align-items:center;font-size:11.5px;color:#1746a2;background:#f2f5fc;border-radius:999px;padding:1px 8px;white-space:nowrap }
+  :where(.scr-Workspace) .bars { display:flex;gap:10px;align-items:flex-end;height:150px;padding:0 4px;border-bottom:1px solid #eceef2 }
+  :where(.scr-Workspace) .bar { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:#6b7280;height:100% }
+  :where(.scr-Workspace) .bar i { display:block;width:100%;max-width:34px;border-radius:6px 6px 0 0;background:#1746a2 }
+  :where(.scr-Workspace) .bar i.part { background:#b9c6e4 }
+  :where(.scr-Workspace) .bar-l { display:flex;gap:10px;padding:4px 4px 0;font-size:11px;color:#6b7280 }
+  :where(.scr-Workspace) .bar-l span { flex:1;text-align:center }
+  :where(.scr-Workspace) .cal-day.ev { background:#e8edf8;color:#1746a2;font-weight:600 }
+  :where(.scr-Workspace) .cal-day.ct { background:#fdf1dc;color:#8a5300;font-weight:600 }
+  :where(.scr-Workspace) .cal-day { height:30px }
+  :where(.scr-Workspace) .ftw { display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid #eceef2;border-radius:14px;background:#fff;margin-bottom:14px }
+  :where(.scr-Workspace) .fx { border:1px solid #e3e6eb;border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.6;background:#fff }
+  :where(.scr-Workspace) .fx.ro { background:#f5f6f8;color:#6b7280 }
+  :where(.scr-Workspace) .cond { display:flex;gap:6px;align-items:center;font-size:12.5px;padding:6px 8px;border:1px solid #eceef2;border-radius:10px;background:#fbfbfc }
+  :where(.scr-Workspace) .scrim { position:absolute;inset:-8px;background:rgb(15 23 42 / .18);border-radius:16px;z-index:4 }
+  :where(.scr-Workspace) .wmodal { position:absolute;top:40px;left:50%;transform:translateX(-50%);width:640px;max-width:calc(100% - 24px);background:#fff;border:1px solid #e3e6eb;border-radius:16px;box-shadow:0 16px 40px rgb(16 24 40 / .18);padding:16px;display:flex;flex-direction:column;gap:10px;z-index:5 }
+  :where(.scr-Workspace) .wcards { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px }
+  :where(.scr-Workspace) .wcard { display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #eceef2;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer }
+  :where(.scr-Workspace) .wcard:hover { border-color:#b9c6e4;background:#fbfbfc }
+  :where(.scr-Workspace) .wic { width:30px;height:30px;border-radius:9px;background:#e8edf8;color:#1746a2;display:inline-flex;align-items:center;justify-content:center;flex:none }
+}

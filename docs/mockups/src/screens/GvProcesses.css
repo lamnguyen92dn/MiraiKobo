@@ -1,0 +1,89 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-GvProcesses, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-GvProcesses) .gv-st { display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap }
+  :where(.scr-GvProcesses) .gv-pill { display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:500;white-space:nowrap }
+  :where(.scr-GvProcesses) .gv-mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
+  :where(.scr-GvProcesses) .gp-flt { display:flex;gap:6px;align-items:center;flex-wrap:wrap }
+  :where(.scr-GvProcesses) .gp-fb { display:inline-flex;gap:6px;align-items:center;height:30px;padding:0 11px;border:1px solid #e3e6eb;border-radius:999px;background:#fff;font:inherit;font-size:12.5px;color:#2b2f36;cursor:pointer;white-space:nowrap }
+  :where(.scr-GvProcesses) .gp-fb:hover { border-color:#c9d3ea }
+  :where(.scr-GvProcesses) .gp-fb.on { border-color:#1746a2;background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-GvProcesses) .gp-fb i { width:10px;height:10px;border-radius:3px;flex:none }
+  :where(.scr-GvProcesses) .gp-fb small { color:#9aa1ad;font-weight:500 }
+  :where(.scr-GvProcesses) .gp-list { border:1px solid #eceef2;border-radius:14px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:1px }
+  :where(.scr-GvProcesses) .gp-gl { font-size:11.5px;font-weight:600;color:#8a909b;padding:10px 8px 4px;display:flex;justify-content:space-between;gap:6px }
+  :where(.scr-GvProcesses) .gp-gl span:first-child { white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0 }
+  :where(.scr-GvProcesses) .gp-pk { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#4b5563;background:#f1f2f5;border-radius:6px;padding:1px 6px;white-space:nowrap;flex:none }
+  :where(.scr-GvProcesses) .gp-li { display:flex;flex-direction:column;gap:0;width:100%;padding:5px 8px;border:0;border-radius:9px;background:transparent;font:inherit;text-align:left;cursor:pointer;color:#2b2f36 }
+  :where(.scr-GvProcesses) .gp-li:hover { background:#f5f6f8 }
+  :where(.scr-GvProcesses) .gp-li.on { background:#f2f5fc;box-shadow:inset 3px 0 0 #1746a2 }
+  :where(.scr-GvProcesses) .gp-li b { font-size:13px;font-weight:600;color:#141820;display:flex;gap:6px;align-items:center;line-height:1.3 }
+  :where(.scr-GvProcesses) .gp-li.on b { color:#1746a2 }
+  :where(.scr-GvProcesses) .gp-li small { font-size:11.5px;color:#6b7280 }
+  :where(.scr-GvProcesses) .gp-dot { width:7px;height:7px;border-radius:999px;flex:none;margin-left:auto }
+  :where(.scr-GvProcesses) .gp-dot.ok { background:#22a06b }
+  :where(.scr-GvProcesses) .gp-dot.off { background:#c3c9d4 }
+  :where(.scr-GvProcesses) .gp-canvas { position:relative;border:1px solid #eceef2;border-radius:14px;background-color:#fbfbfc;background-image:radial-gradient(#dfe3ea 1.2px,transparent 1.2px);background-size:16px 16px;display:flex;flex-direction:column;min-width:0;overflow:hidden }
+  :where(.scr-GvProcesses) .gp-chead { display:flex;gap:10px;align-items:flex-start;padding:12px 14px 4px }
+  :where(.scr-GvProcesses) .gp-chead b { display:block;font-size:15px;font-weight:600;color:#141820 }
+  :where(.scr-GvProcesses) .gp-chead small { display:block;font-size:12px;color:#6b7280;line-height:1.45;margin-top:2px }
+  :where(.scr-GvProcesses) .gp-board { position:relative;width:580px;height:330px;margin:4px auto 0 }
+  :where(.scr-GvProcesses) .gp-svg { position:absolute;left:0;top:0;pointer-events:none }
+  :where(.scr-GvProcesses) .gp-node { position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid #c9d3ea;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgb(16 24 40 / .06);text-align:center;padding:2px 6px;box-sizing:border-box }
+  :where(.scr-GvProcesses) .gp-node b { font-size:12px;font-weight:600;color:#141820;line-height:1.15 }
+  :where(.scr-GvProcesses) .gp-node small { font-size:10px;color:#6b7280;line-height:1.15 }
+  :where(.scr-GvProcesses) .gp-node.t-blue { border-color:#9db2e0;background:#f6f8fd }
+  :where(.scr-GvProcesses) .gp-node.t-blue b { color:#1746a2 }
+  :where(.scr-GvProcesses) .gp-node.t-warn { border-color:#e8c58a;background:#fffaf0 }
+  :where(.scr-GvProcesses) .gp-node.t-warn b { color:#8a5300 }
+  :where(.scr-GvProcesses) .gp-node.t-ok { border-color:#9fd5bd;background:#f3fbf7 }
+  :where(.scr-GvProcesses) .gp-node.t-ok b { color:#0f6b4e }
+  :where(.scr-GvProcesses) .gp-node.t-err { border-color:#ecb0b0;background:#fff6f6 }
+  :where(.scr-GvProcesses) .gp-node.t-err b { color:#a12a2a }
+  :where(.scr-GvProcesses) .gp-node.t-draft { border-color:#d5dae2;background:#fff }
+  :where(.scr-GvProcesses) .gp-node.t-draft b { color:#4b5563 }
+  :where(.scr-GvProcesses) .gp-node.t-muted { border-color:#d5dae2;background:#f5f6f8 }
+  :where(.scr-GvProcesses) .gp-node.t-muted b { color:#6b7280 }
+  :where(.scr-GvProcesses) .gp-node.k-start { border-radius:999px;border-style:dashed;border-color:#9aa1ad;background:#fff }
+  :where(.scr-GvProcesses) .gp-node.k-start b { font-weight:500;color:#4b5563;font-size:12px }
+  :where(.scr-GvProcesses) .gp-node.k-flow { border-style:dashed;border-color:#e0b25c;background:#fffaf0;flex-direction:row;gap:6px;border-radius:10px }
+  :where(.scr-GvProcesses) .gp-node.k-flow b { color:#8a5300;font-size:11.5px;text-align:left }
+  :where(.scr-GvProcesses) .gp-badge { position:absolute;right:-8px;top:-15px;display:inline-flex;align-items:center;padding:0 6px;height:18px;border-radius:999px;background:#e3f4ec;color:#0f6b4e;font-size:10px;font-weight:600;white-space:nowrap;border:1px solid #bfe5d3 }
+  :where(.scr-GvProcesses) .gp-lab { position:absolute;transform:translate(-50%,-50%);display:inline-flex;gap:4px;align-items:center;width:max-content;max-width:96px;padding:2px 6px 2px 3px;border:1px solid #e3e6eb;border-radius:8px;background:#fff;font:inherit;font-size:10.5px;line-height:1.2;color:#2b2f36;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgb(16 24 40 / .05) }
+  :where(.scr-GvProcesses) .gp-lab:hover { border-color:#9db2e0 }
+  :where(.scr-GvProcesses) .gp-lab i { font-style:normal;flex:none;width:15px;height:15px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#fff;background:#6b7280 }
+  :where(.scr-GvProcesses) .gp-lab.e-hoso i { background:#1746a2 }
+  :where(.scr-GvProcesses) .gp-lab.e-luong i { background:#b26b00 }
+  :where(.scr-GvProcesses) .gp-lab.e-quytac i { background:#0f6b4e }
+  :where(.scr-GvProcesses) .gp-lab.e-dong i { background:#6b7280 }
+  :where(.scr-GvProcesses) .gp-lab.e-ret i { background:#a12a2a }
+  :where(.scr-GvProcesses) .gp-lab.e-ret { color:#a12a2a }
+  :where(.scr-GvProcesses) .gp-lab.on { border:1.5px solid #1746a2;box-shadow:0 0 0 3px rgb(23 70 162 / .12);z-index:2 }
+  :where(.scr-GvProcesses) .gp-lab.dim, :where(.scr-GvProcesses) .gp-row.dim { opacity:.32 }
+  :where(.scr-GvProcesses) .gp-legend { display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:6px 14px 10px;font-size:11.5px;color:#6b7280;margin-top:auto }
+  :where(.scr-GvProcesses) .gp-legend span { display:inline-flex;gap:6px;align-items:center }
+  :where(.scr-GvProcesses) .gp-legend em { display:inline-block;width:22px;height:0;border-top:2px solid #1746a2 }
+  :where(.scr-GvProcesses) .gp-side { display:flex;flex-direction:column;gap:10px;padding:14px 16px }
+  :where(.scr-GvProcesses) .gp-side h3 { margin:0;font-size:15px }
+  :where(.scr-GvProcesses) .gp-side .kv.plain>div { grid-template-columns:1fr;gap:1px;padding:5px 0;border-bottom:1px solid #f1f2f5 }
+  :where(.scr-GvProcesses) .gp-side .kv dt { font-size:12px }
+  :where(.scr-GvProcesses) .gp-side .kv dd { font-size:12.5px;font-weight:500;line-height:1.45 }
+  :where(.scr-GvProcesses) .gp-tag { display:inline-flex;align-items:center;padding:0 7px;height:19px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;flex:none }
+  :where(.scr-GvProcesses) .gp-tag.t-hoso { background:#e8edf8;color:#1746a2 }
+  :where(.scr-GvProcesses) .gp-tag.t-luong { background:#fdf1dc;color:#8a5300 }
+  :where(.scr-GvProcesses) .gp-tag.t-quytac { background:#e3f4ec;color:#0f6b4e }
+  :where(.scr-GvProcesses) .gp-tag.t-dong { background:#eef0f3;color:#4b5563 }
+  :where(.scr-GvProcesses) .gp-tbl { border:1px solid #eceef2;border-radius:14px;background:#fff;overflow:hidden }
+  :where(.scr-GvProcesses) .gp-row { display:grid;grid-template-columns:188px 92px minmax(0,1.25fr) 108px minmax(0,1.2fr) minmax(0,1.15fr);font-size:12.5px;line-height:1.45 }
+  :where(.scr-GvProcesses) .gp-row>span { padding:8px 9px;border-bottom:1px solid #eceef2;border-right:1px solid #f1f2f5;min-width:0 }
+  :where(.scr-GvProcesses) .gp-row>span:last-child { border-right:0 }
+  :where(.scr-GvProcesses) .gp-row.h>span { background:#f9fafb;color:#4b5563;font-weight:500;font-size:12px;padding:7px 9px }
+  :where(.scr-GvProcesses) .gp-row.d { cursor:pointer }
+  :where(.scr-GvProcesses) .gp-row.d:hover>span { background:#fafbfc }
+  :where(.scr-GvProcesses) .gp-row.d.on>span { background:#f2f5fc }
+  :where(.scr-GvProcesses) .gp-row.d.on>span:first-child { box-shadow:inset 3px 0 0 #1746a2 }
+  :where(.scr-GvProcesses) .gp-st { display:flex;gap:7px;align-items:flex-start }
+  :where(.scr-GvProcesses) .gp-st b { display:block;font-weight:600;color:#141820;margin-top:3px }
+  :where(.scr-GvProcesses) .gp-n { font-style:normal;flex:none;width:20px;height:20px;border-radius:999px;background:#eef0f3;color:#4b5563;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center }
+  :where(.scr-GvProcesses) .gp-thead { display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #eceef2 }
+  :where(.scr-GvProcesses) .gp-thead b { font-size:13.5px;color:#141820;font-weight:600 }
+}

@@ -1,0 +1,94 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-GvProjectFlow, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-GvProjectFlow) .page { max-width:none }
+  :where(.scr-GvProjectFlow) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
+  :where(.scr-GvProjectFlow) .nav-badge { margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#a12a2a;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center }
+  :where(.scr-GvProjectFlow) .pf-c-blue { background:#e8edf8;color:#1746a2 }
+  :where(.scr-GvProjectFlow) .pf-c-amber { background:#fdf1dc;color:#8a5300 }
+  :where(.scr-GvProjectFlow) .pf-c-red { background:#fde7e7;color:#a12a2a }
+  :where(.scr-GvProjectFlow) .pf-c-green { background:#e3f4ec;color:#0f6b4e }
+  :where(.scr-GvProjectFlow) .pf-c-gray { background:#eef0f3;color:#4b5563 }
+  :where(.scr-GvProjectFlow) .pf-steps { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-bottom:12px;border-bottom:1px solid #eceef2 }
+  :where(.scr-GvProjectFlow) .pf-st { display:flex;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid #eceef2;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0 }
+  :where(.scr-GvProjectFlow) .pf-st:hover { border-color:#b9c6e4 }
+  :where(.scr-GvProjectFlow) .pf-st small { display:block;font-size:11px;color:#6b7280 }
+  :where(.scr-GvProjectFlow) .pf-st b { display:block;font-size:12.5px;font-weight:600;color:#141820;line-height:1.3 }
+  :where(.scr-GvProjectFlow) .pf-num { width:24px;height:24px;border-radius:999px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#eef0f3;color:#4b5563 }
+  :where(.scr-GvProjectFlow) .pf-st.ok .pf-num { background:#e3f4ec;color:#0f6b4e }
+  :where(.scr-GvProjectFlow) .pf-st.err .pf-num { background:#fde7e7;color:#a12a2a }
+  :where(.scr-GvProjectFlow) .pf-st.on { border:2px solid #1746a2;padding:7.5px 9.5px;background:#f7f9fd }
+  :where(.scr-GvProjectFlow) .pf-st.on .pf-num { background:#1746a2;color:#fff }
+  :where(.scr-GvProjectFlow) .pf-st.chg small { color:#8a5300;font-weight:600 }
+  :where(.scr-GvProjectFlow) .pf-grid2 { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px }
+  :where(.scr-GvProjectFlow) .pf-fld { border:1px solid #e3e6eb;border-radius:10px;padding:8px 10px;font-size:13.5px;background:#fff;color:#2b2f36;min-height:20px;line-height:1.5 }
+  :where(.scr-GvProjectFlow) .pf-fld.ro { background:#f5f6f8;color:#6b7280 }
+  :where(.scr-GvProjectFlow) .pf-fld.bad { border-color:#e8a3a3;box-shadow:0 0 0 2px rgb(161 42 42 / .08) }
+  :where(.scr-GvProjectFlow) .pf-err { font-size:12px;color:#a12a2a }
+  :where(.scr-GvProjectFlow) .pf-sec { font-size:12px;font-weight:600;color:#4b5563;letter-spacing:.02em;text-transform:uppercase;margin:4px 0 0 }
+  :where(.scr-GvProjectFlow) .pf-chips { display:flex;gap:8px;flex-wrap:wrap;align-items:center }
+  :where(.scr-GvProjectFlow) .pf-mchip { display:inline-flex;gap:8px;align-items:center;padding:6px 8px 6px 12px;border:1px solid #e3e6eb;border-radius:999px;background:#fff;font-size:13px }
+  :where(.scr-GvProjectFlow) .pf-mchip small { color:#6b7280 }
+  :where(.scr-GvProjectFlow) .pf-x { width:22px;height:22px;border:0;border-radius:999px;background:#eef0f3;color:#4b5563;cursor:pointer;font:inherit;font-size:13px;line-height:1;padding:0 }
+  :where(.scr-GvProjectFlow) .pf-x:hover { background:#fde7e7;color:#a12a2a }
+  :where(.scr-GvProjectFlow) .pf-add { display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px dashed #b9c6e4;border-radius:999px;background:#f7f9fd;color:#1746a2;font:inherit;font-size:13px;cursor:pointer }
+  :where(.scr-GvProjectFlow) .pf-mx { display:grid;border:1px solid #eceef2;border-radius:12px;overflow:hidden;background:#fff }
+  :where(.scr-GvProjectFlow) .pf-mx>span { display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-bottom:1px solid #f1f2f5;border-left:1px solid #f1f2f5;min-height:30px;min-width:0 }
+  :where(.scr-GvProjectFlow) .pf-mh { background:#f9fafb;flex-direction:column;font-size:12px;color:#4b5563;text-align:center }
+  :where(.scr-GvProjectFlow) .pf-mh small { font-size:11px;color:#6b7280;line-height:1.3 }
+  :where(.scr-GvProjectFlow) .pf-mp { justify-content:flex-start!important;flex-direction:column;align-items:flex-start!important;font-size:13px }
+  :where(.scr-GvProjectFlow) .pf-mp small { font-size:11.5px;color:#6b7280 }
+  :where(.scr-GvProjectFlow) .pf-pm { min-width:28px;height:26px;padding:0 6px;border:1px solid #e3e6eb;border-radius:8px;background:#fff;color:#2b2f36;font:inherit;font-size:12px;cursor:pointer;font-variant-numeric:tabular-nums }
+  :where(.scr-GvProjectFlow) .pf-pm:hover { border-color:#1746a2;color:#1746a2 }
+  :where(.scr-GvProjectFlow) .pf-v { min-width:40px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums }
+  :where(.scr-GvProjectFlow) .pf-tot { display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-weight:600;font-size:12.5px }
+  :where(.scr-GvProjectFlow) .pf-wi { display:grid;grid-template-columns:56px minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.1fr) 104px 104px minmax(0,1fr);gap:0 10px;align-items:center;padding:8px 12px;font-size:12.5px;border-bottom:1px solid #f1f2f5;line-height:1.35 }
+  :where(.scr-GvProjectFlow) .pf-wi.h { background:#f9fafb;color:#4b5563;font-weight:500;font-size:12px }
+  :where(.scr-GvProjectFlow) .pf-wi.g { background:#f5f6f8;font-weight:600;color:#141820;box-shadow:inset 3px 0 0 #1746a2 }
+  :where(.scr-GvProjectFlow) .pf-wi.bad { background:#fff7f7 }
+  :where(.scr-GvProjectFlow) .pf-wi.new { background:#f2f5fc }
+  :where(.scr-GvProjectFlow) .pf-file { display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid #e3e6eb;border-radius:10px;background:#fff;font-size:13px }
+  :where(.scr-GvProjectFlow) .pf-chk { display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #f1f2f5;font-size:13px }
+  :where(.scr-GvProjectFlow) .pf-chk i { font-style:normal;width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700 }
+  :where(.scr-GvProjectFlow) .pf-chk.ok i { background:#e3f4ec;color:#0f6b4e }
+  :where(.scr-GvProjectFlow) .pf-chk.bad i { background:#fde7e7;color:#a12a2a }
+  :where(.scr-GvProjectFlow) .pf-chk.bad { background:#fffafa }
+  :where(.scr-GvProjectFlow) .pf-route { display:flex;align-items:stretch;gap:0 }
+  :where(.scr-GvProjectFlow) .pf-rn { flex:1;min-width:0;border:1.5px solid #e3e6eb;border-radius:12px;padding:9px 12px;background:#fff;display:flex;flex-direction:column;gap:2px }
+  :where(.scr-GvProjectFlow) .pf-rn small { font-size:11.5px;color:#6b7280 }
+  :where(.scr-GvProjectFlow) .pf-rn b { font-size:13px;font-weight:600;color:#141820 }
+  :where(.scr-GvProjectFlow) .pf-rn.done { border-color:#b7dcc9;background:#f6fbf8 }
+  :where(.scr-GvProjectFlow) .pf-rn.wait { border:2px solid #1746a2;padding:8.5px 11.5px;background:#f7f9fd }
+  :where(.scr-GvProjectFlow) .pf-rn.ret { border-color:#e8b4b4;background:#fff7f7 }
+  :where(.scr-GvProjectFlow) .pf-rn.idle { border-style:dashed;color:#9aa1ad }
+  :where(.scr-GvProjectFlow) .pf-arrow { flex:none;width:28px;display:flex;align-items:center;justify-content:center;color:#9aa1ad;font-size:16px }
+  :where(.scr-GvProjectFlow) .pf-dim { opacity:.45;cursor:not-allowed }
+  :where(.scr-GvProjectFlow) .pf-danger { color:#a12a2a;border-color:#e8b4b4 }
+  :where(.scr-GvProjectFlow) .pf-okbar { display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#e3f4ec;color:#0f6b4e;font-size:13px;border:1px solid #b7dcc9 }
+  :where(.scr-GvProjectFlow) .pf-confirm { display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #c9d3ea;border-radius:12px;background:#f7f9fd;font-size:13px }
+  :where(.scr-GvProjectFlow) .pf-rchip { display:inline-flex;align-items:center;padding:5px 10px;border:1px solid #e3e6eb;border-radius:999px;background:#fff;font:inherit;font-size:12.5px;color:#2b2f36;cursor:pointer;text-align:left }
+  :where(.scr-GvProjectFlow) .pf-rchip:hover { border-color:#1746a2;color:#1746a2 }
+  :where(.scr-GvProjectFlow) .pf-rchip.on { border-color:#1746a2;background:#f2f5fc;color:#1746a2;font-weight:500 }
+  :where(.scr-GvProjectFlow) .pf-pg { display:grid;grid-template-columns:48px minmax(0,2fr) minmax(0,1fr) 88px 150px 236px 178px;gap:0 10px;align-items:center;padding:8px 12px;font-size:12.5px;border-bottom:1px solid #f1f2f5;line-height:1.35 }
+  :where(.scr-GvProjectFlow) .pf-pg.h { background:#f9fafb;color:#4b5563;font-weight:500;font-size:12px }
+  :where(.scr-GvProjectFlow) .pf-pg.lock { color:#6b7280 }
+  :where(.scr-GvProjectFlow) .pf-pg.chg { background:#f2f5fc;box-shadow:inset 3px 0 0 #1746a2 }
+  :where(.scr-GvProjectFlow) .pf-slot { display:flex;gap:6px;align-items:center }
+  :where(.scr-GvProjectFlow) .pf-sl { flex:1;height:8px;border-radius:999px;background:#eef0f3;overflow:hidden;min-width:50px }
+  :where(.scr-GvProjectFlow) .pf-sl i { display:block;height:100%;border-radius:999px;background:#1746a2 }
+  :where(.scr-GvProjectFlow) .pf-foot { padding:12px 14px;background:#fbfbfc }
+  :where(.scr-GvProjectFlow) .pf-q { display:flex;flex-direction:column;gap:4px;width:100%;padding:12px 14px;border:0;border-bottom:1px solid #f1f2f5;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer }
+  :where(.scr-GvProjectFlow) .pf-q:hover { background:#fafbfc }
+  :where(.scr-GvProjectFlow) .pf-q.on { background:#f2f5fc;box-shadow:inset 3px 0 0 #1746a2 }
+  :where(.scr-GvProjectFlow) .pf-q b { font-size:13.5px;font-weight:600;color:#141820;line-height:1.35 }
+  :where(.scr-GvProjectFlow) .pf-q small { font-size:12px;color:#6b7280 }
+  :where(.scr-GvProjectFlow) .pf-impact { border:1px dashed #c9d3ea;border-radius:12px;padding:10px 12px;font-size:13px;background:#fbfcfe;line-height:1.55 }
+  :where(.scr-GvProjectFlow) .pf-rbox { border:1px solid #e3e6eb;border-radius:10px;padding:8px 10px;min-height:40px;font-size:13px;background:#fff;line-height:1.5 }
+  :where(.scr-GvProjectFlow) .pf-rbox.bad { border-color:#e8a3a3 }
+  :where(.scr-GvProjectFlow) .pf-fld.edit { border-color:#9fb3df;background:#fbfcff }
+  :where(.scr-GvProjectFlow) .pf-mx>span.pf-cchg { background:#f2f5fc;box-shadow:inset 0 -2px 0 #1746a2 }
+  :where(.scr-GvProjectFlow) .pf-dr { display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 72px;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid #f1f2f5;font-size:13px }
+  :where(.scr-GvProjectFlow) .pf-dr:last-child { border-bottom:0 }
+  :where(.scr-GvProjectFlow) .pf-dr.h { background:#f9fafb;color:#4b5563;font-weight:500;font-size:12px }
+  :where(.scr-GvProjectFlow) .pf-dr b { font-weight:600;color:#1746a2 }
+  :where(.scr-GvProjectFlow) .pf-was { color:#6b7280;text-decoration:line-through }
+}

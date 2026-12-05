@@ -1,0 +1,54 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Fields, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-Fields) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
+  :where(.scr-Fields) .kb-area { position:relative;border:1px solid #eceef2;border-radius:14px;background:#fff;min-height:770px;overflow:hidden }
+  :where(.scr-Fields) .kb-bar { display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #eceef2;font-size:13px;color:#4b5563 }
+  :where(.scr-Fields) .kb-row { display:grid;grid-template-columns:48px 180px 90px 84px 170px 150px 84px 44px;font-size:13px }
+  :where(.scr-Fields) .kb-row>span { min-height:34px;padding:0 8px;border-right:1px solid #f1f2f5;border-bottom:1px solid #eceef2;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;min-width:0 }
+  :where(.scr-Fields) .kb-row>span.c1 { border-right:2px solid #e3e6eb;font-weight:500;color:#141820 }
+  :where(.scr-Fields) .kb-row>span.n { color:#9aa1ad;font-size:12px }
+  :where(.scr-Fields) .kb-row>span.num { justify-content:flex-end }
+  :where(.scr-Fields) .kb-row.h>span { background:#f9fafb;color:#4b5563;font-weight:500;font-size:12.5px }
+  :where(.scr-Fields) .kb-row.h>span.add { justify-content:center;font-size:16px;color:#6b7280;cursor:pointer }
+  :where(.scr-Fields) .kb-row.h>span.add.on { background:#1746a2;color:#fff;border-color:#1746a2 }
+  :where(.scr-Fields) .kb-sel { display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap;background:#eef0f3;color:#4b5563 }
+  :where(.scr-Fields) .fl1 { background:#e8edf8;color:#1746a2 }
+  :where(.scr-Fields) .flr { background:#fde7e7;color:#a12a2a }
+  :where(.scr-Fields) .fl2 { background:#e3f4ec;color:#0f6b4e }
+  :where(.scr-Fields) .fl3 { background:#fdf1dc;color:#8a5300 }
+  :where(.scr-Fields) .mini-av { width:22px;height:22px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none }
+  :where(.scr-Fields) .kb-pop { position:absolute;right:10px;top:88px;width:360px;z-index:6;border:1px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .16);padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;font-size:13px }
+  :where(.scr-Fields) .kb-pop::before { content:"";position:absolute;top:-7px;left:72px;width:12px;height:12px;background:#fff;border-left:1px solid #e3e6eb;border-top:1px solid #e3e6eb;transform:rotate(45deg) }
+  :where(.scr-Fields) .kb-dd { display:flex;align-items:center;gap:8px;height:38px;border:1px solid #e3e6eb;border-radius:10px;padding:0 10px;background:#fff;font:inherit;font-size:13.5px;color:#141820;cursor:pointer;width:100%;text-align:left }
+  :where(.scr-Fields) .kb-dd.open { border-color:#1746a2;box-shadow:0 0 0 3px rgb(23 70 162 / .08) }
+  :where(.scr-Fields) .kb-list { position:absolute;left:14px;right:14px;top:150px;z-index:8;border:1px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .16);padding:8px;display:flex;flex-direction:column;gap:2px;max-height:420px;overflow:auto }
+  :where(.scr-Fields) .kb-li { display:flex;gap:9px;align-items:center;padding:6px 8px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13px;color:#2b2f36;cursor:pointer;text-align:left;width:100% }
+  :where(.scr-Fields) .kb-li:hover { background:#f5f6f8 }
+  :where(.scr-Fields) .kb-li.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-Fields) .kb-opt { display:grid;grid-template-columns:14px 18px minmax(0,1fr) 16px;gap:6px;align-items:center }
+  :where(.scr-Fields) .kb-dot { width:18px;height:18px;border-radius:6px }
+  :where(.scr-Fields) .kb-in { height:32px;border:1px solid #e3e6eb;border-radius:8px;padding:0 9px;display:flex;align-items:center;font-size:13px;background:#fff;gap:6px;white-space:nowrap;overflow:hidden }
+  :where(.scr-Fields) .fx-ed { position:absolute;right:382px;top:150px;width:700px;z-index:7;border:1px solid #e3e6eb;border-radius:14px;background:#fff;box-shadow:0 16px 40px rgb(16 24 40 / .18);overflow:hidden }
+  :where(.scr-Fields) .fx-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;padding:12px 14px;white-space:pre;overflow:auto;color:#2b2f36;border-bottom:1px solid #eceef2;background:#fbfbfc }
+  :where(.scr-Fields) .fn { color:#1746a2;font-weight:600 }
+  :where(.scr-Fields) .fd { color:#0f7b5f }
+  :where(.scr-Fields) .str { color:#9a5b00 }
+  :where(.scr-Fields) .op { color:#6b7280 }
+  :where(.scr-Fields) .fx-ok { padding:6px 14px;font-size:12.5px;color:#0f6b4e;background:#e3f4ec;border-bottom:1px solid #eceef2 }
+  :where(.scr-Fields) .fx-err { padding:5px 14px;font-size:12.5px;color:#a12a2a;background:#fde7e7;border-bottom:1px solid #eceef2;display:flex;gap:10px;align-items:center }
+  :where(.scr-Fields) .fx-bad { text-decoration:underline wavy #c0362c;text-underline-offset:3px;background:#fde7e7;border-radius:3px }
+  :where(.scr-Fields) .fx-prev { border-bottom:1px solid #eceef2;padding:6px 14px 8px;display:flex;flex-direction:column }
+  :where(.scr-Fields) .fx-pr { display:grid;grid-template-columns:22px minmax(0,1fr) 110px 96px;gap:8px;align-items:center;min-height:24px;font-size:12.5px;border-bottom:1px solid #f1f2f5 }
+  :where(.scr-Fields) .fx-pr:last-child { border-bottom:0 }
+  :where(.scr-Fields) .fx-pr.h { min-height:22px;font-size:11.5px;font-weight:600;color:#8a909b }
+  :where(.scr-Fields) .fx-body { display:grid;grid-template-columns:250px minmax(0,1fr);min-height:300px }
+  :where(.scr-Fields) .fx-items { border-right:1px solid #eceef2;padding:8px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:1px }
+  :where(.scr-Fields) .fx-gh { font-size:11.5px;font-weight:600;color:#8a909b;padding:8px 8px 4px }
+  :where(.scr-Fields) .fx-it { display:flex;gap:8px;align-items:center;padding:4px 8px;border:0;border-radius:7px;background:transparent;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#2b2f36;cursor:pointer;text-align:left;width:100% }
+  :where(.scr-Fields) .fx-it:hover { background:#f5f6f8 }
+  :where(.scr-Fields) .fx-it.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-Fields) .fx-desc { padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:13px }
+  :where(.scr-Fields) .fx-h1 { display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;color:#141820 }
+  :where(.scr-Fields) .fx-h2 { font-size:12px;font-weight:600;color:#6b7280;margin-top:4px }
+  :where(.scr-Fields) .fx-ex { margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f5f6f8;border-radius:8px;padding:8px 10px;white-space:pre-wrap;color:#141820 }
+}

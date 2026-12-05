@@ -1,0 +1,49 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Main, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-Main) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
+  :where(.scr-Main) .dbside { display:flex;flex-direction:column;gap:14px }
+  :where(.scr-Main) .tbl-item { display:flex;gap:8px;align-items:center;width:100%;padding:8px 10px;border:0;border-radius:10px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer }
+  :where(.scr-Main) .tbl-item:hover { background:#f5f6f8 }
+  :where(.scr-Main) .tbl-item.on { background:#eceef2 }
+  :where(.scr-Main) .tbl-item b { font-weight:500;font-size:13.5px;color:#141820;display:block }
+  :where(.scr-Main) .tbl-item small { display:block;font-size:11.5px;color:#6b7280 }
+  :where(.scr-Main) .sync-ic { color:#1746a2;flex:none }
+  :where(.scr-Main) .mbk { border-radius:16px;background:rgb(15 23 42 / .07);padding:22px;display:flex;justify-content:center }
+  :where(.scr-Main) .modal { width:100%;max-width:880px;background:#fff;border:1px solid #e3e6eb;border-radius:16px;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:22px 24px;display:flex;flex-direction:column;gap:16px }
+  :where(.scr-Main) .choice { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px }
+  :where(.scr-Main) .ci { display:flex;gap:8px;align-items:center;padding:9px 10px;border:1px solid #e3e6eb;border-radius:10px;background:#fff;font:inherit;font-size:13px;color:#2b2f36;text-align:left;cursor:pointer }
+  :where(.scr-Main) .ci:hover { background:#f5f6f8 }
+  :where(.scr-Main) .ci.on { border-color:#1746a2;background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-Main) .ci.dis { color:#9aa1ad;cursor:default }
+  :where(.scr-Main) .ci svg { flex:none }
+  :where(.scr-Main) .fgrid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px }
+  :where(.scr-Main) .prop { display:grid;grid-template-columns:40px minmax(0,1.2fr) minmax(0,.9fr) 18px minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:13px }
+  :where(.scr-Main) .prop:hover { background:#f5f6f8 }
+  :where(.scr-Main) .prop.head { font-size:11.5px;color:#6b7280;font-weight:600;padding-top:0 }
+  :where(.scr-Main) .prop.head:hover { background:transparent }
+  :where(.scr-Main) .picker { display:flex;flex-direction:column;gap:2px;max-height:330px;overflow:auto }
+  :where(.scr-Main) .pk { display:flex;gap:8px;align-items:center;padding:8px 10px;border:0;border-radius:10px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100% }
+  :where(.scr-Main) .pk:hover { background:#f5f6f8 }
+  :where(.scr-Main) .pk.on { background:#f2f5fc;box-shadow:inset 0 0 0 1.5px #1746a2 }
+  :where(.scr-Main) .pk.dis { opacity:.6;cursor:default }
+  :where(.scr-Main) .pk b { font-size:13px;font-weight:500;display:block }
+  :where(.scr-Main) .pk small { font-size:11.5px;color:#6b7280;display:block }
+  :where(.scr-Main) .radio { width:16px;height:16px;border-radius:999px;border:1.5px solid #c9d0dc;flex:none;background:#fff }
+  :where(.scr-Main) .radio.on { border:5px solid #1746a2 }
+  :where(.scr-Main) .dgw { border:1px solid #eceef2;border-radius:12px;overflow:hidden;background:#fff }
+  :where(.scr-Main) .dgr { display:grid;border-bottom:1px solid #eceef2;font-size:13px }
+  :where(.scr-Main) .dgr:last-child { border-bottom:0 }
+  :where(.scr-Main) .dgr > div { padding:8px 10px;border-right:1px solid #f0f1f4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0 }
+  :where(.scr-Main) .dgr > div:last-child { border-right:0 }
+  :where(.scr-Main) .dgr.hd { background:#f8f9fb;font-size:12px;color:#4b5563;font-weight:600 }
+  :where(.scr-Main) .dgr.hd .own { color:#1746a2 }
+  :where(.scr-Main) .cfg { display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;border:1px solid #e3e6eb;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);overflow:hidden;width:100%;max-width:880px }
+  :where(.scr-Main) .cfg-nav { background:#f8f9fb;border-right:1px solid #eceef2;padding:16px 10px;display:flex;flex-direction:column;gap:2px }
+  :where(.scr-Main) .cfg-nav button { display:flex;gap:8px;align-items:center;padding:8px 10px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;text-align:left;cursor:pointer }
+  :where(.scr-Main) .cfg-nav button.on { background:#fff;color:#1746a2;font-weight:600;box-shadow:0 1px 2px rgb(16 24 40 / .06) }
+  :where(.scr-Main) .run { display:grid;grid-template-columns:120px minmax(0,1fr) 80px auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid #f0f1f4;font-size:13px }
+  :where(.scr-Main) .run:last-child { border-bottom:0 }
+  :where(.scr-Main) .dfr { display:grid;grid-template-columns:28px 96px minmax(0,1fr) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1.5fr);gap:8px;align-items:center;padding:9px 8px;border-bottom:1px solid #f0f1f4;font-size:13px }
+  :where(.scr-Main) .dfr.head { font-size:11.5px;color:#6b7280;font-weight:600;padding-top:0 }
+  :where(.scr-Main) .dfr:last-child { border-bottom:0 }
+}

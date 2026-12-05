@@ -1,0 +1,10 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-LinkMap, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-LinkMap) { margin:0;background:#f5f6f8 }
+  :where(.scr-LinkMap) .lm { font-family:'Be Vietnam Pro',ui-sans-serif,system-ui,sans-serif;color:#2b2f36;padding:28px 36px;display:flex;flex-direction:column;gap:16px }
+  :where(.scr-LinkMap) .lm .dim { opacity:.16 }
+  :where(.scr-LinkMap) .lm .hl rect { stroke:#1746a2;stroke-width:2 }
+  :where(.scr-LinkMap) .lm .hl path { color:#1746a2;stroke-width:2.2 }
+  :where(.scr-LinkMap) .lm .hl text { fill:#1746a2 }
+  :where(.scr-LinkMap) .lm-steps { margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5 }
+}

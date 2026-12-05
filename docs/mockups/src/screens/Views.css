@@ -1,0 +1,40 @@
+/* CSS riêng của màn, tạm giữ khi chuyển sang Tailwind. Có phạm vi .scr-Views, nằm trong lớp base sau styles.css. */
+@layer base {
+  :where(.scr-Views) .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
+  :where(.scr-Views) .vh { display:flex;gap:2px;align-items:center;padding:6px;border:1px solid #eceef2;border-radius:14px;background:#fff;position:relative;flex-wrap:wrap }
+  :where(.scr-Views) .vh .hb { display:inline-flex;gap:6px;align-items:center;padding:7px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;cursor:pointer;white-space:nowrap }
+  :where(.scr-Views) .vh .hb:hover { background:#f5f6f8 }
+  :where(.scr-Views) .vh .hb.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-Views) .vh .hb.view { font-weight:600;color:#141820 }
+  :where(.scr-Views) .vsep { width:1px;height:22px;background:#eceef2;margin:0 4px }
+  :where(.scr-Views) .pop { position:absolute;top:52px;border:1px solid #e3e6eb;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:10px;display:flex;flex-direction:column;gap:6px;z-index:5 }
+  :where(.scr-Views) .vl { display:flex;gap:9px;align-items:center;width:100%;padding:7px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;text-align:left;cursor:pointer;text-decoration:none }
+  :where(.scr-Views) .vl:hover { background:#f5f6f8;color:#2b2f36 }
+  :where(.scr-Views) .vl.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-Views) .vl .tag { margin-left:auto;font-size:11px;color:#6b7280;font-weight:400 }
+  :where(.scr-Views) .grip { color:#9aa1ad;font-size:12px;letter-spacing:-2px;flex:none;cursor:grab }
+  :where(.scr-Views) .vtypes { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-top:1px solid #eceef2;padding-top:8px }
+  :where(.scr-Views) .vtypes button { display:flex;gap:6px;align-items:center;padding:7px 8px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:12.5px;color:#2b2f36;cursor:pointer;text-align:left }
+  :where(.scr-Views) .vtypes button:hover { background:#f5f6f8 }
+  :where(.scr-Views) .vtypes button.on { background:#f2f5fc;color:#1746a2;font-weight:600 }
+  :where(.scr-Views) .mi { display:flex;gap:9px;align-items:center;padding:7px 10px;border-radius:9px;font-size:13.5px }
+  :where(.scr-Views) .mi:hover { background:#f5f6f8 }
+  :where(.scr-Views) .mi.danger { color:#a12a2a }
+  :where(.scr-Views) .frow { display:grid;grid-template-columns:64px 170px 140px minmax(0,1fr) 26px;gap:6px;align-items:center }
+  :where(.scr-Views) .fbox { border:1px solid #e3e6eb;border-radius:8px;padding:6px 10px;font-size:13px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+  :where(.scr-Views) .fbox.dd { display:flex;align-items:center;justify-content:space-between;gap:4px }
+  :where(.scr-Views) .fop { font-size:13px;color:#6b7280;padding-left:4px }
+  :where(.scr-Views) .fdel { width:26px;height:26px;border:0;border-radius:8px;background:transparent;color:#9aa1ad;cursor:pointer;display:inline-flex;align-items:center;justify-content:center }
+  :where(.scr-Views) .fgrp { border:1px solid #e3e6eb;background:#f9fafb;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px }
+  :where(.scr-Views) .kcol { background:#f5f6f8;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0 }
+  :where(.scr-Views) .kcard { background:#fff;border:1px solid #eceef2;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px }
+  :where(.scr-Views) .kadd { border:0;background:transparent;font:inherit;font-size:13px;color:#6b7280;text-align:left;padding:4px 6px;border-radius:8px;cursor:pointer }
+  :where(.scr-Views) .kadd:hover { background:#eceef2 }
+  :where(.scr-Views) .mini-av { width:22px;height:22px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none }
+  :where(.scr-Views) .cal { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid #eceef2;border-radius:12px;overflow:hidden;background:#fff }
+  :where(.scr-Views) .cal>div { min-height:92px;border-right:1px solid #f1f2f5;border-bottom:1px solid #f1f2f5;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0 }
+  :where(.scr-Views) .cal .dh { min-height:0;background:#f9fafb;color:#6b7280;font-size:12px;font-weight:500;padding:8px }
+  :where(.scr-Views) .ev { font-size:11.5px;border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+  :where(.scr-Views) .tl { display:grid;grid-template-columns:210px repeat(20,minmax(0,1fr));align-items:center;border:1px solid #eceef2;border-radius:12px;background:#fff;overflow:hidden }
+  :where(.scr-Views) .tl>span { min-height:38px;border-bottom:1px solid #f1f2f5;display:flex;align-items:center }
+}
