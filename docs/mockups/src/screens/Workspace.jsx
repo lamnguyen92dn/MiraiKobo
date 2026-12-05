@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./Workspace.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -73,6 +72,12 @@ const CATALOG = [
     { name: 'Lối tắt', desc: 'Nút mở nhanh thủ tục hay dùng', d: I.link }
   ] }
 ];
+// Lớp Tailwind dùng chung của màn.
+const WD = 'relative flex flex-col gap-2 p-4 rounded-2xl bg-white min-w-0 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left';
+const WD_CARD = 'border border-line [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)]';
+const WD_ED = 'border-[1.5px] border-dashed border-[#c9d0dc] cursor-pointer hover:border-[#8fa5d6] [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)]';
+const WD_ON = 'border-2 border-primary cursor-pointer hover:border-[#8fa5d6] [box-shadow:0_0_0_4px_rgb(23_70_162_/_.08)]';
+const DAY = { ev: 'bg-[#e8edf8] text-primary font-semibold hover:bg-bg', ct: 'bg-[#fdf1dc] text-[#8a5300] font-semibold hover:bg-bg' };
 const RANGES = [['today', 'Hôm nay', '04/12'], ['week', 'Tuần này', '30/11 – 06/12'], ['month', 'Tháng này', '01/12 – 31/12']];
 
 function useWorkspace() {
@@ -91,7 +96,7 @@ function useWorkspace() {
     const tag = w.meet ? (draft ? 'Trợ lý vừa thêm' : '') : w.tag;
     return {
       ...w,
-      cls: 'wd' + (edit ? ' ed' : '') + (edit && w.id === sel ? ' on' : ''),
+      cls: WD + ' [font-size:inherit] text-inherit ' + (!edit ? WD_CARD : w.id === sel ? WD_ON : WD_ED),
       pick: () => { if (edit) setState({ sel: w.id }); },
       showGrip: edit, showMenu: edit && !w.locked,
       tag, tagCls: w.meet ? 'chip chip-ok' : w.tagCls, hasTag: !!tag, filtered: !!w.pf, hasChips: !!tag || !!w.pf,
@@ -117,14 +122,14 @@ function useWorkspace() {
     rangeLabel: rg[1], rangeNote: rg[2],
     pfCount: list.filter((w) => w.pf).length,
     widgets,
-    bars: BARS.map(([d, v], i) => ({ d, v: String(v).replace('.', ','), h: Math.round(v / 10 * 120), cls: i === BARS.length - 1 ? 'part' : '' })),
+    bars: BARS.map(([d, v], i) => ({ d, v: String(v).replace('.', ','), h: Math.round(v / 10 * 120), cls: 'block w-full max-w-8.5 rounded-[6px_6px_0_0] ' + (i === BARS.length - 1 ? 'bg-[#b9c6e4]' : 'bg-primary') })),
     wds: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
-    days: DAYS.map((d) => ({ n: d.n, cls: 'cal-day' + (d.other ? ' other' : '') + (!d.other && d.n === 4 ? ' today' : '') + (!d.other && EV[d.n] ? ' ' + EV[d.n] : '') })),
+    days: DAYS.map((d) => ({ n: d.n, cls: 'cal-day h-7.5' + (d.other ? ' other' : '') + (!d.other && d.n === 4 ? ' today' : '') + (!d.other && EV[d.n] ? ' ' + DAY[EV[d.n]] : '') })),
     noSel: !sw, hasSel: !!sw,
     s: sw ? {
       kind: sw.kind + (sw.type === 'chart' ? ' (cột)' : ''), title: sw.title, desc: sw.desc, locked: !!sw.locked, canEdit: !sw.locked,
       draft: !!sw.meet && draft,
-      fxCls: 'fx' + (sw.locked ? ' ro' : ''),
+      fxCls: 'border border-line-strong rounded-[10px] py-1.75 px-2.5 text-[13px] leading-[1.6] ' + (sw.locked ? 'bg-bg text-muted' : 'bg-white'),
       data: sw.data.map(([k, v]) => ({ k, v })), filters: sw.filters,
       pageFilter: !!sw.pf, noPageFilter: !!sw.locked,
       pageFilterNote: sw.pf ? 'Truyền khoảng ngày vào tham số from, to của dịch vụ' : 'Đang tắt: tiện ích không đổi theo bộ lọc trang'
@@ -219,7 +224,7 @@ export default function Workspace() {
                       ) : null}
                     </div>
                     {w.isSum ? (
-                      <div className="wd-num">{w.value}<span>{w.unit}</span></div>
+                      <div className="text-[34px] font-semibold text-strong tabular-nums leading-[1.1]">{w.value}<span className="text-[14px] font-medium text-muted ml-1.5">{w.unit}</span></div>
                     ) : null}
                     {w.isList ? (
                       <>
@@ -235,14 +240,14 @@ export default function Workspace() {
                     ) : null}
                     {w.isChart ? (
                       <>
-                        <div className="bars">
+                        <div className="flex gap-2.5 items-end h-37.5 py-0 px-1 border-b border-b-line">
                           {(bars || []).map((b, i_b) => (
-                            <div key={i_b} className="bar"><span>{b.v}</span><i className={b.cls} style={{ height: `${b.h}px` }} /></div>
+                            <div key={i_b} className="flex-1 flex flex-col items-center justify-end gap-1 text-[11px] text-muted h-full"><span>{b.v}</span><i className={b.cls} style={{ height: `${b.h}px` }} /></div>
                           ))}
                         </div>
-                        <div className="bar-l">
+                        <div className="flex gap-2.5 pt-1 pb-0 px-1 text-[11px] text-muted">
                           {(bars || []).map((b, i_b) => (
-                            <span key={i_b}>{b.d}</span>
+                            <span key={i_b} className="flex-1 text-center">{b.d}</span>
                           ))}
                         </div>
                       </>
@@ -270,7 +275,7 @@ export default function Workspace() {
                   </div>
                 ))}
                 {edit ? (
-                  <button className="wd ed col-span-3 items-center justify-center min-h-35 text-muted text-[13.5px]" type="button" onClick={openAdd}>
+                  <button className={`${WD} ${WD_ED} col-span-3 items-center justify-center min-h-35 text-muted text-[13.5px]`} type="button" onClick={openAdd}>
                     + Thêm tiện ích
                   </button>
                 ) : null}
@@ -298,7 +303,7 @@ export default function Workspace() {
                         <div className="nav-label pt-1 pb-0 px-0">{g.label}</div>
                         <div className="grid grid-cols-3 gap-2">
                           {(g.items || []).map((x, i_x) => (
-                            <button key={i_x} className="wcard" type="button" onClick={closeAdd}>
+                            <button key={i_x} className="flex gap-2.5 items-start p-2.5 border border-line rounded-xl bg-white hover:border-[#b9c6e4] hover:bg-[#fbfbfc] [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer" type="button" onClick={closeAdd}>
                               <span className="w-7.5 h-7.5 rounded-[9px] bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d={x.d} />

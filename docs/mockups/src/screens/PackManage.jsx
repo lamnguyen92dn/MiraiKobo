@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./PackManage.css";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -202,6 +201,20 @@ const REVIEWS = [
 ];
 const ALL = PACKS.concat([GV_SET], GV_PACKS);
 const verGe = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return true; };
+// Lớp Tailwind dùng chung của màn.
+const ROLE_BTN_BASE = 'w-full flex items-center justify-between gap-2 h-8.5 py-0 px-2.5 border rounded-[10px] [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer';
+const ROLE_BTN = { '': ROLE_BTN_BASE + ' border-line-strong bg-white text-strong', inh: ROLE_BTN_BASE + ' border-line-strong border-dashed bg-white text-muted', err: ROLE_BTN_BASE + ' border-[#fb2c36] bg-error-bg text-strong' };
+const ROLE_SRC = { '': 'text-[11.5px] mt-0.75 text-muted', err: 'text-[11.5px] mt-0.75 text-error', warn: 'text-[11.5px] mt-0.75 text-[#b45309]' };
+const UG_ROW = 'grid grid-cols-[minmax(0,1fr)_90px_230px] gap-3 items-center py-2.25 px-3.5 border-t border-t-line first:border-t-0';
+const UG_HEAD = UG_ROW + ' text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]';
+const RV_GRID = 'grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_120px_90px] gap-3 items-center py-2.5 px-3.5 w-full [font-family:inherit] text-left';
+const RV_HEAD = RV_GRID + ' border-0 bg-[#fbfbfc] text-[12px] text-muted font-semibold cursor-default rounded-[12px_12px_0_0]';
+const rvRow = (on) => RV_GRID + ' border-t border-t-line border-l-0 border-r-0 border-b-0 text-[13.5px] text-inherit cursor-pointer ' + (on ? 'bg-[#f2f5fc]' : 'bg-white hover:bg-[#fbfbfc]');
+const TREE = 'list-none m-0 p-0 text-[13px] leading-[1.5]';
+const TREE_K = 'font-semibold text-strong flex gap-1.5 items-center';
+const TREE_V = 'pl-5.5 text-[#4b5563]';
+const PM_PICK_ROW = 'grid grid-cols-[56px_minmax(0,1fr)] gap-2.5 items-center';
+const PM_DL = 'list-none mt-0.5 mb-0 mx-0 p-0 border border-line rounded-[10px]';
 const isOn = (p) => p.st === 'installed' || p.st === 'update';
 const nm = (p) => p.short || p.name;
 
@@ -278,13 +291,13 @@ function usePackManage() {
     const isRoot = !u.parent;
     const ex = explicit(cur, u);
     const blk = (e.r === 'use' || e.r === 'manage') ? blockedBy(cur, u) : null;
-    let label = RM[e.r].label, chip = RM[e.r].chip, btnCls = 'role-btn' + (e.from ? ' inh' : ''), srcCls = 'role-src';
+    let label = RM[e.r].label, chip = RM[e.r].chip, btnCls = ROLE_BTN[e.from ? 'inh' : ''], srcCls = ROLE_SRC[''];
     let src = e.from ? 'Kế thừa từ ' + e.from : (isRoot ? 'Đặt ở cấp công ty' : 'Đặt riêng cho đơn vị này');
-    if (blk && ex) { errs += 1; errUnits.push(blk.at); btnCls = 'role-btn err'; srcCls = 'role-src err'; src = 'Cần gói ' + blk.name + ' (' + blk.why.slice(blk.name.length + 1) + ')'; }
-    else if (blk) { label = 'Không dùng được'; chip = 'chip chip-plain'; srcCls = 'role-src warn'; src = blk.why; }
+    if (blk && ex) { errs += 1; errUnits.push(blk.at); btnCls = ROLE_BTN.err; srcCls = ROLE_SRC.err; src = 'Cần gói ' + blk.name + ' (' + blk.why.slice(blk.name.length + 1) + ')'; }
+    else if (blk) { label = 'Không dùng được'; chip = 'chip chip-plain'; srcCls = ROLE_SRC.warn; src = blk.why; }
     else {
       if (counts[e.r] !== undefined) counts[e.r] += 1;
-      if (['hide', 'none'].indexOf(e.r) >= 0) { const dx = dependents(cur).find((x) => explicit(x.id, u) && ['use', 'manage'].indexOf(effOf(x.id, u).r) >= 0); if (dx) { srcCls = 'role-src warn'; src = nm(dx) + ' đang được giao cho đơn vị này'; } }
+      if (['hide', 'none'].indexOf(e.r) >= 0) { const dx = dependents(cur).find((x) => explicit(x.id, u) && ['use', 'manage'].indexOf(effOf(x.id, u).r) >= 0); if (dx) { srcCls = ROLE_SRC.warn; src = nm(dx) + ' đang được giao cho đơn vị này'; } }
     }
     const optIds = isRoot ? ['manage', 'use', 'none'] : ['inherit', 'manage', 'use', 'hide'];
     const curSel = roles[u.id] && roles[u.id] !== 'inherit' ? roles[u.id] : (isRoot ? 'none' : 'inherit');
@@ -309,16 +322,16 @@ function usePackManage() {
     const blk = (e.r === 'use' || e.r === 'manage') ? blockedBy(cur, u) : null;
     const off = ['hide', 'none'].indexOf(e.r) >= 0 || !!blk;
     const cells = sg.keys.map((k) => {
-      if (off) return { v: 'Không áp dụng', src: blk ? blk.why : (e.r === 'hide' ? 'Gói đang Ẩn ở đơn vị này' : 'Gói chưa giao cho đơn vị này'), btnCls: 'role-btn inh' };
+      if (off) return { v: 'Không áp dụng', src: blk ? blk.why : (e.r === 'hide' ? 'Gói đang Ẩn ở đơn vị này' : 'Gói chưa giao cho đơn vị này'), btnCls: ROLE_BTN.inh };
       let x = u, from = null;
       while (x && sg.val[k][x.id] === undefined) { x = UNITS.find((y) => y.id === x.parent); from = x ? x.name : null; }
       const v = x ? sg.val[k][x.id] : '';
-      return { v, src: from ? 'Kế thừa từ ' + from : (u.parent ? 'Đặt riêng cho đơn vị này' : 'Đặt ở cấp công ty'), btnCls: 'role-btn' + (from ? ' inh' : '') };
+      return { v, src: from ? 'Kế thừa từ ' + from : (u.parent ? 'Đặt riêng cho đơn vị này' : 'Đặt ở cấp công ty'), btnCls: ROLE_BTN[from ? 'inh' : ''] };
     });
     return { name: u.name, sub: u.sub, ab: u.ab, pad: u.depth * 22, cells };
   }) : [];
   // hộp thoại
-  let dlg = { title: '', text: '', items: [], hasItems: false, hasOk: false, ok: null, okLabel: '', okCls: 'btn primary', cancelLabel: 'Hủy', cancel: () => setState({ dlg: null }), listCls: 'pm-dl', hasPick: false, unitOpen: false, unitName: '', unitOpts: [], levelOpts: [], toggleUnit: null };
+  let dlg = { title: '', text: '', items: [], hasItems: false, hasOk: false, ok: null, okLabel: '', okCls: 'btn primary', cancelLabel: 'Hủy', cancel: () => setState({ dlg: null }), listCls: PM_DL, hasPick: false, unitOpen: false, unitName: '', unitOpts: [], levelOpts: [], toggleUnit: null };
   if (dlgS && dlgS.k === 'install') {
     const targets = dlgS.ids.map(P);
     const miss = [];
@@ -335,7 +348,7 @@ function usePackManage() {
     const items = GVL().map((x) => { const cur0 = effOf(x.id, u); const curL = explicit(x.id, u) ? RM[cur0.r].label : (u.parent ? 'Kế thừa (' + RM[cur0.r].label + ')' : RM[cur0.r].label); const same = (rolesOf(x.id)[u.id] || (u.parent ? 'inherit' : 'none')) === lv; return { t: nm(x), s: 'Hiện tại: ' + curL, tag: same ? 'Không đổi' : lvName(lv), chip: same ? 'chip chip-plain' : (lv === 'hide' ? 'chip chip-err' : (lv === 'manage' ? 'chip chip-info' : (lv === 'use' ? 'chip chip-ok' : 'chip chip-plain'))) }; });
     const n = items.filter((x) => x.tag !== 'Không đổi').length;
     const set = (patch) => setState({ dlg: { ...dlgS, ...patch } });
-    dlg = { ...dlg, listCls: 'pm-dl pm-scroll', title: 'Giao cả bộ', text: 'Đặt cùng một mức cho từng gói trong Bộ Giao việc. Sau đó vẫn sửa riêng được từng gói.', hasPick: true, unitOpen: !!dlgS.open, unitName: u.name, toggleUnit: () => set({ open: !dlgS.open }),
+    dlg = { ...dlg, listCls: PM_DL + ' max-h-70.5 overflow-auto', title: 'Giao cả bộ', text: 'Đặt cùng một mức cho từng gói trong Bộ Giao việc. Sau đó vẫn sửa riêng được từng gói.', hasPick: true, unitOpen: !!dlgS.open, unitName: u.name, toggleUnit: () => set({ open: !dlgS.open }),
       unitOpts: UNITS.map((x) => ({ label: x.name, on: x.id === u.id, cls: 'sel-opt' + (x.id === u.id ? ' on hl' : ''), pick: () => set({ uid: x.id, open: false }) })),
       levelOpts: lvIds.map((id) => ({ label: lvName(id), on: id === lv, cls: id === lv ? 'on' : '', pick: () => set({ lv: id, open: false }) })),
       items, hasItems: true, hasOk: n > 0, okLabel: 'Giao ' + n + ' gói', ok: () => { const o = { ...over }; GV_PACKS.forEach((x) => { o[x.id] = { ...(o[x.id] || {}), [u.id]: lv }; }); setState({ over: o, dlg: null }); } };
@@ -366,7 +379,7 @@ function usePackManage() {
     isList: tab !== 'review' && view === 'list',
     isDetail: tab !== 'review' && view === 'detail',
     isReview: tab === 'review',
-    cats: CATS.map(([id, label]) => ({ label, n: id === 'all' ? inTab.length : inTab.filter((x) => x.cat === id).length, cls: 'cat-link' + (id === cat ? ' on' : ''), pick: () => setState({ cat: id }) })),
+    cats: CATS.map(([id, label]) => ({ label, n: id === 'all' ? inTab.length : inTab.filter((x) => x.cat === id).length, cls: 'w-full flex justify-between items-center py-2 px-2.5 border-0 rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] cursor-pointer text-left ' + (id === cat ? 'bg-[#f2f5fc] text-primary font-semibold' : 'bg-transparent hover:bg-bg text-fg [font-weight:inherit]'), pick: () => setState({ cat: id }) })),
     listHint: tab === 'shared' ? 'Gói do đơn vị tự làm, đã qua duyệt. Cài bản sao; đơn vị làm gói vẫn giữ bản gốc.' : 'Gói do MiraiKobo và plugin đã cài cung cấp.',
     sections,
     back: () => setState({ view: 'list', openRole: null, dlg: null }),
@@ -380,7 +393,7 @@ function usePackManage() {
     setHint: sg ? sg.hint : '', setCols: sg ? sg.cols : '', setHead: sg ? sg.head : [], setRows,
     bundlePacks, bundleSummary: g.n + '/10 gói đã cài' + (g.todo.length ? ' · chưa cài: ' + g.todo.map(nm).join(', ') : ''),
     hasDlg: !!dlgS, dlg,
-    reviews: REVIEWS.map((r) => ({ ...r, cls: 'rv' + (r.id === rid ? ' on' : ''), pick: () => setState({ rev: r.id }) })),
+    reviews: REVIEWS.map((r) => ({ ...r, cls: rvRow(r.id === rid), pick: () => setState({ rev: r.id }) })),
     rv: { ...r0, reason: r0.reason || '', hasReason: !!r0.reason, blocked: blockedRv, canApprove: !blockedRv }
   };
 }
@@ -419,9 +432,9 @@ export default function PackManage() {
                   </svg>
                   <input className="input" placeholder="Tìm gói…" aria-label="Tìm gói" />
                 </label>
-                <ul className="cats">
+                <ul className="list-none mt-2.5 mb-0 mx-0 p-0 flex flex-col gap-0.5">
                   {(cats || []).map((c, i_c) => (
-                    <li key={i_c}><button className={c.cls} type="button" onClick={c.pick}><span>{c.label}</span><small>{c.n}</small></button></li>
+                    <li key={i_c}><button className={c.cls} type="button" onClick={c.pick}><span>{c.label}</span><small className="text-[#9aa1ad] font-medium">{c.n}</small></button></li>
                   ))}
                 </ul>
                 <p className="small muted mt-3.5 mb-0 mx-1">{listHint}</p>
@@ -434,9 +447,9 @@ export default function PackManage() {
                       {(sec.items || []).map((p, i_p) => (
                         <Fragment key={i_p}>
                           {" "}
-                          <button className="tcard" type="button" onClick={p.open}>
+                          <button className="flex flex-col gap-2 p-3.5 border border-line-strong rounded-[14px] bg-white hover:border-[#b9c6e4] hover:[box-shadow:0_4px_16px_rgb(16_24_40_/_.06)] [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer min-h-29.5" type="button" onClick={p.open}>
                             <span className="flex gap-2.5 items-center">
-                              <span className="tic">
+                              <span className="w-8.5 h-8.5 rounded-[10px] bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d={p.d} />
                                 </svg>
@@ -471,7 +484,7 @@ export default function PackManage() {
                   Quay lại danh sách
                 </button>
                 <div className="flex gap-3 items-center">
-                  <span className="tic lg">
+                  <span className="w-12 h-12 rounded-[14px] bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d={p.d} />
                     </svg>
@@ -482,16 +495,16 @@ export default function PackManage() {
                 <div className="flex gap-1.5 flex-wrap"><span className="chip chip-plain">{p.catLabel}</span><span className={p.chip}>{p.status}</span></div>
                 <div>
                   <h4 className="mt-0 mb-1.5 mx-0">Bên trong có</h4>
-                  <ul className="tree">
+                  <ul className={TREE}>
                     {(p.inside || []).map((g, i_g) => (
-                      <li key={i_g}>
-                        <div className="tk">
+                      <li key={i_g} className="py-0.75 px-0">
+                        <div className={TREE_K}>
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d={g.d} />
                           </svg>
                           {g.k}
                         </div>
-                        <div className="tv">{g.v}</div>
+                        <div className={TREE_V}>{g.v}</div>
                       </li>
                     ))}
                   </ul>
@@ -516,16 +529,16 @@ export default function PackManage() {
                 {p.hasExt ? (
                   <div>
                     <h4 className="mt-0 mb-1.5 mx-0">Mở rộng</h4>
-                    <ul className="tree">
+                    <ul className={TREE}>
                       {(p.exts || []).map((x, i_x) => (
-                        <li key={i_x}>
-                          <div className="tk">
+                        <li key={i_x} className="py-0.75 px-0">
+                          <div className={TREE_K}>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={x.d} />
                             </svg>
                             {x.k}
                           </div>
-                          <div className="tv">{x.v}</div>
+                          <div className={TREE_V}>{x.v}</div>
                         </li>
                       ))}
                     </ul>
@@ -534,16 +547,16 @@ export default function PackManage() {
                 {p.hasRel ? (
                   <div>
                     <h4 className="mt-0 mb-1.5 mx-0">Gói liên quan</h4>
-                    <ul className="tree">
+                    <ul className={TREE}>
                       {(p.rels || []).map((x, i_x) => (
-                        <li key={i_x}>
-                          <div className="tk">
+                        <li key={i_x} className="py-0.75 px-0">
+                          <div className={TREE_K}>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={x.d} />
                             </svg>
                             {x.k}
                           </div>
-                          <div className="tv">{x.v}</div>
+                          <div className={TREE_V}>{x.v}</div>
                         </li>
                       ))}
                     </ul>
@@ -552,7 +565,7 @@ export default function PackManage() {
                 <div className="mt-auto border-t border-t-line pt-3 flex flex-col gap-2">
                   <span className="af-label">Cài vào</span>
                   {" "}
-                  <button className="role-btn" type="button">
+                  <button className={ROLE_BTN['']} type="button">
                     <span>Công ty Demo (toàn hệ thống)</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M6 9l6 6 6-6" />
@@ -587,16 +600,16 @@ export default function PackManage() {
                       <button className="btn sm" type="button">+ Thêm đơn vị hoặc nhóm</button>
                     </div>
                     <div className="border border-line rounded-xl" role="table" aria-label="Quyền của đơn vị với gói">
-                      <div className="ug-row text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]" role="row"><span>Đơn vị</span><span>Số người</span><span>Quyền với gói</span></div>
+                      <div className={UG_HEAD} role="row"><span>Đơn vị</span><span>Số người</span><span>Quyền với gói</span></div>
                       {(units || []).map((u, i_u) => (
-                        <div key={i_u} className="ug-row" role="row">
+                        <div key={i_u} className={`${UG_ROW} text-[13.5px]`} role="row">
                           <span className="flex gap-2 items-center min-w-0" style={{ paddingLeft: `${u.pad}px` }}>
                             <span className="avatar w-6.5 h-6.5 text-[11px] flex-none">{u.ab}</span>
                             <span className="min-w-0"><b className="font-medium block">{u.name}</b><small>{u.sub}</small></span>
                           </span>
                           {" "}
                           <span className="muted">{u.n}</span>
-                          <div className="role">
+                          <div className="relative">
                             <button className={u.btnCls} type="button" onClick={u.toggle} aria-expanded={u.open}>
                               <span className={u.chip}>{u.label}</span>
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -638,14 +651,14 @@ export default function PackManage() {
                   <>
                     <div className="row-between"><div><h3 className="m-0">Cài đặt theo đơn vị</h3><small>{setHint}</small></div></div>
                     <div className="border border-line rounded-xl" role="table" aria-label="Cài đặt của gói theo đơn vị">
-                      <div className="ug-row text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]" role="row" style={{ gridTemplateColumns: `${setCols}` }}>
+                      <div className={UG_HEAD} role="row" style={{ gridTemplateColumns: `${setCols}` }}>
                         <span>Đơn vị</span>
                         {(setHead || []).map((h, i_h) => (
                           <span key={i_h}>{h}</span>
                         ))}
                       </div>
                       {(setRows || []).map((r, i_r) => (
-                        <div key={i_r} className="ug-row" role="row" style={{ gridTemplateColumns: `${setCols}` }}>
+                        <div key={i_r} className={`${UG_ROW} text-[13.5px]`} role="row" style={{ gridTemplateColumns: `${setCols}` }}>
                           <span className="flex gap-2 items-center min-w-0" style={{ paddingLeft: `${r.pad}px` }}>
                             <span className="avatar w-6.5 h-6.5 text-[11px] flex-none">{r.ab}</span>
                             <span className="min-w-0"><b className="font-medium block">{r.name}</b><small>{r.sub}</small></span>
@@ -658,7 +671,7 @@ export default function PackManage() {
                                   <path d="M6 9l6 6 6-6" />
                                 </svg>
                               </button>
-                              <div className="role-src">{c.src}</div>
+                              <div className={ROLE_SRC['']}>{c.src}</div>
                             </div>
                           ))}
                         </div>
@@ -674,9 +687,9 @@ export default function PackManage() {
                       <a className="btn sm" href="#/GvPack">Mở trang Bộ Giao việc</a>
                     </div>
                     <div className="overflow-hidden border border-line rounded-xl">
-                      <div className="rv h"><span>Gói</span><span>Cần gói</span><span>Trạng thái</span><span>Phiên bản</span></div>
+                      <div className={RV_HEAD}><span>Gói</span><span>Cần gói</span><span>Trạng thái</span><span>Phiên bản</span></div>
                       {(bundlePacks || []).map((b, i_b) => (
-                        <button key={i_b} className="rv" type="button" onClick={b.open}>
+                        <button key={i_b} className={rvRow(false)} type="button" onClick={b.open}>
                           <span><b className="font-medium block">{b.name}</b><small>{b.ext}</small></span>
                           <span className="small">{b.req}</span>
                           <span><span className={b.chip}>{b.status}</span></span>
@@ -692,16 +705,16 @@ export default function PackManage() {
                       <div><h3 className="m-0">Xem trước trang chính</h3><small>Dữ liệu mẫu đi kèm gói, chưa ghi gì vào hệ thống</small></div>
                       <span className="chip chip-plain">Dữ liệu mẫu</span>
                     </div>
-                    <div className="pv">
+                    <div className="border border-line-strong rounded-[14px] bg-bg p-3.5 flex flex-col gap-2.5">
                       <div className="flex gap-3.5 text-[12.5px] items-center">
                         <b className="wordmark text-[14px]">{p.name}</b>
                         {(p.pages || []).map((pg, i_pg) => (
                           <span key={i_pg}>{pg}</span>
                         ))}
                       </div>
-                      <div className="pv-grid" style={{ "--c": `${p.pv.c}` }}>
+                      <div className="grid gap-0 border border-line rounded-[10px] bg-white text-[12.5px] overflow-hidden" style={{ "--c": `${p.pv.c}` }}>
                         {(p.pv.rows || []).map((r, i_r) => (
-                          <div key={i_r}>
+                          <div key={i_r} className="grid grid-cols-[var(--c)] gap-2.5 py-1.75 px-2.5 border-t border-t-[#f0f1f4] first:border-t-0 first:text-muted first:font-semibold first:bg-[#fbfbfc]">
                             {(r || []).map((cell, i_cell) => (
                               <span key={i_cell}>{cell}</span>
                             ))}
@@ -734,11 +747,11 @@ export default function PackManage() {
                       <h3>{dlg.title}</h3>
                       <p>{dlg.text}</p>
                       {dlg.hasPick ? (
-                        <div className="pm-pick">
-                          <div>
+                        <div className="flex flex-col gap-2.5 mt-0.5 mb-3 mx-0">
+                          <div className={PM_PICK_ROW}>
                             <span className="af-label">Đơn vị</span>
-                            <div className="role">
-                              <button className="role-btn" type="button" onClick={dlg.toggleUnit} aria-expanded={dlg.unitOpen}>
+                            <div className="relative">
+                              <button className={ROLE_BTN['']} type="button" onClick={dlg.toggleUnit} aria-expanded={dlg.unitOpen}>
                                 <span>{dlg.unitName}</span>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d="M6 9l6 6 6-6" />
@@ -753,7 +766,7 @@ export default function PackManage() {
                               ) : null}
                             </div>
                           </div>
-                          <div>
+                          <div className={PM_PICK_ROW}>
                             <span className="af-label">Mức</span>
                             <div className="segmented justify-self-start inline-grid [grid-auto-flow:column] [grid-auto-columns:max-content]" role="radiogroup" aria-label="Mức giao">
                               {(dlg.levelOpts || []).map((o, i_o) => (
@@ -768,7 +781,7 @@ export default function PackManage() {
                       {dlg.hasItems ? (
                         <ul className={dlg.listCls}>
                           {(dlg.items || []).map((x, i_x) => (
-                            <li key={i_x}><span><b>{x.t}</b><small>{x.s}</small></span><span className={x.chip}>{x.tag}</span></li>
+                            <li key={i_x} className="flex justify-between items-center gap-2.5 py-2 px-3 border-t border-t-line first:border-t-0 text-[13.5px]"><span><b className="block font-semibold text-strong">{x.t}</b><small className="block text-muted text-[12px]">{x.s}</small></span><span className={x.chip}>{x.tag}</span></li>
                           ))}
                         </ul>
                       ) : null}
@@ -787,7 +800,7 @@ export default function PackManage() {
           {isReview ? (
             <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-4 items-start">
               <div className="overflow-hidden border border-line rounded-xl">
-                <div className="rv h"><span>Gói</span><span>Đơn vị gửi</span><span>Trạng thái</span><span>Gửi lúc</span></div>
+                <div className={RV_HEAD}><span>Gói</span><span>Đơn vị gửi</span><span>Trạng thái</span><span>Gửi lúc</span></div>
                 {(reviews || []).map((r, i_r) => (
                   <Fragment key={i_r}>
                     {" "}
