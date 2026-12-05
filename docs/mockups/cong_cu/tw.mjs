@@ -147,7 +147,7 @@ function conv(p, v) {
     case "line-height": return v === "1" ? "leading-none" : `leading-[${arb(v)}]`;
     case "letter-spacing": return `tracking-[${arb(v)}]`;
     case "color": { const c = color(v); return c ? `text-${c}` : null; }
-    case "background": case "background-color": { const c = color(v); return c ? `bg-${c}` : (v === "none" && p === "background" ? "bg-none" : null); }
+    case "background": case "background-color": { const c = color(v); return c ? `bg-${c}` : (v === "none" && p === "background" ? "bg-transparent" : null); }
     case "border": return border("", v);
     case "border-top": return border("t", v);
     case "border-right": return border("r", v);

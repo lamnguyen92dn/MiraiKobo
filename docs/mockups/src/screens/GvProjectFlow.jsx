@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { useMergeState, css } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import "./GvProjectFlow.css";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -68,7 +67,75 @@ const WHO6 = {
   gd: { ini: 'TB', name: 'Trần Quốc Bảo', sub: 'Giám đốc · Ban Giám đốc' },
   admin: { ini: 'TQ', name: 'Trần Minh Quân', sub: 'Quản trị hệ thống · Phòng CNTT' }
 };
-const WST = { 'Chưa bắt đầu': 'chip pf-c-gray', 'Đang làm': 'chip pf-c-blue', 'Chờ duyệt hoàn thành': 'chip pf-c-amber', 'Hoàn thành': 'chip pf-c-green', 'Ngừng': 'chip pf-c-gray' };
+/* ---------- Lớp Tailwind dùng chung trong màn ---------- */
+// Chip trạng thái theo màu.
+const CHIP = {
+  blue: 'chip bg-[#e8edf8] text-primary',
+  amber: 'chip bg-[#fdf1dc] text-[#8a5300]',
+  red: 'chip bg-[#fde7e7] text-[#a12a2a]',
+  green: 'chip bg-[#e3f4ec] text-[#0f6b4e]',
+  gray: 'chip bg-[#eef0f3] text-[#4b5563]'
+};
+// Đặt lại phông của nút theo phần tử cha (không có preflight).
+const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
+// Nút của 6 bước; ST_NUM là số thứ tự trong nút.
+const ST = `flex gap-2 items-center rounded-xl ${FONT_INH} text-inherit text-left cursor-pointer min-w-0`;
+const ST_OFF = ' py-2 px-2.5 border-[1.5px] border-line bg-white hover:border-[#b9c6e4]';
+const ST_ON = ' py-[7.5px] px-[9.5px] border-2 border-primary bg-[#f7f9fd]';
+const ST_NUM = 'w-6 h-6 rounded-full flex-none inline-flex items-center justify-center text-[12px] font-bold';
+// Ô hiển thị giá trị của biểu mẫu: thường, chỉ đọc, lỗi, đang sửa được.
+const FLD_B = 'border rounded-[10px] py-2 px-2.5 text-[13.5px] min-h-5 leading-[1.5]';
+const FLD = {
+  def: FLD_B + ' border-line-strong bg-white text-fg',
+  ro: FLD_B + ' border-line-strong bg-bg text-muted',
+  bad: FLD_B + ' border-[#e8a3a3] bg-white text-fg [box-shadow:0_0_0_2px_rgb(161_42_42_/_.08)]',
+  edit: FLD_B + ' border-[#9fb3df] bg-[#fbfcff] text-fg'
+};
+// Chip chọn nhanh (giá trị, lý do, tiến độ); RCHIP_ON là đang chọn.
+const RCHIP = 'inline-flex items-center py-1.25 px-2.5 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] cursor-pointer text-left';
+const RCHIP_OFF = ' border-line-strong bg-white text-fg [font-weight:inherit] hover:border-primary hover:text-primary';
+const RCHIP_ON = ' border-primary bg-[#f2f5fc] text-primary font-medium';
+// Nút −10 / +10.
+const PM = 'min-w-7 h-6.5 py-0 px-1.5 border border-line-strong rounded-lg bg-white text-fg [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer tabular-nums hover:border-primary hover:text-primary';
+// Ô của ma trận thành viên × KNL: tiêu đề, tên thành viên, giá trị, dòng tổng.
+const MX = 'flex gap-1.5 py-2 px-2.5 min-h-7.5 min-w-0';
+const MX_H = ' justify-center flex-col bg-[#f9fafb] text-[12px] text-[#4b5563] text-center border-b border-b-[#f1f2f5]';
+const MX_TH0 = MX + MX_H + ' items-start border-l-0';
+const MX_TH = MX + MX_H + ' items-center border-l border-l-[#f1f2f5]';
+const MX_NAME = MX + ' justify-start flex-col items-start text-[13px] border-b border-b-[#f1f2f5] border-l-0';
+const MX_TD = MX + ' items-center justify-center border-b border-b-[#f1f2f5] border-l border-l-[#f1f2f5]';
+const MX_FOOT0 = MX + ' justify-start flex-col items-start text-[13px] border-l-0 border-b-0';
+const MX_FOOT = MX + ' items-center justify-center border-l border-l-[#f1f2f5] border-b-0';
+const TOT = 'inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full font-semibold text-[12.5px]';
+// Hàng của các bảng dạng lưới; hàng tiêu đề thêm TH.
+const TH = ' bg-[#f9fafb] text-[#4b5563] font-medium text-[12px]';
+const WI = 'grid grid-cols-[56px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1.1fr)_104px_104px_minmax(0,1fr)] gap-y-0 gap-x-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] leading-[1.35]';
+const PG = 'grid grid-cols-[48px_minmax(0,2fr)_minmax(0,1fr)_88px_150px_236px_178px] gap-y-0 gap-x-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] leading-[1.35]';
+const DR = 'grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_72px] gap-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] last:border-b-0';
+// Dòng kiểm tra hồ sơ ở Bước 6 và dấu tròn đầu dòng.
+const CHK = 'grid grid-cols-[22px_minmax(0,1fr)_minmax(0,1.2fr)_auto] gap-2.5 items-center py-2 px-2.5 border-b border-b-[#f1f2f5] text-[13px]';
+const CHK_I = 'not-italic w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold';
+// Nút của tuyến duyệt: xong, đang chờ, trả lại, chưa tới.
+const RN_B = 'flex-1 min-w-0 rounded-xl flex flex-col gap-0.5';
+const RN_1 = RN_B + ' border-[1.5px] py-2.25 px-3';
+const RN = {
+  done: RN_1 + ' border-[#b7dcc9] bg-[#f6fbf8]',
+  wait: RN_B + ' border-2 border-primary py-[8.5px] px-[11.5px] bg-[#f7f9fd]',
+  ret: RN_1 + ' border-[#e8b4b4] bg-[#fff7f7]',
+  idle: RN_1 + ' border-line-strong border-dashed bg-white text-[#9aa1ad]'
+};
+// Mục trong hàng chờ bên trái; Q_ON là đang mở.
+const Q = `flex flex-col gap-1 w-full py-3 px-3.5 border-0 border-b border-b-[#f1f2f5] ${FONT_INH} text-inherit text-left cursor-pointer`;
+const Q_OFF = ' bg-white hover:bg-[#fafbfc]';
+const Q_ON = ' bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]';
+// Ô ghi nhận xét / lý do.
+const RBOX = 'border rounded-[10px] py-2 px-2.5 min-h-10 text-[13px] bg-white leading-[1.5]';
+// Thanh báo kết quả (căn dọc đặt riêng từng chỗ).
+const OKBAR = 'flex gap-2 py-2.5 px-3 rounded-xl bg-[#e3f4ec] text-[#0f6b4e] text-[13px] border border-[#b7dcc9]';
+// Nút chưa bấm được; nút trả lại.
+const DIM = 'opacity-45 cursor-not-allowed';
+const DANGER = 'text-[#a12a2a] border-[#e8b4b4]';
+const WST = { 'Chưa bắt đầu': CHIP.gray, 'Đang làm': CHIP.blue, 'Chờ duyệt hoàn thành': CHIP.amber, 'Hoàn thành': CHIP.green, 'Ngừng': CHIP.gray };
 const TODAY = Date.UTC(2026, 11, 4);
 const PD = (s) => { const [d, m, y] = s.split('/').map(Number); return Date.UTC(y || 2026, m - 1, d); };
 const FD = (s) => (s.split('/').length === 3 ? s : s + '/2026');
@@ -166,7 +233,7 @@ const REQ = {
 };
 const WA_REASONS = ['Thiếu biên bản kiểm tra chất lượng ảnh quét', 'Chưa đối chiếu số hồ sơ với danh mục', 'Minh chứng chưa đủ, bổ sung danh sách hồ sơ đã xử lý'];
 const route = (nodes) => nodes.map((n, i) => ({ ...n, arrow: i > 0, sep: n.watch ? '·' : '→' }));
-const GD_NODE = { k: 'Người theo dõi', who: 'Giám đốc Trần Quốc Bảo', st: 'Chỉ xem', cls: 'pf-rn idle', watch: true };
+const GD_NODE = { k: 'Người theo dõi', who: 'Giám đốc Trần Quốc Bảo', st: 'Chỉ xem', cls: RN.idle, watch: true };
 
 function buildWizard(d, o) {
   // d: dữ liệu đã áp chỉnh sửa; o: { mode, step, ed, setStep }
@@ -203,14 +270,16 @@ function buildWizard(d, o) {
   const fld = (k, v, opt) => {
     const x = opt || {};
     const opts = o.edF && x.opts ? x.opts : null;
-    return { k, v: v || 'Chưa nhập', req: !!x.req, bad: !!x.bad, err: x.err || '', hasFix: !!x.fix && o.ed, fix: x.fix || noop, fixLabel: x.fixLabel || '', st: x.wide ? 'grid-column: span 2;' : '', cls: 'pf-fld' + (x.ro ? ' ro' : '') + (x.bad ? ' bad' : '') + (opts ? ' edit' : ''), chg: !!x.was && x.was !== v, was: x.was || '', hasOpts: !!opts, opts: (opts || []).map((t) => ({ t, cls: 'pf-rchip' + (t === v ? ' on' : ''), pick: () => x.set(t) })) };
+    return { k, v: v || 'Chưa nhập', req: !!x.req, bad: !!x.bad, err: x.err || '', hasFix: !!x.fix && o.ed, fix: x.fix || noop, fixLabel: x.fixLabel || '', st: x.wide ? 'grid-column: span 2;' : '', cls: FLD[opts ? 'edit' : x.bad ? 'bad' : x.ro ? 'ro' : 'def'], chg: !!x.was && x.was !== v, was: x.was || '', hasOpts: !!opts, opts: (opts || []).map((t) => ({ t, cls: RCHIP + (t === v ? RCHIP_ON : RCHIP_OFF), pick: () => x.set(t) })) };
   };
   return {
     valid: bad === 0, bad,
     steps: STEPS.map((label, i) => {
       const n = i + 1; const on = n === step; const er = errs[i].length > 0 || (n === 6 && bad > 0);
       const ch = (n === 1 && chg1) || (n === 3 && chg3);
-      return { n, sm: ch ? 'Đã sửa' : 'Bước ' + n, label: n === 6 && o.mode === 'review' ? 'Kiểm tra & quyết định' : label, on, mark: er ? '!' : n < 6 ? '✓' : '6', cls: 'pf-st' + (er ? ' err' : ' ok') + (ch ? ' chg' : '') + (on ? ' on' : ''), pick: () => o.setStep(n) };
+      return { n, sm: ch ? 'Đã sửa' : 'Bước ' + n, label: n === 6 && o.mode === 'review' ? 'Kiểm tra & quyết định' : label, on, mark: er ? '!' : n < 6 ? '✓' : '6', cls: ST + (on ? ST_ON : ST_OFF),
+        numCls: ST_NUM + (on ? ' bg-primary text-white' : er ? ' bg-[#fde7e7] text-[#a12a2a]' : ' bg-[#e3f4ec] text-[#0f6b4e]'),
+        smCls: 'block text-[11px]' + (ch ? ' text-[#8a5300] font-semibold' : ' text-muted'), pick: () => o.setStep(n) };
     }),
     hasErr: stepErr.length > 0, errTitle: 'Bước này còn ' + stepErr.length + ' lỗi:', errs: stepErr,
     isS1: step === 1, isS2: step === 2, isS3: step === 3, isS4: step === 4, isS5: step === 5, isS6: step === 6,
@@ -239,8 +308,8 @@ function buildWizard(d, o) {
     },
     s3: {
       cols: KK.map((k) => KNL[k]),
-      rows: people.map((p) => ({ name: p.name, role: p.role, cells: KK.map((k) => ({ v: av(k, p.name), ed: o.ed || !!o.edAlloc, cls: o.base && chgOf(k, p.name) ? 'pf-cchg' : '', dec: () => o.setAlloc(k, p.name, Math.max(0, av(k, p.name) - 10)), inc: () => o.setAlloc(k, p.name, Math.min(100, av(k, p.name) + 10)) })) })),
-      tots: tots.map((t) => ({ v: t + '% ' + (t === 100 ? '✓' : '≠ 100%'), cls: 'pf-tot ' + (t === 100 ? 'pf-c-green' : 'pf-c-red') }))
+      rows: people.map((p) => ({ name: p.name, role: p.role, cells: KK.map((k) => ({ v: av(k, p.name), ed: o.ed || !!o.edAlloc, cls: MX_TD + (o.base && chgOf(k, p.name) ? ' bg-[#f2f5fc] [box-shadow:inset_0_-2px_0_#1746a2]' : ''), dec: () => o.setAlloc(k, p.name, Math.max(0, av(k, p.name) - 10)), inc: () => o.setAlloc(k, p.name, Math.min(100, av(k, p.name) + 10)) })) })),
+      tots: tots.map((t) => ({ v: t + '% ' + (t === 100 ? '✓' : '≠ 100%'), cls: TOT + (t === 100 ? ' bg-[#e3f4ec] text-[#0f6b4e]' : ' bg-[#fde7e7] text-[#a12a2a]') }))
     },
     s4: {
       range: d.s + ' → ' + d.e, end: d.e,
@@ -251,11 +320,11 @@ function buildWizard(d, o) {
             const kids = []; for (let j = idx + 1; j < d.items.length && !d.items[j].group; j++) kids.push(d.items[j]);
             const a = kids.reduce((m, k) => (PD(k.s) < PD(m) ? k.s : m), kids[0].s);
             const b = kids.reduce((m, k) => (PD(k.e) > PD(m) ? k.e : m), kids[0].e);
-            rows.push({ cls: 'pf-wi g', seq: w.seq, ind: '0px', name: w.name, lead: PTH, sup: '—', s: a, e: b + ' (tự tính)', eC: 'inherit', eW: '600', who: '— nhóm việc —' });
+            rows.push({ cls: WI + ' text-[12.5px] bg-bg font-semibold text-strong [box-shadow:inset_3px_0_0_#1746a2]', seq: w.seq, ind: '0px', name: w.name, lead: PTH, sup: '—', s: a, e: b + ' (tự tính)', eC: 'inherit', eW: '600', who: '— nhóm việc —' });
             gi = idx; return;
           }
           const isOut = PD(w.s) < PD(d.s) || PD(w.e) > PD(d.e);
-          rows.push({ cls: 'pf-wi' + (isOut ? ' bad' : '') + (w.isNew ? ' new' : ''), seq: w.seq, ind: '14px', name: w.name, lead: w.lead, sup: w.sup, s: w.s, e: w.e, eC: isOut ? '#a12a2a' : 'inherit', eW: isOut ? '600' : '400', who: w.who });
+          rows.push({ cls: WI + ' text-[12.5px]' + (w.isNew ? ' bg-[#f2f5fc]' : isOut ? ' bg-[#fff7f7]' : ''), seq: w.seq, ind: '14px', name: w.name, lead: w.lead, sup: w.sup, s: w.s, e: w.e, eC: isOut ? '#a12a2a' : 'inherit', eW: isOut ? '600' : '400', who: w.who });
         });
         return rows;
       })(),
@@ -263,7 +332,7 @@ function buildWizard(d, o) {
       outMsg: 'Có ' + out.length + ' việc chi tiết nằm ngoài thời hạn dự án (' + d.s + ' → ' + d.e + '): ' + out.map((w) => w.seq + ' ' + w.name).join('; ') + '. Sửa ngày hoặc mở rộng thời hạn ở Bước 1.',
       fix: o.fixOut || noop,
       add: o.addItem || noop,
-      addCls: 'btn sm primary' + (o.itemAdded ? ' pf-dim' : '')
+      addCls: 'btn sm primary' + (o.itemAdded ? ' ' + DIM : '')
     },
     s5: { files, add: o.addFile || noop },
     s6: {
@@ -271,12 +340,12 @@ function buildWizard(d, o) {
         { k: 'Tên dự án', v: d.name }, { k: 'Thời hạn', v: d.s + ' → ' + d.e }, { k: 'Thành viên', v: people.length + ' người (Chủ trì ' + d.lead + ')' },
         { k: 'Việc chi tiết', v: leaf.length + ' việc trong ' + d.items.filter((w) => w.group).length + ' nhóm' }, { k: 'Kinh phí dự kiến', v: d.budget }, { k: 'Hồ sơ ban đầu', v: d.files.length + ' tệp' }
       ],
-      checks: checks.map((c) => ({ ...c, mark: c.ok ? '✓' : '!', bad: !c.ok, cls: 'pf-chk ' + (c.ok ? 'ok' : 'bad'), go: () => o.setStep(c.n) })),
+      checks: checks.map((c) => ({ ...c, mark: c.ok ? '✓' : '!', bad: !c.ok, cls: CHK + (c.ok ? '' : ' bg-[#fffafa]'), iCls: CHK_I + (c.ok ? ' bg-[#e3f4ec] text-[#0f6b4e]' : ' bg-[#fde7e7] text-[#a12a2a]'), go: () => o.setStep(c.n) })),
       left: bad ? 'Còn ' + bad + ' mục chưa hợp lệ' : 'Hợp lệ, gửi được',
-      leftCls: bad ? 'chip pf-c-red' : 'chip pf-c-green'
+      leftCls: bad ? CHIP.red : CHIP.green
     },
-    prevCls: 'btn' + (step === 1 ? ' pf-dim' : ''),
-    nextCls: 'btn primary' + (step === 6 ? ' pf-dim' : ''),
+    prevCls: 'btn' + (step === 1 ? ' ' + DIM : ''),
+    nextCls: 'btn primary' + (step === 6 ? ' ' + DIM : ''),
     prev: step > 1 ? () => o.setStep(step - 1) : noop,
     next: step < 6 ? () => o.setStep(step + 1) : noop,
     navNote: 'Bước ' + step + '/6 · ' + (bad ? 'còn ' + bad + ' mục chưa hợp lệ trong hồ sơ' : 'hồ sơ hợp lệ')
@@ -322,10 +391,10 @@ function useGvProjectFlow() {
   const cr = {
     routeTitle: isLdCreate ? 'Sau khi giao dự án' : 'Tuyến duyệt',
     route: isLdCreate
-      ? route([{ k: 'Tạo dự án', who: 'DA-12', st: 'Đang thực hiện', cls: 'pf-rn' + (submitted ? ' done' : ' idle') }, { k: 'Thông báo', who: 'Chủ trì, Phối hợp', st: submitted ? 'Đã gửi' : 'Tự động', cls: 'pf-rn' + (submitted ? ' done' : ' idle') }])
+      ? route([{ k: 'Tạo dự án', who: 'DA-12', st: 'Đang thực hiện', cls: submitted ? RN.done : RN.idle }, { k: 'Thông báo', who: 'Chủ trì, Phối hợp', st: submitted ? 'Đã gửi' : 'Tự động', cls: submitted ? RN.done : RN.idle }])
       : route([
-        { k: 'Người gửi', who: 'Lê Minh Tâm', st: submitted ? 'Đã gửi 04/12 10:15' : 'Chưa gửi', cls: 'pf-rn' + (submitted ? ' done' : ' idle') },
-        { k: 'Người duyệt · Lãnh đạo phòng', who: 'Nguyễn Văn An', st: submitted ? 'Đang chờ duyệt' : 'Chưa tới', cls: 'pf-rn' + (submitted ? ' wait' : ' idle') },
+        { k: 'Người gửi', who: 'Lê Minh Tâm', st: submitted ? 'Đã gửi 04/12 10:15' : 'Chưa gửi', cls: submitted ? RN.done : RN.idle },
+        { k: 'Người duyệt · Lãnh đạo phòng', who: 'Nguyễn Văn An', st: submitted ? 'Đang chờ duyệt' : 'Chưa tới', cls: submitted ? RN.wait : RN.idle },
         GD_NODE
       ]),
     done: !!submitted,
@@ -339,7 +408,7 @@ function useGvProjectFlow() {
     cancel: () => set({ crConfirm: false }),
     confirm: () => set({ submitted: cRole, crConfirm: false }),
     submitLabel: isLdCreate ? 'Giao dự án' : 'Gửi duyệt',
-    submitCls: 'btn primary' + (wzCreate.valid && !submitted ? '' : ' pf-dim'),
+    submitCls: 'btn primary' + (wzCreate.valid && !submitted ? '' : ' ' + DIM),
     submit: wzCreate.valid && !submitted ? () => set({ crConfirm: true }) : noop,
     draftLabel: s.draftSaved ? 'Đã lưu nháp 10:12' : 'Lưu nháp',
     saveDraft: () => set({ draftSaved: true }),
@@ -375,22 +444,22 @@ function useGvProjectFlow() {
   const reason = reasons[rSel] || '';
   const rConfirm = s.rConfirm || '';
   const rErr = s.rErr || '';
-  const queueChip = (p) => { const x = stOf(p); return x.final === 'approved' ? ['Đã duyệt', 'chip pf-c-green'] : x.final === 'returned' ? ['Đã trả lại', 'chip pf-c-red'] : ['Chờ Lãnh đạo phòng duyệt', 'chip pf-c-amber']; };
+  const queueChip = (p) => { const x = stOf(p); return x.final === 'approved' ? ['Đã duyệt', CHIP.green] : x.final === 'returned' ? ['Đã trả lại', CHIP.red] : ['Chờ Lãnh đạo phòng duyệt', CHIP.amber]; };
   const rv = {
     qNote: props.filter((p) => !stOf(p).final).length + ' hồ sơ chờ duyệt',
-    queue: props.map((p) => { const [chip, chipCls] = queueChip(p); return { code: p.code, name: p.name, by: p.by, at: p.at, chip, chipCls, cls: 'pf-q' + (p.code === rSel ? ' on' : ''), pick: () => set({ rSel: p.code, rStep: 1, rConfirm: '', rErr: '', rEdit: false }) }; }),
+    queue: props.map((p) => { const [chip, chipCls] = queueChip(p); return { code: p.code, name: p.name, by: p.by, at: p.at, chip, chipCls, cls: Q + (p.code === rSel ? Q_ON : Q_OFF), pick: () => set({ rSel: p.code, rStep: 1, rConfirm: '', rErr: '', rEdit: false }) }; }),
     p: { code: pCur.code, name: pCur.name, by: pCur.by, at: pCur.at, scale: (pCur.data.others.length + 1) + ' thành viên · ' + pCur.data.items.filter((w) => !w.group).length + ' việc chi tiết · ' + pCur.data.s + ' → ' + pCur.data.e },
     state: fin === 'approved' ? 'Đã duyệt · Đang thực hiện' : fin === 'returned' ? 'Đã trả lại · về Nháp' : 'Chờ Lãnh đạo phòng duyệt',
-    stateCls: fin === 'approved' ? 'chip pf-c-green' : fin === 'returned' ? 'chip pf-c-red' : 'chip pf-c-amber',
+    stateCls: fin === 'approved' ? CHIP.green : fin === 'returned' ? CHIP.red : CHIP.amber,
     route: route([
-      { k: 'Người gửi', who: pCur.by, st: 'Đã gửi ' + pCur.at, cls: 'pf-rn done' },
-      { k: 'Người duyệt · Lãnh đạo phòng', who: 'Nguyễn Văn An', st: fin === 'approved' ? 'Đã duyệt 04/12/2026 10:30' + (diff.length ? ' · ' + diff.length + ' thay đổi' : '') : fin === 'returned' ? 'Đã trả lại 04/12/2026 10:30' : 'Đang chờ duyệt', cls: 'pf-rn ' + (fin === 'approved' ? 'done' : fin === 'returned' ? 'ret' : 'wait') },
+      { k: 'Người gửi', who: pCur.by, st: 'Đã gửi ' + pCur.at, cls: RN.done },
+      { k: 'Người duyệt · Lãnh đạo phòng', who: 'Nguyễn Văn An', st: fin === 'approved' ? 'Đã duyệt 04/12/2026 10:30' + (diff.length ? ' · ' + diff.length + ' thay đổi' : '') : fin === 'returned' ? 'Đã trả lại 04/12/2026 10:30' : 'Đang chờ duyệt', cls: fin === 'approved' ? RN.done : fin === 'returned' ? RN.ret : RN.wait },
       GD_NODE
     ]),
     isWatch: isGd, showWarn: !isGd,
     warn: 'Duyệt sẽ chuyển dự án sang Đang thực hiện. Trả lại sẽ đưa hồ sơ về Nháp; người đề nghị sửa và gửi lại.',
     hasResult: !!fin,
-    resultCls: fin === 'returned' ? 'callout warn' : 'pf-okbar',
+    resultCls: fin === 'returned' ? 'callout warn' : OKBAR + ' items-start',
     result: fin === 'approved' ? 'Đã duyệt' + (diff.length ? ' với ' + diff.length + ' thay đổi' : '') + ': dự án ' + pCur.code + ' chuyển sang Đang thực hiện. Đã thông báo cho Chủ trì, Phối hợp và Giám đốc Trần Quốc Bảo.'
       : 'Đã trả lại: hồ sơ về Nháp, ' + pCur.by + ' nhận thông báo kèm lý do “' + (ps.reason || '') + '”.',
     hasDiff: diff.length > 0,
@@ -402,19 +471,19 @@ function useGvProjectFlow() {
   const rvd = {
     showReason: canAct,
     reasonT: reason || 'Chưa nhập',
-    boxCls: 'pf-rbox' + (rErr ? ' bad' : ''),
-    chips: RV_REASONS.map((t) => ({ t, cls: 'pf-rchip' + (reason === t ? ' on' : ''), pick: () => set({ reasons: { ...reasons, [rSel]: t }, rErr: '' }) })),
+    boxCls: RBOX + (rErr ? ' border-[#e8a3a3]' : ' border-line-strong'),
+    chips: RV_REASONS.map((t) => ({ t, cls: RCHIP + (reason === t ? RCHIP_ON : RCHIP_OFF), pick: () => set({ reasons: { ...reasons, [rSel]: t }, rErr: '' }) })),
     clear: () => set({ reasons: { ...reasons, [rSel]: '' } }),
     hasErr: !!rErr, err: rErr,
     canAct: canAct && !rConfirm,
     approveLabel: diff.length ? 'Duyệt với ' + diff.length + ' thay đổi' : 'Duyệt',
-    approveCls: 'btn primary' + (wzReview.valid ? '' : ' pf-dim'),
+    approveCls: 'btn primary' + (wzReview.valid ? '' : ' ' + DIM),
     approve: () => (wzReview.valid ? set({ rConfirm: 'approve', rErr: '' }) : set({ rErr: 'Hồ sơ còn mục chưa hợp lệ sau khi sửa. Sửa ở Bước 3 trước khi duyệt.', rStep: 6, rConfirm: '' })),
     ret: () => (reason ? set({ rConfirm: 'return', rErr: '' }) : set({ rErr: 'Vui lòng nhập lý do trả lại ở Bước 6.', rStep: 6, rConfirm: '' })),
     confirming: canAct && !!rConfirm,
     confirmMsg: rConfirm === 'approve' ? 'Duyệt dự án “' + pCur.name + '”' + (diff.length ? ' với ' + diff.length + ' thay đổi của bạn' : '') + '? Dự án sẽ chuyển sang Đang thực hiện.' : 'Trả lại dự án “' + pCur.name + '”? Người đề nghị phải sửa và gửi lại.' + (diff.length ? ' Thay đổi của bạn không được giữ.' : ''),
     okLabel: rConfirm === 'approve' ? 'Duyệt' : 'Trả lại',
-    okCls: rConfirm === 'approve' ? 'btn sm primary' : 'btn sm pf-danger',
+    okCls: rConfirm === 'approve' ? 'btn sm primary' : 'btn sm ' + DANGER,
     cancel: () => set({ rConfirm: '' }),
     confirm: rConfirm === 'approve' ? () => set({ pst: { ...pst, [rSel]: { final: 'approved' } }, rConfirm: '', rErr: '', rEdit: false }) : () => set({ pst: { ...pst, [rSel]: { final: 'returned', reason } }, redits: { ...redits, [rSel]: {} }, rConfirm: '', rEdit: false }),
     watch: !canAct,
@@ -450,7 +519,7 @@ function useGvProjectFlow() {
       else if (chg && w.sel >= 100) { note = 'Lưu báo cáo trước, rồi gửi duyệt'; noteC = '#6b7280'; }
       return {
         seq: w.seq, name: w.name, who: w.who, e: FD(w.e), eC: over ? '#a12a2a' : 'inherit', st: w.st, stCls: WST[w.st],
-        cls: 'pf-pg' + (ed ? '' : ' lock') + (chg ? ' chg' : ''), ed, w: w.sel + '%', barC: w.sel >= 100 ? '#0f6b4e' : '#1746a2',
+        cls: PG + ' text-[12.5px]' + (ed ? '' : ' text-muted') + (chg ? ' bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]' : ''), ed, w: w.sel + '%', barC: w.sel >= 100 ? '#0f6b4e' : '#1746a2',
         vT: chg ? w.saved + '→' + w.sel + '%' : w.sel + '%',
         dec: () => set({ prSel: { ...prSel, [w.seq]: Math.max(0, w.sel - 10) }, prMsg: '' }),
         inc: () => set({ prSel: { ...prSel, [w.seq]: Math.min(100, w.sel + 10) }, prMsg: '' }),
@@ -461,7 +530,7 @@ function useGvProjectFlow() {
     hasChanges: changed.length > 0,
     footNote: changed.length ? changed.length + ' việc thay đổi tiến độ chưa lưu.' : 'Việc đã hoàn thành không sửa được tiến độ.',
     undo: () => set({ prSel: {} }),
-    saveCls: 'btn sm primary' + (changed.length ? '' : ' pf-dim'),
+    saveCls: 'btn sm primary' + (changed.length ? '' : ' ' + DIM),
     save: changed.length ? () => {
       const nSaved = { ...prSaved }; const nW = { ...wst }; const started = [];
       changed.forEach((w) => { nSaved[w.seq] = w.sel; if (w.st === 'Chưa bắt đầu' && w.sel > 0) { nW[w.seq] = 'Đang làm'; started.push(w.seq); } });
@@ -483,10 +552,10 @@ function useGvProjectFlow() {
   const retOk = waProg !== null && !!waReason;
   const wa = {
     qNote: queueRows.length + ' việc chi tiết',
-    queue: queueRows.map((w) => { const d = REQ[w.seq]; return { seq: w.seq, name: w.name, by: 'Phạm Thu Hà', at: d ? d.at : (reqAt[w.seq] || 'vừa gửi'), isNew: !d, cls: 'pf-q' + (w.seq === waSel ? ' on' : ''), pick: () => set({ waSel: w.seq, waMode: '', waProg: null, waReason: '', waTry: false }) }; }),
+    queue: queueRows.map((w) => { const d = REQ[w.seq]; return { seq: w.seq, name: w.name, by: 'Phạm Thu Hà', at: d ? d.at : (reqAt[w.seq] || 'vừa gửi'), isNew: !d, cls: Q + (w.seq === waSel ? Q_ON : Q_OFF), pick: () => set({ waSel: w.seq, waMode: '', waProg: null, waReason: '', waTry: false }) }; }),
     empty: queueRows.length === 0,
     hasDone: waDone.length > 0,
-    done: waDone.map((d) => ({ ...d, cls: d.t === 'Đã duyệt' ? 'chip pf-c-green' : 'chip pf-c-red' })),
+    done: waDone.map((d) => ({ ...d, cls: d.t === 'Đã duyệt' ? CHIP.green : CHIP.red })),
     hasMsg: !!s.waMsg, msg: s.waMsg || '',
     hasSel: queueRows.length > 0,
     sel: { name: selRow.name, seq: selRow.seq, rid: det.rid, by: det.by, at: det.at, pr: selRow.saved, result: det.result, files: det.files, noFiles: !det.files.length },
@@ -498,16 +567,16 @@ function useGvProjectFlow() {
     noteT: waNote || 'Không bắt buộc',
     noteOk: () => set({ waNote: 'Đạt yêu cầu, đúng phạm vi' }),
     confirmApprove: () => set({ wst: { ...wst, [selRow.seq]: 'Hoàn thành' }, prSaved: { ...prSaved, [selRow.seq]: 100 }, waDone: waDone.concat([{ seq: selRow.seq, name: selRow.name, t: 'Đã duyệt' }]), waMode: '', waNote: '', waSel: '', waMsg: 'Đã duyệt: việc ' + selRow.seq + ' “' + selRow.name + '” → Hoàn thành. Tiến độ DA-07: ' + nf(doneN / 18 * 100) + '% → ' + nextPct + '%. Đã thông báo Phạm Thu Hà.' }),
-    quick: [50, 80, 90].map((v) => ({ t: v + '%', cls: 'pf-rchip' + (waProg === v ? ' on' : ''), pick: () => set({ waProg: v }) })),
+    quick: [50, 80, 90].map((v) => ({ t: v + '%', cls: RCHIP + (waProg === v ? RCHIP_ON : RCHIP_OFF), pick: () => set({ waProg: v }) })),
     pDec: () => set({ waProg: Math.max(0, (waProg === null ? 100 : waProg) - 10) }),
     pInc: () => set({ waProg: waProg === null ? 90 : Math.min(99, waProg + 10) }),
     progT: waProg === null ? 'Chưa nhập' : waProg + '%',
     reasonT: waReason || 'Chưa nhập',
-    boxCls: 'pf-rbox' + (waTry && !waReason ? ' bad' : ''),
-    chips: WA_REASONS.map((t) => ({ t, cls: 'pf-rchip' + (waReason === t ? ' on' : ''), pick: () => set({ waReason: t }) })),
+    boxCls: RBOX + (waTry && !waReason ? ' border-[#e8a3a3]' : ' border-line-strong'),
+    chips: WA_REASONS.map((t) => ({ t, cls: RCHIP + (waReason === t ? RCHIP_ON : RCHIP_OFF), pick: () => set({ waReason: t }) })),
     hasErr: waTry && !retOk,
     err: waProg === null ? 'Vui lòng nhập tiến độ mới (0–99%).' : 'Vui lòng nhập lý do trả lại.',
-    retCls: 'btn pf-danger' + (retOk ? '' : ' pf-dim'),
+    retCls: 'btn ' + DANGER + (retOk ? '' : ' ' + DIM),
     confirmReturn: retOk ? () => set({ wst: { ...wst, [selRow.seq]: 'Đang làm' }, prSaved: { ...prSaved, [selRow.seq]: waProg }, waDone: waDone.concat([{ seq: selRow.seq, name: selRow.name, t: 'Đã trả lại' }]), waMode: '', waProg: null, waReason: '', waSel: '', waTry: false, waMsg: 'Đã trả lại: việc ' + selRow.seq + ' về Đang làm, tiến độ ' + waProg + '%. Phạm Thu Hà nhận thông báo kèm lý do “' + waReason + '”.' }) : () => set({ waTry: true })
   };
   
@@ -539,7 +608,7 @@ function useGvProjectFlow() {
       title: isRv ? 'Hồ sơ ' + rSel : (isLdCreate ? 'Giao dự án' : 'Đề nghị dự án') + ' ' + draft.code,
       sub: isRv ? 'Xem lại 6 bước của hồ sơ trước khi quyết định.' : (isLdCreate ? 'Người lập: Nguyễn Văn An · Phòng Tổng hợp' : 'Người lập: Lê Minh Tâm · Phòng Tổng hợp'),
       badge: isRv ? (editing ? 'Đang sửa' : isGd ? 'Chỉ xem' : 'Chế độ duyệt') : submitted ? 'Đã gửi · chỉ xem' : 'Nháp',
-      badgeCls: isRv ? (editing ? 'chip pf-c-amber' : 'chip pf-c-blue') : submitted ? 'chip pf-c-green' : 'chip pf-c-gray',
+      badgeCls: isRv ? (editing ? CHIP.amber : CHIP.blue) : submitted ? CHIP.green : CHIP.gray,
       hasEditBtn: isRv && canAct,
       editing: isRv && editing,
       editLabel: editing ? 'Đóng chế độ sửa' : 'Sửa trước khi duyệt',
@@ -556,7 +625,7 @@ export default function GvProjectFlow() {
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="nav">
       <main className="content">
-        <div className="page">
+        <div className="page max-w-none">
           <header className="page-head">
             <div><p className="eyebrow">{eyebrow}</p><h1>{head.title}</h1><p className="sub">{head.sub}</p></div>
             <span className="grow" />
@@ -584,8 +653,8 @@ export default function GvProjectFlow() {
                           <span className="mono text-[12px] text-primary font-semibold font-mono">{q.code}</span>
                           <span className={q.chipCls}>{q.chip}</span>
                         </span>
-                        <b>{q.name}</b>
-                        <small>{q.by} · gửi {q.at}</small>
+                        <b className="text-[13.5px] font-semibold text-strong leading-[1.35]">{q.name}</b>
+                        <small className="text-[12px] text-muted">{q.by} · gửi {q.at}</small>
                       </button>
                       {" "}
                     </Fragment>
@@ -618,7 +687,7 @@ export default function GvProjectFlow() {
                             {n.arrow ? (
                               <span className="flex-none w-7 flex items-center justify-center text-[#9aa1ad] text-[16px]">{n.sep}</span>
                             ) : null}
-                            <div className={n.cls}><small>{n.k}</small><b>{n.who}</b><small>{n.st}</small></div>
+                            <div className={n.cls}><small className="text-[11.5px] text-muted">{n.k}</small><b className="text-[13px] font-semibold text-strong">{n.who}</b><small className="text-[11.5px] text-muted">{n.st}</small></div>
                           </Fragment>
                         ))}
                       </div>
@@ -641,12 +710,12 @@ export default function GvProjectFlow() {
                           ) : null}
                         </div>
                         <div className="border border-line rounded-xl overflow-hidden">
-                          <div className="pf-dr h"><span>Trường</span><span>Trước khi sửa</span><span>Sau khi sửa</span><span /></div>
+                          <div className={DR + TH}><span>Trường</span><span>Trước khi sửa</span><span>Sau khi sửa</span><span /></div>
                           {(rv.diff || []).map((d, i_d) => (
-                            <div key={i_d} className="pf-dr">
+                            <div key={i_d} className={DR + ' text-[13px]'}>
                               <span>{d.k}</span>
                               <span className="text-muted line-through">{d.from}</span>
-                              <b>{d.to}</b>
+                              <b className="font-semibold text-primary">{d.to}</b>
                               <button className="link" type="button" onClick={d.go}>Bước {d.step}</button>
                             </div>
                           ))}
@@ -673,8 +742,8 @@ export default function GvProjectFlow() {
                   <div className="grid grid-cols-6 gap-1.5 pb-3 border-b border-b-line" role="tablist" aria-label="Các bước">
                     {(wz.steps || []).map((s, i_s) => (
                       <button key={i_s} className={s.cls} type="button" role="tab" aria-selected={s.on} onClick={s.pick}>
-                        <span className="pf-num">{s.mark}</span>
-                        <span className="min-w-0"><small>{s.sm}</small><b>{s.label}</b></span>
+                        <span className={s.numCls}>{s.mark}</span>
+                        <span className="min-w-0"><small className={s.smCls}>{s.sm}</small><b className="block text-[12.5px] font-semibold text-strong leading-[1.3]">{s.label}</b></span>
                       </button>
                     ))}
                   </div>
@@ -702,7 +771,7 @@ export default function GvProjectFlow() {
                               {f.chg ? (
                                 <>
                                   {" "}
-                                  <span className="chip pf-c-blue text-[11px] ml-1">Đã sửa</span>
+                                  <span className={CHIP.blue + ' text-[11px] ml-1'}>Đã sửa</span>
                                 </>
                               ) : null}
                             </span>
@@ -731,7 +800,7 @@ export default function GvProjectFlow() {
                       <p className="text-[12px] font-semibold text-[#4b5563] tracking-[.02em] uppercase mt-1 mb-0 mx-0">Thông tin bổ sung theo loại dự án</p>
                       <div className="grid-cols-3 grid gap-y-3 gap-x-4">
                         {(wz.s1.extra || []).map((f, i_f) => (
-                          <div key={i_f} className="af"><span className="af-label">{f.k}</span><div className="pf-fld">{f.v}</div></div>
+                          <div key={i_f} className="af"><span className="af-label">{f.k}</span><div className={FLD.def}>{f.v}</div></div>
                         ))}
                       </div>
                     </>
@@ -741,7 +810,7 @@ export default function GvProjectFlow() {
                       <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                         <div className="af">
                           <span className="af-label">Chủ trì <span className="text-[#a12a2a]">*</span></span>
-                          <div className="pf-fld">{wz.s2.lead}</div>
+                          <div className={FLD.def}>{wz.s2.lead}</div>
                           <small className="muted">Chủ trì báo cáo tiến độ và báo hoàn thành dự án.</small>
                         </div>
                         <div className="af">
@@ -758,11 +827,11 @@ export default function GvProjectFlow() {
                       </div>
                       <div className="flex gap-2 flex-wrap items-center">
                         {(wz.s2.people || []).map((p, i_p) => (
-                          <span key={i_p} className="pf-mchip">
+                          <span key={i_p} className="inline-flex gap-2 items-center py-1.5 pr-2 pl-3 border border-line-strong rounded-full bg-white text-[13px]">
                             <b className="font-semibold">{p.name}</b>
-                            <small>{p.role}</small>
+                            <small className="text-muted">{p.role}</small>
                             {p.rm ? (
-                              <button className="pf-x" type="button" aria-label="Bỏ thành viên" onClick={p.remove}>×</button>
+                              <button className="w-5.5 h-5.5 border-0 rounded-full bg-[#eef0f3] text-[#4b5563] cursor-pointer [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-[13px] leading-none p-0 hover:bg-[#fde7e7] hover:text-[#a12a2a]" type="button" aria-label="Bỏ thành viên" onClick={p.remove}>×</button>
                             ) : null}
                           </span>
                         ))}
@@ -777,32 +846,32 @@ export default function GvProjectFlow() {
                       <div className="row-between">
                         <div className="flex gap-1.5 flex-wrap">
                           {(wz.s3.cols || []).map((c, i_c) => (
-                            <span key={i_c} className="chip pf-c-blue">{c.code} · {c.name}</span>
+                            <span key={i_c} className={CHIP.blue}>{c.code} · {c.name}</span>
                           ))}
                         </div>
                         <small className="muted">4 KNL cố định theo loại dự án</small>
                       </div>
                       <b className="text-[13px] text-strong">Ma trận tỷ lệ thành viên theo KNL (mỗi cột phải bằng 100%)</b>
-                      <div className="pf-mx grid-cols-[220px_repeat(4,minmax(0,1fr))]">
-                        <span className="pf-mh items-start border-l-0">Thành viên</span>
+                      <div className="grid border border-line rounded-xl overflow-hidden bg-white grid-cols-[220px_repeat(4,minmax(0,1fr))]">
+                        <span className={MX_TH0}>Thành viên</span>
                         {" "}
                         {(wz.s3.cols || []).map((c, i_c) => (
-                          <span key={i_c} className="pf-mh"><b className="mono font-mono">{c.code}</b><small>{c.name}</small></span>
+                          <span key={i_c} className={MX_TH}><b className="mono font-mono">{c.code}</b><small className="text-[11px] text-muted leading-[1.3]">{c.name}</small></span>
                         ))}
                         {" "}
                         {(wz.s3.rows || []).map((r, i_r) => (
                           <Fragment key={i_r}>
                             {" "}
-                            <span className="pf-mp border-l-0"><b>{r.name}</b><small>{r.role}</small></span>
+                            <span className={MX_NAME}><b>{r.name}</b><small className="text-[11.5px] text-muted">{r.role}</small></span>
                             {" "}
                             {(r.cells || []).map((x, i_x) => (
                               <span key={i_x} className={x.cls}>
                                 {x.ed ? (
-                                  <button className="pf-pm" type="button" aria-label="Giảm 10" onClick={x.dec}>−10</button>
+                                  <button className={PM} type="button" aria-label="Giảm 10" onClick={x.dec}>−10</button>
                                 ) : null}
                                 <span className="min-w-10 text-center font-semibold tabular-nums">{x.v}%</span>
                                 {x.ed ? (
-                                  <button className="pf-pm" type="button" aria-label="Tăng 10" onClick={x.inc}>+10</button>
+                                  <button className={PM} type="button" aria-label="Tăng 10" onClick={x.inc}>+10</button>
                                 ) : null}
                               </span>
                             ))}
@@ -810,10 +879,10 @@ export default function GvProjectFlow() {
                           </Fragment>
                         ))}
                         {" "}
-                        <span className="pf-mp border-l-0 border-b-0"><b>Tổng theo KNL</b></span>
+                        <span className={MX_FOOT0}><b>Tổng theo KNL</b></span>
                         {" "}
                         {(wz.s3.tots || []).map((t, i_t) => (
-                          <span key={i_t} className="border-b-0"><span className={t.cls}>{t.v}</span></span>
+                          <span key={i_t} className={MX_FOOT}><span className={t.cls}>{t.v}</span></span>
                         ))}
                       </div>
                       <small className="muted">Tổng mỗi cột phải bằng 100%; Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL.</small>
@@ -832,7 +901,7 @@ export default function GvProjectFlow() {
                         ) : null}
                       </div>
                       <div className="border border-line rounded-xl overflow-hidden">
-                        <div className="pf-wi h">
+                        <div className={WI + TH}>
                           <span>STT</span>
                           <span>Nội dung công việc</span>
                           <span>Phòng chủ trì</span>
@@ -898,7 +967,7 @@ export default function GvProjectFlow() {
                           </div>
                           {(wz.s6.checks || []).map((c, i_c) => (
                             <div key={i_c} className={c.cls}>
-                              <i>{c.mark}</i>
+                              <i className={c.iCls}>{c.mark}</i>
                               <span>{c.k}</span>
                               <small className="muted">{c.v}</small>
                               {c.bad ? (
@@ -918,13 +987,13 @@ export default function GvProjectFlow() {
                                   {n.arrow ? (
                                     <span className="flex-none w-7 flex items-center justify-center text-[#9aa1ad] text-[16px]">{n.sep}</span>
                                   ) : null}
-                                  <div className={n.cls}><small>{n.k}</small><b>{n.who}</b><small>{n.st}</small></div>
+                                  <div className={n.cls}><small className="text-[11.5px] text-muted">{n.k}</small><b className="text-[13px] font-semibold text-strong">{n.who}</b><small className="text-[11.5px] text-muted">{n.st}</small></div>
                                 </Fragment>
                               ))}
                             </div>
                           </div>
                           {cr.done ? (
-                            <div className="pf-okbar items-center">
+                            <div className={OKBAR + ' items-center'}>
                               <span className="flex-1">{cr.doneMsg}</span>
                               {cr.canOpen ? (
                                 <button className="btn sm" type="button" onClick={cr.open}>Mở ở Phê duyệt dự án</button>
@@ -972,7 +1041,7 @@ export default function GvProjectFlow() {
                           ) : null}
                           {rvd.canAct ? (
                             <div className="flex justify-end gap-2">
-                              <button className="btn pf-danger" type="button" onClick={rvd.ret}>Trả lại</button>
+                              <button className={'btn ' + DANGER} type="button" onClick={rvd.ret}>Trả lại</button>
                               <button className={rvd.approveCls} type="button" onClick={rvd.approve}>{rvd.approveLabel}</button>
                             </div>
                           ) : null}
@@ -1010,10 +1079,10 @@ export default function GvProjectFlow() {
               </div>
               <div className="callout info">Việc đạt 100% cần gửi duyệt hoàn thành để Lãnh đạo phòng xác nhận.</div>
               {pr.hasMsg ? (
-                <div className="pf-okbar">{pr.msg}</div>
+                <div className={OKBAR + ' items-start'}>{pr.msg}</div>
               ) : null}
               <div className="card p-0 overflow-hidden">
-                <div className="pf-pg h">
+                <div className={PG + TH}>
                   <span>STT</span>
                   <span>Nội dung công việc</span>
                   <span>Nhân sự thực hiện</span>
@@ -1032,11 +1101,11 @@ export default function GvProjectFlow() {
                     {" "}
                     <span className="flex gap-1.5 items-center">
                       {r.ed ? (
-                        <button className="pf-pm" type="button" aria-label="Giảm 10" onClick={r.dec}>−10</button>
+                        <button className={PM} type="button" aria-label="Giảm 10" onClick={r.dec}>−10</button>
                       ) : null}
-                      <span className="pf-sl" title={r.vT}><i style={{ width: `${r.w}`, background: `${r.barC}` }} /></span>
+                      <span className="flex-1 h-2 rounded-full bg-[#eef0f3] overflow-hidden min-w-12.5" title={r.vT}><i className="block h-full rounded-full bg-primary" style={{ width: `${r.w}`, background: `${r.barC}` }} /></span>
                       {r.ed ? (
-                        <button className="pf-pm" type="button" aria-label="Tăng 10" onClick={r.inc}>+10</button>
+                        <button className={PM} type="button" aria-label="Tăng 10" onClick={r.inc}>+10</button>
                       ) : null}
                       <b className="min-w-10 text-center font-semibold tabular-nums">{r.vT}</b>
                     </span>
@@ -1073,13 +1142,13 @@ export default function GvProjectFlow() {
                 {(wa.queue || []).map((q, i_q) => (
                   <button key={i_q} className={q.cls} type="button" onClick={q.pick}>
                     <span className="flex gap-1.5 items-center">
-                      <span className="chip pf-c-gray">DA-07 · {q.seq}</span>
+                      <span className={CHIP.gray}>DA-07 · {q.seq}</span>
                       {q.isNew ? (
-                        <span className="chip pf-c-blue">mới</span>
+                        <span className={CHIP.blue}>mới</span>
                       ) : null}
                     </span>
-                    <b>{q.name}</b>
-                    <small>{q.by} · {q.at}</small>
+                    <b className="text-[13.5px] font-semibold text-strong leading-[1.35]">{q.name}</b>
+                    <small className="text-[12px] text-muted">{q.by} · {q.at}</small>
                   </button>
                 ))}
                 {wa.empty ? (
@@ -1096,7 +1165,7 @@ export default function GvProjectFlow() {
               </aside>
               <div className="flex flex-col gap-3.5 min-w-0">
                 {wa.hasMsg ? (
-                  <div className="pf-okbar">{wa.msg}</div>
+                  <div className={OKBAR + ' items-start'}>{wa.msg}</div>
                 ) : null}
                 {wa.hasSel ? (
                   <section className="card flex flex-col gap-3">
@@ -1129,7 +1198,7 @@ export default function GvProjectFlow() {
                     <div className="border border-dashed border-[#c9d3ea] rounded-xl py-2.5 px-3 text-[13px] bg-[#fbfcfe] leading-[1.55]">{wa.impact}</div>
                     {wa.modeNone ? (
                       <div className="flex justify-end gap-2 items-center">
-                        <button className="btn pf-danger" type="button" onClick={wa.ret}>Trả lại</button>
+                        <button className={'btn ' + DANGER} type="button" onClick={wa.ret}>Trả lại</button>
                         <button className="btn primary" type="button" onClick={wa.approve}>Duyệt</button>
                       </div>
                     ) : null}
@@ -1137,8 +1206,8 @@ export default function GvProjectFlow() {
                       <div className="border-t border-t-line pt-3 flex flex-col gap-2.5">
                         <div className="af">
                           <span className="af-label">Nhận xét (tùy chọn)</span>
-                          <div className="pf-rbox">{wa.noteT}</div>
-                          <div className="flex gap-2 flex-wrap items-center"><button className="pf-rchip" type="button" onClick={wa.noteOk}>Đạt yêu cầu, đúng phạm vi</button></div>
+                          <div className={RBOX + ' border-line-strong'}>{wa.noteT}</div>
+                          <div className="flex gap-2 flex-wrap items-center"><button className={RCHIP + RCHIP_OFF} type="button" onClick={wa.noteOk}>Đạt yêu cầu, đúng phạm vi</button></div>
                         </div>
                         <div className="flex justify-end gap-2">
                           <button className="btn" type="button" onClick={wa.cancel}>Hủy</button>
@@ -1154,9 +1223,9 @@ export default function GvProjectFlow() {
                             {(wa.quick || []).map((o, i_o) => (
                               <button key={i_o} className={o.cls} type="button" onClick={o.pick}>{o.t}</button>
                             ))}
-                            <button className="pf-pm" type="button" onClick={wa.pDec}>−10</button>
+                            <button className={PM} type="button" onClick={wa.pDec}>−10</button>
                             <b className="min-w-19 text-center font-semibold tabular-nums">{wa.progT}</b>
-                            <button className="pf-pm" type="button" onClick={wa.pInc}>+10</button>
+                            <button className={PM} type="button" onClick={wa.pInc}>+10</button>
                           </div>
                         </div>
                         <div className="af">
