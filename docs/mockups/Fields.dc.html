@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Danh mục phòng họp · Bảng dữ liệu · MiraiKobo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kb-area{position:relative;border:1px solid #eceef2;border-radius:14px;background:#fff;min-height:770px;overflow:hidden}
+.kb-bar{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #eceef2;font-size:13px;color:#4b5563}
+.kb-row{display:grid;grid-template-columns:48px 180px 90px 84px 170px 150px 84px 44px;font-size:13px}
+.kb-row>span{min-height:34px;padding:0 8px;border-right:1px solid #f1f2f5;border-bottom:1px solid #eceef2;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;min-width:0}
+.kb-row>span.c1{border-right:2px solid #e3e6eb;font-weight:500;color:#141820}
+.kb-row>span.n{color:#9aa1ad;font-size:12px}
+.kb-row>span.num{justify-content:flex-end}
+.kb-row.h>span{background:#f9fafb;color:#4b5563;font-weight:500;font-size:12.5px}
+.kb-row.h>span.add{justify-content:center;font-size:16px;color:#6b7280;cursor:pointer}
+.kb-row.h>span.add.on{background:#1746a2;color:#fff;border-color:#1746a2}
+.kb-sel{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap;background:#eef0f3;color:#4b5563}
+.fl1{background:#e8edf8;color:#1746a2}.flr{background:#fde7e7;color:#a12a2a}.fl2{background:#e3f4ec;color:#0f6b4e}.fl3{background:#fdf1dc;color:#8a5300}
+.mini-av{width:22px;height:22px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.kb-pop{position:absolute;right:10px;top:88px;width:360px;z-index:6;border:1px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .16);padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.kb-pop::before{content:"";position:absolute;top:-7px;left:72px;width:12px;height:12px;background:#fff;border-left:1px solid #e3e6eb;border-top:1px solid #e3e6eb;transform:rotate(45deg)}
+.kb-dd{display:flex;align-items:center;gap:8px;height:38px;border:1px solid #e3e6eb;border-radius:10px;padding:0 10px;background:#fff;font:inherit;font-size:13.5px;color:#141820;cursor:pointer;width:100%;text-align:left}
+.kb-dd.open{border-color:#1746a2;box-shadow:0 0 0 3px rgb(23 70 162 / .08)}
+.kb-list{position:absolute;left:14px;right:14px;top:150px;z-index:8;border:1px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .16);padding:8px;display:flex;flex-direction:column;gap:2px;max-height:420px;overflow:auto}
+.kb-li{display:flex;gap:9px;align-items:center;padding:6px 8px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:13px;color:#2b2f36;cursor:pointer;text-align:left;width:100%}
+.kb-li:hover{background:#f5f6f8}
+.kb-li.on{background:#f2f5fc;color:#1746a2;font-weight:600}
+.kb-opt{display:grid;grid-template-columns:14px 18px minmax(0,1fr) 16px;gap:6px;align-items:center}
+.kb-dot{width:18px;height:18px;border-radius:6px}
+.kb-in{height:32px;border:1px solid #e3e6eb;border-radius:8px;padding:0 9px;display:flex;align-items:center;font-size:13px;background:#fff;gap:6px;white-space:nowrap;overflow:hidden}
+.fx-ed{position:absolute;right:382px;top:150px;width:700px;z-index:7;border:1px solid #e3e6eb;border-radius:14px;background:#fff;box-shadow:0 16px 40px rgb(16 24 40 / .18);overflow:hidden}
+.fx-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;padding:12px 14px;white-space:pre;overflow:auto;color:#2b2f36;border-bottom:1px solid #eceef2;background:#fbfbfc}
+.fn{color:#1746a2;font-weight:600}.fd{color:#0f7b5f}.str{color:#9a5b00}.op{color:#6b7280}
+.fx-ok{padding:6px 14px;font-size:12.5px;color:#0f6b4e;background:#e3f4ec;border-bottom:1px solid #eceef2}
+.fx-err{padding:5px 14px;font-size:12.5px;color:#a12a2a;background:#fde7e7;border-bottom:1px solid #eceef2;display:flex;gap:10px;align-items:center}
+.fx-bad{text-decoration:underline wavy #c0362c;text-underline-offset:3px;background:#fde7e7;border-radius:3px}
+.fx-prev{border-bottom:1px solid #eceef2;padding:6px 14px 8px;display:flex;flex-direction:column}
+.fx-pr{display:grid;grid-template-columns:22px minmax(0,1fr) 110px 96px;gap:8px;align-items:center;min-height:24px;font-size:12.5px;border-bottom:1px solid #f1f2f5}
+.fx-pr:last-child{border-bottom:0}
+.fx-pr.h{min-height:22px;font-size:11.5px;font-weight:600;color:#8a909b}
+.fx-body{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:300px}
+.fx-items{border-right:1px solid #eceef2;padding:8px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:1px}
+.fx-gh{font-size:11.5px;font-weight:600;color:#8a909b;padding:8px 8px 4px}
+.fx-it{display:flex;gap:8px;align-items:center;padding:4px 8px;border:0;border-radius:7px;background:transparent;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#2b2f36;cursor:pointer;text-align:left;width:100%}
+.fx-it:hover{background:#f5f6f8}
+.fx-it.on{background:#f2f5fc;color:#1746a2;font-weight:600}
+.fx-desc{padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.fx-h1{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;color:#141820}
+.fx-h2{font-size:12px;font-weight:600;color:#6b7280;margin-top:4px}
+.fx-ex{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f5f6f8;border-radius:8px;padding:8px 10px;white-space:pre-wrap;color:#141820}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="3">
+<div class="nav-group" role="group">
+<div class="nav-label">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">PH</span><div><b>Phạm Thu Hà</b><small>Chuyên viên · Phòng Tổng hợp</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page" style="gap: 14px;">
+<header class="page-head">
+<div><p class="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Hành chính</p><h1>Danh mục phòng họp</h1></div>
+</header>
+
+<div class="kb-area">
+<div class="kb-bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1746a2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"></path></svg><b style="color: #141820;">Lưới · Tất cả phòng</b><span class="muted">· Lọc 3 · Gom nhóm 1 · Ẩn 3 trường</span></div>
+<div role="grid" aria-label="Danh mục phòng họp">
+<div class="kb-row h" role="row"><span class="n">#</span>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="6"><span class="{{c.cls}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>{{c.name}}</span></sc-for>
+<span class="add on" title="Thêm trường">+</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<div class="kb-row" role="row"><span class="n">{{r.n}}</span><span class="c1">{{r.name}}</span><span><span class="{{r.floorCls}}">{{r.floor}}</span></span><span class="num">{{r.seats}}</span><span><sc-for list="{{r.eq}}" as="q" hint-placeholder-count="2"><span class="kb-sel">{{q}}</span></sc-for></span><span><span class="mini-av">{{r.ini}}</span>{{r.owner}}</span><span class="num">{{r.bookings}}</span><span></span></div>
+</sc-for>
+</div>
+
+<div class="kb-pop" role="dialog" aria-label="Tạo trường">
+<div class="tabs" style="margin: -4px -2px 0;"><sc-for list="{{ptabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<sc-if value="{{isBasicTab}}" hint-placeholder-val="{{true}}">
+<input class="input" value="{{fieldName}}" aria-label="Tên trường" readonly style="height: 38px;">
+<button type="button" class="{{ddCls}}" onClick="{{toggleDd}}" aria-expanded="{{ddOpen}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{cur.d}}"></path></svg><span style="flex: 1;">{{cur.name}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+
+<sc-if value="{{isFormula}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Công thức</span>
+<button type="button" class="kb-in mono" onClick="{{openAdv}}" style="{{fxInStyle}}">{{fxShort}}</button>
+<div class="pl-row" style="gap: 6px;"><span class="{{fxChipCls}}">{{fxChip}}</span><span class="chip chip-plain">Kết quả: Văn bản</span></div></div>
+</sc-if>
+<sc-if value="{{isLink}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Chọn bảng để liên kết</span><span class="kb-in" style="justify-content: space-between;">Lịch đặt phòng <span>▾</span></span></div>
+<label class="setting-row" style="padding: 2px 0;"><span><b>Tạo trường liên quan ở bảng kia</b><small>Tên ở bảng Lịch đặt phòng: “Phòng”</small></span><input type="checkbox" class="switch" checked="{{true}}" onChange="{{noop}}"></label>
+<label class="setting-row" style="padding: 2px 0;"><span><b>Cho phép nhiều liên kết</b><small>Một phòng có nhiều lượt đặt</small></span><input type="checkbox" class="switch" checked="{{true}}" onChange="{{noop}}"></label>
+<label class="setting-row" style="padding: 2px 0;"><span><b>Giới hạn lựa chọn theo kiểu xem</b><small>Chỉ để gọn danh sách chọn, không phải quyền</small></span><input type="checkbox" class="switch" checked="{{false}}" onChange="{{noop}}"></label>
+<p class="small muted" style="margin: 0;">Có thể liên kết tới bảng đồng bộ chỉ đọc, như bảng Nhân viên.</p>
+</sc-if>
+<sc-if value="{{isLookup}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Qua trường liên kết</span><span class="kb-in" style="justify-content: space-between;">Lịch đặt phòng <span>▾</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Chọn trường để tra cứu</span><span class="kb-in" style="justify-content: space-between;">Người đặt <span>▾</span></span></div>
+<p class="small muted" style="margin: 0;">Xem trước · Phòng họp 3A: Nguyễn Văn An, Lê Minh Tâm, +4</p>
+</sc-if>
+<sc-if value="{{isCount}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Đếm các dòng liên kết qua trường</span><span class="kb-in" style="justify-content: space-between;">Lịch đặt phòng <span>▾</span></span></div>
+<p class="small muted" style="margin: 0;">Xem trước · Phòng họp 3A: 27 lượt đặt</p>
+</sc-if>
+<sc-if value="{{isRollup}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Qua trường liên kết</span><span class="kb-in" style="justify-content: space-between;">Lịch đặt phòng <span>▾</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Chọn trường để tổng hợp</span><span class="kb-in" style="justify-content: space-between;">Số người dự <span>▾</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Hàm tổng hợp</span><span class="kb-in mono" style="justify-content: space-between;">avg (trung bình) <span>▾</span></span></div>
+</sc-if>
+<sc-if value="{{isSelect}}" hint-placeholder-val="{{false}}">
+<span class="small muted">Lựa chọn</span>
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4"><div class="kb-opt"><span class="muted" style="letter-spacing: -2px;">⋮⋮</span><span class="{{o.cls}}"></span><span class="kb-in">{{o.t}}</span><span class="muted">✕</span></div></sc-for>
+<button class="link" type="button" style="font-size: 13px; min-height: 24px; align-self: flex-start;">+ Thêm lựa chọn</button>
+</sc-if>
+<sc-if value="{{isBasic}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px;"><span class="small muted">Giá trị mặc định</span><span class="kb-in muted">Để trống</span></div>
+<p class="small muted" style="margin: 0;">{{cur.tip}}</p>
+</sc-if>
+<div style="border-top: 1px solid #eceef2; padding-top: 4px; display: flex; flex-direction: column;">
+<label class="setting-row" style="padding: 4px 0;" title="{{reqTip}}"><span><b>Bắt buộc</b><small>{{reqHint}}</small></span><input type="checkbox" class="switch" checked="{{reqOn}}" disabled="{{isCalc}}" onChange="{{toggleReq}}"></label>
+<label class="setting-row" style="padding: 4px 0;"><span><b>Cho trợ lý đọc trường này</b><small>{{aiHint}}</small></span><input type="checkbox" class="switch" checked="{{true}}" onChange="{{noop}}"></label>
+</div>
+<button class="link" type="button" style="font-size: 13px; min-height: 22px; align-self: flex-start;">+ Thêm mô tả</button>
+</sc-if>
+<sc-if value="{{isAdvTab}}" hint-placeholder-val="{{false}}">
+<label class="setting-row" style="padding: 2px 0;"><span><b>Đánh chỉ mục</b><small>Lọc nhanh hơn nhiều, nhưng thêm, sửa, xóa dòng chậm hơn</small></span><input type="checkbox" class="switch" checked="{{false}}" onChange="{{noop}}"></label>
+<label class="setting-row" style="padding: 2px 0;"><span><b>Không cho trùng giá trị</b><small>Báo lỗi khi nhập giá trị đã có</small></span><input type="checkbox" class="switch" checked="{{false}}" onChange="{{noop}}"></label>
+<label class="setting-row" style="padding: 2px 0;"><span><b>Trường nhạy cảm</b><small>Mặc định ẩn với mọi vai trò trừ người quản lý bảng</small></span><input type="checkbox" class="switch" checked="{{false}}" onChange="{{noop}}"></label>
+<div style="border-top: 1px solid #eceef2; padding-top: 8px; display: flex; flex-direction: column; gap: 6px;"><b style="color: #141820;">Ai thấy, ai sửa</b>
+<div class="row-between"><span class="small">Phòng Tổng hợp (Quản lý gói)</span><span class="chip chip-info">Sửa được</span></div>
+<div class="row-between"><span class="small">Toàn công ty (Sử dụng gói)</span><span class="chip chip-plain">Chỉ xem</span></div></div>
+</sc-if>
+<div style="display: flex; gap: 8px; justify-content: flex-end; border-top: 1px solid #eceef2; padding-top: 10px;"><button class="btn sm" type="button">Hủy</button><button class="btn sm primary" type="button" disabled="{{createOff}}" title="{{createTip}}">Tạo trường</button></div>
+
+<sc-if value="{{ddOpen}}" hint-placeholder-val="{{false}}">
+<div class="kb-list" role="listbox" aria-label="Kiểu trường">
+<label class="search" style="margin-bottom: 4px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="input sm" placeholder="Tìm kiểu trường" aria-label="Tìm kiểu trường" style="width: 100%;"></label>
+<sc-for list="{{types}}" as="t" hint-placeholder-count="10"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" role="option" aria-selected="{{t.on}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.name}}</button></sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showAdv}}" hint-placeholder-val="{{true}}">
+<div class="fx-ed" role="dialog" aria-label="Trình soạn công thức">
+<div class="fx-code" role="textbox" aria-label="Công thức" aria-multiline="true" aria-invalid="{{fxErr}}" onClick="{{typeErr}}"><span class="fn">if</span>(<span class="fn">field</span>(<sc-if value="{{fxErr}}" hint-placeholder-val="{{false}}"><span class="fd fx-bad">'Bảo tri đến'</span></sc-if><sc-if value="{{fxOk}}" hint-placeholder-val="{{true}}"><span class="fd">'Bảo trì đến'</span></sc-if>) <span class="op">&gt;=</span> <span class="fn">today</span>(), <span class="str">'Bảo trì'</span>,
+   <span class="fn">if</span>(<span class="fn">count</span>(<span class="fn">filter</span>(<span class="fn">lookup</span>(<span class="fd">'Lịch đặt phòng'</span>, <span class="fd">'Bắt đầu'</span>),
+         <span class="fn">and</span>(<span class="fn">lookup</span>(<span class="fd">'Lịch đặt phòng'</span>, <span class="fd">'Bắt đầu'</span>) <span class="op">&lt;</span> <span class="fn">today</span>() <span class="op">+</span> <span class="fn">date_interval</span>(<span class="str">'1 day'</span>),
+             <span class="fn">lookup</span>(<span class="fd">'Lịch đặt phòng'</span>, <span class="fd">'Kết thúc'</span>) <span class="op">&gt;</span> <span class="fn">now</span>()))) <span class="op">&gt;</span> 0,
+      <span class="str">'Có lịch'</span>, <span class="str">'Trống'</span>))</div>
+<sc-if value="{{fxOk}}" hint-placeholder-val="{{true}}"><div class="fx-ok">✓ Công thức hợp lệ · Kết quả: Văn bản · Phụ thuộc: Bảo trì đến, Lịch đặt phòng › Bắt đầu, Kết thúc</div></sc-if>
+<sc-if value="{{fxErr}}" hint-placeholder-val="{{false}}"><div class="fx-err" role="alert"><span style="flex: 1;">✕ Dòng 1, cột 10: bảng này không có trường “Bảo tri đến”.</span><button class="btn sm" type="button" onClick="{{fixErr}}">Sửa thành “Bảo trì đến”</button></div></sc-if>
+<div class="fx-prev" aria-label="Xem trước kết quả">
+<sc-if value="{{fxOk}}" hint-placeholder-val="{{true}}"><div class="fx-pr h"><span>#</span><span>Tên phòng</span><span>Bảo trì đến</span><span>Tình trạng</span></div>
+<sc-for list="{{preview}}" as="p" hint-placeholder-count="5"><div class="fx-pr"><span class="muted">{{p.n}}</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{p.name}}</span><span class="muted">{{p.until}}</span><span><span class="{{p.cls}}">{{p.v}}</span></span></div></sc-for></sc-if>
+<sc-if value="{{fxErr}}" hint-placeholder-val="{{false}}"><p class="small muted" style="margin: 2px 0 0;">Sửa lỗi công thức để xem trước kết quả trên 5 dòng đầu.</p></sc-if>
+</div>
+<div class="fx-body">
+<div class="fx-items">
+<label class="search" style="margin: 2px 2px 4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="input sm" placeholder="Lọc theo chỗ con trỏ" aria-label="Lọc trường và hàm" style="width: 100%;"></label>
+<div class="fx-gh">Trường</div>
+<sc-for list="{{fxFields}}" as="x" hint-placeholder-count="5"><button type="button" class="{{x.cls}}" onClick="{{x.pick}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.d}}"></path></svg>{{x.label}}</button></sc-for>
+<div class="fx-gh">Hàm <span style="font-weight: 400;">· 118 hàm</span></div>
+<sc-for list="{{fxFuncs}}" as="x" hint-placeholder-count="8"><button type="button" class="{{x.cls}}" onClick="{{x.pick}}"><b class="fn" style="font-weight: 600;">ƒ</b>{{x.label}}</button></sc-for>
+<div class="fx-gh">Toán tử</div>
+<sc-for list="{{fxOps}}" as="x" hint-placeholder-count="6"><button type="button" class="{{x.cls}}" onClick="{{x.pick}}"><b class="op" style="min-width: 18px;">{{x.sym}}</b>{{x.label}}</button></sc-for>
+</div>
+<div class="fx-desc">
+<div class="fx-h1"><span class="chip chip-info" style="font-size: 11px;">{{doc.kind}}</span>{{doc.head}}</div>
+<p style="margin: 0;">{{doc.desc}}</p>
+<div class="fx-h2">Cú pháp</div>
+<pre class="fx-ex">{{doc.syntax}}</pre>
+<div class="fx-h2">Ví dụ</div>
+<sc-for list="{{doc.examples}}" as="e" hint-placeholder-count="1"><pre class="fx-ex">{{e}}</pre></sc-for>
+<span class="grow"></span>
+<div class="row-between" style="border-top: 1px solid #eceef2; padding-top: 8px;"><small class="muted">Tab: tự hoàn thành · Enter: xong</small><span style="display: flex; gap: 6px;"><button class="btn sm primary" type="button" onClick="{{closeAdv}}">Xong</button></span></div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":904}}'>
+const I = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  text: "M5 6h14M12 6v13M9 19h6",
+  para: "M4 6h16M4 10h16M4 14h16M4 18h10",
+  num: "M5 9h14M5 15h14M10 4 8 20M16 4l-2 16",
+  check: "M4 12l5 5L20 6",
+  one: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 12l2 2 4-4",
+  many: "M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",
+  money: "M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6",
+  percent: "M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  dtime: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3l2 1",
+  star: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
+  clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  url: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+  link: "M4 7h10M4 17h10M14 7a5 5 0 0 1 0 10M18 12h3",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  clip: "m20 11.5-8.2 8.2a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9",
+  eye: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  sigma: "M18 5H6l6 7-6 7h12",
+  count: "M4 20h16M7 16V9M12 16V5M17 16v-4",
+  fx: "M9 20c2 0 2-2 2.5-5L13 6c.5-2 1-3 3-3M7 10h8",
+  hash: "M4 9h16M4 15h16M10 3 8 21M16 3l-2 18",
+  key: "M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M14.5 9.5 21 16v3h-3v-2h-2v-2h-2l-1.6-1.6",
+  btn: "M4 8h16v8H4zM9 12h6"
+};
+const ACTIVE = 'tables';
+const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
+const NAV = [
+  { label: 'Không gian', items: [it('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] },
+  { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
+  { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', 'Tables.dc.html'), it('forms', 'Biểu mẫu', 'form', 'FormBuilder.dc.html'), it('auto', 'Tự động hóa', 'bolt', 'Automations.dc.html'), it('page', 'Trang của đơn vị', 'grid', 'PageBuilder.dc.html')] }
+];
+const COLS = [['Tên phòng', 'text', 'c1'], ['Tầng', 'one'], ['Sức chứa', 'num'], ['Thiết bị', 'many'], ['Phụ trách', 'user'], ['Lượt đặt', 'count']]
+  .map(([name, ic, cls]) => ({ name, d: I[ic], cls: cls || '' }));
+const ROWS = [
+  { n: 1, name: 'Phòng họp 1A', floor: 'Tầng 1', floorCls: 'kb-sel fl1', seats: 20, eq: ['Máy chiếu'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 14 },
+  { n: 2, name: 'Phòng khách tầng 1', floor: 'Tầng 1', floorCls: 'kb-sel fl1', seats: 6, eq: ['Màn hình'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 9 },
+  { n: 3, name: 'Phòng họp 2B', floor: 'Tầng 2', floorCls: 'kb-sel fl2', seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 21 },
+  { n: 4, name: 'Phòng họp 2C', floor: 'Tầng 2', floorCls: 'kb-sel fl2', seats: 10, eq: ['Máy chiếu'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 6 },
+  { n: 5, name: 'Phòng họp 3A', floor: 'Tầng 3', floorCls: 'kb-sel fl3', seats: 12, eq: ['Họp trực tuyến', 'Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 27 },
+  { n: 6, name: 'Phòng họp 3B', floor: 'Tầng 3', floorCls: 'kb-sel fl3', seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 11 },
+  { n: 7, name: 'Hội trường', floor: 'Tầng 4', floorCls: 'kb-sel', seats: 80, eq: ['Âm thanh', 'Máy chiếu'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 5 }
+];
+const PREVIEW = [
+  ['Phòng họp 1A', '—', 'Trống'], ['Phòng khách tầng 1', '—', 'Có lịch'], ['Phòng họp 2B', '—', 'Trống'],
+  ['Phòng họp 2C', '09/12/2026', 'Bảo trì'], ['Phòng họp 3A', '—', 'Có lịch']
+].map(([name, until, v], i) => ({ n: i + 1, name, until, v, cls: 'kb-sel ' + ({ 'Trống': 'fl2', 'Có lịch': 'fl3', 'Bảo trì': 'flr' })[v] }));
+const TIPS = {
+  basic: 'Nhập trên lưới, biểu mẫu hoặc qua API.',
+  calc: 'Hệ thống tự điền, không sửa tay được.'
+};
+const T = (id, name, ic, kind, tip) => ({ id, name, d: I[ic], kind: kind || 'basic', tip: TIPS[tip || 'basic'], calc: tip === 'calc' || ['formula', 'count', 'rollup', 'lookup'].includes(kind) });
+const TYPES = [
+  T('text', 'Văn bản một dòng', 'text'), T('long', 'Văn bản dài', 'para'), T('link', 'Liên kết tới bảng', 'link', 'link'), T('num', 'Số', 'num'),
+  T('money', 'Tiền tệ', 'money'), T('percent', 'Phần trăm', 'percent'),
+  T('rate', 'Đánh giá', 'star'), T('bool', 'Đúng / sai', 'check'), T('date', 'Ngày', 'cal'), T('datetime', 'Ngày giờ', 'dtime'), T('mod', 'Sửa lần cuối lúc', 'clock', 'basic', 'calc'),
+  T('modby', 'Sửa lần cuối bởi', 'user', 'basic', 'calc'), T('created', 'Tạo lúc', 'clock', 'basic', 'calc'), T('createdby', 'Tạo bởi', 'user', 'basic', 'calc'),
+  T('dur', 'Thời lượng', 'clock'), T('url', 'URL', 'url'), T('mail', 'Email', 'mail'), T('file', 'Tệp', 'clip'),
+  T('one', 'Chọn một', 'one', 'select'), T('many', 'Chọn nhiều', 'many', 'select'), T('phone', 'Số điện thoại', 'phone'),
+  T('formula', 'Công thức', 'fx', 'formula'), T('count', 'Đếm', 'count', 'count'), T('rollup', 'Tổng hợp', 'sigma', 'rollup'), T('lookup', 'Tra cứu', 'eye', 'lookup'),
+  T('user', 'Người', 'user'), T('uuid', 'UUID', 'key', 'basic', 'calc'), T('auto', 'Số tự tăng', 'hash', 'basic', 'calc'), T('button', 'Nút', 'btn')
+];
+const NAMES = { formula: 'Tình trạng', link: 'Lịch đặt phòng', lookup: 'Người đặt', count: 'Lượt đặt tháng này', rollup: 'Số người dự trung bình', one: 'Khu vực', many: 'Thiết bị phụ' };
+const OPTIONS = [['Trống', 'kb-dot fl2'], ['Có lịch', 'kb-dot fl3'], ['Bảo trì', 'kb-dot flr'], ['Ngừng dùng', 'kb-dot kb-sel']].map(([t, cls]) => ({ t, cls }));
+const F = (label, ic, typeName) => ({ id: 'f:' + label, label, d: I[ic], kind: 'Trường', head: label,
+  desc: 'Trường kiểu ' + typeName + ' trong bảng này. Bấm để chèn vào công thức ở chỗ con trỏ.', syntax: "field('" + label + "')", examples: ["field('" + label + "')"] });
+const FIELDS = [F('Tên phòng', 'text', 'Văn bản'), F('Tầng', 'one', 'Chọn một'), F('Sức chứa', 'num', 'Số'), F('Thiết bị', 'many', 'Chọn nhiều'), F('Phụ trách', 'user', 'Người'), F('Bảo trì đến', 'cal', 'Ngày'), F('Lịch đặt phòng', 'link', 'Liên kết tới bảng'), F('Lượt đặt', 'count', 'Đếm')];
+const FN = (label, desc, syntax, examples) => ({ id: 'fn:' + label, label, kind: 'Hàm', head: label.replace(/_/g, ' '), desc, syntax, examples });
+const FUNCS = [
+  FN('if', 'Nếu đầu vào thứ nhất đúng thì trả về đầu vào thứ hai, ngược lại trả về đầu vào thứ ba.', 'if(bool, any, any)', ["if(field('Sức chứa') >= 10, 'Phòng lớn', 'Phòng nhỏ')"]),
+  FN('and', 'Trả về đúng khi cả hai đầu vào đều đúng.', 'and(boolean, boolean)', ["and(field('Sức chứa') > 8, field('Tầng') = 'Tầng 3')"]),
+  FN('count', 'Đếm số phần tử của một mảng, như các dòng liên kết.', 'count(array)', ["count(field('Lịch đặt phòng'))"]),
+  FN('filter', 'Giữ lại các phần tử của mảng thỏa điều kiện.', 'filter(an expression involving lookup/field(a link/lookup field), boolean)', ["sum(filter(lookup('Lịch đặt phòng', 'Số người dự'), lookup('Lịch đặt phòng', 'Số người dự') > 10))"]),
+  FN('lookup', 'Lấy giá trị một trường ở bảng đã liên kết, qua trường liên kết.', "lookup('trường liên kết', 'trường ở bảng kia')", ["lookup('Lịch đặt phòng', 'Bắt đầu')"]),
+  FN('today', 'Ngày hôm nay theo múi giờ của bảng (Giờ Việt Nam).', 'today()', ["today() > todate('2026-12-01', 'YYYY-MM-DD')"]),
+  FN('now', 'Thời điểm hiện tại, tính lại mỗi khi xem.', 'now()', ["now() > field('Bảo trì đến')"]),
+  FN('date_diff', "Khoảng cách giữa hai mốc theo đơn vị: 'yy' năm, 'mm' tháng, 'dd' ngày, 'hh' giờ, 'mi' phút.", 'date_diff(text, date, date)', ["date_diff('dd', today(), field('Bảo trì đến'))  → 5"]),
+  FN('date_interval', 'Tạo một khoảng thời gian từ văn bản.', 'date_interval(text)', ["date_interval('2 days')", "today() - date_interval('1 week')"]),
+  FN('concat', 'Nối các giá trị thành một văn bản.', 'concat(any, any, ...)', ["concat(field('Tên phòng'), ' · ', field('Tầng'))"]),
+  FN('totext', 'Đổi giá trị bất kỳ thành văn bản.', 'totext(any)', ["totext(field('Sức chứa'))"])
+];
+const OP = (sym, label, syntax, ex) => ({ id: 'op:' + sym, sym, label, kind: 'Toán tử', head: sym + '  ' + label, desc: 'Toán tử ' + label + '. Viết giữa hai giá trị cùng kiểu.', syntax, examples: [ex] });
+const OPS = [
+  OP('+', 'cộng', 'number + number', "field('Sức chứa') + 2"), OP('-', 'trừ', 'date - date_interval', "today() - date_interval('2 days')"),
+  OP('=', 'bằng', 'any = any', "field('Tầng') = 'Tầng 3'"), OP('!=', 'khác', 'any != any', "field('Tầng') != 'Tầng 4'"),
+  OP('>=', 'lớn hơn hoặc bằng', 'number >= number', "field('Sức chứa') >= 10"), OP('&&', 'và', 'boolean && boolean', "field('Sức chứa') > 8 && field('Tầng') = 'Tầng 3'")
+];
+const ALL = FIELDS.concat(FUNCS, OPS);
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const type = s.type || 'formula';
+    const ptab = s.ptab || 'basic';
+    const dd = !!s.dd;
+    const adv = s.adv === undefined ? true : s.adv;
+    const sel = s.fn || 'fn:if';
+    const err = !!s.err;
+    const req = !!s.req;
+    const cur = TYPES.find((t) => t.id === type);
+    const kind = cur.kind;
+    const doc = ALL.find((x) => x.id === sel);
+    const item = (x) => ({ ...x, cls: 'fx-it' + (x.id === sel ? ' on' : ''), pick: () => this.setState({ fn: x.id }) });
+    return {
+      nav: NAV,
+      cols: COLS,
+      rows: ROWS,
+      ptabs: [['basic', 'Cơ bản'], ['adv', 'Nâng cao']].map(([id, label]) => ({ label, cls: id === ptab ? 'on' : '', pick: () => this.setState({ ptab: id, dd: false }) })),
+      isBasicTab: ptab === 'basic', isAdvTab: ptab === 'adv',
+      fieldName: NAMES[type] || 'Trường mới',
+      cur,
+      ddOpen: dd && ptab === 'basic',
+      ddCls: 'kb-dd' + (dd ? ' open' : ''),
+      toggleDd: () => this.setState({ dd: !dd }),
+      types: TYPES.map((t) => ({ ...t, on: t.id === type, cls: 'kb-li' + (t.id === type ? ' on' : ''), pick: () => this.setState({ type: t.id, dd: false }) })),
+      isFormula: kind === 'formula', isLink: kind === 'link', isLookup: kind === 'lookup', isRollup: kind === 'rollup', isSelect: kind === 'select', isCount: kind === 'count', isBasic: kind === 'basic',
+      options: OPTIONS,
+      showAdv: adv && kind === 'formula' && ptab === 'basic' && !dd,
+      openAdv: () => this.setState({ adv: true }),
+      closeAdv: () => this.setState({ adv: false }),
+      fxFields: FIELDS.map(item),
+      fxFuncs: FUNCS.map(item),
+      fxOps: OPS.map(item),
+      doc,
+      fxErr: err, fxOk: !err,
+      typeErr: () => this.setState({ err: true }),
+      fixErr: () => this.setState({ err: false }),
+      fxShort: err ? "if(field('Bảo tri đến') >= today(), 'Bảo trì', if(…" : "if(field('Bảo trì đến') >= today(), 'Bảo trì', if(count(…",
+      fxInStyle: 'cursor: pointer; font-size: 12px; text-align: left; border-color: ' + (err ? '#c0362c' : '#1746a2') + ';',
+      fxChip: err ? 'Lỗi ở dòng 1, cột 10' : 'Cú pháp đúng',
+      fxChipCls: err ? 'chip chip-err' : 'chip chip-ok',
+      preview: PREVIEW,
+      isCalc: cur.calc,
+      reqOn: req && !cur.calc,
+      toggleReq: () => this.setState({ req: !req }),
+      reqHint: cur.calc ? 'Trường tính toán do hệ thống điền.' : 'Không lưu được dòng khi trường này trống, dù nhập ở lưới, biểu mẫu, tệp, API hay luồng.',
+      reqTip: cur.calc ? 'Không áp dụng cho trường tính toán' : '',
+      aiHint: kind === 'formula' ? 'Trả lời câu như “phòng nào đang trống”' : 'Tắt với trường nhạy cảm để trợ lý bỏ qua trường này.',
+      createOff: err && kind === 'formula',
+      createTip: err && kind === 'formula' ? 'Sửa lỗi công thức trước khi tạo trường' : '',
+      noop: () => {}
+    };
+  }
+}
+</script>
+</body>
+</html>

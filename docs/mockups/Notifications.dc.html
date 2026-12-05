@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thông báo và tìm kiếm · MiraiKobo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nt-panel{border:1px solid #e3e6eb;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .10);display:flex;flex-direction:column;overflow:hidden}
+.nt-head{display:flex;align-items:center;gap:8px;padding:14px 16px 8px}
+.nt-head h3{margin:0;font-size:16px}
+.nt-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#1746a2;color:#fff;font-size:11.5px;font-weight:700}
+.nt-fresh{margin:0 16px 8px;padding:7px 10px;border-radius:10px;background:#f2f5fc;color:#1746a2;font-size:12.5px;display:flex;align-items:center;gap:8px}
+.nt-group{padding:8px 16px 4px;font-size:10.5px;letter-spacing:.08em;font-weight:700;color:#9aa1ad;text-transform:uppercase}
+.nt-item{display:grid;grid-template-columns:36px minmax(0,1fr) 10px;gap:10px;align-items:start;width:100%;padding:10px 16px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.nt-item:hover{background:#f7f8fa}
+.nt-item.unread{background:#f6f8fd}
+.nt-item.unread:hover{background:#eef2fb}
+.nt-ic{width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:none}
+.nt-ic.person{background:#e8edf8;color:#1746a2}
+.nt-ic.sys{background:#eef0f3;color:#4b5563}
+.nt-ic.bad{background:#fde7e7;color:#a12a2a}
+.nt-ic.wait{background:#fdf1dc;color:#8a5300}
+.nt-text{font-size:13px;line-height:1.5;color:#2b2f36}
+.nt-text b{font-weight:600;color:#141820}
+.nt-quote{margin-top:4px;padding:6px 10px;border-left:3px solid #c9d3ea;background:#fff;border-radius:0 8px 8px 0;font-size:12.5px;color:#4b5563}
+.nt-time{display:block;margin-top:3px;font-size:11.5px;color:#9aa1ad}
+.nt-dot{width:8px;height:8px;border-radius:999px;background:#1746a2;margin-top:6px}
+.nt-foot{display:flex;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid #eceef2}
+.nt-mx{display:grid;grid-template-columns:minmax(0,1fr) 74px 54px 54px;gap:6px 8px;align-items:center;font-size:13px}
+.nt-mx .nt-mh{font-size:11.5px;color:#6b7280;font-weight:600;text-align:center}
+.nt-mx .nt-c{display:flex;justify-content:center}
+.sx-stage{border-radius:16px;background:rgb(15 23 42 / .22);padding:26px;display:flex;justify-content:center}
+.sx-modal{width:100%;max-width:640px;border-radius:16px;background:#fff;box-shadow:0 24px 48px rgb(16 24 40 / .22);overflow:hidden;display:flex;flex-direction:column}
+.sx-input{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid #eceef2;font-size:15px}
+.sx-input .sx-q{flex:1;color:#141820}
+.sx-input .sx-ph{flex:1;color:#9aa1ad}
+.sx-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 5px;border:1px solid #d5dbe6;border-bottom-width:2px;border-radius:6px;background:#fff;font-size:11px;color:#4b5563;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sx-body{padding:8px 0;max-height:520px;overflow:auto}
+.sx-grp{padding:8px 16px 4px;font-size:10.5px;letter-spacing:.08em;font-weight:700;color:#9aa1ad;text-transform:uppercase}
+.sx-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:8px 16px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.sx-row:hover{background:#f7f8fa}
+.sx-row.on{background:#f2f5fc}
+.sx-ric{width:30px;height:30px;border-radius:8px;background:#eef0f3;color:#4b5563;display:inline-flex;align-items:center;justify-content:center}
+.sx-row.on .sx-ric{background:#1746a2;color:#fff}
+.sx-t{font-size:13.5px;color:#141820}
+.sx-s{display:block;font-size:12px;color:#6b7280}
+.sx-hit{background:#fdf1dc;color:#141820;border-radius:3px;padding:0 1px}
+.sx-foot{display:flex;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid #eceef2;font-size:12px;color:#6b7280;background:#fafbfc}
+.sx-empty{padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.dg-mail{border:1px solid #e3e6eb;border-radius:12px;overflow:hidden;background:#fff}
+.dg-mail-h{padding:10px 14px;background:#fafbfc;border-bottom:1px solid #eceef2;font-size:12.5px;color:#4b5563;line-height:1.6}
+.dg-mail-b{padding:12px 14px;font-size:13px;line-height:1.6}
+.dg-mail-b ul{margin:6px 0 0;padding-left:18px}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="3">
+<div class="nav-group" role="group">
+<div class="nav-label">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">PH</span><div><b>Phạm Thu Hà</b><small>Chuyên viên · Phòng Tổng hợp</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<header class="page-head" style="margin-bottom: 0;">
+<div><h1>Thông báo và tìm kiếm</h1></div>
+</header>
+
+<div style="display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: 18px; align-items: start;">
+<section class="nt-panel" aria-label="Thông báo">
+<div class="nt-head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg><h3>{{panelTitle}}</h3><sc-if value="{{hasUnread}}" hint-placeholder-val="{{true}}"><span class="nt-badge">{{unreadCount}}</span></sc-if><span class="grow"></span>
+<button class="icon-btn" type="button" aria-label="{{gearLabel}}" onClick="{{toggleSettings}}" aria-pressed="{{settingsOpen}}" style="width: 32px; height: 32px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{gearIcon}}"></path></svg></button></div>
+
+<sc-if value="{{listMode}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 8px; align-items: center; padding: 0 16px 8px;">
+<div class="segmented two" role="radiogroup" aria-label="Lọc thông báo" style="max-width: 220px;"><sc-for list="{{ntabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<span class="grow"></span>
+<button class="link" type="button" onClick="{{markAll}}" style="font-size: 13px; min-height: 0;">Đánh dấu đã đọc hết</button>
+</div>
+<div class="nt-fresh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg><span>Có thông báo mới</span><span class="grow"></span><button class="link" type="button" style="font-size: 12.5px; min-height: 0;">Làm mới</button></div>
+<sc-for list="{{groups}}" as="gr" hint-placeholder-count="2">
+<div class="nt-group">{{gr.label}}</div>
+<sc-for list="{{gr.items}}" as="n" hint-placeholder-count="3">
+<button type="button" class="{{n.cls}}" onClick="{{n.pick}}">
+<span class="{{n.icCls}}">{{n.ic}}</span>
+<span class="nt-text"><span>{{n.pre}}</span><b>{{n.strong}}</b><span>{{n.post}}</span>
+<sc-if value="{{n.hasQuote}}" hint-placeholder-val="{{false}}"><span class="nt-quote" style="display: block;">{{n.quote}}</span></sc-if>
+<span class="nt-time">{{n.time}} · {{n.where}}</span></span>
+<sc-if value="{{n.unread}}" hint-placeholder-val="{{true}}"><span class="nt-dot" aria-label="Chưa đọc"></span></sc-if>
+</button>
+</sc-for>
+</sc-for>
+<sc-if value="{{noItems}}" hint-placeholder-val="{{false}}"><div class="empty" style="padding: 24px 16px;"><div><b>Không còn thông báo chưa đọc</b><small>Chúng tôi sẽ báo khi có người nhắc tên bạn, hồ sơ chờ duyệt hoặc luồng tự động gặp lỗi.</small></div></div></sc-if>
+<div class="nt-foot"><button class="link" type="button" style="font-size: 13px; min-height: 0; color: #6b7280;">Xóa hết</button><span class="grow"></span><button class="link" type="button" onClick="{{toggleSettings}}" style="font-size: 13px; min-height: 0;">Cài đặt thông báo</button></div>
+</sc-if>
+
+<sc-if value="{{settingsOpen}}" hint-placeholder-val="{{false}}">
+<div style="padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 14px;">
+<p class="small muted" style="margin: 0;">Chọn kênh cho từng loại thông báo. Thông báo trong ứng dụng về hồ sơ không tắt được.</p>
+<div class="nt-mx">
+<span></span><span class="nt-mh">Trong ứng dụng</span><span class="nt-mh">Email</span><span class="nt-mh">Teams</span>
+<sc-for list="{{matrix}}" as="m" hint-placeholder-count="6">
+<span>{{m.label}}</span>
+<span class="nt-c"><sc-if value="{{m.lock}}" hint-placeholder-val="{{false}}"><small class="muted">Luôn bật</small></sc-if><sc-if value="{{m.free}}" hint-placeholder-val="{{true}}"><input type="checkbox" checked="{{m.app}}" aria-label="{{m.aApp}}"></sc-if></span>
+<span class="nt-c"><input type="checkbox" checked="{{m.mail}}" aria-label="{{m.aMail}}"></span>
+<span class="nt-c"><input type="checkbox" checked="{{m.teams}}" aria-label="{{m.aTeams}}"></span>
+</sc-for>
+</div>
+<div class="af" style="margin: 0;"><span class="af-label">Gửi email</span>
+<div class="segmented" role="radiogroup" aria-label="Nhịp gửi email" style="grid-template-columns: repeat(4, 1fr);"><sc-for list="{{freqs}}" as="f" hint-placeholder-count="4"><button type="button" class="{{f.cls}}" role="radio" aria-checked="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+<small class="muted">{{freqNote}}</small></div>
+<div class="actions-bar" style="margin: 0;"><button class="btn" type="button" onClick="{{toggleSettings}}">Quay lại</button><span class="grow"></span><button class="btn primary" type="button">Lưu cài đặt</button></div>
+</div>
+</sc-if>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<section aria-label="Tìm kiếm">
+<div class="row-between" style="margin-bottom: 8px;"><h3 style="margin: 0;">Tìm kiếm <span class="sx-kbd">Ctrl</span> <span class="sx-kbd">K</span></h3>
+<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;"><small class="muted">Tìm gần đây:</small><sc-for list="{{queries}}" as="q" hint-placeholder-count="5"><button type="button" class="{{q.cls}}" onClick="{{q.pick}}">{{q.label}}</button></sc-for></div></div>
+<div class="sx-stage">
+<div class="sx-modal" role="dialog" aria-label="Tìm kiếm">
+<div class="sx-input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+<sc-if value="{{hasQuery}}" hint-placeholder-val="{{true}}"><span class="sx-q">{{query}}</span><button class="icon-btn" type="button" aria-label="Xóa nội dung tìm" onClick="{{clearQuery}}" style="width: 28px; height: 28px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if>
+<sc-if value="{{noQuery}}" hint-placeholder-val="{{false}}"><span class="sx-ph">Tìm mọi thứ…</span></sc-if>
+<span class="sx-kbd">Esc</span></div>
+<div class="sx-body">
+<sc-if value="{{showWelcome}}" hint-placeholder-val="{{false}}">
+<div class="sx-grp">Xem gần đây</div>
+<sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
+<button type="button" class="{{r.cls}}" onClick="{{r.pick}}"><span class="sx-ric"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span><span><span class="sx-t">{{r.t}}</span><span class="sx-s">{{r.s}}</span></span><small class="muted">{{r.when}}</small></button>
+</sc-for>
+</sc-if>
+<sc-if value="{{showResults}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{results}}" as="g" hint-placeholder-count="3">
+<div class="sx-grp">{{g.label}} · {{g.count}}</div>
+<sc-for list="{{g.items}}" as="r" hint-placeholder-count="3">
+<button type="button" class="{{r.cls}}" onClick="{{r.pick}}"><span class="sx-ric"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span><span><span class="sx-t">{{r.a}}<mark class="sx-hit">{{r.hit}}</mark>{{r.b}}</span><span class="sx-s">{{r.s}}</span></span><small class="muted">{{r.kind}}</small></button>
+</sc-for>
+</sc-for>
+</sc-if>
+<sc-if value="{{showEmpty}}" hint-placeholder-val="{{false}}">
+<div class="sx-empty"><b style="color: #141820;">Không tìm thấy kết quả cho “{{query}}”</b><small class="muted">Kết quả chỉ gồm những gì bạn có quyền xem.</small></div>
+</sc-if>
+</div>
+<div class="sx-foot"><span><span class="sx-kbd">↑</span> <span class="sx-kbd">↓</span> Di chuyển</span><span><span class="sx-kbd">↵</span> Mở</span><span><span class="sx-kbd">Esc</span> Đóng</span><span class="grow"></span><span>{{footNote}}</span></div>
+</div>
+</div>
+</section>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 10px;" aria-label="Bản tin email">
+<div class="row-between"><h3 style="margin: 0;">Bản tin qua email</h3><span class="chip chip-info">{{digest.badge}}</span></div>
+<sc-if value="{{digest.show}}" hint-placeholder-val="{{true}}">
+<div class="dg-mail">
+<div class="dg-mail-h"><b>Từ:</b> MiraiKobo (thư tự động)<br><b>Tiêu đề:</b> {{digest.subject}}</div>
+<div class="dg-mail-b">Chào chị Thu Hà, {{digest.lead}}
+<ul><sc-for list="{{digest.lines}}" as="l" hint-placeholder-count="4"><li>{{l}}</li></sc-for></ul>
+<p style="margin: 8px 0 0;"><a href="#">Mở trung tâm thông báo</a> · <a href="#">Đổi nhịp gửi</a></p></div>
+</div>
+</sc-if>
+<sc-if value="{{digest.hide}}" hint-placeholder-val="{{false}}"><p class="small muted" style="margin: 0;">{{digest.lead}}</p></sc-if>
+</section>
+</div>
+</div>
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1070}}'>
+const I = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  row: "M4 9h16M4 15h16M4 5h16v14H4z",
+  field: "M4 6h16M4 12h10M4 18h6",
+  view: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  back: "M15 18l-6-6 6-6"
+};
+const ACTIVE = '';
+const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
+const NAV = [
+  { label: 'Không gian', items: [it('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] },
+  { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
+  { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', 'Tables.dc.html'), it('forms', 'Biểu mẫu', 'form', 'FormBuilder.dc.html'), it('auto', 'Tự động hóa', 'bolt', 'Automations.dc.html'), it('page', 'Trang của đơn vị', 'grid', 'PageBuilder.dc.html')] }
+];
+const NOTES = [
+  { id: 'n1', day: 'Hôm nay', ic: 'LT', icCls: 'person', pre: 'Lê Minh Tâm nhắc tên bạn trong bình luận dòng ', strong: 'YC-0393', post: ' của bảng Yêu cầu sửa chữa', quote: '@Phạm Thu Hà xem giúp vật tư cửa kho đã về chưa nhé.', time: '10:42', where: 'Phòng Tổng hợp', unread: true },
+  { id: 'n2', day: 'Hôm qua', ic: '!', icCls: 'bad', pre: 'Luồng ', strong: 'Nhắc phiếu quá hạn', post: ' lỗi ở bước Gửi email: máy chủ thư không phản hồi sau 3 lần thử', quote: '', time: '08:16', where: 'Tự động hóa', unread: true },
+  { id: 'n3', day: 'Hôm nay', ic: 'NA', icCls: 'wait', pre: 'Hồ sơ ', strong: 'Đề nghị cấp văn phòng phẩm', post: ' của bạn đã gửi, đang chờ Nguyễn Văn An duyệt cấp 1', quote: '', time: '08:30', where: 'Hồ sơ của tôi', unread: true },
+  { id: 'n4', day: 'Hôm nay', ic: 'VN', icCls: 'person', pre: 'Biểu mẫu ', strong: 'Đăng ký tham gia đào tạo', post: ' có người gửi trong bảng Đăng ký đào tạo:', quote: 'Họ tên: Vũ Hoàng Nam · Khóa học: Kỹ năng viết văn bản · và 2 trường khác', time: '09:15', where: 'Phòng Tổng hợp', unread: true },
+  { id: 'n5', day: 'Hôm qua', ic: '!', icCls: 'bad', pre: 'Webhook ', strong: 'Báo sang kho vật tư', post: ' đã tự tắt vì 5 sự kiện liên tiếp đều gửi lỗi', quote: '', time: '17:40', where: 'Bảng Yêu cầu sửa chữa', unread: false },
+  { id: 'n6', day: 'Hôm qua', ic: 'ĐL', icCls: 'person', pre: 'Đỗ Văn Long giao bạn vào trường Phụ trách của dòng ', strong: 'YC-0409', post: ' trong bảng Yêu cầu sửa chữa', quote: '', time: '14:05', where: 'Phòng Tổng hợp', unread: false },
+  { id: 'n7', day: 'Hôm qua', ic: '↑', icCls: 'sys', pre: 'Gói ', strong: 'Lịch công tác', post: ' có bản cập nhật 1.3. Người quản lý gói của đơn vị có thể cập nhật.', quote: '', time: '09:00', where: 'Kho tính năng', unread: false }
+];
+const ORDER = ['n1', 'n4', 'n3', 'n5', 'n6', 'n7', 'n2'];
+const MATRIX = [
+  { label: 'Nhắc tên trong bình luận', app: true, mail: true, teams: true },
+  { label: 'Được giao vào dòng', app: true, mail: true, teams: false },
+  { label: 'Biểu mẫu có người gửi', app: true, mail: false, teams: false },
+  { label: 'Hồ sơ: chờ duyệt, kết quả duyệt', app: true, mail: true, teams: true, lock: true },
+  { label: 'Luồng tự động lỗi', app: true, mail: true, teams: false },
+  { label: 'Webhook bị tắt', app: true, mail: true, teams: false },
+  { label: 'Gói có bản cập nhật', app: true, mail: false, teams: false }
+];
+const FREQ = [['instant', 'Ngay'], ['daily', 'Hằng ngày'], ['weekly', 'Hằng tuần'], ['never', 'Không gửi']];
+const FREQ_NOTE = { instant: 'Mỗi thông báo gửi một email ngay khi có.', daily: 'Gom các thông báo chưa đọc, gửi một email lúc 17:00 các ngày làm việc.', weekly: 'Gom các thông báo chưa đọc, gửi một email lúc 17:00 thứ Sáu.', never: 'Không gửi email. Thông báo chỉ hiện trong ứng dụng và Teams nếu đã chọn.' };
+const R = (d, a, hit, b, s, kind) => ({ d, a, hit, b, s, kind });
+const RESULTS = {
+  room: { q: 'phòng họp', groups: [
+    { label: 'Mục menu', items: [R(I.room, 'Đặt ', 'phòng họp', '', 'Ứng dụng · gói Đặt phòng họp', 'Menu')] },
+    { label: 'Bảng', items: [R(I.table, 'Danh mục ', 'phòng họp', '', 'Nhóm bảng Hành chính · 7 dòng', 'Bảng'), R(I.table, 'Lịch đặt ', 'phòng', '', 'Nhóm bảng Hành chính · 128 dòng', 'Bảng')] },
+    { label: 'Trang', items: [R(I.grid, 'Chi tiết ', 'phòng họp', '', '/phong-hop/:ma · gói Đặt phòng họp', 'Trang')] },
+    { label: 'Biểu mẫu', items: [R(I.form, 'Đặt ', 'phòng họp', ' nhanh', 'Đích: dòng trong Lịch đặt phòng', 'Biểu mẫu')] },
+    { label: 'Dòng', items: [R(I.row, '', 'Phòng họp', ' 3A', 'Danh mục phòng họp · Tầng 3 · 12 chỗ', 'Dòng'), R(I.row, '', 'Phòng họp', ' 2B', 'Danh mục phòng họp · Tầng 2 · 8 chỗ', 'Dòng')] }
+  ] },
+  yc: { q: 'YC-0393', groups: [
+    { label: 'Dòng', items: [R(I.row, '', 'YC-0393', ' · Sửa cửa kho tầng 1', 'Yêu cầu sửa chữa · Chờ vật tư · Khẩn', 'Dòng')] },
+    { label: 'Bình luận', items: [R(I.row, 'Lê Minh Tâm: “@Phạm Thu Hà xem giúp vật tư… ', 'YC-0393', '”', 'Bình luận dòng · hôm nay 10:42', 'Bình luận')] },
+    { label: 'Lần chạy luồng', items: [R(I.bolt, 'Nhắc phiếu quá hạn · mục ', 'YC-0393', '', 'Lần chạy 04/12 08:00 · nhánh Khẩn', 'Luồng')] }
+  ] },
+  late: { q: 'quá hạn', groups: [
+    { label: 'Trường', items: [R(I.field, 'Số ngày ', 'quá hạn', '', 'Công thức · bảng Yêu cầu sửa chữa', 'Trường'), R(I.field, 'Tình trạng', '', '', 'Công thức: trả về “Quá hạn” hoặc “Đúng hạn”', 'Trường')] },
+    { label: 'Dịch vụ', items: [R(I.view, 'Phiếu ', 'quá hạn', '', 'Dịch vụ dùng chung · Tìm dòng trên Yêu cầu sửa chữa', 'Dịch vụ')] },
+    { label: 'Luồng tự động', items: [R(I.bolt, 'Nhắc phiếu ', 'quá hạn', '', 'Theo lịch 08:00 · đang chạy', 'Luồng')] },
+    { label: 'Tiện ích', items: [R(I.home, 'Phiếu ', 'quá hạn', '', 'Trang của tôi · tiện ích số liệu', 'Tiện ích')] }
+  ] },
+  salary: { q: 'lương', groups: [] },
+  none: { q: '', groups: [] }
+};
+const RECENT = [
+  { d: I.table, t: 'Lưới · Tất cả phiếu', s: 'Bảng Yêu cầu sửa chữa', when: '10 phút trước' },
+  { d: I.bolt, t: 'Nhắc phiếu quá hạn', s: 'Luồng tự động', when: '1 giờ trước' },
+  { d: I.grid, t: 'Chi tiết phòng họp', s: 'Trang · gói Đặt phòng họp', when: 'Hôm qua' },
+  { d: I.form, t: 'Đề nghị cấp văn phòng phẩm', s: 'Biểu mẫu · tạo hồ sơ', when: 'Hôm qua' }
+];
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const tab = s.tab || 'all';
+    const read = s.read || {};
+    const settings = !!s.settings;
+    const freq = s.freq || 'daily';
+    const qk = s.q === undefined ? 'late' : s.q;
+    const pickRow = s.row === undefined ? 0 : s.row;
+    const set = (patch) => this.setState(patch);
+    const isUnread = (n) => n.unread && !read[n.id];
+    const list = ORDER.map((id) => NOTES.find((n) => n.id === id)).filter((n) => tab === 'all' || isUnread(n));
+    const days = [];
+    list.forEach((n) => { let g = days.find((d) => d.label === n.day); if (!g) { g = { label: n.day, items: [] }; days.push(g); } g.items.push(n); });
+    const unreadCount = NOTES.filter(isUnread).length;
+    const res = RESULTS[qk];
+    let k = 0;
+    const results = res.groups.map((g) => ({ label: g.label, count: g.items.length, items: g.items.map((r) => { const i = k++; return { ...r, cls: 'sx-row' + (i === pickRow ? ' on' : ''), pick: () => set({ row: i }) }; }) }));
+    const unreadNotes = NOTES.filter(isUnread);
+    const digestLines = unreadNotes.map((n) => n.pre + n.strong + n.post);
+    const digest = {
+      instant: { badge: 'Gửi ngay', show: true, subject: '[MiraiKobo] Lê Minh Tâm nhắc tên bạn ở YC-0393', lead: 'có một thông báo mới:', lines: digestLines.slice(0, 1) },
+      daily: { badge: 'Hằng ngày · 17:00', show: true, subject: '[MiraiKobo] ' + unreadNotes.length + ' thông báo chưa đọc', lead: 'đây là các thông báo bạn chưa đọc tính đến 17:00 hôm nay, 04/12:', lines: digestLines },
+      weekly: { badge: 'Thứ Sáu · 17:00', show: true, subject: '[MiraiKobo] Tóm tắt tuần 30/11–04/12: ' + (unreadNotes.length + 9) + ' thông báo', lead: 'tuần này có những việc sau chưa xem:', lines: digestLines.concat(['và 9 thông báo khác trong tuần']) },
+      never: { badge: 'Không gửi', show: false, subject: '', lead: 'Bạn đã tắt email. Thông báo vẫn hiện trong ứng dụng; thông báo về hồ sơ luôn hiện trong ứng dụng.', lines: [] }
+    }[freq];
+    return {
+      nav: NAV,
+      panelTitle: settings ? 'Cài đặt thông báo' : 'Thông báo',
+      gearLabel: settings ? 'Quay lại thông báo' : 'Cài đặt thông báo',
+      gearIcon: settings ? I.back : I.gear,
+      settingsOpen: settings, listMode: !settings,
+      toggleSettings: () => set({ settings: !settings }),
+      hasUnread: unreadCount > 0, unreadCount,
+      ntabs: [['all', 'Tất cả'], ['unread', 'Chưa đọc']].map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => set({ tab: id }) })),
+      markAll: () => { const r = {}; NOTES.forEach((n) => { r[n.id] = true; }); set({ read: r }); },
+      groups: days.map((g) => ({ label: g.label, items: g.items.map((n) => ({ ...n, unread: isUnread(n), hasQuote: !!n.quote, icCls: 'nt-ic ' + n.icCls, cls: 'nt-item' + (isUnread(n) ? ' unread' : ''), pick: () => set({ read: { ...read, [n.id]: true } }) })) })),
+      noItems: list.length === 0,
+      matrix: MATRIX.map((m) => ({ ...m, lock: !!m.lock, free: !m.lock, aApp: 'Trong ứng dụng: ' + m.label, aMail: 'Email: ' + m.label, aTeams: 'Teams: ' + m.label })),
+      freqs: FREQ.map(([id, label]) => ({ label, on: id === freq, cls: id === freq ? 'on' : '', pick: () => set({ freq: id }) })),
+      freqNote: FREQ_NOTE[freq],
+      queries: [['room', 'phòng họp'], ['yc', 'YC-0393'], ['late', 'quá hạn'], ['salary', 'lương']].map(([id, label]) => ({ label, cls: 'btn sm' + (id === qk ? ' primary' : ''), pick: () => set({ q: id, row: 0 }) })),
+      query: res.q, hasQuery: !!res.q, noQuery: !res.q,
+      clearQuery: () => set({ q: 'none', row: 0 }),
+      showWelcome: qk === 'none', showResults: res.groups.length > 0, showEmpty: !!res.q && res.groups.length === 0,
+      recent: RECENT.map((r, i) => ({ ...r, cls: 'sx-row' + (i === pickRow ? ' on' : ''), pick: () => set({ row: i }) })),
+      results,
+      footNote: qk === 'none' ? 'Gõ để tìm mục menu, trang, bảng, dòng, hồ sơ, người' : (res.groups.length ? k + ' kết quả bạn được xem' : 'Đã lọc theo quyền của bạn'),
+      digest: { ...digest, hide: !digest.show }
+    };
+  }
+}
+</script>
+</body>
+</html>

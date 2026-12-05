@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giao việc trên MiraiKobo: kho tài liệu, rà soát hồ sơ, chia sẻ có hạn</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.gv-st{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.gv-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:500;white-space:nowrap}
+.gv-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.page{max-width:none}
+.gd-old{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#4b5563;background:#eef0f3;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.gd-side{display:flex;flex-direction:column;gap:10px;border:1px solid #eceef2;border-radius:14px;background:#fff;padding:12px}
+.gd-h{font-size:13.5px;color:#141820;font-weight:600}
+.gd-tree{display:flex;flex-direction:column;gap:1px}
+.gd-ti{display:flex;align-items:center;gap:6px;width:100%;min-height:30px;padding:0 8px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:12.5px;color:#2b2f36;text-align:left;cursor:pointer}
+.gd-ti:hover{background:#f5f6f8}
+.gd-ti.on{background:#f2f5fc;color:#1746a2;font-weight:600}
+.gd-ti svg{flex:none;color:#8a5300}
+.gd-ti.root svg{color:#1746a2}
+.gd-ti small{margin-left:auto;color:#9aa1ad;font-size:11px;font-weight:500;flex:none}
+.gd-ti.miss small{color:#a12a2a}
+.gd-tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.gd-car{width:12px;color:#9aa1ad;flex:none;font-size:11px}
+.gd-main{display:flex;flex-direction:column;gap:10px;min-width:0;position:relative}
+.gd-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gd-crumb{display:flex;align-items:center;gap:2px;flex-wrap:wrap;font-size:13px;min-width:0}
+.gd-cb{border:0;background:transparent;font:inherit;font-size:13px;color:#4b5563;padding:3px 6px;border-radius:6px;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-cb:hover{background:#f5f6f8}
+.gd-cb.cur{color:#141820;font-weight:600}
+.gd-sep{color:#9aa1ad}
+.gd-sep.no{display:none}
+.gd-qf{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gd-q{border:1px solid #e3e6eb;background:#fff;border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;color:#4b5563;cursor:pointer}
+.gd-q.on{background:#e8edf8;border-color:#c9d6f0;color:#1746a2;font-weight:600}
+.gd-applied{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:7px 10px;border-radius:10px;background:#f2f5fc;font-size:12.5px}
+.gd-fchip{display:inline-flex;gap:6px;align-items:center;border:1px solid #c9d6f0;background:#fff;color:#1746a2;border-radius:999px;padding:1px 9px;font:inherit;font-size:12px;cursor:pointer}
+.gd-rv{margin:0;font-size:12.5px;color:#4b5563;padding:7px 10px;border:1px solid #f3e2bf;background:#fffaf0;border-radius:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gd-rv b{color:#141820}
+.gd-rv-con{color:#8a5300;font-weight:600}
+.gd-rv-du{color:#0f6b4e;font-weight:600}
+.gd-list{border:1px solid #eceef2;border-radius:14px;background:#fff;overflow:hidden;position:relative}
+.gd-list.over{border:2px dashed #1746a2;background:#f7f9fd}
+.gd-row{display:grid;grid-template-columns:36px minmax(0,1fr) 88px 106px 176px 118px 40px;align-items:center;border-top:1px solid #eceef2;font-size:13px;min-height:44px}
+.gd-row > span{padding:0 8px;min-width:0}
+.gd-row.gd-head{border-top:0;background:#fbfbfc;color:#6b7280;font-size:12px;font-weight:600;min-height:36px}
+.gd-row.fd .gd-nmb{font-weight:600}
+.gd-row.dim{opacity:.55}
+.gd-row.act{background:#f2f5fc}
+.gd-nm{display:flex;align-items:center;gap:8px;min-width:0}
+.gd-ic{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fdf1dc;color:#8a5300}
+.gd-ic.w{background:#e8edf8;color:#1746a2}
+.gd-ic.x{background:#e3f4ec;color:#0f6b4e}
+.gd-ic.p{background:#fde7e7;color:#a12a2a}
+.gd-ic.i{background:#eef0f3;color:#4b5563}
+.gd-nmb{border:0;background:none;padding:0;font:inherit;color:#141820;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.gd-nmb:hover{color:#1746a2;text-decoration:underline}
+.gd-num{color:#4b5563;font-variant-numeric:tabular-nums}
+.gd-who{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.gd-av{width:22px;height:22px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.gd-inh{color:#9aa1ad;font-size:11px}
+.gd-rvb{border:1px solid #e3e6eb;background:#fff;border-radius:8px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer;color:#0f6b4e}
+.gd-rvb.chua{border-color:#f0c98a;background:#fdf1dc;color:#8a5300;font-weight:600}
+.gd-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #eceef2;font-size:12px;color:#6b7280;background:#fbfbfc}
+.gd-drop{display:flex;gap:12px;align-items:center;border:1.5px dashed #c9d0dc;border-radius:12px;padding:12px 14px;background:#fbfbfc;font-size:12.5px;color:#4b5563}
+.gd-drop.on{border-color:#1746a2;background:#f2f5fc;color:#1746a2;justify-content:center;font-weight:600;font-size:14px;padding:16px}
+.gd-up{border:1px solid #e3e6eb;border-radius:12px;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.gd-up-r{display:grid;grid-template-columns:minmax(0,1fr) 170px 130px;gap:10px;align-items:center;font-size:12.5px}
+.gd-up-r > .chip{justify-self:start}
+.gd-pb{height:6px;border-radius:999px;background:#eceef2;overflow:hidden}
+.gd-pb i{display:block;height:100%;background:#1746a2;border-radius:999px}
+.gd-pb.ok i{background:#0f6b4e}
+.gd-menu{position:absolute;right:10px;top:190px;width:350px;z-index:4;border:1px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:8px;display:flex;flex-direction:column;gap:1px}
+.gd-mi{display:flex;flex-direction:column;padding:5px 8px;border-radius:8px;font-size:13px;color:#141820}
+.gd-mi:hover{background:#f5f6f8}
+.gd-mi small{color:#6b7280;font-size:11.5px}
+.gd-mi.dan{color:#a12a2a}
+.gd-pop{position:absolute;right:10px;top:96px;width:340px;z-index:5;border:1px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:14px;display:flex;flex-direction:column;gap:10px}
+.gd-kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.gd-kpi{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border:1px solid #e3e6eb;border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.gd-kpi:hover{border-color:#b9c6e4}
+.gd-kpi.on{border:2px solid #1746a2;padding:10px 11px;background:#f7f9fd}
+.gd-kpi b{font-size:22px;font-weight:700;color:#141820;font-variant-numeric:tabular-nums;line-height:1.2}
+.gd-kpi small{font-size:12px;color:#6b7280;line-height:1.3}
+.gd-kpi.ok b{color:#0f6b4e}
+.gd-kpi.warn b{color:#8a5300}
+.gd-kpi.err b{color:#a12a2a}
+.gd-kpi.na{cursor:default}
+.gd-prog{height:8px;border-radius:999px;background:#eceef2;overflow:hidden}
+.gd-prog i{display:block;height:100%;background:#0f6b4e;border-radius:999px}
+.gd-lt{display:grid;grid-template-columns:minmax(0,1fr) 180px 88px;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;border:0;background:transparent;font:inherit;font-size:13px;text-align:left;cursor:pointer;width:100%;color:inherit}
+.gd-lt:hover{background:#f5f6f8}
+.gd-lt.on{background:#f2f5fc}
+.gd-ltb{height:8px;border-radius:999px;background:#eceef2;overflow:hidden}
+.gd-ltb i{display:block;height:100%;background:#a12a2a;border-radius:999px}
+.gd-pr{display:grid;grid-template-columns:minmax(0,1.3fr) 56px 76px 96px 96px 56px 88px 92px;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid #eceef2;font-size:13px}
+.gd-pr.h{border-top:0;color:#6b7280;font-size:12px;font-weight:600;background:#fbfbfc}
+.gd-pr .r{text-align:right;font-variant-numeric:tabular-nums}
+.gd-dr{display:grid;grid-template-columns:30px minmax(0,1.5fr) 148px minmax(0,1.5fr) 50px 104px 128px 132px;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid #eceef2;font-size:13px}
+.gd-dr.h{border-top:0;color:#6b7280;font-size:12px;font-weight:600;background:#fbfbfc}
+.gd-dr .r{text-align:right;font-variant-numeric:tabular-nums}
+.gd-hl{background:#fdf1dc;color:#8a5300;border-radius:3px;padding:0 2px;font-weight:600}
+.gd-new{color:#0f6b4e;background:#e3f4ec;border-radius:4px;padding:0 4px}
+.gd-wb{border:0;background:#fff;border:1px solid #e3e6eb;border-radius:999px;padding:2px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:#141820;display:inline-flex;gap:6px;align-items:center}
+.gd-wb.on{border-color:#c9d6f0;background:#e8edf8;color:#1746a2}
+.gd-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.gd-hist li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #eceef2;font-size:12.5px;line-height:1.45}
+.gd-hist li:first-child{border-top:0}
+.gd-hist small{color:#6b7280}
+.gd-ngl{display:grid;grid-template-columns:minmax(0,1fr) 170px 230px;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid #eceef2;font-size:13px}
+.gd-ngl:first-child{border-top:0}
+.gd-sh{display:grid;grid-template-columns:minmax(0,1fr) 134px auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #eceef2;font-size:13px}
+.gd-doc{border:1px solid #e3e6eb;border-radius:10px;background:#fff;padding:22px 26px;display:flex;flex-direction:column;gap:9px;min-height:230px}
+.gd-ln{height:8px;border-radius:4px;background:#eceef2}
+.gd-frame{border:1px solid #e3e6eb;border-radius:14px;background:#f5f6f8;padding:14px;display:flex;flex-direction:column;gap:10px}
+.gd-url{display:flex;gap:6px;align-items:center;font-size:12px;color:#6b7280;background:#fff;border:1px solid #e3e6eb;border-radius:8px;padding:5px 10px}
+.gd-kc{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #e3e6eb;border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:inherit;width:100%}
+.gd-kc:hover{border-color:#b9c6e4}
+.gd-kc.on{border:2px solid #1746a2;padding:11px;background:#f7f9fd}
+.gd-kc.off{opacity:.62}
+.gd-ng{display:grid;grid-template-columns:16px 18px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid #eceef2;border-radius:10px;background:#fff;font-size:13px}
+.gd-mini{border:1px solid #e3e6eb;background:#fff;border-radius:7px;min-width:26px;height:26px;font:inherit;font-size:12px;color:#4b5563;cursor:pointer;padding:0 7px}
+.gd-ngs{border:1px solid #eceef2;border-radius:12px;background:#fff;overflow:hidden}
+.gd-ngs-h{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fbfbfc;border-bottom:1px solid #eceef2;font-size:13px;font-weight:600;color:#141820}
+.gd-fl{display:flex;gap:8px;align-items:center;padding:7px 12px;font-size:13px;border-top:1px solid #f1f2f5}
+.gd-fl:first-child{border-top:0}
+.gd-tsk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid #eceef2;border-radius:14px;background:#fff}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="4">
+<div class="nav-group" role="group">
+<div class="nav-label">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{false}}"><span class="chip chip-err" style="margin-left: auto; padding: 0 7px; font-size: 11px;">{{it.badge}}</span></sc-if></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">{{who.ini}}</span><div><b>{{who.name}}</b><small>{{who.sub}}</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page" style="gap: 14px;">
+<header class="page-head">
+<div style="flex: 1; min-width: 0;"><p class="eyebrow">Giao việc › Kho tài liệu</p><h1>{{scr.title}}</h1>
+<p class="sub">{{scr.sub}}</p></div>
+<div style="display: flex; gap: 8px; flex: none;">
+<button class="btn" type="button" onClick="{{goReport}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Báo cáo theo dõi hồ sơ</button>
+<button class="btn primary" type="button" onClick="{{goUpload}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3"></path></svg>Tải file lên</button>
+</div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Kho tài liệu"><sc-for list="{{screens}}" as="t" hint-placeholder-count="6"><button type="button" class="{{t.cls}}" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+
+<sc-if value="{{isKho}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start;">
+<aside class="gd-side" aria-label="Cây thư mục">
+<div class="row-between"><span class="gd-h">Thư mục</span><small class="muted">2 kho</small></div>
+<div class="gd-tree" role="tree" aria-label="Kho tài liệu"><sc-for list="{{tree}}" as="n" hint-placeholder-count="14"><button type="button" class="{{n.cls}}" role="treeitem" aria-selected="{{n.on}}" style="padding-left: {{n.pad}}px;" onClick="{{n.pick}}"><span class="gd-car">{{n.car}}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg><span class="gd-tn">{{n.name}}</span><small>{{n.count}}</small></button></sc-for></div>
+</aside>
+
+<section class="gd-main" aria-label="Nội dung thư mục">
+<div class="gd-bar">
+<nav class="gd-crumb" aria-label="Đường dẫn thư mục"><sc-for list="{{crumbs}}" as="c" hint-placeholder-count="3"><span class="{{c.sepCls}}">›</span><button type="button" class="{{c.cls}}" onClick="{{c.pick}}">{{c.name}}</button></sc-for></nav>
+<span class="grow"></span>
+<label class="search" style="flex: 0 1 250px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="input sm" placeholder="Tìm trong thư mục này và thư mục con" aria-label="Tìm tài liệu" style="width: 100%;"></label>
+<button class="btn sm" type="button">Thêm thư mục</button>
+<button class="btn sm" type="button" onClick="{{toggleDrop}}">Tải file lên</button>
+</div>
+<div class="gd-qf"><span class="small muted">Cập nhật:</span><sc-for list="{{quick}}" as="q" hint-placeholder-count="5"><button type="button" class="{{q.cls}}" aria-pressed="{{q.on}}" onClick="{{q.pick}}">{{q.label}}</button></sc-for><span class="grow"></span><span class="small muted">Loại tệp:</span><sc-for list="{{ftypes}}" as="q" hint-placeholder-count="4"><button type="button" class="{{q.cls}}" aria-pressed="{{q.on}}" onClick="{{q.pick}}">{{q.label}}</button></sc-for></div>
+<sc-if value="{{filtering}}" hint-placeholder-val="{{false}}">
+<div class="gd-applied"><span class="muted">Đang lọc:</span><sc-for list="{{applied}}" as="a" hint-placeholder-count="2"><button type="button" class="gd-fchip" onClick="{{a.remove}}" aria-label="{{a.aria}}">{{a.label}} <span aria-hidden="true">✕</span></button></sc-for><button class="link" type="button" onClick="{{clearFilters}}" style="min-height: 22px; font-size: 12.5px;">Xóa hết</button><span class="grow"></span><span class="muted">Tìm trong toàn bộ “{{cur.name}}” và các thư mục con · {{rowCount}} kết quả</span></div>
+</sc-if>
+<p class="gd-rv"><b>Rà soát hồ sơ 2026</b><span>· hạn xác nhận 15/12/2026 ·</span><sc-if value="{{rvPending}}" hint-placeholder-val="{{true}}"><span class="gd-rv-con">bạn còn 1 hồ sơ chưa xác nhận (Văn bản đến – đi 2026)</span><button class="link" type="button" onClick="{{goRoot}}" style="min-height: 20px; font-size: 12.5px;">Mở để xác nhận</button></sc-if><sc-if value="{{rvDone}}" hint-placeholder-val="{{false}}"><span class="gd-rv-du">bạn đã xác nhận đủ hồ sơ của mình</span></sc-if></p>
+
+<div class="{{listCls}}">
+<div class="gd-row gd-head"><span><input type="checkbox" class="cb" aria-label="Chọn tất cả mục đang hiện"></span><span>Tên thư mục / tệp</span><span>Kích thước</span><span>Cập nhật</span><span>{{col5}}</span><span>Rà soát</span><span></span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<div class="{{r.cls}}">
+<span><input type="checkbox" class="cb" aria-label="{{r.aria}}"></span>
+<span class="gd-nm"><span class="{{r.icCls}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span><button type="button" class="gd-nmb" onClick="{{r.open}}" title="{{r.name}}">{{r.name}}</button><sc-if value="{{r.hasTag}}" hint-placeholder-val="{{false}}"><span class="{{r.tagCls}}" style="font-size: 10.5px;">{{r.tag}}</span></sc-if></span>
+<span class="gd-num">{{r.size}}</span>
+<span class="gd-num">{{r.upd}}</span>
+<span class="gd-who"><sc-if value="{{r.hasAv}}" hint-placeholder-val="{{true}}"><span class="gd-av">{{r.ini}}</span></sc-if><span style="overflow: hidden; text-overflow: ellipsis;">{{r.c5}}</span><sc-if value="{{r.inh}}" hint-placeholder-val="{{false}}"><span class="gd-inh">thừa kế</span></sc-if></span>
+<span><sc-if value="{{r.hasRv}}" hint-placeholder-val="{{false}}"><button type="button" class="{{r.rvCls}}" onClick="{{r.rvPick}}">{{r.rv}}</button></sc-if></span>
+<span><button type="button" class="icon-btn" style="width: 28px; height: 28px;" aria-label="Thao tác" onClick="{{r.menu}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="12" cy="19" r="1.6"></circle></svg></button></span>
+</div>
+</sc-for>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{false}}"><div style="padding: 26px; text-align: center; font-size: 13px; color: #6b7280; border-top: 1px solid #eceef2;">{{emptyText}}</div></sc-if>
+<div class="gd-foot"><span>{{footText}}</span><span>Thả tệp vào một thư mục để tải vào thư mục đó</span></div>
+</div>
+
+<sc-if value="{{notDropping}}" hint-placeholder-val="{{true}}">
+<div class="gd-drop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3"></path></svg><span style="flex: 1;"><b style="color: #141820;">Kéo tệp thả vào đây để tải lên “{{cur.name}}”</b> · tối đa 50 MB mỗi tệp</span><button class="btn sm" type="button" onClick="{{toggleDrop}}">Chọn tệp</button></div>
+</sc-if>
+<sc-if value="{{dropping}}" hint-placeholder-val="{{false}}">
+<div class="gd-drop on">Thả tệp vào “{{cur.name}}”</div>
+<div class="gd-up"><div class="row-between"><b style="font-size: 13px; color: #141820;">Đang tải lên · 3 tệp</b><button class="btn sm" type="button" onClick="{{toggleDrop}}">Đóng</button></div>
+<sc-for list="{{uploads}}" as="u" hint-placeholder-count="3"><div class="gd-up-r"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{u.n}}</span><span class="{{u.pbCls}}"><i style="width: {{u.pct}}%;"></i></span><span class="{{u.chip}}">{{u.st}}</span></div></sc-for>
+<small class="muted">Tệp quá 50 MB không tải lên được.</small>
+</div>
+</sc-if>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div class="gd-menu" role="menu" aria-label="Thao tác">
+<div class="row-between" style="padding: 2px 6px 6px;"><b style="font-size: 13px; color: #141820; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{menuName}}</b><button class="icon-btn" type="button" aria-label="Đóng" onClick="{{closeMenu}}" style="width: 26px; height: 26px;">✕</button></div>
+<sc-for list="{{menuItems}}" as="m" hint-placeholder-count="8"><div class="{{m.cls}}" role="menuitem"><span>{{m.t}}</span><small>{{m.v}}</small></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{cfOpen}}" hint-placeholder-val="{{false}}">
+<div class="gd-pop" role="dialog" aria-label="Xác nhận rà soát">
+<div class="row-between"><b style="color: #141820;">Xác nhận rà soát · Văn bản đến – đi 2026</b><button class="icon-btn" type="button" aria-label="Đóng" onClick="{{closeCf}}" style="width: 26px; height: 26px;">✕</button></div>
+<p class="small" style="margin: 0;">Chọn “Không có bản mới” nếu hồ sơ không thay đổi trong kỳ.</p>
+<div class="segmented" style="grid-template-columns: 1fr 1fr;" role="radiogroup" aria-label="Kết quả rà soát"><sc-for list="{{cfOpts}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<input class="input" value="Đã nhập đủ văn bản đến hết tháng 11" aria-label="Nhận xét" readonly>
+<div style="display: flex; justify-content: flex-end;"><button class="btn sm primary" type="button" onClick="{{sendCf}}">Gửi xác nhận</button></div>
+</div>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isCt}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0;">
+<section class="card" style="display: flex; flex-direction: column; gap: 10px;">
+<div class="row-between"><div><p class="eyebrow">Kho dùng chung · Phòng Tổng hợp ›</p><h3 style="margin: 0;">DA-07 · Số hóa hồ sơ lưu trữ 2026</h3></div><span class="chip chip-warn">Đang thiếu 1 ngăn</span></div>
+<dl class="kv" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+<sc-for list="{{ctFields}}" as="f" hint-placeholder-count="8"><div><dt>{{f.k}}</dt><dd>{{f.v}}</dd></div></sc-for>
+</dl>
+</section>
+<section class="card" style="padding: 0; overflow: hidden;">
+<div class="row-between" style="padding: 14px 16px 8px;"><h3 style="margin: 0;">Các ngăn</h3><small class="muted">Đếm cả tệp trong thư mục con</small></div>
+<div class="gd-ngl" style="background: #fbfbfc; color: #6b7280; font-size: 12px; font-weight: 600;"><span>Ngăn (cấp 2)</span><span>Tệp</span><span>Tình trạng</span></div>
+<sc-for list="{{ctNgan}}" as="g" hint-placeholder-count="4"><div class="gd-ngl"><span style="display: flex; gap: 8px; align-items: center;"><span class="gd-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span>{{g.name}}</span></span><span class="gd-num">{{g.files}}</span><span><span class="{{g.chip}}">{{g.st}}</span><sc-if value="{{g.hasNote}}" hint-placeholder-val="{{false}}"><small style="display: block; color: #6b7280; margin-top: 2px;">{{g.note}}</small></sc-if></span></div></sc-for>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 10px;">
+<div class="row-between"><h3 style="margin: 0;">Người phụ trách</h3><button class="btn sm" type="button">Phân người quản lý…</button></div>
+<p class="small muted" style="margin: 0;">Người phụ trách được tải lên, sửa, xóa trong thư mục này và mọi thư mục con. Người khác trong phòng chỉ xem và tải về.</p>
+<sc-for list="{{ctMgr}}" as="m" hint-placeholder-count="2"><div class="row-between" style="padding: 8px 10px; border: 1px solid #eceef2; border-radius: 10px;"><span class="gd-who" style="font-size: 13px;"><span class="gd-av">{{m.ini}}</span><b style="font-weight: 600; color: #141820;">{{m.name}}</b><small class="muted">{{m.src}}</small></span><sc-if value="{{m.canRemove}}" hint-placeholder-val="{{true}}"><button class="btn sm" type="button">Gỡ</button></sc-if><sc-if value="{{m.isInh}}" hint-placeholder-val="{{false}}"><small class="muted">gỡ ở thư mục giao</small></sc-if></div></sc-for>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<section class="card" style="display: flex; flex-direction: column; gap: 10px;">
+<div class="row-between"><h3 style="margin: 0;">Kỳ rà soát</h3><span class="chip chip-ok">Đã cập nhật</span></div>
+<p class="small" style="margin: 0;"><b>Rà soát hồ sơ 2026</b> · mở 01/12 · hạn xác nhận 15/12/2026. Phạm Thu Hà xác nhận lúc 03/12 10:24.</p>
+<div class="segmented" style="grid-template-columns: 1fr 1fr;" role="radiogroup" aria-label="Kết quả rà soát"><sc-for list="{{ctOpts}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<small class="muted">{{ctOptNote}}</small>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 6px;">
+<h3 style="margin: 0;">Lịch sử</h3>
+<ul class="gd-hist"><sc-for list="{{ctHist}}" as="h" hint-placeholder-count="6"><li><small>{{h.at}}</small><span><b style="font-weight: 600; color: #141820;">{{h.who}}</b> {{h.t}}</span></li></sc-for></ul>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCs}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start;">
+<section class="card" style="display: flex; flex-direction: column; gap: 12px;">
+<div><p class="eyebrow">Người chia sẻ: Lê Minh Tâm · chủ sở hữu tệp</p><h3 style="margin: 0;">Chia sẻ “Kế hoạch tổ chức hội nghị NLĐ 2026.docx”</h3></div>
+<p class="small muted" style="margin: 0;">Người được chia sẻ thấy cả những mục nằm bên trong thư mục. Chỉ chủ sở hữu mới chia sẻ tiếp được.</p>
+<div class="segmented" role="radiogroup" aria-label="Chia sẻ với ai"><sc-for list="{{shTargets}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<div class="callout info"><span>{{shNote}}</span></div>
+<div class="af" style="margin: 0;"><span class="af-label">Mức quyền</span><div class="segmented" role="radiogroup" aria-label="Mức quyền"><sc-for list="{{shLevels}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: 200px auto; gap: 8px; align-items: end; justify-content: start;">
+<div class="af" style="margin: 0;"><span class="af-label">Hạn dùng</span><input class="input" value="10/12/2026" aria-label="Hạn dùng" readonly></div>
+<button class="btn primary" type="button">Chia sẻ</button>
+</div>
+<div>
+<b style="font-size: 13.5px; color: #141820;">Đang chia sẻ</b>
+<sc-for list="{{shares}}" as="x" hint-placeholder-count="3"><div class="gd-sh"><span><b style="font-weight: 600; color: #141820;">{{x.who}}</b><small style="display: block; color: #6b7280;">{{x.sub}} · {{x.lvl}}</small></span><span><span class="{{x.chip}}">{{x.st}}</span></span><span style="display: flex; gap: 6px; justify-content: flex-end;"><sc-if value="{{x.isLink}}" hint-placeholder-val="{{false}}"><button class="btn sm" type="button">Chép link</button></sc-if><sc-if value="{{x.canRevoke}}" hint-placeholder-val="{{true}}"><button class="btn sm" type="button" onClick="{{x.revoke}}">Thu hồi</button></sc-if></span></div></sc-for>
+</div>
+<p class="small muted" style="margin: 0; border-top: 1px solid #eceef2; padding-top: 10px;">Chia sẻ tự hết hiệu lực khi đến hạn. Người chia sẻ được nhắc trước 1 ngày.</p>
+</section>
+<section class="gd-frame" aria-label="Xem trước như người nhận">
+<div class="row-between"><b style="font-size: 13.5px; color: #141820;">Xem trước như người nhận</b><div class="segmented" style="width: 300px;" role="radiogroup" aria-label="Trạng thái đường dẫn"><sc-for list="{{recvStates}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div class="gd-url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg><span class="gd-old" style="background: transparent; padding: 0;">/p/giao-viec/chia-se/7QK2-M9TD</span><span class="grow"></span><span>chỉ mở sau khi đăng nhập MiraiKobo</span></div>
+<sc-if value="{{recvOk}}" hint-placeholder-val="{{true}}">
+<div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+<div class="row-between"><span class="gd-nm"><span class="gd-ic w"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"></path></svg></span><b style="color: #141820;">Kế hoạch tổ chức hội nghị NLĐ 2026.docx</b><small class="muted">184 KB</small></span><span class="chip chip-info">Hạn dùng tới 10/12 · còn 6 ngày</span></div>
+<p class="small" style="margin: 0;">Lê Minh Tâm đã chia sẻ tệp này với bạn. Bạn chỉ được xem, không tải về được.</p>
+<div class="gd-doc"><b style="color: #141820; font-size: 14px; text-align: center;">KẾ HOẠCH TỔ CHỨC HỘI NGHỊ NGƯỜI LAO ĐỘNG NĂM 2026</b><span class="gd-ln" style="width: 92%;"></span><span class="gd-ln" style="width: 86%;"></span><span class="gd-ln" style="width: 95%;"></span><span class="gd-ln" style="width: 60%;"></span><span class="gd-ln" style="width: 90%; margin-top: 8px;"></span><span class="gd-ln" style="width: 78%;"></span><span class="gd-ln" style="width: 84%;"></span></div>
+</div>
+</sc-if>
+<sc-if value="{{recvBad}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding: 34px 24px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+<span class="gd-ic p" style="width: 44px; height: 44px; border-radius: 14px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg></span>
+<h3 style="margin: 0;">Không mở được đường dẫn chia sẻ</h3>
+<p class="small muted" style="margin: 0; max-width: 380px;">{{recvMsg}}</p>
+<button class="btn primary" type="button">Về kho tài liệu</button>
+</div>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isBc}}" hint-placeholder-val="{{false}}">
+<div class="gd-bar">
+<div class="tabs" role="tablist" aria-label="Tầng báo cáo" style="box-shadow: none;"><sc-for list="{{rTabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<span class="grow"></span>
+<span class="small muted">Xem trước với vai trò:</span>
+<div class="segmented" style="width: 300px; grid-template-columns: 1fr 1fr;" role="radiogroup" aria-label="Xem trước với vai trò"><sc-for list="{{roles}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+</div>
+<div class="gd-bar">
+<span class="small muted">Kho:</span><span class="chip chip-plain">Kho dùng chung · Phòng Tổng hợp</span>
+<span class="small muted" style="margin-left: 8px;">Coi là chưa cập nhật sau:</span>
+<div class="segmented" style="width: 270px;" role="radiogroup" aria-label="Ngưỡng chưa cập nhật"><sc-for list="{{ths}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<span class="grow"></span>
+<button class="btn sm" type="button">Xuất Excel</button>
+<button class="btn sm" type="button" onClick="{{toggleKy}}">{{kyBtn}}</button>
+</div>
+<div class="gd-kpis"><sc-for list="{{kpis}}" as="k" hint-placeholder-count="7"><button type="button" class="{{k.cls}}" aria-pressed="{{k.on}}" onClick="{{k.pick}}"><b>{{k.n}}</b><small>{{k.label}}</small></button></sc-for></div>
+
+<sc-if value="{{rIsTq}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start;">
+<section class="card" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-if value="{{kyOpen}}" hint-placeholder-val="{{true}}">
+<div class="row-between"><div><h3 style="margin: 0;">Rà soát hồ sơ 2026</h3><small class="muted">Đang mở từ 01/12 · hạn xác nhận 15/12/2026</small></div><b style="font-size: 18px; color: #141820;">{{ky.done}} / {{ky.total}} <small class="muted" style="font-size: 12px; font-weight: 500;">đã xác nhận</small></b></div>
+<div class="gd-prog"><i style="width: {{ky.pct}}%;"></i></div>
+<small class="muted">Đã cập nhật {{ky.cn}} · Không có bản mới {{ky.km}} · còn {{ky.left}} hồ sơ thuộc {{ky.people}} người</small>
+<b style="font-size: 13px; color: #141820; margin-top: 4px;">Còn những ai</b>
+<sc-for list="{{kyWho}}" as="w" hint-placeholder-count="4"><div class="row-between" style="padding: 6px 8px; border: 1px solid #eceef2; border-radius: 10px;"><span class="gd-who" style="font-size: 13px;"><span class="gd-av">{{w.ini}}</span>{{w.name}}<small class="muted">{{w.n}} hồ sơ chưa xác nhận</small></span><sc-if value="{{w.notSent}}" hint-placeholder-val="{{true}}"><button class="btn sm" type="button" onClick="{{w.remind}}">Nhắc</button></sc-if><sc-if value="{{w.sent}}" hint-placeholder-val="{{false}}"><span class="chip chip-ok">Đã gửi nhắc</span></sc-if></div></sc-for>
+<small class="muted">Tự động nhắc người chưa xác nhận lúc 08:00, 3 ngày trước hạn.</small>
+</sc-if>
+<sc-if value="{{kyClosed}}" hint-placeholder-val="{{false}}">
+<h3 style="margin: 0;">Kỳ rà soát đã đóng</h3>
+<p class="small" style="margin: 0;">Đóng lúc 04/12/2026 · đã chốt số liệu: {{ky.done}}/{{ky.total}} hồ sơ đã xác nhận · đã lưu ảnh chụp kỳ.</p>
+<div class="callout info"><span>Phòng chưa mở kỳ rà soát mới. Khi mở kỳ, mọi người phụ trách sẽ nhận thông báo.</span></div>
+</sc-if>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 8px;">
+<div class="row-between"><div><h3 style="margin: 0;">Thiếu theo loại hồ sơ</h3><small class="muted">Theo khung “Hồ sơ công việc” · 8 hồ sơ</small></div></div>
+<sc-for list="{{lt}}" as="l" hint-placeholder-count="4"><button type="button" class="{{l.cls}}" onClick="{{l.pick}}"><span>{{l.name}}</span><span class="gd-ltb"><i style="width: {{l.pct}}%;"></i></span><span class="gd-num" style="text-align: right;">{{l.n}}/8 thiếu</span></button></sc-for>
+<div class="callout warn"><span>“4. Biên bản nghiệm thu, bàn giao” đang thiếu ở 7/8 hồ sơ.</span></div>
+</section>
+</div>
+<section class="card" style="padding: 0; overflow: hidden;">
+<div class="row-between" style="padding: 14px 16px 8px;"><div><h3 style="margin: 0;">Theo người phụ trách</h3><small class="muted">Sắp theo số hồ sơ chưa xác nhận</small></div></div>
+<div class="gd-pr h"><span>Người phụ trách</span><span class="r">Hồ sơ</span><span class="r">Thiếu ngăn</span><span class="r">Chưa cập nhật</span><span class="r">Chưa xác nhận</span><span class="r">Tệp</span><span class="r">Gần nhất</span><span></span></div>
+<sc-for list="{{people}}" as="p" hint-placeholder-count="5"><div class="gd-pr"><span class="gd-who" style="font-size: 13px;"><span class="gd-av">{{p.ini}}</span>{{p.name}}</span><span class="r">{{p.n}}</span><span class="r">{{p.miss}}</span><span class="r"><span class="{{p.staleCls}}">{{p.stale}}</span></span><span class="r"><span class="{{p.unCls}}">{{p.un}}</span></span><span class="r">{{p.files}}</span><span class="r">{{p.last}}</span><span style="text-align: right;"><button class="link" type="button" onClick="{{p.open}}" style="min-height: 22px; font-size: 12.5px;">Xem hồ sơ</button></span></div></sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{rIsCt}}" hint-placeholder-val="{{false}}">
+<div class="gd-bar">
+<label class="search" style="flex: 0 1 320px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="input sm" value="{{srch}}" onChange="{{setSrch}}" placeholder="Tìm mã, tên hồ sơ, người phụ trách, tên ngăn đang thiếu" aria-label="Tìm hồ sơ" style="width: 100%;"></label>
+<sc-for list="{{rChips}}" as="a" hint-placeholder-count="2"><button type="button" class="gd-fchip" onClick="{{a.remove}}" aria-label="{{a.aria}}">{{a.label}} <span aria-hidden="true">✕</span></button></sc-for>
+<span class="grow"></span>
+<span class="small muted">{{rCount}} / 10 hồ sơ</span>
+</div>
+<section class="card" style="padding: 0; overflow: hidden;">
+<div class="gd-dr h"><span>STT</span><span>Hồ sơ</span><span>Người phụ trách</span><span>Đang thiếu</span><span class="r">Tệp</span><span>Cập nhật gần nhất</span><span>Tình trạng</span><span>Kỳ rà soát</span></div>
+<sc-for list="{{dRows}}" as="r" hint-placeholder-count="10"><div class="gd-dr">
+<span class="muted">{{r.i}}</span>
+<span style="min-width: 0;"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #141820; font-weight: 500;"><sc-for list="{{r.nameParts}}" as="p" hint-placeholder-count="1"><span class="{{p.cls}}">{{p.t}}</span></sc-for></span><sc-if value="{{r.hasMatchNote}}" hint-placeholder-val="{{false}}"><small style="color: #8a5300;">khớp ở tên ngăn đang thiếu</small></sc-if></span>
+<span style="min-width: 0;"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{r.owner}}</span><sc-if value="{{r.hasCreator}}" hint-placeholder-val="{{false}}"><small class="muted">{{r.creator}}</small></sc-if></span>
+<span style="min-width: 0;"><span style="display: block;"><sc-for list="{{r.missParts}}" as="p" hint-placeholder-count="1"><span class="{{p.cls}}">{{p.t}}</span></sc-for></span><small class="muted">{{r.missSub}}</small></span>
+<span class="r">{{r.files}}</span>
+<span><span style="display: block;">{{r.updRel}}</span><small class="muted">{{r.upd}}</small></span>
+<span><span class="{{r.stChip}}">{{r.st}}</span></span>
+<span><sc-if value="{{r.rvBtn}}" hint-placeholder-val="{{false}}"><button type="button" class="gd-rvb chua" onClick="{{r.rvPick}}">Xác nhận…</button></sc-if><sc-if value="{{r.rvChipOn}}" hint-placeholder-val="{{true}}"><span class="{{r.rvChip}}">{{r.rv}}</span><small style="display: block; color: #6b7280;">{{r.rvBy}}</small></sc-if></span>
+</div></sc-for>
+<sc-if value="{{rNone}}" hint-placeholder-val="{{false}}"><div style="padding: 24px; text-align: center; font-size: 13px; color: #6b7280; border-top: 1px solid #eceef2;">Không có hồ sơ nào khớp bộ lọc.</div></sc-if>
+</section>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isCv}}" hint-placeholder-val="{{false}}">
+<div class="gd-tsk"><span class="gd-old">GV-0144</span><b style="color: #141820; font-size: 15px;">Chuẩn bị hội nghị người lao động</b><span class="gv-st" style="background: #e8edf8; color: #1746a2;">Đang thực hiện</span><span class="gv-st" style="background: #e3f4ec; color: #0f6b4e;">Bình thường</span><span class="small muted">Chủ trì: Lê Minh Tâm · Hạn 20/12/2026 · Tiến độ 30%</span><span class="grow"></span><a class="link" href="GvInterface.dc.html" style="font-size: 13px;">Mở trang Chi tiết công việc</a></div>
+<div class="tabs" role="tablist" aria-label="Tab của Chi tiết công việc"><button type="button" role="tab" aria-selected="false">Thông tin</button><button type="button" role="tab" aria-selected="false">Báo cáo tuần</button><button type="button" class="on" role="tab" aria-selected="true">Tài liệu · 4</button><button type="button" role="tab" aria-selected="false">Mức độ dùng AI</button><button type="button" role="tab" aria-selected="false">Lịch sử</button></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start;">
+<section style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+<div class="row-between"><div><b style="color: #141820;">Hồ sơ của công việc</b><small class="muted" style="display: block;">Thư mục “GV-0144 · Chuẩn bị hội nghị người lao động” trong Kho dùng chung · khung “Hồ sơ công việc”</small></div><div style="display: flex; gap: 6px;"><button class="btn sm" type="button" onClick="{{openH44}}">Mở trong Kho tài liệu</button><button class="btn sm primary" type="button">Tải tệp lên</button></div></div>
+<sc-for list="{{cvNgan}}" as="g" hint-placeholder-count="4"><div class="gd-ngs"><div class="gd-ngs-h"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8a5300" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span style="flex: 1;">{{g.name}}</span><span class="{{g.chip}}">{{g.st}}</span></div>
+<sc-for list="{{g.files}}" as="f" hint-placeholder-count="2"><div class="gd-fl"><span class="{{f.icCls}}" style="width: 24px; height: 24px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"></path></svg></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{f.name}}</span><small class="muted">{{f.size}} · {{f.owner}} · {{f.upd}}</small></div></sc-for>
+<sc-if value="{{g.empty}}" hint-placeholder-val="{{false}}"><div class="gd-fl" style="color: #6b7280;">Chưa có tệp. Thả tệp vào đây để tải vào đúng ngăn.</div></sc-if>
+</div></sc-for>
+</section>
+<aside style="display: flex; flex-direction: column; gap: 12px;">
+<section class="card" style="display: flex; flex-direction: column; gap: 8px; padding: 16px;">
+<b style="color: #141820;">Tệp đính kèm từ biểu mẫu</b>
+<small class="muted">Tệp đính kèm trong báo cáo tuần và hồ sơ của công việc.</small>
+<sc-for list="{{cvAtt}}" as="a" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; padding: 7px 0; border-top: 1px solid #eceef2; font-size: 13px;"><span>{{a.n}}</span><small class="muted">{{a.src}}</small></div></sc-for>
+</section>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isKt}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start;">
+<aside style="display: flex; flex-direction: column; gap: 10px;">
+<div class="row-between"><b style="color: #141820;">Khung thư mục · 3</b><button class="btn sm primary" type="button">Tạo khung mới</button></div>
+<sc-for list="{{kts}}" as="k" hint-placeholder-count="3"><button type="button" class="{{k.cls}}" onClick="{{k.pick}}"><span class="row-between"><b style="color: #141820; font-size: 14px;">{{k.name}}</b><sc-if value="{{k.isOff}}" hint-placeholder-val="{{false}}"><span class="chip chip-plain" style="font-size: 11px;">Đang tắt</span></sc-if></span><small class="muted">{{k.owner}} · {{k.count}} ngăn · đã áp cho {{k.appliedN}} phòng</small><small style="color: #4b5563;">{{k.desc}}</small></button></sc-for>
+</aside>
+<section class="card" style="display: flex; flex-direction: column; gap: 10px;">
+<div class="row-between"><div><h3 style="margin: 0;">{{kt.name}}</h3><small class="muted">{{kt.owner}} · {{kt.desc}}</small></div><div style="display: flex; gap: 6px;"><button class="btn sm" type="button">Sửa</button><button class="btn sm primary" type="button" onClick="{{toggleAp}}">Áp cho phòng…</button></div></div>
+<sc-for list="{{kt.rows}}" as="n" hint-placeholder-count="6"><div class="gd-ng" style="margin-left: {{n.ml}}px;"><span style="color: #9aa1ad; cursor: grab;" aria-hidden="true">⠿</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8a5300" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>{{n.t}} <small class="muted">{{n.lvl}}</small></span><span style="display: flex; gap: 4px;"><button class="gd-mini" type="button" aria-label="Lên một bậc">↑</button><button class="gd-mini" type="button" aria-label="Xuống một bậc">↓</button><button class="gd-mini" type="button" aria-label="Ra ngoài một cấp">←</button><button class="gd-mini" type="button" aria-label="Vào trong một cấp">→</button><button class="gd-mini" type="button">+ Ngăn con</button><button class="gd-mini" type="button">Nhân bản</button></span></div></sc-for>
+<small class="muted">Nhân bản và xóa áp dụng cho cả ngăn con. Chỉ ngăn cấp 2 được tính khi theo dõi hồ sơ thiếu.</small>
+<sc-if value="{{apOpen}}" hint-placeholder-val="{{false}}">
+<div style="border: 1px solid #c9e7d8; background: #f3fbf7; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
+<b style="color: #0f6b4e;">Đã áp “{{kt.name}}” cho Phòng Kế hoạch</b>
+<span class="small">Tạo mới <b>2</b> ngăn · <b>{{kt.kept}}</b> ngăn đã có được giữ nguyên, tài liệu đã có không bị ảnh hưởng.</span>
+<span class="small muted">Tạo mới: {{kt.created}}</span>
+</div>
+</sc-if>
+<sc-for list="{{kt.applied}}" as="a" hint-placeholder-count="2"><small class="muted">Đã áp: {{a.t}}</small></sc-for>
+</section>
+</div>
+</sc-if>
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+/* ---------- Thanh bên: menu lắp theo vai trò ---------- */
+const NAVI = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  dash: "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z",
+  task: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
+  inbox: "M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z",
+  proj: "M3 7h18v13H3zM8 7V4h8v3",
+  report: "M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4",
+  award: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1",
+  star: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
+  folder: "M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+  chart: "M4 20V10M10 20V4M16 20v-7M2 20h20",
+  unit: "M4 21V9l8-6 8 6v12M9 21v-6h6v6M3 21h18",
+  ai: "M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  flow: "M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  key: "M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M14.5 9.5 21 16v3h-3v-2h-2v-2h-2l-1.6-1.6",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  db: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  store: "M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6",
+  packs: "M4 4h16v5H4zM4 13h16v7H4zM8 6.5h.01M8 16.5h.01",
+  box: "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",
+  cog: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+  shield: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z",
+  book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7"
+};
+const navIt = (active, k, text, ic, href, badge) => ({ text, d: NAVI[ic], href: href || '#', badge: badge || '', hasBadge: !!badge, cls: 'nav-item' + (k === active ? ' active' : '') });
+/* role: 'ld' Lãnh đạo (mặc định) · 'cv' Chuyên viên · 'gd' Giám đốc */
+const gvNav = (active, role) => {
+  const r = role || 'ld';
+  const n = (k, t, ic, href, b) => navIt(active, k, t, ic, href, b);
+  const gv = [n('gvdash', 'Tổng quan', 'dash', 'GvInterface.dc.html'), n('gvtask', 'Công việc', 'task', 'GvData.dc.html')];
+  if (r !== 'cv') gv.push(n('gvinbox', 'Hồ sơ chờ duyệt', 'inbox', 'GvApprovals.dc.html', r === 'ld' ? '9' : ''));
+  gv.push(n('gvproj', 'Dự án', 'proj', 'GvProjects.dc.html'), n('gvweek', 'Báo cáo tuần', 'report', 'GvReportK.dc.html'), n('gvk', 'Điểm K tháng', 'award', 'GvReportK.dc.html'), n('gvknl', 'Đánh giá KNL', 'star', 'GvEvaluation.dc.html'), n('gvdocs', 'Kho tài liệu', 'folder', 'GvDocuments.dc.html'), n('gvrpt', 'Báo cáo', 'chart', 'GvReports.dc.html'));
+  if (r === 'gd') gv.push(n('gvunit', 'Tổng hợp đơn vị', 'unit', 'GvReports.dc.html'));
+  gv.push(n('gvai', 'Mức độ dùng AI', 'ai', 'GvAI.dc.html'));
+  const nav = [{ label: 'Không gian', items: [n('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] }, { label: 'Giao việc', items: gv }];
+  if (r === 'ld') nav.push({ label: 'Phòng Tổng hợp', items: [n('tables', 'Bảng dữ liệu', 'table', 'Tables.dc.html'), n('forms', 'Biểu mẫu', 'form', 'FormBuilder.dc.html'), n('proc', 'Quy trình', 'flow', 'GvProcesses.dc.html'), n('auto', 'Tự động hóa', 'bolt', 'GvAutomation.dc.html'), n('page', 'Trang của đơn vị', 'grid', 'PageBuilder.dc.html')] });
+  return nav;
+};
+/* Quản trị hệ thống (Trần Minh Quân) */
+const adminNav = (active) => {
+  const n = (k, t, ic, href) => navIt(active, k, t, ic, href);
+  return [
+    { label: 'Không gian', items: [n('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] },
+    { label: 'Ứng dụng', items: [n('leave', 'Nghỉ phép', 'cal'), n('access', 'Quyền truy cập', 'key'), n('room', 'Đặt phòng họp', 'room'), n('req', 'Hồ sơ của tôi', 'file'), n('gv', 'Giao việc', 'task', 'GvInterface.dc.html')] },
+    { label: 'Dữ liệu', items: [n('src', 'Nguồn dữ liệu', 'db', 'Main.dc.html'), n('sets', 'Bộ dữ liệu', 'table', 'Tables.dc.html')] },
+    { label: 'Quản trị', items: [n('store', 'Kho tính năng', 'store', 'FeatureStore.dc.html'), n('packs', 'Quản lý gói', 'packs', 'PackManage.dc.html'), n('gvpack', 'Bộ Giao việc', 'box', 'GvPack.dc.html'), n('gvadmin', 'Quản trị Giao việc', 'cog', 'GvAdmin.dc.html'), n('build', 'Trình dựng trang', 'grid', 'PageBuilder.dc.html'), n('menu', 'Cấu hình menu', 'list', 'MenuConfig.dc.html'), n('acl', 'Phân quyền', 'shield'), n('log', 'Nhật ký', 'book')] }
+  ];
+};
+/* Người đăng nhập */
+const WHO6 = {
+  ld: { ini: 'NA', name: 'Nguyễn Văn An', sub: 'Trưởng phòng · Phòng Tổng hợp' },
+  cvTam: { ini: 'LT', name: 'Lê Minh Tâm', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  cvHa: { ini: 'PH', name: 'Phạm Thu Hà', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  cvLong: { ini: 'ĐL', name: 'Đỗ Văn Long', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  gd: { ini: 'TB', name: 'Trần Quốc Bảo', sub: 'Giám đốc · Ban Giám đốc' },
+  admin: { ini: 'TQ', name: 'Trần Minh Quân', sub: 'Quản trị hệ thống · Phòng CNTT' }
+};
+const DI = {
+  folder: 'M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  file: 'M6 3h8l4 4v14H6zM14 3v4h4',
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  img: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01'
+};
+const INI = { 'Phạm Thu Hà': 'PH', 'Đỗ Văn Long': 'ĐL', 'Lê Minh Tâm': 'LT', 'Nguyễn Văn An': 'NA', 'Trần Quốc Bảo': 'TB' };
+const SCREENS = [
+  { id: 'kho', label: 'Kho tài liệu', title: 'Kho tài liệu · Phòng Tổng hợp', sub: 'Thư mục và tài liệu của phòng. Kéo thả để tải lên, lọc nhanh theo ngày cập nhật và loại tệp.' },
+  { id: 'ct', label: 'Chi tiết thư mục', title: 'Chi tiết thư mục', sub: 'Người phụ trách, kỳ rà soát, các ngăn và lịch sử của một hồ sơ.' },
+  { id: 'cs', label: 'Chia sẻ có hạn', title: 'Chia sẻ có hạn', sub: 'Chia sẻ một tệp hoặc thư mục cho một người, cả phòng hoặc qua đường dẫn, kèm mức quyền và hạn dùng.' },
+  { id: 'bc', label: 'Báo cáo theo dõi hồ sơ', title: 'Báo cáo theo dõi hồ sơ', sub: 'Theo dõi hồ sơ đang thiếu ngăn, chưa cập nhật và tiến độ kỳ rà soát của phòng.' },
+  { id: 'cv', label: 'Tài liệu của công việc', title: 'Tài liệu của công việc', sub: 'Hồ sơ tài liệu của một công việc, sắp theo các ngăn của khung “Hồ sơ công việc”.' },
+  { id: 'kt', label: 'Khung thư mục', title: 'Khung thư mục tài liệu', sub: 'Bộ ngăn chuẩn cho kho tài liệu của phòng ban. Chỉ quản trị thêm hoặc đổi ngăn.' }
+];
+const KHUNG = ['1. Kế hoạch, quyết định', '2. Tài liệu làm việc', '3. Sản phẩm, báo cáo', '4. Biên bản nghiệm thu, bàn giao'];
+const HOSO = [
+  { id: 'h41', name: 'GV-0141 · Lập báo cáo tổng kết năm 2026', owner: 'Phạm Thu Hà', upd: '03/12/2026', days: 1, miss: [4], files: 6, rv: 'chua' },
+  { id: 'h38', name: 'GV-0138 · Rà soát quy chế chi tiêu nội bộ', owner: 'Đỗ Văn Long', upd: '28/11/2026', days: 6, miss: [3, 4], files: 5, rv: 'chua' },
+  { id: 'h36', name: 'GV-0136 · Báo cáo an toàn vệ sinh lao động quý 4', owner: 'Phạm Thu Hà', upd: '02/12/2026', days: 2, miss: [4], files: 6, rv: 'cn', rvBy: 'Phạm Thu Hà · 02/12' },
+  { id: 'h44', name: 'GV-0144 · Chuẩn bị hội nghị người lao động', owner: 'Lê Minh Tâm', upd: '01/12/2026', days: 3, miss: [3, 4], files: 4, rv: 'chua' },
+  { id: 'h33', name: 'GV-0133 · Tổng hợp nhu cầu đào tạo 2027', owner: 'Đỗ Văn Long', upd: '30/11/2026', days: 4, miss: [4], files: 6, rv: 'chua' },
+  { id: 'h29', name: 'GV-0129 · Cập nhật danh mục hồ sơ lưu trữ', owner: 'Phạm Thu Hà', upd: '28/11/2026', days: 6, miss: [], files: 7, rv: 'cn', rvBy: 'Phạm Thu Hà · 01/12' },
+  { id: 'd07', name: 'DA-07 · Số hóa hồ sơ lưu trữ 2026', owner: 'Phạm Thu Hà', upd: '04/12/2026', days: 0, miss: [4], files: 84, rv: 'cn', rvBy: 'Phạm Thu Hà · 03/12' },
+  { id: 'd09', name: 'DA-09 · Chuyển đổi số văn phòng', owner: 'Lê Minh Tâm', upd: '12/05/2026', days: 206, miss: [2, 3, 4], files: 2, rv: 'chua' },
+  { id: 'vb', name: 'Văn bản đến – đi 2026', owner: 'Nguyễn Văn An', upd: '04/12/2026', days: 0, miss: null, files: 48, rv: 'chua' },
+  { id: 'qc', name: 'Quy chế, quy định nội bộ', owner: null, creator: 'Đỗ Văn Long', upd: '20/03/2026', days: 259, miss: null, files: 14, rv: null }
+];
+const TPL = {
+  1: [['Kế hoạch thực hiện.docx', '182 KB'], ['Quyết định giao nhiệm vụ.pdf', '340 KB']],
+  2: [['Dự thảo lần 2.docx', '264 KB'], ['Số liệu tổng hợp.xlsx', '96 KB'], ['Góp ý các phòng.docx', '58 KB']],
+  3: [['Báo cáo chính thức.pdf', '1,1 MB']],
+  4: [['Biên bản nghiệm thu.pdf', '420 KB']]
+};
+const EXPL = {
+  'h44-1': [['QĐ thành lập Ban tổ chức hội nghị.pdf', '340 KB', 'Lê Minh Tâm', '24/11/2026', 10], ['Kế hoạch tổ chức hội nghị NLĐ 2026.docx', '184 KB', 'Lê Minh Tâm', '01/12/2026', 3]],
+  'h44-2': [['Danh sách đại biểu dự kiến.xlsx', '64 KB', 'Lê Minh Tâm', '28/11/2026', 6], ['Dự thảo báo cáo tại hội nghị.docx', '212 KB', 'Phạm Thu Hà', '30/11/2026', 4]],
+  'd07-1': [['Kế hoạch số hóa 2026.pdf', '620 KB', 'Phạm Thu Hà', '12/01/2026', 326], ['QĐ phê duyệt dự án DA-07.pdf', '410 KB', 'Nguyễn Văn An', '20/01/2026', 318]],
+  'd07-2': [['Danh mục hồ sơ đã quét đợt 1.xlsx', '2,4 MB', 'Phạm Thu Hà', '04/12/2026', 0], ['Biên bản kiểm đếm kho tầng 1.pdf', '1,8 MB', 'Lê Minh Tâm', '27/11/2026', 7], ['Báo cáo tiến độ tháng 11.docx', '188 KB', 'Phạm Thu Hà', '01/12/2026', 3]],
+  'd07-3': [],
+  'd07-3a': [['Kho tầng 2 - dãy A.jpg', '3,2 MB', 'Lê Minh Tâm', '02/12/2026', 2], ['Kho tầng 2 - dãy B.jpg', '3,0 MB', 'Lê Minh Tâm', '02/12/2026', 2], ['Kho tầng 2 - giá kệ.jpg', '2,7 MB', 'Lê Minh Tâm', '02/12/2026', 2]]
+};
+const DIRECT = {
+  d07: [['Thuyết minh dự án DA-07.docx', '1,2 MB', 'Phạm Thu Hà', '04/12/2026', 0], ['Dự toán kinh phí 2026.xlsx', '146 KB', 'Phạm Thu Hà', '15/11/2026', 19], ['Hướng dẫn đặt tên tệp quét.pdf', '98 KB', 'Phạm Thu Hà', '02/10/2025', 428]],
+  vb: [['Sổ theo dõi văn bản 2026.xlsx', '312 KB', 'Nguyễn Văn An', '04/12/2026', 0], ['CV đến 1452 - hướng dẫn quyết toán.pdf', '1,2 MB', 'Nguyễn Văn An', '03/12/2026', 1], ['CV đi 318 - báo cáo quý 4.docx', '210 KB', 'Nguyễn Văn An', '01/12/2026', 3], ['CV đến 1398 - lịch nghỉ Tết.pdf', '420 KB', 'Nguyễn Văn An', '20/11/2026', 14]],
+  qc: [['Quy chế chi tiêu nội bộ 2025.pdf', '880 KB', 'Đỗ Văn Long', '20/03/2026', 259], ['Quy chế làm việc.pdf', '640 KB', 'Đỗ Văn Long', '14/03/2026', 265], ['Quy chế văn thư lưu trữ.pdf', '510 KB', 'Đỗ Văn Long', '10/01/2025', 693], ['Quy định công tác phí.docx', '120 KB', 'Đỗ Văn Long', '05/12/2024', 729]],
+  r2: [['Biên bản họp giao ban.docx', '42 KB', 'Nguyễn Văn An', '02/12/2026', 2], ['Danh sách việc cá nhân.xlsx', '36 KB', 'Nguyễn Văn An', '28/11/2026', 6]]
+};
+const EXTRA = { d07: 12, vb: 44, qc: 10, 'd07-3a': 3, 'd07-2': 58 };
+const N = {};
+const add = (id, o) => { N[id] = Object.assign({ id, kids: [], files: [] }, o); if (o.parent) N[o.parent].kids.push(id); };
+const extOf = (n) => n.split('.').pop().toLowerCase();
+const mk = (f, owner, upd, days) => ({ name: f[0], size: f[1], owner: f[2] || owner, upd: f[3] || upd, days: f.length > 4 ? f[4] : days, ext: extOf(f[0]) });
+add('r1', { name: 'Kho dùng chung · Phòng Tổng hợp', parent: null, kind: 'root', owner: 'Nguyễn Văn An', upd: '04/12/2026', days: 0 });
+HOSO.forEach((h) => {
+  add(h.id, { name: h.name, parent: 'r1', kind: 'hs', owner: h.owner, upd: h.upd, days: h.days, hs: h });
+  N[h.id].files = (DIRECT[h.id] || []).map((f) => mk(f, h.owner || h.creator, h.upd, h.days));
+  if (h.miss) KHUNG.forEach((k, i) => {
+    const nid = h.id + '-' + (i + 1);
+    const missing = h.miss.indexOf(i + 1) >= 0;
+    add(nid, { name: k, parent: h.id, kind: 'ngan', owner: h.owner, inh: true, upd: h.upd, days: h.days, missing });
+    const list = EXPL[nid] || (missing ? [] : TPL[i + 1]);
+    N[nid].files = list.map((f) => mk(f, h.owner, h.upd, h.days));
+  });
+});
+add('d07-3a', { name: 'Ảnh chụp kho tầng 2', parent: 'd07-3', kind: 'sub', owner: 'Phạm Thu Hà', inh: true, upd: '02/12/2026', days: 2 });
+N['d07-3a'].files = EXPL['d07-3a'].map((f) => mk(f, 'Phạm Thu Hà', '02/12/2026', 2));
+add('r2', { name: 'Kho riêng · Nguyễn Văn An', parent: null, kind: 'root', owner: 'Nguyễn Văn An', upd: '02/12/2026', days: 2 });
+N.r2.files = DIRECT.r2.map((f) => mk(f, 'Nguyễn Văn An', '02/12/2026', 2));
+const ROOTS = ['r1', 'r2'];
+const cntOf = (n) => n.kids.length + n.files.length + (EXTRA[n.id] || 0);
+const pathOf = (id) => { const p = []; let c = id; while (c) { p.unshift(c); c = N[c].parent; } return p; };
+const subtreeFiles = (id, out) => { const n = N[id]; n.files.forEach((f) => out.push(Object.assign({ inName: n.name }, f))); n.kids.forEach((k) => subtreeFiles(k, out)); return out; };
+const EXT_CLS = { pdf: 'gd-ic p', xlsx: 'gd-ic x', docx: 'gd-ic w', jpg: 'gd-ic i' };
+const QUICK = [['today', 'Hôm nay'], ['7', '7 ngày'], ['30', '30 ngày'], ['y26', 'Năm 2026'], ['y25', 'Năm 2025']];
+const FTYPES = [['pdf', 'PDF'], ['docx', 'Word'], ['xlsx', 'Excel'], ['jpg', 'Ảnh']];
+const qMatch = (q, f) => q === 'today' ? f.days === 0 : q === '7' ? f.days <= 7 : q === '30' ? f.days <= 30 : q === 'y26' ? f.upd.slice(-4) === '2026' : q === 'y25' ? f.upd.slice(-4) === '2025' : true;
+const MENU_ALL = [
+  ['Mở', 'mở thư mục hoặc xem trước tệp', 'all'], ['Tải về', 'theo quyền tải của bạn', 'file'], ['Chia sẻ', 'cho người, phòng hoặc qua đường dẫn, có hạn dùng', 'all'], ['Đổi tên', 'đổi tên thư mục hoặc tệp', 'all'],
+  ['Nhân bản…', 'sao chép cấu trúc thư mục con, không kèm tệp', 'folder'], ['Phân người quản lý…', 'chỉ Lãnh đạo phòng và quản trị', 'folder'],
+  ['Di chuyển tới…', 'chọn thư mục đích', 'all'], ['Xóa', 'vào thùng rác, khôi phục được trong 72 giờ', 'all']
+];
+const UPLOADS = [
+  { n: 'Bien_ban_ban_giao_dot1.pdf', pct: 100, st: 'Đã tải lên', chip: 'chip chip-ok', pb: 'gd-pb ok' },
+  { n: 'Danh_muc_ho_so_bo_sung.xlsx', pct: 64, st: 'Đang tải 64%', chip: 'chip chip-info', pb: 'gd-pb' },
+  { n: 'Video_kho_luu_tru.mp4', pct: 0, st: 'Vượt 50 MB', chip: 'chip chip-err', pb: 'gd-pb' }
+];
+const CT_FIELDS = [
+  ['Thư mục cha', 'Kho dùng chung · Phòng Tổng hợp'], ['Đường dẫn', 'Kho dùng chung / DA-07 · Số hóa hồ sơ lưu trữ 2026'], ['Gắn với', 'Dự án DA-07'], ['Khung đã áp', 'Hồ sơ công việc · 4 ngăn cấp 2'],
+  ['Tổng số tệp', '84 tệp · 1,1 GB'], ['Đang thiếu', '4. Biên bản nghiệm thu, bàn giao'], ['Cập nhật gần nhất', '04/12/2026 09:12 · Phạm Thu Hà'], ['Kỳ rà soát', 'Rà soát hồ sơ 2026 · Đã cập nhật']
+];
+const CT_NGAN = [
+  { name: '1. Kế hoạch, quyết định', files: '2', st: 'Có tài liệu', chip: 'chip chip-ok' },
+  { name: '2. Tài liệu làm việc', files: '61', st: 'Có tài liệu', chip: 'chip chip-ok' },
+  { name: '3. Sản phẩm, báo cáo', files: '0 trực tiếp · 6 ở thư mục con', st: 'Có tài liệu', chip: 'chip chip-ok', note: 'tệp nằm trong “Ảnh chụp kho tầng 2”' },
+  { name: '4. Biên bản nghiệm thu, bàn giao', files: '0', st: 'Đang thiếu', chip: 'chip chip-err' }
+];
+const CT_MGR = [
+  { name: 'Phạm Thu Hà', src: 'giao tại thư mục này · 15/11/2026', inh: false },
+  { name: 'Nguyễn Văn An', src: 'thừa kế từ “Kho dùng chung · Phòng Tổng hợp”', inh: true }
+];
+const CT_HIST = [
+  { at: '04/12 09:12', who: 'Phạm Thu Hà', t: 'tải lên “Danh mục hồ sơ đã quét đợt 1.xlsx” vào 2. Tài liệu làm việc' },
+  { at: '03/12 10:24', who: 'Phạm Thu Hà', t: 'xác nhận rà soát: Đã cập nhật' },
+  { at: '02/12 15:40', who: 'Lê Minh Tâm', t: 'tải lên 6 ảnh vào 3. Sản phẩm, báo cáo › Ảnh chụp kho tầng 2' },
+  { at: '01/12 08:00', who: 'Luồng “Nhắc kỳ rà soát”', t: 'gửi thông báo mở kỳ Rà soát hồ sơ 2026 tới người phụ trách' },
+  { at: '20/11 14:05', who: 'Nguyễn Văn An', t: 'đổi người phụ trách: Đỗ Văn Long → Phạm Thu Hà' },
+  { at: '15/11 09:30', who: 'Luồng “Áp khung thư mục”', t: 'áp khung “Hồ sơ công việc”: tạo 4 ngăn' }
+];
+const SH_NOTE = { nguoi: 'Chọn một người trong công ty. Người đó thấy mục này đến hết hạn dùng.', phong: 'Chia sẻ cho toàn bộ một phòng: mọi người trong phòng đó thấy mục này đến hết hạn dùng.', link: 'Tạo một đường dẫn có hạn dùng: người trong công ty có đường dẫn mở được sau khi đăng nhập MiraiKobo, không cần chia sẻ đích danh.' };
+const CV_ATT = [
+  { n: 'Danh sách đại biểu dự kiến (bản 28/11).xlsx', src: 'Báo cáo tuần 23/11–29/11 · Lê Minh Tâm' },
+  { n: 'Ảnh khảo sát hội trường.jpg', src: 'Báo cáo tuần 16/11–22/11 · Lê Minh Tâm' },
+  { n: 'Phiếu đăng ký tham luận.docx', src: 'Hồ sơ Điều chỉnh công việc · 25/11' }
+];
+const KT = [
+  { id: 'k1', name: 'Hồ sơ công việc', owner: 'Khung chung', desc: 'Bộ ngăn chuẩn cho mỗi công việc, dự án.', off: false, applied: ['Phòng Tổng hợp · 15/11/2026 09:30', 'Phòng Kỹ thuật · 20/11/2026 10:12'], rows: [[0, '1. Kế hoạch, quyết định'], [0, '2. Tài liệu làm việc'], [1, 'Dự thảo'], [1, 'Số liệu'], [0, '3. Sản phẩm, báo cáo'], [0, '4. Biên bản nghiệm thu, bàn giao']], created: '2. Tài liệu làm việc › Dự thảo, 2. Tài liệu làm việc › Số liệu' },
+  { id: 'k2', name: 'Hồ sơ hội nghị', owner: 'Khung của Phòng Tổng hợp', desc: 'Hội nghị người lao động, hội nghị tổng kết.', off: false, applied: ['Phòng Tổng hợp · 24/11/2026 16:02'], rows: [[0, '1. Kế hoạch, quyết định'], [0, '2. Đại biểu, khách mời'], [0, '3. Tài liệu hội nghị'], [1, 'Báo cáo'], [1, 'Tham luận'], [0, '4. Biên bản, nghị quyết']], created: '3. Tài liệu hội nghị › Báo cáo, 3. Tài liệu hội nghị › Tham luận' },
+  { id: 'k3', name: 'Văn bản đến – đi', owner: 'Khung chung', desc: 'Theo quý, tách văn bản đến và đi.', off: true, applied: [], rows: [[0, 'Quý 1'], [1, 'Văn bản đến'], [1, 'Văn bản đi'], [0, 'Quý 2'], [0, 'Quý 3'], [0, 'Quý 4']], created: 'Quý 1 › Văn bản đến, Quý 1 › Văn bản đi' }
+];
+const hlParts = (text, term) => {
+  if (!term) return [{ t: text, cls: '' }];
+  const i = text.toLowerCase().indexOf(term.toLowerCase());
+  if (i < 0) return [{ t: text, cls: '' }];
+  return [{ t: text.slice(0, i), cls: '' }, { t: text.slice(i, i + term.length), cls: 'gd-hl' }, { t: text.slice(i + term.length), cls: '' }];
+};
+const relDays = (d) => d === 0 ? 'Hôm nay' : d < 31 ? d + ' ngày trước' : d < 365 ? Math.round(d / 30) + ' tháng trước' : 'hơn 1 năm trước';
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const set = (p) => this.setState(p);
+    const screen = s.screen || 'kho';
+    const scr = SCREENS.find((x) => x.id === screen);
+    const curId = s.cur || 'd07';
+    const cur = N[curId];
+    const q = s.q || null;
+    const ft = s.ft || null;
+    const filtering = !!(q || ft);
+    const vbOk = s.vbOk || null;
+    const path = pathOf(curId);
+    const expanded = {};
+    path.forEach((p) => { expanded[p] = true; });
+    const tree = [];
+    const walk = (id, depth) => {
+      const n = N[id];
+      const isOpen = !!expanded[id];
+      const missing = n.kind === 'ngan' && n.missing;
+      tree.push({ name: n.name, pad: 6 + depth * 14, car: n.kids.length ? (isOpen ? '▾' : '▸') : '', d: n.kind === 'root' ? (id === 'r2' ? DI.user : DI.home) : DI.folder, count: missing ? 'trống' : String(cntOf(n)), on: id === curId, cls: 'gd-ti' + (id === curId ? ' on' : '') + (n.kind === 'root' ? ' root' : '') + (missing ? ' miss' : ''), pick: () => set({ cur: id, menu: null, cf: false }) });
+      if (isOpen) n.kids.forEach((k) => walk(k, depth + 1));
+    };
+    ROOTS.forEach((r) => walk(r, 0));
+    const crumbs = path.map((id, i) => ({ name: N[id].name, sepCls: 'gd-sep' + (i === 0 ? ' no' : ''), cls: 'gd-cb' + (id === curId ? ' cur' : ''), pick: () => set({ cur: id, menu: null }) }));
+    let rows = [];
+    if (filtering) {
+      rows = subtreeFiles(curId, []).filter((f) => qMatch(q, f) && (!ft || f.ext === ft)).map((f, i) => ({ key: 'f' + i, name: f.name, kind: 'file', size: f.size, upd: f.upd, c5: f.inName, ini: '', hasAv: false, inh: false, d: f.ext === 'jpg' ? DI.img : DI.file, icCls: EXT_CLS[f.ext] || 'gd-ic w', open: () => {} }));
+    } else {
+      rows = cur.kids.map((k) => {
+        const n = N[k];
+        const isHs = n.kind === 'hs';
+        const owner = n.owner || ('Chưa phân · người tạo ' + n.hs.creator);
+        const mine = isHs && n.owner === 'Nguyễn Văn An';
+        const missing = n.kind === 'ngan' && n.missing;
+        return { key: k, name: n.name, kind: 'folder', size: cntOf(n) + ' mục', upd: n.upd, c5: owner, ini: n.owner ? INI[n.owner] : '?', hasAv: true, inh: !!n.inh, d: DI.folder, icCls: 'gd-ic', hasTag: missing, tag: 'Đang thiếu', tagCls: 'chip chip-err', open: () => set({ cur: k, menu: null }), mine };
+      }).concat(cur.files.map((f, i) => ({ key: curId + 'f' + i, name: f.name, kind: 'file', size: f.size, upd: f.upd, c5: f.owner, ini: INI[f.owner] || '', hasAv: true, inh: false, d: f.ext === 'jpg' ? DI.img : DI.file, icCls: EXT_CLS[f.ext] || 'gd-ic w', open: () => {} })));
+    }
+    const menuKey = s.menu || null;
+    const menuRow = rows.find((r) => r.key === menuKey);
+    rows = rows.map((r) => Object.assign({}, r, {
+      cls: 'gd-row' + (r.kind === 'folder' ? ' fd' : '') + (r.key === menuKey ? ' act' : ''),
+      aria: 'Chọn ' + r.name, hasTag: !!r.hasTag, tag: r.tag || '', tagCls: r.tagCls || 'chip chip-plain',
+      hasRv: !!r.mine, rv: vbOk ? (vbOk === 'cn' ? 'Đã cập nhật' : 'Không có bản mới') : 'Xác nhận…', rvCls: 'gd-rvb' + (vbOk ? '' : ' chua'), rvPick: () => set({ cf: true, menu: null }),
+      menu: () => set({ menu: r.key === menuKey ? null : r.key, cf: false })
+    }));
+    const shownN = rows.length;
+    const totalN = filtering ? shownN : cntOf(cur);
+    const ctRes = s.ctRes || 'cn';
+    const shT = s.shT || 'link';
+    const shQ = s.shQ || 'xem';
+    const recv = s.recv || 'ok';
+    const linkRevoked = recv === 'rev';
+    const th = s.th || 180;
+    const kf = s.kf || 'all';
+    const of = s.of || null;
+    const nf = s.nf || null;
+    const srch = s.srch || '';
+    const role = s.role || 'ld';
+    const rtab = s.rtab || 'tq';
+    const asPt = role === 'pt' && screen === 'bc';
+    const kyOpen = s.kyOpen !== false;
+    const rem = s.rem || {};
+    const rvOf = (h) => (h.id === 'vb' && vbOk) ? vbOk : h.rv;
+    const R = HOSO.map((h) => ({ h, rv: rvOf(h), stale: h.days > th, missN: h.miss ? h.miss.length : 0 }));
+    const cnt = {
+      all: R.length, miss: R.filter((x) => x.missN > 0).length, nok: R.filter((x) => x.h.miss === null).length, stale: R.filter((x) => x.stale).length,
+      un: R.filter((x) => x.rv === 'chua').length, noown: R.filter((x) => !x.h.owner).length
+    };
+    const kc = (n, bad) => 'gd-kpi' + (n === 0 ? ' ok' : ' ' + bad);
+    const kpiDefs = [['all', cnt.all, 'Tổng hồ sơ', ''], ['miss', cnt.miss, 'Đang thiếu ngăn', 'warn'], ['nok', cnt.nok, 'Chưa dựng khung', 'warn'], ['stale', cnt.stale, 'Chưa cập nhật', 'err']];
+    if (kyOpen) kpiDefs.push(['un', cnt.un, 'Chưa xác nhận', 'warn']);
+    kpiDefs.push(['noown', cnt.noown, 'Chưa phân người phụ trách', 'warn']);
+    const kpis = kpiDefs.map(([id, n, label, bad]) => ({ n: String(n), label, on: kf === id, cls: (id === 'all' ? 'gd-kpi' : kc(n, bad)) + (kf === id ? ' on' : ''), pick: () => set({ kf: id, rtab: id === 'all' ? rtab : 'ct' }) }));
+    kpis.push({ n: String(HOSO.reduce((a, h) => a + h.files, 0)), label: 'Tệp · 1,5 GB', on: false, cls: 'gd-kpi na', pick: () => {} });
+    const kyTotal = R.filter((x) => x.h.owner).length;
+    const kyCn = R.filter((x) => x.rv === 'cn').length;
+    const kyKm = R.filter((x) => x.rv === 'km').length;
+    const byOwner = {};
+    R.forEach((x) => {
+      const k = x.h.owner || 'Chưa phân';
+      if (!byOwner[k]) byOwner[k] = { name: k, n: 0, miss: 0, stale: 0, un: 0, files: 0, lastD: 9999, last: '—' };
+      const p = byOwner[k];
+      p.n += 1; if (x.missN > 0) p.miss += 1; if (x.stale) p.stale += 1; if (x.rv === 'chua') p.un += 1; p.files += x.h.files;
+      if (x.h.days < p.lastD) { p.lastD = x.h.days; p.last = x.h.upd.slice(0, 5); }
+    });
+    const people = Object.keys(byOwner).map((k) => byOwner[k]).sort((a, b) => (b.un - a.un) || (b.stale - a.stale) || (b.n - a.n)).map((p) => ({
+      name: p.name, ini: INI[p.name] || '?', n: String(p.n), miss: String(p.miss), stale: String(p.stale), un: p.name === 'Chưa phân' ? '—' : (p.un ? String(p.un) : 'Xong'), files: String(p.files), last: p.last,
+      staleCls: p.stale ? 'chip chip-err' : '', unCls: p.name === 'Chưa phân' ? '' : (p.un ? 'chip chip-warn' : 'chip chip-ok'),
+      open: () => set({ rtab: 'ct', of: p.name, kf: 'all', nf: null })
+    }));
+    const kyWho = Object.keys(byOwner).map((k) => byOwner[k]).filter((p) => p.un > 0 && p.name !== 'Chưa phân').sort((a, b) => b.un - a.un).map((p) => ({ name: p.name, ini: INI[p.name] || '?', n: String(p.un), sent: !!rem[p.name], notSent: !rem[p.name], remind: () => set({ rem: Object.assign({}, rem, { [p.name]: true }) }) }));
+    const ky = { total: kyTotal, done: kyCn + kyKm, cn: kyCn, km: kyKm, left: kyTotal - kyCn - kyKm, people: kyWho.length, pct: Math.round((kyCn + kyKm) * 100 / kyTotal) };
+    const lt = KHUNG.map((k, i) => {
+      const n = R.filter((x) => x.h.miss && x.h.miss.indexOf(i + 1) >= 0).length;
+      return { name: k, n: String(n), pct: Math.round(n * 100 / 8), cls: 'gd-lt' + (nf === i + 1 ? ' on' : ''), pick: () => set({ nf: i + 1, rtab: 'ct', kf: 'all', of: null }) };
+    });
+    const term = srch.trim();
+    const dAll = R.filter((x) => {
+      if (kf === 'miss' && !(x.missN > 0)) return false;
+      if (kf === 'nok' && x.h.miss !== null) return false;
+      if (kf === 'stale' && !x.stale) return false;
+      if (kf === 'un' && x.rv !== 'chua') return false;
+      if (kf === 'noown' && x.h.owner) return false;
+      if (of && (x.h.owner || 'Chưa phân') !== of) return false;
+      if (nf && !(x.h.miss && x.h.miss.indexOf(nf) >= 0)) return false;
+      if (term) {
+        const t = term.toLowerCase();
+        const missNames = (x.h.miss || []).map((m) => KHUNG[m - 1]).join(' ').toLowerCase();
+        if (x.h.name.toLowerCase().indexOf(t) < 0 && (x.h.owner || '').toLowerCase().indexOf(t) < 0 && missNames.indexOf(t) < 0) return false;
+      }
+      return true;
+    });
+    const dRows = dAll.map((x, i) => {
+      const h = x.h;
+      const missNames0 = (h.miss || []).map((m) => KHUNG[m - 1]);
+      const tl = term.toLowerCase();
+      const missNames = term ? missNames0.filter((m) => m.toLowerCase().indexOf(tl) >= 0).concat(missNames0.filter((m) => m.toLowerCase().indexOf(tl) < 0)) : missNames0;
+      let missParts;
+      if (h.miss === null) missParts = [{ t: 'Chưa dựng khung', cls: 'chip chip-plain' }];
+      else if (!missNames.length) missParts = [{ t: 'Đủ 4 ngăn', cls: 'gd-new' }];
+      else {
+        const shown = missNames.slice(0, 2);
+        missParts = [];
+        shown.forEach((m, j) => { hlParts(m, term).forEach((p) => missParts.push(p)); if (j < shown.length - 1) missParts.push({ t: ', ', cls: '' }); });
+        if (missNames.length > 2) missParts.push({ t: ' +' + (missNames.length - 2), cls: 'muted' });
+      }
+      const nameHit = term && h.name.toLowerCase().indexOf(term.toLowerCase()) >= 0;
+      const missHit = term && missNames.join(' ').toLowerCase().indexOf(term.toLowerCase()) >= 0;
+      const st = x.stale ? ['Chưa cập nhật', 'chip chip-err'] : h.miss === null ? ['Chưa dựng khung', 'chip chip-plain'] : x.missN ? ['Đang thiếu', 'chip chip-warn'] : ['Đủ ngăn', 'chip chip-ok'];
+      const mineUn = h.owner === 'Nguyễn Văn An' && x.rv === 'chua' && role === 'ld';
+      const rvChip = x.rv === 'cn' ? ['Đã cập nhật', 'chip chip-ok'] : x.rv === 'km' ? ['Không có bản mới', 'chip chip-ok'] : x.rv === 'chua' ? ['Chưa xác nhận', 'chip chip-warn'] : ['—', ''];
+      return {
+        i: String(i + 1), nameParts: hlParts(h.name, term), hasMatchNote: !!(missHit && !nameHit), owner: h.owner || 'Chưa phân', hasCreator: !h.owner, creator: h.owner ? '' : 'người tạo: ' + h.creator,
+        missParts, missSub: h.miss === null ? 'không có ngăn con' : (h.miss.length + '/4 ngăn trống' + (h.id === 'd07' ? ' · đếm cả nhánh' : '')), files: String(h.files), upd: h.upd, updRel: relDays(h.days),
+        st: st[0], stChip: st[1], rvBtn: kyOpen && mineUn, rvChipOn: !(kyOpen && mineUn), rv: kyOpen ? rvChip[0] : '—', rvChip: kyOpen ? rvChip[1] : '', rvBy: kyOpen ? (x.rv === 'cn' ? (h.rvBy || '') : x.rv === 'km' ? 'Nguyễn Văn An · 04/12' : '') : '',
+        rvPick: () => set({ screen: 'kho', cur: 'r1', cf: true })
+      };
+    });
+    const rChips = [];
+    const KF_LABEL = { miss: 'Đang thiếu ngăn', nok: 'Chưa dựng khung', stale: 'Chưa cập nhật', un: 'Chưa xác nhận', noown: 'Chưa phân người phụ trách' };
+    if (kf !== 'all') rChips.push({ label: KF_LABEL[kf], aria: 'Bỏ lọc ' + KF_LABEL[kf], remove: () => set({ kf: 'all' }) });
+    if (of) rChips.push({ label: 'Người: ' + of, aria: 'Bỏ lọc người', remove: () => set({ of: null }) });
+    if (nf) rChips.push({ label: 'Thiếu: ' + KHUNG[nf - 1], aria: 'Bỏ lọc ngăn', remove: () => set({ nf: null }) });
+    if (term) rChips.push({ label: '“' + term + '”', aria: 'Bỏ từ khóa', remove: () => set({ srch: '' }) });
+    const myUn = R.filter((x) => x.h.owner === 'Nguyễn Văn An' && x.rv === 'chua').length;
+    const kt = KT.find((k) => k.id === (s.kt || 'k1'));
+    const ktRows = kt.rows.map(([lv, t]) => ({ t, ml: lv * 28, lvl: lv === 0 ? 'cấp 2 · loại hồ sơ' : 'cấp 3' }));
+    const h44 = N.h44;
+    const cvNgan = h44.kids.map((k) => {
+      const n = N[k];
+      return { name: n.name, chip: n.missing ? 'chip chip-err' : 'chip chip-ok', st: n.missing ? 'Đang thiếu' : n.files.length + ' tệp', empty: !n.files.length, files: n.files.map((f) => ({ name: f.name, size: f.size, owner: f.owner, upd: f.upd.slice(0, 5), icCls: EXT_CLS[f.ext] || 'gd-ic w' })) };
+    });
+    const shares = [
+      { who: 'Trần Quốc Bảo', sub: 'Giám đốc · một người', lvl: 'Xem và tải về', st: 'đến 31/12/2026', chip: 'chip chip-ok', isLink: false, canRevoke: true, revoke: () => {} },
+      { who: 'Phòng Kế hoạch', sub: 'cả phòng', lvl: 'Xem', st: 'Đã hết hạn 30/11', chip: 'chip chip-plain', isLink: false, canRevoke: false, revoke: () => {} },
+      { who: 'Đường dẫn chia sẻ', sub: 'mã 7QK2-M9TD · tạo 03/12', lvl: 'Xem', st: linkRevoked ? 'Đã thu hồi' : 'đến 10/12/2026', chip: linkRevoked ? 'chip chip-err' : 'chip chip-info', isLink: !linkRevoked, canRevoke: !linkRevoked, revoke: () => set({ recv: 'rev' }) }
+    ];
+    return {
+      nav: gvNav('gvdocs', asPt ? 'cv' : 'ld'), who: asPt ? WHO6.cvLong : WHO6.ld,
+      scr,
+      screens: SCREENS.map((x) => ({ label: x.label, on: x.id === screen, cls: x.id === screen ? 'on' : '', pick: () => set({ screen: x.id, menu: null, cf: false }) })),
+      goReport: () => set({ screen: 'bc', menu: null, cf: false }),
+      goUpload: () => set({ screen: 'kho', drop: true, menu: null, cf: false }),
+      isKho: screen === 'kho', isCt: screen === 'ct', isCs: screen === 'cs', isBc: screen === 'bc', isCv: screen === 'cv', isKt: screen === 'kt',
+      tree, crumbs, cur: { name: cur.name },
+      quick: QUICK.map(([id, label]) => ({ label, on: q === id, cls: 'gd-q' + (q === id ? ' on' : ''), pick: () => set({ q: q === id ? null : id, menu: null }) })),
+      ftypes: FTYPES.map(([id, label]) => ({ label, on: ft === id, cls: 'gd-q' + (ft === id ? ' on' : ''), pick: () => set({ ft: ft === id ? null : id, menu: null }) })),
+      filtering,
+      applied: [q ? { label: 'Cập nhật: ' + QUICK.find((x) => x[0] === q)[1], aria: 'Bỏ lọc ngày', remove: () => set({ q: null }) } : null, ft ? { label: 'Loại tệp: ' + FTYPES.find((x) => x[0] === ft)[1], aria: 'Bỏ lọc loại tệp', remove: () => set({ ft: null }) } : null].filter(Boolean),
+      clearFilters: () => set({ q: null, ft: null }),
+      rowCount: String(rows.length),
+      rvPending: !vbOk, rvDone: !!vbOk, goRoot: () => set({ cur: 'r1', menu: null }),
+      listCls: 'gd-list' + (s.drop ? ' over' : ''),
+      col5: filtering ? 'Nằm trong' : 'Phụ trách',
+      rows, noRows: rows.length === 0,
+      emptyText: filtering ? 'Không tìm thấy mục nào khớp bộ lọc hiện tại.' : 'Thư mục trống. Kéo tệp từ máy thả vào đây, hoặc bấm “Tải file lên”.',
+      footText: filtering ? rows.length + ' kết quả trong cả nhánh' : (shownN < totalN ? 'Đang hiện ' + shownN + ' / ' + totalN + ' mục · trang 1' : totalN + ' mục'),
+      dropping: !!s.drop, notDropping: !s.drop, toggleDrop: () => set({ drop: !s.drop, menu: null, cf: false }),
+      uploads: UPLOADS.map((u) => ({ n: u.n, pct: u.pct, st: u.st, chip: u.chip, pbCls: u.pb })),
+      menuOpen: !!menuRow, menuName: menuRow ? menuRow.name : '',
+      menuItems: MENU_ALL.filter((m) => m[2] === 'all' || (menuRow && m[2] === menuRow.kind)).map((m) => ({ t: m[0], v: m[1], cls: 'gd-mi' + (m[0] === 'Xóa' ? ' dan' : '') })),
+      closeMenu: () => set({ menu: null }),
+      cfOpen: !!s.cf && screen === 'kho',
+      cfOpts: [['cn', 'Đã cập nhật'], ['km', 'Không có bản mới']].map(([id, label]) => ({ label, on: (s.cfRes || 'cn') === id, cls: (s.cfRes || 'cn') === id ? 'on' : '', pick: () => set({ cfRes: id }) })),
+      closeCf: () => set({ cf: false }), sendCf: () => set({ cf: false, vbOk: s.cfRes || 'cn' }),
+      ctFields: CT_FIELDS.map(([k, v]) => ({ k, v })),
+      ctNgan: CT_NGAN.map((g) => ({ name: g.name, files: g.files, st: g.st, chip: g.chip, hasNote: !!g.note, note: g.note || '' })),
+      ctMgr: CT_MGR.map((m) => ({ name: m.name, ini: INI[m.name], src: m.src, canRemove: !m.inh, isInh: m.inh })),
+      ctOpts: [['cn', 'Đã cập nhật'], ['km', 'Không có bản mới']].map(([id, label]) => ({ label, on: ctRes === id, cls: ctRes === id ? 'on' : '', pick: () => set({ ctRes: id }) })),
+      ctOptNote: ctRes === 'cn' ? 'Người phụ trách đã bổ sung tài liệu trong kỳ.' : 'Hồ sơ không thay đổi trong kỳ, vẫn tính là đã xác nhận.',
+      ctHist: CT_HIST,
+      shTargets: [['nguoi', 'Một người'], ['phong', 'Cả phòng'], ['link', 'Đường dẫn']].map(([id, label]) => ({ label, on: shT === id, cls: shT === id ? 'on' : '', pick: () => set({ shT: id }) })),
+      shNote: SH_NOTE[shT],
+      shLevels: [['xem', 'Xem'], ['tai', 'Xem và tải về'], ['sua', 'Xem, tải về và sửa']].map(([id, label]) => ({ label, on: shQ === id, cls: shQ === id ? 'on' : '', pick: () => set({ shQ: id }) })),
+      shares,
+      recvStates: [['ok', 'Còn hạn'], ['exp', 'Hết hạn'], ['rev', 'Đã thu hồi']].map(([id, label]) => ({ label, on: recv === id, cls: recv === id ? 'on' : '', pick: () => set({ recv: id }) })),
+      recvOk: recv === 'ok', recvBad: recv !== 'ok',
+      recvMsg: recv === 'exp' ? 'Đường dẫn này đã hết hạn dùng từ 10/12/2026. Hãy nhờ người chia sẻ gửi lại đường dẫn mới.' : 'Người chia sẻ đã thu hồi đường dẫn này.',
+      rTabs: (role === 'pt' ? [['ct', 'Chi tiết · hồ sơ của tôi'], ['tq', 'Tổng quan']] : [['tq', 'Tổng quan'], ['ct', myUn ? 'Chi tiết · ' + myUn + ' của bạn chưa xác nhận' : 'Chi tiết']]).map(([id, label]) => ({ label, on: rtab === id, cls: rtab === id ? 'on' : '', pick: () => set({ rtab: id }) })),
+      roles: [['ld', 'Lãnh đạo'], ['pt', 'Người phụ trách']].map(([id, label]) => ({ label, on: role === id, cls: role === id ? 'on' : '', pick: () => set(id === 'pt' ? { role: id, rtab: 'ct', of: 'Đỗ Văn Long', kf: 'all', nf: null } : { role: id, rtab: 'tq', of: null }) })),
+      ths: [[90, '3 tháng'], [180, '6 tháng'], [365, '1 năm']].map(([v, label]) => ({ label, on: th === v, cls: th === v ? 'on' : '', pick: () => set({ th: v }) })),
+      kyBtn: kyOpen ? 'Đóng kỳ rà soát' : 'Mở kỳ rà soát', toggleKy: () => set({ kyOpen: !kyOpen, kf: 'all' }),
+      kpis, rIsTq: rtab === 'tq', rIsCt: rtab === 'ct', kyOpen, kyClosed: !kyOpen, ky, kyWho, lt, people,
+      srch, setSrch: (e) => set({ srch: (e && e.target && typeof e.target.value === 'string') ? e.target.value : '' }), rChips, rCount: String(dRows.length), dRows, rNone: dRows.length === 0,
+      openH44: () => set({ screen: 'kho', cur: 'h44' }),
+      cvNgan, cvAtt: CV_ATT,
+      kts: KT.map((k) => ({ name: k.name, owner: k.owner, desc: k.desc, count: String(k.rows.length), appliedN: String(k.applied.length), isOff: k.off, cls: 'gd-kc' + (k.id === kt.id ? ' on' : '') + (k.off ? ' off' : ''), pick: () => set({ kt: k.id, ap: false }) })),
+      kt: { name: kt.name, owner: kt.owner, desc: kt.desc, rows: ktRows, kept: String(kt.rows.length - 2), created: kt.created, applied: kt.applied.map((t) => ({ t })) },
+      apOpen: !!s.ap, toggleAp: () => set({ ap: !s.ap })
+    };
+  }
+}
+</script>
+</body>
+</html>

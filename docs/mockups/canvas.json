@@ -1,0 +1,408 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 1220,
+      "is_interactive": true,
+      "title": "1a · Kết nối CSDL và đồng bộ bảng",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "ApiSource.dc.html": {
+      "expand": "fill",
+      "h": 2010,
+      "is_interactive": true,
+      "title": "1b · Nguồn dữ liệu API",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "LinkMap.dc.html": {
+      "expand": "fill",
+      "h": 1116,
+      "is_interactive": true,
+      "title": "1c · Kết nối và dịch vụ dùng chung",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Journey.dc.html": {
+      "expand": "fill",
+      "h": 841,
+      "is_interactive": true,
+      "title": "1d · Từ công thức đến giao diện: phiếu quá hạn",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "PageBuilder.dc.html": {
+      "expand": "fill",
+      "h": 990,
+      "is_interactive": true,
+      "title": "2a · Trình dựng trang",
+      "w": 1440,
+      "x": 0,
+      "y": 2610
+    },
+    "FeatureStore.dc.html": {
+      "expand": "fill",
+      "h": 2384,
+      "is_interactive": true,
+      "title": "2b · Kho tính năng",
+      "w": 1440,
+      "x": 1520,
+      "y": 2610
+    },
+    "Workspace.dc.html": {
+      "expand": "fill",
+      "h": 1372,
+      "is_interactive": true,
+      "title": "2c · Trang của tôi",
+      "w": 1440,
+      "x": 3040,
+      "y": 2610
+    },
+    "PackManage.dc.html": {
+      "expand": "fill",
+      "h": 1233,
+      "is_interactive": true,
+      "title": "2d · Quản lý gói",
+      "w": 1440,
+      "x": 4560,
+      "y": 2610
+    },
+    "MenuConfig.dc.html": {
+      "expand": "fill",
+      "is_interactive": true,
+      "w": 1440,
+      "h": 1510,
+      "title": "2e · Cấu hình menu",
+      "x": 6080,
+      "y": 2610
+    },
+    "Tables.dc.html": {
+      "expand": "fill",
+      "h": 780,
+      "is_interactive": true,
+      "title": "3a · Bảng dữ liệu",
+      "w": 1440,
+      "x": 0,
+      "y": 5594
+    },
+    "Fields.dc.html": {
+      "expand": "fill",
+      "h": 904,
+      "is_interactive": true,
+      "title": "3b · Trường và công thức",
+      "w": 1440,
+      "x": 1520,
+      "y": 5594
+    },
+    "Views.dc.html": {
+      "expand": "fill",
+      "h": 776,
+      "is_interactive": true,
+      "title": "3c · Kiểu xem và bộ lọc",
+      "w": 1440,
+      "x": 3040,
+      "y": 5594
+    },
+    "FormBuilder.dc.html": {
+      "expand": "fill",
+      "h": 1480,
+      "is_interactive": true,
+      "title": "3d · Biểu mẫu",
+      "w": 1440,
+      "x": 4560,
+      "y": 5594
+    },
+    "Automations.dc.html": {
+      "expand": "fill",
+      "h": 1250,
+      "is_interactive": true,
+      "title": "3e · Tự động hóa",
+      "w": 1440,
+      "x": 6080,
+      "y": 5594
+    },
+    "Trash.dc.html": {
+      "expand": "fill",
+      "h": 800,
+      "is_interactive": true,
+      "title": "4a · Thùng rác và ảnh chụp",
+      "w": 1440,
+      "x": 0,
+      "y": 7674
+    },
+    "ImportExport.dc.html": {
+      "expand": "fill",
+      "h": 1050,
+      "is_interactive": true,
+      "title": "4b · Nhập và xuất dữ liệu",
+      "w": 1440,
+      "x": 1520,
+      "y": 7674
+    },
+    "Webhooks.dc.html": {
+      "expand": "fill",
+      "h": 2350,
+      "is_interactive": true,
+      "title": "4c · Webhook",
+      "w": 1440,
+      "x": 3040,
+      "y": 7674
+    },
+    "Notifications.dc.html": {
+      "expand": "fill",
+      "h": 1070,
+      "is_interactive": true,
+      "title": "4d · Thông báo và tìm kiếm",
+      "w": 1440,
+      "x": 4560,
+      "y": 7674
+    },
+    "GvPack.dc.html": {
+      "expand": "fill",
+      "h": 1127,
+      "is_interactive": true,
+      "title": "5a · Bộ Giao việc: 10 gói",
+      "w": 1440,
+      "x": 0,
+      "y": 10624
+    },
+    "GvData.dc.html": {
+      "expand": "fill",
+      "h": 1510,
+      "is_interactive": true,
+      "title": "5b · Bảng Công việc",
+      "w": 1440,
+      "x": 1520,
+      "y": 10624
+    },
+    "GvWorkflow.dc.html": {
+      "expand": "fill",
+      "h": 1900,
+      "is_interactive": true,
+      "title": "5c · Quy trình công việc và hồ sơ chờ duyệt",
+      "w": 1440,
+      "x": 3040,
+      "y": 10624
+    },
+    "GvAutomation.dc.html": {
+      "expand": "fill",
+      "h": 1525,
+      "is_interactive": true,
+      "title": "5d · Tự động hóa: nhắc hạn và thông báo",
+      "w": 1440,
+      "x": 4560,
+      "y": 10624
+    },
+    "GvInterface.dc.html": {
+      "expand": "fill",
+      "h": 1050,
+      "is_interactive": true,
+      "title": "5e · Tổng quan và chi tiết công việc",
+      "w": 1440,
+      "x": 6080,
+      "y": 10624
+    },
+    "GvReportK.dc.html": {
+      "expand": "fill",
+      "h": 962,
+      "is_interactive": true,
+      "title": "5f · Báo cáo tuần và Điểm K",
+      "w": 1440,
+      "x": 7600,
+      "y": 10624
+    },
+    "GvProcesses.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "is_interactive": true,
+      "title": "5g · Danh mục quy trình",
+      "w": 1440,
+      "x": 9120,
+      "y": 10624
+    },
+    "GvTaskForm.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "title": "6a · Giao việc, đề xuất, hồi tố",
+      "w": 1440,
+      "x": 0,
+      "y": 13124
+    },
+    "GvApprovals.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "title": "6b · Duyệt hồ sơ",
+      "w": 1440,
+      "x": 1520,
+      "y": 13124
+    },
+    "GvProjects.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "is_interactive": true,
+      "title": "6c · Dự án",
+      "w": 1440,
+      "x": 3040,
+      "y": 13124
+    },
+    "GvProjectFlow.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "is_interactive": true,
+      "title": "6d · Đề nghị và duyệt dự án",
+      "w": 1440,
+      "x": 4560,
+      "y": 13124
+    },
+    "GvEvaluation.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "title": "6e · Điểm K và đánh giá năng lực",
+      "w": 1440,
+      "x": 6080,
+      "y": 13124
+    },
+    "GvReports.dc.html": {
+      "expand": "fill",
+      "h": 1090,
+      "is_interactive": true,
+      "title": "6f · Báo cáo",
+      "w": 1440,
+      "x": 7600,
+      "y": 13124
+    },
+    "GvDocuments.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "title": "6g · Kho tài liệu",
+      "w": 1440,
+      "x": 9120,
+      "y": 13124
+    },
+    "GvAdmin.dc.html": {
+      "expand": "fill",
+      "h": 1050,
+      "is_interactive": true,
+      "title": "6h · Quản trị",
+      "w": 1440,
+      "x": 10640,
+      "y": 13124
+    },
+    "GvAI.dc.html": {
+      "expand": "fill",
+      "h": 1030,
+      "is_interactive": true,
+      "title": "6i · Mức độ dùng AI",
+      "w": 1440,
+      "x": 12160,
+      "y": 13124
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-04T10:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "row1": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "1 · Nguồn dữ liệu",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "row2": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "2 · Giao diện, gói tính năng và Trang của tôi",
+      "w": 240,
+      "x": 0,
+      "y": 2310
+    },
+    "row3": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "3 · Bảng dữ liệu, công thức, kiểu xem, biểu mẫu và tự động hóa",
+      "w": 240,
+      "x": 0,
+      "y": 5294
+    },
+    "row4": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "4 · Thùng rác, ảnh chụp, nhập/xuất, webhook, thông báo và tìm kiếm",
+      "w": 240,
+      "x": 0,
+      "y": 7374
+    },
+    "row5": {
+      "kind": "title1",
+      "maxW": 10560,
+      "text": "5 · Giao việc trên MiraiKobo",
+      "w": 240,
+      "x": 0,
+      "y": 10324
+    },
+    "row6": {
+      "kind": "title1",
+      "maxW": 13600,
+      "text": "6 · Giao việc trên MiraiKobo: các phân hệ",
+      "w": 240,
+      "x": 0,
+      "y": 12824
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "ApiSource.dc.html",
+    "LinkMap.dc.html",
+    "Journey.dc.html",
+    "PageBuilder.dc.html",
+    "FeatureStore.dc.html",
+    "Workspace.dc.html",
+    "PackManage.dc.html",
+    "MenuConfig.dc.html",
+    "Tables.dc.html",
+    "Fields.dc.html",
+    "Views.dc.html",
+    "FormBuilder.dc.html",
+    "Automations.dc.html",
+    "Trash.dc.html",
+    "ImportExport.dc.html",
+    "Webhooks.dc.html",
+    "Notifications.dc.html",
+    "GvPack.dc.html",
+    "GvData.dc.html",
+    "GvWorkflow.dc.html",
+    "GvAutomation.dc.html",
+    "GvInterface.dc.html",
+    "GvReportK.dc.html",
+    "GvProcesses.dc.html",
+    "GvTaskForm.dc.html",
+    "GvApprovals.dc.html",
+    "GvProjects.dc.html",
+    "GvProjectFlow.dc.html",
+    "GvEvaluation.dc.html",
+    "GvReports.dc.html",
+    "GvDocuments.dc.html",
+    "GvAdmin.dc.html",
+    "GvAI.dc.html"
+  ],
+  "pages": [],
+  "title": "MiraiKobo"
+}

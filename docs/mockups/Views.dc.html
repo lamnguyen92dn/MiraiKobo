@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Yêu cầu sửa chữa · Bảng dữ liệu · MiraiKobo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.vh{display:flex;gap:2px;align-items:center;padding:6px;border:1px solid #eceef2;border-radius:14px;background:#fff;position:relative;flex-wrap:wrap}
+.vh .hb{display:inline-flex;gap:6px;align-items:center;padding:7px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;cursor:pointer;white-space:nowrap}
+.vh .hb:hover{background:#f5f6f8}
+.vh .hb.on{background:#f2f5fc;color:#1746a2;font-weight:600}
+.vh .hb.view{font-weight:600;color:#141820}
+.vsep{width:1px;height:22px;background:#eceef2;margin:0 4px}
+.pop{position:absolute;top:52px;border:1px solid #e3e6eb;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.vl{display:flex;gap:9px;align-items:center;width:100%;padding:7px 10px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;text-align:left;cursor:pointer;text-decoration:none}
+.vl:hover{background:#f5f6f8;color:#2b2f36}
+.vl.on{background:#f2f5fc;color:#1746a2;font-weight:600}
+.vl .tag{margin-left:auto;font-size:11px;color:#6b7280;font-weight:400}
+.grip{color:#9aa1ad;font-size:12px;letter-spacing:-2px;flex:none;cursor:grab}
+.vtypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-top:1px solid #eceef2;padding-top:8px}
+.vtypes button{display:flex;gap:6px;align-items:center;padding:7px 8px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:12.5px;color:#2b2f36;cursor:pointer;text-align:left}
+.vtypes button:hover{background:#f5f6f8}
+.vtypes button.on{background:#f2f5fc;color:#1746a2;font-weight:600}
+.mi{display:flex;gap:9px;align-items:center;padding:7px 10px;border-radius:9px;font-size:13.5px}
+.mi:hover{background:#f5f6f8}
+.mi.danger{color:#a12a2a}
+.frow{display:grid;grid-template-columns:64px 170px 140px minmax(0,1fr) 26px;gap:6px;align-items:center}
+.fbox{border:1px solid #e3e6eb;border-radius:8px;padding:6px 10px;font-size:13px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbox.dd{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.fop{font-size:13px;color:#6b7280;padding-left:4px}
+.fdel{width:26px;height:26px;border:0;border-radius:8px;background:transparent;color:#9aa1ad;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.fgrp{border:1px solid #e3e6eb;background:#f9fafb;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.kcol{background:#f5f6f8;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.kcard{background:#fff;border:1px solid #eceef2;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.kadd{border:0;background:transparent;font:inherit;font-size:13px;color:#6b7280;text-align:left;padding:4px 6px;border-radius:8px;cursor:pointer}
+.kadd:hover{background:#eceef2}
+.mini-av{width:22px;height:22px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid #eceef2;border-radius:12px;overflow:hidden;background:#fff}
+.cal>div{min-height:92px;border-right:1px solid #f1f2f5;border-bottom:1px solid #f1f2f5;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cal .dh{min-height:0;background:#f9fafb;color:#6b7280;font-size:12px;font-weight:500;padding:8px}
+.ev{font-size:11.5px;border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl{display:grid;grid-template-columns:210px repeat(20,minmax(0,1fr));align-items:center;border:1px solid #eceef2;border-radius:12px;background:#fff;overflow:hidden}
+.tl>span{min-height:38px;border-bottom:1px solid #f1f2f5;display:flex;align-items:center}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="3">
+<div class="nav-group" role="group">
+<div class="nav-label">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">PH</span><div><b>Phạm Thu Hà</b><small>Chuyên viên · Phòng Tổng hợp</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<header class="page-head" style="margin-bottom: 0;">
+<div><p class="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Yêu cầu sửa chữa</p><h1>Yêu cầu sửa chữa</h1></div>
+<span class="grow"></span>
+<button class="btn primary" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Thêm yêu cầu</button>
+</header>
+
+<div class="vh" role="toolbar" aria-label="Thanh công cụ kiểu xem">
+<button type="button" class="{{viewBtnCls}}" onClick="{{toggleSel}}" aria-expanded="{{selOpen}}" aria-haspopup="listbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{cur.d}}"></path></svg>{{cur.name}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="{{ctxBtnCls}}" onClick="{{toggleCtx}}" aria-expanded="{{ctxOpen}}" aria-label="Tùy chọn kiểu xem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg></button>
+<span class="{{cur.badgeCls}}" style="font-size: 11.5px; margin: 0 4px;">{{cur.badge}}</span>
+<span class="vsep"></span>
+<button type="button" class="{{filterBtnCls}}" onClick="{{toggleFilter}}" aria-expanded="{{filterOpen}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"></path></svg>{{filterLabel}}</button>
+<button type="button" class="hb on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>1 sắp xếp</button>
+<sc-for list="{{headItems}}" as="h" hint-placeholder-count="3"><button type="button" class="{{h.cls}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.d}}"></path></svg>{{h.label}}</button></sc-for>
+<button type="button" class="hb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"></path></svg>{{shareLabel}}</button>
+<span class="grow"></span>
+<button type="button" class="hb" aria-label="Tìm trong các dòng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg></button>
+
+<sc-if value="{{selOpen}}" hint-placeholder-val="{{true}}">
+<div class="pop" style="left: 6px; width: 350px;" role="dialog" aria-label="Chọn kiểu xem">
+<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="input" placeholder="Tìm kiểu xem…" aria-label="Tìm kiểu xem"></label>
+<sc-for list="{{vgroups}}" as="vg" hint-placeholder-count="2">
+<div class="nav-label" style="padding: 6px 10px 2px;">{{vg.label}}</div>
+<sc-for list="{{vg.items}}" as="v" hint-placeholder-count="4">
+<sc-if value="{{v.isLink}}" hint-placeholder-val="{{false}}"><a class="vl" href="{{v.href}}"><span class="grip">⋮⋮</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{v.d}}"></path></svg><span>{{v.name}}</span><span class="tag">{{v.tag}}</span></a></sc-if>
+<sc-if value="{{v.isBtn}}" hint-placeholder-val="{{true}}"><button type="button" class="{{v.cls}}" onClick="{{v.pick}}" aria-pressed="{{v.on}}"><span class="grip">⋮⋮</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{v.d}}"></path></svg><span>{{v.name}}</span><span class="tag">{{v.tag}}</span></button></sc-if>
+</sc-for>
+</sc-for>
+<div class="nav-label" style="padding: 8px 10px 0;">Tạo kiểu xem</div>
+<div class="vtypes"><sc-for list="{{vtypes}}" as="t" hint-placeholder-count="6"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg><span>{{t.name}}</span><span style="margin-left: auto; color: #9aa1ad;">+</span></button></sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{createOpen}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="left: 6px; width: 380px; gap: 10px; padding: 14px;" role="dialog" aria-label="Tạo kiểu xem mới">
+<div class="row-between"><b style="font-size: 14px; color: #141820;">Tạo kiểu xem {{newType.name}} mới</b><button class="icon-btn" type="button" aria-label="Quay lại danh sách" onClick="{{backToSel}}" style="width: 28px; height: 28px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="af" style="margin: 0;"><span class="af-label">Tên</span><input class="input" value="{{newType.defName}}" aria-label="Tên kiểu xem" readonly></div>
+<div class="af" style="margin: 0;"><span class="af-label">Ai thấy kiểu xem này</span><div class="segmented two" role="radiogroup" aria-label="Ai thấy"><button class="on" type="button" role="radio" aria-checked="true">Chung</button><button type="button" role="radio" aria-checked="false">Riêng của tôi</button></div></div>
+<sc-for list="{{newType.opts}}" as="o" hint-placeholder-count="1"><div class="af" style="margin: 0;"><span class="af-label">{{o.k}}</span><div class="fbox dd"><span>{{o.v}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></div></sc-for>
+<p class="small muted" style="margin: 0;">Chung: mọi người có quyền xem bảng đều thấy, người có quyền quản lý mới sửa được. Riêng: chỉ bạn thấy.</p>
+<div style="display: flex; gap: 8px;"><button class="btn primary sm" type="button">Tạo kiểu xem</button><button class="btn sm" type="button" onClick="{{backToSel}}">Hủy</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ctxOpen}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="left: 150px; width: 300px; gap: 0;" role="menu" aria-label="Tùy chọn kiểu xem">
+<sc-for list="{{ctxItems}}" as="m" hint-placeholder-count="9"><div class="{{m.cls}}" role="menuitem"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}"></path></svg><span>{{m.t}}</span></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{filterOpen}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="left: 230px; width: 640px; padding: 14px; gap: 8px;" role="dialog" aria-label="Bộ lọc">
+<sc-if value="{{cur.mine}}" hint-placeholder-val="{{false}}"><div class="frow"><span class="fop">Khi</span><span class="fbox dd">Phụ trách<span>▾</span></span><span class="fbox dd">là<span>▾</span></span><span class="fbox">tôi (người đang xem)</span><button class="fdel" type="button" aria-label="Xóa bộ lọc">✕</button></div></sc-if>
+<div class="frow"><span class="fop">{{firstConj}}</span><span class="fbox dd">Đơn vị yêu cầu<span>▾</span></span><span class="fbox dd">thuộc<span>▾</span></span><span class="fbox">đơn vị của tôi và cấp dưới</span><button class="fdel" type="button" aria-label="Xóa bộ lọc">✕</button></div>
+<div class="frow"><span class="fbox dd" style="padding: 6px 8px;">và<span>▾</span></span><span class="fbox dd">Trạng thái<span>▾</span></span><span class="fbox dd">khác<span>▾</span></span><span class="fbox"><span class="chip chip-plain" style="font-size: 11px;">Đã hủy</span></span><button class="fdel" type="button" aria-label="Xóa bộ lọc">✕</button></div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px; align-items: start;">
+<span class="fop" style="padding-top: 14px;">và</span>
+<div class="fgrp">
+<div class="frow" style="grid-template-columns: 56px 150px 120px minmax(0, 1fr) 26px;"><span class="fop">Khi</span><span class="fbox dd">Trạng thái<span>▾</span></span><span class="fbox dd">khác<span>▾</span></span><span class="fbox"><span class="chip chip-ok" style="font-size: 11px;">Hoàn thành</span></span><button class="fdel" type="button" aria-label="Xóa bộ lọc">✕</button></div>
+<div class="frow" style="grid-template-columns: 56px 150px 120px minmax(0, 1fr) 26px;"><span class="fbox dd" style="padding: 6px 8px;">hoặc<span>▾</span></span><span class="fbox dd">Hạn<span>▾</span></span><span class="fbox dd">trong<span>▾</span></span><span class="fbox">7 ngày qua</span><button class="fdel" type="button" aria-label="Xóa bộ lọc">✕</button></div>
+<button class="link" type="button" style="font-size: 13px; min-height: 24px; align-self: start;">+ Thêm bộ lọc vào nhóm</button>
+</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: center; border-top: 1px solid #eceef2; padding-top: 10px; margin-top: 2px;"><button class="link" type="button" style="font-size: 13px;">+ Thêm bộ lọc</button><button class="link" type="button" style="font-size: 13px;">+ Thêm nhóm bộ lọc</button><button class="link" type="button" style="font-size: 13px; color: #6b7280;">Chép từ kiểu xem khác</button><span class="grow"></span><span class="small muted">{{matchText}}</span></div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{cur.hasNote}}" hint-placeholder-val="{{false}}"><div class="banner info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5"></path></svg><span>{{cur.note}}</span></div></sc-if>
+
+<sc-if value="{{isKanban}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 120px; gap: 12px; align-items: start;">
+<sc-for list="{{columns}}" as="c" hint-placeholder-count="4">
+<div class="kcol">
+<div class="row-between" style="padding: 2px 4px;"><span style="display: flex; gap: 8px; align-items: center;"><span class="{{c.chip}}">{{c.name}}</span><small>{{c.count}}</small></span><button class="icon-btn" type="button" aria-label="{{c.menuLabel}}" style="width: 28px; height: 28px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></div>
+<sc-for list="{{c.cards}}" as="k" hint-placeholder-count="2">
+<div class="kcard" style="box-shadow: {{k.ring}};">
+<small class="mono">{{k.id}}</small>
+<b style="font-weight: 600; font-size: 13.5px; color: #141820; line-height: 1.35;">{{k.t}}</b>
+<small>{{k.where}}</small>
+<div class="row-between"><span class="{{k.prCls}}" style="font-size: 11.5px;">{{k.pr}}</span><span style="display: flex; gap: 6px; align-items: center;"><small style="color: {{k.dueColor}};">Hạn {{k.due}}</small><span class="mini-av">{{k.init}}</span></span></div>
+</div>
+</sc-for>
+<button class="kadd" type="button">+ Thêm thẻ</button>
+</div>
+</sc-for>
+<button class="kadd" type="button" style="background: #f5f6f8; border-radius: 14px; padding: 12px;">+ Thêm cột</button>
+</div>
+</sc-if>
+<sc-if value="{{isCal}}" hint-placeholder-val="{{false}}">
+<div class="row-between"><span style="display: flex; gap: 8px; align-items: center;"><b style="color: #141820; font-size: 16px;">Tháng 12 2026</b></span>
+<span style="display: flex; gap: 6px; align-items: center;"><button class="icon-btn" type="button" aria-label="Tháng trước" style="width: 32px; height: 32px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button class="btn sm" type="button">Hôm nay</button><button class="icon-btn" type="button" aria-label="Tháng sau" style="width: 32px; height: 32px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></span></div>
+<div class="cal" role="grid" aria-label="Lịch tháng 12 năm 2026">
+<div class="dh">Thứ Hai</div><div class="dh">Thứ Ba</div><div class="dh">Thứ Tư</div><div class="dh">Thứ Năm</div><div class="dh">Thứ Sáu</div><div class="dh">Thứ Bảy</div><div class="dh">Chủ Nhật</div>
+<sc-for list="{{calDays}}" as="d" hint-placeholder-count="35">
+<div style="background: {{d.bg}};"><small style="color: {{d.numColor}}; font-weight: {{d.numWeight}};">{{d.label}}</small>
+<sc-for list="{{d.ev}}" as="e" hint-placeholder-count="1"><span class="ev" style="background: {{e.bg}}; color: {{e.fg}};">{{e.t}}</span></sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isTimeline}}" hint-placeholder-val="{{false}}">
+<div class="tl" role="grid" aria-label="Dòng thời gian từ 27/11 đến 16/12">
+<span style="padding-left: 12px; background: #f9fafb; font-size: 12px; color: #6b7280;">Yêu cầu</span>
+<sc-for list="{{tlDays}}" as="td" hint-placeholder-count="20"><span style="justify-content: center; background: {{td.bg}}; font-size: 11px; color: {{td.fg}}; font-weight: {{td.w}};">{{td.label}}</span></sc-for>
+<sc-for list="{{tlRows}}" as="tr" hint-placeholder-count="9">
+<span style="padding-left: 12px; font-size: 13px; gap: 6px; grid-column: 1;"><small class="mono">{{tr.id}}</small><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{tr.t}}</span></span>
+<span style="grid-column: {{tr.col}}; padding: 0 2px;"><span style="display: block; width: 100%; height: 22px; border-radius: 6px; background: {{tr.bg}}; color: {{tr.fg}}; font-size: 11px; line-height: 22px; padding: 0 8px; white-space: nowrap; overflow: hidden;">{{tr.status}}</span></span>
+<span style="grid-column: {{tr.restCol}};"></span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isGallery}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{cards}}" as="k" hint-placeholder-count="9">
+<div class="card" style="padding: 0; overflow: hidden;">
+<div style="height: 110px; background: linear-gradient(135deg, #eef1f6, #e2e7f0); display: flex; align-items: center; justify-content: center; gap: 6px; color: #6b7280;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg><small>{{k.photos}} ảnh</small></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 6px;"><small class="mono">{{k.id}}</small><b style="font-weight: 600; font-size: 13.5px; color: #141820; line-height: 1.35;">{{k.t}}</b><div class="row-between"><small>{{k.where}}</small><span class="{{k.stCls}}" style="font-size: 11.5px;">{{k.status}}</span></div></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":776}}'>
+const I = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  kanban: "M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z",
+  timeline: "M4 6h9M8 12h12M4 18h7",
+  lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  stack: "M4 6h16M4 12h10M4 18h6",
+  cards: "M4 5h16v6H4zM4 15h16v4H4z",
+  paint: "M4 4h12v6H4zM16 7h4v5h-8v3M12 15v5",
+  tag: "M3 12V4h8l10 10-8 8zM7.5 7.5h.01",
+  clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+  export: "M12 4v12M7 11l5 5 5-5M5 20h14",
+  copy: "M8 8h12v12H8zM4 16V4h12",
+  edit: "M4 20h4L20 8l-4-4L4 16z",
+  hook: "M9 17a4 4 0 1 1-1-7.9M15 7a4 4 0 1 1 1 7.9M9 9l3 6 3-6",
+  trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+  swap: "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"
+};
+const ACTIVE = 'tables';
+const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
+const NAV = [
+  { label: 'Không gian', items: [it('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] },
+  { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
+  { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', 'Tables.dc.html'), it('forms', 'Biểu mẫu', 'form', 'FormBuilder.dc.html'), it('auto', 'Tự động hóa', 'bolt', 'Automations.dc.html'), it('page', 'Trang của đơn vị', 'grid', 'PageBuilder.dc.html')] }
+];
+const KIND_IC = { grid: 'table', gallery: 'grid', form: 'form', kanban: 'kanban', calendar: 'cal', timeline: 'timeline' };
+const VIEWS = {
+  kanban: { name: 'Theo trạng thái', kind: 'kanban', badge: 'Chung', badgeCls: 'chip chip-plain' },
+  calendar: { name: 'Lịch hạn xử lý', kind: 'calendar', badge: 'Chung', badgeCls: 'chip chip-plain' },
+  timeline: { name: 'Tiến độ', kind: 'timeline', badge: 'Chung', badgeCls: 'chip chip-plain' },
+  gallery: { name: 'Ảnh hiện trường', kind: 'gallery', badge: 'Chung', badgeCls: 'chip chip-plain' },
+  weekly: { name: 'Báo cáo tuần', kind: 'timeline', badge: 'Đã khóa', badgeCls: 'chip chip-warn', note: 'Kiểu xem đã khóa. Chỉ người quản lý gói sửa được bộ lọc và cột.' },
+  mine: { name: 'Việc tôi phụ trách', kind: 'kanban', badge: 'Riêng của tôi', badgeCls: 'chip chip-info', note: 'Kiểu xem riêng, chỉ bạn thấy. Thay đổi bộ lọc ở đây không ảnh hưởng người khác.', mine: true }
+};
+const V = (id, tag) => ({ id, name: VIEWS[id].name, d: I[id === 'weekly' ? 'lock' : KIND_IC[VIEWS[id].kind]], tag: tag || '' });
+const L = (name, kind, tag, href) => ({ name, d: I[KIND_IC[kind]], tag, href, isLink: true, isBtn: false });
+const VGROUPS = [
+  { label: 'Chung', items: [L('Tất cả', 'grid', 'Lưới', 'Tables.dc.html'), V('kanban', 'Kanban'), V('calendar', 'Lịch'), V('timeline', 'Dòng thời gian'), V('gallery', 'Thẻ'), L('Báo hỏng', 'form', 'Biểu mẫu', 'FormBuilder.dc.html'), V('weekly', 'Đã khóa')] },
+  { label: 'Riêng của tôi', items: [V('mine', 'Kanban')] }
+];
+const VTYPES = [
+  { id: 'grid', name: 'Lưới', defName: 'Lưới 2', opts: [] },
+  { id: 'gallery', name: 'Thẻ', defName: 'Thẻ 2', opts: [{ k: 'Ảnh bìa', v: 'Ảnh hiện trường' }] },
+  { id: 'form', name: 'Biểu mẫu', defName: 'Biểu mẫu 2', opts: [] },
+  { id: 'kanban', name: 'Kanban', defName: 'Kanban 2', opts: [{ k: 'Xếp cột theo trường (một lựa chọn)', v: 'Trạng thái' }] },
+  { id: 'calendar', name: 'Lịch', defName: 'Lịch 2', opts: [{ k: 'Hiện theo trường ngày', v: 'Hạn' }] },
+  { id: 'timeline', name: 'Dòng thời gian', defName: 'Dòng thời gian 2', opts: [{ k: 'Ngày bắt đầu', v: 'Ngày báo' }, { k: 'Ngày kết thúc', v: 'Hạn' }] }
+];
+const HEAD = {
+  kanban: [['Xếp theo Trạng thái', 'stack'], ['Tùy chỉnh thẻ', 'cards'], ['Tô màu 1', 'paint', true]],
+  calendar: [['Hiện theo trường “Hạn”', 'cal'], ['Nhãn', 'tag'], ['Tô màu', 'paint']],
+  timeline: [['Cài đặt ngày', 'clock'], ['Nhãn', 'tag'], ['Theo ngày ▾', 'timeline'], ['Tô màu', 'paint']],
+  gallery: [['Tùy chỉnh thẻ', 'cards'], ['Tô màu', 'paint']]
+};
+const CTX = [
+  ['Xuất kiểu xem (CSV, Excel, JSON, ICS)', 'export'], ['Nhân bản kiểu xem', 'copy'], ['Chép cấu hình từ kiểu xem khác', 'copy'], ['Giá trị mặc định khi thêm dòng', 'edit'],
+  ['Đổi tên', 'edit'], ['Chuyển thành riêng của tôi', 'swap'], ['Khóa kiểu xem', 'lock'], ['Webhook', 'hook'], ['Xóa kiểu xem', 'trash']
+].map(([t, ic]) => ({ t, d: I[ic], cls: 'mi' + (ic === 'trash' ? ' danger' : '') }));
+const INIT = { 'Đỗ Văn Long': 'ĐL', 'Phạm Thu Hà': 'PH' };
+// Ngày tính theo chỉ số: 0 = 27/11/2026. Hôm nay 04/12 = 7.
+const TOTAL = 41;
+const REQ = [
+  { id: 'YC-0393', t: 'Sửa cửa kho tầng 1', where: 'Kho tầng 1', status: 'Chờ vật tư', pr: 'Khẩn', who: 'Đỗ Văn Long', s: -3, e: 4, photos: 2 },
+  { id: 'YC-0398', t: 'Thay khóa tủ hồ sơ', where: 'Phòng Tổng hợp', status: 'Hoàn thành', pr: 'Thường', who: 'Đỗ Văn Long', s: 0, e: 3, photos: 1 },
+  { id: 'YC-0401', t: 'Sơn lại tường sảnh', where: 'Sảnh', status: 'Chờ vật tư', pr: 'Thấp', who: 'Đỗ Văn Long', s: 1, e: 18, photos: 5 },
+  { id: 'YC-0403', t: 'Bảo dưỡng thang máy', where: 'Tòa nhà', status: 'Hoàn thành', pr: 'Khẩn', who: 'Đỗ Văn Long', s: 3, e: 5, photos: 3 },
+  { id: 'YC-0405', t: 'Thay bóng đèn hành lang tầng 2', where: 'Tầng 2', status: 'Mới', pr: 'Thường', who: 'Đỗ Văn Long', s: 4, e: 10, photos: 2 },
+  { id: 'YC-0407', t: 'Điều hòa phòng họp 2C không lạnh', where: 'Phòng họp 2C', status: 'Đang xử lý', pr: 'Khẩn', who: 'Đỗ Văn Long', s: 5, e: 12, photos: 2 },
+  { id: 'YC-0409', t: 'Máy in tầng 3 kẹt giấy', where: 'Tầng 3', status: 'Đang xử lý', pr: 'Thường', who: 'Phạm Thu Hà', s: 6, e: 8, photos: 1 },
+  { id: 'YC-0410', t: 'Rò nước nhà vệ sinh tầng 1', where: 'Tầng 1', status: 'Chờ vật tư', pr: 'Khẩn', who: 'Đỗ Văn Long', s: 6, e: 11, photos: 4 },
+  { id: 'YC-0412', t: 'Loa phòng họp 3A bị rè', where: 'Phòng họp 3A', status: 'Mới', pr: 'Thường', who: 'Phạm Thu Hà', s: 6, e: 10, photos: 0 }
+];
+const DAY0 = 27;
+const lbl = (i) => { const d = DAY0 + i; return d <= 30 ? d + '/11' : (d - 30) + '/12'; };
+const STC = { 'Mới': ['chip chip-info', '#e8edf8', '#1746a2'], 'Đang xử lý': ['chip chip-warn', '#fdf1dc', '#8a5300'], 'Chờ vật tư': ['chip chip-err', '#fde7e7', '#a12a2a'], 'Hoàn thành': ['chip chip-ok', '#e3f4ec', '#0f6b4e'] };
+const PRC = { 'Khẩn': 'chip chip-err', 'Thường': 'chip chip-plain', 'Thấp': 'chip chip-plain' };
+const deco = (r) => ({ ...r, due: lbl(r.e), init: INIT[r.who], prCls: PRC[r.pr], stCls: STC[r.status][0], dueColor: (r.e < 7 && r.status !== 'Hoàn thành') ? '#a12a2a' : '#6b7280', ring: r.pr === 'Khẩn' && r.status !== 'Hoàn thành' ? 'inset 3px 0 0 #d14343' : 'none' });
+const COLS = ['Mới', 'Đang xử lý', 'Chờ vật tư', 'Hoàn thành'];
+const CAL = (() => {
+  const out = [];
+  for (let i = 0; i < 35; i++) {
+    const date = 30 + i; // 30/11 là thứ Hai
+    let label, inMonth = true, dIdx;
+    if (date === 30) { label = '30/11'; inMonth = false; dIdx = 3; }
+    else if (date - 30 <= 31) { label = String(date - 30); dIdx = date - 30 + 3; }
+    else { label = (date - 61) + '/1'; inMonth = false; dIdx = null; }
+    const ev = REQ.filter((r) => r.e === dIdx).map((r) => ({ t: r.id + ' ' + r.t, bg: STC[r.status][1], fg: STC[r.status][2] }));
+    const today = dIdx === 7;
+    out.push({ label: today ? label + ' · hôm nay' : label, ev, bg: today ? '#f2f5fc' : (inMonth ? '#fff' : '#fafbfc'), numColor: today ? '#1746a2' : (inMonth ? '#2b2f36' : '#9aa1ad'), numWeight: today ? '700' : '500' });
+  }
+  return out;
+})();
+const TLDAYS = Array.from({ length: 20 }, (_, i) => ({ label: (DAY0 + i <= 30 ? DAY0 + i : DAY0 + i - 30), bg: i === 7 ? '#e8edf8' : '#f9fafb', fg: i === 7 ? '#1746a2' : '#6b7280', w: i === 7 ? '700' : '500' }));
+const TLROWS = REQ.map((r) => ({ ...r, col: (Math.max(r.s, 0) + 2) + ' / ' + (r.e + 3), restCol: (r.e + 3) + ' / 22', bg: STC[r.status][1], fg: STC[r.status][2] }));
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const cur = s.view || 'kanban';
+    const pop = s.pop === undefined ? 'sel' : s.pop;
+    const createType = s.create || 'kanban';
+    const v = VIEWS[cur];
+    const pool = v.mine ? REQ.filter((r) => r.who === 'Phạm Thu Hà') : REQ;
+    const nFilters = v.mine ? 5 : 4;
+    const toggle = (id) => () => this.setState({ pop: pop === id ? null : id });
+    const nt = VTYPES.find((t) => t.id === createType);
+    return {
+      nav: NAV,
+      cur: { ...v, d: I[cur === 'weekly' ? 'lock' : KIND_IC[v.kind]], note: v.note || '', hasNote: !!v.note, mine: !!v.mine },
+      selOpen: pop === 'sel', createOpen: pop === 'create', ctxOpen: pop === 'ctx', filterOpen: pop === 'filter',
+      toggleSel: toggle('sel'), toggleCtx: toggle('ctx'), toggleFilter: toggle('filter'),
+      backToSel: () => this.setState({ pop: 'sel' }),
+      viewBtnCls: 'hb view' + (pop === 'sel' || pop === 'create' ? ' on' : ''),
+      ctxBtnCls: 'hb' + (pop === 'ctx' ? ' on' : ''),
+      filterBtnCls: 'hb on',
+      filterLabel: nFilters + ' bộ lọc',
+      firstConj: v.mine ? 'và' : 'Khi',
+      matchText: pool.length + ' / ' + TOTAL + ' dòng khớp',
+      shareLabel: 'Chia sẻ kiểu xem',
+      headItems: (HEAD[v.kind] || []).map(([label, ic, on]) => ({ label, d: I[ic], cls: 'hb' + (on ? ' on' : '') })),
+      vgroups: VGROUPS.map((g) => ({ ...g, items: g.items.map((x) => x.isLink ? x : ({ ...x, isLink: false, isBtn: true, on: x.id === cur, cls: 'vl' + (x.id === cur ? ' on' : ''), pick: () => this.setState({ view: x.id, pop: null }) })) })),
+      vtypes: VTYPES.map((t) => ({ ...t, d: I[KIND_IC[t.id]], cls: pop === 'create' && t.id === createType ? 'on' : '', pick: () => this.setState({ pop: 'create', create: t.id }) })),
+      newType: nt,
+      ctxItems: CTX.map((m) => (m.d === I.export ? { ...m, t: v.kind === 'calendar' ? 'Xuất kiểu xem (CSV, Excel, JSON, ICS)' : 'Xuất kiểu xem (CSV, Excel, JSON)' } : m)),
+      isKanban: v.kind === 'kanban',
+      isCal: v.kind === 'calendar',
+      isTimeline: v.kind === 'timeline',
+      isGallery: v.kind === 'gallery',
+      columns: COLS.map((c) => { const cards = pool.filter((r) => r.status === c).map(deco); return { name: c, chip: STC[c][0], count: cards.length, cards, menuLabel: 'Tùy chọn cột ' + c }; }),
+      calDays: CAL,
+      tlDays: TLDAYS,
+      tlRows: TLROWS.filter((r) => pool.includes(REQ.find((q) => q.id === r.id))),
+      cards: pool.map(deco)
+    };
+  }
+}
+</script>
+</body>
+</html>

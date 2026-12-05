@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Webhook · Yêu cầu sửa chữa · MiraiKobo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wh-bar{display:flex;gap:4px;align-items:center;padding:6px;border:1px solid #eceef2;border-radius:14px;background:#fff;flex-wrap:wrap}
+.wh-bar .wh-tb{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13px;color:#4b5563}
+.wh-bar .wh-tb.on{background:#f2f5fc;color:#1746a2;font-weight:600}
+.wh-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;padding:12px 14px;border:1px solid #e3e6eb;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.wh-item:hover{border-color:#b9c6e4}
+.wh-item.on{border:2px solid #1746a2;padding:11px 13px}
+.wh-name{font-weight:600;font-size:14px;color:#141820}
+.wh-target{font-size:12.5px;color:#6b7280}
+.wh-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;color:#6b7280}
+.wh-grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 14px}
+.wh-full{grid-column:1 / -1}
+.wh-box{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid #e3e6eb;border-radius:10px;background:#fff;font-size:13.5px}
+.wh-box small{color:#6b7280}
+.wh-radio{display:flex;gap:10px;align-items:center;width:100%;padding:8px 10px;border:1px solid #e3e6eb;border-radius:10px;background:#fff;font:inherit;font-size:13.5px;color:inherit;cursor:pointer;text-align:left}
+.wh-radio.on{border-color:#1746a2;background:#f6f8fd}
+.wh-dot{width:16px;height:16px;border-radius:999px;border:1.5px solid #9aa1ad;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.wh-radio.on .wh-dot{border-color:#1746a2}
+.wh-radio.on .wh-dot::after{content:"";width:8px;height:8px;border-radius:999px;background:#1746a2}
+.wh-ev{display:grid;grid-template-columns:20px minmax(0,1fr) 230px;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #f0f1f4;font-size:13px}
+.wh-ev:last-child{border-bottom:0}
+.wh-ev .wh-filter{font-size:12px;border:1px solid #e3e6eb;border-radius:8px;padding:4px 8px;color:#4b5563;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wh-ev .wh-filter.off{color:#b0b6c0;background:#f7f8fa}
+.wh-hdr{display:grid;grid-template-columns:200px minmax(0,1fr) 32px;gap:8px;align-items:center;margin-bottom:6px}
+.wh-call{border:1px solid #eceef2;border-radius:12px;background:#fff;overflow:hidden}
+.wh-call-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;padding:10px 12px;border:0;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.wh-call-head:hover{background:#fafbfc}
+.wh-type{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#141820;font-weight:600}
+.wh-call-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px}
+.wh-lab{font-size:11px;letter-spacing:.06em;font-weight:700;color:#9aa1ad;text-transform:uppercase}
+.wh-sec{border-top:1px solid #eceef2;padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.wh-sec h4{margin:0}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="3">
+<div class="nav-group" role="group">
+<div class="nav-label">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">PH</span><div><b>Phạm Thu Hà</b><small>Chuyên viên · Phòng Tổng hợp</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<header class="page-head" style="margin-bottom: 0;">
+<div><p class="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Yêu cầu sửa chữa</p><h1>Webhook của bảng Yêu cầu sửa chữa</h1>
+<p class="sub">Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem thay đổi. Chỉ gửi tới máy chủ đã khai; mỗi lần gửi đều được ký và ghi nhật ký.</p></div>
+<span class="grow"></span>
+<button class="btn primary" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Tạo webhook</button>
+</header>
+
+<div class="wh-bar" role="toolbar" aria-label="Thanh công cụ bảng">
+<span class="wh-tb" style="font-weight: 600; color: #141820;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"></path></svg>Lưới · Tất cả phiếu ▾</span>
+<span style="width: 1px; height: 20px; background: #eceef2; margin: 0 4px;"></span>
+<span class="wh-tb">Lọc</span><span class="wh-tb">Sắp xếp</span><span class="wh-tb">Gom nhóm</span><span class="wh-tb">Ẩn trường</span>
+<span class="grow"></span>
+<span class="wh-tb">Chia sẻ kiểu xem</span>
+<span class="wh-tb on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>Webhook 3</span>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<section class="card" style="display: flex; flex-direction: column; gap: 8px;" aria-label="Danh sách webhook">
+<div class="card-head" style="margin-bottom: 4px;"><h3>3 webhook</h3></div>
+<sc-for list="{{hooks}}" as="w" hint-placeholder-count="3">
+<button type="button" class="{{w.cls}}" onClick="{{w.pick}}" aria-pressed="{{w.on}}">
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0;"><span class="wh-name">{{w.name}}</span><span class="wh-target mono">{{w.method}} · {{w.host}} › {{w.path}}</span></span>
+<span class="wh-right"><span>{{w.trigger}}</span><span>Lần gọi cuối: {{w.last}} <span class="{{w.stChip}}">{{w.lastSt}}</span></span><sc-if value="{{w.off}}" hint-placeholder-val="{{false}}"><span class="chip chip-err">Đã tự tắt</span></sc-if></span>
+</button>
+</sc-for>
+</section>
+
+<section class="card" style="display: flex; flex-direction: column; gap: 14px;" aria-label="Chi tiết webhook">
+<div class="row-between"><div><small>Đang mở</small><h3 style="margin: 2px 0 0;">{{cur.name}}</h3></div><span class="{{cur.activeChip}}">{{cur.activeLabel}}</span></div>
+<div class="tabs"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+
+<sc-if value="{{tabEdit}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{cur.showDeact}}" hint-placeholder-val="{{false}}">
+<div class="callout warn" style="display: flex; gap: 12px; align-items: flex-start;"><span style="flex: 1;"><b>Webhook đã bị tắt</b><br>Hệ thống đã tự tắt webhook này vì 5 sự kiện liên tiếp đều gửi lỗi. Xem nhật ký gọi để tìm nguyên nhân, rồi bấm Bật lại. Nhớ bấm Lưu sau khi bật.</span><button class="btn sm" type="button" onClick="{{reactivate}}">Bật lại</button></div>
+</sc-if>
+<div class="wh-grid">
+<div class="af wh-full" style="margin: 0;"><span class="af-label">Tên</span><input class="input" value="{{cur.name}}" aria-label="Tên webhook" readonly></div>
+<div class="af" style="margin: 0;"><span class="af-label">Phương thức</span><div class="wh-box"><b>{{cur.method}}</b><span class="grow"></span><small>▾</small></div></div>
+<div class="af" style="margin: 0;"><span class="af-label">Máy chủ đã khai</span><div class="wh-box"><b class="mono" style="font-size: 13px;">{{cur.host}}</b><span class="grow"></span><small>▾</small></div></div>
+<div class="af wh-full" style="margin: 0;"><span class="af-label">Đường dẫn</span><input class="input mono" value="{{cur.path}}" aria-label="Đường dẫn" readonly style="font-size: 13px;"></div>
+<div class="af wh-full" style="margin: 0;"><span class="af-label">Tên trường trong dữ liệu gửi</span><label class="setting-row" style="padding: 4px 0;"><input type="checkbox" class="switch" checked="{{cur.names}}" onChange="{{toggleNames}}"><span><b>Dùng tên trường thay cho mã</b><small>Bật: "Trạng thái": "Chờ vật tư". Tắt: "field_1024": "Chờ vật tư".</small></span></label></div>
+</div>
+
+<div class="wh-sec">
+<h4>Sự kiện nào gửi webhook?</h4>
+<button type="button" class="{{modeAll.cls}}" onClick="{{modeAll.pick}}" role="radio" aria-checked="{{modeAll.on}}"><span class="wh-dot"></span>Gửi mọi sự kiện</button>
+<button type="button" class="{{modeCustom.cls}}" onClick="{{modeCustom.pick}}" role="radio" aria-checked="{{modeCustom.on}}"><span class="wh-dot"></span>Tự chọn từng sự kiện</button>
+<sc-if value="{{modeCustom.on}}" hint-placeholder-val="{{true}}">
+<div style="border: 1px solid #eceef2; border-radius: 12px; padding: 4px 10px;">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="6">
+<div class="wh-ev"><input type="checkbox" checked="{{e.on}}" aria-label="{{e.name}}"><span>{{e.name}} <small class="muted mono">{{e.type}}</small></span><span class="{{e.filterCls}}">{{e.filter}}</span></div>
+</sc-for>
+</div>
+<p class="small muted" style="margin: 0;">“Dòng được sửa” chỉ gửi khi giá trị của các trường đã chọn thay đổi.</p>
+</sc-if>
+</div>
+
+<div class="wh-sec">
+<h4>Tiêu đề bổ sung</h4>
+<sc-for list="{{cur.headers}}" as="h" hint-placeholder-count="2">
+<div class="wh-hdr"><input class="input mono" value="{{h.k}}" aria-label="Tên tiêu đề" readonly style="font-size: 12.5px;"><input class="input mono" value="{{h.v}}" aria-label="Giá trị tiêu đề" readonly style="font-size: 12.5px;"><button class="icon-btn" type="button" aria-label="Xóa tiêu đề" style="width: 32px; height: 32px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></div>
+</sc-for>
+<div class="wh-hdr"><input class="input" placeholder="Tên" aria-label="Tên tiêu đề mới" readonly><input class="input" placeholder="Giá trị" aria-label="Giá trị tiêu đề mới" readonly><span></span></div>
+<p class="small muted" style="margin: 0;">Giá trị tiêu đề lưu mã hóa và không đi theo khi xuất gói. Muốn dùng mã bí mật thì chọn từ kho bí mật.</p>
+</div>
+
+<div class="wh-sec">
+<h4>Ký và gửi lại</h4>
+<dl class="kv plain" style="margin: 0;">
+<div><dt>Khóa ký</dt><dd><span class="mono">whsec_••••••••3f2a</span> <small class="muted">· trong kho bí mật</small> <button class="link" type="button" style="min-height: 0; font-size: 13px;">Xoay khóa</button></dd></div>
+<div><dt>Tiêu đề ký</dt><dd class="mono" style="font-size: 12.5px;">webhook-id · webhook-timestamp · webhook-signature</dd></div>
+<div><dt>Gửi lại khi lỗi</dt><dd>Mỗi sự kiện gửi tối đa 5 lần: lần đầu và 4 lần gửi lại sau 1, 5, 15, 60 phút</dd></div>
+<div><dt>Tự tắt</dt><dd>Khi 5 sự kiện liên tiếp đều lỗi, báo người tạo webhook</dd></div>
+</dl>
+</div>
+
+<label class="setting-row" style="padding: 4px 0;"><input type="checkbox" class="switch" checked="{{cur.active}}" onChange="{{toggleActive}}"><span><b>Đang bật</b><small>Tắt thì sự kiện mới không được gửi; sự kiện đã xếp hàng vẫn ghi vào nhật ký là Bỏ qua.</small></span></label>
+
+<div class="actions-bar" style="margin: 0;">
+<button class="btn" type="button" onClick="{{runTest}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Gọi thử</button>
+<span class="grow"></span>
+<button class="link" type="button" style="color: #a12a2a;">Xóa webhook</button>
+<button class="btn primary" type="button">Lưu</button>
+</div>
+</sc-if>
+
+<sc-if value="{{tabLog}}" hint-placeholder-val="{{false}}">
+<div class="row-between"><small>{{cur.callSummary}}</small><small class="muted">Giữ nhật ký 30 ngày</small></div>
+<sc-for list="{{calls}}" as="c" hint-placeholder-count="4">
+<div class="wh-call">
+<button type="button" class="wh-call-head" onClick="{{c.toggle}}" aria-expanded="{{c.open}}"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span class="wh-type">{{c.type}}</span><small class="muted mono" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{c.url}}</small></span><small class="muted">{{c.at}} · {{c.attempt}}</small><span class="{{c.chip}}">{{c.st}} {{c.caret}}</span></button>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{false}}">
+<div class="wh-call-body"><div><span class="wh-lab">Yêu cầu</span><pre class="pl-pre" style="max-height: 220px;">{{c.req}}</pre></div><div><span class="wh-lab">Phản hồi</span><pre class="pl-pre" style="max-height: 220px;">{{c.res}}</pre></div></div>
+</sc-if>
+</div>
+</sc-for>
+</sc-if>
+</section>
+</div>
+
+<aside style="display: flex; flex-direction: column; gap: 14px;">
+<section class="card" style="display: flex; flex-direction: column; gap: 10px;" aria-label="Kết quả gọi thử">
+<div class="row-between"><h3 style="margin: 0;">Gọi thử</h3><sc-if value="{{tested}}" hint-placeholder-val="{{true}}"><span class="{{test.chip}}">{{test.st}}</span></sc-if></div>
+<sc-if value="{{tested}}" hint-placeholder-val="{{true}}">
+<small class="muted">{{test.note}}</small>
+<span class="wh-lab">Yêu cầu</span>
+<pre class="pl-pre" style="max-height: 230px;">{{test.req}}</pre>
+<span class="wh-lab">Phản hồi</span>
+<pre class="pl-pre" style="max-height: 120px;">{{test.res}}</pre>
+</sc-if>
+<sc-if value="{{notTested}}" hint-placeholder-val="{{false}}"><p class="small muted" style="margin: 0;">Bấm “Gọi thử” để gửi một dữ liệu mẫu tới máy chủ đã khai và xem phản hồi. Lần gọi thử không ghi vào nhật ký chính thức.</p></sc-if>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 8px;" aria-label="Mẫu dữ liệu gửi">
+<div class="row-between"><h3 style="margin: 0;">Mẫu dữ liệu gửi</h3><small class="mono muted">{{payloadType}}</small></div>
+<pre class="pl-pre" style="max-height: 330px;">{{payload}}</pre>
+</section>
+<section class="card" style="display: flex; flex-direction: column; gap: 6px;" aria-label="Giới hạn">
+<h3 style="margin: 0;">Giới hạn an toàn</h3>
+<ul class="small" style="margin: 0; padding-left: 18px; line-height: 1.7;">
+<li>Chỉ gửi tới máy chủ đã khai trong cấu hình hệ thống.</li>
+<li>Không gửi trường nhạy cảm (như Lương), kể cả khi chọn “Gửi mọi sự kiện”.</li>
+<li>Tối đa 10 webhook mỗi bảng, 200 sự kiện mỗi lần gửi; dữ liệu lớn hơn được chia lô.</li>
+<li>Webhook chạy với quyền của người tạo, kiểm lại mỗi lần gửi.</li>
+</ul>
+</section>
+</aside>
+</div>
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2350}}'>
+const I = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
+};
+const ACTIVE = 'tables';
+const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
+const NAV = [
+  { label: 'Không gian', items: [it('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] },
+  { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
+  { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', 'Tables.dc.html'), it('forms', 'Biểu mẫu', 'form', 'FormBuilder.dc.html'), it('auto', 'Tự động hóa', 'bolt', 'Automations.dc.html'), it('page', 'Trang của đơn vị', 'grid', 'PageBuilder.dc.html')] }
+];
+const SIGN = (id, ts) => 'webhook-id: ' + id + '\nwebhook-timestamp: ' + ts + '\nwebhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNQhnkZ2pj9o9NDN/H/pI4=';
+const HOOKS = [
+  { id: 'ts', name: 'Báo hệ thống quản lý tài sản', method: 'POST', host: 'tai_san', path: '/api/hooks/sua-chua', mode: 'custom', events: ['rows.created', 'rows.updated'], fields: 'Trạng thái, Phụ trách', active: true, auto: false, last: '04/12 09:12', lastSt: '200 OK', ok: true, names: true,
+    headers: [{ k: 'X-Nguon', v: 'miraikobo' }, { k: 'X-Don-vi', v: 'phong-tong-hop' }],
+    calls: [
+      { id: 'a1', type: 'rows.updated', at: '04/12 09:12:04', attempt: 'lần 1/5', st: '200 OK', ok: true, ms: 182, res: '{\n  "nhan": true,\n  "ma_tai_san": "TS-2291"\n}' },
+      { id: 'a2', type: 'rows.created', at: '04/12 08:47:31', attempt: 'lần 1/5', st: '201 Created', ok: true, ms: 240, res: '{\n  "nhan": true\n}' },
+      { id: 'a3', ev: 'a4', type: 'rows.updated', at: '03/12 16:21:12', attempt: 'lần 2/5', st: '200 OK', ok: true, ms: 205, res: '{\n  "nhan": true\n}' },
+      { id: 'a4', type: 'rows.updated', at: '03/12 16:20:10', attempt: 'lần 1/5', st: '502 Bad Gateway', ok: false, ms: 30000, res: '<html>502 Bad Gateway</html>\n\nSẽ gửi lại sau 1 phút.' }
+    ] },
+  { id: 'teams', name: 'Đẩy tin sang Teams kênh Hành chính', method: 'POST', host: 'teams_hanh_chinh', path: '/webhookb2/7c1e…/IncomingWebhook', mode: 'all', events: [], fields: '', active: true, auto: false, last: '04/12 08:00', lastSt: '200 OK', ok: true, names: true,
+    headers: [],
+    calls: [
+      { id: 'b1', type: 'rows.updated', at: '04/12 08:00:12', attempt: 'lần 1/5', st: '200 OK', ok: true, ms: 310, res: '1' },
+      { id: 'b2', type: 'field.created', at: '03/12 14:02:45', attempt: 'lần 1/5', st: '200 OK', ok: true, ms: 290, res: '1' }
+    ] },
+  { id: 'kho', name: 'Báo sang kho vật tư', method: 'POST', host: 'kho_vat_tu', path: '/api/v2/bao-sua-chua', mode: 'custom', events: ['rows.updated'], fields: 'Trạng thái', active: false, auto: true, last: '03/12 17:40', lastSt: '503', ok: false, names: false,
+    headers: [{ k: 'Authorization', v: '(kho bí mật) kho_vat_tu_token' }],
+    calls: [
+      { id: 'c1', type: 'rows.updated', at: '03/12 17:40:02', attempt: 'lần 5/5', st: '503 Service Unavailable', ok: false, ms: 1200, res: '{\n  "loi": "bao tri he thong"\n}\n\nĐã gửi đủ 5 lần. 5 sự kiện liên tiếp đều lỗi: webhook tự tắt.' },
+      { id: 'c2', ev: 'c1', type: 'rows.updated', at: '03/12 16:40:01', attempt: 'lần 4/5', st: '503 Service Unavailable', ok: false, ms: 1100, res: '{\n  "loi": "bao tri he thong"\n}\n\nSẽ gửi lại sau 60 phút.' },
+      { id: 'c3', ev: 'c1', type: 'rows.updated', at: '03/12 16:25:01', attempt: 'lần 3/5', st: '503 Service Unavailable', ok: false, ms: 1150, res: '{\n  "loi": "bao tri he thong"\n}\n\nSẽ gửi lại sau 15 phút.' },
+      { id: 'c4', type: 'rows.updated', at: '02/12 15:10:22', attempt: 'lần 1/5', st: '200 OK', ok: true, ms: 160, res: '{\n  "cap_nhat": 1\n}' }
+    ] }
+];
+const EVENTS = [
+  ['rows.created', 'Dòng được tạo', ''],
+  ['rows.updated', 'Dòng được sửa', 'fields'],
+  ['rows.deleted', 'Dòng bị xóa', ''],
+  ['field.created', 'Trường được tạo', ''],
+  ['field.updated', 'Trường được sửa', ''],
+  ['field.deleted', 'Trường bị xóa', ''],
+  ['view.created', 'Kiểu xem được tạo', ''],
+  ['view.updated', 'Kiểu xem được sửa', ''],
+  ['view.deleted', 'Kiểu xem bị xóa', ''],
+  ['view.rows_entered', 'Dòng lọt vào kiểu xem', 'view']
+];
+const ROW_NAMED = '    {\n      "id": 393,\n      "order": "393.00000000000000000000",\n      "Mã": "YC-0393",\n      "Nội dung": "Sửa cửa kho tầng 1",\n      "Trạng thái": "Chờ vật tư",\n      "Mức độ": "Khẩn",\n      "Phụ trách": [\n        { "id": 14, "name": "Đỗ Văn Long" }\n      ],\n      "Hạn": "2026-12-01"\n    }';
+const ROW_IDS = '    {\n      "id": 393,\n      "order": "393.00000000000000000000",\n      "field_1021": "YC-0393",\n      "field_1022": "Sửa cửa kho tầng 1",\n      "field_1024": "Chờ vật tư",\n      "field_1025": "Khẩn",\n      "field_1027": [\n        { "id": 14, "name": "Đỗ Văn Long" }\n      ],\n      "field_1028": "2026-12-01"\n    }';
+const OLD_NAMED = '    {\n      "id": 393,\n      "Trạng thái": "Đang xử lý"\n    }';
+const OLD_IDS = '    {\n      "id": 393,\n      "field_1024": "Đang xử lý"\n    }';
+const payloadFor = (names, hookNo) => '{\n  "table_id": 112,\n  "group_id": 7,\n  "unit_id": 3,\n  "webhook_id": ' + hookNo + ',\n  "event_id": "0f5d3c4e-9a71-4c1b-8d2e-6b0f2a7c1e93",\n  "event_type": "rows.updated",\n  "items": [\n' + (names ? ROW_NAMED : ROW_IDS) + '\n  ],\n  "old_items": [\n' + (names ? OLD_NAMED : OLD_IDS) + '\n  ]\n}';
+const ST = (ok) => 'chip ' + (ok ? 'chip-ok' : 'chip-err');
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const selId = s.sel || 'ts';
+    const tab = s.tab || 'edit';
+    const modes = s.modes || {};
+    const names = s.names || {};
+    const actives = s.actives || {};
+    const tested = s.tested === undefined ? true : s.tested;
+    const openCall = s.call === undefined ? 'a1' : s.call;
+    const idx = HOOKS.findIndex((h) => h.id === selId);
+    const h = HOOKS[idx];
+    const mode = modes[h.id] || h.mode;
+    const useNames = names[h.id] === undefined ? h.names : names[h.id];
+    const active = actives[h.id] === undefined ? h.active : actives[h.id];
+    const set = (patch) => this.setState(patch);
+    const url = h.host + ' › ' + h.path;
+    const reqText = (type, id, ts) => h.method + ' ' + url + '\ncontent-type: application/json\nuser-agent: MiraiKobo-Webhook/1.0\n' + SIGN(id, ts) + (h.headers.length ? '\n' + h.headers.map((x) => x.k.toLowerCase() + ': ' + (x.k === 'Authorization' ? '••••••' : x.v)).join('\n') : '') + '\n\n{ "event_type": "' + type + '", "items": [ … 1 dòng … ] }';
+    return {
+      nav: NAV,
+      hooks: HOOKS.map((w) => {
+        const wm = modes[w.id] || w.mode;
+        const wa = actives[w.id] === undefined ? w.active : actives[w.id];
+        return { ...w, on: w.id === selId, cls: 'wh-item' + (w.id === selId ? ' on' : ''), pick: () => set({ sel: w.id, call: w.calls[0].id }),
+          trigger: wm === 'all' ? 'Gửi mọi sự kiện' : 'Gửi khi có ' + w.events.length + ' sự kiện', stChip: ST(w.ok), off: !wa && w.auto };
+      }),
+      cur: { ...h, names: useNames, active, showDeact: !active && h.auto,
+        activeChip: active ? 'chip chip-ok' : 'chip chip-err', activeLabel: active ? 'Đang bật' : (h.auto ? 'Đã tự tắt' : 'Đang tắt'),
+        callSummary: h.calls.length + ' lần gọi gần nhất · ' + h.calls.filter((c) => c.ok).length + ' thành công' + (h.auto ? ' · 5 sự kiện lỗi liên tiếp' : '') },
+      tabs: [['edit', 'Sửa'], ['log', 'Nhật ký gọi']].map(([id, label]) => ({ label, cls: id === tab ? 'on' : '', pick: () => set({ tab: id }) })),
+      tabEdit: tab === 'edit', tabLog: tab === 'log',
+      modeAll: { on: mode === 'all', cls: 'wh-radio' + (mode === 'all' ? ' on' : ''), pick: () => set({ modes: { ...modes, [h.id]: 'all' } }) },
+      modeCustom: { on: mode === 'custom', cls: 'wh-radio' + (mode === 'custom' ? ' on' : ''), pick: () => set({ modes: { ...modes, [h.id]: 'custom' } }) },
+      events: EVENTS.map(([type, name, kind]) => {
+        const on = h.events.includes(type);
+        let filter = '';
+        if (kind === 'fields') filter = on && h.fields ? 'Khi đổi: ' + h.fields : 'Chỉ khi các trường này đổi…';
+        if (kind === 'view') filter = 'Chọn kiểu xem…';
+        return { type, name, on, filter, filterCls: kind ? 'wh-filter' + (on ? '' : ' off') : '' };
+      }),
+      toggleNames: () => set({ names: { ...names, [h.id]: !useNames } }),
+      toggleActive: () => set({ actives: { ...actives, [h.id]: !active } }),
+      reactivate: () => set({ actives: { ...actives, [h.id]: true } }),
+      runTest: () => set({ tested: true }),
+      tested, notTested: !tested,
+      test: h.ok
+        ? { chip: 'chip chip-ok', st: '200 OK · 176 ms', note: 'Gửi 1 dòng mẫu (YC-0393) tới ' + h.host + ' lúc 04/12 10:25.', req: reqText('rows.updated', 'msg_test_7f2a', '1796365500'), res: 'HTTP/1.1 200 OK\ncontent-type: application/json\n\n{\n  "nhan": true\n}' }
+        : { chip: 'chip chip-err', st: '503 · 1,2 giây', note: 'Máy chủ ' + h.host + ' vẫn trả lỗi. Chưa nên bật lại.', req: reqText('rows.updated', 'msg_test_7f2b', '1796365510'), res: 'HTTP/1.1 503 Service Unavailable\n\n{\n  "loi": "bao tri he thong"\n}' },
+      calls: h.calls.map((c, i) => ({ ...c, url, open: c.id === openCall, caret: c.id === openCall ? '▴' : '▾', chip: ST(c.ok),
+        toggle: () => set({ call: c.id === openCall ? null : c.id }),
+        req: reqText(c.type, 'msg_' + (c.ev || c.id) + '_2Yk3', String(1796360000 + i * 3600)), res: 'HTTP/1.1 ' + c.st + ' · ' + (c.ms >= 1000 ? (c.ms / 1000).toLocaleString('vi-VN') + ' giây' : c.ms + ' ms') + '\n\n' + c.res })),
+      payloadType: 'rows.updated · ' + (useNames ? 'tên trường' : 'mã trường'),
+      payload: payloadFor(useNames, 30 + idx)
+    };
+  }
+}
+</script>
+</body>
+</html>

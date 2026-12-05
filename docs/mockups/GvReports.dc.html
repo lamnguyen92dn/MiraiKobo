@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giao việc trên MiraiKobo: báo cáo, kết quả công việc, tổng hợp đơn vị</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+.page{max-width:none;gap:16px}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.nav-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#a12a2a;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.rp-rolebox{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.rp-rolebox small{font-size:11.5px;color:#6b7280}
+.rp-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rp-cat{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.rp-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rp-side{display:flex;flex-direction:column;gap:12px;padding:16px 18px;min-width:0}
+.rp-bar{display:flex;gap:10px;align-items:center}
+.rp-chips{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rp-fb{display:inline-flex;gap:4px;align-items:center;height:28px;padding:0 10px;border:1px solid #e3e6eb;border-radius:999px;background:#fff;font:inherit;font-size:12.5px;color:#2b2f36;cursor:pointer;white-space:nowrap}
+.rp-fb.on{background:#e8edf8;border-color:#c9d3ea;color:#1746a2;font-weight:600}
+.rp-sec{display:flex;flex-direction:column;gap:8px}
+.rp-sec-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280}
+.rp-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rp-it{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:9px 11px;border:1.5px solid #eceef2;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.rp-it:hover{border-color:#b9c6e4}
+.rp-it.on{border:2px solid #1746a2;padding:8.5px 10.5px;background:#f7f9fd}
+.rp-it b{font-size:13px;color:#141820;font-weight:600;line-height:1.3;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-it .rp-chips{gap:4px}
+.rp-it .chip{font-size:11px;padding:0 7px}
+.rp-kv{display:flex;flex-direction:column;gap:9px;margin:0}
+.rp-kv>div{display:flex;flex-direction:column;gap:1px}
+.rp-kv dt{font-size:12px;color:#6b7280}
+.rp-kv dd{margin:0;font-size:13px;line-height:1.5;color:#2b2f36}
+.rp-empty{padding:28px;text-align:center;color:#6b7280;font-size:13px}
+.rp-filter{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px}
+.rp-fl{display:flex;gap:6px;align-items:center;font-size:13px}
+.rp-fl>span:first-child{color:#6b7280}
+.rp-box{height:32px;border:1px solid #e3e6eb;border-radius:10px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;background:#fff;font-size:13px}
+.rp-stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#eef0f3}
+.rp-stack>span{display:block;height:100%}
+.rp-c1{background:#0f6b4e}.rp-c2{background:#1746a2}.rp-c3{background:#7d97cf}.rp-c4{background:#d18a1c}.rp-c5{background:#9aa1ad}.rp-c6{background:#d5d9e0}
+.rp-c7{background:#a12a2a}.rp-c8{background:#5aa98a}
+.rp-li{display:grid;grid-template-columns:170px minmax(0,1fr) 44px 52px;gap:10px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f2f5}
+.rp-li:last-child{border-bottom:0}
+.rp-li b{text-align:right;color:#141820;font-variant-numeric:tabular-nums}
+.rp-li .muted{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}
+.rp-mini{height:8px;border-radius:999px;background:#eef0f3;overflow:hidden}
+.rp-mini>span{display:block;height:100%;border-radius:999px;background:#1746a2}
+.rp-tc{border:1px solid #eceef2;border-radius:14px;background:#fff;overflow:hidden;min-width:0}
+.rp-th{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid #eceef2;flex-wrap:wrap}
+.rp-tt{font-size:14px;color:#141820;font-weight:600}
+.rp-r{display:grid;align-items:center;font-size:13px;border-bottom:1px solid #f1f2f5;min-width:0}
+.rp-r>span{padding:8px 10px;min-width:0;overflow:hidden}
+.rp-r.h{background:#f9fafb}
+.rp-r.h>span{color:#4b5563;font-weight:500;font-size:12px;padding:8px 10px;line-height:1.3}
+.rp-r.d{cursor:pointer}
+.rp-r.d:hover{background:#fafbfc}
+.rp-r.d.on{background:#f2f5fc}
+.rp-r.f{background:#f9fafb;border-bottom:0}
+.rp-r.f>span{font-weight:600;color:#141820}
+.rp-r.f>span.muted{font-weight:400;color:#6b7280}
+.rp-r .rp-n{text-align:right;font-variant-numeric:tabular-nums}
+.rp-r .rp-c{text-align:center;font-variant-numeric:tabular-nums}
+.rp-gw{grid-template-columns:minmax(0,1.3fr) 76px 76px 104px 94px 76px 120px 64px minmax(0,1fr)}
+.rp-gm{grid-template-columns:150px 54px 56px 74px 72px 60px 64px repeat(9,minmax(0,1fr))}
+.rp-gl{grid-template-columns:80px repeat(5,minmax(0,1fr))}
+.rp-ge{grid-template-columns:52px minmax(0,1.3fr) repeat(11,minmax(0,1fr))}
+.rp-gg{grid-template-columns:minmax(0,1fr) 70px 76px 72px 104px 70px 76px 72px 104px}
+.rp-gg2{grid-template-columns:minmax(0,1fr) 322px 322px}
+.rp-ke{border-left:1px solid #eceef2}
+.rp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rp-kpi{border:1px solid #eceef2;border-radius:14px;background:#fff;padding:12px 16px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.rp-kpi b{font-size:22px;color:#141820;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
+.rp-kpi small{color:#6b7280;font-size:12.5px}
+.rp-kpi.who{flex-direction:row;gap:12px;align-items:center}
+.rp-kpi.who b{font-size:15px}
+.rp-av{width:42px;height:42px;border-radius:50%;background:#1746a2;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
+.rp-lv{display:grid;grid-template-columns:40px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:12.5px}
+.rp-lv-bar{position:relative;height:14px;border-radius:6px;background:#eef0f3;overflow:hidden}
+.rp-lv-bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rp-lv-bar .g{background:#c9d6f0}.rp-lv-bar .x{background:#1746a2}
+.rp-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6b7280;align-items:center}
+.rp-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.rp-formula{font-size:17px;font-weight:700;color:#141820}
+.rp-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rp-part{border:1px solid #eceef2;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#4b5563;line-height:1.5}
+.rp-part b{display:block;color:#141820;font-size:13.5px;margin-bottom:3px}
+.rp-rank{display:inline-flex;width:24px;height:24px;border-radius:999px;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:#eef0f3;color:#4b5563}
+.rp-rank.top{background:#1746a2;color:#fff}
+.rp-score{font-weight:700;color:#1746a2}
+.rp-notes{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#6b7280;padding:10px 14px}
+.rp-tog{width:20px;height:20px;border:0;background:none;cursor:pointer;color:#4b5563;padding:0;font-size:14px}
+.rp-meta{display:block;font-size:11.5px;color:#9aa1ad}
+.rp-zero{color:#9aa1ad}
+.rp-bad{color:#a12a2a;font-weight:600}
+.rp-roll{font-weight:600;color:#141820}
+.rp-dim{opacity:.5;cursor:not-allowed}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="4">
+<div class="nav-group" role="group">
+<div class="nav-label">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{false}}"><span class="nav-badge">{{it.badge}}</span></sc-if></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">{{who.ini}}</span><div><b>{{who.name}}</b><small>{{who.sub}}</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<header class="page-head">
+<div style="flex: 1 1 560px; min-width: 0;"><p class="eyebrow">{{head.eyebrow}}</p><h1>{{head.title}}</h1><p class="sub">{{head.sub}}</p></div>
+<span class="grow"></span>
+<div class="rp-rolebox"><small>Xem trước với vai trò</small><div class="segmented" role="radiogroup" aria-label="Xem trước với vai trò" style="width: 360px; max-width: 360px;"><sc-for list="{{roles}}" as="r" hint-placeholder-count="3"><button type="button" class="{{r.cls}}" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div></div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Màn báo cáo"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}"><div class="callout info" role="status"><span style="flex: 1;">{{toast.text}}</span><button class="link" type="button" onClick="{{toast.close}}" style="min-height: 20px; font-size: 12.5px;">Ẩn</button></div></sc-if>
+
+<sc-if value="{{v.catalog}}" hint-placeholder-val="{{true}}">
+<div class="rp-cat">
+<div class="rp-col">
+<div class="rp-bar"><label class="search" style="flex: 1;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="input" value="{{cat.q}}" onChange="{{cat.setQ}}" placeholder="Tìm theo tên, mã báo cáo hoặc nguồn dữ liệu" aria-label="Tìm báo cáo"></label><span class="small muted" style="white-space: nowrap;">{{cat.count}}</span></div>
+<div class="rp-chips"><span class="small muted">Tìm nhanh:</span><sc-for list="{{cat.sugs}}" as="k" hint-placeholder-count="5"><button type="button" class="{{k.cls}}" onClick="{{k.pick}}">{{k.t}}</button></sc-for><sc-if value="{{cat.hasQ}}" hint-placeholder-val="{{false}}"><button class="link" type="button" onClick="{{cat.clearQ}}" style="min-height: 24px; font-size: 12.5px;">Xóa tìm</button></sc-if></div>
+<div class="rp-chips"><span class="small muted">Nhóm:</span><sc-for list="{{cat.groups}}" as="g" hint-placeholder-count="7"><button type="button" class="{{g.cls}}" onClick="{{g.pick}}">{{g.label}} <span class="muted">{{g.n}}</span></button></sc-for></div>
+<sc-if value="{{cat.empty}}" hint-placeholder-val="{{false}}"><div class="card rp-empty">Không có báo cáo nào khớp “{{cat.q}}”.</div></sc-if>
+<sc-for list="{{cat.sections}}" as="sec" hint-placeholder-count="3">
+<div class="rp-sec"><div class="rp-sec-h">{{sec.label}} · {{sec.n}}</div>
+<div class="rp-items"><sc-for list="{{sec.items}}" as="r" hint-placeholder-count="3"><button type="button" class="{{r.cls}}" onClick="{{r.pick}}" title="{{r.name}}"><b>{{r.name}}</b><span class="rp-chips"><span class="{{r.bChip}}">{{r.bLabel}}</span><span class="{{r.eChip}}">{{r.eLabel}}</span></span></button></sc-for></div>
+</div>
+</sc-for>
+</div>
+<aside class="card rp-side" aria-label="Chi tiết báo cáo">
+<div><span class="small muted">{{sel.grp}}</span><h3 style="margin: 2px 0 0;">{{sel.name}}</h3></div>
+<div class="rp-chips"><span class="{{sel.bChip}}">{{sel.bLabel}}</span><span class="{{sel.eChip}}">{{sel.eLabel}}</span></div>
+<dl class="rp-kv"><sc-for list="{{sel.kv}}" as="x" hint-placeholder-count="5"><div><dt>{{x.k}}</dt><dd>{{x.v}}</dd></div></sc-for></dl>
+<sc-if value="{{sel.hasNote}}" hint-placeholder-val="{{false}}"><div class="callout info"><span>{{sel.note}}</span></div></sc-if>
+<sc-if value="{{sel.isBtn}}" hint-placeholder-val="{{true}}"><button class="btn sm primary" type="button" onClick="{{sel.open}}">{{sel.openLabel}}</button></sc-if>
+<sc-if value="{{sel.isHref}}" hint-placeholder-val="{{false}}"><a class="btn sm primary" href="{{sel.href}}">{{sel.openLabel}}</a></sc-if>
+<sc-if value="{{sel.locked}}" hint-placeholder-val="{{false}}"><button class="btn sm primary rp-dim" type="button" title="Chỉ Giám đốc xem được báo cáo này">Mở báo cáo</button><span class="small muted">Chỉ Giám đốc xem được báo cáo này.</span></sc-if>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{v.sample}}" hint-placeholder-val="{{false}}">
+<div class="card rp-filter">
+<span class="rp-fl"><span>Phòng ban</span><span class="rp-box">{{smp.dept}}</span></span>
+<span class="rp-fl"><span>Kỳ</span><span class="segmented two" role="radiogroup" aria-label="Kỳ báo cáo" style="width: 250px; max-width: 250px;"><sc-for list="{{smp.periods}}" as="p" hint-placeholder-count="2"><button type="button" class="{{p.cls}}" role="radio" aria-checked="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></span></span>
+<span class="small muted">{{smp.range}}</span>
+<span class="grow"></span>
+<button class="btn sm primary" type="button" onClick="{{smp.exp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Xuất Excel</button>
+</div>
+<sc-if value="{{smp.exported}}" hint-placeholder-val="{{false}}"><div class="callout info"><span style="flex: 1;"><b>{{smp.file}}</b> · {{smp.fileNote}}</span><button class="link" type="button" style="min-height: 20px; font-size: 12.5px;">Tải về</button></div></sc-if>
+<div class="rp-2">
+<div class="card rp-side">
+<div class="row-between"><h3 style="margin: 0; font-size: 15px;">Cơ cấu công việc theo trạng thái</h3><span class="small muted">Tổng <b style="color: #141820;">{{smp.total}}</b> việc</span></div>
+<div class="rp-stack"><sc-for list="{{smp.stack}}" as="p" hint-placeholder-count="6"><span class="{{p.cls}}" style="{{p.st}}" title="{{p.t}}"></span></sc-for></div>
+<div><sc-for list="{{smp.status}}" as="x" hint-placeholder-count="6"><div class="rp-li"><span><span class="{{x.chip}}">{{x.l}}</span></span><span class="rp-mini"><span style="{{x.st}}"></span></span><b>{{x.n}}</b><span class="muted">{{x.p}}</span></div></sc-for></div>
+</div>
+<div class="card rp-side">
+<div class="row-between"><h3 style="margin: 0; font-size: 15px;">Tình trạng thời hạn</h3><span class="small muted">{{smp.openN}} việc chưa xong</span></div>
+<div><sc-for list="{{smp.due}}" as="x" hint-placeholder-count="4"><div class="rp-li"><span><span class="{{x.chip}}">{{x.l}}</span></span><span class="rp-mini"><span style="{{x.st}}"></span></span><b>{{x.n}}</b><span class="muted">{{x.p}}</span></div></sc-for></div>
+<p class="small muted" style="margin: 0;">“Hoàn thành muộn” tính trên việc đã hoàn thành trong kỳ.</p>
+</div>
+</div>
+<div class="rp-tc">
+<div class="rp-th"><span class="rp-tt">Khối lượng công việc theo nhân sự</span><span class="small muted">{{smp.range}}</span><span class="grow"></span><span class="rp-legend"><span><i class="rp-sw rp-c2"></i>Chủ trì</span></span></div>
+<div class="rp-r h rp-gw"><span>Nhân sự</span><span class="rp-n">Chủ trì</span><span class="rp-n">Phối hợp</span><span class="rp-n">Đang thực hiện</span><span class="rp-n">Hoàn thành</span><span class="rp-n">Quá hạn</span><span class="rp-n">Sắp hết thời lượng</span><span class="rp-n">Khác</span><span>Tỷ trọng chủ trì</span></div>
+<sc-for list="{{smp.people}}" as="p" hint-placeholder-count="4"><div class="rp-r rp-gw"><span><b style="color: #141820;">{{p.name}}</b> <span class="small muted">{{p.role}}</span></span><span class="rp-n">{{p.ct}}</span><span class="rp-n">{{p.ph}}</span><span class="rp-n">{{p.dth}}</span><span class="rp-n">{{p.ht}}</span><span class="{{p.qhCls}}">{{p.qh}}</span><span class="rp-n">{{p.sh}}</span><span class="rp-n">{{p.khac}}</span><span style="display: flex; gap: 8px; align-items: center;"><span class="rp-mini" style="flex: 1;"><span style="{{p.st}}"></span></span><span class="small">{{p.share}}</span></span></div></sc-for>
+<div class="rp-r f rp-gw"><span>Phòng Tổng hợp</span><span class="rp-n">{{smp.sum.ct}}</span><span class="rp-n">{{smp.sum.ph}}</span><span class="rp-n">{{smp.sum.dth}}</span><span class="rp-n">{{smp.sum.ht}}</span><span class="rp-n">{{smp.sum.qh}}</span><span class="rp-n">{{smp.sum.sh}}</span><span class="rp-n">{{smp.sum.khac}}</span><span class="small muted">“Khác”: Chờ duyệt, Chờ duyệt hoàn thành, Nháp, Đã hủy</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{v.result}}" hint-placeholder-val="{{false}}">
+<div class="card rp-filter">
+<div class="segmented" role="radiogroup" aria-label="Chế độ xem kết quả" style="width: 450px; max-width: 450px;"><sc-for list="{{res.modes}}" as="m" hint-placeholder-count="3"><button type="button" class="{{m.cls}}" role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
+<span class="grow"></span>
+<span class="rp-box" title="Phòng">Phòng Tổng hợp</span>
+<span class="rp-chips"><sc-for list="{{res.kys}}" as="k" hint-placeholder-count="4"><button type="button" class="{{k.cls}}" title="{{k.tip}}">{{k.label}}</button></sc-for></span>
+<span class="small muted">01/07 – 31/12/2026</span>
+</div>
+
+<sc-if value="{{res.isPhong}}" hint-placeholder-val="{{true}}">
+<div class="rp-kpis"><sc-for list="{{res.phong.kpis}}" as="k" hint-placeholder-count="4"><div class="rp-kpi"><small>{{k.l}}</small><b>{{k.v}}</b><small>{{k.s}}</small></div></sc-for></div>
+<div class="rp-2">
+<div class="card rp-side">
+<div class="row-between"><h3 style="margin: 0; font-size: 15px;">Tình hình thực hiện các KNL</h3><span class="rp-legend"><span><i class="rp-sw" style="background: #c9d6f0;"></i>Được giao</span><span><i class="rp-sw rp-c2"></i>Đã hoàn thành</span></span></div>
+<sc-for list="{{res.phong.levels}}" as="l" hint-placeholder-count="9"><div class="rp-lv"><b style="color: #141820;">{{l.lvl}}</b><span class="rp-lv-bar"><span class="g" style="{{l.gSt}}"></span><span class="x" style="{{l.xSt}}"></span></span><span class="small muted" style="text-align: right;">{{l.txt}}</span></div></sc-for>
+</div>
+<div class="card rp-side">
+<h3 style="margin: 0; font-size: 15px;">Cơ cấu thực hiện KNL (thực tế giao)</h3>
+<div class="rp-stack" style="height: 18px;"><sc-for list="{{res.phong.mix}}" as="p" hint-placeholder-count="5"><span class="{{p.cls}}" style="{{p.st}}" title="{{p.lvl}}"></span></sc-for></div>
+<div><sc-for list="{{res.phong.mix}}" as="p" hint-placeholder-count="5"><div class="rp-li" style="grid-template-columns: 60px minmax(0, 1fr) 54px 60px;"><span><i class="{{p.sw}}"></i><b style="text-align: left;">{{p.lvl}}</b></span><span class="rp-mini"><span style="{{p.st}}"></span></span><b>{{p.kl}}</b><span class="muted">{{p.pct}}</span></div></sc-for></div>
+<p class="small muted" style="margin: 0;">Khối lượng công việc = tỷ trọng KNL × tỷ lệ tham gia; dự án chưa nghiệm thu tính theo tiến độ việc chi tiết đã duyệt.</p>
+</div>
+</div>
+<div class="rp-tc">
+<div class="rp-th"><span class="rp-tt">Mức thực hiện các KNL và mức đóng góp của từng CBCNV</span><span class="grow"></span><span class="small muted">Ô = % khối lượng được giao so với cả phòng</span></div>
+<div class="rp-r h rp-gm"><span>Họ và tên</span><span class="rp-c">KNL</span><span class="rp-n">Pi</span><span class="rp-n">Tổng KL</span><span class="rp-n">% hoàn thành</span><span class="rp-n">Chủ trì</span><span class="rp-n">Phối hợp</span><sc-for list="{{res.lvls}}" as="l" hint-placeholder-count="9"><span class="rp-c">{{l}}</span></sc-for></div>
+<sc-for list="{{res.phong.matrix}}" as="m" hint-placeholder-count="4"><div class="rp-r d rp-gm" onClick="{{m.open}}"><span><b style="color: #141820;">{{m.name}}</b><span class="rp-meta">{{m.role}}</span></span><span class="rp-c">{{m.knl}}</span><span class="rp-n">{{m.pi}}</span><span class="rp-n">{{m.kl}}</span><span class="rp-n">{{m.pct}}</span><span class="rp-n">{{m.ct}}</span><span class="rp-n">{{m.ph}}</span><sc-for list="{{m.cells}}" as="c" hint-placeholder-count="9"><span class="{{c.cls}}">{{c.v}}</span></sc-for></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{res.isCaNhan}}" hint-placeholder-val="{{false}}">
+<div class="rp-cat" style="grid-template-columns: 260px minmax(0, 1fr);">
+<aside class="card rp-side" aria-label="Danh sách CBCNV">
+<div class="row-between"><span class="rp-tt">Danh sách CBCNV</span><span class="small muted">{{res.listN}}</span></div>
+<ul class="mlist" style="margin: 0;"><sc-for list="{{res.list}}" as="p" hint-placeholder-count="4"><li><button type="button" class="{{p.cls}}" onClick="{{p.pick}}" style="padding: 8px 10px; align-items: center;"><span class="avatar" style="width: 30px; height: 30px; font-size: 11px;">{{p.ini}}</span><span class="ml-body"><b>{{p.name}}</b><small>{{p.role}}</small></span><span style="margin-left: auto; text-align: right; font-size: 12px;"><b>{{p.knl}}</b><br><span class="muted">Pi {{p.pi}}</span></span></button></li></sc-for></ul>
+<p class="small muted" style="margin: 0;">KNL và Pi theo giai đoạn hiệu lực tại ngày cuối kỳ.</p>
+</aside>
+<div class="rp-col">
+<div class="rp-kpis"><div class="rp-kpi who"><span class="rp-av">{{res.p.ini}}</span><div><b>{{res.p.name}}</b><br><small>{{res.p.role}}</small></div></div><sc-for list="{{res.p.kpis}}" as="k" hint-placeholder-count="3"><div class="rp-kpi"><small>{{k.l}}</small><b>{{k.v}}</b><small>{{k.s}}</small></div></sc-for></div>
+<div class="rp-tc">
+<div class="rp-th"><span class="rp-tt">Chi tiết thực hiện theo KNL</span><span class="grow"></span><span class="small muted">Chỉ hiện mức có khối lượng</span></div>
+<div class="rp-r h rp-gl"><span>Mức KNL</span><span class="rp-n">Được giao</span><span class="rp-n">Đã hoàn thành</span><span class="rp-n">% hoàn thành</span><span class="rp-n">Đóng góp giao so với phòng</span><span class="rp-n">Đóng góp hoàn thành so với phòng</span></div>
+<sc-for list="{{res.p.rows}}" as="r" hint-placeholder-count="3"><div class="rp-r rp-gl"><span><span class="chip chip-plain">{{r.lvl}}</span></span><span class="rp-n">{{r.g}}</span><span class="rp-n">{{r.x}}</span><span class="rp-n">{{r.pct}}</span><span class="rp-n">{{r.cg}}</span><span class="rp-n">{{r.cx}}</span></div></sc-for>
+<div class="rp-r f rp-gl"><span>Tổng</span><span class="rp-n">{{res.p.tg}}</span><span class="rp-n">{{res.p.tx}}</span><span class="rp-n">{{res.p.tpct}}</span><span class="rp-n">{{res.p.tcg}}</span><span class="rp-n">{{res.p.tcx}}</span></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{res.isHieuQua}}" hint-placeholder-val="{{false}}">
+<div class="card rp-side">
+<div class="rp-formula">Điểm hiệu quả = 60% × C + 20% × Q + 20% × T</div>
+<div class="rp-3">
+<div class="rp-part"><b>C · Đóng góp (60%)</b>C = Σ [% khối lượng hoàn thành so với phòng tại từng mức KNL × hệ số mức]. Hệ số: {{res.heSo}}.</div>
+<div class="rp-part"><b>Q · Chất lượng (20%)</b>Q = Sao TB ÷ 5 × 100. Sao TB = tổng số sao lãnh đạo chấm khi duyệt hoàn thành ÷ số việc đã hoàn thành.</div>
+<div class="rp-part"><b>T · Tiến độ (20%)</b>T = (1 − Tỷ lệ trễ hạn) × 100. Tỷ lệ trễ hạn = số việc hoàn thành trễ ÷ số việc đã hoàn thành; dự án không tính trễ.</div>
+</div>
+</div>
+<div class="rp-tc">
+<div class="rp-th"><span class="rp-tt">Bảng tính và xếp hạng · Phòng Tổng hợp · 01/07 – 31/12/2026</span><span class="grow"></span><span class="small muted">Không gồm Lãnh đạo phòng</span><button class="btn sm" type="button" onClick="{{res.exp}}">{{res.expLabel}}</button></div>
+<div class="rp-r h rp-ge"><span class="rp-c">Hạng</span><span>Cá nhân</span><span class="rp-n rp-ke">C</span><span class="rp-n rp-ke">Sao TB</span><span class="rp-n">Q</span><span class="rp-n rp-ke">Việc đã xong</span><span class="rp-n">Việc trễ hạn</span><span class="rp-n">Tỷ lệ trễ</span><span class="rp-n">T</span><span class="rp-n rp-ke">60% × C</span><span class="rp-n">20% × Q</span><span class="rp-n">20% × T</span><span class="rp-n rp-ke">Điểm hiệu quả</span></div>
+<sc-for list="{{res.rank}}" as="r" hint-placeholder-count="3"><div class="rp-r d rp-ge" onClick="{{r.open}}"><span class="rp-c"><span class="{{r.rankCls}}">{{r.rank}}</span></span><span><b style="color: #141820;">{{r.name}}</b></span><span class="rp-n rp-ke">{{r.c}}</span><span class="rp-n rp-ke">{{r.sao}}</span><span class="rp-n">{{r.q}}</span><span class="rp-n rp-ke">{{r.xong}}</span><span class="rp-n">{{r.tre}}</span><span class="rp-n">{{r.tyle}}</span><span class="rp-n">{{r.t}}</span><span class="rp-n rp-ke">{{r.c6}}</span><span class="rp-n">{{r.q2}}</span><span class="rp-n">{{r.t2}}</span><span class="rp-n rp-ke"><span class="rp-score">{{r.score}}</span></span></div></sc-for>
+<div class="rp-notes"><span>* “% khối lượng hoàn thành so với phòng”: công việc tính khi lãnh đạo đã duyệt hoàn thành; dự án chưa nghiệm thu tính theo tiến độ.</span><span>* Trễ hạn: ngày gửi yêu cầu hoàn thành được duyệt muộn hơn hạn (hạn đã gồm gia hạn được duyệt).</span><span>* “Không xếp hạng” khi chưa có việc hoàn thành được chấm sao, không có nghĩa là 0 điểm.</span></div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{v.gd}}" hint-placeholder-val="{{false}}">
+<div class="card rp-filter">
+<label class="search" style="flex: 0 1 320px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="input" value="{{gd.q}}" onChange="{{gd.setQ}}" placeholder="Tìm đơn vị" aria-label="Tìm đơn vị"></label>
+<span class="rp-chips"><sc-for list="{{gd.sugs}}" as="k" hint-placeholder-count="2"><button type="button" class="{{k.cls}}" onClick="{{k.pick}}">{{k.t}}</button></sc-for></span>
+<span class="small muted">Đang hiện {{gd.shown}} đơn vị</span>
+<span class="grow"></span>
+<span class="small muted">Kỳ 01/01/2026 — 31/12/2026</span>
+</div>
+<div class="rp-tc">
+<div class="rp-r h rp-gg2"><span>Đơn vị</span><span class="rp-c rp-ke">Công việc</span><span class="rp-c rp-ke">Dự án</span></div>
+<div class="rp-r h rp-gg"><span></span><span class="rp-n rp-ke">Tổng</span><span class="rp-n">Đang làm</span><span class="rp-n">Quá hạn</span><span class="rp-n">Hoàn thành</span><span class="rp-n rp-ke">Tổng</span><span class="rp-n">Đang làm</span><span class="rp-n">Quá hạn</span><span class="rp-n">Hoàn thành</span></div>
+<sc-for list="{{gd.rows}}" as="u" hint-placeholder-count="6">
+<div class="rp-r rp-gg"><span style="{{u.pad}}"><sc-if value="{{u.hasTog}}" hint-placeholder-val="{{true}}"><button class="rp-tog" type="button" onClick="{{u.tog}}" aria-label="{{u.togLabel}}">{{u.arrow}}</button></sc-if><span class="{{u.nameCls}}">{{u.name}}</span><span class="rp-meta">{{u.meta}}</span></span>
+<sc-for list="{{u.groups}}" as="gr" hint-placeholder-count="2"><span class="rp-n rp-ke"><sc-if value="{{gr.isLink}}" hint-placeholder-val="{{true}}"><a href="GvData.dc.html" title="Mở danh sách chi tiết của phòng"><b>{{gr.total}}</b></a></sc-if><sc-if value="{{gr.isRoll}}" hint-placeholder-val="{{false}}"><span class="rp-roll" title="Cộng các phòng bên dưới, bấm vào từng phòng để xem chi tiết">{{gr.total}}</span></sc-if><sc-if value="{{gr.isZero}}" hint-placeholder-val="{{false}}"><span class="rp-zero">0</span></sc-if></span><span class="rp-n">{{gr.ip}}</span><span class="{{gr.odCls}}">{{gr.od}}</span><span class="rp-n">{{gr.rate}}</span></sc-for>
+</div>
+</sc-for>
+<sc-if value="{{gd.empty}}" hint-placeholder-val="{{false}}"><div class="rp-empty">Không có đơn vị nào khớp “{{gd.q}}”.</div></sc-if>
+</div>
+</sc-if>
+
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1090}}'>
+/* ---------- Thanh bên: menu lắp theo vai trò ---------- */
+const NAVI = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  dash: "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z",
+  task: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
+  inbox: "M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z",
+  proj: "M3 7h18v13H3zM8 7V4h8v3",
+  report: "M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4",
+  award: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1",
+  star: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
+  folder: "M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+  chart: "M4 20V10M10 20V4M16 20v-7M2 20h20",
+  unit: "M4 21V9l8-6 8 6v12M9 21v-6h6v6M3 21h18",
+  ai: "M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  flow: "M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  key: "M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M14.5 9.5 21 16v3h-3v-2h-2v-2h-2l-1.6-1.6",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  db: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  store: "M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6",
+  packs: "M4 4h16v5H4zM4 13h16v7H4zM8 6.5h.01M8 16.5h.01",
+  box: "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",
+  cog: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+  shield: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z",
+  book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7"
+};
+const navIt = (active, k, text, ic, href, badge) => ({ text, d: NAVI[ic], href: href || '#', badge: badge || '', hasBadge: !!badge, cls: 'nav-item' + (k === active ? ' active' : '') });
+/* role: 'ld' Lãnh đạo (mặc định) · 'cv' Chuyên viên · 'gd' Giám đốc */
+const gvNav = (active, role) => {
+  const r = role || 'ld';
+  const n = (k, t, ic, href, b) => navIt(active, k, t, ic, href, b);
+  const gv = [n('gvdash', 'Tổng quan', 'dash', 'GvInterface.dc.html'), n('gvtask', 'Công việc', 'task', 'GvData.dc.html')];
+  if (r !== 'cv') gv.push(n('gvinbox', 'Hồ sơ chờ duyệt', 'inbox', 'GvApprovals.dc.html', r === 'ld' ? '9' : ''));
+  gv.push(n('gvproj', 'Dự án', 'proj', 'GvProjects.dc.html'), n('gvweek', 'Báo cáo tuần', 'report', 'GvReportK.dc.html'), n('gvk', 'Điểm K tháng', 'award', 'GvReportK.dc.html'), n('gvknl', 'Đánh giá KNL', 'star', 'GvEvaluation.dc.html'), n('gvdocs', 'Kho tài liệu', 'folder', 'GvDocuments.dc.html'), n('gvrpt', 'Báo cáo', 'chart', 'GvReports.dc.html'));
+  if (r === 'gd') gv.push(n('gvunit', 'Tổng hợp đơn vị', 'unit', 'GvReports.dc.html'));
+  gv.push(n('gvai', 'Mức độ dùng AI', 'ai', 'GvAI.dc.html'));
+  const nav = [{ label: 'Không gian', items: [n('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] }, { label: 'Giao việc', items: gv }];
+  if (r === 'ld') nav.push({ label: 'Phòng Tổng hợp', items: [n('tables', 'Bảng dữ liệu', 'table', 'Tables.dc.html'), n('forms', 'Biểu mẫu', 'form', 'FormBuilder.dc.html'), n('proc', 'Quy trình', 'flow', 'GvProcesses.dc.html'), n('auto', 'Tự động hóa', 'bolt', 'GvAutomation.dc.html'), n('page', 'Trang của đơn vị', 'grid', 'PageBuilder.dc.html')] });
+  return nav;
+};
+/* Quản trị hệ thống (Trần Minh Quân) */
+const adminNav = (active) => {
+  const n = (k, t, ic, href) => navIt(active, k, t, ic, href);
+  return [
+    { label: 'Không gian', items: [n('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] },
+    { label: 'Ứng dụng', items: [n('leave', 'Nghỉ phép', 'cal'), n('access', 'Quyền truy cập', 'key'), n('room', 'Đặt phòng họp', 'room'), n('req', 'Hồ sơ của tôi', 'file'), n('gv', 'Giao việc', 'task', 'GvInterface.dc.html')] },
+    { label: 'Dữ liệu', items: [n('src', 'Nguồn dữ liệu', 'db', 'Main.dc.html'), n('sets', 'Bộ dữ liệu', 'table', 'Tables.dc.html')] },
+    { label: 'Quản trị', items: [n('store', 'Kho tính năng', 'store', 'FeatureStore.dc.html'), n('packs', 'Quản lý gói', 'packs', 'PackManage.dc.html'), n('gvpack', 'Bộ Giao việc', 'box', 'GvPack.dc.html'), n('gvadmin', 'Quản trị Giao việc', 'cog', 'GvAdmin.dc.html'), n('build', 'Trình dựng trang', 'grid', 'PageBuilder.dc.html'), n('menu', 'Cấu hình menu', 'list', 'MenuConfig.dc.html'), n('acl', 'Phân quyền', 'shield'), n('log', 'Nhật ký', 'book')] }
+  ];
+};
+/* Người đăng nhập */
+const WHO6 = {
+  ld: { ini: 'NA', name: 'Nguyễn Văn An', sub: 'Trưởng phòng · Phòng Tổng hợp' },
+  cvTam: { ini: 'LT', name: 'Lê Minh Tâm', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  cvHa: { ini: 'PH', name: 'Phạm Thu Hà', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  cvLong: { ini: 'ĐL', name: 'Đỗ Văn Long', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  gd: { ini: 'TB', name: 'Trần Quốc Bảo', sub: 'Giám đốc · Ban Giám đốc' },
+  admin: { ini: 'TQ', name: 'Trần Minh Quân', sub: 'Quản trị hệ thống · Phòng CNTT' }
+};
+const noop = () => {};
+const val = (e) => (e && e.target && typeof e.target.value === 'string') ? e.target.value : '';
+const fold = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const n2 = (x) => x.toFixed(2).replace('.', ',');
+const n1 = (x) => x.toFixed(1).replace('.', ',');
+const thou = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const pc = (a, b) => b ? n1(a / b * 100) + '%' : '—';
+
+/* ---------- Danh mục báo cáo ---------- */
+const GROUPS = [['cv', 'Công việc'], ['bct', 'Báo cáo tuần'], ['da', 'Dự án'], ['dg', 'Đánh giá'], ['kq', 'Kết quả và đơn vị']];
+const BK = { view: ['Danh sách', 'chip chip-info'], page: ['Tổng hợp', 'chip chip-ok'] };
+const R = (id, grp, name, b, ex, src, desc, filters, cols, who, open, note) => ({ id, grp, name, code: id, b, ex, src, desc, filters, cols, who, open: open || null, note: note || '' });
+const LD = 'Lãnh đạo, Chuyên viên (phòng mình); Giám đốc (nhánh)';
+const REPORTS = [
+  R('cv-status-summary', 'cv', 'Tình hình công việc theo trạng thái', 'page', 'Excel', 'Bảng Công việc', 'Cơ cấu công việc theo trạng thái và tình trạng thời hạn trong kỳ.', 'Phòng ban, Kỳ', 'Trạng thái, Số việc, Tỷ lệ', LD, { tab: 'sample', label: 'Mở báo cáo' }),
+  R('cv-workload-by-member', 'cv', 'Khối lượng công việc theo nhân sự', 'page', 'Excel', 'Bảng Công việc (Chủ trì, Phối hợp)', 'Số việc chủ trì, phối hợp của từng nhân sự, tách theo trạng thái và thời hạn.', 'Phòng ban, Kỳ', 'Nhân sự, Chủ trì, Phối hợp, Đang thực hiện, Hoàn thành, Quá hạn, Sắp hết thời lượng', LD, { tab: 'sample', label: 'Mở báo cáo' }),
+  R('cv-by-competency', 'cv', 'Công việc theo Khung năng lực', 'view', 'Excel', 'Phân bổ KNL', 'Số việc và tổng tỷ trọng theo từng Khung năng lực của phòng.', 'Phòng ban', 'KNL, Mức KNL, Số việc, Tổng tỷ trọng', LD),
+  R('extension', 'cv', 'Gia hạn công việc', 'view', 'Excel', 'Hồ sơ “Gia hạn công việc”', 'Các yêu cầu gia hạn: hạn cũ, hạn đề xuất, lần gia hạn và kết quả duyệt.', 'Công việc, Trạng thái hồ sơ', 'Mã CV, Tên công việc, Hạn cũ, Hạn mới đề xuất, Lần thứ, Người đề xuất, Trạng thái', LD),
+  R('adjustment', 'cv', 'Điều chỉnh công việc, dự án', 'view', 'Excel', 'Hồ sơ “Điều chỉnh công việc”', 'Các yêu cầu điều chỉnh công việc, dự án kèm nội dung trước và sau điều chỉnh.', 'Công việc, Trạng thái', 'Mã CV, Tên công việc, Loại, Người đề xuất, Người duyệt, Trạng thái, Ngày', LD),
+  R('completion-quality', 'cv', 'Chất lượng hoàn thành công việc', 'view', 'Excel', 'Hồ sơ “Hoàn thành công việc”', 'Số sao và nhận xét lãnh đạo chấm khi duyệt hoàn thành công việc.', 'Phòng ban, Công việc', 'Công việc, Người được đánh giá, Sao, Nhận xét, Ngày', LD),
+  R('task-completion-result', 'cv', 'Kết quả hoàn thành công việc', 'view', 'Excel', 'Hồ sơ “Hoàn thành công việc”', 'Kết quả các yêu cầu hoàn thành: người yêu cầu, người phê duyệt, ngày hoàn thành.', 'Công việc, Trạng thái', 'Mã CV, Tên công việc, Người yêu cầu, Người phê duyệt, Trạng thái, Ngày hoàn thành', LD),
+  R('retrospective', 'cv', 'Công việc hồi tố', 'view', 'Excel', 'Hồ sơ “Hồi tố”', 'Các hồ sơ khai báo công việc hồi tố và trạng thái duyệt.', 'Công việc, Trạng thái', 'Mã hồ sơ, Mã CV, Tên công việc, Người nhập, Thời gian khai báo, Trạng thái', LD),
+  R('pending-approval', 'cv', 'Tổng hợp hồ sơ chờ duyệt', 'page', 'Excel', 'Hồ sơ của các gói Giao việc', 'Số hồ sơ đang chờ duyệt theo từng loại và danh sách hồ sơ đang chờ.', 'Phòng ban', 'Loại, Đối tượng, Người tạo, Ngày tạo, Trạng thái', 'Lãnh đạo, Giám đốc', { href: 'GvApprovals.dc.html', label: 'Mở Hồ sơ chờ duyệt' }),
+  R('task-documents', 'cv', 'Tài liệu của công việc, dự án', 'view', 'Excel', 'Bảng Tài liệu', 'Các tệp đính kèm của một công việc hoặc dự án.', 'Công việc (bắt buộc)', 'Tệp, Thư mục, Người tải, Ngày', LD, { href: 'GvDocuments.dc.html', label: 'Mở kho tài liệu' }),
+  R('task-timeline', 'cv', 'Dòng thời gian công việc', 'page', '', 'Lịch sử công việc và hồ sơ liên quan', 'Mọi thay đổi và hồ sơ của một công việc theo thứ tự thời gian.', 'Công việc (bắt buộc)', 'Thời điểm, Sự kiện, Người, Chi tiết', LD),
+  R('exp-tasks', 'cv', 'Xuất Excel danh sách công việc', 'view', 'Excel', 'Bảng Công việc', 'Xuất danh sách công việc theo khoảng ngày và trạng thái; mặc định tuần hiện tại.', 'Từ ngày, Đến ngày, Trạng thái', 'Mã CV, Tên công việc, Chủ trì, Phòng, Trạng thái, Hạn, Tiến độ, Ngày tạo', LD, null, 'Xuất trực tiếp tới 5.000 dòng. Nhiều hơn thì hệ thống xuất nền, gửi tệp vào Thông báo; tệp giữ 7 ngày ở Lịch sử xuất.'),
+  R('weekly-report-compliance', 'bct', 'Tuân thủ báo cáo tuần', 'view', 'Excel', 'Bảng Công việc, Báo cáo tuần', 'Việc đang thực hiện theo từng tuần và tình trạng nộp báo cáo tuần.', 'Công việc, Từ tuần, Đến tuần', 'Mã CV, Người báo cáo, Phòng, Tuần từ ngày, Số lần nộp, Trạng thái', LD, { href: 'GvReportK.dc.html', label: 'Mở báo cáo' }),
+  R('weekly-report-detail', 'bct', 'Nội dung báo cáo tuần', 'view', 'Excel', 'Bảng Báo cáo tuần', 'Nội dung báo cáo tuần của từng công việc và trạng thái rà soát.', 'Công việc, Người báo cáo, Từ tuần, Đến tuần', 'Mã CV, Người báo cáo, Tuần từ ngày, Tiến độ cá nhân, Trạng thái rà soát', LD),
+  R('project-progress', 'da', 'Tiến độ dự án và việc chi tiết', 'page', 'Excel', 'Bảng Dự án và Việc chi tiết', 'Tiến độ, sức khỏe dự án và danh sách việc chi tiết.', 'Dự án', 'Việc chi tiết, Phụ trách, Trạng thái, Tiến độ, Hạn', LD, { href: 'GvProjects.dc.html', label: 'Mở báo cáo' }),
+  R('project-weekly', 'da', 'Tiến độ dự án theo tuần', 'view', 'Excel', 'Bảng Tiến độ dự án theo tuần', 'Ảnh chụp tiến độ mỗi tuần của từng dự án: tiến độ tổng hợp, việc chi tiết xong và sức khỏe.', 'Dự án, Từ tuần, Đến tuần', 'Tuần, Dự án, Tiến độ, Việc chi tiết xong / tổng, Sức khỏe', LD),
+  R('k-monthly-summary', 'dg', 'Tổng hợp Điểm K theo tháng', 'page', 'Excel', 'Bảng Hồ sơ K và Kỳ K', 'Hồ sơ đã ghi nhận, tổng thưởng, phạt và điểm ròng theo từng đối tượng trong tháng.', 'Kỳ K, Đối tượng, Trạng thái', 'Đối tượng, Trạng thái, Điểm đề xuất, Điểm duyệt', LD, { href: 'GvReportK.dc.html', label: 'Mở Dashboard Điểm K' }),
+  R('knl-allocation', 'dg', 'Phân bổ KNL theo công việc', 'view', 'Excel', 'Phân bổ KNL', 'Tỷ lệ tham gia của từng người theo KNL trong một công việc.', 'Công việc (bắt buộc), KNL, Người', 'Người, KNL, Tỷ lệ tham gia', LD),
+  R('knl-history', 'dg', 'Lịch sử KNL cá nhân', 'page', 'Excel', 'Bảng Kết quả KNL', 'Mức KNL được duyệt của từng người qua các kỳ.', 'Người, Từ kỳ, Đến kỳ', 'Kỳ, KNL, Mức duyệt', LD, { href: 'GvEvaluation.dc.html', label: 'Mở Lịch sử KNL' }),
+  R('knl-period-summary', 'dg', 'Tổng hợp kỳ đánh giá KNL', 'view', 'Excel', 'Hồ sơ “Xét duyệt phiếu KNL” và Kết quả KNL', 'Trạng thái phiếu và mức duyệt trung bình từng KNL trong kỳ đánh giá.', 'Kỳ', 'Người được đánh giá, Trạng thái phiếu, Mức duyệt từng KNL', 'Lãnh đạo, Giám đốc', { href: 'GvEvaluation.dc.html', label: 'Mở kỳ đánh giá KNL' }),
+  R('ket-qua-cv', 'kq', 'Kết quả công việc', 'page', 'Excel', 'Phân bổ KNL × Công việc, Dự án trong kỳ', 'Thống kê phòng, thống kê cá nhân và xếp hạng hiệu quả công việc theo Khung năng lực.', 'Phòng, Kỳ (Tháng này, Quý này, 6 tháng, Năm nay)', 'Ma trận CBCNV × 9 mức KNL, bảng xếp hạng', 'Mọi người trong phòng', { tab: 'result', label: 'Mở báo cáo' }),
+  R('tong-hop-don-vi', 'kq', 'Tổng hợp đơn vị của Giám đốc', 'page', '', 'Công việc, Dự án theo cây đơn vị', 'Công việc và dự án của các đơn vị trong nhánh, cộng dồn theo cấp.', 'Tìm đơn vị, Kỳ', 'Đơn vị; Công việc và Dự án: Tổng, Đang làm, Quá hạn, Hoàn thành', 'Chỉ Giám đốc', { tab: 'gd', label: 'Mở báo cáo' }),
+];
+const SUGS = ['knl', 'báo cáo tuần', 'gia hạn', 'hồ sơ', 'dự án'];
+const PKG_G = { cv: 'Giao việc', bct: 'Báo cáo tuần', da: 'Dự án', dg: 'Điểm K tháng', kq: 'Giao việc, Dự án' };
+const PKG = { 'cv-by-competency': 'Giao việc, Khung năng lực và đánh giá KNL', retrospective: 'Hồi tố', 'task-documents': 'Kho tài liệu', 'pending-approval': 'Giao việc và các gói có loại hồ sơ', 'knl-allocation': 'Khung năng lực và đánh giá KNL', 'knl-history': 'Khung năng lực và đánh giá KNL', 'knl-period-summary': 'Khung năng lực và đánh giá KNL', 'ket-qua-cv': 'Giao việc, Dự án, Khung năng lực và đánh giá KNL' };
+
+/* ---------- Báo cáo mẫu: tình hình công việc ---------- */
+const STC = { 'Hoàn thành': ['chip chip-ok', 'rp-c1'], 'Đang thực hiện': ['chip chip-info', 'rp-c2'], 'Chờ duyệt': ['chip chip-info', 'rp-c3'], 'Chờ duyệt hoàn thành': ['chip chip-warn', 'rp-c4'], 'Nháp': ['chip chip-plain', 'rp-c5'], 'Đã hủy': ['chip chip-plain', 'rp-c6'] };
+const DUEC = { 'Bình thường': 'chip chip-ok', 'Sắp hết thời lượng': 'chip chip-warn', 'Quá hạn': 'chip chip-err', 'Hoàn thành muộn': 'chip chip-err' };
+const SMP = {
+  q4: { label: 'Quý 4/2026', file: 'tinh_hinh_cong_viec_quy_4_2026.xlsx', range: '01/10 – 31/12/2026',
+    status: [['Hoàn thành', 7], ['Đang thực hiện', 11], ['Chờ duyệt', 1], ['Chờ duyệt hoàn thành', 1], ['Nháp', 0], ['Đã hủy', 1]], late: 1,
+    people: [['Phạm Thu Hà', 'Chuyên viên', 7, 3, 4, 3, 1, 1, 0], ['Đỗ Văn Long', 'Chuyên viên', 7, 2, 3, 2, 1, 1, 2], ['Lê Minh Tâm', 'Chuyên viên', 5, 4, 3, 1, 0, 1, 1], ['Nguyễn Văn An', 'Trưởng phòng', 2, 4, 1, 1, 0, 0, 0]] },
+  year: { label: 'Năm 2026', file: 'tinh_hinh_cong_viec_nam_2026.xlsx', range: '01/01 – 31/12/2026',
+    status: [['Hoàn thành', 31], ['Đang thực hiện', 11], ['Chờ duyệt', 1], ['Chờ duyệt hoàn thành', 1], ['Nháp', 1], ['Đã hủy', 1]], late: 4,
+    people: [['Phạm Thu Hà', 'Chuyên viên', 14, 6, 4, 10, 1, 1, 0], ['Đỗ Văn Long', 'Chuyên viên', 15, 5, 3, 10, 1, 1, 2], ['Lê Minh Tâm', 'Chuyên viên', 12, 7, 3, 8, 0, 1, 1], ['Nguyễn Văn An', 'Trưởng phòng', 5, 9, 1, 3, 0, 0, 1]] }
+};
+const DUE = [['Bình thường', 8], ['Sắp hết thời lượng', 3], ['Quá hạn', 2]];
+
+/* ---------- Kết quả công việc (6 tháng cuối 2026) ---------- */
+const LVLS = ['P1+', 'P1', 'P1-', 'P2+', 'P2', 'P2-', 'P3+', 'P3', 'P3-'];
+const HESO = { 'P1+': 0.9, 'P1': 0.85, 'P1-': 0.8, 'P2+': 0.75, 'P2': 0.7, 'P2-': 0.65, 'P3+': 0.6, 'P3': 0.55, 'P3-': 0.5 };
+const MIXC = { 'P1': 'rp-c2', 'P2+': 'rp-c3', 'P2': 'rp-c8', 'P2-': 'rp-c4', 'P3+': 'rp-c5' };
+const PEOPLE = [
+  { id: 'ha', ini: 'PH', name: 'Phạm Thu Hà', role: 'Chuyên viên', knl: 'P2+', pi: 1.12, ct: 9, ph: 4, xong: 6, stars: 26, late: 1, lv: { 'P2+': [260, 170], 'P2': [150, 100], 'P3+': [90, 50] } },
+  { id: 'long', ini: 'ĐL', name: 'Đỗ Văn Long', role: 'Chuyên viên', knl: 'P2', pi: 0.94, ct: 9, ph: 3, xong: 5, stars: 21, late: 1, lv: { 'P2+': [140, 70], 'P2': [300, 180], 'P2-': [80, 50] } },
+  { id: 'tam', ini: 'LT', name: 'Lê Minh Tâm', role: 'Chuyên viên', knl: 'P2-', pi: 1.05, ct: 7, ph: 5, xong: 4, stars: 19, late: 0, lv: { 'P2': [120, 70], 'P2-': [220, 140], 'P3+': [80, 40] } },
+  { id: 'an', ini: 'NA', name: 'Nguyễn Văn An', role: 'Trưởng phòng', knl: 'P1', pi: 1.00, ct: 3, ph: 6, xong: 1, stars: 5, late: 0, leader: true, lv: { 'P1': [260, 150], 'P2+': [120, 60], 'P2': [40, 30], 'P2-': [40, 20] } }
+];
+const PH = {};
+LVLS.forEach((l) => { PH[l] = [0, 0]; PEOPLE.forEach((p) => { const v = p.lv[l]; if (v) { PH[l][0] += v[0]; PH[l][1] += v[1]; } }); });
+const TOTG = LVLS.reduce((x, l) => x + PH[l][0], 0);
+const TOTX = LVLS.reduce((x, l) => x + PH[l][1], 0);
+const sumP = (p, i) => Object.keys(p.lv).reduce((x, l) => x + p.lv[l][i], 0);
+const piC = (p) => Object.keys(p.lv).reduce((x, l) => x + (PH[l][1] ? p.lv[l][1] / PH[l][1] * 100 : 0) * HESO[l], 0);
+
+/* ---------- Cây đơn vị (Tổng hợp đơn vị) ---------- */
+const U = (id, name, code, parent, t, p) => ({ id, name, code, parent, t: t || null, p: p || null });
+const Z = [0, 0, 0, 0];
+const UNITS = [
+  U('root', 'Công ty Demo', 'CTD', null),
+  U('bgd', 'Ban Giám đốc', 'CTD.BGD', 'root', [6, 2, 0, 4], Z),
+  U('vp', 'Văn phòng Công ty', 'CTD.VP', 'root', [24, 6, 1, 17], [1, 1, 0, 0]),
+  U('pth', 'Phòng Tổng hợp', 'CTD.PTH', 'root', [46, 11, 2, 31], [3, 2, 0, 1]),
+  U('vt', 'Tổ Văn thư – Lưu trữ', 'CTD.PTH.VT', 'pth', [9, 3, 0, 6], Z),
+  U('lt', 'Tổ Lễ tân', 'CTD.PTH.LT', 'pth', [4, 1, 0, 3], Z),
+  U('phc', 'Phòng Hành chính', 'CTD.PHC', 'root', [38, 9, 1, 27], [1, 1, 0, 0]),
+  U('ppc', 'Phòng Pháp chế', 'CTD.PPC', 'root', [15, 4, 0, 11], Z),
+  U('pkh', 'Phòng Kế hoạch', 'CTD.PKH', 'root', [29, 8, 1, 19], [2, 1, 0, 1]),
+  U('pkto', 'Phòng Kế toán', 'CTD.PKTO', 'root', [33, 7, 0, 25], Z),
+  U('pkd', 'Phòng Kinh doanh', 'CTD.PKD', 'root', [52, 14, 2, 34], [3, 2, 0, 1]),
+  U('pkt', 'Phòng Kỹ thuật', 'CTD.PKT', 'root', [44, 12, 3, 27], [4, 2, 1, 2]),
+  U('pat', 'Phòng An toàn', 'CTD.PAT', 'root', [21, 5, 1, 15], [1, 0, 0, 1]),
+  U('cntt', 'Phòng CNTT', 'CTD.CNTT', 'root', [27, 8, 0, 18], [3, 2, 0, 1]),
+  U('ptpm', 'Phòng PTPM', 'CTD.PTPM', 'root', [64, 18, 2, 41], [5, 3, 1, 2]),
+  U('pvh', 'Phòng Vận hành hệ thống', 'CTD.PVH', 'root', [31, 7, 1, 22], [1, 1, 0, 0]),
+  U('cnmt', 'Chi nhánh Miền Trung', 'CTD.CNMT', 'root'),
+  U('cnkt', 'Phòng Kỹ thuật Chi nhánh', 'CTD.CNMT.PKT', 'cnmt', [36, 10, 1, 24], [2, 1, 0, 1]),
+  U('cnhc', 'Phòng Hành chính Chi nhánh', 'CTD.CNMT.PHC', 'cnmt', [18, 5, 0, 13], Z)
+];
+
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const set = (p) => this.setState(p);
+    const role = s.role || 'ld';
+    let tab = s.tab || 'catalog';
+    if (tab === 'gd' && role !== 'gd') tab = 'catalog';
+
+    /* ---- Danh mục ---- */
+    const q = s.q || '';
+    const grp = s.grp || 'all';
+    const fq = fold(q.trim());
+    const match = (r) => !fq || fold(r.name + ' ' + r.code + ' ' + r.src + ' ' + r.desc + ' ' + r.filters + ' ' + r.cols + ' ' + BK[r.b][0]).indexOf(fq) >= 0;
+    const hits = REPORTS.filter(match);
+    const shownR = hits.filter((r) => grp === 'all' || r.grp === grp);
+    const selId = s.rpt || 'cv-status-summary';
+    const S = REPORTS.find((r) => r.id === selId) || REPORTS[0];
+    const eLabel = (r) => r.ex ? 'Xuất ' + r.ex : 'Không xuất';
+    const openReport = (o) => () => set({ tab: o.tab });
+    const isGdLocked = S.open && S.open.tab === 'gd' && role !== 'gd';
+    const cat = {
+      q, setQ: (e) => set({ q: val(e) }), hasQ: !!q, clearQ: () => set({ q: '' }),
+      count: shownR.length + ' / ' + REPORTS.length + ' báo cáo',
+      sugs: SUGS.map((t) => ({ t, cls: 'rp-fb' + (q === t ? ' on' : ''), pick: () => set({ q: q === t ? '' : t }) })),
+      groups: [['all', 'Tất cả']].concat(GROUPS).map(([id, label]) => ({ label, n: id === 'all' ? hits.length : hits.filter((r) => r.grp === id).length, cls: 'rp-fb' + (id === grp ? ' on' : ''), pick: () => set({ grp: id }) })),
+      empty: shownR.length === 0,
+      sections: GROUPS.map(([id, label]) => {
+        const items = shownR.filter((r) => r.grp === id);
+        return { label, n: items.length, items: items.map((r) => ({ name: r.name, bLabel: BK[r.b][0], bChip: BK[r.b][1], eLabel: eLabel(r), eChip: r.ex ? 'chip chip-plain' : 'chip chip-warn', cls: 'rp-it' + (r.id === S.id ? ' on' : ''), pick: () => set({ rpt: r.id }) })) };
+      }).filter((x) => x.n > 0)
+    };
+    const sel = {
+      grp: GROUPS.find((g) => g[0] === S.grp)[1], name: S.name, bLabel: BK[S.b][0], bChip: BK[S.b][1], eLabel: eLabel(S), eChip: S.ex ? 'chip chip-plain' : 'chip chip-warn',
+      kv: [{ k: 'Mô tả', v: S.desc }, { k: 'Nguồn dữ liệu', v: S.src }, { k: 'Dữ liệu từ gói', v: PKG[S.id] || PKG_G[S.grp] }, { k: 'Bộ lọc', v: S.filters }, { k: 'Cột', v: S.cols }, { k: 'Người xem', v: S.who }, { k: 'Mã báo cáo', v: S.code }],
+      hasNote: !!S.note, note: S.note,
+      isBtn: !isGdLocked && !(S.open && S.open.href), isHref: !!(S.open && S.open.href), href: (S.open && S.open.href) || '#',
+      openLabel: S.open ? S.open.label : 'Mở báo cáo', open: S.open && S.open.tab ? openReport(S.open) : noop, locked: isGdLocked
+    };
+
+    /* ---- Báo cáo mẫu ---- */
+    const per = s.per || 'year';
+    const D = SMP[per];
+    const total = D.status.reduce((x, r) => x + r[1], 0);
+    const doneN = D.status[0][1];
+    const openN = DUE.reduce((x, r) => x + r[1], 0);
+    const exps = s.exps || {};
+    const sumCol = (i) => D.people.reduce((x, p) => x + p[i], 0);
+    const smp = {
+      dept: role === 'gd' ? 'Phòng Tổng hợp ▾' : 'Phòng Tổng hợp',
+      periods: [['q4', 'Quý 4/2026'], ['year', 'Năm 2026']].map(([id, label]) => ({ label, on: id === per, cls: id === per ? 'on' : '', pick: () => set({ per: id }) })),
+      range: D.range, total,
+      exp: () => set({ exps: { ...exps, [per]: true }, toast: 'Đã tạo ' + D.file + ' · tệp giữ 7 ngày ở Lịch sử xuất.' }),
+      exported: !!exps[per], file: D.file, fileNote: '2 trang tính: Trạng thái (6 dòng), Nhân sự (4 dòng) · tệp giữ 7 ngày',
+      stack: D.status.filter((r) => r[1] > 0).map(([l, n]) => ({ t: l + ': ' + n, cls: STC[l][1], st: 'width: ' + (n / total * 100).toFixed(2) + '%' })),
+      status: D.status.map(([l, n]) => ({ l, n, chip: STC[l][0], p: pc(n, total), st: 'width: ' + (n / total * 100).toFixed(1) + '%' })),
+      openN,
+      due: DUE.map(([l, n]) => ({ l, n, chip: DUEC[l], p: pc(n, openN), st: 'width: ' + (n / openN * 100).toFixed(1) + '%' })).concat([{ l: 'Hoàn thành muộn', n: D.late, chip: DUEC['Hoàn thành muộn'], p: pc(D.late, doneN), st: 'width: ' + (D.late / doneN * 100).toFixed(1) + '%' }]),
+      people: D.people.map(([name, r, ct, ph, dth, ht, qh, sh, khac]) => ({ name, role: r, ct, ph, dth, ht, qh, sh, khac, qhCls: qh ? 'rp-n rp-bad' : 'rp-n', share: pc(ct, total), st: 'width: ' + (ct / total * 100).toFixed(1) + '%' })),
+      sum: { ct: sumCol(2), ph: sumCol(3), dth: sumCol(4), ht: sumCol(5), qh: sumCol(6), sh: sumCol(7), khac: sumCol(8) }
+    };
+
+    /* ---- Kết quả công việc ---- */
+    const rv = s.rv || 'phong';
+    const pid = s.pid || 'ha';
+    const P = PEOPLE.find((p) => p.id === pid) || PEOPLE[0];
+    const toPerson = (id) => () => set({ rv: 'canhan', pid: id });
+    const maxG = Math.max.apply(null, LVLS.map((l) => PH[l][0]));
+    const ranked = PEOPLE.filter((p) => !p.leader).map((p) => {
+      const c = piC(p);
+      const sao = p.stars / p.xong;
+      const qv = sao / 5 * 100;
+      const tyle = p.late / p.xong * 100;
+      const tv = 100 - tyle;
+      const score = 0.6 * c + 0.2 * qv + 0.2 * tv;
+      return { p, c, sao, qv, tyle, tv, score };
+    }).sort((a, b) => b.score - a.score);
+    const res = {
+      modes: [['phong', 'Thống kê phòng'], ['canhan', 'Thống kê cá nhân'], ['hieuqua', 'Hiệu quả công việc']].map(([id, label]) => ({ label, on: id === rv, cls: id === rv ? 'on' : '', pick: () => set({ rv: id }) })),
+      kys: [['Tháng này', false, 'Tháng 12/2026'], ['Quý này', false, 'Quý 4/2026'], ['6 tháng', true, 'Chu kỳ xét thi đua 6 tháng'], ['Năm nay', false, 'Năm 2026']].map(([label, on, tip]) => ({ label, cls: 'rp-fb' + (on ? ' on' : ''), tip })),
+      isPhong: rv === 'phong', isCaNhan: rv === 'canhan', isHieuQua: rv === 'hieuqua',
+      lvls: LVLS,
+      phong: {
+        kpis: [
+          { l: 'CBCNV có việc trong kỳ', v: String(PEOPLE.length), s: 'trên 12 người của phòng' },
+          { l: 'Hệ số Pi bình quân', v: n2(PEOPLE.reduce((x, p) => x + p.pi, 0) / PEOPLE.length), s: 'Pi cá nhân, 4/4 người đã nhập' },
+          { l: 'Tổng khối lượng', v: thou(TOTG), s: 'đã hoàn thành ' + pc(TOTX, TOTG) },
+          { l: 'Số việc được giao', v: '28', s: 'Công việc 26 · Dự án 2 · Xong 16' }
+        ],
+        levels: LVLS.map((l) => ({ lvl: l, gSt: 'width: ' + (PH[l][0] / maxG * 100).toFixed(1) + '%', xSt: 'width: ' + (PH[l][1] / maxG * 100).toFixed(1) + '%', txt: PH[l][0] ? thou(PH[l][1]) + ' / ' + thou(PH[l][0]) : '0' })),
+        mix: LVLS.filter((l) => PH[l][0] > 0).map((l) => ({ lvl: l, cls: MIXC[l], sw: 'rp-sw ' + MIXC[l], kl: thou(PH[l][0]), pct: pc(PH[l][0], TOTG), st: 'width: ' + (PH[l][0] / TOTG * 100).toFixed(1) + '%' })),
+        matrix: PEOPLE.map((p) => ({
+          name: p.name, role: p.role, knl: p.knl, pi: n2(p.pi), kl: thou(sumP(p, 0)), pct: pc(sumP(p, 1), sumP(p, 0)), ct: p.ct, ph: p.ph, open: toPerson(p.id),
+          cells: LVLS.map((l) => { const v = p.lv[l]; return { v: v ? n1(v[0] / PH[l][0] * 100) : '–', cls: v ? 'rp-c' : 'rp-c rp-zero' }; })
+        }))
+      },
+      listN: PEOPLE.length + ' người có việc',
+      list: PEOPLE.map((p) => ({ ini: p.ini, name: p.name, role: p.role, knl: p.knl, pi: n2(p.pi), cls: p.id === P.id ? 'on' : '', pick: () => set({ pid: p.id }) })),
+      p: {
+        ini: P.ini, name: P.name, role: P.role,
+        kpis: [
+          { l: 'KNL hiện tại · Hệ số Pi', v: P.knl + ' · ' + n2(P.pi), s: 'hiệu lực từ 01/07/2026' },
+          { l: 'Tổng khối lượng', v: thou(sumP(P, 0)), s: 'đã hoàn thành ' + pc(sumP(P, 1), sumP(P, 0)) },
+          { l: 'Số công việc', v: String(P.ct + P.ph), s: 'Chủ trì ' + P.ct + ' · Phối hợp ' + P.ph + ' · Xong ' + P.xong }
+        ],
+        rows: LVLS.filter((l) => P.lv[l]).map((l) => { const [g, x] = P.lv[l]; return { lvl: l, g: thou(g), x: thou(x), pct: pc(x, g), cg: pc(g, PH[l][0]), cx: pc(x, PH[l][1]) }; }),
+        tg: thou(sumP(P, 0)), tx: thou(sumP(P, 1)), tpct: pc(sumP(P, 1), sumP(P, 0)), tcg: pc(sumP(P, 0), TOTG), tcx: pc(sumP(P, 1), TOTX)
+      },
+      heSo: LVLS.map((l) => l + ' = ' + n2(HESO[l])).join('; '),
+      rank: ranked.map((r, i) => ({
+        rank: i + 1, rankCls: 'rp-rank' + (i === 0 ? ' top' : ''), name: r.p.name, c: n2(r.c), sao: n2(r.sao), q: n2(r.qv), xong: r.p.xong, tre: r.p.late, tyle: n2(r.tyle) + '%', t: n2(r.tv),
+        c6: n2(0.6 * r.c), q2: n2(0.2 * r.qv), t2: n2(0.2 * r.tv), score: n2(r.score), open: toPerson(r.p.id)
+      })),
+      exp: () => set({ hqExp: true, toast: 'Đã xuất hieu_qua_cong_viec_6_thang_cuoi_2026.xlsx (3 người, 13 cột).' }),
+      expLabel: s.hqExp ? 'Đã xuất · tải lại' : 'Xuất Excel'
+    };
+
+    /* ---- Cây đơn vị ---- */
+    const units = UNITS;
+    const byId = {};
+    units.forEach((u) => { byId[u.id] = u; });
+    const kids = (id) => units.filter((u) => u.parent === id);
+    const depthOf = (u) => { let d = 0; let c = u; while (c.parent && byId[c.parent] && d < 8) { d++; c = byId[c.parent]; } return d; };
+    const order = [];
+    const walk = (id) => { kids(id).forEach((u) => { order.push(u); walk(u.id); }); };
+    units.filter((u) => u.parent === null).forEach((u) => { order.push(u); walk(u.id); });
+    const roll = (u, key) => { if (u[key]) return u[key]; return kids(u.id).reduce((acc, k) => { const r = roll(k, key); return acc.map((x, i) => x + r[i]); }, [0, 0, 0, 0]); };
+
+    /* Giám đốc */
+    const gq = s.gq || '';
+    const fg = fold(gq.trim());
+    const openSet = s.gdOpen || { root: true };
+    const ancestorsOpen = (u) => { let c = u; let n = 0; while (c.parent && n < 8) { if (!openSet[c.parent]) return false; c = byId[c.parent]; n++; } return true; };
+    let keep = null;
+    if (fg) {
+      keep = {};
+      order.forEach((u) => { if (fold(u.name).indexOf(fg) >= 0) { let c = u; let n = 0; while (c && n < 8) { keep[c.id] = true; c = c.parent ? byId[c.parent] : null; n++; } } });
+    }
+    const gdRows = order.filter((u) => keep ? keep[u.id] : ancestorsOpen(u));
+    const grpCell = (u, key) => {
+      const r = roll(u, key);
+      const isRollRow = !u[key];
+      return { total: r[0], ip: r[1], od: r[2], odCls: r[2] > 0 ? 'rp-n rp-bad' : 'rp-n', rate: r[0] ? r[3] + ' · ' + Math.round(r[3] / r[0] * 100) + '%' : '—', isLink: r[0] > 0 && !isRollRow, isRoll: r[0] > 0 && isRollRow, isZero: r[0] === 0 };
+    };
+    const gd = {
+      q: gq, setQ: (e) => set({ gq: val(e) }),
+      sugs: ['Kỹ thuật', 'Hành chính'].map((t) => ({ t, cls: 'rp-fb' + (gq === t ? ' on' : ''), pick: () => set({ gq: gq === t ? '' : t }) })),
+      shown: gdRows.length, empty: gdRows.length === 0,
+      rows: gdRows.map((u) => {
+        const hasKids = kids(u.id).length > 0;
+        const isOpen = !!openSet[u.id];
+        return {
+          name: u.name, meta: u.code + (hasKids ? ' · tổng nhánh' : ''), nameCls: hasKids ? 'rp-roll' : '',
+          pad: 'padding-left: ' + (10 + depthOf(u) * 22 + (hasKids && !fg ? 0 : 20)) + 'px;',
+          hasTog: hasKids && !fg, arrow: isOpen ? '▾' : '▸', togLabel: isOpen ? 'Thu gọn' : 'Mở rộng', tog: () => set({ gdOpen: { ...openSet, [u.id]: !isOpen } }),
+          groups: [grpCell(u, 't'), grpCell(u, 'p')]
+        };
+      })
+    };
+
+    /* ---- khung chung ---- */
+    const TABS = [['catalog', 'Danh mục báo cáo'], ['sample', 'Tình hình công việc'], ['result', 'Kết quả công việc'], ['gd', 'Tổng hợp đơn vị']];
+    const HEAD = {
+      catalog: ['Giao việc › Báo cáo', 'Danh mục báo cáo', REPORTS.length + ' báo cáo về công việc, báo cáo tuần, dự án, đánh giá và kết quả.'],
+      sample: ['Giao việc › Báo cáo › Tình hình công việc', 'Tình hình công việc', 'Cơ cấu theo trạng thái, tình trạng thời hạn và khối lượng theo nhân sự của Phòng Tổng hợp.'],
+      result: ['Giao việc › Báo cáo › Kết quả công việc', 'Kết quả triển khai công việc', 'Kết quả theo Khung năng lực của phòng và từng cán bộ, tính trên công việc, dự án được giao trong kỳ; bảng xếp hạng hiệu quả xét thi đua 6 tháng.'],
+      gd: ['Giao việc › Tổng hợp đơn vị', 'Tổng hợp đơn vị', 'Công việc và dự án của các đơn vị trong Công ty Demo, cộng dồn theo cây đơn vị.']
+    }[tab];
+    return {
+      nav: gvNav(tab === 'gd' ? 'gvunit' : 'gvrpt', role),
+      who: role === 'gd' ? WHO6.gd : role === 'cv' ? WHO6.cvTam : WHO6.ld,
+      head: { eyebrow: HEAD[0], title: HEAD[1], sub: HEAD[2] },
+      roles: [['ld', 'Lãnh đạo'], ['cv', 'Chuyên viên'], ['gd', 'Giám đốc']].map(([id, label]) => ({ label, on: id === role, cls: id === role ? 'on' : '', pick: () => set({ role: id }) })),
+      tabs: TABS.filter(([id]) => id !== 'gd' || role === 'gd').map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => set({ tab: id }) })),
+      toast: { show: !!s.toast, text: s.toast || '', close: () => set({ toast: '' }) },
+      v: { catalog: tab === 'catalog', sample: tab === 'sample', result: tab === 'result', gd: tab === 'gd' },
+      cat, sel, smp, res, gd
+    };
+  }
+}
+</script>
+</body>
+</html>

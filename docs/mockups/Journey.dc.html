@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Từ công thức tới luồng tự động và giao diện</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f6f8}
+a{color:#1746a2}
+.jy{font-family:'Be Vietnam Pro',ui-sans-serif,system-ui,sans-serif;color:#2b2f36;padding:26px 32px 40px;display:flex;flex-direction:column;gap:16px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.jr{display:flex;align-items:stretch;gap:0;background:#fff;border:1px solid #eceef2;border-radius:16px;padding:12px}
+.jn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid #e3e6eb;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.jn:hover{border-color:#b9c6e4}
+.jn.cur{border:2px solid #1746a2;padding:9.5px 11.5px;box-shadow:0 0 0 4px rgb(23 70 162 / .08)}
+.jn.past{background:#f7f9fd}
+.jn.next{opacity:.55}
+.jn-k{font-size:11px;font-weight:700;letter-spacing:.06em;color:#9aa1ad;text-transform:uppercase}
+.jn.cur .jn-k{color:#1746a2}
+.jn-t{font-size:13.5px;font-weight:600;color:#141820;line-height:1.3}
+.jn-m{font-size:11.5px;color:#6b7280}
+.ja{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 4px;text-align:center}
+.ja span{font-size:10.5px;color:#6b7280;line-height:1.25}
+.ja i{display:block;width:100%;height:2px;background:#c9d0dc;position:relative}
+.ja i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #c9d0dc;border-right:0}
+.ja.on i{background:#1746a2}.ja.on i::after{border-left-color:#1746a2}.ja.on span{color:#1746a2;font-weight:500}
+.mini{border:1px solid #e3e6eb;border-radius:14px;background:#fff;overflow:hidden}
+.mini-h{display:flex;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid #eceef2;background:#fafbfc;font-size:12.5px;color:#6b7280}
+.mini-h b{color:#141820;font-weight:600}
+.mini-b{padding:14px}
+.jg{display:grid;grid-template-columns:var(--cols);font-size:12.5px}
+.jg>div{padding:7px 10px;border-bottom:1px solid #f0f1f4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jg.head>div{background:#fafbfc;color:#6b7280;font-weight:600;font-size:11.5px}
+.jg .fxcol{background:#f2f5fc}
+.jg.head .fxcol{color:#1746a2}
+.jg.dim{opacity:.4}
+.st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500}
+.late{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#fde7e7;color:#a12a2a}
+.ok0{color:#9aa1ad}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:500;white-space:nowrap}
+.pill.link::before{content:"⛓";font-size:10px}
+.fx{border:1px solid #e3e6eb;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.9;background:#fff}
+.frow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px}
+.frow>span:first-child{color:#6b7280}
+.wn{display:flex;flex-direction:column;align-items:center;gap:3px}
+.wn-l{font-size:11px;color:#6b7280}
+.wn-c{width:360px;border:1.5px solid #e3e6eb;border-radius:12px;background:#fff;padding:9px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.wn-c b{font-size:13px;color:#141820}
+.wn-c.hl{border:2px solid #1746a2;box-shadow:0 0 0 4px rgb(23 70 162 / .08)}
+.wl{width:2px;height:14px;background:#d9dee7}
+.pg{background:#f5f6f8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.kpi{background:#fff;border:1px solid #eceef2;border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;color:#141820;line-height:1.2}
+.kpi small{color:#6b7280}
+.sel-el{position:relative;outline:1.5px solid #1746a2;border-radius:10px;padding:4px;display:inline-block}
+.etool{position:absolute;top:-24px;left:-1px;background:#1746a2;color:#fff;border-radius:6px 6px 6px 0;padding:2px 8px;font-size:11px;white-space:nowrap}
+.tl{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:0 0 12px;position:relative}
+.tl li::before{content:"";position:absolute;left:12px;top:24px;bottom:0;width:2px;background:#e3e6eb}
+.tl li:last-child::before{display:none}
+.tl .dot{width:26px;height:26px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.tl li.todo{opacity:.35}
+.tl li.done .dot{background:#1746a2;color:#fff}
+.tl b{font-size:13px;color:#141820}
+.tl p{margin:2px 0 0;font-size:12.5px;color:#4b5563;line-height:1.5}
+.side h4{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9aa1ad}
+.side ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.side li{font-size:13px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
+.side li .from{flex:none;font-size:11px;color:#6b7280;border:1px solid #e3e6eb;border-radius:999px;padding:0 6px;margin-top:1px}
+.side li.wait{color:#9aa1ad}
+.noti{border:1px solid #e3e6eb;border-radius:12px;background:#fff;padding:10px 12px;display:flex;gap:10px;box-shadow:0 6px 18px rgb(16 24 40 / .08)}
+.noti .av{width:30px;height:30px;border-radius:999px;background:#fdf1dc;color:#8a5300;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+</style>
+</helmet>
+<div class="jy">
+<header class="page-head" style="margin: 0;">
+<div><p class="eyebrow">Tình huống xuyên suốt · Phòng Tổng hợp · 04/12/2026</p><h1>Từ công thức tới luồng tự động và giao diện</h1>
+<p class="sub">Theo một phiếu sửa chữa quá hạn đi qua 6 chặng. Mỗi chặng dùng lại thứ chặng trước tạo ra, bằng tham chiếu chứ không chép. Bấm từng chặng ở thanh dưới, hoặc dùng nút Chặng tiếp.</p></div>
+</header>
+
+<nav class="jr" aria-label="Các chặng">
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="11">
+<sc-if value="{{r.isNode}}" hint-placeholder-val="{{true}}"><button type="button" class="{{r.cls}}" onClick="{{r.pick}}" aria-current="{{r.cur}}"><span class="jn-k">Chặng {{r.n}} · {{r.k}}</span><span class="jn-t">{{r.t}}</span><span class="jn-m">{{r.m}}</span></button></sc-if>
+<sc-if value="{{r.isArrow}}" hint-placeholder-val="{{false}}"><div class="{{r.cls}}"><span>{{r.t}}</span><i></i></div></sc-if>
+</sc-for>
+</nav>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start;">
+<section style="display: flex; flex-direction: column; gap: 12px;">
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{true}}">
+<div class="mini">
+<div class="mini-h"><span>Bảng dữ liệu › Hành chính ›</span><b>Yêu cầu sửa chữa</b><span class="chip chip-plain" style="font-size: 11px;">Bảng nội bộ</span><span class="grow"></span><span>Lưới · Tất cả phiếu</span></div>
+<div class="jg head" style="--cols: 90px minmax(0,1fr) 110px 120px 80px 130px 110px;"><div>Mã</div><div>Nội dung</div><div>Mức độ</div><div>Trạng thái</div><div>Hạn</div><div>Phụ trách</div><div>Đã nhắc lúc</div></div>
+<sc-for list="{{rows}}" as="x" hint-placeholder-count="5"><div class="jg" style="--cols: 90px minmax(0,1fr) 110px 120px 80px 130px 110px;"><div><b>{{x.ma}}</b></div><div>{{x.nd}}</div><div>{{x.md}}</div><div><span class="st" style="background: {{x.bg}}; color: {{x.fg}};">{{x.tt}}</span></div><div>{{x.han}}</div><div>{{x.pt}}</div><div>{{x.nhac}}</div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+<div class="mini"><div class="mini-h"><span>Thêm trường ›</span><b>Số ngày quá hạn</b><span class="chip chip-info" style="font-size: 11px;">Công thức · số</span></div>
+<div class="mini-b"><div class="fx mono">if(field('Trạng thái') = 'Hoàn thành', 0,<br>&nbsp;&nbsp;max(0, date_diff('dd', field('Hạn'), today())))</div><p class="small" style="margin: 8px 0 0; color: #0f6b4e;">✓ Hợp lệ · kết quả: số · phụ thuộc: Trạng thái, Hạn</p></div></div>
+<div class="mini"><div class="mini-h"><span>Thêm trường ›</span><b>Tình trạng</b><span class="chip chip-info" style="font-size: 11px;">Công thức · văn bản</span></div>
+<div class="mini-b"><div class="fx mono">if(field('Số ngày quá hạn') &gt; 0,<br>&nbsp;&nbsp;'Quá hạn', 'Trong hạn')</div><p class="small" style="margin: 8px 0 0; color: #0f6b4e;">✓ Hợp lệ · kết quả: văn bản · phụ thuộc: Số ngày quá hạn</p></div></div>
+</div>
+<div class="mini">
+<div class="mini-h"><span>Bảng dữ liệu › Hành chính ›</span><b>Yêu cầu sửa chữa</b><span class="grow"></span><span>Lưới · Tất cả phiếu</span></div>
+<div class="jg head" style="--cols: 90px minmax(0,1fr) 120px 80px 130px 110px;"><div>Mã</div><div>Nội dung</div><div>Trạng thái</div><div>Hạn</div><div class="fxcol">ƒ Số ngày quá hạn</div><div class="fxcol">ƒ Tình trạng</div></div>
+<sc-for list="{{rows}}" as="x" hint-placeholder-count="5"><div class="jg" style="--cols: 90px minmax(0,1fr) 120px 80px 130px 110px;"><div><b>{{x.ma}}</b></div><div>{{x.nd}}</div><div><span class="st" style="background: {{x.bg}}; color: {{x.fg}};">{{x.tt}}</span></div><div>{{x.han}}</div><div class="fxcol">{{x.late}}</div><div class="fxcol"><span class="{{x.tinhCls}}">{{x.tinh}}</span></div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<div class="mini">
+<div class="mini-h"><span>Dịch vụ dùng chung ›</span><b>Phiếu quá hạn</b><span class="chip chip-plain" style="font-size: 11px;">Tìm dòng</span><span class="grow"></span><span>Kết nối: Nội bộ</span></div>
+<div class="mini-b" style="display: flex; flex-direction: column; gap: 8px;">
+<div class="frow"><span>Bảng</span><span>Yêu cầu sửa chữa</span></div>
+<div class="frow"><span>Điều kiện</span><span class="fx" style="padding: 2px 10px;"><span class="pill link">Tình trạng</span> = 'Quá hạn'</span></div>
+<div class="frow"><span>Sắp xếp</span><span class="fx" style="padding: 2px 10px;"><span class="pill link">Số ngày quá hạn</span> giảm dần, rồi <span class="pill">Mức độ</span></span></div>
+<div class="frow"><span>Trả về các trường</span><span style="display: flex; gap: 4px; flex-wrap: wrap;"><span class="pill">Mã</span><span class="pill">Nội dung</span><span class="pill">Mức độ</span><span class="pill link">Số ngày quá hạn</span><span class="pill">Phụ trách</span><span class="pill">Đã nhắc lúc</span></span></div>
+<div class="row-between" style="border-top: 1px solid #eceef2; padding-top: 10px;"><b style="font-size: 13px;">Chạy thử: {{over}} dòng</b><span class="chip chip-ok">Thành công · 38 ms</span></div>
+<div class="jg head" style="--cols: 90px minmax(0,1fr) 110px 130px 130px;"><div>Mã</div><div>Nội dung</div><div>Mức độ</div><div>Số ngày quá hạn</div><div>Phụ trách</div></div>
+<sc-for list="{{overRows}}" as="x" hint-placeholder-count="3"><div class="jg" style="--cols: 90px minmax(0,1fr) 110px 130px 130px;"><div><b>{{x.ma}}</b></div><div>{{x.nd}}</div><div>{{x.md}}</div><div><span class="late">{{x.late}} ngày</span></div><div>{{x.pt}}</div></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}">
+<div class="mini">
+<div class="mini-h"><span>Tự động hóa ›</span><b>Nhắc phiếu quá hạn</b><span class="chip chip-ok" style="font-size: 11px;">Đang chạy</span><span class="grow"></span><span>Chạy với quyền: Phạm Thu Hà (người xuất bản)</span></div>
+<div class="mini-b" style="display: flex; flex-direction: column; align-items: center; background-color: #fbfbfc; background-image: radial-gradient(#dfe3ea 1.2px, transparent 1.2px); background-size: 16px 16px;">
+<div class="wn"><span class="wn-l">Bắt đầu khi</span><div class="wn-c"><b>Theo lịch</b><span class="small muted">08:00 thứ Hai đến thứ Sáu · hoặc khi được gọi từ trang</span></div></div>
+<span class="wl"></span>
+<div class="wn"><span class="wn-l">Sau đó</span><div class="wn-c hl"><b>Tìm dòng</b><span>Dịch vụ: <span class="pill link">Phiếu quá hạn</span> <small class="muted">dùng chung</small></span></div></div>
+<span class="wl"></span>
+<div class="wn"><span class="wn-l">Với mỗi mục</span><div class="wn-c"><b>Gửi thông báo</b><span>Tới <span class="pill">Mục › Phụ trách</span></span><span class="fx" style="padding: 2px 8px;">Phiếu <span class="pill">Mã</span> đã quá hạn <span class="pill link">Số ngày quá hạn</span> ngày</span></div></div>
+<span class="wl"></span>
+<div class="wn"><span class="wn-l">Nếu Mức độ là Khẩn</span><div class="wn-c"><b>Gửi email</b><span>Tới trưởng đơn vị của <span class="pill">Mục › Phụ trách</span></span></div></div>
+<span class="wl"></span>
+<div class="wn"><span class="wn-l">Sau vòng lặp</span><div class="wn-c"><b>Sửa dòng hàng loạt</b><span><span class="pill">Đã nhắc lúc</span> = now() cho các dòng tìm được</span></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s5}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; align-items: start;">
+<div class="mini">
+<div class="mini-h"><span>Trình dựng trang ›</span><b>Theo dõi sửa chữa</b><span class="chip chip-warn" style="font-size: 11px;">Bản nháp</span><span class="grow"></span><span>Nguồn dữ liệu: <span class="pill link">Phiếu quá hạn</span></span></div>
+<div class="mini-b"><div class="pg">
+<h3 style="margin: 0;">Theo dõi sửa chữa · Phòng Tổng hợp</h3>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+<div class="kpi"><small>Phiếu quá hạn</small><b>{{over}}</b></div>
+<div class="kpi"><small>Trong đó khẩn</small><b>{{urgentOver}}</b></div>
+<div class="kpi"><small>Đã nhắc hôm nay</small><b>{{remindedCount}}</b></div>
+</div>
+<div style="background: #fff; border: 1px solid #eceef2; border-radius: 12px; overflow: hidden;">
+<div class="jg head" style="--cols: 86px minmax(0,1fr) 96px 96px 110px;"><div>Mã</div><div>Nội dung</div><div>Mức độ</div><div>Quá hạn</div><div>Đã nhắc lúc</div></div>
+<sc-for list="{{overRows}}" as="x" hint-placeholder-count="3"><div class="jg" style="--cols: 86px minmax(0,1fr) 96px 96px 110px;"><div><b>{{x.ma}}</b></div><div>{{x.nd}}</div><div>{{x.md}}</div><div><span class="late">{{x.late}} ngày</span></div><div>{{x.nhac}}</div></div></sc-for>
+</div>
+<div><span class="sel-el"><span class="etool">Nút · đang chọn</span><span class="btn primary" style="pointer-events: none;">Nhắc ngay</span></span></div>
+</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div class="card" style="padding: 12px;"><b style="font-size: 13px; color: #141820;">Sự kiện: Khi bấm</b>
+<ol style="margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.7;"><li>Chạy luồng <span class="pill link">Nhắc phiếu quá hạn</span></li><li>Hiện thông báo “Đã gửi nhắc”</li><li>Làm mới nguồn dữ liệu <span class="pill link">Phiếu quá hạn</span></li></ol>
+<p class="small muted" style="margin: 8px 0 0;">Hiển thị: chỉ Trưởng phòng và người phụ trách.</p></div>
+<div class="card" style="padding: 12px;"><small class="muted">Trang của tôi · tiện ích</small><div style="display: flex; align-items: baseline; gap: 8px; margin-top: 4px;"><b style="font-size: 26px; color: #141820;">{{over}}</b><span class="small">phiếu quá hạn của phòng</span></div><p class="small muted" style="margin: 6px 0 0;">Nguồn: <span class="pill link">Phiếu quá hạn</span></p></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s6}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div class="mini"><div class="mini-h"><span>Trang ›</span><b>Theo dõi sửa chữa</b><span class="chip chip-ok" style="font-size: 11px;">Đã xuất bản</span></div>
+<div class="mini-b" style="display: flex; flex-direction: column; gap: 10px;">
+<div class="row-between"><b style="font-size: 13.5px; color: #141820;">Phiếu quá hạn · {{over}}</b><button class="btn primary" type="button" onClick="{{runNow}}">Nhắc ngay</button></div>
+<sc-if value="{{runDone}}" hint-placeholder-val="{{false}}"><div class="banner ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-11"></path></svg><span>Đã gửi nhắc</span></div></sc-if>
+<div class="jg head" style="--cols: 88px minmax(0,1fr) 84px 104px;"><div>Mã</div><div>Nội dung</div><div>Quá hạn</div><div>Đã nhắc lúc</div></div>
+<sc-for list="{{overRows}}" as="x" hint-placeholder-count="3"><div class="jg" style="--cols: 88px minmax(0,1fr) 84px 104px;"><div><b>{{x.ma}}</b></div><div>{{x.nd}}</div><div><span class="late">{{x.late}} ngày</span></div><div>{{x.nhac}}</div></div></sc-for>
+</div></div>
+<sc-if value="{{showNoti}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 6px;"><small class="muted">Thông báo của Đỗ Văn Long · {{notiCount}} mới</small>
+<sc-for list="{{notiRows}}" as="nt" hint-placeholder-count="2"><div class="noti"><span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></span><div><b style="font-size: 13px; color: #141820;">{{nt.msg}}</b><br><small class="muted">Từ luồng Nhắc phiếu quá hạn · {{runAt}}</small></div></div></sc-for>
+</div></sc-if>
+</div>
+<div class="card" style="padding: 14px 16px;">
+<div class="row-between" style="margin-bottom: 10px;"><b style="font-size: 13.5px; color: #141820;">Lần chạy #31 · khởi chạy từ trang Theo dõi sửa chữa</b><span class="{{runChip}}">{{runState}}</span></div>
+<ul class="tl"><sc-for list="{{timeline}}" as="t" hint-placeholder-count="6"><li class="{{t.cls}}"><span class="dot">{{t.n}}</span><div><b>{{t.t}}</b><p>{{t.d}}</p></div></li></sc-for></ul>
+</div>
+</div>
+</sc-if>
+
+<div class="row-between">
+<button class="btn" type="button" onClick="{{prev}}">← Chặng trước</button>
+<span class="small muted">Chặng {{step}} / 6</span>
+<button class="btn primary" type="button" onClick="{{next}}">Chặng tiếp →</button>
+</div>
+</section>
+
+<aside class="card side" style="display: flex; flex-direction: column; gap: 14px; padding: 16px 18px;" aria-label="Liên kết ở chặng này">
+<div><small class="muted">Chặng {{step}}</small><h3 style="margin: 2px 0 0;">{{panel.title}}</h3><p class="small" style="margin: 6px 0 0;">{{panel.lead}}</p></div>
+<div><h4>Dùng lại từ chặng trước</h4><ul><sc-for list="{{panel.reuse}}" as="u" hint-placeholder-count="3"><li><span class="from">{{u.from}}</span><span>{{u.t}}</span></li></sc-for></ul></div>
+<div><h4>Tạo ra ở chặng này</h4><ul><sc-for list="{{panel.creates}}" as="u" hint-placeholder-count="2"><li><span class="pill">{{u}}</span></li></sc-for></ul></div>
+<div><h4>Nơi đang trỏ tới thứ vừa tạo</h4><ul><sc-for list="{{panel.usedBy}}" as="u" hint-placeholder-count="3"><li class="{{u.cls}}"><span>{{u.mark}}</span><span>{{u.t}}</span></li></sc-for></ul></div>
+<div class="callout warn" style="font-size: 12.5px;"><span><b>Nếu sửa ở đây:</b> {{panel.impact}}</span></div>
+<sc-if value="{{s6}}" hint-placeholder-val="{{false}}">
+<div style="border-top: 1px solid #eceef2; padding-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+<h4>Thử ở chặng này</h4>
+<div style="display: flex; gap: 8px; align-items: center;"><button class="btn sm primary" type="button" onClick="{{play}}">{{playLabel}}</button><button class="btn sm" type="button" onClick="{{reset}}">Làm lại</button></div>
+<label class="setting-row" style="padding: 0;"><span><b>Giả sử YC-0393 chuyển Hoàn thành</b><small>Không sửa cấu hình nào, chỉ sửa một ô dữ liệu</small></span><input type="checkbox" class="switch" checked="{{done0393}}" onChange="{{toggle0393}}"></label>
+<sc-if value="{{done0393}}" hint-placeholder-val="{{false}}"><p class="small" style="margin: 0;">Công thức trả 0 → Tình trạng “Trong hạn” → dịch vụ chỉ còn 2 dòng → trang, tiện ích và lần chạy 08:00 thứ Hai 07/12 đều thấy 2. Xem lại các chặng 2, 3, 5: số đã đổi theo.</p></sc-if>
+</div>
+</sc-if>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":841}}'>
+const ST = { 'Đang xử lý': ['#fdf1dc', '#8a5300'], 'Chờ vật tư': ['#fde7e7', '#a12a2a'], 'Mới': ['#e8edf8', '#1746a2'], 'Hoàn thành': ['#e3f4ec', '#0f6b4e'] };
+const BASE = [
+  { ma: 'YC-0386', nd: 'Sửa ổ cắm phòng họp 3A', md: 'Bình thường', tt: 'Đang xử lý', han: '02/12', pt: 'Đỗ Văn Long', late: 2 },
+  { ma: 'YC-0390', nd: 'Thay vòi nước phòng họp 2B', md: 'Bình thường', tt: 'Đang xử lý', han: '01/12', pt: 'Đỗ Văn Long', late: 3 },
+  { ma: 'YC-0393', nd: 'Sửa cửa kho tầng 1', md: 'Khẩn', tt: 'Chờ vật tư', han: '01/12', pt: 'Lê Minh Tâm', late: 3 },
+  { ma: 'YC-0398', nd: 'Thay bóng đèn hành lang tầng 3', md: 'Bình thường', tt: 'Mới', han: '06/12', pt: 'Lê Minh Tâm', late: 0 },
+  { ma: 'YC-0401', nd: 'Bảo dưỡng điều hòa phòng 5A', md: 'Bình thường', tt: 'Hoàn thành', han: '02/12', pt: 'Đỗ Văn Long', late: 0 }
+];
+const NODES = [
+  ['Nguồn', 'Bảng Yêu cầu sửa chữa'], ['Công thức', 'Số ngày quá hạn, Tình trạng'], ['Tự động lọc', 'Dịch vụ Phiếu quá hạn'],
+  ['Luồng', 'Nhắc phiếu quá hạn'], ['Giao diện', 'Trang Theo dõi sửa chữa'], ['Chạy thật', 'Bấm “Nhắc ngay”']
+];
+const ARROWS = ['thêm trường tính', 'lọc theo Tình trạng', 'bước Tìm dòng trỏ tới', 'nguồn dữ liệu và nút chạy luồng', 'người dùng bấm'];
+const RUN_AT = '09:05';
+const TL = (over, urgent) => [
+  ['Khởi chạy từ trang', 'Nguyễn Văn An (Trưởng phòng) bấm “Nhắc ngay” · ngoài lịch 08:00 · đã kiểm quyền người bấm'],
+  ['Tìm dòng · Phiếu quá hạn', `Tình trạng = “Quá hạn” · quyền người xuất bản luồng · ${over} dòng`],
+  ['Gửi thông báo', `${over} thông báo, mỗi phiếu một thông báo tới người phụ trách · ${urgent} email tới trưởng đơn vị (phiếu khẩn)`],
+  ['Sửa dòng hàng loạt', `Đã nhắc lúc = 04/12 ${RUN_AT} · ${over} dòng · đã ghi lịch sử dòng`],
+  ['Làm mới nguồn dữ liệu', 'Trang Theo dõi sửa chữa và tiện ích Phiếu quá hạn đã cập nhật']
+];
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const step = s.step || 1;
+    const played = s.played || 0;
+    const done0393 = !!s.done0393;
+    const rowsData = BASE.map((r) => (done0393 && r.ma === 'YC-0393') ? { ...r, tt: 'Hoàn thành', late: 0 } : r);
+    const reminded = played >= 4;
+    const rows = rowsData.map((r) => ({ ...r, bg: ST[r.tt][0], fg: ST[r.tt][1], tinh: r.late > 0 ? 'Quá hạn' : 'Trong hạn', tinhCls: r.late > 0 ? 'late' : 'ok0', nhac: r.late > 0 ? '04/12 ' + (reminded ? RUN_AT : '08:00') : '—' }));
+    const overRows = rows.filter((r) => r.late > 0).sort((a, b) => b.late - a.late || (a.md === 'Khẩn' ? -1 : 1));
+    const over = overRows.length;
+    const notiRows = overRows.filter((r) => r.pt === 'Đỗ Văn Long').map((r) => ({ msg: `Phiếu ${r.ma} đã quá hạn ${r.late} ngày` }));
+    const urgentOver = overRows.filter((r) => r.md === 'Khẩn').length;
+    const rail = [];
+    NODES.forEach(([k, t], i) => {
+      const n = i + 1;
+      const meta = [`${BASE.length} dòng · 7 trường`, `${over} phiếu quá hạn`, `trả về ${over} dòng`, '08:00 T2–T6 · gọi được từ trang', `+ tiện ích Trang của tôi`, played >= 5 ? 'đã chạy xong' : 'chưa chạy'][i];
+      rail.push({ isNode: true, isArrow: false, n, k, t, m: meta, cur: n === step, cls: 'jn' + (n === step ? ' cur' : n < step ? ' past' : ' next'), pick: () => this.setState({ step: n }) });
+      if (i < ARROWS.length) rail.push({ isNode: false, isArrow: true, t: ARROWS[i], cls: 'ja' + (n < step ? ' on' : '') });
+    });
+    const usedSvc = [
+      { t: 'Luồng Nhắc phiếu quá hạn · bước Tìm dòng', at: 4 }, { t: 'Trang Theo dõi sửa chữa · nguồn dữ liệu', at: 5 },
+      { t: 'Tiện ích “Phiếu quá hạn” trên Trang của tôi', at: 5 }, { t: 'Trợ lý · công cụ đọc “phiếu quá hạn của phòng”', at: 5 }
+    ].map((u) => ({ t: u.at <= step ? u.t : `${u.t} (nối ở chặng ${u.at})`, cls: u.at <= step ? '' : 'wait', mark: u.at <= step ? '✓' : '○' }));
+    const P = {
+      1: { title: 'Nguồn dữ liệu', lead: 'Phòng Tổng hợp có bảng nội bộ Yêu cầu sửa chữa trong nhóm bảng Hành chính, gốc của cả chuỗi. Bảng đồng bộ từ nguồn ngoài cũng dùng được như vậy.',
+        reuse: [{ from: 'có sẵn', t: 'Kết nối nội bộ của MiraiKobo, không cần khai gì thêm' }],
+        creates: ['Bảng Yêu cầu sửa chữa · 7 trường'],
+        usedBy: [{ t: '2 trường công thức (chặng 2)', cls: step >= 2 ? '' : 'wait', mark: step >= 2 ? '✓' : '○' }, { t: 'Dịch vụ Phiếu quá hạn (chặng 3)', cls: step >= 3 ? '' : 'wait', mark: step >= 3 ? '✓' : '○' }, { t: 'Luồng ghi lại Đã nhắc lúc (chặng 4)', cls: step >= 4 ? '' : 'wait', mark: step >= 4 ? '✓' : '○' }],
+        impact: 'xóa hoặc đổi tên trường Hạn, Trạng thái thì hệ thống liệt kê công thức, dịch vụ, luồng, trang đang dùng và hỏi lại trước khi làm.' },
+      2: { title: 'Công thức', lead: 'Thêm hai trường tính. Giá trị là cột thật trong CSDL, lọc và sắp xếp được như cột thường.',
+        reuse: [{ from: 'chặng 1', t: 'Trường Trạng thái, Hạn' }],
+        creates: ['Số ngày quá hạn', 'Tình trạng'],
+        usedBy: [{ t: 'Dịch vụ Phiếu quá hạn: điều kiện và sắp xếp (chặng 3)', cls: step >= 3 ? '' : 'wait', mark: step >= 3 ? '✓' : '○' }, { t: 'Nội dung thông báo trong luồng (chặng 4)', cls: step >= 4 ? '' : 'wait', mark: step >= 4 ? '✓' : '○' }, { t: 'Cột Quá hạn trên trang (chặng 5)', cls: step >= 5 ? '' : 'wait', mark: step >= 5 ? '✓' : '○' }],
+        impact: 'đổi công thức thì cột tính lại ngay; dịch vụ, luồng, trang, tiện ích thấy kết quả mới mà không phải sửa gì.' },
+      3: { title: 'Tự động lọc bằng dịch vụ', lead: 'Gói điều kiện “phiếu quá hạn” thành một dịch vụ dùng chung, đặt tên một lần, dùng nhiều nơi.',
+        reuse: [{ from: 'chặng 2', t: 'Tình trạng (điều kiện), Số ngày quá hạn (sắp xếp, trả về)' }, { from: 'chặng 1', t: 'Bảng Yêu cầu sửa chữa qua kết nối nội bộ' }],
+        creates: ['Dịch vụ Phiếu quá hạn · Tìm dòng'],
+        usedBy: usedSvc,
+        impact: 'sửa điều kiện thì màn này báo trước 4 nơi bị ảnh hưởng; khi lưu, luồng, trang, tiện ích và trợ lý dùng điều kiện mới ngay.' },
+      4: { title: 'Luồng tự động', lead: 'Luồng không tự viết truy vấn: bước Tìm dòng trỏ tới dịch vụ ở chặng 3, các bước sau dùng kết quả qua công thức.',
+        reuse: [{ from: 'chặng 3', t: 'Dịch vụ Phiếu quá hạn (bước Tìm dòng)' }, { from: 'chặng 2', t: 'Số ngày quá hạn trong nội dung thông báo' }, { from: 'chặng 1', t: 'Ghi Đã nhắc lúc vào bảng' }],
+        creates: ['Luồng Nhắc phiếu quá hạn · đã xuất bản'],
+        usedBy: [{ t: 'Nút Nhắc ngay trên trang (chặng 5)', cls: step >= 5 ? '' : 'wait', mark: step >= 5 ? '✓' : '○' }, { t: 'Lịch 08:00 các ngày làm việc', cls: '', mark: '✓' }],
+        impact: 'bản đang sửa không ảnh hưởng bản đang chạy cho tới khi bấm Xuất bản. Mất quyền ghi bảng thì luồng dừng và báo người xuất bản.' },
+      5: { title: 'Giao diện', lead: 'Trang và tiện ích lấy dữ liệu từ cùng dịch vụ; nút trên trang gọi luồng.',
+        reuse: [{ from: 'chặng 3', t: 'Dịch vụ Phiếu quá hạn làm nguồn dữ liệu của trang và tiện ích' }, { from: 'chặng 4', t: 'Luồng Nhắc phiếu quá hạn trong sự kiện của nút' }, { from: 'chặng 2', t: 'Số ngày quá hạn hiện ở cột Quá hạn' }],
+        creates: ['Trang Theo dõi sửa chữa', 'Tiện ích Phiếu quá hạn'],
+        usedBy: [{ t: 'Menu Phòng Tổng hợp: trang bật “Hiện trong menu” (màn 2e)', cls: '', mark: '✓' }, { t: 'Tiện ích ghim cho cả phòng ở Bố cục đơn vị (màn 2c)', cls: '', mark: '✓' }],
+        impact: 'trang chạy dịch vụ với quyền người xem: người phòng khác mở trang cũng không thấy dòng của Phòng Tổng hợp.' },
+      6: { title: 'Chạy thật', lead: 'Bấm Nhắc ngay để xem lời gọi đi qua đủ các chặng, rồi thử sửa một ô dữ liệu để thấy cả chuỗi đổi theo.',
+        reuse: [{ from: 'chặng 5', t: 'Nút Nhắc ngay' }, { from: 'chặng 4', t: 'Luồng' }, { from: 'chặng 3', t: 'Dịch vụ' }, { from: 'chặng 2', t: 'Công thức' }, { from: 'chặng 1', t: 'Bảng' }],
+        creates: ['Lần chạy #31 trong lịch sử luồng', `${over} thông báo, ${urgentOver} email`],
+        usedBy: [{ t: 'Lịch sử luồng (màn 3e) ghi từng bước', cls: '', mark: '✓' }, { t: 'Lịch sử dòng ghi Đã nhắc lúc (màn 3a)', cls: '', mark: '✓' }],
+        impact: 'luồng tự động không thể gửi hay duyệt hồ sơ thay người; luồng chỉ ghi bảng nội bộ và gửi thông báo.' }
+    };
+    const timeline = TL(over, urgentOver).map(([t, d], i) => ({ n: i + 1, t, d, cls: i < played ? 'done' : 'todo' }));
+    return {
+      rail, step, rows, overRows, over, urgentOver,
+      remindedCount: over,
+      runAt: RUN_AT,
+      notiRows, notiCount: notiRows.length,
+      s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6,
+      prev: () => this.setState({ step: Math.max(1, step - 1) }),
+      next: () => this.setState({ step: Math.min(6, step + 1) }),
+      panel: P[step],
+      timeline,
+      runNow: () => this.setState({ played: 5 }),
+      runDone: played >= 5,
+      play: () => this.setState({ played: Math.min(5, played + 1) }),
+      playLabel: played < 5 ? `Chạy từng bước (${played}/5)` : 'Đã chạy xong',
+      reset: () => this.setState({ played: 0 }),
+      runState: played === 0 ? 'Chưa chạy' : played < 5 ? 'Đang chạy' : 'Hoàn thành',
+      runChip: played === 0 ? 'chip chip-plain' : played < 5 ? 'chip chip-info' : 'chip chip-ok',
+      showNoti: played >= 3,
+      done0393, toggle0393: () => this.setState({ done0393: !done0393 })
+    };
+  }
+}
+</script>
+</body>
+</html>

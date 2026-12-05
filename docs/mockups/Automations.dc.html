@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhắc phiếu quá hạn · Tự động hóa · MiraiKobo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wf{position:relative;border:1px solid #eceef2;border-radius:16px;background-color:#fbfbfc;background-image:radial-gradient(#dfe3ea 1.2px,transparent 1.2px);background-size:16px 16px;padding:22px 20px 70px;display:flex;flex-direction:column;align-items:center;min-height:900px;overflow:hidden}
+.wn{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wn-lab{font-size:11.5px;color:#6b7280;font-weight:500}
+.wn-card{width:286px;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #e3e6eb;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgb(16 24 40 / .05);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.wn-card:hover{border-color:#b9c6e4}
+.wn-card.on{border:2px solid #1746a2;padding:9.5px 11.5px;box-shadow:0 0 0 4px rgb(23 70 162 / .08)}
+.wn-ic{width:32px;height:32px;border-radius:9px;background:#e8edf8;color:#1746a2;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.wn-ic.trig{background:#fdf1dc;color:#8a5300}
+.wn-ic.flow{background:#eef0f3;color:#4b5563}
+.wn-t{font-weight:600;font-size:13px;color:#141820;line-height:1.3}
+.wn-s{font-size:11.5px;color:#6b7280;line-height:1.3}
+.grip{color:#9aa1ad;font-size:13px;letter-spacing:-2px;flex:none;cursor:grab}
+.we{display:flex;flex-direction:column;align-items:center}
+.we-line{width:2px;height:14px;background:#d9dee7}
+.plus{width:24px;height:24px;border-radius:999px;border:1.5px solid #c9d0dc;background:#fff;color:#6b7280;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.plus.on{background:#1746a2;border-color:#1746a2;color:#fff}
+.loop{border:1.5px dashed #c9d3ea;border-radius:18px;background:rgb(23 70 162 / .025);padding:14px 18px 18px;display:flex;flex-direction:column;align-items:center}
+.br{position:relative;display:flex;gap:26px;align-items:flex-start;padding-top:0}
+.br-bar{position:absolute;top:0;left:25%;right:25%;height:2px;background:#d9dee7}
+.br-col{display:flex;flex-direction:column;align-items:center}
+.zoom{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column;border:1px solid #e3e6eb;border-radius:10px;background:#fff;overflow:hidden}
+.zoom button{width:32px;height:30px;border:0;border-bottom:1px solid #eceef2;background:#fff;color:#4b5563;font:inherit;cursor:pointer}
+.menu{position:absolute;right:16px;top:150px;width:300px;border:1px solid #e3e6eb;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgb(16 24 40 / .14);padding:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mi{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:13px}
+.mi:hover{background:#f5f6f8}
+.mi.no{color:#9aa1ad}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:500;white-space:nowrap}
+.fx{border:1px solid #e3e6eb;border-radius:10px;padding:8px 10px;font-size:13px;line-height:2;background:#fff}
+.tree{font-size:12.5px;line-height:1.9}
+.tree b{font-weight:600}
+.tree .k{padding-left:16px}
+.tree .k2{padding-left:32px}
+.dz{display:none}
+.wf.dragging .plus{width:150px;height:28px;border-radius:9px;border:1.5px dashed #8fa6d6;background:rgb(23 70 162 / .05);color:#1746a2;font-size:11.5px;font-weight:500}
+.wf.dragging .plus svg{display:none}
+.wf.dragging .plus .dz{display:inline}
+.wf.dragging .plus.same{visibility:hidden}
+.wn-card.drag{opacity:.5;border-style:dashed;box-shadow:none}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="3">
+<div class="nav-group" role="group">
+<div class="nav-label">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">PH</span><div><b>Phạm Thu Hà</b><small>Chuyên viên · Phòng Tổng hợp</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<header class="page-head">
+<div><p class="eyebrow">Phòng Tổng hợp › Tự động hóa › 4 luồng</p><h1 style="display: flex; gap: 8px; align-items: center;">Nhắc phiếu quá hạn <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></h1>
+<p class="sub">Xuất bản lần cuối 03/12 16:40 · Có thay đổi chưa xuất bản</p></div>
+<span class="grow"></span>
+<div class="sel sel-sm" style="width: 184px;">
+<button class="sel-trigger" type="button" aria-haspopup="listbox" aria-expanded="{{stOpen}}" aria-label="Trạng thái luồng" onClick="{{toggleSt}}"><span class="sel-val"><span class="{{stChip}}">{{stLabel}}</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{stOpen}}" hint-placeholder-val="{{false}}">
+<div class="sel-pop" role="listbox" aria-label="Trạng thái luồng" style="left: auto; width: 300px;">
+<ul class="sel-list"><sc-for list="{{states}}" as="s" hint-placeholder-count="4"><li class="{{s.cls}}" role="option" aria-selected="{{s.on}}" title="{{s.tip}}" onClick="{{s.pick}}"><span style="display: flex; flex-direction: column; min-width: 0;"><span>{{s.label}}</span><small class="muted" style="font-size: 12px;">{{s.hint}}</small></span><span style="color: #1746a2;">{{s.mark}}</span></li></sc-for></ul>
+</div>
+</sc-if>
+</div>
+<button class="btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Chạy thử</button>
+<button class="{{histBtnCls}}" type="button" onClick="{{toggleHistory}}" aria-pressed="{{isHistory}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"></path></svg>Lịch sử</button>
+<button class="btn primary" type="button">Xuất bản</button>
+</header>
+<sc-if value="{{isOff}}" hint-placeholder-val="{{false}}"><div class="banner err" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span>Hệ thống đã tắt luồng này vì 5 lần chạy liên tiếp đều lỗi ở bước “Gửi email”. Sửa bước lỗi, chạy thử, rồi chọn <b>Đang chạy</b> để bật lại.</span></div></sc-if>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 16px; align-items: start;">
+<div class="{{wfCls}}" aria-label="Sơ đồ luồng">
+<div style="position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; z-index: 1;">
+<sc-if value="{{notDrag}}" hint-placeholder-val="{{true}}"><span class="chip chip-info" title="Kiểm tra lúc lưu và lúc chạy">Giới hạn an toàn: 20 bước · 60 lần/giờ · 5 phút/lần</span></sc-if><sc-if value="{{isDrag}}" hint-placeholder-val="{{false}}"><span class="chip chip-info">Thả “{{dragName}}” vào một ô trên cạnh để đổi vị trí · Esc để hủy</span></sc-if>
+</div>
+<div style="height: 34px;"></div>
+
+<div class="wn"><span class="wn-lab">Bắt đầu khi</span>
+<button type="button" class="{{nd.trig.cls}}" onClick="{{nd.trig.pick}}"><span class="wn-ic trig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg></span><span style="flex: 1; min-width: 0;"><span class="wn-t" style="display: block;">Theo lịch</span><span class="wn-s">08:00 · thứ Hai đến thứ Sáu</span></span><span class="chip chip-ok" style="font-size: 10.5px;">Đã thử</span></button></div>
+
+<div class="we"><span class="we-line"></span><button type="button" class="{{edge.e1.cls}}" onClick="{{edge.e1.open}}" aria-label="Thêm bước sau Theo lịch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="dz">Thả vào đây</span></button><span class="we-line"></span></div>
+
+<div class="wn"><span class="wn-lab">Sau đó</span>
+<button type="button" class="{{nd.find.cls}}" onClick="{{nd.find.pick}}"><span class="grip" title="Kéo để đổi vị trí" onClick="{{nd.find.grab}}">⋮⋮</span><span class="wn-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg></span><span style="flex: 1; min-width: 0;"><span class="wn-t" style="display: block;">Tìm dòng · Phiếu quá hạn</span><span class="wn-s">Dịch vụ dùng chung</span></span></button></div>
+
+<div class="we"><span class="we-line"></span><button type="button" class="{{edge.e2.cls}}" onClick="{{edge.e2.open}}" aria-label="Thêm bước sau Tìm dòng"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="dz">Thả vào đây</span></button><span class="we-line"></span></div>
+
+<div class="loop">
+<div class="wn"><span class="wn-lab">Với mỗi mục</span>
+<button type="button" class="{{nd.loop.cls}}" onClick="{{nd.loop.pick}}"><span class="grip" title="Kéo để đổi vị trí" onClick="{{nd.loop.grab}}">⋮⋮</span><span class="wn-ic flow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"></path></svg></span><span style="flex: 1; min-width: 0;"><span class="wn-t" style="display: block;">Lặp qua các dòng tìm được</span><span class="wn-s">3 mục ở lần chạy thử</span></span></button></div>
+<div class="we"><span class="we-line"></span><button type="button" class="{{edge.e3.cls}}" onClick="{{edge.e3.open}}" aria-label="Thêm bước trong vòng lặp"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="dz">Thả vào đây</span></button><span class="we-line"></span></div>
+<div class="wn"><span class="wn-lab">Sau đó</span>
+<button type="button" class="{{nd.router.cls}}" onClick="{{nd.router.pick}}"><span class="grip" title="Kéo để đổi vị trí" onClick="{{nd.router.grab}}">⋮⋮</span><span class="wn-ic flow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4"></path></svg></span><span style="flex: 1; min-width: 0;"><span class="wn-t" style="display: block;">Rẽ theo 1 trong 2 nhánh</span><span class="wn-s">Theo Mức độ của phiếu</span></span></button></div>
+<span class="we-line" style="height: 18px;"></span>
+<div class="br"><span class="br-bar"></span>
+<div class="br-col"><span class="we-line" style="height: 16px;"></span>
+<div class="wn"><span class="wn-lab" style="color: #1746a2;">Nếu Mức độ là Khẩn</span>
+<button type="button" class="{{nd.notify1.cls}}" onClick="{{nd.notify1.pick}}"><span class="grip" title="Kéo để đổi vị trí" onClick="{{nd.notify1.grab}}">⋮⋮</span><span class="wn-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg></span><span style="flex: 1; min-width: 0;"><span class="wn-t" style="display: block;">Gửi thông báo</span><span class="wn-s">Trưởng đơn vị của người phụ trách</span></span><span class="chip chip-ok" style="font-size: 10.5px;">Đã thử</span></button></div>
+<div class="we"><span class="we-line"></span><button type="button" class="{{edge.e4.cls}}" onClick="{{edge.e4.open}}" aria-label="Thêm bước sau Gửi thông báo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="dz">Thả vào đây</span></button><span class="we-line"></span></div>
+<div class="wn"><span class="wn-lab">Sau đó</span>
+<button type="button" class="{{nd.email.cls}}" onClick="{{nd.email.pick}}"><span class="grip" title="Kéo để đổi vị trí" onClick="{{nd.email.grab}}">⋮⋮</span><span class="wn-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg></span><span style="flex: 1; min-width: 0;"><span class="wn-t" style="display: block;">Gửi email</span><span class="wn-s">Trưởng đơn vị, kèm đường dẫn phiếu</span></span></button></div>
+</div>
+<div class="br-col"><span class="we-line" style="height: 16px;"></span>
+<div class="wn"><span class="wn-lab">Nếu không nhánh nào khớp</span>
+<button type="button" class="{{nd.notify2.cls}}" onClick="{{nd.notify2.pick}}"><span class="grip" title="Kéo để đổi vị trí" onClick="{{nd.notify2.grab}}">⋮⋮</span><span class="wn-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg></span><span style="flex: 1; min-width: 0;"><span class="wn-t" style="display: block;">Gửi thông báo</span><span class="wn-s">Người phụ trách phiếu</span></span></button></div>
+</div>
+</div>
+</div>
+
+<div class="we"><span class="we-line"></span><button type="button" class="{{edge.e5.cls}}" onClick="{{edge.e5.open}}" aria-label="Thêm bước sau vòng lặp"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="dz">Thả vào đây</span></button><span class="we-line"></span></div>
+
+<div class="wn"><span class="wn-lab">Sau đó</span>
+<button type="button" class="{{nd.update.cls}}" onClick="{{nd.update.pick}}"><span class="grip" title="Kéo để đổi vị trí" onClick="{{nd.update.grab}}">⋮⋮</span><span class="wn-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4"></path></svg></span><span style="flex: 1; min-width: 0;"><span class="wn-t" style="display: block;">Sửa dòng hàng loạt</span><span class="wn-s">Đã nhắc lúc = thời điểm chạy</span></span></button>
+</div>
+<div class="we"><span class="we-line"></span><button type="button" class="{{edge.e6.cls}}" onClick="{{edge.e6.open}}" aria-label="Thêm bước cuối"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="dz">Thả vào đây</span></button></div>
+
+<div class="zoom" aria-label="Thu phóng"><button type="button" aria-label="Phóng to">+</button><button type="button" aria-label="Thu nhỏ">−</button><button type="button" aria-label="Vừa khung" style="border-bottom: 0;">⤢</button></div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{true}}">
+<div class="menu" role="dialog" aria-label="Thêm bước">
+<div class="row-between"><b style="font-size: 13.5px; color: #141820;">Thêm bước {{menuWhere}}</b><button class="icon-btn" type="button" aria-label="Đóng" onClick="{{closeMenu}}" style="width: 28px; height: 28px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="input" placeholder="Tìm hành động…" aria-label="Tìm hành động"></label>
+<sc-for list="{{menu}}" as="mg" hint-placeholder-count="5">
+<div class="nav-label" style="padding: 6px 8px 0;">{{mg.label}}</div>
+<sc-for list="{{mg.items}}" as="m" hint-placeholder-count="3"><div class="{{m.cls}}" title="{{m.tip}}"><span>{{m.name}}</span><small style="margin-left: auto;">{{m.why}}</small></div></sc-for>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<aside class="card" style="display: flex; flex-direction: column; gap: 14px;" aria-label="Bảng bên">
+<sc-if value="{{isNode}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 10px; align-items: center;"><span class="wn-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sel.d}}"></path></svg></span><div style="flex: 1; min-width: 0;"><small>{{sel.kind}}</small><h3 style="margin: 0;">{{sel.title}}</h3></div></div>
+<div class="af" style="margin: 0;"><span class="af-label">Nhãn</span><input class="input" value="{{sel.label}}" aria-label="Nhãn bước" readonly></div>
+<div class="tabs"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<sc-if value="{{tabCfg}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{sel.fields}}" as="f" hint-placeholder-count="3">
+<div class="af" style="margin: 0;"><span class="af-label">{{f.k}}</span>
+<sc-if value="{{f.isText}}" hint-placeholder-val="{{true}}"><div class="fx">{{f.v}}</div></sc-if>
+<sc-if value="{{f.isCode}}" hint-placeholder-val="{{false}}"><div class="fx mono" style="font-size: 12px; line-height: 1.6;">{{f.v}}</div></sc-if>
+<sc-if value="{{f.isPills}}" hint-placeholder-val="{{false}}"><div class="fx"><sc-for list="{{f.parts}}" as="p" hint-placeholder-count="3"><span class="{{p.cls}}">{{p.t}}</span></sc-for></div></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{sel.isService}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 14px; flex-wrap: wrap;"><button class="link" type="button" style="font-size: 13px; min-height: 24px;">Mở dịch vụ</button><button class="link" type="button" style="font-size: 13px; min-height: 24px;">Đổi dịch vụ khác</button></div>
+<p class="small muted" style="margin: 0;">Bảng và điều kiện nằm trong dịch vụ. Sửa dịch vụ thì có hiệu lực ngay ở mọi nơi đang dùng.</p>
+</sc-if>
+<sc-if value="{{sel.hasData}}" hint-placeholder-val="{{true}}">
+<div style="border-top: 1px solid #eceef2; padding-top: 12px;"><h4 style="margin: 0 0 6px;">Dữ liệu từ các bước trước</h4>
+<div class="tree">
+<div>▸ <b>Theo lịch</b> <small>thời điểm chạy</small></div>
+<div>▾ <b>Tìm dòng · Phiếu quá hạn</b> <small>3 dòng</small></div>
+<div>▾ <b>Lặp</b> › Mục hiện tại</div>
+<div class="k"><span class="pill">Mã</span> <span class="pill">Nội dung</span> <span class="pill">Mức độ</span></div>
+<div class="k"><span class="pill">Số ngày quá hạn</span> <span class="pill">Đã nhắc lúc</span></div>
+<div class="k">▾ Phụ trách</div>
+<div class="k2"><span class="pill">Tên</span> <span class="pill">Email</span> <span class="pill">Trưởng đơn vị</span></div>
+</div>
+<p class="small muted" style="margin: 6px 0 0;">Bấm một ô để chèn vào trường đang sửa. Giá trị mẫu lấy từ lần chạy thử gần nhất.</p></div>
+</sc-if>
+</sc-if>
+<sc-if value="{{tabErr}}" hint-placeholder-val="{{false}}">
+<div class="af" style="margin: 0;"><span class="af-label">Khi bước này lỗi</span><div class="segmented two" role="radiogroup" aria-label="Khi lỗi"><button type="button" role="radio" aria-checked="false">Dừng luồng</button><button class="on" type="button" role="radio" aria-checked="true">Thử lại</button></div></div>
+<div class="af" style="margin: 0;"><span class="af-label">Số lần thử lại</span><input class="input" value="3 lần, cách nhau 5 phút" aria-label="Số lần thử lại" readonly></div>
+<div class="af" style="margin: 0;"><span class="af-label">Coi là lỗi khi (tùy chọn, cú pháp công thức)</span><div class="fx mono" style="font-size: 12px; line-height: 1.6;">get('current_node.status_code') = 429</div></div>
+<p class="small muted" style="margin: 0;">Nếu 5 lần chạy liên tiếp đều lỗi, hệ thống sẽ tắt luồng và báo người xuất bản.</p>
+</sc-if>
+<sc-if value="{{tabTest}}" hint-placeholder-val="{{false}}">
+<p class="small" style="margin: 0;">Chạy thử bước này với dữ liệu từ lần thử của các bước trước. Kết quả dùng làm dữ liệu mẫu cho các bước sau.</p>
+<button class="btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Chạy thử bước này</button>
+<div style="border: 1px solid #eceef2; border-radius: 12px; padding: 12px;">
+<div class="row-between"><b style="font-size: 13px;">Lần thử 04/12 10:20</b><span class="chip chip-ok">Thành công</span></div>
+<dl class="kv plain" style="margin: 8px 0 0;">
+<sc-for list="{{sel.sample}}" as="x" hint-placeholder-count="3"><div><dt>{{x.k}}</dt><dd>{{x.v}}</dd></div></sc-for>
+</dl>
+</div>
+<p class="small muted" style="margin: 0;">Chạy thử không gửi thật: thông báo và email chỉ ghi vào nhật ký thử.</p>
+</sc-if>
+</sc-if>
+<sc-if value="{{isHistory}}" hint-placeholder-val="{{false}}">
+<div class="row-between"><h3 style="margin: 0;">Lịch sử chạy</h3><small>27 lần thành công / 30</small></div>
+<ul class="mlist" style="margin: 0;">
+<sc-for list="{{runs}}" as="r" hint-placeholder-count="4">
+<li><button type="button" class="{{r.cls}}" onClick="{{r.pick}}" style="padding: 8px;"><span class="ml-body"><b>{{r.at}}</b><small>{{r.note}}</small></span><span class="{{r.chip}}">{{r.st}}</span></button></li>
+</sc-for>
+</ul>
+<div style="border-top: 1px solid #eceef2; padding-top: 12px;"><h4 style="margin: 0 0 8px;">Từng bước của lần {{run.at}}</h4>
+<ul class="bucket-list" style="margin: 0;">
+<sc-for list="{{run.steps}}" as="s" hint-placeholder-count="5"><li><span style="font-size: 13px;">{{s.n}}</span><span class="{{s.chip}}">{{s.st}}</span></li></sc-for>
+</ul></div>
+</sc-if>
+</aside>
+</div>
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+const I = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+  search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
+  loop: "M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3",
+  split: "M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4",
+  bell: "M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  edit: "M4 20h4L20 8l-4-4L4 16zM14 6l4 4"
+};
+const ACTIVE = 'auto';
+const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
+const NAV = [
+  { label: 'Không gian', items: [it('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] },
+  { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
+  { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', 'Tables.dc.html'), it('forms', 'Biểu mẫu', 'form', 'FormBuilder.dc.html'), it('auto', 'Tự động hóa', 'bolt', 'Automations.dc.html'), it('page', 'Trang của đơn vị', 'grid', 'PageBuilder.dc.html')] }
+];
+const T = (v) => ({ v, isText: true });
+const C = (v) => ({ v, isCode: true });
+const P = (parts) => ({ isPills: true, parts: parts.map((p) => typeof p === 'string' ? { t: p, cls: '' } : { t: p[0], cls: 'pill' }) });
+const NODES = {
+  trig: { kind: 'Bắt đầu khi', title: 'Theo lịch', label: 'Mỗi sáng ngày làm việc', d: I.clock, data: false,
+    fields: [{ k: 'Kiểu kích hoạt', ...T('Theo lịch (chỉ thay được, không xóa được)') }, { k: 'Lặp lại', ...T('Hằng ngày lúc 08:00, bỏ thứ Bảy, Chủ Nhật và ngày lễ') }, { k: 'Múi giờ', ...T('Giờ Việt Nam (UTC+7)') }],
+    sample: [{ k: 'Thời điểm chạy', v: '04/12/2026 08:00' }] },
+  find: { kind: 'Sau đó', title: 'Tìm dòng', label: 'Phiếu quá hạn', d: I.search, data: true, service: true,
+    fields: [{ k: 'Dịch vụ dùng chung', ...P([['Phiếu quá hạn'], ' · Tìm dòng · Kết nối: Nội bộ']) }, { k: 'Dịch vụ đang lọc', ...T('Yêu cầu sửa chữa · Tình trạng = Quá hạn · Số ngày quá hạn giảm dần') }, { k: 'Dùng ở', ...T('Luồng này · Trang “Theo dõi sửa chữa” · Tiện ích “Phiếu quá hạn”') }],
+    sample: [{ k: 'Số dòng', v: '3' }, { k: 'Dòng 1', v: 'YC-0393 · Sửa cửa kho tầng 1 · Khẩn · quá hạn 3 ngày' }, { k: 'Dòng 2', v: 'YC-0390 · Thay vòi nước phòng họp 2B · Thường · quá hạn 2 ngày' }] },
+  loop: { kind: 'Với mỗi mục', title: 'Lặp', label: 'Từng phiếu quá hạn', d: I.loop, data: true,
+    fields: [{ k: 'Lặp qua', ...P([['Tìm dòng › Các dòng']]) }, { k: 'Chạy song song', ...T('Không · lần lượt từng mục') }],
+    sample: [{ k: 'Số lần lặp', v: '3' }] },
+  router: { kind: 'Sau đó', title: 'Rẽ nhánh', label: 'Theo mức độ', d: I.split, data: true,
+    fields: [{ k: 'Nhánh 1: Khẩn', ...C("get('Lặp.mục_hiện_tại.Mức độ') = 'Khẩn'") }, { k: 'Nhánh mặc định', ...T('Khi không nhánh nào khớp') }, { k: 'Thêm nhánh', ...T('+ Thêm nhánh có điều kiện') }],
+    sample: [{ k: 'Nhánh Khẩn', v: '1 mục' }, { k: 'Nhánh mặc định', v: '2 mục' }] },
+  notify1: { kind: 'Nếu Mức độ là Khẩn', title: 'Gửi thông báo', label: 'Báo trưởng đơn vị', d: I.bell, data: true,
+    fields: [
+      { k: 'Người nhận', ...P([['Lặp › Phụ trách › Trưởng đơn vị']]) },
+      { k: 'Kênh', ...T('Trong ứng dụng (email ở bước sau)') },
+      { k: 'Nội dung', ...P(['Phiếu ', ['Mã'], ' · ', ['Nội dung'], ' quá hạn ', ['Số ngày quá hạn'], ' ngày. Người phụ trách: ', ['Phụ trách › Tên']]) }
+    ],
+    sample: [{ k: 'Người nhận', v: 'Nguyễn Văn An (Trưởng phòng Tổng hợp)' }, { k: 'Nội dung', v: 'Phiếu YC-0393 · Sửa cửa kho tầng 1 quá hạn 3 ngày. Người phụ trách: Đỗ Văn Long' }] },
+  email: { kind: 'Sau đó', title: 'Gửi email', label: 'Email cho trưởng đơn vị', d: I.mail, data: true,
+    fields: [{ k: 'Gửi tới', ...P([['Lặp › Phụ trách › Trưởng đơn vị › Email']]) }, { k: 'Tiêu đề', ...P(['[Quá hạn] ', ['Mã'], ' ', ['Nội dung']]) }, { k: 'Máy chủ thư', ...T('smtp_noi_bo (máy chủ đã khai)') }],
+    sample: [{ k: 'Gửi tới', v: 'Nguyễn Văn An (email trong hồ sơ người dùng)' }] },
+  notify2: { kind: 'Nếu không nhánh nào khớp', title: 'Gửi thông báo', label: 'Nhắc người phụ trách', d: I.bell, data: true,
+    fields: [{ k: 'Người nhận', ...P([['Lặp › Phụ trách']]) }, { k: 'Nội dung', ...P(['Phiếu ', ['Mã'], ' đã quá hạn ', ['Số ngày quá hạn'], ' ngày']) }],
+    sample: [{ k: 'Người nhận', v: 'Đỗ Văn Long' }] },
+  update: { kind: 'Sau đó', title: 'Sửa dòng hàng loạt', label: 'Ghi lần nhắc', d: I.edit, data: true,
+    fields: [{ k: 'Bảng', ...T('Yêu cầu sửa chữa (bảng nội bộ)') }, { k: 'Các dòng', ...P([['Tìm dòng › Các dòng › Mã']]) }, { k: 'Đặt giá trị', ...C('Đã nhắc lúc = now()') }],
+    sample: [{ k: 'Số dòng đã sửa', v: '3' }] }
+};
+const ALLOW = (name) => ({ name, why: '', tip: name, cls: 'mi' });
+const DENY = (name, why, tip) => ({ name, why, tip, cls: 'mi no' });
+const MENU = [
+  { label: 'Dữ liệu nội bộ', items: [ALLOW('Tìm dòng'), ALLOW('Đọc một dòng'), ALLOW('Tổng hợp dòng'), ALLOW('Tạo, sửa, xóa dòng (một hoặc hàng loạt)'), DENY('Gửi hồ sơ, phê duyệt', 'Chỉ người dùng', 'Luồng tự động không thể gửi hay duyệt hồ sơ')] },
+  { label: 'Thông báo', items: [ALLOW('Gửi thông báo'), ALLOW('Gửi email'), ALLOW('Gửi tin Teams, Zalo, eOffice')] },
+  { label: 'Kết nối', items: [ALLOW('Gọi HTTP tới máy chủ đã khai'), ALLOW('Chạy đồng bộ nguồn dữ liệu'), ALLOW('Chạy luồng khác'), DENY('Ghi vào nguồn ngoài', 'Nguồn chỉ đọc', 'Nguồn ngoài chỉ đọc, luồng không ghi được'), DENY('Chạy mã tùy ý', 'Không hỗ trợ', 'Luồng không chạy mã tùy ý')] },
+  { label: 'Điều khiển', items: [ALLOW('Rẽ nhánh'), ALLOW('Lặp'), ALLOW('Đi tới bước'), ALLOW('Chờ')] },
+  { label: 'Mẫu dựng sẵn', items: [ALLOW('Vòng lặp lặp N lần'), ALLOW('Lặp khi còn dòng cần xử lý')] }
+];
+const WHERE = { e1: 'sau “Theo lịch”', e2: 'sau “Tìm dòng”', e3: 'đầu vòng lặp', e4: 'sau “Gửi thông báo”', e5: 'sau vòng lặp', e6: 'ở cuối luồng' };
+const STATES = [
+  ['draft', 'Nháp', 'Không chạy theo lịch, chỉ chạy thử', 'Nháp'],
+  ['live', 'Đang chạy', 'Chạy bản đã xuất bản theo kích hoạt', 'Đang chạy'],
+  ['paused', 'Tạm dừng', 'Giữ cấu hình, không nhận kích hoạt mới', 'Tạm dừng'],
+  ['off', 'Bị hệ thống tắt', 'Hệ thống tự đặt khi lỗi liên tiếp hoặc người xuất bản mất quyền', 'Chọn Đang chạy để bật lại']
+];
+const ST_CHIP = { draft: 'chip chip-plain', live: 'chip chip-ok', paused: 'chip chip-warn', off: 'chip chip-err' };
+const ADJ = { find: ['e1', 'e2'], loop: ['e2', 'e3'], router: ['e3'], notify1: ['e4'], email: ['e4'], notify2: [], update: ['e5', 'e6'] };
+const RS = { 'Hoàn thành': 'chip chip-ok', 'Lỗi': 'chip chip-err', 'Thử lại': 'chip chip-warn', 'Bỏ qua': 'chip chip-plain' };
+const RUNS = [
+  { id: 'r1', at: '04/12 08:00', st: 'Hoàn thành', note: '3 mục · 2,1 giây', steps: [['Theo lịch', 'Hoàn thành'], ['Tìm dòng · 3 dòng', 'Hoàn thành'], ['Lặp · 3 lần', 'Hoàn thành'], ['Rẽ nhánh · Khẩn 1, mặc định 2', 'Hoàn thành'], ['Gửi email', 'Thử lại'], ['Sửa dòng hàng loạt · 3 dòng', 'Hoàn thành']] },
+  { id: 'r2', at: '03/12 08:00', st: 'Lỗi', note: 'Máy chủ thư không phản hồi sau 3 lần thử', steps: [['Theo lịch', 'Hoàn thành'], ['Tìm dòng · 2 dòng', 'Hoàn thành'], ['Lặp · 2 lần', 'Hoàn thành'], ['Rẽ nhánh · Khẩn 1, mặc định 1', 'Hoàn thành'], ['Gửi email', 'Lỗi'], ['Sửa dòng hàng loạt', 'Bỏ qua']] },
+  { id: 'r3', at: '02/12 08:00', st: 'Hoàn thành', note: '1 mục · 0,9 giây', steps: [['Theo lịch', 'Hoàn thành'], ['Tìm dòng · 1 dòng', 'Hoàn thành'], ['Lặp · 1 lần', 'Hoàn thành'], ['Rẽ nhánh · Khẩn 1', 'Hoàn thành'], ['Gửi email', 'Hoàn thành'], ['Sửa dòng hàng loạt · 1 dòng', 'Hoàn thành']] },
+  { id: 'r4', at: '01/12 08:00', st: 'Hoàn thành', note: 'Không có phiếu quá hạn', steps: [['Theo lịch', 'Hoàn thành'], ['Tìm dòng · 0 dòng', 'Hoàn thành'], ['Lặp · 0 lần', 'Bỏ qua'], ['Sửa dòng hàng loạt', 'Bỏ qua']] }
+];
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const sel = s.sel || 'notify1';
+    const tab = s.tab || 'cfg';
+    const panel = s.panel || 'node';
+    const menuAt = s.menuAt === undefined ? 'e2' : s.menuAt;
+    const wstate = s.wstate || 'live';
+    const runId = s.run || 'r1';
+    const drag = s.drag || null;
+    const nd = {};
+    Object.keys(NODES).forEach((k) => {
+      nd[k] = { cls: 'wn-card' + (k === drag ? ' drag' : k === sel && panel === 'node' ? ' on' : ''), pick: () => this.setState({ sel: k, panel: 'node' }), grab: () => this.setState({ drag: drag === k ? null : k, menuAt: null }) };
+    });
+    const edge = {};
+    Object.keys(WHERE).forEach((k) => {
+      edge[k] = drag
+        ? { cls: 'plus' + ((ADJ[drag] || []).includes(k) ? ' same' : ''), open: () => this.setState({ drag: null }) }
+        : { cls: 'plus' + (k === menuAt ? ' on' : ''), open: () => this.setState({ menuAt: k }) };
+    });
+    const n = NODES[sel];
+    const ST = { label: STATES.find((x) => x[0] === wstate)[1], chip: ST_CHIP[wstate] };
+    const run = RUNS.find((r) => r.id === runId);
+    return {
+      nav: NAV,
+      states: STATES.map(([id, label, hint, tip]) => ({ label, hint, tip, on: id === wstate, mark: id === wstate ? '✓' : '', cls: 'sel-opt' + (id === wstate ? ' on hl' : ''), pick: () => this.setState({ wstate: id, stOpen: false }) })),
+      stOpen: !!s.stOpen,
+      toggleSt: () => this.setState({ stOpen: !s.stOpen, menuAt: null }),
+      stLabel: ST.label, stChip: ST.chip,
+      nd, edge,
+      isOff: wstate === 'off',
+      wfCls: 'wf' + (drag ? ' dragging' : ''),
+      isDrag: !!drag, notDrag: !drag,
+      dragName: drag ? NODES[drag].title : '',
+      menuOpen: !!menuAt && !drag,
+      menuWhere: WHERE[menuAt] || '',
+      closeMenu: () => this.setState({ menuAt: null }),
+      menu: MENU,
+      isNode: panel === 'node',
+      isHistory: panel === 'history',
+      histBtnCls: 'btn' + (panel === 'history' ? ' primary' : ''),
+      toggleHistory: () => this.setState({ panel: panel === 'history' ? 'node' : 'history' }),
+      sel: { ...n, hasData: n.data, isService: !!n.service, fields: n.fields },
+      tabs: [['cfg', 'Cấu hình'], ['err', 'Xử lý lỗi'], ['test', 'Chạy thử bước']].map(([id, label]) => ({ label, cls: id === tab ? 'on' : '', pick: () => this.setState({ tab: id }) })),
+      tabCfg: tab === 'cfg', tabErr: tab === 'err', tabTest: tab === 'test',
+      runs: RUNS.map((r) => ({ ...r, chip: RS[r.st], cls: r.id === runId ? 'on' : '', pick: () => this.setState({ run: r.id }) })),
+      run: { at: run.at, steps: run.steps.map(([nn, st]) => ({ n: nn, st, chip: RS[st] })) }
+    };
+  }
+}
+</script>
+</body>
+</html>

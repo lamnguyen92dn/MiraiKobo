@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cấu hình menu · Quản trị · MiraiKobo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.mc-nl{display:flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+.mc-nl svg{color:#a0a6b1}
+.mc-pills{display:inline-grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max-content}
+.mc-tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mc-tb > small{font-size:12.5px}
+.mc-anchor{position:relative}
+.mc-scope{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 12px 6px 8px;border:1px solid #e3e6eb;border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:320px}
+.mc-scope:hover{border-color:#cfd5de}
+.mc-scope[aria-expanded="true"]{border-color:#1746a2;box-shadow:0 0 0 2px rgba(23,70,162,.14)}
+.mc-scope b{display:block;font-size:14px;font-weight:600;color:#141820;line-height:1.3}
+.mc-scope small{font-size:12px}
+.mc-scope > svg{margin-left:auto;color:#6b7280;flex:none}
+.mc-sic{width:34px;height:34px;border-radius:10px;background:#e8edf8;color:#1746a2;display:grid;place-items:center;flex:none}
+.mc-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;background:#fff;border:1px solid #eceef2;border-radius:12px;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1),0 4px 6px -4px rgb(0 0 0 / .1);padding:4px;display:flex;flex-direction:column;gap:1px}
+.mc-pop.r{left:auto;right:0}
+.mc-poph{font-size:12px;font-weight:600;color:#6b7280;padding:8px 10px 4px}
+.mc-popf{border-top:1px solid #eceef2;margin-top:4px;padding:4px 10px 0}
+.mc-popf .link{font-size:13px}
+.mc-opt{display:flex;gap:10px;align-items:center;width:100%;min-height:36px;padding:7px 10px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;text-align:left;cursor:pointer}
+.mc-opt:hover{background:#f3f4f7}
+.mc-opt.on{background:#f2f5fc;color:#1746a2}
+.mc-opt.dim{color:#9aa1ad;cursor:not-allowed}
+.mc-opt.dim:hover{background:transparent}
+.mc-opt b{display:block;font-weight:500;font-size:13.5px}
+.mc-opt.dim b{color:#9aa1ad}
+.mc-opt small{font-size:12px;line-height:1.35}
+.mc-opt > small{margin-left:auto}
+.mc-oi{width:28px;height:28px;border-radius:8px;background:#f1f3f6;color:#4b5563;display:grid;place-items:center;flex:none}
+.mc-grid{display:grid;grid-template-columns:minmax(0,1fr) 256px 248px;gap:16px;align-items:start}
+.mc-card{background:#fff;border:1px solid #eceef2;border-radius:16px;box-shadow:0 1px 2px rgb(16 24 40 / .04),0 4px 16px rgb(16 24 40 / .04);min-width:0}
+.mc-ch{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #eceef2}
+.mc-ch h3{margin:0;font-size:15px}
+.mc-ch small{font-size:12.5px}
+.mc-tray{margin:12px 12px 2px;padding:10px 12px 6px;border:1px dashed #c9d4ec;border-radius:12px;background:#f7f9fd;display:flex;flex-direction:column;gap:4px}
+.mc-tray-h{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#141820}
+.mc-tray-h svg{color:#1746a2}
+.mc-trow{display:flex;align-items:center;gap:10px;padding:4px 0;border-top:1px solid #e4e9f4}
+.mc-trow:first-of-type{border-top:0}
+.mc-tic{width:30px;height:30px;border-radius:8px;background:#e8edf8;color:#1746a2;display:grid;place-items:center;flex:none}
+.mc-tt{flex:1;min-width:0}
+.mc-tt b{display:block;font-size:13.5px;font-weight:600;color:#141820}
+.mc-cols{display:grid;grid-template-columns:12px 16px minmax(0,1fr) 128px 132px 40px;gap:6px;align-items:end;padding:10px 14px 6px 22px;font-size:11.5px;color:#6b7280;font-weight:600;border-bottom:1px solid #f0f1f4}
+.mc-rh{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;line-height:1.2;font-size:10px;letter-spacing:-.01em}
+.mc-list{padding:4px 6px 10px}
+.mc-g{padding:2px 0}
+.mc-gh{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px;font-size:12px;color:#6b7280}
+.mc-gl{color:#141820;font-size:13px;font-weight:600}
+.mc-chev{width:20px;height:20px;border:0;border-radius:6px;background:transparent;color:#6b7280;display:grid;place-items:center;cursor:pointer;padding:0}
+.mc-chev:hover{background:#eef0f3}
+.mc-grip{color:#b8bec8;display:inline-flex;cursor:grab}
+.mc-row{position:relative;display:grid;grid-template-columns:12px 16px minmax(0,1fr) 128px 132px 40px;gap:6px;align-items:center;height:32px;margin-left:10px;padding:0 8px 0 6px;border-radius:8px;cursor:pointer;font-size:13px;color:#2b2f36}
+.mc-row > svg{color:#6b7280}
+.mc-row:hover{background:#f6f7f9}
+.mc-row.on{background:#eef3fc;box-shadow:inset 0 0 0 1px #c9d6f1}
+.mc-row.own::before{content:"";position:absolute;left:-7px;top:8px;bottom:8px;width:3px;border-radius:2px;background:#1746a2}
+.mc-row.hid .mc-lb > span:first-child{color:#9aa1ad;text-decoration:line-through}
+.mc-row.dim .mc-lb > span:first-child,.mc-row.dim > svg{color:#a7adb7}
+.mc-lb{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
+.mc-lb > span:first-child{overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.mc-ren{color:#8a93a3;display:inline-flex;flex:none}
+.mc-s{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:500;line-height:20px;padding:0 7px;border-radius:999px;letter-spacing:-.005em}
+.mc-s.k-core{background:#eceef2;color:#3d434d}
+.mc-s.k-pack{background:rgba(23,70,162,.08);color:#1746a2}
+.mc-s.k-page{background:#ecfdf5;color:#007a55}
+.mc-s.k-link{background:#f3effc;color:#6a3fb5}
+.mc-rc{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}
+.mc-rb{width:20px;height:20px;padding:0;border:1px dashed #d5dae2;border-radius:6px;background:transparent;color:transparent;display:grid;place-items:center;cursor:pointer}
+.mc-rb:hover{border-color:#9fb0d6}
+.mc-rb.on{border:1px solid transparent;background:rgba(23,70,162,.1);color:#1746a2}
+.mc-st{display:flex;align-items:center;justify-content:flex-end;gap:4px;color:#9aa1ad}
+.mc-st .mc-warn{color:#a65f00;display:inline-flex}
+.mc-mv{width:18px;height:20px;padding:0;border:0;border-radius:6px;background:transparent;color:#1746a2;display:grid;place-items:center;cursor:pointer}
+.mc-mv:hover{background:#dce5f7}
+.mc-mv.dim{color:#c3c8d0;cursor:default}
+.mc-mv.dim:hover{background:transparent}
+.mc-empty{margin:0 0 4px 30px;padding:7px 10px;border:1px dashed #dfe3ea;border-radius:8px;font-size:12.5px;color:#6b7280}
+.mc-pp{padding:14px;display:flex;flex-direction:column;gap:14px}
+.mc-ph{display:flex;gap:10px;align-items:center}
+.mc-ph b{display:block;font-size:15px;font-weight:600;color:#141820;line-height:1.3;margin-bottom:3px}
+.mc-pic{width:38px;height:38px;border-radius:11px;background:#e8edf8;color:#1746a2;display:grid;place-items:center;flex:none}
+.mc-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mc-fl{font-size:12.5px;font-weight:600;color:#4b5260}
+.mc-f .input{height:36px;border-radius:10px}
+.mc-f small .link{min-height:0;font-size:12px}
+.mc-icons{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.mc-ib{height:32px;padding:0;border:1px solid #e3e6eb;border-radius:8px;background:#fff;color:#4b5563;display:grid;place-items:center;cursor:pointer}
+.mc-ib:hover{border-color:#c4ccd8}
+.mc-ib.on{border-color:#1746a2;background:#eef3fc;color:#1746a2}
+.mc-tg{min-height:36px;padding:6px 10px;border-radius:10px;font-size:12.5px;overflow-wrap:anywhere}
+.mc-pos{display:flex;gap:6px;align-items:center}
+.mc-selb{height:36px;border-radius:10px;font-size:13.5px}
+.mc-pmv{width:36px;height:36px;flex:none;padding:0;border:1px solid #e3e6eb;border-radius:10px;background:#fff;display:grid;place-items:center;color:#4b5563;cursor:pointer}
+.mc-pmv:hover{border-color:#c4ccd8}
+.mc-pmv.dim{color:#c8cdd5;cursor:default}
+.mc-pmv.dim:hover{border-color:#e3e6eb}
+.mc-roles{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.mc-cbl{display:flex;gap:8px;align-items:center;font-size:13.5px;cursor:pointer}
+.mc-ord{display:flex;flex-direction:column;gap:4px}
+.mc-ord small{font-size:12px}
+.mc-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;background:#f1f3f6;border-radius:9px}
+.mc-seg button{height:26px;padding:0 2px;border:0;border-radius:7px;background:transparent;font:inherit;font-size:12px;font-weight:500;color:#5b6270;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-seg button:hover{color:#141820}
+.mc-seg button.on{background:#fff;color:#141820;box-shadow:0 0 0 1px rgb(0 0 0 / .04),0 1px 2px rgb(0 0 0 / .08)}
+.mc-sws{display:flex;flex-direction:column;margin:0 -10px}
+.mc-sws .setting-row{padding:8px 10px}
+.mc-sws .setting-row b{font-size:13.5px}
+.mc-pa{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-top:1px solid #eceef2;padding-top:10px}
+.mc-pa .link{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.mc-pv{padding:12px;display:flex;flex-direction:column;gap:10px}
+.mc-pv h3{margin:0;font-size:15px}
+.mc-pv .mc-seg button{font-size:11.5px;letter-spacing:-.01em}
+.mc-side{border:1px solid #eceef2;border-radius:12px;background:#fff;padding:10px 6px 6px;display:flex;flex-direction:column;gap:1px}
+.mc-sb{padding:0 8px 6px;display:flex;flex-direction:column}
+.mc-sb .wordmark{font-size:14px}
+.mc-sb small{font-size:11px}
+.mc-sl{font-size:11px;font-weight:600;color:#8a909b;padding:8px 8px 3px}
+.mc-si{display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;border-radius:7px;font-size:12.5px;font-weight:500;color:#4b5260}
+.mc-si svg{flex:none}
+.mc-si > span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-nb{margin-left:auto;flex:none;font-size:10.5px;font-weight:600;line-height:17px;padding:0 6px;border-radius:999px;background:#fef2f2;color:#c10007}
+.mc-nb.nw{background:rgba(23,70,162,.08);color:#1746a2}
+.mc-sw{display:flex;gap:8px;align-items:center;margin-top:6px;padding:8px;border-radius:9px;background:#f5f6f8;min-width:0}
+.mc-sw > div{min-width:0}
+.mc-sw b{display:block;font-size:12px;font-weight:600;color:#141820;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-sw small{font-size:11px}
+.mc-why{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#6b7280;padding:0 2px}
+.mc-why b{font-size:12px;font-weight:600;color:#4b5260}
+.mc-ver{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-top:1px solid #f0f1f4;font-size:13px}
+.mc-poph + .mc-ver{border-top:0}
+.mc-ver b{display:block;font-weight:500;color:#141820;line-height:1.4}
+.mc-ver .link{min-height:0;font-size:13px}
+.mc-vv{flex:none;min-width:36px;height:22px;border-radius:6px;background:#f1f3f6;color:#4b5563;font-size:12px;font-weight:600;display:grid;place-items:center}
+.mc-mine{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.mc-mcols{display:grid;grid-template-columns:12px 16px minmax(0,1fr) 40px 56px 64px;gap:10px;padding:10px 18px 6px 28px;font-size:11.5px;font-weight:600;color:#6b7280;text-align:center;border-bottom:1px solid #f0f1f4}
+.mc-mcols span:nth-child(3){text-align:left}
+.mc-mcols span:last-child{text-align:right}
+.mc-mg + .mc-mg{border-top:1px solid #f0f1f4}
+.mc-mgh{display:flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 16px;font-size:13px;font-weight:600;color:#141820}
+.mc-mgh small{font-weight:500}
+.mc-colt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:#6b7280;cursor:pointer}
+.mc-mr{display:grid;grid-template-columns:12px 16px minmax(0,1fr) 40px 56px 64px;gap:10px;align-items:center;height:36px;padding:0 18px 0 28px;font-size:13.5px}
+.mc-mr:hover{background:#fafbfc}
+.mc-mr > svg{color:#6b7280}
+.mc-mr.hid .mc-lb > span:first-child{color:#9aa1ad}
+.mc-mr.hid > svg{color:#b8bec8}
+.mc-pin{justify-self:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:#b0b6c0;display:grid;place-items:center;cursor:pointer}
+.mc-pin:hover{background:#f1f3f6;color:#4b5563}
+.mc-pin.on{color:#1746a2}
+.mc-ud{display:flex;gap:2px;justify-content:center}
+.mc-hs{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:#9aa1ad}
+.mc-hs .switch:disabled{opacity:.45;cursor:not-allowed}
+.mc-sidecol{display:flex;flex-direction:column;gap:16px}
+.mc-box{padding:14px 16px}
+.mc-box h3{margin:0;font-size:15px}
+.mc-ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.mc-ul li{display:flex;align-items:center;gap:10px;min-height:38px;border-top:1px solid #f0f1f4;font-size:13.5px}
+.mc-ul li:first-child{border-top:0}
+.mc-ul li > svg{color:#6b7280;flex:none}
+.mc-ul li > span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-ul li > small{flex:none}
+.mc-ul .link{min-height:0;font-size:13px;flex:none;min-width:52px;text-align:right}
+.mc-ul .icon-btn{width:28px;height:28px}
+.mc-box .setting-row{margin:6px -10px -6px}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="6">
+<div class="nav-group" role="group">
+<div class="nav-label mc-nl" onClick="{{g.toggle}}" title="{{g.tip}}"><span>{{g.label}}</span><sc-if value="{{g.collapsed}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if></div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span><sc-if value="{{it.isNew}}" hint-placeholder-val="{{false}}"><span class="chip chip-info" style="margin-left: auto; padding: 0 7px; font-size: 11px;">Mới</span></sc-if><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{false}}"><span class="chip chip-err" style="margin-left: auto; padding: 0 7px; font-size: 11px;">{{it.badge}}</span></sc-if></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">TQ</span><div><b>Trần Minh Quân</b><small>Quản trị hệ thống · Phòng CNTT</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<header class="page-head">
+<div><p class="eyebrow">Quản trị › Cấu hình menu</p><h1>Cấu hình menu</h1>
+<p class="sub">Sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức hoặc từng đơn vị. Mỗi người chỉ thấy mục mình mở được.</p></div>
+<span class="grow"></span>
+<div class="segmented mc-pills" role="tablist" aria-label="Chế độ"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="padding: 0 16px;">{{t.label}}</button></sc-for></div>
+</header>
+
+<sc-if value="{{isLayout}}" hint-placeholder-val="{{true}}">
+<div class="mc-tb">
+<div class="mc-anchor">
+<button type="button" class="mc-scope" onClick="{{toggleScope}}" aria-expanded="{{scopeOpen}}" aria-haspopup="listbox"><span class="mc-sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{scopeIcon}}"></path></svg></span><span><b>{{scopeName}}</b><small>{{scopeSub}}</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{scopeOpen}}" hint-placeholder-val="{{false}}">
+<div class="mc-pop" role="listbox" aria-label="Phạm vi" style="width: 360px;">
+<div class="mc-poph">Bố cục của</div>
+<sc-for list="{{scopes}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}" style="padding-left: {{o.pad}}px;"><span class="mc-oi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.d}}"></path></svg></span><span><b>{{o.name}}</b><small>{{o.sub}}</small></span></button></sc-for>
+<div class="mc-popf"><button class="link" type="button">+ Đặt riêng cho đơn vị khác…</button></div>
+</div>
+</sc-if>
+</div>
+<span class="{{stChip}}">{{stLabel}}</span><small>{{stDetail}}</small>
+<span class="grow"></span>
+<div class="mc-anchor">
+<button class="btn sm" type="button" onClick="{{toggleHist}}" aria-expanded="{{histOpen}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2"></path></svg>Lịch sử phiên bản</button>
+<sc-if value="{{histOpen}}" hint-placeholder-val="{{false}}">
+<div class="mc-pop r" style="width: 400px;">
+<div class="mc-poph">Phiên bản · {{scopeName}}</div>
+<sc-for list="{{versions}}" as="v" hint-placeholder-count="3">
+<div class="mc-ver"><span class="mc-vv">{{v.v}}</span><div style="flex: 1; min-width: 0;"><b>{{v.note}}</b><small>{{v.at}} · {{v.by}}</small></div><sc-if value="{{v.cur}}" hint-placeholder-val="{{true}}"><span class="chip chip-ok">Đang dùng</span></sc-if><sc-if value="{{v.notCur}}" hint-placeholder-val="{{false}}"><button class="link" type="button" onClick="{{v.restore}}">Khôi phục</button></sc-if></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{canSave}}" hint-placeholder-val="{{false}}"><button class="btn sm" type="button" onClick="{{saveDraft}}">Lưu nháp</button></sc-if>
+<sc-if value="{{noSave}}" hint-placeholder-val="{{true}}"><button class="btn sm" type="button" disabled title="Bản nháp đã được lưu">Lưu nháp</button></sc-if>
+<sc-if value="{{canPublish}}" hint-placeholder-val="{{true}}"><button class="btn sm primary" type="button" onClick="{{askPublish}}">Xuất bản</button></sc-if>
+<sc-if value="{{noPublish}}" hint-placeholder-val="{{false}}"><button class="btn sm primary" type="button" disabled title="Chưa có thay đổi để xuất bản">Xuất bản</button></sc-if>
+</div>
+
+<div class="mc-grid">
+<section class="mc-card" aria-label="Nhóm và mục">
+<div class="mc-ch"><h3>Nhóm và mục</h3><small>{{treeCount}}</small><span class="grow"></span>
+<button class="btn sm" type="button" onClick="{{addGroup}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Thêm nhóm</button>
+<div class="mc-anchor">
+<button class="btn sm" type="button" onClick="{{toggleAdd}}" aria-expanded="{{addOpen}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Thêm mục</button>
+<sc-if value="{{addOpen}}" hint-placeholder-val="{{false}}">
+<div class="mc-pop r" style="width: 330px;">
+<div class="mc-poph">{{addHead}}</div>
+<sc-if value="{{addMenu}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{addKinds}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}"><span class="mc-oi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.d}}"></path></svg></span><span><b>{{o.name}}</b><small>{{o.sub}}</small></span></button></sc-for>
+</sc-if>
+<sc-if value="{{addList}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{addItems}}" as="o" hint-placeholder-count="2"><button type="button" class="mc-opt" onClick="{{o.pick}}"><span class="mc-oi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.d}}"></path></svg></span><span><b>{{o.text}}</b><small>{{o.sub}}</small></span></button></sc-for>
+<sc-if value="{{addEmpty}}" hint-placeholder-val="{{false}}"><p class="small muted" style="margin: 4px 10px 8px;">Mọi mục loại này đã có trên menu.</p></sc-if>
+<div class="mc-popf"><button class="link" type="button" onClick="{{addBack}}">‹ Chọn loại khác</button></div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{hasTray}}" hint-placeholder-val="{{true}}">
+<div class="mc-tray">
+<div class="mc-tray-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"></path></svg><b>Mục mới từ gói</b><span class="chip chip-warn">{{trayCount}}</span></div>
+<small>{{traySub}}</small>
+<sc-for list="{{tray}}" as="t" hint-placeholder-count="2">
+<div class="mc-trow">
+<span class="mc-tic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg></span>
+<span class="mc-tt"><b>{{t.text}}</b><small>{{t.meta}}</small></span>
+<div class="mc-anchor">
+<button class="btn sm" type="button" onClick="{{t.toggle}}" aria-expanded="{{t.open}}">Đặt vào nhóm…<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{false}}">
+<div class="mc-pop r" role="listbox" style="width: 240px;">
+<div class="mc-poph">Đặt vào nhóm</div>
+<sc-for list="{{t.groups}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" role="option" onClick="{{o.pick}}"><span>{{o.label}}</span><sc-if value="{{o.sugg}}" hint-placeholder-val="{{false}}"><small>Gói đề nghị</small></sc-if></button></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div class="mc-cols" aria-hidden="true"><span></span><span></span><span>Mục</span><span>Nguồn</span><span class="mc-rh"><sc-for list="{{roleHeads}}" as="h" hint-placeholder-count="4"><span title="{{h.full}}">{{h.a}}<br>{{h.b}}</span></sc-for></span><span></span></div>
+<div class="mc-list">
+<sc-for list="{{treeGroups}}" as="g" hint-placeholder-count="9">
+<div class="mc-g">
+<div class="mc-gh"><span class="mc-grip" title="Kéo để sắp xếp nhóm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></svg></span><button type="button" class="mc-chev" onClick="{{g.toggle}}" aria-expanded="{{g.open}}" aria-label="{{g.aria}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.chev}}"></path></svg></button><span class="mc-gl">{{g.label}}</span><span>{{g.n}}</span><sc-if value="{{g.hasHint}}" hint-placeholder-val="{{false}}"><span>· {{g.hint}}</span></sc-if></div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+<div class="{{r.cls}}" onClick="{{r.pick}}" title="{{r.tip}}">
+<span class="mc-grip" title="Kéo để sắp xếp"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></svg></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg>
+<span class="mc-lb"><span>{{r.text}}</span><sc-if value="{{r.renamed}}" hint-placeholder-val="{{false}}"><span class="mc-ren" title="{{r.renTip}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg></span></sc-if></span>
+<span class="{{r.srcCls}}" title="{{r.srcText}}">{{r.srcText}}</span>
+<span class="mc-rc"><sc-for list="{{r.roles}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" title="{{c.tip}}" aria-pressed="{{c.on}}" onClick="{{c.toggle}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"></path></svg></button></sc-for></span>
+<span class="mc-st">
+<sc-if value="{{r.showSt}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{r.packOff}}" hint-placeholder-val="{{false}}"><span class="mc-warn" title="{{r.packTip}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 3l18 18"></path></svg></span></sc-if>
+<sc-if value="{{r.hidden}}" hint-placeholder-val="{{false}}"><span title="Đã ẩn khỏi menu" style="display: inline-flex;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></span></sc-if>
+<sc-if value="{{r.locked}}" hint-placeholder-val="{{false}}"><span title="Đã khóa: người dùng không ẩn được" style="display: inline-flex;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></span></sc-if>
+</sc-if>
+<sc-if value="{{r.isSel}}" hint-placeholder-val="{{false}}"><button type="button" class="{{r.upCls}}" onClick="{{r.up}}" title="Lên một bậc" aria-label="Lên một bậc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><button type="button" class="{{r.downCls}}" onClick="{{r.down}}" title="Xuống một bậc" aria-label="Xuống một bậc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+</span>
+</div>
+</sc-for>
+<sc-if value="{{g.empty}}" hint-placeholder-val="{{false}}"><div class="mc-empty">Chưa có mục. Kéo mục vào đây hoặc chọn nhóm này ở ô Nhóm của một mục.</div></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<aside class="mc-card mc-pp" aria-label="Thuộc tính mục">
+<div class="mc-ph"><span class="mc-pic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pp.d}}"></path></svg></span><div style="min-width: 0;"><b>{{pp.text}}</b><span class="{{pp.srcCls}}">{{pp.srcText}}</span></div></div>
+<span class="{{pp.inhCls}}" style="align-self: flex-start;">{{pp.inh}}</span>
+<sc-if value="{{pp.packOff}}" hint-placeholder-val="{{false}}"><div class="callout warn"><span>{{pp.packMsg}} <a href="PackManage.dc.html">Quản lý gói</a></span></div></sc-if>
+<label class="mc-f"><span class="mc-fl">Nhãn</span><input class="{{pp.inCls}}" value="{{pp.label}}" onChange="{{pp.setLabel}}" aria-label="Nhãn"></label>
+<sc-if value="{{pp.emptyLabel}}" hint-placeholder-val="{{false}}"><span class="field-error" style="margin: -8px 0 0;">Nhãn không được để trống.</span></sc-if>
+<sc-if value="{{pp.renamed}}" hint-placeholder-val="{{false}}"><small style="margin-top: -8px;">Tên gốc: {{pp.orig}} · <button class="link" type="button" onClick="{{pp.resetLabel}}">Dùng tên gốc</button></small></sc-if>
+<div class="mc-f"><span class="mc-fl">Biểu tượng</span><div class="mc-icons"><sc-for list="{{pp.icons}}" as="ic" hint-placeholder-count="12"><button type="button" class="{{ic.cls}}" onClick="{{ic.pick}}" aria-pressed="{{ic.on}}" aria-label="Chọn biểu tượng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.d}}"></path></svg></button></sc-for></div></div>
+<div class="mc-f"><span class="mc-fl">Trang đích</span><div class="readonly-box mc-tg"><span class="mono">{{pp.target}}</span></div><small>{{pp.targetSub}}</small></div>
+<div class="mc-f"><span class="mc-fl">Nhóm</span>
+<div class="mc-pos">
+<div class="mc-anchor" style="flex: 1; min-width: 0;"><button type="button" class="sel-trigger mc-selb" onClick="{{pp.toggleGrp}}" aria-expanded="{{pp.grpOpen}}"><span class="sel-val">{{pp.group}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{pp.grpOpen}}" hint-placeholder-val="{{false}}"><div class="mc-pop" role="listbox" style="width: 100%;"><sc-for list="{{pp.groups}}" as="o" hint-placeholder-count="9"><button type="button" class="{{o.cls}}" role="option" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+</div>
+<button type="button" class="{{pp.upCls}}" onClick="{{pp.up}}" title="Lên một bậc" aria-label="Lên một bậc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button>
+<button type="button" class="{{pp.downCls}}" onClick="{{pp.down}}" title="Xuống một bậc" aria-label="Xuống một bậc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+<small>{{pp.posText}}</small></div>
+<div class="mc-f"><span class="mc-fl">Hiện với vai trò</span><div class="mc-roles"><sc-for list="{{pp.roles}}" as="c" hint-placeholder-count="4"><label class="mc-cbl"><input type="checkbox" class="cb" checked="{{c.on}}" onChange="{{c.toggle}}">{{c.label}}</label></sc-for></div>
+<sc-if value="{{pp.noRole}}" hint-placeholder-val="{{false}}"><span class="field-error" style="margin: 0;">Không vai trò nào thấy mục này.</span></sc-if></div>
+<div class="mc-f"><span class="mc-fl">Thứ tự riêng theo vai trò</span>
+<sc-for list="{{pp.orders}}" as="o" hint-placeholder-count="2"><div class="mc-ord"><small>{{o.label}}</small><div class="mc-seg" role="radiogroup" aria-label="{{o.label}}"><sc-for list="{{o.opts}}" as="x" hint-placeholder-count="3"><button type="button" class="{{x.cls}}" role="radio" aria-checked="{{x.on}}" onClick="{{x.pick}}">{{x.label}}</button></sc-for></div></div></sc-for>
+<sc-if value="{{pp.noOrder}}" hint-placeholder-val="{{false}}"><small>Chỉ áp dụng cho Lãnh đạo, Chuyên viên, Giám đốc.</small></sc-if></div>
+<div class="mc-f"><span class="mc-fl">Huy hiệu</span>
+<div class="mc-anchor"><button type="button" class="sel-trigger mc-selb" onClick="{{pp.toggleBadge}}" aria-expanded="{{pp.badgeOpen}}"><span class="{{pp.badgeCls}}">{{pp.badge}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{pp.badgeOpen}}" hint-placeholder-val="{{false}}"><div class="mc-pop" role="listbox" style="width: 100%;"><sc-for list="{{pp.badges}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" role="option" onClick="{{o.pick}}"><span><b>{{o.label}}</b><small>{{o.sub}}</small></span></button></sc-for></div></sc-if>
+</div>
+<small>Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.</small></div>
+<div class="mc-sws">
+<label class="setting-row"><span><b>Ẩn khỏi menu</b><small>{{pp.hideSub}}</small></span><input type="checkbox" class="switch" checked="{{pp.hidden}}" onChange="{{pp.toggleHidden}}"></label>
+<label class="setting-row"><span><b>Khóa</b><small>Người dùng không ẩn được</small></span><input type="checkbox" class="switch" checked="{{pp.locked}}" onChange="{{pp.toggleLocked}}"></label>
+</div>
+<sc-if value="{{pp.hasActions}}" hint-placeholder-val="{{false}}">
+<div class="mc-pa">
+<sc-if value="{{pp.canRevert}}" hint-placeholder-val="{{false}}"><button class="link" type="button" onClick="{{pp.revert}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>Dùng lại cấu hình của Toàn tổ chức</button></sc-if>
+<sc-if value="{{pp.canRemove}}" hint-placeholder-val="{{false}}"><button class="btn sm danger-outline" type="button" onClick="{{pp.remove}}" style="padding-left: 0;">Gỡ khỏi menu</button></sc-if>
+</div>
+</sc-if>
+</aside>
+
+<aside class="mc-card mc-pv" aria-label="Xem trước menu">
+<div class="row-between"><h3>Xem trước</h3><span class="chip chip-plain">{{pvTag}}</span></div>
+<div class="mc-f"><span class="mc-fl">Xem trước với vai trò</span>
+<div class="mc-seg" role="radiogroup" aria-label="Xem trước với vai trò"><sc-for list="{{pvRoles}}" as="x" hint-placeholder-count="3"><button type="button" class="{{x.cls}}" role="radio" aria-checked="{{x.on}}" onClick="{{x.pick}}">{{x.label}}</button></sc-for></div>
+<div class="mc-anchor"><button type="button" class="sel-trigger mc-selb" onClick="{{togglePerson}}" aria-expanded="{{personOpen}}"><span class="{{personCls}}">{{personText}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{personOpen}}" hint-placeholder-val="{{false}}"><div class="mc-pop r" role="listbox" style="width: 260px;">
+<div class="mc-poph">Xem trước với một người</div>
+<sc-for list="{{people}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" role="option" onClick="{{o.pick}}"><span class="avatar" style="width: 28px; height: 28px; font-size: 11px;">{{o.ini}}</span><span><b>{{o.name}}</b><small>{{o.sub}}</small></span></button></sc-for>
+<sc-if value="{{hasPerson}}" hint-placeholder-val="{{false}}"><div class="mc-popf"><button class="link" type="button" onClick="{{clearPerson}}">Xem theo vai trò</button></div></sc-if>
+</div></sc-if>
+</div>
+</div>
+<div class="mc-side">
+<div class="mc-sb"><span class="wordmark">MiraiKobo</span><small>{{pvUnit}}</small></div>
+<sc-for list="{{pvGroups}}" as="g" hint-placeholder-count="8">
+<sc-if value="{{g.hasLabel}}" hint-placeholder-val="{{true}}"><div class="mc-sl">{{g.label}}</div></sc-if>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3"><div class="mc-si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span><sc-if value="{{it.isNew}}" hint-placeholder-val="{{false}}"><span class="mc-nb nw">Mới</span></sc-if><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{false}}"><span class="mc-nb">{{it.badge}}</span></sc-if></div></sc-for>
+</sc-for>
+<div class="mc-sw"><span class="avatar" style="width: 28px; height: 28px; font-size: 10.5px;">{{pvIni}}</span><div><b>{{pvWho}}</b><small>{{pvWhoSub}}</small></div></div>
+</div>
+<sc-if value="{{hasWhy}}" hint-placeholder-val="{{true}}"><div class="mc-why"><b>Không hiện</b><sc-for list="{{why}}" as="w" hint-placeholder-count="2"><span>{{w.t}} · {{w.w}}</span></sc-for></div></sc-if>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isMine}}" hint-placeholder-val="{{false}}">
+<div class="mc-mine">
+<section class="mc-card" aria-label="Mục trên menu của bạn">
+<div class="mc-ch"><div><h3>Mục trên menu của bạn</h3><small>Theo bố cục của Phòng CNTT. Thay đổi chỉ áp dụng cho bạn và hiện ngay ở thanh bên.</small></div><span class="grow"></span>
+<sc-if value="{{restored}}" hint-placeholder-val="{{false}}"><span class="chip chip-ok">Đã khôi phục</span></sc-if>
+<button class="btn sm" type="button" onClick="{{restoreMine}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>Khôi phục mặc định của đơn vị</button>
+</div>
+<div class="mc-mcols" aria-hidden="true"><span></span><span></span><span>Mục</span><span>Ghim</span><span>Thứ tự</span><span>Hiện</span></div>
+<sc-for list="{{mineGroups}}" as="g" hint-placeholder-count="8">
+<div class="mc-mg">
+<div class="mc-mgh"><span>{{g.label}}</span><small>{{g.n}}</small><span class="grow"></span><label class="mc-colt"><span>Thu gọn trên menu</span><input type="checkbox" class="switch" checked="{{g.collapsed}}" onChange="{{g.toggle}}"></label></div>
+<sc-for list="{{g.items}}" as="r" hint-placeholder-count="3">
+<div class="{{r.cls}}">
+<span class="mc-grip" title="Kéo để sắp xếp"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></svg></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg>
+<span class="mc-lb"><span>{{r.text}}</span><sc-if value="{{r.isNew}}" hint-placeholder-val="{{false}}"><span class="mc-nb nw" style="margin-left: 0;">Mới</span></sc-if></span>
+<button type="button" class="{{r.pinCls}}" onClick="{{r.pin}}" title="{{r.pinTip}}" aria-label="{{r.pinTip}}" aria-pressed="{{r.pinned}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M8 3h8l-1.5 6L18 12H6l3.5-3z"></path></svg></button>
+<span class="mc-ud"><button type="button" class="{{r.upCls}}" onClick="{{r.up}}" title="Lên một bậc" aria-label="Lên một bậc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><button type="button" class="{{r.downCls}}" onClick="{{r.down}}" title="Xuống một bậc" aria-label="Xuống một bậc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></span>
+<span class="mc-hs">
+<sc-if value="{{r.free}}" hint-placeholder-val="{{true}}"><input type="checkbox" class="switch" checked="{{r.shown}}" onChange="{{r.toggle}}" aria-label="{{r.aria}}"></sc-if>
+<sc-if value="{{r.locked}}" hint-placeholder-val="{{false}}"><span title="Đơn vị đã khóa mục này nên bạn không ẩn được" style="display: inline-flex; gap: 6px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg><input type="checkbox" class="switch" checked disabled aria-label="Mục bị khóa"></span></sc-if>
+</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</section>
+<div class="mc-sidecol">
+<section class="mc-card mc-box" aria-label="Đã ghim">
+<div class="row-between"><h3>Đã ghim</h3><small>{{pinCount}}</small></div>
+<sc-if value="{{hasPins}}" hint-placeholder-val="{{true}}"><ul class="mc-ul"><sc-for list="{{pins}}" as="p" hint-placeholder-count="1"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d}}"></path></svg><span>{{p.text}}</span><button class="icon-btn" type="button" onClick="{{p.unpin}}" title="Bỏ ghim" aria-label="Bỏ ghim"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></li></sc-for></ul></sc-if>
+<sc-if value="{{noPins}}" hint-placeholder-val="{{false}}"><p class="small muted" style="margin: 8px 0 0;">Chưa ghim mục nào. Bấm biểu tượng ghim ở danh sách để đưa mục lên đầu menu.</p></sc-if>
+</section>
+<section class="mc-card mc-box" aria-label="Gần đây">
+<div class="row-between"><h3>Gần đây</h3></div>
+<ul class="mc-ul"><sc-for list="{{recent}}" as="p" hint-placeholder-count="5"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d}}"></path></svg><span>{{p.text}}</span><small>{{p.at}}</small><button class="link" type="button" onClick="{{p.pin}}">{{p.pinText}}</button></li></sc-for></ul>
+<label class="setting-row"><span><b>Hiện Gần đây trên menu</b><small>3 trang mở gần nhất, ngay dưới mục đã ghim</small></span><input type="checkbox" class="switch" checked="{{recentOn}}" onChange="{{toggleRecent}}"></label>
+</section>
+<p class="small muted" style="margin: 0 4px;">Mục đã ẩn vẫn tìm được bằng Ctrl+K.</p>
+</div>
+</div>
+</sc-if>
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+<sc-if value="{{dlgOpen}}" hint-placeholder-val="{{false}}">
+<div class="dlg-backdrop"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mc-pub-t">
+<h3 id="mc-pub-t">{{dlgTitle}}</h3><p>{{dlgBody}}</p><p class="small muted">{{dlgNote}}</p>
+<div class="dlg-actions"><button class="btn" type="button" onClick="{{closeDlg}}">Hủy</button><button class="btn primary" type="button" onClick="{{publish}}">Xuất bản</button></div>
+</div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1510}}'>
+const I = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  inbox: "M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z",
+  dash: "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z",
+  task: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
+  report: "M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4",
+  folder: "M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  award: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1",
+  medal: "M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8 3h8l-2 6h-4zM12 13v4M10 15h4",
+  chart: "M4 19h16M7 16v-5M12 16V6M17 16v-8",
+  building: "M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2",
+  spark: "M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z",
+  book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7",
+  link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  key: "M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M14.5 9.5 21 16v3h-3v-2h-2v-2h-2l-1.6-1.6",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  page: "M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  store: "M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 13h6",
+  menu: "M4 4h6v16H4zM13 7h7M13 12h7M13 17h5",
+  shield: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z",
+  list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+  trend: "M3 17l6-6 4 4 8-8M15 7h6v6",
+  alert: "M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
+  undo: "M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3",
+  box: "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",
+  users: "M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+  chevD: "M6 9l6 6 6-6",
+  chevR: "M9 6l6 6-6 6"
+};
+const ACTIVE = 'menucfg';
+const NOW = '09:50';
+const TODAY = '04/12/2026';
+const ALL = ['ld', 'cv', 'gd', 'qt'];
+const RN = { ld: 'Lãnh đạo', cv: 'Chuyên viên', gd: 'Giám đốc', qt: 'Quản trị' };
+const RN2 = { ld: ['Lãnh', 'đạo'], cv: ['Chuyên', 'viên'], gd: ['Giám', 'đốc'], qt: ['Quản', 'trị'] };
+const BADGES = [['', 'Không hiện', 'Mục không có số đếm'], ['appr', 'Hồ sơ chờ tôi duyệt', 'Dịch vụ của hệ thống'], ['due', 'Việc cần nhắc', 'Dịch vụ của gói Nhắc hạn']];
+const ORDERS = [['def', 'Theo nhóm'], ['gtop', 'Đầu nhóm'], ['top', 'Đầu menu']];
+const ICONS = ['dash', 'task', 'report', 'folder', 'chart', 'book', 'cal', 'room', 'page', 'link', 'inbox', 'award'];
+const X = (label, ic, src, pack, roles, more) => ({ label, ic, src, pack: pack || '', roles, locked: false, hidden: false, badge: '', order: {}, target: '', href: '', sg: '', ...(more || {}) });
+const ITEMS = {
+  home: X('Trang của tôi', 'home', 'core', '', ALL, { locked: true, target: '/trang-cua-toi', href: 'Workspace.dc.html' }),
+  myreq: X('Hồ sơ của tôi', 'file', 'core', '', ALL, { target: '/ho-so-cua-toi' }),
+  inbox: X('Hồ sơ chờ duyệt', 'inbox', 'core', '', ['ld', 'gd'], { locked: true, badge: 'appr', order: { ld: 'top' }, target: '/ho-so/cho-duyet', href: 'GvApprovals.dc.html' }),
+  gvdash: X('Tổng quan', 'dash', 'pack', 'Giao việc', ['ld', 'cv', 'gd'], { target: '/giao-viec/tong-quan', href: 'GvInterface.dc.html' }),
+  tasks: X('Công việc', 'task', 'pack', 'Giao việc', ['ld', 'cv'], { locked: true, badge: 'due', target: '/giao-viec/cong-viec', href: 'GvData.dc.html' }),
+  weekly: X('Báo cáo tuần', 'report', 'pack', 'Báo cáo tuần', ['ld', 'cv'], { target: '/bao-cao-tuan', href: 'GvReportK.dc.html' }),
+  projects: X('Dự án', 'folder', 'pack', 'Dự án', ['ld', 'cv', 'gd'], { target: '/du-an', href: 'GvProjects.dc.html' }),
+  projReq: X('Đề nghị dự án', 'form', 'pack', 'Dự án', ['ld', 'cv'], { target: '/du-an/de-nghi', href: 'GvProjectFlow.dc.html' }),
+  k: X('Điểm K tháng', 'award', 'pack', 'Điểm K tháng', ['ld', 'cv'], { target: '/diem-k', href: 'GvReportK.dc.html' }),
+  knl: X('Đánh giá KNL', 'medal', 'pack', 'Khung năng lực', ['ld', 'cv'], { target: '/knl/phieu-danh-gia', href: 'GvEvaluation.dc.html' }),
+  reports: X('Báo cáo', 'chart', 'pack', 'Báo cáo tổng hợp', ['ld', 'gd'], { target: '/bao-cao', href: 'GvReports.dc.html' }),
+  unitSum: X('Tổng hợp đơn vị', 'building', 'pack', 'Báo cáo tổng hợp', ['gd'], { order: { gd: 'top' }, target: '/bao-cao/tong-hop-don-vi', href: 'GvReports.dc.html' }),
+  ai: X('Mức độ dùng AI', 'spark', 'pack', 'Mức độ dùng AI', ['ld', 'gd'], { target: '/muc-do-dung-ai', href: 'GvAI.dc.html' }),
+  docs: X('Kho tài liệu', 'book', 'pack', 'Kho tài liệu', ['ld', 'cv', 'gd'], { target: '/tai-lieu', href: 'GvDocuments.dc.html' }),
+  eoffice: X('Văn bản eOffice', 'link', 'link', '', ALL, { target: 'https://eoffice.congtydemo.vn', host: 'eoffice.congtydemo.vn' }),
+  leave: X('Nghỉ phép', 'cal', 'pack', 'Nghỉ phép', ALL, { target: '/nghi-phep' }),
+  access: X('Quyền truy cập', 'key', 'pack', 'Quyền truy cập', ALL, { target: '/quyen-truy-cap' }),
+  roomBook: X('Đặt phòng họp', 'room', 'pack', 'Đặt phòng họp', ALL, { target: '/dat-phong-hop' }),
+  tables: X('Bảng dữ liệu', 'table', 'core', '', ['ld', 'qt'], { target: '/don-vi/bang-du-lieu', href: 'Tables.dc.html' }),
+  forms: X('Biểu mẫu', 'form', 'core', '', ['ld', 'qt'], { target: '/don-vi/bieu-mau', href: 'FormBuilder.dc.html' }),
+  procs: X('Quy trình', 'trend', 'core', '', ['ld', 'qt'], { target: '/don-vi/quy-trinh', href: 'GvProcesses.dc.html' }),
+  auto: X('Tự động hóa', 'bolt', 'core', '', ['ld', 'qt'], { target: '/don-vi/tu-dong-hoa', href: 'GvAutomation.dc.html' }),
+  unitPages: X('Trang của đơn vị', 'grid', 'core', '', ['ld', 'qt'], { target: '/don-vi/trang', href: 'PageBuilder.dc.html' }),
+  roomDetail: X('Chi tiết phòng họp', 'page', 'page', '', ALL, { target: '/p/phong-tong-hop/chi-tiet-phong-hop' }),
+  store: X('Kho tính năng', 'store', 'core', '', ['qt'], { target: '/quan-tri/kho-tinh-nang', href: 'FeatureStore.dc.html' }),
+  menucfg: X('Cấu hình menu', 'menu', 'core', '', ['qt'], { target: '/quan-tri/menu', href: 'MenuConfig.dc.html' }),
+  acl: X('Phân quyền', 'shield', 'core', '', ['qt'], { target: '/quan-tri/phan-quyen' }),
+  pendTasks: X('Việc chi tiết của tôi', 'list', 'pack', 'Dự án', ['ld', 'cv'], { target: '/du-an/viec-chi-tiet', sg: 'da' }),
+  pendProg: X('Tiến độ dự án', 'trend', 'pack', 'Dự án', ['ld', 'gd'], { target: '/du-an/tien-do', sg: 'da' }),
+  pgRooms: X('Danh mục phòng họp', 'room', 'page', '', ALL, { target: '/p/phong-tong-hop/danh-muc-phong-hop' }),
+  pgDuty: X('Lịch trực lễ tân', 'cal', 'page', '', ALL, { target: '/p/phong-tong-hop/lich-truc-le-tan' }),
+  missing: X('Chưa báo cáo tuần', 'alert', 'pack', 'Báo cáo tuần', ['ld'], { target: '/bao-cao-tuan/chua-bao-cao' }),
+  retro: X('Hồi tố', 'undo', 'pack', 'Hồi tố', ['ld', 'cv'], { target: '/hoi-to' }),
+  hrm: X('HRM', 'link', 'link', '', ALL, { target: 'https://hrm.congtydemo.vn', host: 'hrm.congtydemo.vn' }),
+  calw: X('Lịch công tác', 'link', 'link', '', ALL, { target: 'https://lich.congtydemo.vn', host: 'lich.congtydemo.vn' })
+};
+const TRAY = ['pendTasks', 'pendProg'];
+const ADD = { page: ['pgRooms', 'pgDuty'], pack: ['missing', 'retro'], link: ['hrm', 'calw'] };
+const ADD_NAME = { page: 'Trang của đơn vị', pack: 'Mục từ gói đã cài', link: 'Liên kết' };
+const PACK_HIDE = { th: [], org: [] };
+const UNIT = { th: 'Phòng Tổng hợp', org: 'Đơn vị của tôi' };
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const G = (id, label, items) => ({ id, label, items });
+const byId = (gs, id) => gs.find((g) => g.id === id);
+const withG = (gs, fn) => { const c = clone(gs); fn(c); return c; };
+const SNAP = (groups, props, own) => ({ groups: clone(groups), props: clone(props || {}), own: (own || []).slice() });
+const ORG_GROUPS = [
+  G('ws', 'Không gian', ['home', 'myreq', 'inbox']),
+  G('gv', 'Giao việc', ['gvdash', 'tasks', 'weekly']),
+  G('da', 'Dự án', ['projects', 'projReq']),
+  G('dg', 'Đánh giá', ['k', 'knl']),
+  G('bc', 'Báo cáo', ['reports', 'unitSum', 'ai']),
+  G('tl', 'Tài liệu', ['docs', 'eoffice']),
+  G('tt', 'Thủ tục', ['leave', 'access', 'roomBook']),
+  G('unit', '', ['tables', 'forms', 'procs', 'auto', 'unitPages']),
+  G('qt', 'Quản trị', ['store', 'menucfg', 'acl'])
+];
+const TH_GROUPS = withG(ORG_GROUPS, (g) => { byId(g, 'unit').items.push('roomDetail'); });
+const ORG_V7 = withG(ORG_GROUPS, (g) => { byId(g, 'ws').items.push('docs', 'eoffice'); byId(g, 'gv').items.push('k', 'knl'); g.splice(g.findIndex((x) => x.id === 'tl'), 1); g.splice(g.findIndex((x) => x.id === 'dg'), 1); });
+const ORG_V6 = withG(ORG_V7, (g) => { byId(g, 'tt').label = 'Ứng dụng'; });
+const RENAME = { weekly: { label: 'Báo cáo tuần của phòng' } };
+const V = (v, at, by, note, snap, cur) => ({ v, at, by, note, snap, cur: !!cur });
+const INIT_L = {
+  org: { groups: clone(ORG_GROUPS), props: {}, own: [], tray: TRAY.slice(), log: [], status: 'pub', saved: false, savedAt: '', ver: [
+    V(8, '20/11/2026 15:10', 'Trần Minh Quân', 'Thêm nhóm Đánh giá và Tài liệu', SNAP(ORG_GROUPS), true),
+    V(7, '06/11/2026 08:45', 'Trần Minh Quân', 'Cài Bộ Giao việc: thêm nhóm Giao việc, Dự án, Báo cáo', SNAP(ORG_V7)),
+    V(6, '21/10/2026 14:00', 'Trần Minh Quân', 'Khóa Trang của tôi và Hồ sơ chờ duyệt', SNAP(ORG_V6))
+  ] },
+  th: { groups: clone(TH_GROUPS), props: { ...clone(RENAME), roomBook: { hidden: true } }, own: ['roomDetail', 'weekly', 'roomBook'], tray: TRAY.slice(), log: [{ k: 'roomBook:hidden', m: 'Ẩn Đặt phòng họp' }], status: 'draft', saved: true, savedAt: '09:40', ver: [
+    V(12, '28/11/2026 16:20', 'Nguyễn Văn An', 'Thêm trang Chi tiết phòng họp', SNAP(TH_GROUPS, RENAME, ['roomDetail', 'weekly']), true),
+    V(11, '14/11/2026 09:05', 'Nguyễn Văn An', 'Đổi nhãn Báo cáo tuần thành Báo cáo tuần của phòng', SNAP(ORG_GROUPS, RENAME, ['weekly'])),
+    V(10, '02/11/2026 10:30', 'Trần Minh Quân', 'Tạo bố cục riêng cho Phòng Tổng hợp', SNAP(ORG_GROUPS))
+  ] }
+};
+const NOPREF = { pinned: [], hidden: [], collapsed: [], order: {}, recentOn: false };
+const ME0 = { pinned: ['store'], hidden: ['eoffice'], collapsed: ['dg', 'tl', 'tt', 'unit'], order: {}, recentOn: false };
+const PV = {
+  ld: { roles: ['ld'], r: 'ld', badges: { appr: 9, due: 6 }, deny: [], prefs: NOPREF, ini: 'LĐ' },
+  cv: { roles: ['cv'], r: 'cv', badges: { due: 4 }, deny: [], prefs: NOPREF, ini: 'CV' },
+  gd: { roles: ['gd'], r: 'gd', badges: { appr: 2 }, deny: [], prefs: NOPREF, ini: 'GĐ' }
+};
+const PEOPLE = [
+  { id: 'an', name: 'Nguyễn Văn An', sub: 'Lãnh đạo · Trưởng phòng', ini: 'NA', roles: ['ld'], r: 'ld', badges: { appr: 9, due: 6 }, deny: [], prefs: NOPREF },
+  { id: 'ha', name: 'Phạm Thu Hà', sub: 'Chuyên viên', ini: 'PH', roles: ['cv'], r: 'cv', badges: { due: 4 }, deny: [], prefs: { ...NOPREF, pinned: ['weekly'], hidden: ['eoffice'] } },
+  { id: 'tam', name: 'Lê Minh Tâm', sub: 'Chuyên viên', ini: 'LT', roles: ['cv'], r: 'cv', badges: { due: 2 }, deny: ['docs'], prefs: NOPREF }
+];
+const ADMIN = { roles: ['cv', 'qt'], r: 'cv', badges: { due: 2 }, deny: [] };
+const RECENT = [['menucfg', 'Đang mở'], ['store', '10:15'], ['tasks', '09:52'], ['leave', 'Hôm qua'], ['acl', 'Hôm qua']];
+const noop = () => {};
+const val = (e) => (e && e.target && typeof e.target.value === 'string') ? e.target.value : '';
+const effOf = (Lx, sc, id) => {
+  const b = { ...ITEMS[id], ...((Lx.org.props || {})[id] || {}) };
+  const r = sc === 'th' && Lx.th.own.includes(id) ? { ...b, ...(Lx.th.props[id] || {}) } : b;
+  if (!r.label) return { ...r, label: ITEMS[id].label, emptyLabel: true };
+  return r;
+};
+const rankBy = (ord, ids) => ids.map((id, i) => [id, ord.indexOf(id) >= 0 ? ord.indexOf(id) : 1000 + i]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+const buildMenu = (Lx, sc, lay, vw, o) => {
+  const pf = vw.prefs || NOPREF;
+  const ph = PACK_HIDE[sc] || [];
+  const why = [], tops = [], pins = [], groups = [];
+  lay.groups.forEach((g) => {
+    let ids = g.items.concat(lay.tray.filter((id) => ITEMS[id].sg === g.id));
+    if (pf.order[g.id]) ids = rankBy(pf.order[g.id], ids);
+    const head = [], rest = [];
+    ids.forEach((id) => {
+      const p = effOf(Lx, sc, id);
+      if (!p.roles.some((r) => vw.roles.includes(r))) return;
+      if (p.pack && ph.includes(p.pack)) { why.push({ t: p.label, w: 'gói đang Ẩn với đơn vị' }); return; }
+      if (vw.deny.includes(id)) { why.push({ t: p.label, w: 'không có quyền mở trang' }); return; }
+      if (p.hidden) { why.push({ t: p.label, w: 'đã ẩn trong bố cục' }); return; }
+      const uh = pf.hidden.includes(id) && !p.locked;
+      if (uh && !o.keepHidden) { why.push({ t: p.label, w: 'người dùng tự ẩn' }); return; }
+      const n = p.badge ? (vw.badges[p.badge] || 0) : 0;
+      const it = { id, p, text: p.label, d: I[p.ic], badge: String(n), hasBadge: n > 0, isNew: lay.tray.includes(id), uh };
+      const ro = (p.order || {})[vw.r] || 'def';
+      if (!o.noPin && pf.pinned.includes(id)) pins.push(it);
+      else if (!o.flat && ro === 'top') tops.push(it);
+      else if (!o.flat && ro === 'gtop') head.push(it);
+      else rest.push(it);
+    });
+    const items = head.concat(rest);
+    if (items.length) groups.push({ gid: g.id, label: g.id === 'unit' ? o.unit : g.label, items, collapsed: pf.collapsed.includes(g.id) });
+  });
+  pins.sort((a, b) => pf.pinned.indexOf(a.id) - pf.pinned.indexOf(b.id));
+  return { tops, pins, groups, why };
+};
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const tab = s.tab || 'layout';
+    const scope = s.scope || 'th';
+    const L = s.L || INIT_L;
+    const lay = L[scope];
+    const pop = s.pop || null;
+    const tcol = s.tcol || { th: ['da', 'dg', 'qt'], org: ['da', 'dg', 'qt'] };
+    const pubOrg = s.pubOrg || INIT_L.org;
+    const me = s.me || ME0;
+    const set = (p) => this.setState(p);
+    const togglePop = (k) => () => set({ pop: pop === k ? null : k });
+    const findG = (t, id) => t.groups.find((g) => g.items.includes(id));
+    const glabel = (g) => g.id === 'unit' ? UNIT[scope] : g.label;
+    const eff = (id) => effOf(L, scope, id);
+    let selId = (s.sel || {})[scope] || 'inbox';
+    if (!findG(lay, selId)) { const fg = lay.groups.find((g) => g.items.length); selId = fg ? fg.items[0] : 'home'; }
+    const selPatch = (id) => ({ sel: { ...(s.sel || {}), [scope]: id } });
+    const select = (id) => set({ ...selPatch(id), pop: null });
+    const commit = (fn, key, msg, id, extra) => {
+      const L2 = clone(L); const t = L2[scope];
+      if (fn(t, L2) === false) return;
+      if (scope === 'th' && id && !t.own.includes(id)) t.own.push(id);
+      if (key) { const i = t.log.findIndex((x) => x.k === key); if (i >= 0) t.log[i].m = msg; else t.log.push({ k: key, m: msg }); }
+      t.status = 'draft'; t.saved = false;
+      set({ L: L2, pop: null, ...(extra || {}) });
+    };
+    const setProp = (id, patch, key, msg) => commit((t) => { t.props[id] = { ...(t.props[id] || {}), ...patch }; }, id + ':' + key, msg, id);
+    const moveBy = (id, dir) => {
+      const g = findG(lay, id); const i = g.items.indexOf(id); const j = i + dir;
+      if (j < 0 || j >= g.items.length) return;
+      commit((t) => { const a = findG(t, id).items; const x = a[i]; a[i] = a[j]; a[j] = x; }, id + ':pos', 'Đổi vị trí ' + eff(id).label, id);
+    };
+    const moveTo = (id, gid) => {
+      const g = findG(lay, id); const to = lay.groups.find((x) => x.id === gid);
+      if (g.id === gid) { set({ pop: null }); return; }
+      commit((t) => { const a = findG(t, id); a.items = a.items.filter((x) => x !== id); byId(t.groups, gid).items.push(id); }, id + ':pos', 'Chuyển ' + eff(id).label + ' sang nhóm ' + glabel(to), id, { tcol: { ...tcol, [scope]: (tcol[scope] || []).filter((x) => x !== gid) } });
+    };
+    const place = (id, gid) => {
+      const to = lay.groups.find((x) => x.id === gid);
+      commit((t) => { t.tray = t.tray.filter((x) => x !== id); byId(t.groups, gid).items.push(id); }, id + ':pos', 'Đặt ' + ITEMS[id].label + ' vào nhóm ' + glabel(to), id, { ...selPatch(id), tcol: { ...tcol, [scope]: (tcol[scope] || []).filter((x) => x !== gid) } });
+    };
+    const addItem = (id) => {
+      const g = findG(lay, selId) || lay.groups[0]; const i = g.items.indexOf(selId);
+      commit((t) => { const tg = byId(t.groups, g.id); tg.items.splice(i >= 0 ? i + 1 : tg.items.length, 0, id); }, id + ':add', 'Thêm ' + ITEMS[id].label + ' vào nhóm ' + glabel(g), id, selPatch(id));
+    };
+    const addGroup = () => {
+      const n = lay.groups.filter((g) => g.id.indexOf('new') === 0).length + 1;
+      const id = 'new' + n; const label = n > 1 ? 'Nhóm mới ' + n : 'Nhóm mới';
+      commit((t) => { t.groups.splice(t.groups.length - 1, 0, { id, label, items: [] }); }, 'grp:' + id, 'Thêm nhóm ' + label, null);
+    };
+    const removeItem = (id) => commit((t) => { const a = findG(t, id); a.items = a.items.filter((x) => x !== id); t.own = t.own.filter((x) => x !== id); delete t.props[id]; }, id + ':add', 'Gỡ ' + eff(id).label + ' khỏi menu', null);
+    const revert = (id) => commit((t, L2) => {
+      delete t.props[id]; t.own = t.own.filter((x) => x !== id);
+      const og = L2.org.groups.find((g) => g.items.includes(id)); const cur = findG(t, id);
+      if (og && cur) { const idx = og.items.indexOf(id); const tg = byId(t.groups, og.id); if (tg && (cur.id !== og.id || cur.items.indexOf(id) !== idx)) { cur.items = cur.items.filter((x) => x !== id); tg.items.splice(Math.min(idx, tg.items.length), 0, id); } }
+    }, id + ':revert', 'Dùng lại cấu hình Toàn tổ chức cho ' + ITEMS[id].label, null);
+    const saveDraft = () => { const L2 = clone(L); L2[scope].saved = true; L2[scope].savedAt = NOW; set({ L: L2, pop: null }); };
+    const publish = () => {
+      const L2 = clone(L); const t = L2[scope];
+      const msgs = t.log.map((x) => x.m);
+      const note = !msgs.length ? 'Xuất bản lại bố cục' : msgs.length <= 2 ? msgs.join('; ') : msgs.slice(0, 2).join('; ') + ' và ' + (msgs.length - 2) + ' thay đổi khác';
+      const v = Math.max(...t.ver.map((x) => x.v)) + 1;
+      t.ver.forEach((x) => { x.cur = false; });
+      t.ver.unshift(V(v, TODAY + ' ' + NOW, 'Trần Minh Quân', note, SNAP(t.groups, t.props, t.own), true));
+      t.log = []; t.status = 'pub'; t.saved = false;
+      const extra = scope === 'org' ? { pubOrg: { groups: clone(t.groups), props: clone(t.props), own: [], tray: t.tray.slice() } } : {};
+      set({ L: L2, dlg: null, pop: null, ...extra });
+    };
+    const restoreV = (ver) => commit((t) => {
+      t.groups = clone(ver.snap.groups); t.props = clone(ver.snap.props); t.own = ver.snap.own.slice();
+      t.tray = TRAY.filter((id) => !t.groups.some((g) => g.items.includes(id)));
+    }, 'restore', 'Khôi phục bản v' + ver.v, null);
+
+    const packOff = (p) => !!p.pack && (PACK_HIDE[scope] || []).includes(p.pack);
+    const srcText = (p) => p.src === 'core' ? 'Lõi' : p.src === 'pack' ? 'Gói ' + p.pack : p.src === 'page' ? 'Trang đơn vị' : 'Liên kết';
+    const nItems = lay.groups.reduce((a, g) => a + g.items.length, 0);
+    const curV = lay.ver.find((x) => x.cur) || lay.ver[0];
+    const ownN = L.th.own.length;
+
+    const treeGroups = lay.groups.map((g) => {
+      const col = (tcol[scope] || []).includes(g.id);
+      return {
+        label: glabel(g), n: g.items.length + ' mục', open: !col, chev: col ? I.chevR : I.chevD, aria: (col ? 'Mở nhóm ' : 'Thu gọn nhóm ') + glabel(g),
+        hasHint: scope === 'org' && g.id === 'unit', hint: 'hiện bằng tên đơn vị',
+        toggle: () => set({ tcol: { ...tcol, [scope]: col ? tcol[scope].filter((x) => x !== g.id) : (tcol[scope] || []).concat([g.id]) } }),
+        empty: !col && !g.items.length,
+        rows: col ? [] : g.items.map((id, i) => {
+          const p = eff(id); const on = id === selId; const own = scope === 'th' && L.th.own.includes(id); const po = packOff(p);
+          return {
+            text: p.label, d: I[p.ic], pick: () => select(id),
+            cls: 'mc-row' + (on ? ' on' : '') + (own ? ' own' : '') + (p.hidden ? ' hid' : '') + (po ? ' dim' : ''),
+            tip: own ? 'Đặt riêng cho Phòng Tổng hợp' : '',
+            renamed: p.label !== ITEMS[id].label, renTip: 'Đã đổi tên · tên gốc: ' + ITEMS[id].label,
+            packOff: po, packTip: 'Gói ' + p.pack + ' đang Ẩn với Phòng Tổng hợp',
+            srcText: srcText(p), srcCls: 'mc-s k-' + p.src,
+            roles: ALL.map((r) => {
+              const has = p.roles.includes(r);
+              return { on: has, cls: 'mc-rb' + (has ? ' on' : ''), tip: RN[r] + (has ? ' thấy mục này' : ' không thấy mục này'),
+                toggle: () => setProp(id, { roles: has ? p.roles.filter((x) => x !== r) : ALL.filter((x) => x === r || p.roles.includes(x)) }, 'roles', 'Đổi vai trò thấy ' + p.label) };
+            }),
+            showSt: !on, hidden: !!p.hidden, locked: !!p.locked, isSel: on,
+            up: () => moveBy(id, -1), down: () => moveBy(id, 1),
+            upCls: 'mc-mv' + (i === 0 ? ' dim' : ''), downCls: 'mc-mv' + (i === g.items.length - 1 ? ' dim' : '')
+          };
+        })
+      };
+    });
+
+    const sp = eff(selId); const sg = findG(lay, selId) || lay.groups[0]; const si = sg.items.indexOf(selId);
+    const spOwn = scope === 'th' && L.th.own.includes(selId);
+    const inOrg = L.org.groups.some((g) => g.items.includes(selId));
+    const canRevert = spOwn && inOrg;
+    const canRemove = (sp.src === 'page' || sp.src === 'link') && (scope === 'org' || spOwn);
+    const targetSub = sp.src === 'link' ? 'Máy chủ đã khai · mở ở thẻ mới' : sp.src === 'page' ? 'Trang của Phòng Tổng hợp, đã bật Hiện trong menu' : sp.src === 'pack' ? 'Trang của gói ' + sp.pack : 'Trang hệ thống';
+    const curBadge = BADGES.find((b) => b[0] === (sp.badge || '')) || BADGES[0];
+    const pp = {
+      text: sp.label, d: I[sp.ic], srcText: srcText(sp), srcCls: 'mc-s k-' + sp.src,
+      inh: scope === 'org' ? 'Bố cục gốc · đơn vị con kế thừa' : spOwn ? 'Đặt riêng cho Phòng Tổng hợp' : 'Kế thừa từ Toàn tổ chức',
+      inhCls: spOwn ? 'chip chip-info' : 'chip chip-plain',
+      packOff: packOff(sp), packMsg: 'Gói ' + sp.pack + ' đang Ẩn với Phòng Tổng hợp nên mục này không hiện với ai trong đơn vị.',
+      label: sp.emptyLabel ? '' : sp.label, inCls: 'input' + (sp.emptyLabel ? ' invalid' : ''), emptyLabel: !!sp.emptyLabel,
+      setLabel: (e) => { const v = val(e); setProp(selId, { label: v }, 'label', v && v !== ITEMS[selId].label ? 'Đổi nhãn ' + ITEMS[selId].label + ' thành ' + v : 'Dùng nhãn gốc ' + ITEMS[selId].label); },
+      renamed: !sp.emptyLabel && sp.label !== ITEMS[selId].label, orig: ITEMS[selId].label,
+      resetLabel: () => setProp(selId, { label: ITEMS[selId].label }, 'label', 'Dùng nhãn gốc ' + ITEMS[selId].label),
+      icons: ICONS.map((k) => ({ d: I[k], on: sp.ic === k, cls: 'mc-ib' + (sp.ic === k ? ' on' : ''), pick: () => setProp(selId, { ic: k }, 'ic', 'Đổi biểu tượng ' + sp.label) })),
+      target: sp.target, targetSub,
+      group: glabel(sg), grpOpen: pop === 'grp', toggleGrp: togglePop('grp'),
+      groups: lay.groups.map((g) => ({ label: glabel(g), cls: 'mc-opt' + (g.id === sg.id ? ' on' : ''), pick: () => moveTo(selId, g.id) })),
+      up: () => moveBy(selId, -1), down: () => moveBy(selId, 1),
+      upCls: 'mc-pmv' + (si <= 0 ? ' dim' : ''), downCls: 'mc-pmv' + (si === sg.items.length - 1 ? ' dim' : ''),
+      posText: 'Vị trí ' + (si + 1) + ' trên ' + sg.items.length + ' trong nhóm',
+      roles: ALL.map((r) => { const has = sp.roles.includes(r); return { label: RN[r], on: has, toggle: () => setProp(selId, { roles: has ? sp.roles.filter((x) => x !== r) : ALL.filter((x) => x === r || sp.roles.includes(x)) }, 'roles', 'Đổi vai trò thấy ' + sp.label) }; }),
+      noRole: !sp.roles.length,
+      orders: ['ld', 'cv', 'gd'].filter((r) => sp.roles.includes(r)).map((r) => {
+        const cur = (sp.order || {})[r] || 'def';
+        return { label: RN[r], opts: ORDERS.map(([k, t]) => ({ label: t, on: k === cur, cls: k === cur ? 'on' : '', pick: () => setProp(selId, { order: { ...(sp.order || {}), [r]: k } }, 'order', 'Đổi thứ tự riêng của ' + sp.label) })) };
+      }),
+      noOrder: !['ld', 'cv', 'gd'].some((r) => sp.roles.includes(r)),
+      badge: curBadge[1], badgeCls: curBadge[0] ? 'sel-val' : 'sel-ph', badgeOpen: pop === 'badge', toggleBadge: togglePop('badge'),
+      badges: BADGES.map(([k, t, sub]) => ({ label: t, sub, cls: 'mc-opt' + (k === (sp.badge || '') ? ' on' : ''), pick: () => setProp(selId, { badge: k }, 'badge', 'Đổi huy hiệu của ' + sp.label) })),
+      hidden: !!sp.hidden, toggleHidden: () => setProp(selId, { hidden: !sp.hidden }, 'hidden', (sp.hidden ? 'Hiện lại ' : 'Ẩn ') + sp.label),
+      hideSub: scope === 'th' ? 'Không ai trong Phòng Tổng hợp thấy mục này' : 'Ẩn ở mọi đơn vị, trừ đơn vị đặt riêng',
+      locked: !!sp.locked, toggleLocked: () => setProp(selId, { locked: !sp.locked }, 'locked', (sp.locked ? 'Bỏ khóa ' : 'Khóa ') + sp.label),
+      hasActions: canRevert || canRemove, canRevert, revert: () => revert(selId), canRemove, remove: () => removeItem(selId)
+    };
+
+    const addKind = pop && pop.indexOf('add-') === 0 ? pop.slice(4) : '';
+    const inLayout = (id) => lay.groups.some((g) => g.items.includes(id)) || lay.tray.includes(id);
+    const addSub = (id) => { const p = ITEMS[id]; return p.src === 'page' ? 'Phòng Tổng hợp · ' + p.target : p.src === 'link' ? p.host : 'Gói ' + p.pack; };
+    const addItems = addKind ? ADD[addKind].filter((id) => !inLayout(id)).map((id) => ({ text: ITEMS[id].label, sub: addSub(id), d: I[ITEMS[id].ic], pick: () => addItem(id) })) : [];
+    const addKinds = [
+      { k: 'page', name: ADD_NAME.page, sub: scope === 'th' ? 'Trang của Phòng Tổng hợp đã bật Hiện trong menu' : 'Chỉ thêm khi sửa bố cục của một đơn vị', d: I.page, dim: scope !== 'th' },
+      { k: 'pack', name: ADD_NAME.pack, sub: 'Trang của gói chưa có trên menu', d: I.box, dim: false },
+      { k: 'link', name: ADD_NAME.link, sub: 'Chỉ tới máy chủ đã khai trong Kết nối', d: I.link, dim: false }
+    ].map((o) => ({ ...o, cls: 'mc-opt' + (o.dim ? ' dim' : ''), pick: o.dim ? noop : () => set({ pop: 'add-' + o.k }) }));
+
+    const tray = lay.tray.map((id) => {
+      const p = eff(id); const k = 'tray:' + id;
+      return {
+        text: p.label, d: I[p.ic], meta: 'Gói ' + p.pack + ' · ' + p.roles.map((r) => RN[r]).join(', '),
+        open: pop === k, toggle: togglePop(k),
+        groups: lay.groups.map((g) => ({ label: glabel(g), sugg: g.id === p.sg, cls: 'mc-opt' + (g.id === p.sg ? ' on' : ''), pick: () => place(id, g.id) }))
+      };
+    });
+
+    const person = PEOPLE.find((p) => p.id === s.person) || null;
+    const pvRole = s.pv || 'ld';
+    const vw = person || PV[pvRole];
+    const pm = buildMenu(L, scope, lay, vw, { unit: scope === 'th' ? 'Phòng Tổng hợp' : 'Đơn vị của tôi' });
+    const pvItem = (it) => ({ text: it.text, d: it.d, badge: it.badge, hasBadge: it.hasBadge, isNew: it.isNew });
+    const pvGroups = [];
+    if (pm.tops.length) pvGroups.push({ hasLabel: false, label: '', items: pm.tops.map(pvItem) });
+    if (pm.pins.length) pvGroups.push({ hasLabel: true, label: 'Đã ghim', items: pm.pins.map(pvItem) });
+    pm.groups.forEach((g) => pvGroups.push({ hasLabel: true, label: g.label, items: g.items.map(pvItem) }));
+    const why = pm.why.filter((w, i, a) => a.findIndex((x) => x.t === w.t) === i);
+
+    const LR = { org: pubOrg, th: L.th };
+    const setMe = (p) => set({ me: { ...me, ...p }, restored: false });
+    const togCol = (gid) => setMe({ collapsed: me.collapsed.includes(gid) ? me.collapsed.filter((x) => x !== gid) : me.collapsed.concat([gid]) });
+    const togPin = (id) => setMe({ pinned: me.pinned.includes(id) ? me.pinned.filter((x) => x !== id) : me.pinned.concat([id]) });
+    const adminVw = { ...ADMIN, prefs: me };
+    const mineMenu = buildMenu(LR, 'org', pubOrg, adminVw, { unit: 'Phòng CNTT' });
+    const mineList = buildMenu(LR, 'org', pubOrg, adminVw, { unit: 'Phòng CNTT', keepHidden: true, noPin: true, flat: true });
+    const toNav = (it) => ({ text: it.text, d: it.d, href: ITEMS[it.id].href || '#', cls: 'nav-item' + (it.id === ACTIVE ? ' active' : ''), badge: it.badge, hasBadge: it.hasBadge, isNew: it.isNew });
+    const nav = [];
+    if (mineMenu.pins.length) nav.push({ label: 'Đã ghim', items: mineMenu.pins.map(toNav), collapsed: false, toggle: noop, tip: '' });
+    if (me.recentOn) nav.push({ label: 'Gần đây', collapsed: false, toggle: noop, tip: '', items: RECENT.filter(([id]) => id !== ACTIVE).slice(0, 3).map(([id]) => { const p = effOf(LR, 'org', id); return toNav({ id, text: p.label, d: I[p.ic], badge: '', hasBadge: false, isNew: false }); }) });
+    mineMenu.groups.forEach((g) => nav.push({ label: g.label, items: g.collapsed ? [] : g.items.map(toNav), collapsed: g.collapsed, toggle: () => togCol(g.gid), tip: g.collapsed ? 'Mở nhóm' : 'Thu gọn nhóm' }));
+    const mineGroups = mineList.groups.map((g) => ({
+      label: g.label, n: g.items.length + ' mục', collapsed: g.collapsed, toggle: () => togCol(g.gid),
+      items: g.items.map((it, i, arr) => {
+        const pinned = me.pinned.includes(it.id); const lk = !!it.p.locked;
+        const swap = (dir) => { const j = i + dir; if (j < 0 || j >= arr.length) return; const ids = arr.map((x) => x.id); const x = ids[i]; ids[i] = ids[j]; ids[j] = x; setMe({ order: { ...me.order, [g.gid]: ids } }); };
+        return {
+          text: it.text, d: it.d, isNew: it.isNew, cls: 'mc-mr' + (it.uh ? ' hid' : ''),
+          pinned, pinCls: 'mc-pin' + (pinned ? ' on' : ''), pinTip: pinned ? 'Bỏ ghim' : 'Ghim lên đầu menu', pin: () => togPin(it.id),
+          up: () => swap(-1), down: () => swap(1), upCls: 'mc-mv' + (i === 0 ? ' dim' : ''), downCls: 'mc-mv' + (i === arr.length - 1 ? ' dim' : ''),
+          free: !lk, locked: lk, shown: !it.uh, aria: 'Hiện ' + it.text + ' trên menu',
+          toggle: () => setMe({ hidden: it.uh ? me.hidden.filter((x) => x !== it.id) : me.hidden.concat([it.id]) })
+        };
+      })
+    }));
+    const visible = (id) => mineList.groups.some((g) => g.items.some((x) => x.id === id && !x.uh));
+    const pins = me.pinned.filter(visible).map((id) => { const p = effOf(LR, 'org', id); return { text: p.label, d: I[p.ic], unpin: () => togPin(id) }; });
+
+    return {
+      nav,
+      tabs: [['layout', 'Bố cục menu'], ['mine', 'Menu của tôi']].map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => set({ tab: id, pop: null }) })),
+      isLayout: tab === 'layout', isMine: tab === 'mine',
+      scopeOpen: pop === 'scope', toggleScope: togglePop('scope'),
+      scopeName: scope === 'th' ? 'Phòng Tổng hợp' : 'Toàn tổ chức',
+      scopeSub: scope === 'th' ? 'Kế thừa từ Toàn tổ chức · đặt riêng ' + ownN + ' mục' : 'Bố cục gốc · Công ty Demo, 1.240 người',
+      scopeIcon: scope === 'th' ? I.users : I.building,
+      scopes: [
+        { id: 'org', name: 'Toàn tổ chức', sub: 'Bố cục gốc · các đơn vị kế thừa', d: I.building, pad: 10 },
+        { id: 'th', name: 'Phòng Tổng hợp', sub: 'Kế thừa từ Toàn tổ chức · đặt riêng ' + ownN + ' mục', d: I.users, pad: 26 }
+      ].map((o) => ({ ...o, on: o.id === scope, cls: 'mc-opt' + (o.id === scope ? ' on' : ''), pick: () => set({ scope: o.id, pop: null }) })),
+      stChip: lay.status === 'pub' ? 'chip chip-ok' : 'chip chip-warn',
+      stLabel: lay.status === 'pub' ? 'Đã xuất bản' : 'Nháp',
+      stDetail: lay.status === 'pub' ? 'v' + curV.v + ' · ' + curV.at : lay.log.length + ' thay đổi chưa xuất bản' + (lay.saved ? ' · đã lưu lúc ' + lay.savedAt : ' · chưa lưu'),
+      histOpen: pop === 'hist', toggleHist: togglePop('hist'),
+      versions: lay.ver.map((v) => ({ v: 'v' + v.v, at: v.at, by: v.by, note: v.note, cur: v.cur, notCur: !v.cur, restore: () => restoreV(v) })),
+      canSave: lay.status === 'draft' && !lay.saved, noSave: !(lay.status === 'draft' && !lay.saved), saveDraft,
+      canPublish: lay.status === 'draft', noPublish: lay.status !== 'draft', askPublish: () => set({ dlg: 'pub', pop: null }),
+      treeCount: lay.groups.length + ' nhóm · ' + nItems + ' mục',
+      addGroup, addOpen: pop === 'add' || !!addKind, toggleAdd: () => set({ pop: pop === 'add' || addKind ? null : 'add' }),
+      addHead: addKind ? ADD_NAME[addKind] : 'Thêm vào nhóm ' + glabel(sg),
+      addMenu: !addKind, addList: !!addKind, addKinds, addItems, addEmpty: !!addKind && !addItems.length, addBack: () => set({ pop: 'add' }),
+      hasTray: tray.length > 0, tray, trayCount: tray.length + ' chờ xếp chỗ',
+      traySub: 'Gói Dự án vừa cập nhật lên 2.1.0. Mục chưa xếp chỗ tạm hiện ở cuối nhóm Dự án.',
+      roleHeads: ALL.map((r) => ({ a: RN2[r][0], b: RN2[r][1], full: RN[r] })),
+      treeGroups, pp,
+      pvTag: lay.status === 'pub' ? 'Đã xuất bản' : 'Bản nháp',
+      pvRoles: ['ld', 'cv', 'gd'].map((r) => ({ label: RN[r], on: !person && r === pvRole, cls: !person && r === pvRole ? 'on' : '', pick: () => set({ pv: r, person: null, pop: null }) })),
+      personOpen: pop === 'person', togglePerson: togglePop('person'),
+      personText: person ? person.name : 'Hoặc chọn một người…', personCls: person ? 'sel-val' : 'sel-ph',
+      people: PEOPLE.map((p) => ({ ...p, sub: p.sub + ' · Phòng Tổng hợp', cls: 'mc-opt' + (person && person.id === p.id ? ' on' : ''), pick: () => set({ person: p.id, pop: null }) })),
+      hasPerson: !!person, clearPerson: () => set({ person: null, pop: null }),
+      pvUnit: scope === 'th' ? 'Phòng Tổng hợp' : 'Công ty Demo',
+      pvGroups, pvIni: person ? person.ini : PV[pvRole].ini, pvWho: person ? person.name : RN[pvRole],
+      pvWhoSub: person ? person.sub : (scope === 'th' ? 'Phòng Tổng hợp' : 'Công ty Demo'),
+      hasWhy: why.length > 0, why,
+      dlgOpen: s.dlg === 'pub', closeDlg: () => set({ dlg: null }), publish,
+      dlgTitle: scope === 'th' ? 'Xuất bản menu cho Phòng Tổng hợp?' : 'Xuất bản menu cho toàn tổ chức?',
+      dlgBody: scope === 'th' ? '23 người ở Phòng Tổng hợp và Tổ Lễ tân thấy menu mới ở lần tải trang tiếp theo.' : '1.240 người thấy menu mới ở lần tải trang tiếp theo. Đơn vị đã đặt riêng giữ nguyên phần đặt riêng.',
+      dlgNote: 'Bản v' + curV.v + ' vẫn khôi phục được trong Lịch sử phiên bản.',
+      mineGroups, restored: !!s.restored, restoreMine: () => set({ me: clone(NOPREF), restored: true }),
+      pins, hasPins: pins.length > 0, noPins: !pins.length, pinCount: pins.length + ' mục',
+      recent: RECENT.map(([id, at]) => { const p = effOf(LR, 'org', id); const pinned = me.pinned.includes(id); return { text: p.label, d: I[p.ic], at, pinText: pinned ? 'Bỏ ghim' : 'Ghim', pin: () => togPin(id) }; }),
+      recentOn: !!me.recentOn, toggleRecent: () => setMe({ recentOn: !me.recentOn })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giao việc trên MiraiKobo: trang Tổng quan và Chi tiết công việc</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/052639251bac1909130c5231a445a2e3">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.shell{height:auto;min-height:100vh}
+.content{overflow:visible}
+.page{max-width:none}
+@media (min-width:721px){.mobilebar{display:none}}
+a{color:#1746a2}a:hover{color:#123a87}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nav-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#a12a2a;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ebar{display:flex;gap:4px;align-items:center;padding:6px;border:1px solid #eceef2;border-radius:14px;background:#fff;margin-bottom:14px}
+.ebar .hb{display:inline-flex;gap:6px;align-items:center;padding:7px 11px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;color:#2b2f36;cursor:pointer}
+.ebar .hb:hover{background:#f5f6f8}
+.ebar .hb.on{background:#f2f5fc;color:#1746a2;font-weight:600}
+.dev{display:inline-flex;border:1px solid #e3e6eb;border-radius:10px;overflow:hidden}
+.dev span{width:36px;height:30px;color:#6b7280;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.dev span.on{background:#f2f5fc;color:#1746a2}
+.dgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:stretch}
+.pv{position:relative;min-width:0}
+.pe{position:relative;min-width:0;border-radius:16px;outline:1.5px dashed #c9d0dc;outline-offset:3px;cursor:pointer}
+.pe:hover{outline-color:#8fa3cf}
+.pe.on{outline:2px solid #1746a2;outline-offset:3px}
+.etool{position:absolute;top:-30px;left:-4px;display:flex;gap:2px;background:#1746a2;color:#fff;border-radius:8px 8px 8px 0;padding:3px 8px;font-size:12px;z-index:3;white-space:nowrap;align-items:center}
+.etool span{padding:0 3px}
+.etag{position:absolute;right:10px;top:-10px;font-size:10.5px;background:#fff;border:1px solid #e3e6eb;border-radius:999px;padding:0 6px;color:#6b7280;z-index:2}
+.gx-ghost{display:flex;gap:8px;align-items:center;min-height:44px;padding:8px 14px;border:1.5px dashed #c9d0dc;border-radius:14px;background:repeating-linear-gradient(135deg,#fafbfc 0 8px,#f3f4f7 8px 16px);color:#6b7280;font-size:12.5px;cursor:pointer}
+.gx-ghost.on{border:2px solid #1746a2;color:#1746a2}
+.wd{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #eceef2;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgb(16 24 40 / .04),0 4px 16px rgb(16 24 40 / .04);min-width:0;height:100%;box-sizing:border-box}
+.wd-t{font-weight:600;font-size:14.5px;color:#141820;line-height:1.3;margin:0}
+.wd-d{font-size:12px;color:#6b7280;line-height:1.35}
+.kgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kp{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #eceef2;border-radius:14px;background:#fff;text-decoration:none;color:inherit;min-width:0}
+.kp:hover{border-color:#b9c6e4}
+.kp-l{font-size:12px;color:#6b7280;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-n{font-size:28px;font-weight:600;color:#141820;font-variant-numeric:tabular-nums;line-height:1.15}
+.kp-s{font-size:11.5px;color:#9aa1ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp.tw{background:#fffbf3;border-color:#f3dfb8}.kp.tw .kp-n{color:#8a5300}
+.kp.te{background:#fff7f7;border-color:#f2c9c9}.kp.te .kp-n{color:#a12a2a}
+.kp.tk .kp-n{color:#0f6b4e}
+.donut{width:136px;height:136px;border-radius:50%;position:relative;flex:none}
+.donut-in{position:absolute;inset:20px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.donut-in b{font-size:19px;color:#141820}
+.donut-in small{font-size:11px;color:#6b7280}
+.lg{display:flex;gap:8px;align-items:center;font-size:12.5px}
+.lg i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.gx-row{display:grid;grid-template-columns:var(--cols);gap:10px;align-items:center;padding:7px 8px;border-radius:10px;font-size:13px}
+.gx-row.hd{font-size:11.5px;color:#6b7280;font-weight:600;padding-top:0;padding-bottom:2px}
+.gx-row.late{background:#fff7f7}
+.gx-row.click{cursor:pointer}
+.gx-row.click:hover{background:#f5f6f8}
+.gx-row.late.click:hover{background:#fdeeee}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.st{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.st.ln{box-shadow:inset 0 0 0 1px #e8b4b4}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qc{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px solid #eceef2;border-radius:12px;background:#fff;text-decoration:none;color:inherit;min-width:0}
+.qc b{font-size:22px;color:#141820;font-variant-numeric:tabular-nums;line-height:1.15}
+.qc span{font-size:11.5px;color:#4b5563;line-height:1.3}
+.qc.hot{border-color:#c9d3ea;background:#f7f9fd}.qc.hot b{color:#1746a2}
+.qc.zero{opacity:.45}
+.bar-h{height:8px;border-radius:999px;background:#eef0f3;overflow:hidden;flex:1;min-width:40px}
+.bar-h i{display:block;height:100%;background:#1746a2;border-radius:999px}
+.bar-h.ok i{background:#0f6b4e}
+.pill{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:12px;font-weight:500;white-space:nowrap}
+.pill.link::before{content:"⛓ ";font-size:10px}
+.fx{border:1px solid #e3e6eb;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.6;background:#fff}
+.act{border:1px solid #eceef2;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:#fff;font-size:12.5px}
+.act-h{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13px;color:#141820}
+.act-h i{font-style:normal;width:20px;height:20px;border-radius:999px;background:#e8edf8;color:#1746a2;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sec-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9aa1ad;font-weight:600;margin:0}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
+.rl{display:flex;gap:6px;flex-wrap:wrap}
+.rl .off{text-decoration:line-through;opacity:.7}
+.dstrip{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gx-dim{opacity:.5}
+.gx-star{border:0;background:none;font-size:22px;line-height:1;color:#d5d9e0;cursor:pointer;padding:0 2px}
+.gx-star.on{color:#d99a00}
+.kvg{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;font-size:13px;margin:0}
+.kvg dt{color:#6b7280}
+.kvg dd{margin:0;color:#2b2f36;min-width:0}
+.rep{border:1px solid #eceef2;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.ta{min-height:54px;line-height:1.5;padding-top:7px;padding-bottom:7px;white-space:normal;height:auto}
+</style>
+</helmet>
+<div class="shell" style="font-family: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif; color: #2b2f36;">
+<header class="mobilebar"><span class="wordmark">MiraiKobo</span><span class="grow"></span></header>
+<nav class="sidebar" aria-label="Điều hướng chính">
+<div class="brand"><span class="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="4">
+<div class="nav-group" role="group">
+<div class="nav-label">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<a class="{{it.cls}}" href="{{it.href}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.d}}"></path></svg><span>{{it.text}}</span><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{false}}"><span class="nav-badge">{{it.badge}}</span></sc-if></a>
+</sc-for>
+</div>
+</sc-for>
+<div class="side-foot"><div class="who"><span class="avatar">{{who.av}}</span><div><b>{{who.name}}</b><small>{{who.sub}}</small></div></div></div>
+</nav>
+<main class="content">
+<div class="page">
+<header class="page-head">
+<div><p class="eyebrow">{{crumb}}</p><h1>{{title}}</h1>
+<p class="sub">{{subtitle}}</p></div>
+<span class="grow"></span>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+<div style="display: flex; gap: 8px; align-items: center;">
+<small class="muted">Trang</small>
+<div class="segmented" role="radiogroup" aria-label="Trang của gói" style="width: 250px;"><sc-for list="{{pages}}" as="p" hint-placeholder-count="2"><button type="button" class="{{p.cls}}" role="radio" aria-checked="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<button class="{{editBtnCls}}" type="button" onClick="{{toggleEdit}}" aria-pressed="{{editing}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4"></path></svg>{{editLabel}}</button>
+</div>
+<div style="display: flex; gap: 8px; align-items: center;">
+<small class="muted">Xem trước với vai trò</small>
+<div class="segmented" role="radiogroup" aria-label="Xem trước với vai trò" style="width: 330px;"><sc-for list="{{roles}}" as="r" hint-placeholder-count="3"><button type="button" class="{{r.cls}}" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div>
+</div>
+</div>
+</header>
+
+<div style="{{gridStyle}}">
+<div style="min-width: 0;">
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}">
+<div class="ebar" role="toolbar" aria-label="Trình dựng trang">
+<button class="hb" type="button">+ Phần tử</button>
+<button class="hb on" type="button">Nguồn dữ liệu · {{srcCount}}</button>
+<button class="hb" type="button">Sự kiện</button>
+<span class="grow"></span>
+<small class="muted">{{editHint}}</small>
+<div class="dev" aria-label="Thiết bị"><span class="on">▭</span><span>▯</span></div>
+<button class="btn sm primary" type="button">Xuất bản</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isOverview}}" hint-placeholder-val="{{true}}">
+<div class="dgrid">
+
+<sc-if value="{{el.hello.show}}" hint-placeholder-val="{{true}}">
+<div class="{{el.hello.cls}}" style="{{helloSpan}}" onClick="{{el.hello.pick}}">
+<sc-if value="{{el.hello.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.hello.name}}</span><span>↑</span><span>↓</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.hello.type}}</span></sc-if>
+<div style="padding: 4px 2px;"><h2 style="margin: 0; font-size: 20px; color: #141820;">Chào buổi sáng, {{view.name}}</h2><p class="muted" style="margin: 2px 0 0; font-size: 13px;">{{view.scope}} · <span class="chip chip-plain" style="font-size: 11px;">01/01/2026 – 31/12/2026</span></p></div>
+</div>
+</sc-if>
+
+<sc-if value="{{el.acts.show}}" hint-placeholder-val="{{true}}">
+<div class="{{el.acts.cls}}" style="grid-column: span 2; display: flex; justify-content: flex-end; align-items: center;" onClick="{{el.acts.pick}}">
+<sc-if value="{{el.acts.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.acts.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.acts.type}}</span></sc-if>
+<button class="btn primary" type="button" style="margin: 4px;">+ {{view.createLabel}}</button>
+</div>
+</sc-if>
+<sc-if value="{{el.acts.ghost}}" hint-placeholder-val="{{false}}"><div class="{{el.acts.ghostCls}}" style="grid-column: span 2;" onClick="{{el.acts.pick}}">⊘ {{el.acts.ghostText}}</div></sc-if>
+
+<div class="{{el.kpi.cls}}" style="grid-column: span 6;" onClick="{{el.kpi.pick}}">
+<sc-if value="{{el.kpi.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.kpi.name}}</span><span>↑</span><span>↓</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.kpi.type}}</span></sc-if>
+<div class="kgrid">
+<sc-for list="{{view.kpis}}" as="k" hint-placeholder-count="6">
+<a class="{{k.cls}}" href="{{k.href}}"><span class="kp-l">{{k.l}}</span><span class="kp-n">{{k.n}}</span><span class="kp-s">{{k.s}}</span></a>
+</sc-for>
+</div>
+</div>
+
+<div class="{{el.donut.cls}}" style="grid-column: span 2;" onClick="{{el.donut.pick}}">
+<sc-if value="{{el.donut.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.donut.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.donut.type}}</span></sc-if>
+<div class="wd">
+<h3 class="wd-t">Tình hình công việc</h3>
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+<div class="donut" style="{{view.donutStyle}}"><div class="donut-in"><b>{{view.donePct}}</b><small>{{view.doneOf}}</small></div></div>
+<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0;">
+<sc-for list="{{view.legend}}" as="x" hint-placeholder-count="6"><span class="lg"><i style="{{x.sw}}"></i><span class="ell" style="flex: 1;">{{x.l}}</span><b style="font-variant-numeric: tabular-nums;">{{x.n}}</b></span></sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<div class="{{el.due.cls}}" style="grid-column: span 4;" onClick="{{el.due.pick}}">
+<sc-if value="{{el.due.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.due.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.due.type}}</span></sc-if>
+<div class="wd">
+<div class="row-between"><h3 class="wd-t">Việc sắp và quá hạn</h3><a class="link" href="GvData.dc.html" style="font-size: 12.5px;">{{view.dueMore}}</a></div>
+<div>
+<div class="gx-row hd" style="{{dueCols}}"><span>Mã</span><span>Tên công việc</span><span>{{view.dueWhoHead}}</span><span>Hạn</span><span>Tình trạng thời hạn</span><span>Tiến độ</span></div>
+<sc-for list="{{view.due}}" as="d" hint-placeholder-count="4">
+<div class="{{d.cls}}" style="{{dueCols}}" onClick="{{d.open}}"><b class="mono" style="font-size: 12px;">{{d.ma}}</b><span class="ell">{{d.ten}}<sc-if value="{{d.hasExt}}" hint-placeholder-val="{{false}}"> <span class="st" style="background: #fdf1dc; color: #8a5300;">Gia hạn chờ duyệt</span></sc-if></span><span class="ell">{{d.who}}</span><span>{{d.han}}</span><span><span class="st" style="{{d.tt}}">{{d.ttText}}</span></span><span style="font-variant-numeric: tabular-nums;">{{d.pct}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<sc-if value="{{el.queue.show}}" hint-placeholder-val="{{true}}">
+<div class="{{el.queue.cls}}" style="grid-column: span 3;" onClick="{{el.queue.pick}}">
+<sc-if value="{{el.queue.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.queue.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.queue.type}}</span></sc-if>
+<div class="wd">
+<div class="row-between"><h3 class="wd-t">{{view.queueTitle}}</h3><span class="chip chip-info" style="font-size: 11px;">{{view.queueTotal}}</span></div>
+<div class="qgrid">
+<sc-for list="{{view.queue}}" as="q" hint-placeholder-count="8"><a class="{{q.cls}}" href="GvApprovals.dc.html"><b>{{q.n}}</b><span>{{q.l}}</span></a></sc-for>
+</div>
+<sc-if value="{{view.queueReadOnly}}" hint-placeholder-val="{{false}}"><small class="muted">Chỉ xem · hồ sơ do lãnh đạo từng phòng duyệt.</small></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{el.queue.ghost}}" hint-placeholder-val="{{false}}"><div class="{{el.queue.ghostCls}}" style="grid-column: span 3;" onClick="{{el.queue.pick}}">⊘ {{el.queue.ghostText}}</div></sc-if>
+
+<div class="{{el.knl.cls}}" style="{{knlSpan}}" onClick="{{el.knl.pick}}">
+<sc-if value="{{el.knl.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.knl.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.knl.type}}</span></sc-if>
+<div class="wd">
+<h3 class="wd-t">Phần trăm theo khung năng lực</h3>
+<sc-for list="{{view.knl}}" as="x" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: minmax(0, 160px) minmax(0, 1fr) 40px; gap: 10px; align-items: center; font-size: 12.5px;"><span class="ell">{{x.l}}</span><span class="bar-h"><i style="{{x.w}}"></i></span><b style="text-align: right; font-variant-numeric: tabular-nums;">{{x.p}}</b></div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{el.staff.show}}" hint-placeholder-val="{{true}}">
+<div class="{{el.staff.cls}}" style="grid-column: span 6;" onClick="{{el.staff.pick}}">
+<sc-if value="{{el.staff.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.staff.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.staff.type}}</span></sc-if>
+<div class="wd">
+<h3 class="wd-t">Công việc theo nhân sự</h3>
+<div>
+<div class="gx-row hd" style="--cols: minmax(0, 1.4fr) 1fr 1fr 1fr 1fr minmax(0, 1.6fr);"><span>Nhân sự</span><span>Đang thực hiện</span><span>Sắp hết thời lượng</span><span>Quá hạn</span><span>Hoàn thành</span><span>Tỉ lệ hoàn thành đúng hạn</span></div>
+<sc-for list="{{view.staff}}" as="p" hint-placeholder-count="3">
+<div class="gx-row" style="--cols: minmax(0, 1.4fr) 1fr 1fr 1fr 1fr minmax(0, 1.6fr); border-top: 1px solid #f1f2f5;"><span style="display: flex; gap: 8px; align-items: center; min-width: 0;"><span class="avatar" style="width: 26px; height: 26px; font-size: 11px;">{{p.ini}}</span><span class="ell">{{p.name}}</span></span><span>{{p.dang}}</span><span style="{{p.sapCss}}">{{p.sap}}</span><span style="{{p.quaCss}}">{{p.qua}}</span><span>{{p.ht}}</span><span style="display: flex; gap: 8px; align-items: center;"><span class="bar-h ok"><i style="{{p.w}}"></i></span><b style="font-size: 12px; width: 36px; text-align: right;">{{p.rate}}</b></span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{el.staff.ghost}}" hint-placeholder-val="{{false}}"><div class="{{el.staff.ghostCls}}" style="grid-column: span 6;" onClick="{{el.staff.pick}}">⊘ {{el.staff.ghostText}}</div></sc-if>
+
+<sc-if value="{{el.units.show}}" hint-placeholder-val="{{false}}">
+<div class="{{el.units.cls}}" style="grid-column: span 6;" onClick="{{el.units.pick}}">
+<sc-if value="{{el.units.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.units.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.units.type}}</span></sc-if>
+<div class="wd">
+<div class="row-between"><h3 class="wd-t">Tổng hợp đơn vị</h3><small class="muted">Công ty Demo · 5 phòng</small></div>
+<div>
+<div class="gx-row hd" style="--cols: minmax(0, 1.6fr) repeat(6, minmax(0, 1fr));"><span>Phòng</span><span>Tổng</span><span>Hoàn thành</span><span>Đang thực hiện</span><span>Sắp hết thời lượng</span><span>Quá hạn</span><span>Hồ sơ chờ duyệt</span></div>
+<sc-for list="{{units}}" as="u" hint-placeholder-count="5">
+<div class="gx-row" style="--cols: minmax(0, 1.6fr) repeat(6, minmax(0, 1fr)); border-top: 1px solid #f1f2f5;"><b class="ell" style="font-weight: 500;">{{u.n}}</b><span>{{u.t}}</span><span>{{u.ht}}</span><span>{{u.d}}</span><span style="{{u.sapCss}}">{{u.s}}</span><span style="{{u.quaCss}}">{{u.q}}</span><span>{{u.h}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{el.units.ghost}}" hint-placeholder-val="{{false}}"><div class="{{el.units.ghostCls}}" style="grid-column: span 6;" onClick="{{el.units.pick}}">⊘ {{el.units.ghostText}}</div></sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+
+<div class="{{el.dhead.cls}}" onClick="{{el.dhead.pick}}">
+<sc-if value="{{el.dhead.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.dhead.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.dhead.type}}</span></sc-if>
+<div class="wd" style="flex-direction: row; align-items: center; gap: 14px;">
+<div style="flex: 1; min-width: 0;">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;"><b class="mono" style="font-size: 13px; color: #6b7280;">GV-0136</b><span class="st" style="background: #e8edf8; color: #1746a2;">Đang thực hiện</span><span class="st" style="background: #fde7e7; color: #a12a2a;">Quá hạn 1 ngày</span><span class="st" style="background: #fdf1dc; color: #8a5300;">Hồ sơ gia hạn tới 10/12 đang chờ</span></div>
+<h2 style="margin: 6px 0 2px; font-size: 19px; color: #141820;">Báo cáo an toàn vệ sinh lao động quý 4</h2>
+<small class="muted">Chủ trì Phạm Thu Hà · Phối hợp Lê Minh Tâm · Người giao Nguyễn Văn An · Hạn 03/12/2026</small>
+</div>
+<div style="width: 180px;"><div class="row-between" style="font-size: 12px;"><span class="muted">Tiến độ</span><b>80%</b></div><span class="bar-h" style="display: block; margin-top: 6px;"><i style="width: 80%;"></i></span></div>
+</div>
+</div>
+
+<div class="{{el.dstrip.cls}}" onClick="{{el.dstrip.pick}}">
+<sc-if value="{{el.dstrip.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.dstrip.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.dstrip.type}}</span></sc-if>
+<div class="dstrip" style="padding: 2px;">
+<sc-for list="{{view.actions}}" as="b" hint-placeholder-count="4"><button class="{{b.cls}}" type="button" title="{{b.tip}}" onClick="{{b.go}}">{{b.l}}</button></sc-for>
+<sc-if value="{{view.noActions}}" hint-placeholder-val="{{false}}"><span class="chip chip-plain">Chỉ xem</span></sc-if>
+<span class="grow"></span>
+<small class="muted">{{view.actionNote}}</small>
+</div>
+<sc-if value="{{extBlocked}}" hint-placeholder-val="{{false}}">
+<div class="callout warn" style="margin-top: 8px; font-size: 13px;"><span><b>Không thể xin gia hạn.</b> Công việc này đã có hồ sơ gia hạn đang chờ duyệt (GH-0034, hạn mới đề xuất 10/12).</span></div>
+</sc-if>
+<sc-if value="{{cancelOpen}}" hint-placeholder-val="{{false}}">
+<div class="callout warn" style="margin-top: 8px; font-size: 13px; flex-direction: column; align-items: stretch; gap: 8px;">
+<span><b>Hủy công việc GV-0136?</b> Hồ sơ gia hạn GH-0034 đang chờ duyệt sẽ tự đóng (“Đã đóng vì việc bị hủy”) và Phạm Thu Hà nhận thông báo. Chủ trì, Phối hợp được báo việc đã hủy.</span>
+<div class="af" style="margin: 0;"><span class="af-label">Lý do hủy (bắt buộc)</span><input class="input" placeholder="Ví dụ: gộp vào báo cáo năm" aria-label="Lý do hủy" onInput="{{setCancelReason}}" onChange="{{setCancelReason}}"></div>
+<sc-if value="{{cancelErr}}" hint-placeholder-val="{{false}}"><small style="color: #a12a2a;">Nhập lý do hủy.</small></sc-if>
+<div style="display: flex; gap: 8px; justify-content: flex-end;"><button class="btn sm ghost" type="button" onClick="{{closeCancel}}">Thôi</button><button class="btn sm primary" type="button" onClick="{{confirmCancel}}">Xác nhận hủy</button></div>
+</div>
+</sc-if>
+<sc-if value="{{cancelDone}}" hint-placeholder-val="{{false}}">
+<div class="callout info" style="margin-top: 8px; font-size: 13px;"><span><b>Đã hủy GV-0136.</b> GH-0034 đã đóng vì việc bị hủy; Phạm Thu Hà và Lê Minh Tâm nhận thông báo.</span></div>
+</sc-if>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 14px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0;">
+<div class="{{el.dinfo.cls}}" onClick="{{el.dinfo.pick}}">
+<sc-if value="{{el.dinfo.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.dinfo.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.dinfo.type}}</span></sc-if>
+<div class="wd"><h3 class="wd-t">Thông tin chung</h3>
+<dl class="kvg"><sc-for list="{{info}}" as="x" hint-placeholder-count="10"><dt>{{x.k}}</dt><dd>{{x.v}}</dd></sc-for></dl>
+</div>
+</div>
+<div class="{{el.dextra.cls}}" onClick="{{el.dextra.pick}}">
+<sc-if value="{{el.dextra.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.dextra.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.dextra.type}}</span></sc-if>
+<div class="wd"><h3 class="wd-t">Trường bổ sung · Báo cáo định kỳ</h3>
+<dl class="kvg"><sc-for list="{{extra}}" as="x" hint-placeholder-count="3"><dt>{{x.k}}</dt><dd>{{x.v}}</dd></sc-for></dl>
+</div>
+</div>
+<div class="{{el.dknl.cls}}" onClick="{{el.dknl.pick}}">
+<sc-if value="{{el.dknl.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.dknl.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.dknl.type}}</span></sc-if>
+<div class="wd"><h3 class="wd-t">Phân bổ khung năng lực</h3>
+<div>
+<div class="gx-row hd" style="--cols: minmax(0, 1.4fr) 1fr 1fr;"><span>Khung năng lực</span><span>Phạm Thu Hà</span><span>Lê Minh Tâm</span></div>
+<sc-for list="{{knlRows}}" as="x" hint-placeholder-count="3"><div class="gx-row" style="--cols: minmax(0, 1.4fr) 1fr 1fr; border-top: 1px solid #f1f2f5;"><span style="{{x.css}}">{{x.k}}</span><span style="{{x.css}}">{{x.a}}</span><span style="{{x.css}}">{{x.b}}</span></div></sc-for>
+</div>
+<small class="muted">Mỗi người phân bổ đủ 100%.</small>
+</div>
+</div>
+</div>
+
+<div class="{{el.dright.cls}}" onClick="{{el.dright.pick}}">
+<sc-if value="{{el.dright.on}}" hint-placeholder-val="{{false}}"><div class="etool"><span>⋮⋮</span><span>{{el.dright.name}}</span></div></sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><span class="etag">{{el.dright.type}}</span></sc-if>
+<div class="wd">
+<div class="tabs"><sc-for list="{{rtabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.l}}</button></sc-for></div>
+
+<sc-if value="{{rt.reports}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{reports}}" as="r" hint-placeholder-count="4">
+<div class="rep"><div class="row-between"><b style="font-size: 13px; color: #141820;">{{r.week}} · {{r.who}}</b><span class="{{r.chip}}">{{r.st}}</span></div><span>{{r.text}}</span><small class="muted">{{r.meta}}</small></div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{rt.form}}" hint-placeholder-val="{{false}}">
+<div class="callout info" style="font-size: 12.5px;"><span>Báo cáo tuần 30/11–06/12 đã gửi lúc 03/12 16:40. Bạn vẫn sửa được cho tới khi báo cáo được rà soát.</span></div>
+<sc-for list="{{wfields}}" as="f" hint-placeholder-count="5">
+<div class="af" style="margin: 0;"><span class="af-label">{{f.k}}</span><div class="{{f.cls}}" style="display: flex; align-items: center;">{{f.v}}</div></div>
+</sc-for>
+<div style="display: flex; gap: 8px; justify-content: flex-end;"><button class="btn" type="button">Hủy</button><button class="btn primary" type="button">Lưu báo cáo tuần</button></div>
+</sc-if>
+
+<sc-if value="{{rt.done}}" hint-placeholder-val="{{false}}">
+<div class="callout info" style="font-size: 12.5px;"><span>Hồ sơ “Hoàn thành công việc” sẽ được gửi tới Nguyễn Văn An để duyệt và chấm sao. Cần ít nhất một tệp minh chứng hoặc ghi chú kết quả.</span></div>
+<div class="af" style="margin: 0;"><span class="af-label">Ghi chú kết quả</span><div class="input ta" style="display: flex; align-items: center;">Đã nộp báo cáo ATVSLĐ quý 4 lên Tổng công ty qua eOffice ngày …</div></div>
+<div class="af" style="margin: 0;"><span class="af-label">Tệp minh chứng</span><div class="input" style="display: flex; align-items: center; color: #6b7280;">Kéo thả tệp vào đây</div></div>
+<div class="af" style="margin: 0;"><span class="af-label">Tự đánh giá</span><div style="display: flex; align-items: center; gap: 4px;"><sc-for list="{{stars}}" as="s" hint-placeholder-count="5"><button type="button" class="{{s.cls}}" onClick="{{s.pick}}" aria-label="{{s.l}}">★</button></sc-for><small class="muted" style="margin-left: 6px;">{{starText}}</small></div></div>
+<div style="display: flex; gap: 8px; justify-content: flex-end;"><button class="btn" type="button">Lưu nháp</button><button class="btn primary" type="button">Gửi hồ sơ</button></div>
+</sc-if>
+
+<sc-if value="{{rt.req}}" hint-placeholder-val="{{false}}">
+<div class="rep">
+<div class="row-between"><b style="font-size: 13px; color: #141820;">GH-0034 · Gia hạn công việc</b><span class="chip chip-warn">Chờ duyệt</span></div>
+<dl class="kvg" style="grid-template-columns: 110px minmax(0, 1fr); font-size: 12.5px;"><dt>Hạn cũ → đề xuất</dt><dd>03/12/2026 → 10/12/2026</dd><dt>Lý do</dt><dd>Phòng An toàn gửi số liệu tháng 11 chậm</dd><dt>Người gửi</dt><dd>Phạm Thu Hà · 02/12 15:10</dd><dt>Người duyệt</dt><dd>Nguyễn Văn An (Lãnh đạo phòng)</dd></dl>
+<sc-if value="{{view.canApprove}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 8px; justify-content: flex-end;"><a class="btn sm" href="GvApprovals.dc.html">Trả lại</a><a class="btn sm primary" href="GvApprovals.dc.html">Duyệt</a></div></sc-if>
+<small class="muted">Khi được duyệt, hạn của công việc sẽ tự cập nhật.</small>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}">
+<aside class="card side" aria-label="Thuộc tính phần tử">
+<div><small>{{sel.type}}</small><h3 style="margin: 2px 0 0;">{{sel.name}}</h3></div>
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<p class="sec-t">Nguồn dữ liệu</p>
+<div class="fx"><sc-for list="{{sel.src}}" as="x" hint-placeholder-count="1"><span class="pill link" style="margin: 2px 4px 2px 0;">{{x.t}}</span></sc-for><sc-if value="{{sel.noSrc}}" hint-placeholder-val="{{false}}"><span class="muted">Không cần nguồn</span></sc-if></div>
+<small class="muted" style="line-height: 1.45;">{{sel.srcNote}}</small>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #eceef2; padding-top: 12px;">
+<p class="sec-t">Hiển thị</p>
+<div class="rl"><sc-for list="{{sel.roles}}" as="x" hint-placeholder-count="3"><span class="{{x.cls}}">{{x.l}}</span></sc-for></div>
+<sc-if value="{{sel.hasCond}}" hint-placeholder-val="{{false}}"><div class="fx mono">{{sel.cond}}</div></sc-if>
+<small style="{{sel.nowCss}}">{{sel.now}}</small>
+</div>
+<sc-if value="{{sel.hasRules}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #eceef2; padding-top: 12px;">
+<p class="sec-t">Điều kiện từng nút</p>
+<sc-for list="{{sel.rules}}" as="x" hint-placeholder-count="5"><div class="act" style="gap: 2px;"><b style="font-size: 12.5px; color: #141820;">{{x.b}}</b><span class="mono" style="font-size: 11.5px; color: #4b5563;">{{x.c}}</span></div></sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #eceef2; padding-top: 12px;">
+<p class="sec-t">Sự kiện → hành động</p>
+<sc-for list="{{sel.events}}" as="x" hint-placeholder-count="2"><div class="act"><div class="act-h"><i>{{x.i}}</i>{{x.on}} → {{x.act}}</div><span class="muted">{{x.d}}</span></div></sc-for>
+<sc-if value="{{sel.noEvents}}" hint-placeholder-val="{{false}}"><small class="muted">Phần tử này không có sự kiện.</small></sc-if>
+</div>
+</aside>
+</sc-if>
+</div>
+</div>
+</main>
+<button class="chat-fab" type="button" aria-label="Mở trợ lý"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg><span>Trợ lý</span></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+/* ---------- Thanh bên: menu lắp theo vai trò ---------- */
+const NAVI = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  dash: "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z",
+  task: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
+  inbox: "M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z",
+  proj: "M3 7h18v13H3zM8 7V4h8v3",
+  report: "M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4",
+  award: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1",
+  star: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
+  folder: "M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+  chart: "M4 20V10M10 20V4M16 20v-7M2 20h20",
+  unit: "M4 21V9l8-6 8 6v12M9 21v-6h6v6M3 21h18",
+  ai: "M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  flow: "M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  key: "M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M14.5 9.5 21 16v3h-3v-2h-2v-2h-2l-1.6-1.6",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  db: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  store: "M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6",
+  packs: "M4 4h16v5H4zM4 13h16v7H4zM8 6.5h.01M8 16.5h.01",
+  box: "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",
+  cog: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+  shield: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z",
+  book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7"
+};
+const navIt = (active, k, text, ic, href, badge) => ({ text, d: NAVI[ic], href: href || '#', badge: badge || '', hasBadge: !!badge, cls: 'nav-item' + (k === active ? ' active' : '') });
+/* role: 'ld' Lãnh đạo (mặc định) · 'cv' Chuyên viên · 'gd' Giám đốc */
+const gvNav = (active, role) => {
+  const r = role || 'ld';
+  const n = (k, t, ic, href, b) => navIt(active, k, t, ic, href, b);
+  const gv = [n('gvdash', 'Tổng quan', 'dash', 'GvInterface.dc.html'), n('gvtask', 'Công việc', 'task', 'GvData.dc.html')];
+  if (r !== 'cv') gv.push(n('gvinbox', 'Hồ sơ chờ duyệt', 'inbox', 'GvApprovals.dc.html', r === 'ld' ? '9' : ''));
+  gv.push(n('gvproj', 'Dự án', 'proj', 'GvProjects.dc.html'), n('gvweek', 'Báo cáo tuần', 'report', 'GvReportK.dc.html'), n('gvk', 'Điểm K tháng', 'award', 'GvReportK.dc.html'), n('gvknl', 'Đánh giá KNL', 'star', 'GvEvaluation.dc.html'), n('gvdocs', 'Kho tài liệu', 'folder', 'GvDocuments.dc.html'), n('gvrpt', 'Báo cáo', 'chart', 'GvReports.dc.html'));
+  if (r === 'gd') gv.push(n('gvunit', 'Tổng hợp đơn vị', 'unit', 'GvReports.dc.html'));
+  gv.push(n('gvai', 'Mức độ dùng AI', 'ai', 'GvAI.dc.html'));
+  const nav = [{ label: 'Không gian', items: [n('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] }, { label: 'Giao việc', items: gv }];
+  if (r === 'ld') nav.push({ label: 'Phòng Tổng hợp', items: [n('tables', 'Bảng dữ liệu', 'table', 'Tables.dc.html'), n('forms', 'Biểu mẫu', 'form', 'FormBuilder.dc.html'), n('proc', 'Quy trình', 'flow', 'GvProcesses.dc.html'), n('auto', 'Tự động hóa', 'bolt', 'GvAutomation.dc.html'), n('page', 'Trang của đơn vị', 'grid', 'PageBuilder.dc.html')] });
+  return nav;
+};
+/* Quản trị hệ thống (Trần Minh Quân) */
+const adminNav = (active) => {
+  const n = (k, t, ic, href) => navIt(active, k, t, ic, href);
+  return [
+    { label: 'Không gian', items: [n('home', 'Trang của tôi', 'home', 'Workspace.dc.html')] },
+    { label: 'Ứng dụng', items: [n('leave', 'Nghỉ phép', 'cal'), n('access', 'Quyền truy cập', 'key'), n('room', 'Đặt phòng họp', 'room'), n('req', 'Hồ sơ của tôi', 'file'), n('gv', 'Giao việc', 'task', 'GvInterface.dc.html')] },
+    { label: 'Dữ liệu', items: [n('src', 'Nguồn dữ liệu', 'db', 'Main.dc.html'), n('sets', 'Bộ dữ liệu', 'table', 'Tables.dc.html')] },
+    { label: 'Quản trị', items: [n('store', 'Kho tính năng', 'store', 'FeatureStore.dc.html'), n('packs', 'Quản lý gói', 'packs', 'PackManage.dc.html'), n('gvpack', 'Bộ Giao việc', 'box', 'GvPack.dc.html'), n('gvadmin', 'Quản trị Giao việc', 'cog', 'GvAdmin.dc.html'), n('build', 'Trình dựng trang', 'grid', 'PageBuilder.dc.html'), n('menu', 'Cấu hình menu', 'list', 'MenuConfig.dc.html'), n('acl', 'Phân quyền', 'shield'), n('log', 'Nhật ký', 'book')] }
+  ];
+};
+/* Người đăng nhập */
+const WHO6 = {
+  ld: { ini: 'NA', name: 'Nguyễn Văn An', sub: 'Trưởng phòng · Phòng Tổng hợp' },
+  cvTam: { ini: 'LT', name: 'Lê Minh Tâm', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  cvHa: { ini: 'PH', name: 'Phạm Thu Hà', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  cvLong: { ini: 'ĐL', name: 'Đỗ Văn Long', sub: 'Chuyên viên · Phòng Tổng hợp' },
+  gd: { ini: 'TB', name: 'Trần Quốc Bảo', sub: 'Giám đốc · Ban Giám đốc' },
+  admin: { ini: 'TQ', name: 'Trần Minh Quân', sub: 'Quản trị hệ thống · Phòng CNTT' }
+};
+const who6 = (w) => ({ av: w.ini, name: w.name, sub: w.sub });
+const ROLE6 = { lead: 'ld', staff: 'cv', dir: 'gd' };
+const WHO_BY = { lead: who6(WHO6.ld), staff: who6(WHO6.cvHa), dir: who6(WHO6.gd) };
+const noop = () => {};
+const TT = { 'Bình thường': 'background: #e3f4ec; color: #0f6b4e;', 'Sắp hết thời lượng': 'background: #fdf1dc; color: #8a5300;', 'Quá hạn': 'background: #fde7e7; color: #a12a2a;', 'Hoàn thành muộn': 'background: #fde7e7; color: #a12a2a;', 'Đã kết thúc': 'background: #eef0f3; color: #4b5563;' };
+const SLICE = [['Hoàn thành', '#0f6b4e'], ['Đang thực hiện', '#1746a2'], ['Chờ duyệt hoàn thành', '#d99a00'], ['Chờ duyệt', '#8fa3cf'], ['Nháp', '#9aa1ad'], ['Đã hủy', '#d5d9e0']];
+const QL = ['Duyệt công việc', 'Điều chỉnh công việc', 'Hoàn thành công việc', 'Gia hạn công việc', 'Phê duyệt dự án', 'Hoàn thành việc chi tiết', 'Xét duyệt phiếu KNL', 'Duyệt K'];
+const ROLE_LBL = { lead: 'Lãnh đạo', staff: 'Chuyên viên', dir: 'Giám đốc' };
+const V = {
+  lead: {
+    name: 'Nguyễn Văn An', scope: 'Phòng Tổng hợp · năm 2026', createLabel: 'Giao việc',
+    kpis: [['Tổng công việc', '46', 'năm 2026', ''], ['Hoàn thành', '31', '67,4%', 'tk'], ['Đang thực hiện', '11', '23,9%', ''], ['Sắp hết thời lượng', '3', 'ngưỡng 25% của phòng', 'tw'], ['Quá hạn', '2', '4,3%', 'te'], ['Dự án đang triển khai', '2', 'DA-07, DA-09', '']],
+    slices: [31, 11, 1, 1, 1, 1], donePct: '67,4%', doneOf: '31/46 việc',
+    dueWhoHead: 'Chủ trì', dueMore: 'Xem trong Công việc',
+    due: [['GV-0138', 'Rà soát quy chế chi tiêu nội bộ', 'Đỗ Văn Long', '30/11', 'Quá hạn', 'Quá hạn 4 ngày', '70%', false], ['GV-0136', 'Báo cáo an toàn vệ sinh lao động quý 4', 'Phạm Thu Hà', '03/12', 'Quá hạn', 'Quá hạn 1 ngày', '80%', true], ['GV-0139', 'Kiểm kê tài sản cuối năm', 'Lê Minh Tâm', '08/12', 'Sắp hết thời lượng', 'Sắp hết · còn 11%', '50%', false], ['GV-0141', 'Lập báo cáo tổng kết năm 2026', 'Phạm Thu Hà', '15/12', 'Sắp hết thời lượng', 'Sắp hết · còn 25%', '60%', false]],
+    queueTitle: 'Công việc lãnh đạo cần xử lý', queue: [1, 0, 1, 1, 1, 2, 0, 3], queueReadOnly: false,
+    knl: [['Tổng hợp – báo cáo', 38], ['Hành chính – văn thư', 24], ['An toàn lao động', 21], ['Nhân sự – đào tạo', 17]],
+    staff: [['PH', 'Phạm Thu Hà', 4, 1, 1, 12, 92], ['ĐL', 'Đỗ Văn Long', 3, 1, 1, 10, 90], ['LT', 'Lê Minh Tâm', 4, 1, 0, 9, 100]],
+    actions: [['Hủy việc', 'btn', 'cancel'], ['Xem hồ sơ gia hạn (1)', 'btn primary', 'req']],
+    actionNote: 'Vai trò của bạn: Người giao', canApprove: true,
+    rtabs: [['reports', 'Báo cáo tiến độ'], ['req', 'Hồ sơ của việc (1)']]
+  },
+  staff: {
+    name: 'Phạm Thu Hà', scope: 'Chuyên viên · Phòng Tổng hợp · năm 2026', createLabel: 'Đề xuất công việc',
+    kpis: [['Tổng công việc', '17', 'của tôi, năm 2026', ''], ['Hoàn thành', '12', '70,6%', 'tk'], ['Đang thực hiện', '4', '23,5%', ''], ['Sắp hết thời lượng', '1', 'GV-0141', 'tw'], ['Quá hạn', '1', 'GV-0136', 'te'], ['Dự án đang triển khai', '1', 'DA-07', '']],
+    slices: [12, 4, 0, 0, 1, 0], donePct: '70,6%', doneOf: '12/17 việc',
+    dueWhoHead: 'Vai trò', dueMore: 'Xem việc của tôi',
+    due: [['GV-0136', 'Báo cáo an toàn vệ sinh lao động quý 4', 'Chủ trì', '03/12', 'Quá hạn', 'Quá hạn 1 ngày', '80%', true], ['GV-0141', 'Lập báo cáo tổng kết năm 2026', 'Chủ trì', '15/12', 'Sắp hết thời lượng', 'Sắp hết · còn 25%', '60%', false]],
+    queueTitle: '', queue: [0, 0, 0, 0, 0, 0, 0, 0], queueReadOnly: false,
+    knl: [['Tổng hợp – báo cáo', 52], ['An toàn lao động', 31], ['Hành chính – văn thư', 17]],
+    staff: [['PH', 'Phạm Thu Hà', 4, 1, 1, 12, 92]],
+    actions: [['Gửi báo cáo tuần', 'btn primary', 'form'], ['Báo hoàn thành', 'btn', 'done'], ['Xin gia hạn', 'btn gx-dim', 'ext', 'Đã có hồ sơ gia hạn đang chờ duyệt'], ['Đề nghị điều chỉnh', 'btn', 'none']],
+    actionNote: 'Vai trò của bạn: Chủ trì', canApprove: false,
+    rtabs: [['reports', 'Báo cáo tiến độ'], ['form', 'Gửi báo cáo tuần'], ['done', 'Báo hoàn thành'], ['req', 'Hồ sơ (1)']]
+  },
+  dir: {
+    name: 'Trần Quốc Bảo', scope: 'Giám đốc · Công ty Demo (5 phòng) · năm 2026', createLabel: '',
+    kpis: [['Tổng công việc', '212', 'toàn công ty', ''], ['Hoàn thành', '148', '69,8%', 'tk'], ['Đang thực hiện', '49', '23,1%', ''], ['Sắp hết thời lượng', '9', 'ở 5 phòng', 'tw'], ['Quá hạn', '6', '2,8%', 'te'], ['Dự án đang triển khai', '7', 'ở 4 phòng', '']],
+    slices: [148, 49, 5, 4, 3, 3], donePct: '69,8%', doneOf: '148/212 việc',
+    dueWhoHead: 'Phòng', dueMore: 'Xem tất cả 15',
+    due: [['GV-0102', 'Kiểm định thiết bị đo đếm đợt 2', 'Phòng Kỹ thuật', '28/11', 'Quá hạn', 'Quá hạn 6 ngày', '75%', false], ['GV-0138', 'Rà soát quy chế chi tiêu nội bộ', 'Phòng Tổng hợp', '30/11', 'Quá hạn', 'Quá hạn 4 ngày', '70%', false], ['GV-0136', 'Báo cáo an toàn vệ sinh lao động quý 4', 'Phòng Tổng hợp', '03/12', 'Quá hạn', 'Quá hạn 1 ngày', '80%', true], ['GV-0150', 'Đối soát công nợ quý 4', 'Phòng Kế toán', '07/12', 'Sắp hết thời lượng', 'Sắp hết · còn 10%', '55%', false], ['GV-0139', 'Kiểm kê tài sản cuối năm', 'Phòng Tổng hợp', '08/12', 'Sắp hết thời lượng', 'Sắp hết · còn 11%', '50%', false]],
+    queueTitle: 'Hồ sơ đang chờ duyệt trong đơn vị', queue: [3, 1, 4, 2, 2, 5, 0, 8], queueReadOnly: true,
+    knl: [['Tổng hợp – báo cáo', 29], ['An toàn lao động', 22], ['Hành chính – văn thư', 19], ['Nhân sự – đào tạo', 16], ['Pháp chế – quy chế', 14]],
+    staff: [],
+    actions: [], actionNote: '', canApprove: false,
+    rtabs: [['reports', 'Báo cáo tiến độ'], ['req', 'Hồ sơ của việc (1)']]
+  }
+};
+const UNITS = [['Phòng Tổng hợp', 46, 31, 11, 3, 2, 9], ['Phòng Kỹ thuật', 54, 37, 14, 2, 2, 6], ['Phòng Kinh doanh', 41, 30, 9, 1, 1, 4], ['Phòng Kế toán', 38, 27, 8, 2, 0, 3], ['Phòng An toàn', 33, 23, 7, 1, 1, 3], ['Tổng', 212, 148, 49, 9, 6, 25]];
+const ALL = ['lead', 'staff', 'dir'];
+const E = {
+  hello: { page: 'ov', type: 'Tiêu đề', name: 'Lời chào', src: ['Người xem'], srcNote: 'Người đang xem, đơn vị đang chọn và khoảng ngày của trang.', roles: ALL, cond: '', events: [] },
+  acts: { page: 'ov', type: 'Nút', name: 'Nút tạo công việc', src: [], srcNote: "Nhãn: if(user_role() = 'Lãnh đạo', 'Giao việc', 'Đề xuất công việc')", roles: ['lead', 'staff'], cond: "user_role() != 'Giám đốc'", events: [['Khi bấm', 'Mở biểu mẫu', 'Lãnh đạo: “Giao việc” · Chuyên viên: “Đề xuất công việc”']] },
+  kpi: { page: 'ov', type: 'Số liệu × 6', name: 'Hàng KPI', src: ['Đếm công việc theo tình trạng'], srcNote: 'Đếm dòng bảng Công việc theo Trạng thái và ƒ Tình trạng thời hạn, lọc theo khoảng ngày của trang.', roles: ALL, cond: '', events: [['Khi bấm thẻ', 'Mở trang', 'Công việc, lọc theo thẻ được bấm']] },
+  donut: { page: 'ov', type: 'Biểu đồ vành khuyên', name: 'Tình hình công việc', src: ['Đếm công việc theo tình trạng'], srcNote: 'Giữa vòng: Hoàn thành / Tổng.', roles: ALL, cond: '', events: [['Khi bấm phần', 'Mở trang', 'Công việc, lọc theo Trạng thái của phần đó']] },
+  due: { page: 'ov', type: 'Danh sách', name: 'Việc sắp và quá hạn', src: ['Việc cần nhắc'], srcNote: 'Dịch vụ dùng chung · cũng dùng ở luồng “Nhắc hạn”.', roles: ALL, cond: '', events: [['Khi bấm dòng', 'Mở trang', 'Chi tiết công việc, tham số Mã = dòng › Mã']] },
+  queue: { page: 'ov', type: 'Nhiều thẻ', name: 'Công việc lãnh đạo cần xử lý', src: ['Hồ sơ chờ tôi duyệt'], srcNote: 'Đếm hồ sơ đang chờ theo loại hồ sơ.', roles: ['lead', 'dir'], cond: "user_role() != 'Chuyên viên'", events: [['Khi bấm thẻ', 'Mở trang', 'Hồ sơ chờ duyệt, lọc theo loại hồ sơ']] },
+  knl: { page: 'ov', type: 'Biểu đồ thanh', name: 'Theo khung năng lực', src: ['Phân bổ KNL theo việc'], srcNote: 'Tổng hợp bảng con Phân bổ KNL của các việc trong phạm vi người xem.', roles: ALL, cond: '', events: [] },
+  staff: { page: 'ov', type: 'Bảng', name: 'Công việc theo nhân sự', src: ['Công việc theo nhân sự'], srcNote: 'Tổng hợp dòng bảng Công việc, nhóm theo Chủ trì.', roles: ['lead', 'staff'], cond: "user_role() != 'Giám đốc'", events: [['Khi bấm dòng', 'Mở trang', 'Công việc, lọc Chủ trì = dòng › Người']] },
+  units: { page: 'ov', type: 'Bảng', name: 'Tổng hợp đơn vị', src: ['Tổng hợp đơn vị'], srcNote: 'Dịch vụ gom theo cây đơn vị của lõi (Công ty Demo › các phòng).', roles: ['dir'], cond: "user_role() = 'Giám đốc'", events: [['Khi bấm dòng', 'Mở trang', 'Tổng quan của phòng đó, chỉ xem']] },
+  dhead: { page: 'dt', type: 'Tiêu đề', name: 'Đầu trang công việc', src: ['Công việc theo mã'], srcNote: 'Đọc dòng Công việc có Mã = tham số trang.', roles: ALL, cond: '', events: [] },
+  dstrip: { page: 'dt', type: 'Nhóm nút', name: 'Dải nút thao tác', src: ['Công việc theo mã'], srcNote: 'Mỗi nút có điều kiện hiển thị riêng.', roles: ALL, cond: '', events: [['Khi bấm “Gửi báo cáo tuần”', 'Mở biểu mẫu', '“Báo cáo tuần”, đích dòng'], ['Khi bấm “Báo hoàn thành”', 'Mở biểu mẫu', '“Báo hoàn thành”, đích hồ sơ'], ['Khi bấm “Xin gia hạn”', 'Mở biểu mẫu', '“Xin gia hạn”, đích hồ sơ']],
+    rules: [['Gửi báo cáo tuần', "is_member(field('Chủ trì'), field('Phối hợp')) and field('Trạng thái') = 'Đang thực hiện'"], ['Báo hoàn thành', "user() = field('Chủ trì') and field('Trạng thái') = 'Đang thực hiện'"], ['Xin gia hạn (khóa)', "user() = field('Chủ trì') · khóa khi count(Hồ sơ đang chờ, loại = 'Gia hạn') > 0"], ['Đề nghị điều chỉnh', "user() = field('Chủ trì')"], ['Hủy việc', "user() = field('Người giao')"], ['Xem hồ sơ gia hạn', "user_role() = 'Lãnh đạo' and field('Hồ sơ đang chờ') > 0"]] },
+  dinfo: { page: 'dt', type: 'Thông tin', name: 'Thông tin chung', src: ['Công việc theo mã'], srcNote: '10 trường của dòng, gồm trường công thức và tra cứu.', roles: ALL, cond: '', events: [] },
+  dextra: { page: 'dt', type: 'Thông tin', name: 'Trường bổ sung', src: ['Công việc theo mã'], srcNote: 'Trường bổ sung theo Loại việc của dòng.', roles: ALL, cond: "field('Loại việc › Trường bổ sung') không rỗng", events: [] },
+  dknl: { page: 'dt', type: 'Lưới', name: 'Phân bổ KNL', src: ['Phân bổ KNL của việc'], srcNote: 'Bảng con Phân bổ KNL, lọc theo việc đang xem.', roles: ALL, cond: '', events: [] },
+  dright: { page: 'dt', type: 'Thẻ', name: 'Báo cáo và hồ sơ', src: ['Báo cáo tuần của việc', 'Hồ sơ của việc'], srcNote: 'Thẻ “Gửi báo cáo tuần”, “Báo hoàn thành”: chủ trì · thẻ Hồ sơ: người gửi và người duyệt.', roles: ALL, cond: '', events: [['Khi gửi', 'Gửi biểu mẫu', '“Báo cáo tuần” → thêm dòng bảng Báo cáo tuần'], ['Khi gửi', 'Gửi biểu mẫu', '“Báo hoàn thành” → tạo hồ sơ Hoàn thành công việc']] }
+};
+const INFO = [['Loại việc', 'Báo cáo định kỳ'], ['Đơn vị', 'Phòng Tổng hợp'], ['Ưu tiên', 'Cao'], ['Chủ trì', 'Phạm Thu Hà'], ['Phối hợp', 'Lê Minh Tâm'], ['Người giao', 'Nguyễn Văn An'], ['Bắt đầu – Hạn', '15/11/2026 – 03/12/2026'], ['ƒ Tình trạng thời hạn', 'Quá hạn · ƒ Số ngày trễ = 1'], ['Số lần gia hạn', '0'], ['Dự án', '—']];
+const EXTRA = [['Kỳ báo cáo', 'Quý 4/2026'], ['Nơi nhận', 'Tổng công ty, gửi qua eOffice'], ['Mẫu báo cáo', 'Mẫu 01/ATVSLĐ']];
+const KNLR = [['Tổng hợp – báo cáo', '60%', '0%', ''], ['An toàn lao động', '40%', '100%', ''], ['Tổng', '100%', '100%', 'font-weight: 600; color: #0f6b4e;']];
+const REPORTS = [['30/11–06/12', 'Phạm Thu Hà', 'Chờ rà soát', 'chip chip-warn', 'Xong dự thảo lần 2, đã gửi Phòng An toàn góp ý. Còn chờ số liệu tháng 11.', 'Tiến độ cá nhân 80% · gửi 03/12 16:40'], ['23/11–29/11', 'Phạm Thu Hà', 'Đã rà soát', 'chip chip-ok', 'Tổng hợp số liệu tai nạn, sự cố 10 tháng.', 'Tiến độ cá nhân 60% · Nguyễn Văn An rà soát 30/11'], ['23/11–29/11', 'Lê Minh Tâm', 'Đã rà soát', 'chip chip-ok', 'Gửi kết quả huấn luyện ATVSLĐ các đợt.', 'Phối hợp · rà soát 30/11'], ['16/11–22/11', 'Phạm Thu Hà', 'Đã rà soát', 'chip chip-ok', 'Lập đề cương, xin số liệu các phòng.', 'Tiến độ cá nhân 25% · rà soát 23/11']];
+const WFIELDS = [['Nội dung báo cáo', 'Hoàn thiện số liệu tai nạn, sự cố quý 4; tổng hợp kết quả huấn luyện ATVSLĐ.', 'input ta'], ['Kết quả đạt được', 'Xong dự thảo lần 2, đã gửi Phòng An toàn góp ý.', 'input ta'], ['Tiến độ cá nhân', '80%', 'input'], ['Khó khăn / vướng mắc', 'Phòng An toàn gửi số liệu tháng 11 chậm.', 'input'], ['Đề xuất / kiến nghị', 'Gia hạn tới 10/12 (đã gửi hồ sơ GH-0034).', 'input'], ['Tệp đính kèm', 'BC_ATVSLD_Q4_duthao2.docx', 'input']];
+const STARS = ['Rất chưa đạt', 'Chưa đạt', 'Đạt', 'Tốt', 'Rất tốt'];
+const fmtPct = (p) => p + '%';
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const page = s.page || 'ov';
+    const role = s.role || 'lead';
+    const editing = !!s.edit;
+    const R = V[role];
+    const selMap = s.selMap || {};
+    const selId = selMap[page] || (page === 'ov' ? 'due' : 'dstrip');
+    const pick = (id) => editing ? () => this.setState({ selMap: { ...selMap, [page]: id } }) : noop;
+    const el = {};
+    Object.keys(E).forEach((id) => {
+      const d = E[id];
+      const visible = d.roles.includes(role);
+      const on = editing && id === selId;
+      el[id] = {
+        show: visible, on, ghost: editing && !visible,
+        cls: editing ? 'pe' + (on ? ' on' : '') : 'pv',
+        ghostCls: 'gx-ghost' + (on ? ' on' : ''),
+        ghostText: 'Ẩn với vai trò ' + ROLE_LBL[role] + ' · ' + d.name,
+        name: d.name, type: d.type, pick: pick(id)
+      };
+    });
+    const total = R.slices.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    const stops = [];
+    R.slices.forEach((n, i) => { if (!n) return; const a = acc / total * 360; acc += n; const b = acc / total * 360; stops.push(SLICE[i][1] + ' ' + a.toFixed(1) + 'deg ' + b.toFixed(1) + 'deg'); });
+    const openDetail = () => this.setState({ page: 'dt' });
+    const rtabIds = R.rtabs.map((t) => t[0]);
+    const rtab = rtabIds.includes(s.rtab) ? s.rtab : rtabIds[0];
+    const stars = s.stars || 4;
+    const sd = E[selId];
+    const selVisible = sd.roles.includes(role);
+    const isOv = page === 'ov';
+    const roleLbl = ROLE_LBL[role];
+    return {
+      nav: gvNav(isOv ? 'gvdash' : 'gvtask', ROLE6[role]), who: WHO_BY[role],
+      crumb: isOv ? 'Giao việc › Tổng quan' : 'Giao việc › Công việc › GV-0136',
+      title: isOv ? 'Tổng quan Giao việc' : 'Chi tiết công việc',
+      subtitle: isOv ? 'Công việc, hạn và hồ sơ chờ duyệt trong phạm vi của bạn.' : 'Tiến độ, báo cáo tuần và hồ sơ của công việc.',
+      pages: [['ov', 'Tổng quan'], ['dt', 'Chi tiết công việc']].map(([id, label]) => ({ label, on: id === page, cls: id === page ? 'on' : '', pick: () => this.setState({ page: id }) })),
+      roles: ALL.map((id) => ({ label: ROLE_LBL[id], on: id === role, cls: id === role ? 'on' : '', pick: () => this.setState({ role: id, ext: false, cancel: false, cancelDone: false }) })),
+      editing, editLabel: editing ? 'Xong' : 'Sửa trang', editBtnCls: 'btn' + (editing ? ' primary' : ''),
+      toggleEdit: () => this.setState({ edit: !editing }),
+      editHint: isOv ? 'Chọn phần tử để chỉnh thuộc tính' : 'Tham số trang: Mã = GV-0136',
+      srcCount: isOv ? '6' : '4',
+      gridStyle: 'display: grid; grid-template-columns: ' + (editing ? 'minmax(0, 1fr) 300px' : 'minmax(0, 1fr)') + '; gap: 18px; align-items: start;',
+      isOverview: isOv, isDetail: !isOv,
+      el,
+      helloSpan: 'grid-column: span ' + (el.acts.show || el.acts.ghost ? 4 : 6) + ';',
+      knlSpan: 'grid-column: span ' + (el.queue.show || el.queue.ghost ? 3 : 6) + ';',
+      dueCols: editing ? '--cols: 58px minmax(0, 1fr) ' + (role === 'dir' ? '104px' : '92px') + ' 40px 112px 36px;' : '--cols: 64px minmax(0, 1fr) ' + (role === 'dir' ? '150px' : '104px') + ' 48px 136px 48px;',
+      view: {
+        name: R.name, scope: R.scope, createLabel: R.createLabel,
+        kpis: R.kpis.map(([l, n, sub, tone]) => ({ l, n, s: sub, href: editing ? '#' : 'GvData.dc.html', cls: 'kp' + (tone ? ' ' + tone : '') })),
+        donutStyle: 'background: conic-gradient(' + stops.join(', ') + ');',
+        donePct: R.donePct, doneOf: R.doneOf,
+        legend: SLICE.map(([l, c], i) => ({ l, n: String(R.slices[i]), sw: 'background: ' + c + ';' })),
+        dueWhoHead: R.dueWhoHead, dueMore: R.dueMore,
+        due: R.due.map(([ma, ten, who, han, tt, ttText, pct, hasExt]) => ({ ma, ten, who, han, ttText, pct, hasExt, tt: TT[tt], cls: 'gx-row click' + (tt === 'Quá hạn' ? ' late' : ''), open: editing ? noop : (ma === 'GV-0136' ? openDetail : noop) })),
+        queueTitle: R.queueTitle, queueReadOnly: R.queueReadOnly,
+        queueTotal: R.queue.reduce((a, b) => a + b, 0) + ' hồ sơ',
+        queue: QL.map((l, i) => ({ l, n: String(R.queue[i]), cls: 'qc' + (R.queue[i] === 0 ? ' zero' : ' hot') })),
+        knl: R.knl.map(([l, p]) => ({ l, p: fmtPct(p), w: 'width: ' + p + '%;' })),
+        staff: R.staff.map(([ini, name, dang, sap, qua, ht, rate]) => ({ ini, name, dang: String(dang), sap: String(sap), qua: String(qua), ht: String(ht), rate: rate + '%', w: 'width: ' + rate + '%;', sapCss: sap ? 'color: #8a5300; font-weight: 600;' : '', quaCss: qua ? 'color: #a12a2a; font-weight: 600;' : '' })),
+        actions: R.actions.map(([l, cls, go, tip]) => ({ l, cls, tip: tip || '', go: go === 'ext' ? () => this.setState({ ext: true }) : go === 'cancel' ? () => this.setState({ cancel: true, cancelErr: false, cancelDone: false }) : go === 'none' ? noop : () => this.setState({ rtab: go, ext: false }) })),
+        noActions: R.actions.length === 0, actionNote: R.actionNote, canApprove: R.canApprove
+      },
+      units: UNITS.map(([n, t, ht, d, sp, q, h]) => ({ n, t: String(t), ht: String(ht), d: String(d), s: String(sp), q: String(q), h: String(h), sapCss: sp ? 'color: #8a5300;' : '', quaCss: q ? 'color: #a12a2a; font-weight: 600;' : '' })),
+      extBlocked: !!s.ext && role === 'staff',
+      cancelOpen: !!s.cancel && role === 'lead' && !s.cancelDone, cancelErr: !!s.cancelErr, cancelDone: !!s.cancelDone && role === 'lead',
+      setCancelReason: (ev) => this.setState({ cancelReason: (ev && ev.target && typeof ev.target.value === 'string') ? ev.target.value : (this.state.cancelReason || ''), cancelErr: false }),
+      closeCancel: () => this.setState({ cancel: false, cancelErr: false }),
+      confirmCancel: () => { const r = (this.state.cancelReason || '').trim(); if (!r) { this.setState({ cancelErr: true }); return; } this.setState({ cancel: false, cancelDone: true, cancelErr: false }); },
+      info: INFO.map(([k, v]) => ({ k, v })),
+      extra: EXTRA.map(([k, v]) => ({ k, v })),
+      knlRows: KNLR.map(([k, a, b, css]) => ({ k, a, b, css })),
+      rtabs: R.rtabs.map(([id, l]) => ({ l, cls: id === rtab ? 'on' : '', pick: () => this.setState({ rtab: id }) })),
+      rt: { reports: rtab === 'reports', form: rtab === 'form', done: rtab === 'done', req: rtab === 'req' },
+      reports: REPORTS.map(([week, who, st, chip, text, meta]) => ({ week, who, st, chip, text, meta })),
+      wfields: WFIELDS.map(([k, v, cls]) => ({ k, v, cls })),
+      stars: STARS.map((l, i) => ({ l, cls: 'gx-star' + (i < stars ? ' on' : ''), pick: () => this.setState({ stars: i + 1 }) })),
+      starText: stars + '/5 · ' + STARS[stars - 1],
+      sel: {
+        type: sd.type, name: sd.name,
+        src: sd.src.map((t) => ({ t })), noSrc: sd.src.length === 0, srcNote: sd.srcNote,
+        roles: ALL.map((id) => ({ l: ROLE_LBL[id], cls: sd.roles.includes(id) ? 'chip chip-ok' : 'chip chip-plain off' })),
+        hasCond: !!sd.cond, cond: sd.cond,
+        now: (selVisible ? 'Hiện' : 'Ẩn') + ' với vai trò ' + ROLE_LBL[role],
+        nowCss: selVisible ? 'color: #0f6b4e;' : 'color: #8a5300;',
+        hasRules: !!sd.rules, rules: (sd.rules || []).map(([b, c]) => ({ b, c })),
+        events: sd.events.map(([on, act, d], i) => ({ i: String(i + 1), on, act, d })), noEvents: sd.events.length === 0
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
