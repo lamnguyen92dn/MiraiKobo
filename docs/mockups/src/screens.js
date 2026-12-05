@@ -10,7 +10,7 @@ export const ROWS = [
     ["PageBuilder", "2a", "Trình dựng trang", 990],
     ["FeatureStore", "2b", "Kho tính năng", 2384],
     ["Workspace", "2c", "Trang của tôi", 1372],
-    ["PackManage", "2d", "Quản lý gói", 1233],
+    ["PackManage", "2d", "Quản lý gói", 1300],
     ["MenuConfig", "2e", "Cấu hình menu", 1510],
   ] },
   { title: "3 · Bảng dữ liệu, công thức, kiểu xem, biểu mẫu và tự động hóa", screens: [
