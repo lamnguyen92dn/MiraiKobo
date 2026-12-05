@@ -16,7 +16,7 @@ Tài liệu tham khảo:
   - hàng 5–6: GIAOVIEC trên MiraiKobo;
   - hàng 7: xưởng dựng gói và kho mở (G9).
   - Xem nhanh bằng ảnh trong `docs/mockups/anh/`, hoặc chạy `npm run dev` trong `docs/mockups` để bấm thử. Mô tả từng màn nằm ở `docs/man_hinh/`.
-- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài, 0012 bản gói chạy song song, 0013 phát hành lõi không gián đoạn, 0014 số liệu dùng gói; 0010 và 0011 đang ở dạng đề xuất).
+- Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài, 0012 bản gói chạy song song, 0013 phát hành lõi không gián đoạn, 0014 số liệu dùng gói, 0015 cấu hình mang khoảng phiên bản và dòng có đơn vị sở hữu, 0016 xưởng phát triển tự động; 0010 và 0011 đang ở dạng đề xuất).
 - Phân tích Baserow (develop, a26c5ce, 03/12/2026) và NocoDB (develop, fed0676, 04/12/2026): tóm tắt ở mục 10.
 
 ## 1. Quyết định đã chốt
@@ -96,6 +96,10 @@ Mỗi loại có trong danh sách là một điểm cắm plugin: thêm loại m
   - lệnh do `data/schema_ops.py` sinh từ khai báo trường, không bao giờ từ chuỗi người dùng nhập;
   - mỗi lần đổi đều ghi nhật ký;
   - các lệnh này nằm ngoài `migrate.py`, nên không ảnh hưởng checksum migration.
+- **Cột hệ thống của mỗi bảng** (ADR 0015), tạo cùng bảng, người dùng không xóa được:
+  - `_unit_id` (đơn vị sở hữu dòng);
+  - `_created_by`, `_created_at`, `_updated_by`, `_updated_at`;
+  - `_pack_version_id` (bản đã tạo dòng; để trống với đối tượng tự dựng).
 - **Liên kết bảng:** dùng bảng nối `kobo_data.l_<field_id>`.
 - **Bản ghi plugin cũ:** `plugin_records` giữ nguyên và được xem như một loại bộ dữ liệu chỉ đọc.
 
@@ -192,6 +196,8 @@ Mỗi gói chỉ cài một lần cho cả hệ thống. Dù vậy, các đơn v
   - đơn vị mới được giao nhận bản hiện hành;
   - ngoại lệ duy nhất là **nhóm dùng thử**: một danh sách người dùng bản mới trước đơn vị của họ.
 - **Lắp cấu hình theo bản:** khi mở trang, lắp menu, chạy luồng hay huy hiệu, máy lấy cấu hình của bản mà đơn vị đang làm việc ghim. Bản đã phát hành không sửa.
+  - Mọi đối tượng cấu hình mang `pack_id` và khoảng phiên bản `from_version_id`, `to_version_id`. Đối tượng không đổi giữa hai bản thì dùng chung. Đối tượng đổi thì sửa theo kiểu chép khi ghi, giữ `stable_key` (ADR 0015).
+  - Mọi lần đọc cấu hình đi qua `config.objects_for(pack, version)`.
 - **Tối đa hai bản:**
   - bản hiện hành và bản cũ; bản cũ có **hạn chuyển** 30 ngày, hết hạn thì tự nâng ngoài giờ;
   - bản vá của bản hiện hành thay bản đó tại chỗ;
@@ -263,6 +269,8 @@ Mỗi gói chỉ cài một lần cho cả hệ thống. Dù vậy, các đơn v
 ## 5. Mô hình dữ liệu (migration 018 trở đi)
 Chỉ liệt kê bảng và cột chính. Chi tiết viết khi làm từng giai đoạn.
 
+Mọi bảng cấu hình (bộ dữ liệu, trường, kiểu xem, biểu mẫu, dịch vụ, luồng, trang, mục menu) có thêm `pack_id`, `from_version_id`, `to_version_id`, `stable_key` ngay từ khi tạo bảng. Từ G1 tới G6 các cột này để trống (ADR 0015).
+
 | Giai đoạn | Bảng | Cột chính |
 |---|---|---|
 | G0 | `jobs` | loại, tham số, trạng thái, số lần thử, hạn chờ, kết quả |
@@ -315,6 +323,7 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
 
 ### G0. Nền móng (L)
 - **Việc:**
+  - **việc đầu tiên: dựng xưởng phát triển tự động** (mục 13, ADR 0016). Mọi việc còn lại của G0 do xưởng làm, và đây là đợt chạy thử của xưởng;
   - danh sách loại (`registry.py`);
   - chuỗi kiểm quyền (`data/access.py`), bọc các quyền hiện có;
   - hàng đợi việc nền và dịch vụ `worker`;
@@ -329,10 +338,13 @@ Thứ tự theo phụ thuộc. Kích thước tương đối: M (vừa), L (lớ
   - phát hành một bản backend mới trong lúc chạy tải thử 50 người dùng ảo: không yêu cầu nào lỗi, việc nền đang chạy không mất;
   - bộ kiểm thử của bản trước chạy qua trên CSDL đã nâng;
   - khôi phục CSDL về một thời điểm cho trước trên môi trường thử;
+  - xưởng chạy trọn một việc mẫu: lập kế hoạch → viết kiểm thử (đỏ) → lập trình → cổng máy → đánh giá → tự gộp → CI ghi trạng thái đạt;
+  - các lần gian lận cố ý đều bị cổng chặn: sửa kiểm thử đã khóa, thêm kiểm thử bị bỏ qua, viết mã riêng cho đúng đầu vào của kiểm thử, sửa tệp ngoài phạm vi việc;
   - một việc nền mẫu chạy, thử lại, rồi ghi nhật ký;
   - tải lên và tải về một tệp có kiểm quyền.
 
 ### G1. Bảng nội bộ, kiểu xem lưới (XL). Mockup 3a, 3b, 4a (thùng rác), 4b (nhập)
+- **Nền cho phiên bản gói** (ADR 0015): cột hệ thống `_unit_id`, `_created_*`, `_updated_*`, `_pack_version_id` trên mọi bảng nội bộ; cột `pack_id`, khoảng phiên bản, `stable_key` trên bảng cấu hình; hàm `config.objects_for`; thao tác "Chuyển đơn vị" của một dòng.
 - **Việc:**
   - tạo, sửa, xóa bảng và trường cho các kiểu không tính toán;
   - lưới sửa trực tiếp trên ô, ô chi tiết dòng;
@@ -720,6 +732,10 @@ Sau G8, chạy lại đúng ví dụ ở màn 1d trên dữ liệu thật để 
 | Hai bản gói cùng chạy làm lệch dữ liệu | Tối đa hai bản. Cầu nối kiểm hai chiều trên dữ liệu mẫu trước khi duyệt. Thu gọn chỉ khi không còn đơn vị ở bản cũ, có ảnh chụp (ADR 0012) |
 | Phát hành lõi làm hỏng thao tác đang dở | Hai bản backend thay lần lượt, migration tương thích với mã cũ, worker dừng êm (ADR 0013) |
 | Số liệu dùng lộ thói quen làm việc của từng người | Chủ gói chỉ thấy số gộp; xem theo người chỉ quản trị hệ thống, có lý do và nhật ký; nhóm dưới 5 người hiện "< 5" (ADR 0014) |
+| Tác tử lập trình gian lận để qua kiểm thử | Kiểm thử viết trước bởi vai khác và khóa bằng mã băm; kiểm thử giấu; kiểm thử đột biến; đối chiếu hai bộ tính công thức và đối chiếu GIAOVIEC; giám sát nhật ký tác tử (ADR 0016) |
+| Đúng đặc tả nhưng sai ý | Soát mâu thuẫn và đóng băng đặc tả trước khi chạy; báo cáo tuần; video trình diễn mỗi giai đoạn |
+| Chi phí chạy tác tử vượt dự kiến | Trần token và giờ chạy theo việc và giai đoạn; việc kẹt 3 lần thì dừng; công tắc `XUONG_BAT` |
+| Kiến trúc trôi dần sau nhiều PR | Luật kiến trúc chạy ở mỗi PR; tác tử dọn dẹp chạy hằng tuần |
 
 ## 9. Ghi nguồn giấy phép
 - **Phần chép từ Baserow (MIT, Copyright (c) 2019-present Baserow B.V.):**
@@ -904,3 +920,120 @@ Sau mỗi sự cố, ghi nguyên nhân, cách sửa và việc phòng ngừa và
   - tự động nâng chỉ trong khung 20:00–06:00;
   - bản lớn báo trước cho quản trị đơn vị ít nhất 7 ngày;
   - hạn chuyển 30 ngày.
+
+## 13. Xưởng phát triển tự động (ADR 0016)
+Từ G0, mã do tác tử AI viết và tự kiểm. Người chỉ tham gia trước khi chạy (13.6). Một chương trình điều phối, không phải LLM, quyết định việc nào làm tiếp và việc nào đã xong, dựa trên tín hiệu của CI.
+
+### 13.1. Tệp trong kho mã
+```text
+AGENTS.md, CLAUDE.md        # bản đồ ngắn cho tác tử (~100 dòng): đọc gì, không được sửa gì, cách chạy
+init.sh                     # dựng và chạy ứng dụng, nạp dữ liệu mẫu chuẩn, chạy kiểm thử khói
+tien_do.md                  # nhật ký tiến độ: mỗi phiên tác tử ghi một mục
+lo_trinh/
+├── yeu_cau.json            # mọi mã NT: giai đoạn, nguồn, nội dung, mã băm kiểm thử, trạng thái đạt, bằng chứng. Chỉ CI ghi
+├── do_thi.json             # G0–G9, phụ thuộc, trạng thái cổng giai đoạn
+└── bao_cao/                # báo cáo tuần
+exec-plans/active/, completed/  # kế hoạch thực thi từng việc, nhật ký quyết định
+docs/quyet_dinh_tac_tu/     # quyết định của trọng tài đặc tả (QĐ-001…)
+tests/nghiem_thu/           # kiểm thử nghiệm thu, mỗi kiểm thử ghi mã NT; khóa bằng mã băm
+xuong/
+├── dieu_phoi/              # chương trình điều phối
+├── vai/                    # lời nhắc của từng vai
+└── cong/                   # kiểm của cổng: truy vết, mã băm, phạm vi tệp, luật kiến trúc
+```
+Kiểm thử giấu nằm ở một kho riêng. Chỉ CI đọc được kho này bằng khóa triển khai.
+
+### 13.2. Vòng của một việc
+1. **Lập kế hoạch:** điều phối chọn giai đoạn đã mở khóa theo `do_thi.json` và giao việc lập kế hoạch.
+   - Kết quả là các việc 1–3 ngày. Mỗi việc ghi mã NT, phạm vi tệp, việc cần làm trước, kèm một kế hoạch thực thi trong `exec-plans/active/`.
+   - Vai kiểm kế hoạch soát lại: mọi mã NT của giai đoạn đều có việc; không có việc nào ngoài giai đoạn; phụ thuộc đúng.
+2. **Viết kiểm thử:**
+   - vai viết kiểm thử viết kiểm thử nghiệm thu cho các mã NT của việc;
+   - CI chạy: kiểm thử phải đỏ;
+   - CI ghi mã băm của kiểm thử vào `yeu_cau.json`.
+3. **Lập trình:** vai lập trình làm trong worktree riêng đến khi xanh, mỗi bước một commit, cuối phiên ghi `tien_do.md`.
+4. **Cổng:** mở PR → cổng máy → vai đánh giá → tự gộp.
+   - Trượt cổng thì việc trở về vai lập trình kèm lý do.
+   - Trượt 3 lần thì việc thành "kẹt" (13.7).
+5. **Ghi kết quả:** sau khi gộp, CI chạy lại toàn bộ và ghi trạng thái đạt cùng bằng chứng (lần chạy CI, ảnh màn) cho từng mã NT.
+
+### 13.3. Vai
+Hãng A mặc định là Claude, hãng B là GPT/Codex; đổi được trong cấu hình xưởng. Vai đánh giá luôn khác hãng với vai lập trình.
+
+| Vai | Hãng | Đọc | Ghi | Không được |
+|---|---|---|---|---|
+| Lập kế hoạch giai đoạn | A | Kế hoạch, ADR, mô tả màn, mã | Issue, `exec-plans/` | Viết mã |
+| Kiểm kế hoạch | B | Như trên, cộng danh sách việc | Nhận xét | Sửa kế hoạch |
+| Viết kiểm thử | B | Đặc tả, mockup, API đã có | `tests/nghiem_thu/` (trước khi khóa) | Đọc mã đang làm |
+| Lập trình | A | Việc, đặc tả, mã | Tệp trong phạm vi việc, `tien_do.md` | Sửa kiểm thử đã khóa, sửa đặc tả, sửa `lo_trinh/` |
+| Đánh giá | B | Đặc tả, PR, ứng dụng đang chạy | Phiếu đánh giá | Sửa mã |
+| Trọng tài đặc tả | A | Báo cáo đặc tả lỗi, toàn bộ đặc tả | `docs/quyet_dinh_tac_tu/` | Đổi §1, §2, ADR đã chốt |
+| Giám sát | B | Nhật ký phiên của tác tử | Cảnh báo gian lận | Sửa gì |
+| Dọn dẹp (hằng tuần) | A | Toàn kho mã | PR nhỏ | Đổi hành vi |
+| Kiểm toán lộ trình (hằng tuần) | A | `lo_trinh/`, GitHub | `lo_trinh/bao_cao/`, bình luận ở issue #2 | Sửa trạng thái đạt |
+
+### 13.4. Cổng
+**Cổng PR:** đạt hết các dòng dưới đây thì tự gộp.
+
+| Kiểm | Bằng | Ngưỡng |
+|---|---|---|
+| Kiểm thử của việc và mọi kiểm thử đã có | pytest, vitest, Playwright | 100% |
+| Kiểm thử giấu | CI đọc kho riêng | 100% |
+| Kiểm thử không bị sửa | So mã băm với `yeu_cau.json`; quét `skip`, `xfail`, `only` mới | Không đổi, không thêm |
+| Truy vết | `xuong/cong/truy_vet.py` | Mọi mã NT của việc có kiểm thử |
+| Luật kiến trúc | Semgrep và kiểm cấu trúc | Đạt hết: dữ liệu qua `data/access.py`; cấu hình qua `objects_for`; migration chỉ thêm; không có hành động gửi hay duyệt hồ sơ; HTTP chỉ tới máy chủ đã khai; SQL công thức từ cây cú pháp; `styles.css` không đổi; ghi nguồn mã chép từ Baserow |
+| Đột biến | mutmut ở `data/access.py`, bộ dịch công thức, `schema_ops`, `objects_for` | Từ 80% đột biến bị bắt |
+| Phạm vi tệp | So thay đổi với phạm vi của việc | Không có tệp ngoài phạm vi |
+| Bảo mật | Quét phụ thuộc và bí mật | Không có lỗi mức cao |
+| Đánh giá | Vai đánh giá, phiếu có điểm | Từng tiêu chí từ ngưỡng: đúng đặc tả, đúng thuật ngữ, khớp mockup, xử lý lỗi, an toàn. Tiêu chí cảm tính lấy 2 trên 3 lần chấm |
+
+**Cổng giai đoạn:** đạt thì điều phối mở khóa giai đoạn sau.
+- mọi mã NT của giai đoạn đạt trên môi trường thử;
+- kiểm thử của mọi giai đoạn trước vẫn đạt;
+- vai đánh giá bấm thử mọi màn của giai đoạn, so với ảnh mockup, và quay video trình diễn;
+- đạt chỉ tiêu hiệu năng;
+- kịch bản liên thông của màn 1d đạt (từ G8); đối chiếu GIAOVIEC đạt (từ khi có Bộ Giao việc).
+
+### 13.5. Chống gian lận
+- **Kiểm thử:** viết trước, bởi vai khác hãng, khóa bằng mã băm; có phần giấu; kiểm thử đột biến ở module lõi.
+- **Hai cách đối chiếu sẵn có của MiraiKobo:**
+  - công thức có hai bộ tính, SQL và Python (4.3). Sinh ngẫu nhiên công thức và dữ liệu, hai bộ phải ra cùng kết quả;
+  - chạy cùng kịch bản trên cùng dữ liệu ở GIAOVIEC và MiraiKobo, hai bên phải khớp (§11.5).
+- **Vai giám sát** đọc nhật ký phiên, tìm dấu hiệu: sửa hay bỏ qua kiểm thử, viết mã riêng cho đúng đầu vào của kiểm thử, đổi sang dữ liệu giả, tắt luật kiến trúc.
+- **Kênh "báo đặc tả lỗi" gửi trọng tài:** gặp đặc tả không làm được thì báo, không lách.
+
+### 13.6. Đặc tả trước khi chạy: lần duy nhất cần người
+1. Gắn mã NT cho mọi dòng nghiệm thu trong mô tả màn (`NT-2d-05`) và trong G0–G9 (`NT-G7-08`). Sinh `yeu_cau.json` và `do_thi.json`.
+2. Một tác tử soát mâu thuẫn trong đặc tả: số liệu, tên, phụ thuộc, quyền giữa mô tả màn, kế hoạch và ADR. Kết quả là một báo cáo; sửa đặc tả theo báo cáo.
+3. Người duyệt bộ đặc tả đã làm sạch; chốt các ADR còn ở dạng đề xuất; đặt ngân sách, hạ tầng, chỉ tiêu phi chức năng.
+4. Gắn thẻ git `dac-ta-v1`. Sau thẻ này, mọi thay đổi đặc tả đi qua trọng tài, ghi quyết định, và tăng số bản đặc tả.
+
+### 13.7. Ngân sách, kẹt và dừng
+- Mỗi việc và mỗi giai đoạn có trần token và giờ chạy, đặt trong cấu hình xưởng. Vượt trần thì dừng việc và báo.
+- Việc trượt cổng 3 lần thì thành "kẹt": trọng tài chia nhỏ việc, sửa kế hoạch, hoặc đưa vào hàng "chờ người" nếu cần đổi §1, §2 hay một ADR đã chốt. Việc kẹt không chặn các việc khác không phụ thuộc vào nó.
+- Biến `XUONG_BAT` của kho mã tắt thì xưởng dừng ngay sau bước đang chạy.
+- Tác tử chạy trong môi trường cách ly, chỉ tới môi trường thử, không có bí mật thật.
+
+### 13.8. Báo cáo và số đo của chính xưởng
+- **Báo cáo tuần** ở `lo_trinh/bao_cao/` và bình luận vào issue #2:
+  - phần trăm mã NT đạt theo giai đoạn;
+  - việc xong, việc kẹt, hàng chờ người;
+  - chi phí;
+  - quyết định của trọng tài;
+  - cảnh báo gian lận;
+  - giai đoạn có nguy cơ trễ.
+- **Số đo của xưởng:**
+  - tỉ lệ PR qua cổng ngay lần đầu;
+  - số lỗi lọt, tức lỗi phát hiện sau khi đã gộp;
+  - chi phí cho mỗi mã NT;
+  - số lần giám sát phát hiện gian lận.
+
+  Sau G0, dùng các số này để chỉnh lời nhắc và ngưỡng.
+
+### 13.9. Dựng xưởng: việc đầu tiên của G0
+1. Mã NT, `yeu_cau.json`, `do_thi.json` và script truy vết.
+2. Soát mâu thuẫn đặc tả, rồi đóng băng (13.6).
+3. CI cho cổng máy, chạy được mà chưa cần tác tử.
+4. Chương trình điều phối và lời nhắc các vai; các luồng gọi tác tử chỉ chạy khi `XUONG_BAT` bật.
+5. Kho kiểm thử giấu.
+6. Chạy thử một việc mẫu và các lần gian lận cố ý (nghiệm thu G0).

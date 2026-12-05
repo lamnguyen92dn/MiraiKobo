@@ -56,6 +56,10 @@ _Tránh_: CSDL, database, không gian làm việc
 Bộ dữ liệu do MiraiKobo lưu và cho sửa. Dữ liệu đồng bộ hoặc nhập một lần cũng nằm ở đây.
 _Tránh_: bảng Airtable, sheet
 
+**Đơn vị sở hữu dòng**:
+Đơn vị mà một dòng của bảng nội bộ thuộc về, lưu ở cột hệ thống của dòng. Dùng cho phạm vi dòng, chọn bản gói xử lý sự kiện và số liệu theo đơn vị. Chỉ đổi qua thao tác Chuyển đơn vị.
+_Tránh_: phòng của người tạo (khi nói về dòng)
+
 **Chế độ lấy dữ liệu**:
 Cách một bộ dữ liệu có dữ liệu từ nguồn: đọc trực tiếp, đồng bộ hoặc nhập một lần.
 _Tránh_: sync mode
@@ -233,3 +237,33 @@ _Tránh_: kỹ năng, competency
 **Hồi tố**:
 Khai một việc đã làm trong quá khứ để được ghi nhận, qua hồ sơ có duyệt.
 _Tránh_: bổ sung việc cũ
+
+### Phát triển
+
+**Xưởng phát triển tự động**:
+Cách MiraiKobo được làm từ G0: tác tử AI viết mã và tự kiểm, chương trình điều phối chọn việc và mở khóa giai đoạn theo tín hiệu của CI.
+_Tránh_: AI tự làm (khi nói về cả hệ thống), pipeline
+
+**Mã nghiệm thu**:
+Mã của một dòng nghiệm thu, như NT-2d-05 hay NT-G7-08. Mỗi mã có ít nhất một kiểm thử ghi đúng mã đó; chỉ CI đánh dấu mã đã đạt.
+_Tránh_: test case (khi nói về yêu cầu), ticket
+
+**Đặc tả đóng băng**:
+Bộ kế hoạch, ADR, mô tả màn và mockup đã soát mâu thuẫn và được người duyệt trước khi xưởng chạy, gắn thẻ dac-ta-v1. Sau đó chỉ đổi qua trọng tài đặc tả.
+_Tránh_: yêu cầu cuối cùng, spec chốt
+
+**Cổng**:
+Bộ kiểm do máy chạy, quyết định một PR được gộp hay một giai đoạn được coi là xong.
+_Tránh_: review (khi do máy kiểm), quality gate
+
+**Kiểm thử giấu**:
+Phần kiểm thử nghiệm thu nằm ở kho riêng, tác tử lập trình không đọc được, chỉ CI chạy.
+_Tránh_: holdout, test bí mật
+
+**Trọng tài đặc tả**:
+Vai tác tử làm rõ chỗ đặc tả mơ hồ hay mâu thuẫn theo thứ bậc của đặc tả, ghi lại quyết định. Không được đổi nguyên tắc hay ADR đã chốt.
+_Tránh_: product owner, người quyết định
+
+**Việc kẹt**:
+Việc trượt cổng ba lần hoặc vượt ngân sách; trọng tài chia nhỏ hay lập lại kế hoạch, hoặc đưa vào hàng chờ người.
+_Tránh_: blocked (khi chỉ là đang chờ việc khác)
