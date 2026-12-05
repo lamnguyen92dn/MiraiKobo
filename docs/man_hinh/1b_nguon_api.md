@@ -1,6 +1,6 @@
 # 1b · Nguồn dữ liệu API
 
-- **Mockup:** [docs/mockups/ApiSource.dc.html](../mockups/ApiSource.dc.html)
+- **Mockup:** [docs/mockups/src/screens/ApiSource.jsx](../mockups/src/screens/ApiSource.jsx)
 - **Giai đoạn:** G2 (mục 6 G2: nguồn API, lớp Dịch vụ dùng chung, mục "Dùng ở"; §4.7; bảng `dataset_sources`, `services` ở §5)
 - **Gói:** Không có (màn nền tảng). Kết nối mẫu "Danh mục thiết bị" thuộc riêng gói Đặt phòng họp.
 - **Người dùng:**

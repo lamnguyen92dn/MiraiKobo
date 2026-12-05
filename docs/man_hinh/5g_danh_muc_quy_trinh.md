@@ -1,6 +1,6 @@
 # 5g · Danh mục quy trình
 
-- **Mockup:** [docs/mockups/GvProcesses.dc.html](../mockups/GvProcesses.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvProcesses.jsx](../mockups/src/screens/GvProcesses.jsx)
 - **Giai đoạn:** G5 (biểu mẫu, hồ sơ, tuyến duyệt, quy tắc), G6 (luồng); G7 (gói, phần mở rộng); §11.1, §11.2, §11.4 của kế hoạch
 - **Gói:** trang của Bộ Giao việc ở đơn vị. Mỗi quy trình thuộc gói của nó; danh sách xếp theo gói và đầu khung sơ đồ ghi mã gói:
   - `giao_viec`: Giao việc, Đề xuất công việc, Điều chỉnh công việc, Gia hạn, Báo hoàn thành, Hủy công việc, Mở lại / Nhập lại hồ sơ, Bàn giao khi chuyển phòng;

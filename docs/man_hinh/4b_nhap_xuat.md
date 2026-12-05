@@ -1,6 +1,6 @@
 # 4b · Nhập và xuất dữ liệu
 
-- **Mockup:** [docs/mockups/ImportExport.dc.html](../mockups/ImportExport.dc.html)
+- **Mockup:** [docs/mockups/src/screens/ImportExport.jsx](../mockups/src/screens/ImportExport.jsx)
 - **Giai đoạn:** G1 cho nhập, G4 cho xuất (§6 G1, G4)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:**

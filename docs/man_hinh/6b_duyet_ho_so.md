@@ -1,6 +1,6 @@
 # 6b · Duyệt hồ sơ
 
-- **Mockup:** [docs/mockups/GvApprovals.dc.html](../mockups/GvApprovals.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvApprovals.jsx](../mockups/src/screens/GvApprovals.jsx)
 - **Giai đoạn:** G5 (hồ sơ, tuyến duyệt, quy tắc kiểm tra), G6 (luồng áp kết quả); mục 11.1, 11.2 của kế hoạch
 - **Gói:** `giao_viec` (4 loại hồ sơ: Đề xuất công việc, Điều chỉnh công việc, Hoàn thành công việc, Gia hạn công việc)
 - **Người dùng:**

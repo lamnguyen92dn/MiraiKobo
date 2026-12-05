@@ -1,6 +1,6 @@
 # 3a · Bảng dữ liệu
 
-- **Mockup:** [docs/mockups/Tables.dc.html](../mockups/Tables.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Tables.jsx](../mockups/src/screens/Tables.jsx)
 - **Giai đoạn:** G1 (§6 G1; lưu trữ §4.2; quyền §4.5). Bộ lọc lồng nhóm Và/Hoặc, gom nhóm và dòng tóm tắt chân cột trên mockup là phần của G4, vẽ sẵn trên lưới G1 (G1 chỉ có bộ lọc một tầng và sắp xếp).
 - **Gói:** Không có (màn nền tảng). Bảng mẫu thuộc gói Đặt phòng họp.
 - **Người dùng:** người có quyền xem bộ dữ liệu theo chuỗi kiểm quyền (§4.5). Ba mức dùng trong tài liệu này:

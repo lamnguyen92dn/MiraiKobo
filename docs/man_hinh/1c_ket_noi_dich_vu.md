@@ -1,6 +1,6 @@
 # 1c · Kết nối và dịch vụ dùng chung
 
-- **Mockup:** [docs/mockups/LinkMap.dc.html](../mockups/LinkMap.dc.html)
+- **Mockup:** [docs/mockups/src/screens/LinkMap.jsx](../mockups/src/screens/LinkMap.jsx)
 - **Giai đoạn:** G2 (lớp Kết nối và Dịch vụ, §4.7; bảng `data_connections`, `services` ở §5). G5, G6, G7, G8 dùng lại, không tự viết truy vấn.
 - **Gói:** Không có (sơ đồ kiến trúc).
 - **Người dùng:** đây là sơ đồ kiến trúc, không phải màn của ứng dụng. Dành cho đội phát triển và người duyệt thiết kế. Không có quyền riêng.

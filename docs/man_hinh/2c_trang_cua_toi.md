@@ -1,6 +1,6 @@
 # 2c · Trang của tôi
 
-- **Mockup:** [docs/mockups/Workspace.dc.html](../mockups/Workspace.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Workspace.jsx](../mockups/src/screens/Workspace.jsx)
 - **Giai đoạn:** G8 (mục 6 G8; §4.6, §4.7; bảng `home_layouts`, `unit_pinned_blocks` ở §5)
 - **Gói:** Không có (màn nền tảng).
 - **Người dùng:** mọi người đã đăng nhập (mockup: Vũ Hoàng Nam · Nhân viên · Phòng PTPM). Mỗi người chỉ sửa bố cục của mình. Tiện ích ghim do quản trị đơn vị đặt ở chế độ "Bố cục đơn vị" của chính màn này; nhân viên không bỏ được.

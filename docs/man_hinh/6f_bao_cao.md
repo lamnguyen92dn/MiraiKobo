@@ -1,6 +1,6 @@
 # 6f · Báo cáo
 
-- **Mockup:** [docs/mockups/GvReports.dc.html](../mockups/GvReports.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvReports.jsx](../mockups/src/screens/GvReports.jsx)
 - **Giai đoạn:** G4 (kiểu xem khóa, xuất, kiểu xem cây), G7 (trang có tiện ích, hiển thị theo vai trò); G2 cho dịch vụ tổng hợp; mục 11.1, 11.2, 11.4 của kế hoạch
 - **Gói:** `bao_cao_tong_hop` (Danh mục báo cáo, Tình hình công việc, Tổng hợp đơn vị). Báo cáo nào cần gói tùy chọn thì chỉ hiện khi đơn vị có gói đó: nhóm Báo cáo tuần cần `bao_cao_tuan`, nhóm Dự án cần `du_an`, Điểm K cần `diem_k`, các báo cáo KNL và tab Kết quả công việc cần `knl`, "Công việc hồi tố" cần `hoi_to`, "Tài liệu của công việc, dự án" cần `tai_lieu`. Phòng Tổng hợp có đủ các gói này nên thấy cả 22 báo cáo và tab Kết quả công việc
 - **Người dùng:**

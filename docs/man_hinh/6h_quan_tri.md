@@ -1,6 +1,6 @@
 # 6h · Quản trị
 
-- **Mockup:** [docs/mockups/GvAdmin.dc.html](../mockups/GvAdmin.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvAdmin.jsx](../mockups/src/screens/GvAdmin.jsx)
 - **Giai đoạn:** G7 (giao gói theo cây đơn vị, kiểm phụ thuộc, cài đặt gói theo đơn vị, móc của gói vào sự kiện lõi); G1 cho bảng danh mục; G3 cho giá trị theo ngày hiệu lực; G6 cho kênh gửi; mục 11.1, 11.2, 11.4 của kế hoạch
 - **Gói:** theo mục.
   - Danh mục thuộc gói: Phân loại công việc (`giao_viec`), Tiêu chí Điểm K (`diem_k`), Danh mục KNL và KNL cá nhân (`knl`).

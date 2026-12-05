@@ -1,6 +1,6 @@
 # 4c · Webhook
 
-- **Mockup:** [docs/mockups/Webhooks.dc.html](../mockups/Webhooks.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Webhooks.jsx](../mockups/src/screens/Webhooks.jsx)
 - **Giai đoạn:** G6, phần webhook gửi ra (§6 G6; §5 `webhook_subscriptions`, `webhook_deliveries`)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:** người quản lý bảng (đơn vị có quyền Quản lý gói hoặc quyền quản lý trên bộ dữ liệu). Webhook chạy với quyền của người tạo, được kiểm lại mỗi lần gửi.

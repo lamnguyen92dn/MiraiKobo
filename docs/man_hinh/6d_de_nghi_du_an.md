@@ -1,6 +1,6 @@
 # 6d · Đề nghị và phê duyệt dự án
 
-- **Mockup:** [docs/mockups/GvProjectFlow.dc.html](../mockups/GvProjectFlow.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvProjectFlow.jsx](../mockups/src/screens/GvProjectFlow.jsx)
 - **Giai đoạn:** G5 (biểu mẫu nhiều bước đích hồ sơ và đích dòng, sửa khi duyệt, tuyến duyệt), G7 (lưới nhập, trang Báo cáo tiến độ); mục 11 của kế hoạch
 - **Gói:** `du_an`. Bước 3 (ma trận KNL) là phần mở rộng của `knl`
 - **Người dùng:**

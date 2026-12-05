@@ -1,6 +1,6 @@
 # 4a · Thùng rác và ảnh chụp
 
-- **Mockup:** [docs/mockups/Trash.dc.html](../mockups/Trash.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Trash.jsx](../mockups/src/screens/Trash.jsx)
 - **Giai đoạn:** G1 cho thùng rác (`trash_items`), G7 cho ảnh chụp (`snapshots`) (§5, §6 G1, G7)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:** người trong đơn vị, chỉ thấy mục của đơn vị mình.

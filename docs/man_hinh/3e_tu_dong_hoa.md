@@ -1,6 +1,6 @@
 # 3e · Tự động hóa
 
-- **Mockup:** [docs/mockups/Automations.dc.html](../mockups/Automations.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Automations.jsx](../mockups/src/screens/Automations.jsx)
 - **Giai đoạn:** G6 (§6 G6; §4.7; D3)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:** người có quyền Quản lý gói hoặc quyền quản lý trên luồng (§4.5 bước 3). Người đó dựng, chạy thử, xuất bản và đổi trạng thái luồng. Luồng chạy với quyền của người xuất bản, được kiểm lại mỗi lần chạy.

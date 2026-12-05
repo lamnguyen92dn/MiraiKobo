@@ -1,6 +1,6 @@
 # 2a · Trình dựng trang
 
-- **Mockup:** [docs/mockups/PageBuilder.dc.html](../mockups/PageBuilder.dc.html)
+- **Mockup:** [docs/mockups/src/screens/PageBuilder.jsx](../mockups/src/screens/PageBuilder.jsx)
 - **Giai đoạn:** G7 (mục 6 G7 "Trình dựng trang"; §4.1 `element_types`, `page_data_source_types`, `page_action_types`; §4.7; bảng `pages`, `page_elements`, `page_data_sources`, `page_workflow_actions`, `snapshots` ở §5)
 - **Gói:** Không có (màn nền tảng). Trang mẫu thuộc gói Đặt phòng họp.
 - **Người dùng:**

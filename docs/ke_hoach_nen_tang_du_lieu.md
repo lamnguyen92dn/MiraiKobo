@@ -11,10 +11,11 @@ Mục tiêu: chuyển MiraiKobo từ "ứng dụng hai thủ tục có trợ lý
 Lõi hiện có vẫn giữ nguyên: trợ lý, quy tắc, phê duyệt, nhật ký, phân quyền.
 
 Tài liệu tham khảo:
-- Mockup: `docs/mockups/`, 34 màn trong 6 hàng:
+- Mockup: `docs/mockups/`, 41 màn React + Tailwind trong 7 hàng:
   - hàng 1–4: nền tảng;
-  - hàng 5–6: GIAOVIEC trên MiraiKobo.
-  - Xem nhanh bằng ảnh trong `docs/mockups/anh/` hoặc HTML tĩnh trong `docs/mockups/xem_tinh/`. Mô tả từng màn nằm ở `docs/man_hinh/`.
+  - hàng 5–6: GIAOVIEC trên MiraiKobo;
+  - hàng 7: xưởng dựng gói và kho mở (G9).
+  - Xem nhanh bằng ảnh trong `docs/mockups/anh/`, hoặc chạy `npm run dev` trong `docs/mockups` để bấm thử. Mô tả từng màn nằm ở `docs/man_hinh/`.
 - Thuật ngữ: `GLOSSARY.md`. Quyết định: `docs/adr/` (ADR 0001–0006 ứng với D0–D5, 0007 Dịch vụ dùng chung, 0008 chia gói, 0009 menu động, 0010 người dùng dựng gói, 0011 quyền gói cấp lúc cài; 0010 và 0011 đang ở dạng đề xuất).
 - Phân tích Baserow (develop, a26c5ce, 03/12/2026) và NocoDB (develop, fed0676, 04/12/2026): tóm tắt ở mục 10.
 
@@ -474,7 +475,7 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - nhân viên không ẩn được khối đơn vị ghim;
   - câu "thêm lịch họp tuần này của phòng tôi" tạo đúng khối.
 
-### G9. Xưởng dựng gói và kho mở cho người dùng (XL). Mockup 7a–7g (chưa dựng)
+### G9. Xưởng dựng gói và kho mở cho người dùng (XL). Mockup 7a–7g
 Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi đưa lên kho, không cần lập trình viên. Đội phát triển chỉ viết **loại** mới bằng mã (ADR 0010). Gói chạy bằng quyền được cấp lúc cài, không bằng quyền người dựng (ADR 0011).
 
 - **Hai tầng dựng:**
@@ -541,7 +542,7 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - **ngừng phát triển:** gói không nhận cài mới; đơn vị đang dùng được báo và có hạn chuyển; chủ gói chuyển được cho đơn vị khác;
   - mọi lần gửi, duyệt, cài, cấp quyền, tạm dừng đều ghi nhật ký lõi;
   - hỗ trợ người dựng: mẫu khởi đầu, hướng dẫn ngay trong xưởng, kênh hỏi đáp của người dựng.
-- **Màn** (mockup chưa dựng):
+- **Màn:**
   - 7a Gói của tôi: các gói người dựng đang làm, tầng, phiên bản, đơn vị dùng, lỗi, phản hồi; nút Tạo gói;
   - 7b Xưởng dựng gói: cây đối tượng của gói, phụ thuộc, quyền xin, dữ liệu mẫu, chạy thử với vai trò, phiên bản;
   - 7c Đóng gói từ có sẵn: chọn đối tượng, máy dò phụ thuộc, biến thành tham số khi cài;
@@ -550,7 +551,7 @@ Người dùng nghiệp vụ tự dựng gói bằng các loại có sẵn rồi
   - 7f Trang gói trong kho và hộp cài có cấp quyền (bổ sung cho 2b, 2d);
   - 7g Sức khỏe gói: cho chủ gói và cho quản trị hệ thống, có Tạm dừng gói.
 - **Nghiệm thu:**
-  - một chuyên viên Phòng Hành chính đóng gói "Đăng ký xe công tác" từ bảng, biểu mẫu, luồng của phòng mà không cần lập trình viên. Gói chạy thử trong đơn vị, mời Phòng Kỹ thuật dùng thử, rồi gửi lên kho. Gói được duyệt, đơn vị khác cài và cấp quyền;
+  - Phạm Thu Hà (chuyên viên Phòng Tổng hợp) đóng gói "Đăng ký suất ăn" từ bảng, biểu mẫu, luồng mà phòng đang dùng, không cần lập trình viên. Gói chạy trong đơn vị, mời Phòng Kỹ thuật dùng thử (0.9.2), rồi gửi bản 1.0.0 lên tầng Toàn công ty. Gói được duyệt; quản trị cài, cấp quyền rồi giao cho đơn vị khác;
   - gói xin gọi máy chủ chưa khai thì bị kiểm tự động chặn;
   - người dựng nghỉ việc, luồng của gói vẫn chạy;
   - bản cập nhật chỉ thêm trường thì tự duyệt; bản xóa trường phải duyệt và có bước chuyển dữ liệu;

@@ -1,6 +1,6 @@
 # 1a · Kết nối CSDL và đồng bộ bảng
 
-- **Mockup:** [docs/mockups/Main.dc.html](../mockups/Main.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Main.jsx](../mockups/src/screens/Main.jsx)
 - **Giai đoạn:** G2 (mục 6 G2; §4.2, §4.4, §4.7; bảng `data_connections`, `dataset_sources`, `sync_runs` ở §5). Chế độ "Đồng bộ" và "Nhập một lần" cần bảng nội bộ của G1.
 - **Gói:** Không có (màn nền tảng).
 - **Người dùng:** quản trị hệ thống (mockup: Trần Minh Quân · Quản trị hệ thống · Phòng CNTT). Chỉ quản trị tạo, sửa kết nối, đặt lại bí mật và duyệt khác biệt cấu trúc. Người khác không thấy mục "Nguồn dữ liệu".

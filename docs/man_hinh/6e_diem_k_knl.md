@@ -1,6 +1,6 @@
 # 6e · Điểm K và đánh giá năng lực
 
-- **Mockup:** [docs/mockups/GvEvaluation.dc.html](../mockups/GvEvaluation.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvEvaluation.jsx](../mockups/src/screens/GvEvaluation.jsx)
 - **Giai đoạn:** G5 (biểu mẫu, hồ sơ "Duyệt K" và "Xét duyệt phiếu KNL", quy tắc, sửa khi duyệt), G6 (luồng nhắc), G7 (trang); mục 11 của kế hoạch
 - **Gói:** `diem_k` (phần Điểm K), `knl` (phần Đánh giá KNL 6 tháng). Hai gói giao riêng; phần nào không có gói thì ẩn nút chọn phân hệ tương ứng
 - **Người dùng:**

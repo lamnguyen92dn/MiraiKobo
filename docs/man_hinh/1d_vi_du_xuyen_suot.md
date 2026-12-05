@@ -1,6 +1,6 @@
 # 1d · Từ công thức đến giao diện: phiếu quá hạn
 
-- **Mockup:** [docs/mockups/Journey.dc.html](../mockups/Journey.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Journey.jsx](../mockups/src/screens/Journey.jsx)
 - **Giai đoạn:** G1–G8 (mục 6 "Nghiệm thu liên thông (mockup 1d)"; §4.7)
 - **Gói:** Không có (tình huống minh họa).
 - **Người dùng:** đây là tình huống minh họa, không phải màn của ứng dụng. Nhân vật trong tình huống, đều ở Phòng Tổng hợp:

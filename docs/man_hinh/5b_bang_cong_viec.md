@@ -1,6 +1,6 @@
 # 5b · Bảng Công việc
 
-- **Mockup:** [docs/mockups/GvData.dc.html](../mockups/GvData.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvData.jsx](../mockups/src/screens/GvData.jsx)
 - **Giai đoạn:** G1, G3, G4 (mục 6 G1, G3, G4; §11.1 ba hàng đầu; §11.4 của kế hoạch)
 - **Gói:** `giao_viec` (bảng Công việc, Loại việc, Phiên bản công việc; công thức Tình trạng thời hạn; 4 kiểu xem)
 - **Người dùng:**

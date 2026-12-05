@@ -1,6 +1,6 @@
 # 6i · Mức độ dùng AI
 
-- **Mockup:** [docs/mockups/GvAI.dc.html](../mockups/GvAI.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvAI.jsx](../mockups/src/screens/GvAI.jsx)
 - **Giai đoạn:** G2 (nguồn API chỉ đọc, đồng bộ vào bảng, dịch vụ), G7 (trang, phần tử, thẻ mở rộng); G4 kiểu xem và xuất, G5 biểu mẫu gắn phiên, G6 luồng; mục 11.1, 11.2, 11.4 của kế hoạch
 - **Gói:** `muc_do_dung_ai` (không cần gói nào khác; có `giao_viec` thì mở rộng). Tab "Phiên chưa gắn" và thẻ "Mức độ dùng AI" trong Chi tiết công việc là phần mở rộng, chỉ có khi đơn vị có thêm `giao_viec`
 - **Người dùng:**

@@ -1,6 +1,6 @@
 # 6c · Dự án
 
-- **Mockup:** [docs/mockups/GvProjects.dc.html](../mockups/GvProjects.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvProjects.jsx](../mockups/src/screens/GvProjects.jsx)
 - **Giai đoạn:** G4 (kiểu xem thẻ, dòng thời gian, xuất Excel), G7 (trang Tổng quan dự án, Chi tiết dự án); G3 cho công thức; mục 11 của kế hoạch
 - **Gói:** `du_an`. Thẻ Báo cáo tuần là phần mở rộng của `bao_cao_tuan`; thẻ Tài liệu là phần mở rộng của `tai_lieu`; biểu đồ theo KNL và thẻ Thành viên – KNL cần `knl`
 - **Người dùng:**

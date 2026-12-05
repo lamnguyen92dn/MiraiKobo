@@ -1,6 +1,6 @@
 # 5c · Quy trình công việc và hồ sơ chờ duyệt
 
-- **Mockup:** [docs/mockups/GvWorkflow.dc.html](../mockups/GvWorkflow.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvWorkflow.jsx](../mockups/src/screens/GvWorkflow.jsx)
 - **Giai đoạn:** G5 (mục 6 G5: biểu mẫu đích hồ sơ), G6 (luồng "Áp kết quả…"), G7 (phần mở rộng thêm loại hồ sơ vào hộp chung, đối tượng "Quy trình"); §11.1, §11.2, §11.4 của kế hoạch
 - **Gói:** `giao_viec` (sơ đồ trạng thái; 4 loại hồ sơ hiện trên màn: Đề xuất công việc, Điều chỉnh công việc, Hoàn thành công việc, Gia hạn công việc; mục Hồ sơ chờ duyệt). Loại hồ sơ khác là phần mở rộng: `du_an` (Đề nghị dự án, hàng chờ "Phê duyệt dự án"; Hoàn thành việc chi tiết), `knl` (Xét duyệt phiếu KNL), `diem_k` (Duyệt K), `hoi_to` (Hồi tố). Chip trên màn ghi tên gói: "Gói Giao việc", "Gói Dự án", "Gói Khung năng lực và đánh giá KNL", "Gói Điểm K tháng", "Gói Hồi tố".
 - **Người dùng:**

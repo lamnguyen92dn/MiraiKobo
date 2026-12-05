@@ -1,6 +1,6 @@
 # 2e · Cấu hình menu
 
-- **Mockup:** [docs/mockups/MenuConfig.dc.html](../mockups/MenuConfig.dc.html)
+- **Mockup:** [docs/mockups/src/screens/MenuConfig.jsx](../mockups/src/screens/MenuConfig.jsx)
 - **Giai đoạn:** G7 (mục "Menu động, cấu hình được" của G7; bảng `nav_items`, `nav_layouts`, `user_nav_prefs`, `snapshots` ở §5; §4.5 chuỗi kiểm quyền; §11.4 cho các gói mẫu; ADR 0009)
 - **Gói:** Không có (màn nền tảng). Mục mẫu đến từ lõi, Bộ Giao việc (`giao_viec`, `bao_cao_tuan`, `du_an`, `diem_k`, `knl`, `tai_lieu`, `bao_cao_tong_hop`, `muc_do_dung_ai`, `nhac_han` cho huy hiệu), các gói lõi Nghỉ phép, Quyền truy cập, Đặt phòng họp.
 - **Người dùng:**

@@ -1,6 +1,6 @@
 # 5e · Tổng quan và chi tiết công việc
 
-- **Mockup:** [docs/mockups/GvInterface.dc.html](../mockups/GvInterface.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvInterface.jsx](../mockups/src/screens/GvInterface.jsx)
 - **Giai đoạn:** G7 (mục 6 G7: trình dựng trang), §4.7, §11.1, §11.4 của kế hoạch
 - **Gói:** `giao_viec` (trang "Tổng quan Giao việc", "Chi tiết công việc"). Phần tử từ phần mở rộng của gói khác:
   - `bao_cao_tuan`: nút và thẻ "Gửi báo cáo tuần", thẻ "Báo cáo tiến độ";

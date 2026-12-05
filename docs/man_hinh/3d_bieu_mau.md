@@ -1,6 +1,6 @@
 # 3d · Biểu mẫu
 
-- **Mockup:** [docs/mockups/FormBuilder.dc.html](../mockups/FormBuilder.dc.html)
+- **Mockup:** [docs/mockups/src/screens/FormBuilder.jsx](../mockups/src/screens/FormBuilder.jsx)
 - **Giai đoạn:** G5 (§6 G5; D2)
 - **Gói:** Không có (màn nền tảng). Thủ tục mẫu "Cấp văn phòng phẩm" khai trong gói.
 - **Người dùng:**

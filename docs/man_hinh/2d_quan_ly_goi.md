@@ -1,6 +1,6 @@
 # 2d · Quản lý gói
 
-- **Mockup:** [docs/mockups/PackManage.dc.html](../mockups/PackManage.dc.html)
+- **Mockup:** [docs/mockups/src/screens/PackManage.jsx](../mockups/src/screens/PackManage.jsx)
 - **Giai đoạn:** G7 (mục 6 G7: giao diện kho theo kho mẫu của Baserow, giao quyền theo cây đơn vị, duyệt gói đơn vị gửi, "Gói phụ thuộc và mở rộng gói khác", cài đặt gói theo đơn vị, bộ gói, gỡ gói; §4.5 bước 2; §11.4; bảng `feature_packs`, `feature_pack_versions`, `pack_assignments`, `pack_reviews`, `feature_pack_dependencies`, `pack_extensions`, `feature_pack_bundles`, `pack_unit_settings`, `snapshots` ở §5)
 - **Gói:** Không có (màn quản trị gói).
 - **Người dùng:**

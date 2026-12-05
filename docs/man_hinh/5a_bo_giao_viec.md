@@ -1,6 +1,6 @@
 # 5a · Bộ Giao việc
 
-- **Mockup:** [docs/mockups/GvPack.dc.html](../mockups/GvPack.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvPack.jsx](../mockups/src/screens/GvPack.jsx)
 - **Giai đoạn:** G7 (mục 6 G7: "Kho tính năng và giao gói", "Gói phụ thuộc và mở rộng gói khác"), G2 (kết nối PostgreSQL chỉ đọc, đồng bộ); §11.3, §11.4 của kế hoạch
 - **Gói:** bộ gói "Bộ Giao việc", gồm 10 gói: `giao_viec`, `nhac_han`, `bao_cao_tuan`, `du_an`, `diem_k`, `knl`, `hoi_to`, `tai_lieu`, `bao_cao_tong_hop`, `muc_do_dung_ai`.
 - **Người dùng:**

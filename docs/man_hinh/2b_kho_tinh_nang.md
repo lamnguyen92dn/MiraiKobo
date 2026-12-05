@@ -1,6 +1,6 @@
 # 2b · Kho tính năng
 
-- **Mockup:** [docs/mockups/FeatureStore.dc.html](../mockups/FeatureStore.dc.html)
+- **Mockup:** [docs/mockups/src/screens/FeatureStore.jsx](../mockups/src/screens/FeatureStore.jsx)
 - **Giai đoạn:** G7 (mục 6 G7 "Kho tính năng và giao gói", "Gói phụ thuộc và mở rộng gói khác"; §11.4; bảng `feature_packs`, `feature_pack_versions`, `pack_assignments`, `feature_pack_dependencies`, `pack_extensions`, `feature_pack_bundles` ở §5)
 - **Gói:** Không có (màn quản trị gói).
 - **Người dùng:** quản trị hệ thống (mockup: Trần Minh Quân · Quản trị hệ thống · Phòng CNTT): cài, cập nhật, giao gói. Người khác không thấy nhóm "Quản trị" trên thanh bên.

@@ -1,6 +1,6 @@
 # 6a · Giao việc, đề xuất, hồi tố
 
-- **Mockup:** [docs/mockups/GvTaskForm.dc.html](../mockups/GvTaskForm.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvTaskForm.jsx](../mockups/src/screens/GvTaskForm.jsx)
 - **Giai đoạn:** G5 (biểu mẫu hai đích), G7 (trang, phần tử trên trang, gói); mục 11 của kế hoạch
 - **Gói:** `giao_viec` (tab Giao việc, Đề xuất công việc). Tab Hồi tố thuộc `hoi_to`. Ma trận phân bổ KNL là phần mở rộng của `knl`
 - **Người dùng:**

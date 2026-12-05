@@ -1,6 +1,6 @@
 # Mô tả màn hình
 
-Mỗi màn trên canvas mockup có một file mô tả ở thư mục này. File mockup gốc (`.dc.html`) nằm ở `docs/mockups/`; xem nhanh bằng ảnh `docs/mockups/anh/` hoặc HTML tĩnh `docs/mockups/xem_tinh/`.
+Mỗi màn mockup có một file mô tả ở thư mục này. Mockup là màn React + Tailwind trong `docs/mockups/src/screens/`. Xem nhanh bằng ảnh `docs/mockups/anh/`, hoặc chạy `npm run dev` trong `docs/mockups` để bấm thử (xem `docs/mockups/README.md`).
 
 Mockup chỉ vẽ giao diện. Mục đích, dữ liệu, quy tắc, quyền và cách nghiệm thu của từng màn ghi ở đây. Khi mockup và kế hoạch khác nhau, theo `docs/ke_hoach_nen_tang_du_lieu.md` và các ADR trong `docs/adr/`, rồi sửa lại mockup.
 
@@ -42,13 +42,20 @@ Mockup chỉ vẽ giao diện. Mục đích, dữ liệu, quy tắc, quyền và
 | 6g | Kho tài liệu | G1, G4 | [6g_kho_tai_lieu.md](6g_kho_tai_lieu.md) |
 | 6h | Quản trị | G7 | [6h_quan_tri.md](6h_quan_tri.md) |
 | 6i | Mức độ dùng AI | G2, G7 | [6i_muc_do_dung_ai.md](6i_muc_do_dung_ai.md) |
+| 7a | Gói của tôi | G9 | [7a_goi_cua_toi.md](7a_goi_cua_toi.md) |
+| 7b | Xưởng dựng gói | G9 | [7b_xuong_dung_goi.md](7b_xuong_dung_goi.md) |
+| 7c | Đóng gói từ có sẵn | G9 | [7c_dong_goi_tu_co_san.md](7c_dong_goi_tu_co_san.md) |
+| 7d | Kiểm tra và gửi lên kho | G9 | [7d_kiem_tra_gui_kho.md](7d_kiem_tra_gui_kho.md) |
+| 7e | Duyệt gói | G9 | [7e_duyet_goi.md](7e_duyet_goi.md) |
+| 7f | Trang gói trong kho và hộp cài có cấp quyền | G9 | [7f_trang_goi_hop_cai.md](7f_trang_goi_hop_cai.md) |
+| 7g | Sức khỏe gói | G9 | [7g_suc_khoe_goi.md](7g_suc_khoe_goi.md) |
 
 ## Khung một file mô tả
 
 ```markdown
 # <mã> · <Tên màn>
 
-- **Mockup:** [docs/mockups/<File>.dc.html](../mockups/<File>.dc.html)
+- **Mockup:** [docs/mockups/src/screens/<File>.jsx](../mockups/src/screens/<File>.jsx)
 - **Giai đoạn:** G… (mục … của kế hoạch)
 - **Gói:** <mã gói> (chỉ với màn của gói)
 - **Người dùng:** ai mở được màn này, với quyền nào

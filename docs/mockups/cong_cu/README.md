@@ -1,13 +1,12 @@
 # Công cụ mockup
 
-Chạy trong Git Bash, từ thư mục `docs/mockups`.
+Chạy trong Git Bash, từ thư mục `docs/mockups`, sau khi đã `npm install`.
 
 | Lệnh | Việc |
 |---|---|
-| `python -I cong_cu/kiem_tra_lop.py ../../frontend/src/styles.css <Màn>.dc.html` | Kiểm lớp CSS không có trong `styles.css` hay `<helmet>`, `sc-for`/`sc-if` nằm trong bảng, thẻ không cân. Phải in `ok` |
-| `node cong_cu/kiem_tra_cho_trong.js <Màn>.dc.html` | Kiểm mọi `{{chỗ trống}}` đều có giá trị. Chỉ được còn `false true` |
-| `node cong_cu/chay_thu.js <Màn>.dc.html '[{}, {"tab":"x"}]'` | Chạy logic của màn với từng trạng thái, báo lỗi nếu có |
-| `sh cong_cu/xuat_anh.sh [Màn ...]` | Tạo lại `xem_tinh/` và `anh/` (cần Node.js và Edge) |
-| `python -I cong_cu/xep_canvas.py canvas.json .` | Xếp lại `canvas.json` theo 6 hàng, tiêu đề và chiều cao lấy từ từng màn |
+| `sh cong_cu/chup_anh.sh [Tên ...]` | Dựng app, chạy bản xem trước ở cổng 5181, chụp `anh/<mã>_<Tên>.png` bằng Edge. Chiều cao lấy từ `src/screens.js`. `OUT=<thư mục>` để chụp ra chỗ khác |
+| `python -I cong_cu/so_anh.py <thư mục ảnh cũ> <thư mục ảnh mới> [thư mục ảnh khác biệt]` | So từng điểm ảnh hai bộ ảnh cùng tên, in tỉ lệ lệch; ảnh khác biệt tô đỏ chỗ lệch. Cần Pillow |
+| `node cong_cu/tw.mjs "padding:1px 8px;color:#6b7280"` | Đổi khai báo CSS sang lớp Tailwind theo theme của mockup (`py-px px-2 text-muted`) |
+| `cong_cu/tw_props.mjs` | Thư viện: tra thuộc tính CSS của một lớp Tailwind (`loadProps`) và gộp lớp không trùng thuộc tính (`mergeClasses`) |
 
-Thêm màn mới thì thêm một dòng vào danh sách hàng trong `xep_canvas.py`. Chiều cao màn là `"$preview":{"width":1440,"height":…}` trong file `.dc.html`.
+Sửa một màn thì chụp lại ảnh của màn đó. Muốn chắc không đổi giao diện ngoài ý muốn, chụp trước khi sửa ra một thư mục khác rồi so bằng `so_anh.py`.

@@ -1,6 +1,6 @@
 # 5d · Tự động hóa: nhắc hạn và thông báo
 
-- **Mockup:** [docs/mockups/GvAutomation.dc.html](../mockups/GvAutomation.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvAutomation.jsx](../mockups/src/screens/GvAutomation.jsx)
 - **Giai đoạn:** G6 (mục 6 G6), §4.7, §11.1, §11.4 của kế hoạch
 - **Gói:** `nhac_han` (luồng Nhắc hạn, dịch vụ "Việc cần nhắc", cài đặt đơn vị giờ nhắc và kênh). Màn liệt kê đủ 25 luồng của Bộ Giao việc, xếp theo gói, mỗi nhóm ghi mã gói: `nhac_han` 1, `giao_viec` 9, `bao_cao_tuan` 1, `du_an` 5, `diem_k` 2, `knl` 1, `hoi_to` 1, `tai_lieu` 4, `muc_do_dung_ai` 1 (bảng ở mục Dữ liệu). Đồng bộ nhân sự eOffice là luồng của lõi, không có trong danh sách (§11.4).
 - **Người dùng:**

@@ -1,6 +1,6 @@
 # 6g · Kho tài liệu
 
-- **Mockup:** [docs/mockups/GvDocuments.dc.html](../mockups/GvDocuments.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvDocuments.jsx](../mockups/src/screens/GvDocuments.jsx)
 - **Giai đoạn:** G1 (bảng, trường tệp, thùng rác), G4 (kiểu xem cây, chia sẻ có hạn, xuất); G5 biểu mẫu xác nhận, G6 luồng, G7 trang; mục 11.1, 11.2, 11.4 của kế hoạch
 - **Gói:** `tai_lieu` (không cần gói nào khác; có `giao_viec`, `du_an` thì mở rộng). Tab "Tài liệu" trong Chi tiết công việc và Chi tiết dự án là phần mở rộng của gói, chỉ có khi đơn vị có thêm `giao_viec` hoặc `du_an`
 - **Người dùng:**

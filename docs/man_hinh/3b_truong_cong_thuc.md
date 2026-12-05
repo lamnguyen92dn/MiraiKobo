@@ -1,6 +1,6 @@
 # 3b · Trường và công thức
 
-- **Mockup:** [docs/mockups/Fields.dc.html](../mockups/Fields.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Fields.jsx](../mockups/src/screens/Fields.jsx)
 - **Giai đoạn:** G1 cho trường thường, G3 cho trường tính toán và công thức (§6 G1, G3; §4.3)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:** người quản lý bảng: đơn vị có quyền Quản lý gói, hoặc người được cấp quyền quản lý trên bộ dữ liệu (§4.5 bước 2–3). Người khác không thấy cột "+".

@@ -1,6 +1,6 @@
 # 3c · Kiểu xem và bộ lọc
 
-- **Mockup:** [docs/mockups/Views.dc.html](../mockups/Views.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Views.jsx](../mockups/src/screens/Views.jsx)
 - **Giai đoạn:** G4 (§6 G4)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:** người có quyền xem bộ dữ liệu.

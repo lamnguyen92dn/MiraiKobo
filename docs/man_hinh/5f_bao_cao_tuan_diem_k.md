@@ -1,6 +1,6 @@
 # 5f · Báo cáo tuần và Điểm K
 
-- **Mockup:** [docs/mockups/GvReportK.dc.html](../mockups/GvReportK.dc.html)
+- **Mockup:** [docs/mockups/src/screens/GvReportK.jsx](../mockups/src/screens/GvReportK.jsx)
 - **Giai đoạn:** G5 (biểu mẫu đích dòng và đích hồ sơ), G7 (trang, phần mở rộng); §11.1, §11.4 của kế hoạch
 - **Gói:** hai trang của hai gói.
   - `bao_cao_tuan`: bảng Báo cáo tuần, trang "Báo cáo tuần" và "Chưa báo cáo", luồng Nhắc báo cáo tuần. Dòng của dự án (DA-07, DA-09) chỉ có khi đơn vị cũng dùng `du_an` (enhances).

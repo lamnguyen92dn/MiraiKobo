@@ -1,6 +1,6 @@
 # 4d · Thông báo và tìm kiếm
 
-- **Mockup:** [docs/mockups/Notifications.dc.html](../mockups/Notifications.dc.html)
+- **Mockup:** [docs/mockups/src/screens/Notifications.jsx](../mockups/src/screens/Notifications.jsx)
 - **Giai đoạn:** G0 (khung thông báo trong ứng dụng), G8 (trung tâm thông báo, email gom hằng ngày, hằng tuần, tìm kiếm chung Ctrl K). Tìm kiếm toàn văn trong một bảng ở G4. (§5 G0, §6 G0, G4, G8)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:** mọi người đã đăng nhập. Mỗi người chỉ thấy thông báo của mình. Kết quả tìm kiếm lọc theo quyền của người tìm.
