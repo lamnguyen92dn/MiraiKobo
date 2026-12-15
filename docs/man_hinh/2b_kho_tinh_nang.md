@@ -10,20 +10,19 @@
 Quản trị xem mọi gói tính năng ở dạng lưới (đã cài, có bản cập nhật, chưa cài), cài một gói hoặc một bộ gói, cập nhật, và xem nhanh gói đang giao cho đơn vị nào. Giao đầy đủ theo cây đơn vị, cài đặt theo đơn vị, xem trước, phiên bản, gỡ gói và duyệt gói làm ở 2d.
 
 ## Bố cục
-- **Đầu trang:** "Quản trị › Kho tính năng", tiêu đề "Kho tính năng", câu mô tả "Gói đóng sẵn: bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý. Cài một lần, rồi giao cho đơn vị dùng hoặc tự quản lý.", nút "Nhập gói từ tệp".
-- **Thanh lọc:** thẻ "Tất cả 21", "Đã cài 17", "Có bản cập nhật 3", "Chưa cài 4" (số đếm từ dữ liệu, bấm để lọc lưới); ô "Tìm tính năng…".
+- **Đầu trang:** đường dẫn "Quản trị", tiêu đề "Kho tính năng", nút "Hướng dẫn" và "Nhập gói từ tệp". Ngăn kéo Hướng dẫn giữ câu mô tả "Gói đóng sẵn: bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý. Cài một lần, rồi giao cho đơn vị dùng hoặc tự quản lý." cùng tóm tắt mức giao, phụ thuộc giữa các gói và bộ gói.
+- **Thanh lọc** (dưới tiêu đề): thẻ "Tất cả 21", "Đã cài 17", "Có bản cập nhật 3", "Chưa cài 4" (số đếm từ dữ liệu, hiện trong ô số cạnh tên thẻ; bấm để lọc lưới); ô "Tìm tính năng…" ở bên phải.
 - **Lưới thẻ gói (2 cột):** biểu tượng, tên, nguồn ("Gói lõi", "Gói mẫu", "Plugin ServiceDesk", tên đơn vị với gói đơn vị chia sẻ, "Bộ gói · 10 gói", "Bộ Giao việc"), chip trạng thái ("Đã cài · v2.3.0", "Có bản 1.3.0", "Chưa cài", "10/10 gói đã cài"), mô tả. Hàng chip: chip phụ thuộc trước ("Cần: Giao việc" hoặc "Mở rộng: Giao việc, Dự án"), rồi các chip "Gồm có". Thẻ đang chọn có viền xanh.
 - **Thẻ bộ gói "Bộ Giao việc"** (§11.4): nguồn "Bộ gói · 10 gói", chip "10/10 gói đã cài", chip "10 gói". Đây là thẻ chọn sẵn khi mở màn.
 - **Bảng bên (gói đang chọn):**
-  - tên, nguồn, chip trạng thái, mô tả;
+  - tên, nguồn, chip trạng thái, mô tả; ngay dưới là nút chính theo trạng thái ("Lưu thay đổi", "Cập nhật lên <x>", "Cài và giao", với bộ gói "Giao cả bộ") và nút "Xem thử";
   - "Gồm có": số bảng, biểu mẫu, loại hồ sơ, trang, luồng, dịch vụ, tiện ích, công cụ trợ lý, quy tắc;
   - "Các gói trong bộ" (chỉ với bộ gói): mỗi gói một dòng "<tên> v<x> · cần Giao việc" (hoặc "tùy chọn", "gói chính") và chip "Đã cài" hoặc "Có bản 1.1.0";
   - "Cần gói" (`requires`): mỗi dòng "<gói> <phiên bản> trở lên" với ✓ "Đã cài 1.0.2". Nếu bản mới của gói cần phiên bản cao hơn, thêm một dòng chờ, ví dụ "Bản 1.1.0 cần Giao việc 1.1.0 trở lên · Cập nhật kèm Giao việc 1.0.2 → 1.1.0";
   - "Mở rộng khi có" (`enhances`): tên gói và phần mở rộng, ví dụ "Giao việc · Phân bổ KNL trong biểu mẫu Giao việc";
   - "Nguồn cần có": danh sách kiểm, ✓ kèm nơi có dữ liệu ("Đồng bộ từ CSDL nhân sự", "Bảng của gói", "Nguồn API · lich_cong_tac", "Có sẵn trong lõi") hoặc ✗ kèm gợi ý ("Chưa có: tạo mới khi cài");
-  - "Giao cho" (không có ở bộ gói): đơn vị kèm mức (Sử dụng, Quản lý, Ẩn); gói chưa giao ghi "Chưa giao cho đơn vị nào"; liên kết "+ Giao thêm đơn vị" mở 2d;
-  - khung ghi chú ai tự quản lý gì;
-  - nút "Xem thử" và nút chính theo trạng thái: "Lưu thay đổi", "Cập nhật lên <x>", "Cài và giao", với bộ gói "Giao cả bộ".
+  - "Giao cho" (không có ở bộ gói): đơn vị kèm mức (Sử dụng, Quản lý, Ẩn); gói chưa giao hiện khối trống "Chưa giao cho đơn vị nào"; nút "Giao thêm đơn vị" mở 2d;
+  - mục "Quản lý": ai tự quản lý gì.
 
 ## Dữ liệu
 - `feature_packs`, `feature_pack_versions`: mã gói, tên, nguồn (chính thức, đơn vị chia sẻ), danh mục, phiên bản, manifest (bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý, nguồn cần có, `requires`, `enhances`, phần mở rộng, cài đặt theo đơn vị).
@@ -66,7 +65,7 @@ Quản trị xem mọi gói tính năng ở dạng lưới (đã cài, có bản
 | Cập nhật lên x | Quản trị | Kiểm phiên bản tối thiểu mà bản mới cần; thiếu thì cập nhật kèm gói cần (hộp xác nhận ở 2d, ví dụ "cập nhật kèm Giao việc 1.0.2 → 1.1.0"); chụp ảnh trước; giữ dữ liệu và phần đơn vị đã sửa |
 | Giao cả bộ (bộ gói) | Quản trị | Thao tác nhanh: chọn đơn vị và một mức, hệ thống đặt mức đó cho từng gói trong bộ (hộp "Giao cả bộ" ở 2d). Sau đó vẫn sửa riêng từng gói |
 | Gỡ gói | Quản trị | Không có nút ở màn này; gỡ ở chi tiết gói (2d) |
-| + Giao thêm đơn vị | Quản trị | Mở 2d, thẻ "Giao cho đơn vị" |
+| Giao thêm đơn vị | Quản trị | Mở 2d, thẻ "Giao cho đơn vị" |
 | Lưu thay đổi | Quản trị | Lưu mức đã giao |
 | Xem thử | Quản trị | Mở 2d, thẻ "Xem trước" (dữ liệu mẫu, không ghi gì) |
 | Nhập gói từ tệp | Quản trị | Tải tệp gói; gói vào hàng chờ duyệt và đi qua cùng bộ kiểm tra tự động như gói đơn vị gửi (2d) |
@@ -81,7 +80,7 @@ Quản trị xem mọi gói tính năng ở dạng lưới (đã cài, có bản
 - **Bộ gói:** "Bộ Giao việc" cài một lần 10 gói; mỗi gói vẫn giao và cập nhật riêng. Chip đếm gói đã cài, viết một kiểu: "10/10 gói đã cài". "Giao cả bộ" chỉ là thao tác nhanh, không có dòng giao riêng cho bộ. Đơn vị chỉ cần nhắc hạn và báo cáo tuần thì cài `giao_viec`, `nhac_han`, `bao_cao_tuan`.
 - **Nguồn cần có:** thiếu thì không cài được cho tới khi chọn cách có dữ liệu ("Chưa có: tạo mới khi cài"). Người dùng và cây đơn vị luôn "Có sẵn trong lõi". Kênh nhắn tin (Zalo, eOffice) là máy chủ đã khai và kênh thông báo của lõi, không liệt kê trong gói.
 - **Gói nhập từ tệp** phải qua kiểm tra tự động như gói đơn vị gửi lên (chỉ máy chủ đã khai, không gửi hay duyệt thay người, chỉ ghi bảng nội bộ, công cụ trợ lý chỉ đọc hoặc nháp).
-- **Khung ghi chú** nói rõ đơn vị nào tự quản lý gì, ví dụ "Phòng Tổng hợp tự sửa loại nghỉ, tuyến duyệt và lịch lễ, không cần nhờ quản trị.", với bộ gói "Giao cả bộ đặt cùng một mức cho từng gói trong bộ. Sau đó mỗi gói vẫn giao và cập nhật riêng."
+- **Mục "Quản lý"** nói rõ đơn vị nào tự quản lý gì, ví dụ "Phòng Tổng hợp tự sửa loại nghỉ, tuyến duyệt và lịch lễ, không cần nhờ quản trị.", với bộ gói "Giao cả bộ đặt cùng một mức cho từng gói trong bộ. Sau đó mỗi gói vẫn giao và cập nhật riêng."
 - Cài, cập nhật, gỡ, giao đều chạy qua hàng đợi việc nền khi lâu (§4.4) và ghi `audit_events`.
 
 ## Trạng thái

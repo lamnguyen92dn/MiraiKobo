@@ -14,17 +14,17 @@
 Theo một phiếu sửa chữa quá hạn đi qua 6 chặng: bảng, công thức, dịch vụ, luồng, giao diện, chạy thật. Chứng minh các phần nối với nhau bằng tham chiếu, không chép cấu hình. Sau G8, tình huống này là kịch bản nghiệm thu liên thông chạy trên dữ liệu thật.
 
 ## Bố cục
-- **Đầu trang:** "Tình huống xuyên suốt · Phòng Tổng hợp · 04/12/2026", tiêu đề "Từ công thức tới luồng tự động và giao diện", lời dẫn.
-- **Thanh chặng:** 6 nút "Chặng n · <loại>" (Nguồn, Công thức, Tự động lọc, Luồng, Giao diện, Chạy thật), mỗi nút có tên và số liệu ngắn ("5 dòng · 7 trường", "3 phiếu quá hạn", "trả về 3 dòng", "08:00 T2–T6 · gọi được từ trang", "+ tiện ích Trang của tôi", "chưa chạy" / "đã chạy xong"). Giữa hai chặng là mũi tên có nhãn: "thêm trường tính", "lọc theo Tình trạng", "bước Tìm dòng trỏ tới", "nguồn dữ liệu và nút chạy luồng", "người dùng bấm".
+- **Đầu trang:** đường dẫn "Tình huống xuyên suốt", tiêu đề "Từ công thức tới luồng tự động và giao diện", bên cạnh là "Phòng Tổng hợp" và "04/12/2026"; nút "Hướng dẫn" mở ngăn kéo gồm lời dẫn tình huống, cách xem và cách thử chặng 6.
+- **Thanh chặng:** 6 nút, mỗi nút có số chặng trong vòng tròn và loại (Nguồn, Công thức, Tự động lọc, Luồng, Giao diện, Chạy thật), mỗi nút có tên và số liệu ngắn ("5 dòng · 7 trường", "3 phiếu quá hạn", "trả về 3 dòng", "08:00 T2–T6 · gọi được từ trang", "+ tiện ích Trang của tôi", "chưa chạy" / "đã chạy xong"). Giữa hai chặng là mũi tên có nhãn: "thêm trường tính", "lọc theo Tình trạng", "bước Tìm dòng trỏ tới", "nguồn dữ liệu và nút chạy luồng", "người dùng bấm".
 - **Vùng chính theo chặng:**
   1. Lưới "Bảng dữ liệu › Hành chính › Yêu cầu sửa chữa" (Bảng nội bộ): Mã, Nội dung, Mức độ, Trạng thái, Hạn, Phụ trách, Đã nhắc lúc.
-  2. Hai thẻ "Thêm trường" ("Số ngày quá hạn" · Công thức · số; "Tình trạng" · Công thức · văn bản) có công thức và dòng "✓ Hợp lệ · kết quả: … · phụ thuộc: …"; lưới có thêm hai cột ƒ.
+  2. Hai thẻ "Thêm trường" ("Số ngày quá hạn" · Công thức · số; "Tình trạng" · Công thức · văn bản) có công thức và dòng có dấu tích "Hợp lệ · kết quả: … · phụ thuộc: …"; lưới có thêm hai cột ƒ.
   3. Dịch vụ dùng chung "Phiếu quá hạn" (Tìm dòng, "Kết nối: Nội bộ"): Bảng, Điều kiện, Sắp xếp, Trả về các trường; "Chạy thử: 3 dòng", chip "Thành công · 38 ms", bảng kết quả.
   4. Luồng "Nhắc phiếu quá hạn" (chip "Đang chạy", "Chạy với quyền: Phạm Thu Hà (người xuất bản)"): sơ đồ dọc 5 bước.
   5. Trang "Theo dõi sửa chữa · Phòng Tổng hợp" (Bản nháp): 3 thẻ số, bảng, nút "Nhắc ngay" đang chọn; bên cạnh là thẻ "Sự kiện: Khi bấm" và thẻ tiện ích Trang của tôi.
   6. Trang đã xuất bản với nút "Nhắc ngay"; dưới trang là "Thông báo của Đỗ Văn Long · 2 mới" gồm hai thẻ thông báo, mỗi phiếu một thẻ; thẻ "Lần chạy #31 · khởi chạy từ trang Theo dõi sửa chữa" kèm dòng thời gian 5 bước.
-- **Chân vùng chính:** "← Chặng trước", "Chặng n / 6", "Chặng tiếp →".
-- **Bảng bên "Liên kết ở chặng này":** tên chặng và lời dẫn; "Dùng lại từ chặng trước"; "Tạo ra ở chặng này"; "Nơi đang trỏ tới thứ vừa tạo" (✓ đã nối, ○ "nối ở chặng n"); khung "Nếu sửa ở đây:". Ở chặng 6 thêm "Thử ở chặng này": nút "Chạy từng bước (n/5)", "Làm lại", công tắc "Giả sử YC-0393 chuyển Hoàn thành".
+- **Chân vùng chính:** "Chặng trước", "Chặng n / 6", "Chặng tiếp" (nút chính cho tới chặng 5; ở chặng 6 thành nút thường để "Nhắc ngay" là nút chính duy nhất).
+- **Bảng bên "Liên kết ở chặng này":** tên chặng và lời dẫn; "Dùng lại từ chặng trước"; "Tạo ra ở chặng này"; "Nơi đang trỏ tới thứ vừa tạo" (dấu tích: đã nối; vòng tròn rỗng: "nối ở chặng n"); mục "Nếu sửa ở đây". Ở chặng 6 thêm "Thử ở chặng này": nút "Chạy từng bước (n/5)", "Làm lại", công tắc "Giả sử YC-0393 chuyển Hoàn thành".
 
 ## Dữ liệu
 - **Bảng nội bộ "Yêu cầu sửa chữa"** (G1), nhóm bảng "Hành chính" của Phòng Tổng hợp, 7 trường: Mã, Nội dung, Mức độ (Bình thường, Khẩn), Trạng thái (Mới, Đang xử lý, Chờ vật tư, Hoàn thành), Hạn, Phụ trách (người), Đã nhắc lúc.
@@ -49,7 +49,7 @@ Theo một phiếu sửa chữa quá hạn đi qua 6 chặng: bảng, công th�
 ## Thao tác
 | Thao tác | Ai | Kết quả |
 |---|---|---|
-| Bấm một chặng, "← Chặng trước", "Chặng tiếp →" | Người xem | Đổi vùng chính và bảng bên |
+| Bấm một chặng, "Chặng trước", "Chặng tiếp" | Người xem | Đổi vùng chính và bảng bên |
 | Bấm "Nhắc ngay" (chặng 6) | Trưởng phòng (trong tình huống: Nguyễn Văn An), người phụ trách phiếu | Chạy luồng một lần ngoài lịch lúc 09:05; dòng thời gian đủ 5 bước; hiện "Đã gửi nhắc"; "Đã nhắc lúc" của 3 phiếu thành 04/12 09:05; người phụ trách nhận mỗi phiếu một thông báo; trang và tiện ích làm mới |
 | "Chạy từng bước (n/5)", "Làm lại" | Người xem | Đi qua từng bước của lần chạy #31, hoặc đặt lại |
 | Bật "Giả sử YC-0393 chuyển Hoàn thành" | Người xem | Chỉ sửa một ô dữ liệu: số phiếu quá hạn ở chặng 2, 3, 5, 6 giảm từ 3 xuống 2 |
@@ -73,7 +73,7 @@ Theo một phiếu sửa chữa quá hạn đi qua 6 chặng: bảng, công th�
 - **Lần chạy:** "Chưa chạy" (chip xám), "Đang chạy" (chip xanh nhạt), "Hoàn thành" (chip xanh lá). Bước chưa tới hiện mờ.
 - **Thông báo người phụ trách** chỉ hiện từ bước 3 trở đi.
 - **Trước khi bấm:** "Đã nhắc lúc" là 04/12 08:00 (lần chạy theo lịch); sau khi chạy xong là 04/12 09:05.
-- **Nơi chưa nối:** dấu ○ kèm "(nối ở chặng n)".
+- **Nơi chưa nối:** vòng tròn rỗng kèm "(nối ở chặng n)".
 - **Bước lỗi trong lần chạy thật:** theo G6 (Lỗi, Thử lại, Bỏ qua), ghi ở nhật ký bước; mockup không vẽ.
 - Rỗng, không có quyền: Không có (màn minh họa).
 

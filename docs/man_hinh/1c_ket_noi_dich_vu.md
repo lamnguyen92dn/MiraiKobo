@@ -10,22 +10,22 @@
 Cho đội phát triển thấy mọi nơi dùng dữ liệu (trang, luồng tự động, Trang của tôi, biểu mẫu đích "dòng", trợ lý) chỉ trỏ tới một dịch vụ dùng chung. Dịch vụ đi qua chuỗi kiểm quyền và một kết nối để tới nguồn. Sơ đồ là hợp đồng kiến trúc mà G2 làm ra và các giai đoạn sau phải theo.
 
 ## Bố cục
-- **Đầu trang:** "Kiến trúc", tiêu đề "Trang, luồng và nguồn dữ liệu nối với nhau qua Kết nối và Dịch vụ", một câu tóm tắt.
-- **Thanh tình huống:** "Xem một tình huống:" với các nút "Cả sơ đồ", "Đặt phòng từ trang", "Nhắc phiếu quá hạn", "Tiện ích trên Trang của tôi", "Trao đổi với kho vật tư", "Trợ lý trả lời".
+- **Đầu trang:** đường dẫn "Kiến trúc", tiêu đề "Kết nối và dịch vụ dùng chung", nút "Hướng dẫn" (câu tóm tắt "Trang, luồng tự động và Trang của tôi không tự truy vấn…", quyền chạy, cách đọc).
+- **Thẻ tình huống** (hàng thẻ dưới tiêu đề): "Cả sơ đồ", "Đặt phòng từ trang", "Nhắc phiếu quá hạn", "Tiện ích trên Trang của tôi", "Trao đổi với kho vật tư", "Trợ lý trả lời".
 - **Sơ đồ 4 cột**, đọc từ phải sang trái:
   - "Nơi dùng": Trang (nguồn dữ liệu, sự kiện → hành động · 2a), Luồng tự động (bước kích hoạt, bước hành động · 3e), Trang của tôi (nguồn dữ liệu của tiện ích · 2c), Biểu mẫu (đích "dòng" · 3d), Trợ lý (công cụ đọc, ghi nháp);
   - "Dịch vụ dùng chung" ("mỗi loại khai một lần, dùng ở mọi nơi"), ba nhóm:
-    - ĐỌC: Tìm dòng, Đọc một dòng, Tổng hợp dòng, Gọi API đã khai;
-    - GHI VÀ GỬI: Tạo, sửa, xóa dòng nội bộ; Gọi HTTP tới máy chủ đã khai; Gửi thông báo, email, Teams;
-    - KÍCH HOẠT: Khi dòng được thêm, sửa, xóa; Theo lịch; Webhook vào; Khi biểu mẫu gửi, hồ sơ đổi trạng thái;
+    - Đọc: Tìm dòng, Đọc một dòng, Tổng hợp dòng, Gọi API đã khai;
+    - Ghi và gửi: Tạo, sửa, xóa dòng nội bộ; Gọi HTTP tới máy chủ đã khai; Gửi thông báo, email, Teams;
+    - Kích hoạt: Khi dòng được thêm, sửa, xóa; Theo lịch; Webhook vào; Khi biểu mẫu gửi, hồ sơ đổi trạng thái;
   - dải dọc "Chuỗi kiểm quyền" nằm giữa dịch vụ và kết nối;
   - "Kết nối": Kết nối nội bộ, Kết nối CSDL (mật khẩu mã hóa), Kết nối HTTP (mã máy chủ, khóa bí mật), Kết nối thư, Teams;
   - "Nguồn dữ liệu": Bảng nội bộ (kobo_data, ghi được), Thủ tục lõi (hồ sơ, nghỉ phép, phòng họp), CSDL ngoài (đồng bộ hoặc đọc trực tiếp, chỉ đọc), Máy chủ HTTP đã khai (đọc API, nhận lời gọi gửi ra), Máy chủ thư, Teams (kênh gửi), và ở dưới cùng Hệ thống ngoài gọi vào (gọi địa chỉ webhook của luồng).
 - **Mũi tên:** "trỏ tới dịch vụ"; "khởi chạy luồng" (từ cả nhóm kích hoạt sang luồng); "nút khởi chạy luồng" (từ trang sang luồng); "chỉ đọc" (kết nối CSDL); mũi tên đứt "tín hiệu khi dòng đổi" (từ bảng nội bộ sang kích hoạt "Khi dòng được thêm, sửa, xóa"); mũi tên đứt "webhook vào, kiểm khóa bí mật" (từ hệ thống ngoài sang kích hoạt "Webhook vào").
 - **Dải dưới:** "Công thức chạy lúc dùng" nối dữ liệu giữa các phần: tham số trang, người dùng hiện tại, dữ liệu biểu mẫu, kết quả bước trước.
 - **Chữ nhỏ trên sơ đồ:** "Kết nối nguồn ngoài chỉ đọc." "Ghi dữ liệu chỉ vào bảng nội bộ." "Gọi ra chỉ tới máy chủ đã khai." "Một kết nối dùng cho nhiều dịch vụ."
-- **Chú thích:** "Mũi tên liền: lời gọi. Mũi tên đứt: tín hiệu vào, từ bảng nội bộ hoặc từ hệ thống ngoài gọi webhook. Khối vàng: mọi lời gọi tới nguồn đều qua chuỗi kiểm quyền, với quyền của người xem (trang), người xuất bản (luồng) hoặc người hỏi (trợ lý)."
-- **Thẻ bước:** tiêu đề "Đọc sơ đồ" với 5 câu chung, hoặc tên tình huống với các bước đánh số.
+- **Chú giải** (hàng trên sơ đồ): nét liền "Lời gọi"; nét đứt "Tín hiệu vào, từ bảng nội bộ hoặc webhook"; ô xám "Chuỗi kiểm quyền" kèm (?) "Mọi lời gọi tới nguồn đều qua chuỗi kiểm quyền, với quyền của người xem (trang), người xuất bản (luồng) hoặc người hỏi (trợ lý)."
+- **Khối bước** (dưới sơ đồ): tiêu đề "Đọc sơ đồ" với 5 câu chung, hoặc tên tình huống với các bước đánh số.
 
 ## Dữ liệu
 - `data_connections` (G2): lớp Kết nối. Thêm loại `internal` cho bảng nội bộ và dữ liệu thủ tục lõi (§4.7). Kết nối HTTP và CSDL chỉ chọn mã máy chủ đã khai (ví dụ `hrm_csdl`, `hrm_api`, `eoffice_api`), không nhập địa chỉ.

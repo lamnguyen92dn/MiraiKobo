@@ -13,22 +13,23 @@
 Đơn vị tự dựng và sửa trang của gói bằng kéo thả: đặt phần tử, gắn nguồn dữ liệu, dùng biến, gắn sự kiện với hành động, đặt ai thấy phần tử. Xem trước ở ba khổ màn hình rồi xuất bản thành bản người dùng thấy.
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Trang của đơn vị › Gói Đặt phòng họp", tiêu đề "Trình dựng trang", chip "Có thay đổi chưa xuất bản", dòng "Lưu tự động lúc 09:42 · Xuất bản lần cuối 02/12 bởi Phạm Thu Hà".
+- **Đầu trang:** đường dẫn "Phòng Tổng hợp / Trang của đơn vị / Gói Đặt phòng họp", tiêu đề "Trình dựng trang", chip "Có thay đổi chưa xuất bản", bên cạnh là "Lưu tự động lúc 09:42" và "Xuất bản lần cuối 02/12 bởi Phạm Thu Hà"; bên phải là "Hướng dẫn" (ngăn kéo tóm tắt cách dùng trình dựng, bản sửa và bản xuất bản, nguồn dữ liệu và biến, hiển thị) và nút chính "Xuất bản cho…".
 - **Thanh công cụ:**
   - chọn trang ("Trang: Chi tiết phòng họp");
-  - "Phần tử": ô "Tìm phần tử…", cây phần tử (Phần đầu chung (mọi trang), Tiêu đề, Văn bản, Cột (2) gồm Bảng và Khung biểu mẫu với các ô con, Phần cuối chung), nút "+ Thêm phần tử";
-  - "Dữ liệu 4": nhóm "Dùng chung mọi trang" ("Lấy một lần khi mở ứng dụng.") và "Riêng trang này" ("Lấy khi người dùng mở trang."), mỗi nguồn có tên, loại (Tìm dòng, Đọc một dòng, Gọi API đã khai), tóm tắt hoặc các ô truyền tham số; nút "+ Thêm nguồn dữ liệu". Nguồn "Lịch công tác" trỏ tới dịch vụ dùng chung "Lịch công tác tuần" (1b) và ghi rõ tham số trang truyền vào: `room` = "Tham số trang › ma", `from, to` = Tuần này;
-  - "Biến": "Biến dùng trong mọi ô công thức của trang. Giá trị mẫu theo phần xem trước." Cây: Tham số trang, Người dùng hiện tại (Tên, Đơn vị, Vai trò, Trưởng đơn vị), Dữ liệu biểu mẫu, Nguồn dữ liệu;
-  - "Cài đặt trang": Tên trang, Đường dẫn, Tham số, Tham số truy vấn, "Ai mở được trang" ("Mọi vai trò được giao gói" / "Chọn vai trò, đơn vị"; chọn "Mọi vai trò…" thì ghi "Mọi người ở đơn vị được giao gói Đặt phòng họp.", chọn "Chọn vai trò, đơn vị" thì hiện chip từng mục, ví dụ Phòng Tổng hợp, Văn phòng Công ty, Ban Giám đốc, và "+ Thêm vai trò, đơn vị"), "Hiện trong menu";
-  - chọn khổ Máy tính / Máy tính bảng / Điện thoại; "Xem trước"; nút chính "Xuất bản cho…".
+  - "Phần tử": ô "Tìm phần tử…", cây phần tử (Phần đầu chung (mọi trang), Tiêu đề, Văn bản, Cột (2) gồm Bảng và Khung biểu mẫu với các ô con, Phần cuối chung), phần tử đang chọn được tô; nút "Thêm phần tử";
+  - "Dữ liệu 4": nhóm "Dùng chung mọi trang" ("Lấy một lần khi mở ứng dụng.") và "Riêng trang này" ("Lấy khi người dùng mở trang."), ghi ngay sau tên nhóm; mỗi nguồn có tên, loại (Tìm dòng, Đọc một dòng, Gọi API đã khai), tóm tắt hoặc các ô truyền tham số; nút "Thêm nguồn dữ liệu". Nguồn "Lịch công tác" trỏ tới dịch vụ dùng chung "Lịch công tác tuần" (1b) và ghi rõ tham số trang truyền vào: `room` = "Tham số trang › ma", `from, to` = Tuần này;
+  - "Biến": dấu (?) cạnh tên hộp ghi "Biến dùng trong mọi ô công thức của trang. Giá trị mẫu theo phần xem trước." Cây: Tham số trang, Người dùng hiện tại (Tên, Đơn vị, Vai trò, Trưởng đơn vị), Dữ liệu biểu mẫu, Nguồn dữ liệu;
+  - "Cài đặt trang": Tên trang, Đường dẫn, Tham số, Tham số truy vấn, "Ai mở được trang" ("Mọi vai trò được giao gói" / "Chọn vai trò, đơn vị"; chọn "Mọi vai trò…" thì ghi "Mọi người ở đơn vị được giao gói Đặt phòng họp.", chọn "Chọn vai trò, đơn vị" thì hiện chip từng mục, ví dụ Phòng Tổng hợp, Văn phòng Công ty, Ban Giám đốc, mỗi chip có nút bỏ, và "Thêm vai trò, đơn vị"), "Hiện trong menu";
+  - cuối thanh: chọn khổ Máy tính / Máy tính bảng / Điện thoại và "Xem trước".
+  - Mỗi hộp của thanh công cụ có tiêu đề và nút đóng.
 - **Hộp "Xuất bản cho…":** tiêu đề "Xuất bản “Chi tiết phòng họp”"; ô "Ai mở được trang" giống hệt ô trong Cài đặt trang (cùng hai lựa chọn, cùng danh sách chip); dòng "Đây là quyền mở trang trong Cài đặt trang: đổi ở đây là đổi ở đó."; "Trong menu: Ứng dụng › Đặt phòng họp"; "Bản đang dùng (xuất bản 02/12) được lưu thành ảnh chụp, khôi phục được trong 30 ngày."; nút "Hủy", "Xuất bản".
 - **Hộp "Thêm phần tử":** ô "Tìm phần tử…", nhóm Gợi ý, Cơ bản, Bố cục, Biểu mẫu, Từ MiraiKobo.
-- **Khung xem trước:** "PHẦN ĐẦU CHUNG" (thanh menu của gói: "Đặt phòng họp" · Danh mục phòng họp · Lịch đặt phòng · Lượt đặt của tôi), nội dung trang, "PHẦN CUỐI CHUNG". Nút "+" giữa các phần tử để chèn. Phần tử đang chọn có thanh: ⋮⋮ (kéo), ↑ ↓ (hoặc ← → trong cột), "Chọn cha", ⧉ (nhân bản), ✕ (xóa). Mỗi phần tử có nhãn loại ("Tiêu đề · công thức", "Cột (2)", "Khung biểu mẫu").
+- **Khung xem trước:** "Phần đầu chung" (thanh menu của gói: "Đặt phòng họp" · Danh mục phòng họp · Lịch đặt phòng · Lượt đặt của tôi), nội dung trang, "Phần cuối chung". Nút "+" giữa các phần tử để chèn. Phần tử đang chọn có viền xanh và thanh nút biểu tượng: kéo, lên, xuống (hoặc sang trái, sang phải trong cột), "Chọn cha", nhân bản, xóa. Mỗi phần tử có nhãn loại ("Tiêu đề · công thức", "Cột (2)", "Khung biểu mẫu").
 - **Bảng bên "Thuộc tính phần tử":** "Phần tử đang chọn" và tên; bốn thẻ:
   - Chung: các ô của phần tử, nội dung là ô công thức có thẻ dữ liệu;
   - Kiểu dáng: Nền (Không / Thẻ / Nhấn mạnh), Chiều rộng (Tự động / Toàn khung), Căn lề (Trái / Giữa / Phải), Khoảng cách trên, dưới (Nhỏ / Vừa / Lớn);
-  - Hiển thị: "Ai thấy phần tử này" ("Mọi người mở được trang" / "Theo vai trò"), Cho phép, Trừ, "Chỉ hiện khi", công tắc "Xem thử như phòng đang bảo trì";
-  - Sự kiện: tên sự kiện, chip "3 hành động · chạy lần lượt", danh sách hành động có số thứ tự và các ô ánh xạ, "+ Thêm hành động".
+  - Hiển thị: "Ai thấy phần tử này" ("Mọi người mở được trang" / "Theo vai trò"), Cho phép, Trừ, "Chỉ hiện khi" (dấu (?): "Điều kiện hiển thị không thay cho phân quyền dữ liệu."), công tắc "Xem thử như phòng đang bảo trì";
+  - Sự kiện: tên sự kiện, chip "3 hành động · chạy lần lượt", danh sách hành động có số thứ tự và các ô ánh xạ, "Thêm hành động". Phần tử không có sự kiện thì thẻ này hiện khối trống.
 
 ## Dữ liệu
 - `pages`: tên, đường dẫn có tham số (`/phong-hop/:ma`), tham số truy vấn (`ngay`), quyền mở trang, chỗ hiện trong menu, bản đang sửa và bản đã xuất bản. Quyền mở trang chỉ lưu một chỗ; Cài đặt trang và hộp "Xuất bản cho…" cùng đọc, ghi chỗ đó.
@@ -45,8 +46,8 @@
 | Thao tác | Ai | Kết quả |
 |---|---|---|
 | Chọn trang | Người sửa trang | Mở trang khác của gói |
-| Thêm phần tử ("+", "+ Thêm phần tử") | Người sửa trang | Chèn phần tử vào vị trí đã chọn |
-| Kéo, ↑ ↓ ← →, Chọn cha, nhân bản, xóa | Người sửa trang | Đổi vị trí hoặc cây phần tử; lưu tự động |
+| Thêm phần tử ("+", "Thêm phần tử") | Người sửa trang | Chèn phần tử vào vị trí đã chọn |
+| Kéo, lên, xuống, sang trái, sang phải, Chọn cha, nhân bản, xóa | Người sửa trang | Đổi vị trí hoặc cây phần tử; lưu tự động |
 | Sửa ô ở thẻ Chung | Người sửa trang | Nội dung lấy từ nguồn dữ liệu và biến qua công thức |
 | Đặt Hiển thị | Người sửa trang | Ẩn hoặc hiện phần tử theo vai trò và điều kiện |
 | Thêm, sắp xếp hành động ở thẻ Sự kiện | Người sửa trang | Hành động chạy lần lượt khi sự kiện xảy ra |
@@ -101,7 +102,7 @@
 - [ ] Xuất bản, sửa tiếp, rồi khôi phục bản trước từ ảnh chụp: người dùng thấy lại bản trước.
 - [ ] Trong hộp "Xuất bản cho…" chuyển sang "Chọn vai trò, đơn vị" và bỏ Ban Giám đốc: mở Cài đặt trang thấy đúng danh sách mới; sau khi xuất bản, người Ban Giám đốc không mở được `/phong-hop/P3A`. Chỉ có một bản ghi quyền mở trang trong `pages`.
 - [ ] Đổi bộ lọc của dịch vụ "Lịch công tác tuần" ở 1b: trang đã xuất bản thấy kết quả mới ngay, không cần xuất bản lại; `room` vẫn lấy từ tham số `ma` của trang.
-- [ ] Menu "+ Thêm hành động" không có gửi hồ sơ, phê duyệt, ghi nguồn ngoài; gọi API lưu hành động như vậy bị từ chối.
+- [ ] Menu "Thêm hành động" không có gửi hồ sơ, phê duyệt, ghi nguồn ngoài; gọi API lưu hành động như vậy bị từ chối.
 - [ ] Phản hồi của nguồn "Phòng" chỉ chứa các trường trang dùng.
 - [ ] Người chỉ có quyền Sử dụng với gói không mở được trình dựng; người của đơn vị không được giao gói không mở được `/phong-hop/P3A`.
 - [ ] Thẻ Kiểu dáng không có ô màu, phông, bo góc.

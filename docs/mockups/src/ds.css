@@ -199,7 +199,7 @@ textarea.input { padding: 6px 10px; line-height: 1.5; }
 .tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
   background: var(--ds-sunken); color: var(--muted); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tabs button.on .tab-count { background: var(--ds-primary-100); color: var(--primary); }
-.segmented { padding: 2px; gap: 2px; border-radius: var(--r-sm); background: var(--ds-sunken); box-shadow: inset 0 0 0 1px var(--border); }
+.segmented { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 2px; gap: 2px; border-radius: var(--r-sm); background: var(--ds-sunken); box-shadow: inset 0 0 0 1px var(--border); }
 .segmented button { min-height: 26px; border-radius: 4px; font-size: 13px; color: var(--ds-subtle); padding: 0 10px; }
 .segmented button.hl:not(.on) { color: var(--primary); }
 .segmented button.on { color: var(--strong); box-shadow: 0 0 0 1px var(--border-strong), 0 1px 2px rgb(15 23 42 / .06); }
@@ -229,7 +229,7 @@ textarea.input { padding: 6px 10px; line-height: 1.5; }
 
 /* ----- Lớp nổi ----- */
 .dlg-backdrop { background: rgb(15 23 42 / .36); }
-.dlg { border-radius: 10px; padding: 16px; gap: 10px; }
+.dlg { border-radius: 10px; padding: 16px; gap: 10px; max-height: calc(100vh - 32px); overflow: auto; }
 .dlg h3 { font-size: 16px; }
 .dlg p { font-size: 13px; }
 .dlg-actions { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border); }
@@ -284,6 +284,7 @@ textarea.input { padding: 6px 10px; line-height: 1.5; }
 .ds-empty > svg { color: var(--ds-faint); margin-bottom: 4px; }
 .ds-empty b { color: var(--strong); font-weight: 600; font-size: 14px; }
 .ds-empty .btn { margin-top: 8px; }
+.ds-empty.compact { padding: 16px 12px; }
 
 /* Thanh công cụ, ô tìm */
 .ds-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }

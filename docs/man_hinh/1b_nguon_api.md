@@ -14,20 +14,20 @@ Khai một nguồn dữ liệu đọc từ máy chủ đã khai: chọn kết n�
 
 ## Bố cục
 - **Thanh bên:** NAV quản trị hệ thống, mục đang chọn "Nguồn dữ liệu".
-- **Đầu trang:** "Dữ liệu › Nguồn dữ liệu › API Lịch công tác", tên nguồn, chip "Dịch vụ dùng chung · 4 nơi dùng", dòng "Sửa lần cuối 04/12 08:51 bởi Trần Minh Quân", nút "Nhân bản", nút chính "Lưu".
-- **Hỏi lại khi lưu** (banner dưới đầu trang, sau khi bấm "Lưu"): "Lưu thay đổi? Có hiệu lực ngay ở 4 nơi: trang “Lịch họp phòng PTPM”, luồng “Nhắc họp sáng thứ Hai”, tiện ích “Lịch tuần này”, công cụ trợ lý `lich_cong_tac.tim`." với nút "Hủy", "Lưu". Lưu xong: "Đã lưu. 4 nơi dùng nhận cấu hình mới."
+- **Đầu trang:** đường dẫn "Dữ liệu / Nguồn dữ liệu", tên nguồn, chip "Dịch vụ dùng chung", dữ kiện "4 nơi dùng" (liên kết xuống "Dùng ở") và "Sửa lần cuối 04/12 08:51 bởi Trần Minh Quân", nút "Hướng dẫn" (dịch vụ dùng chung, kết nối và bí mật, tham số, chạy thử), nút "Nhân bản", nút chính "Lưu".
+- **Hỏi lại khi lưu** (hộp thoại "Lưu thay đổi?", sau khi bấm "Lưu"): "Lưu thay đổi? Có hiệu lực ngay ở 4 nơi: trang “Lịch họp phòng PTPM”, luồng “Nhắc họp sáng thứ Hai”, tiện ích “Lịch tuần này”, công cụ trợ lý `lich_cong_tac.tim`." với nút "Hủy", "Lưu". Lưu xong, thông báo nhanh: "Đã lưu. 4 nơi dùng nhận cấu hình mới."
 - **Cột trái "Cấu hình nguồn dữ liệu":**
   - Tên ("Lịch công tác tuần"), Hành động ("Gọi HTTP · lấy dữ liệu (GET)");
   - Kết nối: ô chọn nhóm "Toàn công ty" và "Riêng gói Đặt phòng họp", mỗi mục có tên và mã máy chủ (`lich_cong_tac`, `hrm_api`, `thiet_bi_api`); mục "+ Thêm kết nối mới"; dòng tóm tắt xác thực của kết nối đang chọn;
-  - khung "Kết nối mới" (khi bấm thêm): Tên kết nối, "Máy chủ đã khai" (ô chọn, mẫu `thiet_bi_api · Danh mục thiết bị`), Xác thực (Không / Bearer / Khóa API / Tài khoản), Bí mật (tên bí mật), công tắc "Dùng cho toàn công ty", lời nhắc; nút "Hủy";
-  - "Yêu cầu": phương thức GET, chip mã máy chủ của kết nối cộng đường dẫn (`/api/v1/events`); "Tham số" (gợi ý "gửi kèm địa chỉ dạng ?from=…&to=…&room=…") là bảng Tên, Kiểu, Giá trị chạy thử, "+ thêm tham số", gợi ý "Nơi dùng truyền giá trị khi gọi"; "Tiêu đề"; "Thời gian chờ";
-  - "Bản ghi trong phản hồi": "Một bản ghi" hoặc "Danh sách bản ghi"; với danh sách có "Đường dẫn tới danh sách" và "Phân trang";
+  - khung "Kết nối mới" (khi bấm thêm): Tên kết nối, "Máy chủ đã khai" (ô chọn, mẫu `thiet_bi_api · Danh mục thiết bị`), Xác thực (Không / Bearer / Khóa API / Tài khoản), Bí mật (tên bí mật), công tắc "Dùng cho toàn công ty"; lời nhắc tách thành chú giải (?) cạnh "Máy chủ đã khai" và "Bí mật"; nút "Hủy";
+  - "Yêu cầu": phương thức GET, chip mã máy chủ của kết nối cộng đường dẫn (`/api/v1/events`); "Tham số" (chú giải (?): "Gửi kèm địa chỉ dạng ?from=…&to=…&room=…. Nơi dùng truyền giá trị khi gọi.") là bảng Tên, Kiểu, Giá trị chạy thử, nút "Thêm tham số"; "Tiêu đề" (chú giải: giá trị bị bỏ khi xuất gói); "Thời gian chờ";
+  - "Bản ghi trong phản hồi": chọn đoạn "Một bản ghi" hoặc "Danh sách bản ghi" kèm mô tả của lựa chọn; với danh sách có "Đường dẫn tới danh sách" và "Phân trang";
   - "Cách lấy dữ liệu": Đọc trực tiếp / Đồng bộ 15 phút / Nhập một lần, kèm mô tả.
 - **Cột phải "Chạy thử":**
-  - chưa chạy: lời dẫn và nút "Chạy thử nguồn dữ liệu";
+  - chưa chạy: trạng thái rỗng "Chưa chạy thử" và nút "Chạy thử nguồn dữ liệu";
   - đã chạy: "Phản hồi gần nhất", nút "Chạy thử lại", chip kết quả, số bản ghi, thời điểm và giá trị tham số đã dùng; ba thẻ "Phản hồi" (cây JSON có nút chọn, "Mở rộng" / "Thu gọn"), "Trường nhận diện được" (Dùng, Đường dẫn, Kiểu, Dùng làm), "Tiêu đề phản hồi".
-- **Thẻ "Kiểu hiển thị mặc định":** 4 lựa chọn Lưới, Thẻ, Lịch tuần, Danh sách và chi tiết; khung xem trước dữ liệu mẫu (tuần 07–11/12) theo kiểu đang chọn.
-- **Thẻ "Dùng ở":** dòng phụ "Thay đổi có hiệu lực ngay ở mọi nơi dưới đây. Mỗi nơi tự truyền giá trị tham số."; một ô cho mỗi nơi dùng: loại (Trang, Luồng tự động, Trang của tôi, Trợ lý), tên, cách dùng, bảng giá trị truyền cho `from`, `to`, `room`, liên kết mở nơi đó.
+- **Khối "Kiểu hiển thị mặc định":** chọn đoạn 4 lựa chọn Lưới, Thẻ, Lịch tuần, Danh sách và chi tiết (mô tả từng kiểu hiện khi rê chuột); khung xem trước dữ liệu mẫu (tuần 07–11/12) theo kiểu đang chọn.
+- **Bảng "Dùng ở":** số nơi dùng, chú giải (?) "Thay đổi có hiệu lực ngay ở mọi nơi dưới đây. Mỗi nơi tự truyền giá trị tham số."; mỗi dòng một nơi dùng: loại (Trang, Luồng tự động, Trang của tôi, Trợ lý), tên, cách dùng, bảng giá trị truyền cho `from`, `to`, `room`, liên kết mở nơi đó.
 
 ## Dữ liệu
 - `data_connections` loại `rest`: tên, mã máy chủ đã khai, kiểu xác thực, tham chiếu bí mật, phạm vi (toàn công ty hoặc riêng một gói).
@@ -59,7 +59,7 @@ Khai một nguồn dữ liệu đọc từ máy chủ đã khai: chọn kết n�
 | Bấm "Chọn danh sách" trên cây JSON | Người khai nguồn | Đặt "Đường dẫn tới danh sách" theo dòng được chọn |
 | Bỏ chọn trường | Người khai nguồn | Trường không vào bộ dữ liệu; trường khóa không bỏ được |
 | Chọn cách lấy dữ liệu, kiểu hiển thị | Người khai nguồn | Đổi chế độ; đổi khung xem trước |
-| Lưu | Người khai nguồn | Hiện banner hỏi lại liệt kê 4 nơi dùng; bấm "Lưu" thì dịch vụ đổi ngay ở mọi nơi dùng |
+| Lưu | Người khai nguồn | Hiện hộp thoại hỏi lại liệt kê 4 nơi dùng; bấm "Lưu" thì dịch vụ đổi ngay ở mọi nơi dùng |
 | Nhân bản | Người khai nguồn | Tạo bản sao dịch vụ để thử; muốn dùng thì đổi từng nơi dùng sang bản sao |
 | Bấm liên kết ở "Dùng ở" | Người khai nguồn | Mở trình dựng trang, luồng, Trang của tôi hoặc danh mục công cụ |
 
@@ -77,16 +77,16 @@ Khai một nguồn dữ liệu đọc từ máy chủ đã khai: chọn kết n�
   - Đồng bộ 15 phút: "Chép vào bảng của hệ thống theo lịch. Dùng khi API chậm hoặc giới hạn số lần gọi."
   - Nhập một lần: "Chép một lần thành bảng nội bộ, không gọi API nữa."
 - **Chạy thử trước khi lưu:** "Lưu" chỉ bấm được khi cấu hình hiện tại đã chạy thử thành công, có danh sách bản ghi và trường khóa. Mỗi lần chạy thử ghi nhật ký.
-- **Sửa có hiệu lực ngay (§4.7):** nơi dùng giữ khóa trỏ tới dịch vụ, không chép cấu hình, nên lưu là mọi nơi dùng (kể cả trang đã xuất bản) thấy cấu hình mới ngay. Trước khi lưu thay đổi hoặc xóa dịch vụ, banner liệt kê trang, luồng, tiện ích, công cụ trợ lý bị ảnh hưởng và hỏi lại. Muốn thử trước thì "Nhân bản", sửa bản sao, rồi đổi nơi dùng sang bản sao. Không có bản nháp riêng của dịch vụ.
+- **Sửa có hiệu lực ngay (§4.7):** nơi dùng giữ khóa trỏ tới dịch vụ, không chép cấu hình, nên lưu là mọi nơi dùng (kể cả trang đã xuất bản) thấy cấu hình mới ngay. Trước khi lưu thay đổi hoặc xóa dịch vụ, hộp thoại liệt kê trang, luồng, tiện ích, công cụ trợ lý bị ảnh hưởng và hỏi lại. Muốn thử trước thì "Nhân bản", sửa bản sao, rồi đổi nơi dùng sang bản sao. Không có bản nháp riêng của dịch vụ.
 - **Quyền khi chạy:** dịch vụ chạy qua chuỗi kiểm quyền với quyền người xem (trang, Trang của tôi), người xuất bản (luồng), người hỏi (trợ lý). Công cụ trợ lý tự sinh `lich_cong_tac.tim`: "Chỉ đọc · chỉ trả bản ghi người hỏi được xem".
 - **Fail-closed (§2 nguyên tắc 4):** API lỗi hoặc quá thời gian thì nơi dùng báo lỗi, không hiện "không có dữ liệu".
 
 ## Trạng thái
-- **Chưa chạy thử:** "Chạy thử để xem dữ liệu nguồn trả về. Sau đó các trường dùng được trong trang, luồng tự động và Trang của tôi." và nút "Chạy thử nguồn dữ liệu".
+- **Chưa chạy thử:** "Chưa chạy thử" / "Chạy thử để xem dữ liệu nguồn trả về và các trường dùng được." và nút "Chạy thử nguồn dữ liệu".
 - **Chạy thử thành công:** chip "Thành công · 200 OK · 142 ms", "12 bản ghi" (hoặc "1 bản ghi"), "04/12 08:51 · from 07/12, to 11/12, room trống".
 - **Chạy thử lỗi:** chip lỗi kèm mã HTTP hoặc "quá thời gian chờ"; không có bảng trường; "Lưu" khóa.
 - **Kết nối mới chưa lưu:** ô chọn hiện "Kết nối mới (chưa lưu)"; dòng yêu cầu hiện mã máy chủ của kết nối mới.
-- **Hỏi lại khi lưu / đã lưu:** banner cảnh báo liệt kê 4 nơi dùng; sau khi lưu là banner "Đã lưu. 4 nơi dùng nhận cấu hình mới."
+- **Hỏi lại khi lưu / đã lưu:** hộp thoại liệt kê 4 nơi dùng; sau khi lưu là thông báo nhanh "Đã lưu. 4 nơi dùng nhận cấu hình mới."
 - **Chưa có nơi dùng:** thẻ "Dùng ở" rỗng; lưu hoặc xóa nguồn không cần hỏi lại.
 - **Không có quyền:** người không phải quản trị hoặc quản lý gói không mở được; kết nối "Toàn công ty" chỉ đọc với người quản lý gói.
 
@@ -104,7 +104,7 @@ Khai một nguồn dữ liệu đọc từ máy chủ đã khai: chọn kết n�
 - [ ] Đọc trực tiếp: hai lần xem trong 60 giây chỉ gọi API một lần (log máy chủ giả).
 - [ ] Log máy chủ giả chỉ có lệnh GET từ MiraiKobo (D4).
 - [ ] "Dùng ở" liệt kê đủ 4 nơi kèm giá trị mỗi nơi truyền cho `from`, `to`, `room`; log máy chủ giả cho thấy trang gửi `room` theo tham số trang, luồng gửi từng mã phòng, tiện ích không gửi `room`.
-- [ ] Đổi đường dẫn hoặc trường của dịch vụ rồi lưu: banner liệt kê 4 nơi trước khi lưu; sau khi lưu cả trang đã xuất bản, luồng và tiện ích dùng cấu hình mới ngay, không cần xuất bản lại.
+- [ ] Đổi đường dẫn hoặc trường của dịch vụ rồi lưu: hộp thoại liệt kê 4 nơi trước khi lưu; sau khi lưu cả trang đã xuất bản, luồng và tiện ích dùng cấu hình mới ngay, không cần xuất bản lại.
 - [ ] "Nhân bản" tạo dịch vụ mới không có nơi dùng; sửa bản sao không ảnh hưởng 4 nơi đang dùng bản gốc.
 - [ ] Hai người khác phòng hỏi trợ lý cùng câu về lịch công tác: mỗi người chỉ nhận bản ghi mình được xem.
 - [ ] API trả lỗi 500: chạy thử báo lỗi; trang dùng nguồn hiện lỗi, không hiện danh sách rỗng.

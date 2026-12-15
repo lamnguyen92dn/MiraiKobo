@@ -1,14 +1,14 @@
 // Danh sách màn theo hàng: [tên file trong screens/, mã, tên màn, chiều cao ảnh chụp ở chiều rộng 1440].
 export const ROWS = [
   { title: "1 · Nguồn dữ liệu", screens: [
-    ["Main", "1a", "Kết nối CSDL và đồng bộ bảng", 1220],
-    ["ApiSource", "1b", "Nguồn dữ liệu API", 2010],
-    ["LinkMap", "1c", "Kết nối và dịch vụ dùng chung", 1116],
-    ["Journey", "1d", "Từ công thức đến giao diện: phiếu quá hạn", 841],
+    ["Main", "1a", "Kết nối CSDL và đồng bộ bảng", 1012],
+    ["ApiSource", "1b", "Nguồn dữ liệu API", 1633],
+    ["LinkMap", "1c", "Kết nối và dịch vụ dùng chung", 1104],
+    ["Journey", "1d", "Từ công thức đến giao diện: phiếu quá hạn", 900],
   ] },
   { title: "2 · Giao diện, gói tính năng và Trang của tôi", screens: [
-    ["PageBuilder", "2a", "Trình dựng trang", 990],
-    ["FeatureStore", "2b", "Kho tính năng", 2384],
+    ["PageBuilder", "2a", "Trình dựng trang", 936],
+    ["FeatureStore", "2b", "Kho tính năng", 1962],
     ["Workspace", "2c", "Trang của tôi", 1372],
     ["PackManage", "2d", "Quản lý gói", 1300],
     ["MenuConfig", "2e", "Cấu hình menu", 1510],

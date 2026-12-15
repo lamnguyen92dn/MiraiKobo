@@ -1,6 +1,6 @@
-import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, EmptyState, SearchInput, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -42,7 +42,7 @@ const NAV = [
   { label: 'Dữ liệu', items: [it('src', 'Nguồn dữ liệu', 'db', '#/Main'), it('sets', 'Bộ dữ liệu', 'table', '#/Tables')] },
   { label: 'Quản trị', items: [it('store', 'Kho tính năng', 'store', '#/FeatureStore'), it('packs', 'Quản lý gói', 'layers', '#/PackManage'), it('gvpack', 'Bộ Giao việc', 'box', '#/GvPack'), it('gvadmin', 'Quản trị Giao việc', 'sliders', '#/GvAdmin'), it('build', 'Trình dựng trang', 'grid', '#/PageBuilder'), it('menu', 'Cấu hình menu', 'menu', '#/MenuConfig'), it('acl', 'Phân quyền', 'shield'), it('log', 'Nhật ký', 'book')] }
 ];
-const ROLE = { 'Sử dụng': 'chip chip-ok', 'Quản lý': 'chip chip-info', 'Ẩn': 'chip chip-err' };
+const ROLE = { 'Sử dụng': 'chip chip-plain', 'Quản lý': 'chip chip-info', 'Ẩn': 'chip chip-plain text-muted' };
 const A = (who, role) => ({ who, role, cls: ROLE[role] });
 const N = (t, ok, hint) => ({ t, hint: hint || (ok ? 'Đã có' : ''), cls: 'chk ' + (ok ? 'chk-ok' : 'chk-bad'), d: ok ? I.check : I.alert });
 const CORE = N('Người dùng, cây đơn vị', true, 'Có sẵn trong lõi');
@@ -82,7 +82,6 @@ const FILTERS = [['all', 'Tất cả', () => true], ['inst', 'Đã cài', isInst
 
 function useFeatureStore() {
   const [state, setState] = useMergeState(() => ({}));
-  
   const s = state || {};
   const cur = s.cur || 'gvset';
   const flt = s.flt || 'all';
@@ -91,18 +90,54 @@ function useFeatureStore() {
     const depChip = req.length ? [CHIP('Cần: ' + req.map(([n, v]) => n + (v !== '1.0' ? ' ' + v : '')).join(', '), 'chip-info')] : (enh.length ? [CHIP('Mở rộng: ' + enh.map((e) => e[0]).join(', '))] : []);
     const reqs = req.map(([n, v]) => { const have = GV_INSTALLED[n]; const ok = have && verGe(have, v); return { t: n + ' ' + v + ' trở lên', hint: ok ? 'Đã cài ' + have : (have ? 'Đang cài ' + have + ', cần nâng lên ' + v : 'Chưa cài'), cls: 'chk ' + (ok ? 'chk-ok' : 'chk-bad'), d: ok ? I.check : I.alert }; })
       .concat((f.nextReq || []).filter(([n, v]) => !verGe(GV_INSTALLED[n] || '0', v)).map(([n, v]) => ({ t: 'Bản ' + f.next + ' cần ' + n + ' ' + v + ' trở lên', hint: 'Cập nhật kèm ' + n + ' ' + GV_INSTALLED[n] + ' → ' + v, cls: 'chk chk-wait', d: I.alert })));
-    const enhL = enh.map(([n, t]) => ({ t: n, hint: t, cls: 'chk chk-ok', d: I.plus }));
+    const enhL = enh.map(([n, t]) => ({ t: n, hint: t, cls: 'chk chk-wait', d: I.plus }));
     const pkgs = f.bundle ? GV.map((x) => ({ name: x.name === 'Khung năng lực và đánh giá KNL' ? 'Khung năng lực (KNL)' : x.name, ver: x.ver, dep: x.req ? 'cần ' + x.req.map((r) => r[0] + (r[1] !== '1.0' ? ' ' + r[1] : '')).join(', ') : (x.enh ? 'tùy chọn' : 'gói chính'), st: x.st === 'warn' ? 'Có bản ' + x.next : (x.st === 'plain' ? 'Chưa cài' : 'Đã cài'), cls: ST[x.st] })) : [];
     return { ...f, d: I[f.ic], chipCls: ST[f.st], status: statusOf(f), action: actionOf(f), has: depChip.concat(f.has.map((h) => CHIP(h))), reqs, hasReq: reqs.length > 0, enh: enhL, hasEnh: enhL.length > 0, isBundle: !!f.bundle, pkgs, showAssign: !f.bundle, noAssign: !f.bundle && f.assign.length === 0 };
   };
   const fn = FILTERS.find((x) => x[0] === flt)[2];
   return {
     nav: NAV,
-    tabs: FILTERS.map(([id, label, fx]) => ({ label: label + ' ' + FEATURES.filter(fx).length, cls: id === flt ? 'on' : '', pick: () => setState({ flt: id }) })),
-    features: FEATURES.filter(fn).map((f) => ({ ...deco(f), on: f.id === cur, ring: f.id === cur ? '0 0 0 2px #1746a2' : '0 1px 2px rgb(16 24 40 / .04), 0 4px 16px rgb(16 24 40 / .04)', pick: () => setState({ cur: f.id }) })),
+    tabs: FILTERS.map(([id, label, fx]) => ({ label, count: FEATURES.filter(fx).length, on: id === flt, cls: id === flt ? 'on' : '', pick: () => setState({ flt: id }) })),
+    features: FEATURES.filter(fn).map((f) => ({ ...deco(f), on: f.id === cur, ring: f.id === cur ? ' border-primary ring-1 ring-primary' : ' hover:border-line-strong', pick: () => setState({ cur: f.id }) })),
     sel: (() => { const f = FEATURES.find((x) => x.id === cur); return { ...deco(f), has: f.has.map((h) => CHIP(h)) }; })()
   };
 }
+
+// Lớp Tailwind dùng chung của màn.
+const TILE = "w-7 h-7 rounded-md bg-primary-50 text-primary inline-flex items-center justify-center flex-none";
+const H3 = "m-0 mb-2 text-sm font-semibold text-strong";
+
+function ChkList({ items }) {
+  return (
+    <ul className="chk-list compact">
+      {(items || []).map((n, i_n) => (
+        <li key={i_n} className={n.cls}>
+          <span className="chk-icon w-5 h-5"><Icon d={n.d} size={12} stroke={2.4} /></span>
+          <div><b className="text-sm">{n.t}</b><small className="block text-xs text-muted">{n.hint}</small></div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const HELP = (
+  <>
+    <h3>Kho tính năng</h3>
+    <p>Gói đóng sẵn: bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý. Cài một lần, rồi giao cho đơn vị dùng hoặc tự quản lý.</p>
+    <h3>Cài và giao</h3>
+    <ul>
+      <li>Cài xong chưa ai thấy gói cho tới khi giao cho đơn vị.</li>
+      <li>Mức giao: Sử dụng, Quản lý, Ẩn. Đơn vị con kế thừa đơn vị cha trừ khi đặt riêng.</li>
+    </ul>
+    <h3>Phụ thuộc giữa các gói</h3>
+    <dl>
+      <dt>Cần gói</dt><dd>Phải có gói đó, đúng phiên bản tối thiểu, trước khi cài hoặc cập nhật.</dd>
+      <dt>Mở rộng khi có</dt><dd>Phần mở rộng chỉ chạy khi cả hai gói cùng được cài và cùng được giao.</dd>
+    </dl>
+    <h3>Bộ gói</h3>
+    <p>Bộ gói cài một lần nhiều gói. Sau đó mỗi gói vẫn giao và cập nhật riêng.</p>
+  </>
+);
 
 export default function FeatureStore() {
   const { nav, tabs, features, sel } = useFeatureStore();
@@ -110,166 +145,110 @@ export default function FeatureStore() {
     <Shell nav={nav} who={{ av: "TQ", name: "Trần Minh Quân", sub: "Quản trị hệ thống · Phòng CNTT" }}>
       <main className="content">
         <div className="page">
-          <header className="page-head">
-            <div>
-              <p className="eyebrow">Quản trị › Kho tính năng</p>
-              <h1>Kho tính năng</h1>
-              <p className="sub">Gói đóng sẵn: bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý. Cài một lần, rồi giao cho đơn vị dùng hoặc tự quản lý.</p>
-            </div>
-            <span className="grow" />
-            {" "}
-            <button className="btn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-              </svg>
-              Nhập gói từ tệp
-            </button>
-          </header>
-          <div className="flex gap-4 items-center flex-wrap">
-            <div className="tabs flex-1 min-w-80">
-              {(tabs || []).map((t, i_t) => (
-                <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
-              ))}
-            </div>
-            <label className="search flex-[0_1_300px]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-              </svg>
-              <input className="input" placeholder="Tìm tính năng…" aria-label="Tìm tính năng" />
-            </label>
-          </div>
-          <div className="grid grid-cols-[minmax(0,1fr)_380px] gap-5 items-start">
+          <PageHeader
+            crumbs={["Quản trị"]}
+            title="Kho tính năng"
+            help={HELP}
+            actions={<button className="btn" type="button"><Icon d="M12 4v11M7 10l5 5 5-5M5 20h14" />Nhập gói từ tệp</button>}
+            tabs={
+              <div className="flex items-center gap-4 [box-shadow:inset_0_-1px_0_var(--border)]">
+                <div className="tabs flex-1 shadow-none" role="tablist" aria-label="Lọc gói">
+                  {(tabs || []).map((t, i_t) => (
+                    <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}<span className="tab-count">{t.count}</span></button>
+                  ))}
+                </div>
+                <SearchInput placeholder="Tìm tính năng…" label="Tìm tính năng" width={280} className="mb-1" />
+              </div>
+            }
+          />
+          <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-4 items-start">
             <div className="grid grid-cols-2 gap-3">
               {(features || []).map((f, i_f) => (
-                <Fragment key={i_f}>
-                  {" "}
-                  <button className="card flex flex-col gap-2.5 text-left [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit cursor-pointer" type="button" onClick={f.pick} aria-pressed={f.on} style={{ boxShadow: `${f.ring}` }}>
-                    <div className="flex gap-3 items-center w-full">
-                      <span className="sc-icon w-10 h-10">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d={f.d} />
-                        </svg>
-                      </span>
-                      {" "}
-                      <span className="flex-1 min-w-0"><b className="block text-base font-semibold text-strong">{f.name}</b><small>{f.by}</small></span>
-                      {" "}
-                      <span className={f.chipCls}>{f.status}</span>
-                    </div>
-                    <small className="text-sm text-fg">{f.desc}</small>
-                    <div className="pl-chips gap-1.5">
-                      {(f.has || []).map((h, i_h) => (
-                        <span key={i_h} className={h.cls}>{h.t}</span>
-                      ))}
-                    </div>
-                  </button>
-                  {" "}
-                </Fragment>
+                <button key={i_f} className={"card p-4 flex flex-col gap-2 text-left [font-family:inherit] text-fg cursor-pointer" + f.ring} type="button" onClick={f.pick} aria-pressed={f.on}>
+                  <span className="flex gap-2.5 items-start w-full">
+                    <span className={TILE}><Icon d={f.d} size={15} /></span>
+                    <span className="flex-1 min-w-0"><b className="block text-sm font-semibold text-strong leading-5">{f.name}</b><span className="block text-xs text-muted">{f.by}</span></span>
+                    <span className={f.chipCls + " flex-none"}>{f.status}</span>
+                  </span>
+                  <span className="text-sm text-subtle leading-5">{f.desc}</span>
+                  <span className="flex flex-wrap gap-1">
+                    {(f.has || []).map((h, i_h) => (
+                      <span key={i_h} className={h.cls}>{h.t}</span>
+                    ))}
+                  </span>
+                </button>
               ))}
             </div>
-            <section className="card flex flex-col gap-4">
-              <div className="flex gap-3 items-center">
-                <span className="sc-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={sel.d} />
-                  </svg>
-                </span>
-                <div className="flex-1 min-w-0"><h2 className="text-lg">{sel.name}</h2><small>{sel.by}</small></div>
-                <span className={sel.chipCls}>{sel.status}</span>
-              </div>
-              <p className="m-0 text-base">{sel.desc}</p>
-              <div>
-                <h4>Gồm có</h4>
-                <div className="pl-chips gap-1.5">
-                  {(sel.has || []).map((h, i_h) => (
-                    <span key={i_h} className={h.cls}>{h.t}</span>
-                  ))}
+            <section className="card p-0" aria-label={`Chi tiết: ${sel.name}`}>
+              <div className="p-4 flex flex-col gap-3 border-b border-line">
+                <div className="flex gap-2.5 items-start">
+                  <span className={TILE}><Icon d={sel.d} size={15} /></span>
+                  <div className="flex-1 min-w-0"><h2 className="m-0 text-base leading-6">{sel.name}</h2><span className="text-xs text-muted">{sel.by}</span></div>
+                  <span className={sel.chipCls + " flex-none"}>{sel.status}</span>
+                </div>
+                <p className="m-0 text-sm text-subtle">{sel.desc}</p>
+                <div className="flex gap-2">
+                  <button className="btn primary" type="button">{sel.action}</button>
+                  <button className="btn" type="button">Xem thử</button>
                 </div>
               </div>
-              {sel.isBundle ? (
+              <div className="p-4 flex flex-col gap-4">
                 <div>
-                  <h4>Các gói trong bộ</h4>
-                  <div className="pl-list">
-                    {(sel.pkgs || []).map((k, i_k) => (
-                      <div key={i_k} className="row-between py-1.75 px-0 border-b border-b-line">
-                        <span>{k.name} <small>v{k.ver} · {k.dep}</small></span>
-                        <span className={k.cls}>{k.st}</span>
-                      </div>
+                  <h3 className={H3}>Gồm có</h3>
+                  <div className="flex flex-wrap gap-1">
+                    {(sel.has || []).map((h, i_h) => (
+                      <span key={i_h} className={h.cls}>{h.t}</span>
                     ))}
                   </div>
                 </div>
-              ) : null}
-              {sel.hasReq ? (
+                {sel.isBundle ? (
+                  <div>
+                    <h3 className={H3}>Các gói trong bộ <span className="tab-count">{(sel.pkgs || []).length}</span></h3>
+                    <ul className="m-0 p-0 list-none divide-y divide-line border-y border-line">
+                      {(sel.pkgs || []).map((k, i_k) => (
+                        <li key={i_k} className="flex items-center gap-2 py-2">
+                          <span className="flex-1 min-w-0"><span className="block text-sm text-strong">{k.name}</span><span className="block text-xs text-muted tabular-nums">v{k.ver} · {k.dep}</span></span>
+                          <span className={k.cls}>{k.st}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {sel.hasReq ? (
+                  <div>
+                    <h3 className={H3}>Cần gói</h3>
+                    <ChkList items={sel.reqs} />
+                  </div>
+                ) : null}
+                {sel.hasEnh ? (
+                  <div>
+                    <h3 className={H3}>Mở rộng khi có</h3>
+                    <ChkList items={sel.enh} />
+                  </div>
+                ) : null}
                 <div>
-                  <h4>Cần gói</h4>
-                  <ul className="chk-list compact">
-                    {(sel.reqs || []).map((n, i_n) => (
-                      <li key={i_n} className={n.cls}>
-                        <span className="chk-icon">
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d={n.d} />
-                          </svg>
-                        </span>
-                        <div><b>{n.t}</b><small>{n.hint}</small></div>
-                      </li>
-                    ))}
-                  </ul>
+                  <h3 className={H3}>Nguồn cần có</h3>
+                  <ChkList items={sel.needs} />
                 </div>
-              ) : null}
-              {sel.hasEnh ? (
-                <div>
-                  <h4>Mở rộng khi có</h4>
-                  <ul className="chk-list compact">
-                    {(sel.enh || []).map((n, i_n) => (
-                      <li key={i_n} className={n.cls}>
-                        <span className="chk-icon">
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d={n.d} />
-                          </svg>
-                        </span>
-                        <div><b>{n.t}</b><small>{n.hint}</small></div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              <div>
-                <h4>Nguồn cần có</h4>
-                <ul className="chk-list compact">
-                  {(sel.needs || []).map((n, i_n) => (
-                    <li key={i_n} className={n.cls}>
-                      <span className="chk-icon">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d={n.d} />
-                        </svg>
-                      </span>
-                      <div><b>{n.t}</b><small>{n.hint}</small></div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              {sel.showAssign ? (
-                <div>
-                  <h4>Giao cho</h4>
-                  <div className="pl-list">
-                    {(sel.assign || []).map((a, i_a) => (
-                      <div key={i_a} className="row-between py-2 px-0 border-b border-b-line"><span>{a.who}</span><span className={a.cls}>{a.role}</span></div>
-                    ))}
+                {sel.showAssign ? (
+                  <div>
+                    <h3 className={H3}>Giao cho</h3>
                     {sel.noAssign ? (
-                      <small className="muted block py-2 px-0">Chưa giao cho đơn vị nào</small>
-                    ) : null}
+                      <div className="border-y border-line [&_.ds-empty]:py-4"><EmptyState title="Chưa giao cho đơn vị nào" /></div>
+                    ) : (
+                      <ul className="m-0 p-0 list-none divide-y divide-line border-y border-line">
+                        {(sel.assign || []).map((a, i_a) => (
+                          <li key={i_a} className="flex items-center justify-between gap-2 py-2 text-sm"><span>{a.who}</span><span className={a.cls}>{a.role}</span></li>
+                        ))}
+                      </ul>
+                    )}
+                    <a className="btn ghost sm mt-1.5 -ml-2.5" href="#/PackManage"><Icon d={IC.plus} />Giao thêm đơn vị</a>
                   </div>
-                  <a className="link inline-flex items-center mt-1" href="#/PackManage">+ Giao thêm đơn vị</a>
+                ) : null}
+                <div>
+                  <h3 className={H3}>Quản lý</h3>
+                  <p className="m-0 text-sm text-subtle">{sel.manage}</p>
                 </div>
-              ) : null}
-              <div className="callout info">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />
-                </svg>
-                <span>{sel.manage}</span>
-              </div>
-              <div className="actions-bar">
-                <button className="btn" type="button">Xem thử</button>
-                <button className="btn primary" type="button">{sel.action}</button>
               </div>
             </section>
           </div>

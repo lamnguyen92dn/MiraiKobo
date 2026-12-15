@@ -118,7 +118,7 @@ export function PageHeader({ crumbs = [], title, status, meta, actions, help, he
           <ol>
             {crumbs.map((c, i) => {
               const [text, href] = Array.isArray(c) ? c : [c];
-              return <li key={i}>{href ? <a href={href}>{text}</a> : <span aria-current={i === crumbs.length - 1 ? "page" : undefined}>{text}</span>}</li>;
+              return <li key={i}>{href ? <a href={href}>{text}</a> : <span>{text}</span>}</li>;
             })}
           </ol>
         </nav>
@@ -162,12 +162,12 @@ export function Stepper({ steps, current = 0, onPick, label = "Các bước", cl
 }
 
 /* Hộp thoại giữa màn. Dùng lớp dlg của styles.css (đã chỉnh trong ds.css). */
-export function Modal({ open = true, title, onClose, children, footer, width = 480 }) {
+export function Modal({ open = true, title, onClose, children, footer, width = 480, className = "" }) {
   useEscape(open, onClose);
   if (!open) return null;
   return (
     <div className="dlg-backdrop" onClick={onClose}>
-      <div className="dlg" style={{ width: `min(${width}px, 100%)` }} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <div className={`dlg ${className}`} style={{ width: `min(${width}px, 100%)` }} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-2">
           <h3 className="m-0 flex-1">{title}</h3>
           <button className="icon-btn -mr-1" type="button" aria-label="Đóng" onClick={onClose}><Icon d={IC.x} /></button>
@@ -190,9 +190,9 @@ export function ConfirmDialog({ open, title, children, confirm = "Xác nhận", 
 }
 
 /* Trạng thái rỗng: nói rõ thao tác tiếp theo. */
-export function EmptyState({ icon = IC.inbox, title, children, action }) {
+export function EmptyState({ icon = IC.inbox, title, children, action, compact }) {
   return (
-    <div className="ds-empty">
+    <div className={`ds-empty${compact ? " compact" : ""}`}>
       <Icon d={icon} size={24} />
       {title ? <b>{title}</b> : null}
       {children ? <span>{children}</span> : null}
