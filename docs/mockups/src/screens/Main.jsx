@@ -100,19 +100,19 @@ const SIDE_BASE = ['nhan_vien', 'don_vi', 'v_tong_hop_phep'];
 
 // Lớp Tailwind dùng chung của màn.
 const FONT_INHERIT = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
-const tblItemCls = (on) => `flex gap-2 items-center w-full py-2 px-2.5 border-0 rounded-[10px] ${FONT_INHERIT} text-inherit text-left cursor-pointer ` + (on ? 'bg-line' : 'bg-transparent hover:bg-bg');
-const ciCls = (on, dis) => 'flex gap-2 items-center py-2.25 px-2.5 border rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] text-left '
-  + (on ? 'border-primary bg-[#f2f5fc] font-semibold' : 'border-line-strong bg-white hover:bg-bg [font-weight:inherit]')
-  + (dis ? ' text-[#9aa1ad] cursor-default' : (on ? ' text-primary cursor-pointer' : ' text-fg cursor-pointer'));
-const pkCls = (on, dis) => `flex gap-2 items-center w-full py-2 px-2.5 border-0 rounded-[10px] ${FONT_INHERIT} text-inherit text-left `
-  + (on ? 'bg-[#f2f5fc] shadow-[inset_0_0_0_1.5px_#1746a2]' : 'bg-transparent hover:bg-bg')
+const tblItemCls = (on) => `flex gap-2 items-center w-full py-2 px-2.5 border-0 rounded-lg ${FONT_INHERIT} text-inherit text-left cursor-pointer ` + (on ? 'bg-line' : 'bg-transparent hover:bg-bg');
+const ciCls = (on, dis) => 'flex gap-2 items-center py-2.25 px-2.5 border rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm text-left '
+  + (on ? 'border-primary bg-primary-50 font-semibold' : 'border-line-strong bg-white hover:bg-bg [font-weight:inherit]')
+  + (dis ? ' text-muted cursor-default' : (on ? ' text-primary cursor-pointer' : ' text-fg cursor-pointer'));
+const pkCls = (on, dis) => `flex gap-2 items-center w-full py-2 px-2.5 border-0 rounded-lg ${FONT_INHERIT} text-inherit text-left `
+  + (on ? 'bg-primary-50 shadow-[inset_0_0_0_1.5px_#1746a2]' : 'bg-transparent hover:bg-bg')
   + (dis ? ' opacity-60 cursor-default' : ' cursor-pointer');
-const radioCls = (on) => 'size-4 rounded-full flex-none bg-white ' + (on ? 'border-5 border-primary' : 'border-[1.5px] border-[#c9d0dc]');
-const cfgNavCls = (on) => 'flex gap-2 items-center py-2 px-2.5 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-left cursor-pointer '
+const radioCls = (on) => 'size-4 rounded-full flex-none bg-white ' + (on ? 'border-5 border-primary' : 'border-[1.5px] border-line-strong');
+const cfgNavCls = (on) => 'flex gap-2 items-center py-2 px-2.5 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm text-left cursor-pointer '
   + (on ? 'bg-white text-primary font-semibold shadow-[0_1px_2px_rgb(16_24_40_/_.06)]' : 'bg-transparent text-fg [font-weight:inherit]');
 const PROP = 'grid grid-cols-[40px_minmax(0,1.2fr)_minmax(0,.9fr)_18px_minmax(0,1fr)_minmax(0,1.3fr)] gap-2 items-center py-1.5 px-2 rounded-lg';
-const PROP_HEAD = PROP + ' pt-0 text-[11.5px] text-muted font-semibold';
-const PROP_ROW = PROP + ' text-[13px] hover:bg-bg';
+const PROP_HEAD = PROP + ' pt-0 text-xs text-muted font-semibold';
+const PROP_ROW = PROP + ' text-sm hover:bg-bg';
 const DGR = 'grid border-b border-b-line';
 const DGR_CELL = 'py-2 px-2.5 border-r border-r-[#f0f1f4] whitespace-nowrap overflow-hidden text-ellipsis min-w-0 last:border-r-0';
 const DFR = 'grid grid-cols-[28px_96px_minmax(0,1fr)_minmax(0,.7fr)_minmax(0,.8fr)_minmax(0,1.5fr)] gap-2 items-center py-2.25 px-2 border-b border-b-[#f0f1f4]';
@@ -239,7 +239,7 @@ export default function Main() {
           <div className="grid grid-cols-[290px_minmax(0,1fr)] gap-4 items-start">
             <aside className="flex flex-col gap-3.5">
               <section className="card p-4">
-                <div className="row-between"><b className="text-[14px] text-strong">Kết nối</b><span className="chip chip-ok">Đã kết nối · 38 ms</span></div>
+                <div className="row-between"><b className="text-base text-strong">Kết nối</b><span className="chip chip-ok">Đã kết nối · 38 ms</span></div>
                 <dl className="kv plain mt-2.5 mb-0 mx-0">
                   <div><dt>Loại</dt><dd>PostgreSQL 16</dd></div>
                   <div><dt>Máy chủ</dt><dd className="mono font-mono">hrm_csdl</dd></div>
@@ -248,7 +248,7 @@ export default function Main() {
                 </dl>
               </section>
               <section className="card p-2.5">
-                <div className="row-between pt-1 pb-1.5 px-1.5"><b className="text-[14px] text-strong">Bảng đã tạo</b><small>{tblCount} bảng</small></div>
+                <div className="row-between pt-1 pb-1.5 px-1.5"><b className="text-base text-strong">Bảng đã tạo</b><small>{tblCount} bảng</small></div>
                 {(sideTables || []).map((t, i_t) => (
                   <Fragment key={i_t}>
                     {" "}
@@ -256,19 +256,19 @@ export default function Main() {
                       <svg className="text-primary flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={t.ic} />
                       </svg>
-                      <span className="flex-1 min-w-0"><b className="font-medium text-[13.5px] text-strong block">{t.name}</b><small className="block text-[11.5px] text-muted">{t.sub}</small></span>
+                      <span className="flex-1 min-w-0"><b className="font-medium text-sm text-strong block">{t.name}</b><small className="block text-xs text-muted">{t.sub}</small></span>
                       {t.isNew ? (
-                        <span className="chip chip-info text-[11px]">Mới</span>
+                        <span className="chip chip-info text-xs">Mới</span>
                       ) : null}
                       {t.hasDiff ? (
-                        <span className="chip chip-warn text-[11px]">Chờ duyệt</span>
+                        <span className="chip chip-warn text-xs">Chờ duyệt</span>
                       ) : null}
                     </button>
                     {" "}
                   </Fragment>
                 ))}
                 {" "}
-                <button className="link py-1.5 px-2.5 text-[13px]" type="button" onClick={openCreate}>+ Tạo bảng</button>
+                <button className="link py-1.5 px-2.5 text-sm" type="button" onClick={openCreate}>+ Tạo bảng</button>
               </section>
             </aside>
             <div className="min-w-0">
@@ -276,7 +276,7 @@ export default function Main() {
                 <div className="rounded-2xl bg-[rgb(15_23_42_/_.07)] p-5.5 flex justify-center">
                   <div className="w-full max-w-220 bg-white border border-line-strong rounded-2xl [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] py-5.5 px-6 flex flex-col gap-4" role="dialog" aria-label="Tạo bảng mới">
                     <div className="row-between">
-                      <h2 className="m-0 text-[20px]">Tạo bảng mới</h2>
+                      <h2 className="m-0 text-xl">Tạo bảng mới</h2>
                       <button className="icon-btn" type="button" aria-label="Đóng" onClick={closeModal}>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                           <path d="M6 6l12 12M18 6 6 18" />
@@ -462,9 +462,9 @@ export default function Main() {
                                   {(srcTables || []).map((t, i_t) => (
                                     <button key={i_t} className={t.cls} type="button" onClick={t.pick}>
                                       <span className={t.radioCls} />
-                                      <span className="flex-1 min-w-0"><b className="mono font-mono text-[13px] font-medium block">{t.id}</b><small className="text-[11.5px] text-muted block">{t.meta}</small></span>
+                                      <span className="flex-1 min-w-0"><b className="mono font-mono text-sm font-medium block">{t.id}</b><small className="text-xs text-muted block">{t.meta}</small></span>
                                       {t.hasTag ? (
-                                        <span className={`${t.tagCls} text-[11px]`}>{t.tag}</span>
+                                        <span className={`${t.tagCls} text-xs`}>{t.tag}</span>
                                       ) : null}
                                     </button>
                                   ))}
@@ -490,9 +490,9 @@ export default function Main() {
                                         <div key={i_p} className={PROP_ROW}>
                                           <input className="switch" type="checkbox" checked={p.on} disabled={p.key} onChange={p.toggle} aria-label={p.aria} />
                                           <span className="mono font-mono font-medium">{p.c}</span>
-                                          <span className="mono font-mono muted text-[12px]">{p.t}</span>
+                                          <span className="mono font-mono muted text-xs">{p.t}</span>
                                           <span className="muted">→</span>
-                                          <span><span className="chip chip-plain text-[11.5px]">{p.f}</span></span>
+                                          <span><span className="chip chip-plain text-xs">{p.f}</span></span>
                                           <span className={p.noteCls}>{p.note}</span>
                                         </div>
                                       ))}
@@ -553,7 +553,7 @@ export default function Main() {
                 <section className="card flex flex-col gap-3.5">
                   <div className="row-between">
                     <div className="flex gap-2.5 items-center">
-                      <h2 className="m-0 text-[20px]">{tbl.name}</h2>
+                      <h2 className="m-0 text-xl">{tbl.name}</h2>
                       <span className={tbl.chipCls}>
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d={tbl.ic} />
@@ -617,13 +617,13 @@ export default function Main() {
                     <span>Cột có ổ khóa được đồng bộ từ nguồn và chỉ đọc. Bạn vẫn thêm được trường riêng; lần đồng bộ sau không ghi đè trường riêng.</span>
                   </div>
                   <div className="border border-line rounded-xl overflow-hidden bg-white">
-                    <div className={DGR + " bg-[#f8f9fb] text-[12px] text-[#4b5563] font-semibold"} style={{ gridTemplateColumns: `${tbl.cols}` }}>
+                    <div className={DGR + " bg-[#f8f9fb] text-xs text-subtle font-semibold"} style={{ gridTemplateColumns: `${tbl.cols}` }}>
                       {(tbl.head || []).map((h, i_h) => (
                         <div key={i_h} className={`${DGR_CELL} ${h.cls}`}>{h.t}</div>
                       ))}
                     </div>
                     {(tbl.rows || []).map((r, i_r) => (
-                      <div key={i_r} className={DGR + " text-[13px] last:border-b-0"} style={{ gridTemplateColumns: `${tbl.cols}` }}>
+                      <div key={i_r} className={DGR + " text-sm last:border-b-0"} style={{ gridTemplateColumns: `${tbl.cols}` }}>
                         {(r.cells || []).map((c, i_c) => (
                           <div key={i_c} className={`${DGR_CELL} ${c.cls}`}>{c.t}</div>
                         ))}
@@ -643,7 +643,7 @@ export default function Main() {
                   <div className="w-full max-w-220 bg-white border border-line-strong rounded-2xl [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] py-5.5 px-6 flex flex-col gap-4" role="dialog" aria-label="Khác biệt cấu trúc">
                     <div className="row-between items-start">
                       <div>
-                        <h2 className="m-0 text-[20px]">Khác biệt cấu trúc · Nhân sự</h2>
+                        <h2 className="m-0 text-xl">Khác biệt cấu trúc · Nhân sự</h2>
                         <p className="small muted mt-1 mb-0 mx-0">
                           {"Bảng nguồn "}
                           <span className="mono font-mono">nhan_vien</span>
@@ -657,14 +657,14 @@ export default function Main() {
                       </button>
                     </div>
                     <div>
-                      <div className={DFR + " pt-0 text-[11.5px] text-muted font-semibold"}><span /><span>Thay đổi</span><span>Cột nguồn</span><span>Trước</span><span>Sau</span><span>Trường</span></div>
+                      <div className={DFR + " pt-0 text-xs text-muted font-semibold"}><span /><span>Thay đổi</span><span>Cột nguồn</span><span>Trước</span><span>Sau</span><span>Trường</span></div>
                       {(diffs || []).map((d, i_d) => (
-                        <div key={i_d} className={DFR + " text-[13px] last:border-b-0"}>
+                        <div key={i_d} className={DFR + " text-sm last:border-b-0"}>
                           <input className="cb" type="checkbox" checked={d.on} disabled={d.lock} onChange={d.toggle} aria-label={d.aria} title={d.title} />
                           <span><span className={d.chip}>{d.kind}</span></span>
                           <span className="mono font-mono font-medium">{d.col}</span>
-                          <span className="mono font-mono muted text-[12px]">{d.before}</span>
-                          <span className="mono font-mono text-[12px]">{d.after}</span>
+                          <span className="mono font-mono muted text-xs">{d.before}</span>
+                          <span className="mono font-mono text-xs">{d.after}</span>
                           <span>{d.field}<small className="muted block">{d.note}</small></span>
                         </div>
                       ))}
@@ -683,7 +683,7 @@ export default function Main() {
                 <div className="rounded-2xl bg-[rgb(15_23_42_/_.07)] p-5.5 flex justify-center">
                   <div className="grid grid-cols-[200px_minmax(0,1fr)] gap-0 border border-line-strong rounded-2xl bg-white shadow-[0_12px_32px_rgb(16_24_40_/_.14)] overflow-hidden w-full max-w-220" role="dialog" aria-label="Cấu hình đồng bộ">
                     <div className="bg-[#f8f9fb] border-r border-r-line py-4 px-2.5 flex flex-col gap-0.5">
-                      <b className="text-[13px] text-muted pt-0 pb-2 px-2.5">Đồng bộ dữ liệu · {tbl.name}</b>
+                      <b className="text-sm text-muted pt-0 pb-2 px-2.5">Đồng bộ dữ liệu · {tbl.name}</b>
                       {" "}
                       {(cfgPages || []).map((c, i_c) => (
                         <button key={i_c} className={c.cls} type="button" onClick={c.pick}>{c.label}</button>
@@ -713,9 +713,9 @@ export default function Main() {
                             <div key={i_p} className={PROP_ROW}>
                               <input className="switch" type="checkbox" readOnly checked={p.on} disabled={p.key} aria-label={p.aria} />
                               <span className="mono font-mono font-medium">{p.c}</span>
-                              <span className="mono font-mono muted text-[12px]">{p.t}</span>
+                              <span className="mono font-mono muted text-xs">{p.t}</span>
                               <span className="muted">→</span>
-                              <span><span className="chip chip-plain text-[11.5px]">{p.f}</span></span>
+                              <span><span className="chip chip-plain text-xs">{p.f}</span></span>
                               <span className={p.noteCls}>{p.note}</span>
                             </div>
                           ))}
@@ -744,7 +744,7 @@ export default function Main() {
                           {hasRuns ? (
                             <div>
                               {(runs || []).map((r, i_r) => (
-                                <div key={i_r} className="grid grid-cols-[120px_minmax(0,1fr)_80px_auto] gap-2.5 items-center py-2.5 px-1 border-b border-b-[#f0f1f4] text-[13px] last:border-b-0">
+                                <div key={i_r} className="grid grid-cols-[120px_minmax(0,1fr)_80px_auto] gap-2.5 items-center py-2.5 px-1 border-b border-b-[#f0f1f4] text-sm last:border-b-0">
                                   <b className="font-medium">{r.at}</b>
                                   <span>{r.who}<small className="block muted">{r.note}</small></span>
                                   <span className="muted">{r.dur}</span>

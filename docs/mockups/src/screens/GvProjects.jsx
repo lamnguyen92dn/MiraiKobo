@@ -77,12 +77,12 @@ const I = {
 /* ---------- Lớp Tailwind dùng chung trong màn ---------- */
 // Chip trạng thái theo màu.
 const CHIP = {
-  blue: 'chip bg-[#e8edf8] text-primary',
-  amber: 'chip bg-[#fdf1dc] text-[#8a5300]',
-  red: 'chip bg-[#fde7e7] text-[#a12a2a]',
-  green: 'chip bg-[#e3f4ec] text-[#0f6b4e]',
-  gray: 'chip bg-[#eef0f3] text-[#4b5563]',
-  mute: 'chip bg-[#eef0f3] text-[#9aa1ad]'
+  blue: 'chip bg-primary-100 text-primary',
+  amber: 'chip bg-warning-bg text-warning',
+  red: 'chip bg-error-bg text-error',
+  green: 'chip bg-success-bg text-success',
+  gray: 'chip bg-sunken text-subtle',
+  mute: 'chip bg-sunken text-muted'
 };
 // Đặt lại phông của nút theo phần tử cha (không có preflight).
 const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
@@ -90,36 +90,36 @@ const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit
 const KPI = 'flex gap-3 items-center rounded-2xl bg-white text-left min-w-0';
 const KPI_OFF = ' p-4 border border-line [box-shadow:0_1px_2px_rgb(16_24_40_/_.04)]';
 const KPI_ON = ' p-3.75 border-2 border-primary [box-shadow:0_0_0_4px_rgb(23_70_162_/_.08)]';
-const KPI_BTN = `${KPI} ${FONT_INH} text-inherit cursor-pointer hover:border-[#b9c6e4]`;
+const KPI_BTN = `${KPI} ${FONT_INH} text-inherit cursor-pointer hover:border-primary-200`;
 // Thanh tiến độ: rãnh và phần đã đạt (chiều cao đặt riêng từng chỗ).
-const BAR = 'block rounded-full bg-[#eef0f3] overflow-hidden';
+const BAR = 'block rounded-full bg-sunken overflow-hidden';
 const BAR_I = 'block h-full rounded-full bg-primary';
 // Dòng tiến độ theo KNL / theo thành viên: tên, thanh, phân số, phần trăm.
-const HB = 'grid grid-cols-[minmax(0,1fr)_150px_44px_44px] gap-2.5 items-center text-[13px] py-1.5';
+const HB = 'grid grid-cols-[minmax(0,1fr)_150px_44px_44px] gap-2.5 items-center text-sm py-1.5';
 // Hàng của các bảng dạng lưới; hàng tiêu đề thêm TH.
-const TH = ' bg-[#f9fafb] text-[#4b5563] font-medium text-[12px]';
+const TH = ' bg-subtle-bg text-subtle font-medium text-xs';
 const LI = 'grid grid-cols-[70px_minmax(0,2fr)_minmax(0,1fr)_150px_60px_190px] gap-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5]';
 const WG = 'grid grid-cols-[54px_minmax(0,2.3fr)_minmax(0,1fr)_minmax(0,1.1fr)_82px_82px_48px_minmax(0,1fr)_104px_148px] gap-y-0 gap-x-2.5 items-center py-1.75 px-3 border-b border-b-[#f1f2f5] leading-[1.35]';
 const MG = 'grid grid-cols-[44px_minmax(0,1.3fr)_90px_110px_minmax(0,1.9fr)] gap-2.5 items-center py-2.25 px-3 border-b border-b-[#f1f2f5]';
 const DOC = 'grid grid-cols-[28px_minmax(0,1fr)_150px_110px_130px] gap-2.5 items-center py-2.25 px-3 border-b border-b-[#f1f2f5]';
 // Thông tin của thẻ dự án (META_*) và dải thông tin đầu trang chi tiết (HERO_*).
-const META_S = 'block text-[11.5px] text-muted';
-const META_B = 'block text-[13px] font-semibold text-strong mt-0.5';
+const META_S = 'block text-xs text-muted';
+const META_B = 'block text-sm font-semibold text-strong mt-0.5';
 const HERO_D = 'py-3 px-4 border-l border-l-line first:border-l-0 min-w-0';
-const HERO_S = 'block text-[11.5px] text-muted';
-const HERO_B = 'block text-[14px] font-semibold text-strong mt-0.75';
+const HERO_S = 'block text-xs text-muted';
+const HERO_B = 'block text-base font-semibold text-strong mt-0.75';
 // Ô của dòng thời gian; hàng dự án cao hơn hàng tháng.
 const TLC = 'border-b border-b-[#f1f2f5] flex items-center min-w-0';
 const TLR = TLC + ' min-h-11.5';
 // Ô hiển thị giá trị của biểu mẫu (gia hạn, nghiệm thu, báo cáo tuần); RO là ô chỉ đọc.
-const FBOX_B = 'border border-line-strong rounded-[10px] py-2 px-2.5 text-[13px] min-h-5 leading-[1.5]';
+const FBOX_B = 'border border-line-strong rounded-lg py-2 px-2.5 text-sm min-h-5 leading-[1.5]';
 const FBOX = FBOX_B + ' bg-white text-fg';
 const FBOX_RO = FBOX_B + ' bg-bg text-muted';
 // Nút chưa bấm được.
 const DIM = 'opacity-45 cursor-not-allowed';
 // Dòng kiểm tra điều kiện nghiệm thu.
-const CK = 'grid grid-cols-[22px_minmax(0,1fr)_minmax(0,1.2fr)] gap-2.5 items-center py-2 px-2.5 border-b border-b-[#f1f2f5] last:border-b-0 text-[13px]';
-const CK_I = 'not-italic w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold';
+const CK = 'grid grid-cols-[22px_minmax(0,1fr)_minmax(0,1.2fr)] gap-2.5 items-center py-2 px-2.5 border-b border-b-[#f1f2f5] last:border-b-0 text-sm';
+const CK_I = 'not-italic w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-bold';
 const PST = { 'Nháp': CHIP.gray, 'Chờ duyệt': CHIP.blue, 'Đang thực hiện': CHIP.blue, 'Hoàn thành': CHIP.green, 'Đã hủy': CHIP.mute };
 const WST = { 'Chưa bắt đầu': CHIP.gray, 'Đang làm': CHIP.blue, 'Chờ duyệt hoàn thành': CHIP.amber, 'Hoàn thành': CHIP.green, 'Ngừng': CHIP.mute };
 const HEALTH = {
@@ -333,12 +333,12 @@ function useGvProjects() {
       const to = kids.reduce((m, k) => (PD(k.e) > PD(m) ? k.e : m), kids[0].e);
       curG = w.seq;
       const closed = !!col[w.seq];
-      wrows.push({ cls: WG + ' text-[12.5px] bg-bg font-semibold text-strong [box-shadow:inset_3px_0_0_#1746a2] cursor-pointer hover:bg-[#eef1f6]', toggle: () => setState({ col: { ...col, [w.seq]: !closed } }), seqT: (closed ? '▸ ' : '▾ ') + w.seq, ind: '0px', name: w.name, lead: PTH, sup: '—', from: FD(from), to: FD(to), toC: 'inherit', n: String(Math.round((PD(to) - PD(from)) / 864e5) + 1), who: '— nhóm việc —', prW: avgP.toFixed(1) + '%', barC: '#9aa1ad', prT: Math.round(avgP) + '% (tự động)', st, stCls: WST[st] });
+      wrows.push({ cls: WG + ' text-xs bg-bg font-semibold text-strong [box-shadow:inset_3px_0_0_#1746a2] cursor-pointer hover:bg-[#eef1f6]', toggle: () => setState({ col: { ...col, [w.seq]: !closed } }), seqT: (closed ? '▸ ' : '▾ ') + w.seq, ind: '0px', name: w.name, lead: PTH, sup: '—', from: FD(from), to: FD(to), toC: 'inherit', n: String(Math.round((PD(to) - PD(from)) / 864e5) + 1), who: '— nhóm việc —', prW: avgP.toFixed(1) + '%', barC: '#9aa1ad', prT: Math.round(avgP) + '% (tự động)', st, stCls: WST[st] });
       return;
     }
     if (col[curG]) return;
     const over = w.st !== 'Hoàn thành' && TODAY > PD(w.e);
-    wrows.push({ cls: WG + ' text-[12.5px]', toggle: noop, seqT: w.seq, ind: '14px', name: w.name, lead: w.lead, sup: w.sup, from: FD(w.s), to: FD(w.e), toC: over ? '#a12a2a' : 'inherit', n: String(Math.round((PD(w.e) - PD(w.s)) / 864e5) + 1), who: w.who, prW: w.pr + '%', barC: w.pr >= 100 ? '#0f6b4e' : '#1746a2', prT: w.pr + '%' + (over ? ' · quá hạn' : ''), st: w.st, stCls: WST[w.st] });
+    wrows.push({ cls: WG + ' text-xs', toggle: noop, seqT: w.seq, ind: '14px', name: w.name, lead: w.lead, sup: w.sup, from: FD(w.s), to: FD(w.e), toC: over ? '#a12a2a' : 'inherit', n: String(Math.round((PD(w.e) - PD(w.s)) / 864e5) + 1), who: w.who, prW: w.pr + '%', barC: w.pr >= 100 ? '#0f6b4e' : '#1746a2', prT: w.pr + '%' + (over ? ' · quá hạn' : ''), st: w.st, stCls: WST[w.st] });
   });
   const knlPeople = (k) => MEMBERS.filter((m) => m.r[k] > 0).length;
   const det = {
@@ -414,7 +414,7 @@ function useGvProjects() {
         { k: 'Mọi việc chi tiết đã Hoàn thành', ok: !openLeft.length, v: openLeft.length ? 'Còn ' + openLeft.length + ' việc: ' + openLeft.map((w) => w.seq).join(', ') : 'Đủ' },
         { k: 'Không còn hồ sơ Hoàn thành việc chi tiết đang chờ', ok: !pendN, v: pendN ? pendN + ' hồ sơ chờ duyệt' : 'Không có' },
         { k: 'Có biên bản nghiệm thu', ok: false, v: 'Chưa có tệp' }
-      ].map((c) => ({ ...c, mark: c.ok ? '✓' : '!', cls: CK, iCls: CK_I + (c.ok ? ' bg-[#e3f4ec] text-[#0f6b4e]' : ' bg-[#fde7e7] text-[#a12a2a]') })),
+      ].map((c) => ({ ...c, mark: c.ok ? '✓' : '!', cls: CK, iCls: CK_I + (c.ok ? ' bg-success-bg text-success' : ' bg-error-bg text-error') })),
       note: 'Còn ' + openLeft.length + ' việc chi tiết chưa hoàn thành.'
     },
     dtabs: DT.map(([id, label]) => ({ label, on: id === dt, cls: id === dt ? 'on' : '', pick: () => setState({ dt: id }) })),
@@ -464,7 +464,7 @@ export default function GvProjects() {
                         <path d={k.d} />
                       </svg>
                     </span>
-                    <div className="min-w-0"><div className="text-[26px] font-semibold text-strong leading-[1.15] tabular-nums">{k.n}</div><div className="text-[13px] text-[#4b5563]">{k.l}</div><div className="text-[11.5px] text-[#9aa1ad] mt-0.5 leading-[1.35]">{k.f}</div></div>
+                    <div className="min-w-0"><div className="text-2xl font-semibold text-strong leading-[1.15] tabular-nums">{k.n}</div><div className="text-sm text-subtle">{k.l}</div><div className="text-xs text-muted mt-0.5 leading-[1.35]">{k.f}</div></div>
                   </div>
                 ))}
               </div>
@@ -478,10 +478,10 @@ export default function GvProjects() {
                     <div key={i_p} className="grid grid-cols-[minmax(0,1fr)_150px_84px] gap-3.5 items-center py-3 px-0 border-t border-t-line">
                       <div className="min-w-0">
                         <div className="flex gap-2 items-center flex-wrap">
-                          <span className="mono font-mono text-[12px] text-primary font-semibold">{p.code}</span>
+                          <span className="mono font-mono text-xs text-primary font-semibold">{p.code}</span>
                           <span className={p.hCls} title={p.hWhy}>● {p.hLabel}</span>
                         </div>
-                        <b className="block font-semibold text-[13.5px] text-strong leading-[1.4] mt-0.75">{p.name}</b>
+                        <b className="block font-semibold text-sm text-strong leading-[1.4] mt-0.75">{p.name}</b>
                         <small className="muted">{p.lead} · Hạn {p.e} · {p.done}/{p.total} việc chi tiết</small>
                       </div>
                       <div>
@@ -495,18 +495,18 @@ export default function GvProjects() {
                 <section className="card flex flex-col gap-2.5">
                   <h3 className="m-0">Cơ cấu việc chi tiết</h3>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-[32px] font-bold text-strong tabular-nums">{mix.pct}</span>
+                    <span className="text-2xl font-bold text-strong tabular-nums">{mix.pct}</span>
                     <span className="small muted">đã hoàn thành ({mix.done}/{mix.total}, 2 dự án đang triển khai)</span>
                   </div>
-                  <span className={BAR + ' h-2.5'} title={`${mix.pct} đã hoàn thành`}><i className="block h-full rounded-full bg-[#0f6b4e]" style={{ width: `${mix.pct}` }} /></span>
+                  <span className={BAR + ' h-2.5'} title={`${mix.pct} đã hoàn thành`}><i className="block h-full rounded-full bg-success" style={{ width: `${mix.pct}` }} /></span>
                   <ul className="bucket-list m-0">
                     <li>
-                      <span><span className="inline-block w-2.25 h-2.25 rounded-[3px] bg-[#0f6b4e] mr-2" />Hoàn thành</span>
+                      <span><span className="inline-block w-2.25 h-2.25 rounded-sm bg-success mr-2" />Hoàn thành</span>
                       <span className="num">{mix.done}</span>
                     </li>
                     <li>
                       <span>
-                        <span className="inline-block w-2.25 h-2.25 rounded-[3px] bg-[#eef0f3] mr-2 [box-shadow:inset_0_0_0_1px_#c9d0dc]" />
+                        <span className="inline-block w-2.25 h-2.25 rounded-sm bg-sunken mr-2 [box-shadow:inset_0_0_0_1px_#c9d0dc]" />
                         Chưa hoàn thành
                       </span>
                       <span className="num">{mix.open}</span>
@@ -533,16 +533,16 @@ export default function GvProjects() {
                             <path d={k.d} />
                           </svg>
                         </span>
-                        <span className="min-w-0"><span className="block text-[26px] font-semibold text-strong leading-[1.15] tabular-nums">{k.n}</span><span className="text-[13px] text-[#4b5563]">{k.l}</span></span>
+                        <span className="min-w-0"><span className="block text-2xl font-semibold text-strong leading-[1.15] tabular-nums">{k.n}</span><span className="text-sm text-subtle">{k.l}</span></span>
                       </button>
                       {" "}
                     </Fragment>
                   ))}
                 </div>
                 {dd.listOpen ? (
-                  <div className="p-0 overflow-hidden border border-line rounded-[14px] bg-white min-w-0">
+                  <div className="p-0 overflow-hidden border border-line rounded-lg bg-white min-w-0">
                     <div className="row-between py-2.5 px-3 border-b border-b-line">
-                      <b className="text-[13.5px] text-strong">{dd.listTitle}</b>
+                      <b className="text-sm text-strong">{dd.listTitle}</b>
                       <button className="btn sm" type="button" onClick={closeKg}>Đóng</button>
                     </div>
                     <div className={LI + TH}>
@@ -554,7 +554,7 @@ export default function GvProjects() {
                       <span>Trạng thái</span>
                     </div>
                     {(dd.list || []).map((w, i_w) => (
-                      <div key={i_w} className={LI + ' text-[12.5px]'}>
+                      <div key={i_w} className={LI + ' text-xs'}>
                         <span className="mono font-mono">{w.pc}</span>
                         <span><small className="muted">{w.seq}.</small> {w.name}</span>
                         <span>{w.who}</span>
@@ -571,8 +571,8 @@ export default function GvProjects() {
                   </div>
                 ) : null}
                 <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4">
-                  <div className="border border-line rounded-[14px] py-3.5 px-4 bg-white min-w-0">
-                    <h4 className="mt-0 mb-2 mx-0 text-[14px] text-strong font-semibold">Tiến độ theo khung năng lực (KNL)</h4>
+                  <div className="border border-line rounded-lg py-3.5 px-4 bg-white min-w-0">
+                    <h4 className="mt-0 mb-2 mx-0 text-base text-strong font-semibold">Tiến độ theo khung năng lực (KNL)</h4>
                     {(dd.knl || []).map((c, i_c) => (
                       <div key={i_c} className={HB} title={c.tip}>
                         <span>{c.name}</span>
@@ -582,8 +582,8 @@ export default function GvProjects() {
                       </div>
                     ))}
                   </div>
-                  <div className="border border-line rounded-[14px] py-3.5 px-4 bg-white min-w-0">
-                    <h4 className="mt-0 mb-2 mx-0 text-[14px] text-strong font-semibold">Tiến độ theo thành viên</h4>
+                  <div className="border border-line rounded-lg py-3.5 px-4 bg-white min-w-0">
+                    <h4 className="mt-0 mb-2 mx-0 text-base text-strong font-semibold">Tiến độ theo thành viên</h4>
                     {(dd.mem || []).map((c, i_c) => (
                       <div key={i_c} className={HB} title={c.tip}>
                         <span>{c.name}</span>
@@ -594,9 +594,9 @@ export default function GvProjects() {
                     ))}
                   </div>
                 </div>
-                <div className="border border-line rounded-[14px] py-3.5 px-4 bg-white min-w-0">
+                <div className="border border-line rounded-lg py-3.5 px-4 bg-white min-w-0">
                   <div className="row-between mb-1.5">
-                    <h4 className="m-0 text-[14px] text-strong font-semibold">Xu hướng tiến độ theo tuần</h4>
+                    <h4 className="m-0 text-base text-strong font-semibold">Xu hướng tiến độ theo tuần</h4>
                     <small className="muted">
                       {"Bảng Tiến độ dự án theo tuần · chụp 07:00 thứ Hai · Tuần 30/11 – 06/12: "}
                       <b className="text-strong">{dd.last}</b>
@@ -618,7 +618,7 @@ export default function GvProjects() {
                       ))}
                     </div>
                   </div>
-                  <div className="grid grid-cols-10 [margin-left:5%] text-[11px] text-muted text-center tabular-nums">
+                  <div className="grid grid-cols-10 [margin-left:5%] text-xs text-muted text-center tabular-nums">
                     {(dd.trend || []).map((t, i_t) => (
                       <span key={i_t}>{t.label}</span>
                     ))}
@@ -658,13 +658,13 @@ export default function GvProjects() {
                     {(cards || []).map((c, i_c) => (
                       <article key={i_c} className="card flex flex-col gap-3">
                         <div className="row-between items-start">
-                          <div className="min-w-0"><span className="mono font-mono text-[12px] text-primary font-semibold">{c.code}</span><b className="block font-semibold text-[15px] text-strong leading-[1.35] mt-0.5">{c.name}</b></div>
+                          <div className="min-w-0"><span className="mono font-mono text-xs text-primary font-semibold">{c.code}</span><b className="block font-semibold text-base text-strong leading-[1.35] mt-0.5">{c.name}</b></div>
                           <span className={c.hCls} title={c.hWhy}>● {c.hLabel}</span>
                         </div>
                         <div className="grid grid-cols-4 gap-2.5 py-2.5 border-t border-t-line border-b border-b-line">
                           <div><span className={META_S}>Chủ trì dự án</span><b className={META_B}>{c.lead}</b></div>
                           <div><span className={META_S}>Đơn vị</span><b className={META_B}>Phòng Tổng hợp</b></div>
-                          <div><span className={META_S}>Thời hạn</span><b className={META_B}>{c.e}</b><em className="block not-italic text-[11.5px] text-[#8a5300] mt-0.75" style={{ color: `${c.dueC}` }}>{c.due}</em></div>
+                          <div><span className={META_S}>Thời hạn</span><b className={META_B}>{c.e}</b><em className="block not-italic text-xs text-warning mt-0.75" style={{ color: `${c.dueC}` }}>{c.due}</em></div>
                           <div><span className={META_S}>Việc chi tiết</span><b className={META_B}>{c.done}/{c.total} hoàn thành</b></div>
                         </div>
                         <div className="row-between"><span className={c.stCls}>{c.st}</span><b className="small text-strong">{c.prT}</b></div>
@@ -685,10 +685,10 @@ export default function GvProjects() {
               ) : null}
               {isTl ? (
                 <div className="grid grid-cols-[240px_repeat(22,minmax(0,1fr))] border border-line rounded-xl bg-white overflow-hidden" role="grid" aria-label="Dòng thời gian dự án từ 01/2026 đến 10/2027">
-                  <span className={`${TLC} pl-3 bg-[#f9fafb] text-[12px] text-muted min-h-8.5`}>Dự án</span>
+                  <span className={`${TLC} pl-3 bg-subtle-bg text-xs text-muted min-h-8.5`}>Dự án</span>
                   {" "}
                   {(tlMonths || []).map((m, i_m) => (
-                    <span key={i_m} className={`${TLC} justify-center text-[10.5px] min-h-8.5`} style={{ background: `${m.bg}`, color: `${m.fg}`, fontWeight: `${m.w}` }}>
+                    <span key={i_m} className={`${TLC} justify-center text-xs min-h-8.5`} style={{ background: `${m.bg}`, color: `${m.fg}`, fontWeight: `${m.w}` }}>
                       {m.label}
                     </span>
                   ))}
@@ -696,13 +696,13 @@ export default function GvProjects() {
                   {(tlRows || []).map((r, i_r) => (
                     <Fragment key={i_r}>
                       {" "}
-                      <span className={`${TLR} py-0 px-3 text-[13px] gap-2 col-[1]`}>
+                      <span className={`${TLR} py-0 px-3 text-sm gap-2 col-[1]`}>
                         <small className="mono font-mono">{r.code}</small>
                         <span className="whitespace-nowrap overflow-hidden text-ellipsis flex-1">{r.name}</span>
                       </span>
                       {" "}
                       <span className={`${TLR} py-0 px-0.5`} title={r.tip} style={{ gridColumn: `${r.col}` }}>
-                        <span className="block w-full h-6 rounded-[7px] relative overflow-hidden text-[11px] leading-6 whitespace-nowrap" style={{ background: `${r.bg}`, color: `${r.fg}` }}>
+                        <span className="block w-full h-6 rounded-md relative overflow-hidden text-xs leading-6 whitespace-nowrap" style={{ background: `${r.bg}`, color: `${r.fg}` }}>
                           <i className="absolute left-0 top-0 bottom-0 opacity-28" style={{ width: `${r.prW}`, background: `${r.fg}` }} />
                           <b className="relative px-2 font-semibold">{r.hLabel} · {r.prT}</b>
                         </span>
@@ -731,17 +731,17 @@ export default function GvProjects() {
               </div>
               <div className="flex gap-3 items-start">
                 <div className="flex-1 min-w-0">
-                  <div className="flex gap-2 items-center"><span className={CHIP.gray}>Dự án</span><span className="mono font-mono text-[12px] text-primary font-semibold">DA-07</span></div>
-                  <h2 className="mt-1.5 mb-0 mx-0 text-[22px] text-strong">Số hóa hồ sơ lưu trữ 2026</h2>
+                  <div className="flex gap-2 items-center"><span className={CHIP.gray}>Dự án</span><span className="mono font-mono text-xs text-primary font-semibold">DA-07</span></div>
+                  <h2 className="mt-1.5 mb-0 mx-0 text-xl text-strong">Số hóa hồ sơ lưu trữ 2026</h2>
                 </div>
-                <span className={`${CHIP.blue} text-[13px]`}>Đang thực hiện</span>
+                <span className={`${CHIP.blue} text-sm`}>Đang thực hiện</span>
               </div>
-              <div className="grid grid-cols-5 border border-line rounded-[14px] bg-white">
+              <div className="grid grid-cols-5 border border-line rounded-lg bg-white">
                 <div className={HERO_D}><span className={HERO_S}>Chủ trì dự án</span><b className={HERO_B}>Phạm Thu Hà</b></div>
                 <div className={HERO_D}><span className={HERO_S}>Thời gian</span><b className={HERO_B}>02/03/2026 – 31/12/2026</b></div>
                 <div className={HERO_D}><span className={HERO_S}>Tiến độ thực tế</span><b className={HERO_B}>{det.prT}</b></div>
                 <div className={HERO_D}><span className={HERO_S}>Việc chi tiết</span><b className={HERO_B}>{det.done}/{det.total} hoàn thành</b></div>
-                <div className={HERO_D}><span className={HERO_S}>Tình trạng tiến độ</span><b className={HERO_B}><span className={`chip bg-[#fdf1dc] ${HERO_S}`} title={det.hWhy}>● Cần chú ý</span></b></div>
+                <div className={HERO_D}><span className={HERO_S}>Tình trạng tiến độ</span><b className={HERO_B}><span className={`chip bg-warning-bg ${HERO_S}`} title={det.hWhy}>● Cần chú ý</span></b></div>
               </div>
               <div className="flex gap-2 flex-wrap items-center">
                 {(actLinks || []).map((a, i_a) => (
@@ -753,7 +753,7 @@ export default function GvProjects() {
                 ))}
               </div>
               {isGh ? (
-                <section className="card flex flex-col gap-3 border-[#c9d3ea]">
+                <section className="card flex flex-col gap-3 border-primary-200">
                   <div className="row-between items-start">
                     <div>
                       <h3 className="m-0">Xin gia hạn dự án DA-07</h3>
@@ -773,7 +773,7 @@ export default function GvProjects() {
                     </div>
                   </div>
                   {gh.sent ? (
-                    <div className="py-2.5 px-3 rounded-xl bg-[#e3f4ec] text-[#0f6b4e] text-[13px] border border-[#b7dcc9]">
+                    <div className="py-2.5 px-3 rounded-xl bg-success-bg text-success text-sm border border-[#b7dcc9]">
                       Đã gửi hồ sơ HS-2026-0415 “Gia hạn dự án” · DA-07, đề nghị hạn 31/01/2027. Đang chờ Lãnh đạo phòng Nguyễn Văn An duyệt.
                     </div>
                   ) : null}
@@ -784,7 +784,7 @@ export default function GvProjects() {
                 </section>
               ) : null}
               {isNt ? (
-                <section className="card flex flex-col gap-3 border-[#c9d3ea]">
+                <section className="card flex flex-col gap-3 border-primary-200">
                   <div className="row-between items-start">
                     <div>
                       <h3 className="m-0">Nghiệm thu dự án DA-07</h3>
@@ -832,7 +832,7 @@ export default function GvProjects() {
                     <section className="card flex flex-col gap-2">
                       <h3 className="m-0">Mục tiêu và phạm vi</h3>
                       {(det.goals || []).map((x, i_x) => (
-                        <div key={i_x}><div className="eyebrow font-semibold text-[#4b5563]">{x.k}</div><p className="small m-0 leading-[1.6]">{x.v}</p></div>
+                        <div key={i_x}><div className="eyebrow font-semibold text-subtle">{x.k}</div><p className="small m-0 leading-[1.6]">{x.v}</p></div>
                       ))}
                     </section>
                   </div>
@@ -842,7 +842,7 @@ export default function GvProjects() {
                       {(det.knl || []).map((c, i_c) => (
                         <div key={i_c} className="border border-line border-l-3 border-l-primary rounded-xl py-3 px-3.5 min-w-0">
                           <small className="mono muted font-semibold font-mono">{c.code} · quy đổi 1</small>
-                          <b className="block text-[13.5px] text-strong leading-[1.4] mt-1">{c.name}</b>
+                          <b className="block text-sm text-strong leading-[1.4] mt-1">{c.name}</b>
                           <small className="muted">{c.people} thành viên tham gia</small>
                         </div>
                       ))}
@@ -883,7 +883,7 @@ export default function GvProjects() {
                         <span style={{ color: `${r.toC}` }}>{r.to}</span>
                         <span className="text-right">{r.n}</span>
                         <span>{r.who}</span>
-                        <span><span className={BAR + ' h-1.5'}><i className={BAR_I} style={{ width: `${r.prW}`, background: `${r.barC}` }} /></span><small className="text-[11px] text-muted">{r.prT}</small></span>
+                        <span><span className={BAR + ' h-1.5'}><i className={BAR_I} style={{ width: `${r.prW}`, background: `${r.barC}` }} /></span><small className="text-xs text-muted">{r.prT}</small></span>
                         <span><span className={r.stCls}>{r.st}</span></span>
                       </div>
                     ))}
@@ -896,7 +896,7 @@ export default function GvProjects() {
                     <div className="card-head pt-4 pb-0 px-4"><h3>Thành viên dự án</h3><small className="muted">3 thành viên</small></div>
                     <div className={MG + TH}><span>STT</span><span>Họ tên</span><span>Vai trò</span><span>Tham gia từ</span><span>Tỷ lệ theo KNL</span></div>
                     {(det.members || []).map((m, i_m) => (
-                      <div key={i_m} className={MG + ' text-[13px]'}>
+                      <div key={i_m} className={MG + ' text-sm'}>
                         <span className="muted">{m.i}</span>
                         <b className="font-semibold text-strong">{m.name}</b>
                         <span>{m.role}</span>
@@ -929,7 +929,7 @@ export default function GvProjects() {
               {dWr ? (
                 <>
                   {isCt ? (
-                    <section className="card border-[#c9d3ea] bg-[#f7f9fd] flex flex-col gap-2.5">
+                    <section className="card border-primary-200 bg-primary-50 flex flex-col gap-2.5">
                       <div className="row-between">
                         <h3 className="m-0 text-primary">Gửi báo cáo tuần</h3>
                         <small className="muted">Hạn nộp 17:00 thứ Sáu 04/12</small>
@@ -959,7 +959,7 @@ export default function GvProjects() {
                     {(wrs || []).map((w, i_w) => (
                       <div key={i_w} className={w.cls}>
                         <div className="row-between">
-                          <span className="text-[12.5px] font-semibold text-primary">
+                          <span className="text-xs font-semibold text-primary">
                             {w.week} · {w.who}{" "}
                             <small className="muted font-normal">({w.role})</small>
                           </span>
@@ -986,7 +986,7 @@ export default function GvProjects() {
                   </div>
                   <div className={DOC + TH}><span /><span>Tên tệp</span><span>Ngăn</span><span>Ngày tải</span><span>Người tải</span></div>
                   {(docs || []).map((d, i_d) => (
-                    <div key={i_d} className={DOC + ' text-[13px]'}>
+                    <div key={i_d} className={DOC + ' text-sm'}>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
                       </svg>

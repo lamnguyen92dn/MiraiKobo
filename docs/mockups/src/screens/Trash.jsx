@@ -63,11 +63,11 @@ const SNAPS = {
 };
 
 // Lớp Tailwind dùng chung của màn.
-const siCls = (on, extra) => 'flex gap-2.25 items-center w-full py-2 px-2.5 border-0 rounded-[9px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-left cursor-pointer'
-  + (on ? ' bg-[#f2f5fc] text-primary font-semibold' : ' bg-transparent hover:bg-bg text-fg [font-weight:inherit]') + (extra ? ' ' + extra : '');
-const siNumCls = (on) => 'ml-auto min-w-5.5 h-5 py-0 px-1.5 rounded-full text-[11.5px] font-semibold inline-flex items-center justify-center ' + (on ? 'bg-[#dfe6f7] text-primary' : 'bg-[#eef0f3] text-[#4b5563]');
+const siCls = (on, extra) => 'flex gap-2.25 items-center w-full py-2 px-2.5 border-0 rounded-md [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm text-left cursor-pointer'
+  + (on ? ' bg-primary-50 text-primary font-semibold' : ' bg-transparent hover:bg-bg text-fg [font-weight:inherit]') + (extra ? ' ' + extra : '');
+const siNumCls = (on) => 'ml-auto min-w-5.5 h-5 py-0 px-1.5 rounded-full text-xs font-semibold inline-flex items-center justify-center ' + (on ? 'bg-[#dfe6f7] text-primary' : 'bg-sunken text-subtle');
 const SNAP = 'grid grid-cols-[minmax(0,1fr)_auto] gap-3 items-center py-3 px-3.5 border rounded-xl';
-const SNAP_NAME = 'font-semibold text-[13.5px] text-strong';
+const SNAP_NAME = 'font-semibold text-sm text-strong';
 
 function useTrash() {
   const [state, setState] = useMergeState(() => ({}));
@@ -83,7 +83,7 @@ function useTrash() {
   const entries = alive(app).map((e) => {
     const done = !!restored[e.id];
     return {
-      ...e, avCls: 'size-8.5 rounded-full bg-[#e8edf8] text-primary text-[12px] font-bold inline-flex items-center justify-center', hasMore: !!e.more, more: e.more || '', hasDep: !!e.dep, dep: e.dep || '',
+      ...e, avCls: 'size-8.5 rounded-full bg-primary-100 text-primary text-xs font-bold inline-flex items-center justify-center', hasMore: !!e.more, more: e.more || '', hasDep: !!e.dep, dep: e.dep || '',
       leftCls: e.urgent ? 'chip chip-err' : 'chip chip-plain',
       canRestore: !done, isRestored: done, href: e.href || '#',
       restore: () => setState({ restored: { ...restored, [e.id]: true } })
@@ -110,7 +110,7 @@ function useTrash() {
     nav: NAV,
     tabs: [['trash', 'Thùng rác'], ['snap', 'Ảnh chụp']].map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => setState({ tab: id }) })),
     isTrash: tab === 'trash', isSnap: tab === 'snap',
-    apps: APPS.map((a) => ({ name: a.name, d: I[a.ic], count: alive(a).length, tip: a.gone ? 'Đã xóa, còn 50 giờ' : a.name, cls: siCls(a.id === appId, a.kind ? 'sub pl-7' : ''), tCls: a.gone ? 'line-through text-[#9aa1ad]' : '', nCls: siNumCls(a.id === appId), pick: () => setState({ app: a.id }) })),
+    apps: APPS.map((a) => ({ name: a.name, d: I[a.ic], count: alive(a).length, tip: a.gone ? 'Đã xóa, còn 50 giờ' : a.name, cls: siCls(a.id === appId, a.kind ? 'sub pl-7' : ''), tCls: a.gone ? 'line-through text-muted' : '', nCls: siNumCls(a.id === appId), pick: () => setState({ app: a.id }) })),
     cur: { heading: app.heading, sub: app.sub, emptyLabel: app.emptyLabel, isGone: !!app.gone, noEmpty: !app.gone && entries.length === 0 },
     entries, noEntries: entries.length === 0 && !app.gone,
     askEmpty: () => setState({ dlg: app.gone ? 'gone' : 'empty' }),
@@ -147,8 +147,8 @@ export default function Trash() {
           </div>
           {isTrash ? (
             <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-4 items-start">
-              <aside className="border border-line rounded-[14px] bg-white py-2.5 px-2 flex flex-col gap-0.5" aria-label="Chọn nơi xem thùng rác">
-                <div className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] pt-1.5 pb-1 px-2.5 uppercase">Đơn vị</div>
+              <aside className="border border-line rounded-lg bg-white py-2.5 px-2 flex flex-col gap-0.5" aria-label="Chọn nơi xem thùng rác">
+                <div className="text-xs tracking-[.06em] font-bold text-muted pt-1.5 pb-1 px-2.5 uppercase">Đơn vị</div>
                 {(apps || []).map((a, i_a) => (
                   <button key={i_a} className={a.cls} type="button" onClick={a.pick} title={a.tip}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -160,9 +160,9 @@ export default function Trash() {
                 ))}
                 <p className="small muted mt-2.5 mb-1 mx-2.5 leading-[1.5]">Nguồn ngoài (CSDL nhân sự) chỉ đọc nên không có thùng rác.</p>
               </aside>
-              <section className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5 min-h-140" aria-label="Các mục đã xóa">
+              <section className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5 min-h-140" aria-label="Các mục đã xóa">
                 <div className="row-between items-start gap-3">
-                  <div><h2 className="m-0 text-[18px]">{cur.heading}</h2><p className="small muted mt-1 mb-0 mx-0">{cur.sub}</p></div>
+                  <div><h2 className="m-0 text-lg">{cur.heading}</h2><p className="small muted mt-1 mb-0 mx-0">{cur.sub}</p></div>
                   <button className="btn sm danger-outline" type="button" onClick={askEmpty} disabled={cur.noEmpty}>{cur.emptyLabel}</button>
                 </div>
                 {cur.isGone ? (
@@ -180,13 +180,13 @@ export default function Trash() {
                     <div key={i_e} className="grid grid-cols-[34px_minmax(0,1fr)_auto] gap-3 items-start py-3 px-0 border-t border-t-[#f1f2f5] first:border-t-0">
                       <span className={e.avCls}>{e.ini}</span>
                       <div className="min-w-0">
-                        <div className="text-[13.5px] leading-[1.5] text-fg"><b className="text-strong font-semibold">{e.who}</b> đã xóa {e.what} <b className="text-strong font-semibold">{e.title}</b> {e.from}</div>
-                        <div className="flex gap-2 items-center flex-wrap mt-0.75 text-[12.5px] text-muted"><span>{e.ago}</span><span className={e.leftCls}>{e.left}</span></div>
+                        <div className="text-sm leading-[1.5] text-fg"><b className="text-strong font-semibold">{e.who}</b> đã xóa {e.what} <b className="text-strong font-semibold">{e.title}</b> {e.from}</div>
+                        <div className="flex gap-2 items-center flex-wrap mt-0.75 text-xs text-muted"><span>{e.ago}</span><span className={e.leftCls}>{e.left}</span></div>
                         {e.hasMore ? (
-                          <div className="mt-1 text-[12.5px] text-[#4b5563]">{e.more}</div>
+                          <div className="mt-1 text-xs text-subtle">{e.more}</div>
                         ) : null}
                         {e.hasDep ? (
-                          <div className="mt-1.5 text-[12.5px] text-[#8a5300] bg-[#fdf1dc] rounded-lg py-1.5 px-2.25 inline-block">{e.dep}</div>
+                          <div className="mt-1.5 text-xs text-warning bg-warning-bg rounded-lg py-1.5 px-2.25 inline-block">{e.dep}</div>
                         ) : null}
                       </div>
                       <div className="flex gap-1.5 items-center">
@@ -197,7 +197,7 @@ export default function Trash() {
                         {e.isRestored ? (
                           <>
                             <span className="chip chip-ok">Đã khôi phục</span>
-                            <a className="link text-[13px]" href={e.href}>Mở</a>
+                            <a className="link text-sm" href={e.href}>Mở</a>
                           </>
                         ) : null}
                       </div>
@@ -221,8 +221,8 @@ export default function Trash() {
           ) : null}
           {isSnap ? (
             <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-4 items-start">
-              <aside className="border border-line rounded-[14px] bg-white py-2.5 px-2 flex flex-col gap-0.5" aria-label="Chọn thứ cần chụp">
-                <div className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] pt-1.5 pb-1 px-2.5 uppercase">Chụp gì</div>
+              <aside className="border border-line rounded-lg bg-white py-2.5 px-2 flex flex-col gap-0.5" aria-label="Chọn thứ cần chụp">
+                <div className="text-xs tracking-[.06em] font-bold text-muted pt-1.5 pb-1 px-2.5 uppercase">Chụp gì</div>
                 {(targets || []).map((a, i_a) => (
                   <button key={i_a} className={a.cls} type="button" onClick={a.pick}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -234,9 +234,9 @@ export default function Trash() {
                 ))}
                 <p className="small muted mt-2.5 mb-1 mx-2.5 leading-[1.5]">Ảnh chụp tự xóa sau 30 ngày. Dữ liệu nguồn ngoài không nằm trong ảnh chụp.</p>
               </aside>
-              <section className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5 min-h-140" aria-label="Ảnh chụp">
+              <section className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5 min-h-140" aria-label="Ảnh chụp">
                 <div>
-                  <h2 className="m-0 text-[18px]">Ảnh chụp của {tg.name}</h2>
+                  <h2 className="m-0 text-lg">Ảnh chụp của {tg.name}</h2>
                   <p className="small muted mt-1 mb-0 mx-0">{tg.desc} Mỗi ảnh chụp giữ 30 ngày.</p>
                 </div>
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-end">
@@ -256,10 +256,10 @@ export default function Trash() {
                 </div>
                 <div className="flex flex-col gap-2">
                   {creating ? (
-                    <div className={SNAP + " border-[#c9d3ea] bg-[#f7f9fd]"}>
+                    <div className={SNAP + " border-primary-200 bg-primary-50"}>
                       <div className="flex flex-col gap-1.5">
                         <span className={SNAP_NAME}>{tg.newName}</span>
-                        <div className="h-2 rounded-full bg-[#eef0f3] overflow-hidden"><span className="block h-full rounded-full bg-primary w-[64%]" /></div>
+                        <div className="h-2 rounded-full bg-sunken overflow-hidden"><span className="block h-full rounded-full bg-primary w-[64%]" /></div>
                         <small className="muted">Đang chụp · 64% · Bạn có thể đóng trang này</small>
                       </div>
                       <button className="btn sm ghost" type="button" onClick={cancelSnap}>Hủy</button>
@@ -274,7 +274,7 @@ export default function Trash() {
                             <span key={i_c} className={c.cls}>{c.t}</span>
                           ))}
                         </div>
-                        <div className="flex gap-2 items-center flex-wrap mt-0.75 text-[12.5px] text-muted"><span>{s.by} · {s.at}</span><span>{s.kept}</span></div>
+                        <div className="flex gap-2 items-center flex-wrap mt-0.75 text-xs text-muted"><span>{s.by} · {s.at}</span><span>{s.kept}</span></div>
                         {s.isRestored ? (
                           <div className="callout info mt-2">
                             <span>Đã khôi phục thành {tg.noun} mới “{tg.short} (khôi phục 04/12)”. Luồng tự động trong bản sao ở trạng thái Nháp.</span>
@@ -306,12 +306,12 @@ export default function Trash() {
           {hasDlg ? (
             <div className="absolute inset-0 bg-[rgb(16_24_40_/_.28)] rounded-2xl flex items-start justify-center pt-37.5 z-[8]" role="presentation">
               <div className="w-115 bg-white rounded-2xl shadow-[0_20px_48px_rgb(16_24_40_/_.22)] py-5 px-5.5 flex flex-col gap-3" role="dialog" aria-modal="true" aria-label={dlg.title}>
-                <h3 className="m-0 text-[17px] text-strong">{dlg.title}</h3>
-                <p className="m-0 text-[13.5px] text-[#4b5563] leading-[1.55]">{dlg.body}</p>
+                <h3 className="m-0 text-lg text-strong">{dlg.title}</h3>
+                <p className="m-0 text-sm text-subtle leading-[1.55]">{dlg.body}</p>
                 {dlg.hasList ? (
                   <ul className="bucket-list m-0">
                     {(dlg.list || []).map((x, i_x) => (
-                      <li key={i_x}><span className="text-[13px]">{x}</span></li>
+                      <li key={i_x}><span className="text-sm">{x}</span></li>
                     ))}
                   </ul>
                 ) : null}

@@ -46,10 +46,10 @@ function Ic({ d, s = 18, w = 1.8, className }) {
 }
 
 function Code({ children }) {
-  return <code className="font-mono text-[12px] bg-bg border border-line rounded-[5px] px-1 py-px text-strong">{children}</code>;
+  return <code className="font-mono text-xs bg-bg border border-line rounded-sm px-1 py-px text-strong">{children}</code>;
 }
-const Was = ({ children }) => <span className="rounded-[5px] px-1 py-px bg-error-bg text-error">{children}</span>;
-const Now = ({ children }) => <span className="rounded-[5px] px-1 py-px bg-success-bg text-success font-medium">{children}</span>;
+const Was = ({ children }) => <span className="rounded-sm px-1 py-px bg-error-bg text-error">{children}</span>;
+const Now = ({ children }) => <span className="rounded-sm px-1 py-px bg-success-bg text-success font-medium">{children}</span>;
 
 const NOW = "05/12 09:40";
 
@@ -201,12 +201,12 @@ const STATUS = {
 
 // Lớp dùng chung
 const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-card)]";
-const H3 = "m-0 text-[15px] font-semibold text-strong";
-const H4 = "m-0 text-[13.5px] font-semibold text-strong";
+const H3 = "m-0 text-base font-semibold text-strong";
+const H4 = "m-0 text-sm font-semibold text-strong";
 const BOXL = "list-none m-0 p-0 border border-line rounded-xl overflow-hidden";
 const ICB = "w-8 h-8 rounded-lg inline-flex items-center justify-center flex-none";
 const ICB_SM = "w-7.5 h-7.5 rounded-lg inline-flex items-center justify-center flex-none";
-const GROUP = "flex items-center gap-2 px-4 pt-3.5 pb-1.5 text-[11.5px] font-semibold text-[#8a909b] uppercase tracking-[.04em]";
+const GROUP = "flex items-center gap-2 px-4 pt-3.5 pb-1.5 text-xs font-semibold text-muted uppercase tracking-[.04em]";
 
 function Dialog({ title, children, onClose }) {
   return (
@@ -224,8 +224,8 @@ function Dialog({ title, children, onClose }) {
 
 function Avatar({ c }) {
   return c.sys
-    ? <span className="w-8 h-8 rounded-full bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={D.shield} s={15} /></span>
-    : <span className="avatar w-8 h-8 text-[11.5px] flex-none">{c.av}</span>;
+    ? <span className="w-8 h-8 rounded-full bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.shield} s={15} /></span>
+    : <span className="avatar w-8 h-8 text-xs flex-none">{c.av}</span>;
 }
 
 export default function StoreReview() {
@@ -310,7 +310,7 @@ export default function StoreReview() {
               {filters.map(([k, label, c]) => (
                 <button key={k} className={`${s.f === k ? "on" : ""} px-3.5`} type="button" role="tab" aria-selected={s.f === k} onClick={() => pickF(k)}>
                   {label}
-                  {c !== null ? <span className={`inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full text-[11.5px] font-semibold tabular-nums ${s.f === k ? "bg-[#e8edf8] text-primary" : "bg-[#e6e8ec] text-muted"}`}>{c}</span> : null}
+                  {c !== null ? <span className={`inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full text-xs font-semibold tabular-nums ${s.f === k ? "bg-primary-100 text-primary" : "bg-sunken text-muted"}`}>{c}</span> : null}
                 </button>
               ))}
             </div>
@@ -325,7 +325,7 @@ export default function StoreReview() {
                     <span className="flex-1">{g.t || (s.f === "mine" ? "Chờ tôi duyệt" : "Đã xử lý")}</span>
                     <span className="tabular-nums">{g.t === "Đang chờ" ? nAll : s.f === "mine" ? nMine : g.ids.length}</span>
                   </div>
-                  {g.ids.length ? null : <p className="m-0 px-4 py-3 text-[13px] text-muted">Không có gói nào chờ duyệt.</p>}
+                  {g.ids.length ? null : <p className="m-0 px-4 py-3 text-sm text-muted">Không có gói nào chờ duyệt.</p>}
                   <ul className="list-none m-0 p-0">
                     {g.ids.map((id) => {
                       const it = ITEMS[id];
@@ -335,16 +335,16 @@ export default function StoreReview() {
                         <li key={id} className="relative">
                           {on ? <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-primary" /> : null}
                           <button type="button" aria-pressed={on} onClick={() => pick(id)}
-                            className={`w-full flex gap-3 items-start px-4 py-2.5 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-[#f2f5fc]" : "bg-white hover:bg-[#fbfbfc]"}`}>
-                            <span className={ICB + " bg-[#e8edf8] text-primary mt-0.5"}><Ic d={it.ic} s={16} /></span>
+                            className={`w-full flex gap-3 items-start px-4 py-2.5 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-primary-50" : "bg-white hover:bg-subtle-bg"}`}>
+                            <span className={ICB + " bg-primary-100 text-primary mt-0.5"}><Ic d={it.ic} s={16} /></span>
                             <span className="flex-1 min-w-0 flex flex-col gap-0.5">
-                              <b className="text-[13.5px] font-semibold text-strong leading-[1.35]">{it.name}</b>
-                              <small className="text-[12px] leading-[1.4]">{it.from && !it.newToStore ? `${it.from} → ${it.ver}` : it.ver} · {it.unit}</small>
+                              <b className="text-sm font-semibold text-strong leading-[1.35]">{it.name}</b>
+                              <small className="text-xs leading-[1.4]">{it.from && !it.newToStore ? `${it.from} → ${it.ver}` : it.ver} · {it.unit}</small>
                               <span className="flex gap-1.5 items-center mt-1">
-                                <span className={chip + " text-[11.5px]"}>{label}</span>
-                                {it.over && open(id) ? <span className="chip chip-err text-[11.5px]"><Ic d={D.clock} s={11} w={2.2} />Quá hạn</span> : null}
+                                <span className={chip + " text-xs"}>{label}</span>
+                                {it.over && open(id) ? <span className="chip chip-err text-xs"><Ic d={D.clock} s={11} w={2.2} />Quá hạn</span> : null}
                                 <span className="grow" />
-                                <span className="text-[12px] text-muted tabular-nums flex-none">{qDate(id)}</span>
+                                <span className="text-xs text-muted tabular-nums flex-none">{qDate(id)}</span>
                               </span>
                             </span>
                           </button>
@@ -362,12 +362,12 @@ export default function StoreReview() {
                       <li key={a.name} className="flex gap-3 items-start px-4 py-2.5">
                         <span className={ICB + " bg-success-bg text-success mt-0.5"}><Ic d={a.ic} s={16} /></span>
                         <span className="flex-1 min-w-0 flex flex-col gap-0.5">
-                          <b className="text-[13.5px] font-semibold text-strong leading-[1.35]">{a.name}</b>
-                          <small className="text-[12px] leading-[1.4]">{a.ver} · {a.unit}</small>
+                          <b className="text-sm font-semibold text-strong leading-[1.35]">{a.name}</b>
+                          <small className="text-xs leading-[1.4]">{a.ver} · {a.unit}</small>
                           <span className="flex gap-1.5 items-start mt-1">
-                            <span className="text-[12px] text-success leading-[1.45]">Tự duyệt: {a.why}</span>
+                            <span className="text-xs text-success leading-[1.45]">Tự duyệt: {a.why}</span>
                             <span className="grow" />
-                            <span className="text-[12px] text-muted tabular-nums flex-none leading-[1.45]">{a.date}</span>
+                            <span className="text-xs text-muted tabular-nums flex-none leading-[1.45]">{a.date}</span>
                           </span>
                         </span>
                       </li>
@@ -381,17 +381,17 @@ export default function StoreReview() {
             <div className="flex flex-col gap-4 min-w-0">
               <section className={SEC + " flex flex-col min-w-0"} aria-label="Chi tiết lượt duyệt">
                 <div className="flex gap-3.5 items-start px-5 pt-5 pb-4">
-                  <span className="w-11 h-11 rounded-xl bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={R.ic} s={22} /></span>
+                  <span className="w-11 h-11 rounded-xl bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={R.ic} s={22} /></span>
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
-                    <h2 className="m-0 flex gap-2 items-center flex-wrap text-[19px] font-bold text-strong leading-[1.3]">
+                    <h2 className="m-0 flex gap-2 items-center flex-wrap text-xl font-bold text-strong leading-[1.3]">
                       {R.name} <span className="tabular-nums">{R.ver}</span>
-                      {R.major ? <span className="chip chip-warn text-[12px] font-medium">Bản lớn</span> : null}
-                      <span className={STATUS[st][1] + " text-[12px] font-medium"}>{STATUS[st][0]}</span>
+                      {R.major ? <span className="chip chip-warn text-xs font-medium">Bản lớn</span> : null}
+                      <span className={STATUS[st][1] + " text-xs font-medium"}>{STATUS[st][0]}</span>
                     </h2>
-                    <p className="m-0 text-[13px] text-muted leading-[1.5]">
+                    <p className="m-0 text-sm text-muted leading-[1.5]">
                       {R.unit} · {R.by ? `${R.by} gửi` : "gửi"} <span className="tabular-nums">{R.sent}</span> · tầng đề nghị Toàn công ty{R.due && !readOnly ? <> · hạn <span className="tabular-nums">{R.due}</span></> : null}
                     </p>
-                    <p className="m-0 text-[13.5px] text-fg leading-[1.5]">{R.desc}</p>
+                    <p className="m-0 text-sm text-fg leading-[1.5]">{R.desc}</p>
                   </div>
                   {R.left && !readOnly ? <span className={`chip ${R.over ? "chip-err" : "chip-plain"} flex-none mt-1`}><Ic d={D.clock} s={12} w={2.2} />{R.left}</span> : null}
                 </div>
@@ -399,7 +399,7 @@ export default function StoreReview() {
                 {blocked ? (
                   <div className="mx-5 mb-4 flex gap-2.5 items-start px-3.5 py-3 rounded-xl bg-error-bg border border-error-line">
                     <Ic d={D.x} s={16} w={2.2} className="text-error flex-none mt-0.5" />
-                    <span className="text-[13.5px] text-fg leading-[1.5]"><b className="font-semibold text-error">Kiểm tự động còn lỗi.</b> Đơn vị gửi phải sửa rồi gửi lại.</span>
+                    <span className="text-sm text-fg leading-[1.5]"><b className="font-semibold text-error">Kiểm tự động còn lỗi.</b> Đơn vị gửi phải sửa rồi gửi lại.</span>
                   </div>
                 ) : null}
 
@@ -416,10 +416,10 @@ export default function StoreReview() {
                       }[r.st];
                       return (
                         <li key={r.role} className="flex gap-3 items-center px-3.5 py-2.5 border-t border-t-line first:border-t-0">
-                          <span className={ICB + " bg-[#e8edf8] text-primary"}><Ic d={r.ic} s={16} /></span>
+                          <span className={ICB + " bg-primary-100 text-primary"}><Ic d={r.ic} s={16} /></span>
                           <span className="flex-1 min-w-0 leading-[1.4]">
-                            <b className="block text-[13.5px] font-semibold text-strong">{r.role}</b>
-                            <small className="text-[12px]">{r.who}{r.why ? <> · {r.why}</> : null}</small>
+                            <b className="block text-sm font-semibold text-strong">{r.role}</b>
+                            <small className="text-xs">{r.who}{r.why ? <> · {r.why}</> : null}</small>
                           </span>
                           <span className={chip[1] + " flex-none"}>{r.st === "ok" ? <Ic d={D.check} s={12} w={2.4} /> : null}{chip[0]}</span>
                         </li>
@@ -432,7 +432,7 @@ export default function StoreReview() {
                   {tabs.map(([k, label]) => (
                     <button key={k} className={s.tab === k ? "on" : ""} type="button" role="tab" aria-selected={s.tab === k} onClick={() => set({ tab: k })}>
                       {label}
-                      {k === "check" && (n.warn || n.err) ? <span className={`ml-1.5 inline-block w-1.5 h-1.5 rounded-full align-middle ${n.err ? "bg-error" : "bg-[#f2a600]"}`} /> : null}
+                      {k === "check" && (n.warn || n.err) ? <span className={`ml-1.5 inline-block w-1.5 h-1.5 rounded-full align-middle ${n.err ? "bg-error" : "bg-warning-solid"}`} /> : null}
                     </button>
                   ))}
                 </div>
@@ -440,17 +440,17 @@ export default function StoreReview() {
                 <div className="p-5 flex flex-col gap-3.5">
                   {s.tab === "check" ? (
                     <>
-                      <div className="flex flex-col gap-2.5 p-3.5 rounded-xl bg-[#fbfbfc] border border-line">
-                        <div className="flex items-center gap-4 text-[13px] flex-wrap">
+                      <div className="flex flex-col gap-2.5 p-3.5 rounded-xl bg-subtle-bg border border-line">
+                        <div className="flex items-center gap-4 text-sm flex-wrap">
                           <span className="text-muted">Chạy lúc <span className="tabular-nums text-fg">{R.check.at}</span>, kèm lượt gửi</span>
                           <span className="grow" />
                           <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-success" /><b className="font-semibold text-strong tabular-nums">{n.ok}</b> đạt</span>
-                          <span className="inline-flex gap-1.5 items-center"><i className={`inline-block w-2 h-2 rounded-full ${n.warn ? "bg-[#f2a600]" : "bg-[#d4d8df]"}`} /><b className="font-semibold text-strong tabular-nums">{n.warn}</b> cảnh báo</span>
-                          <span className="inline-flex gap-1.5 items-center"><i className={`inline-block w-2 h-2 rounded-full ${n.err ? "bg-error" : "bg-[#d4d8df]"}`} /><b className="font-semibold text-strong tabular-nums">{n.err}</b> lỗi</span>
+                          <span className="inline-flex gap-1.5 items-center"><i className={`inline-block w-2 h-2 rounded-full ${n.warn ? "bg-warning-solid" : "bg-line-strong"}`} /><b className="font-semibold text-strong tabular-nums">{n.warn}</b> cảnh báo</span>
+                          <span className="inline-flex gap-1.5 items-center"><i className={`inline-block w-2 h-2 rounded-full ${n.err ? "bg-error" : "bg-line-strong"}`} /><b className="font-semibold text-strong tabular-nums">{n.err}</b> lỗi</span>
                         </div>
                         <div className="flex gap-0.5 h-2 rounded-full overflow-hidden" role="img" aria-label={`${n.ok} đạt, ${n.warn} cảnh báo, ${n.err} lỗi`}>
                           <span className="block h-full bg-success" style={{ width: `${(n.ok / CHECK_N) * 100}%` }} />
-                          {n.warn ? <span className="block h-full bg-[#f2a600]" style={{ width: `${(n.warn / CHECK_N) * 100}%` }} /> : null}
+                          {n.warn ? <span className="block h-full bg-warning-solid" style={{ width: `${(n.warn / CHECK_N) * 100}%` }} /> : null}
                           {n.err ? <span className="block h-full bg-error" style={{ width: `${(n.err / CHECK_N) * 100}%` }} /> : null}
                         </div>
                       </div>
@@ -458,10 +458,10 @@ export default function StoreReview() {
                         <div key={t} className={`flex gap-3 items-start px-3.5 py-2.5 rounded-xl border ${k === "err" ? "bg-error-bg border-error-line" : "bg-warning-bg border-warning-line"}`}>
                           <span className={`w-5.5 h-5.5 mt-px rounded-full inline-flex items-center justify-center flex-none ${ST[k].cls}`}><Ic d={ST[k].ic} s={12} w={2.4} /></span>
                           <span className="flex-1 min-w-0 leading-[1.45]">
-                            <span className="block text-[13.5px] font-medium text-strong">{t}</span>
-                            <span className="block text-[12.5px] text-fg">{d}</span>
+                            <span className="block text-sm font-medium text-strong">{t}</span>
+                            <span className="block text-xs text-fg">{d}</span>
                           </span>
-                          <span className={`text-[12.5px] font-medium flex-none mt-px ${ST[k].txt}`}>{ST[k].label}</span>
+                          <span className={`text-xs font-medium flex-none mt-px ${ST[k].txt}`}>{ST[k].label}</span>
                         </div>
                       ))}
                       <ul className={BOXL}>
@@ -469,14 +469,14 @@ export default function StoreReview() {
                           const ok = items.filter((t) => !flags[t]).length;
                           return (
                             <li key={g} className="grid grid-cols-[112px_minmax(0,1fr)_56px] gap-3 items-start px-3.5 py-2.5 border-t border-t-line first:border-t-0">
-                              <b className="text-[13px] font-semibold text-strong leading-[1.5]">{g}</b>
+                              <b className="text-sm font-semibold text-strong leading-[1.5]">{g}</b>
                               <span className="flex flex-wrap gap-x-3.5 gap-y-1">
                                 {items.map((t) => {
                                   const k = flags[t] ? flags[t][0] : "ok";
-                                  return <span key={t} className={`inline-flex gap-1.5 items-center text-[12.5px] leading-[1.5] ${k === "ok" ? "text-fg" : ST[k].txt + " font-medium"}`}><Ic d={ST[k].ic} s={12} w={2.4} className={k === "ok" ? "text-success" : ""} />{t}</span>;
+                                  return <span key={t} className={`inline-flex gap-1.5 items-center text-xs leading-[1.5] ${k === "ok" ? "text-fg" : ST[k].txt + " font-medium"}`}><Ic d={ST[k].ic} s={12} w={2.4} className={k === "ok" ? "text-success" : ""} />{t}</span>;
                                 })}
                               </span>
-                              <span className={`text-[12px] tabular-nums text-right leading-[1.6] ${ok === items.length ? "text-muted" : "font-medium " + ST[flags[items.find((t) => flags[t])][0]].txt}`}>{ok}/{items.length} đạt</span>
+                              <span className={`text-xs tabular-nums text-right leading-[1.6] ${ok === items.length ? "text-muted" : "font-medium " + ST[flags[items.find((t) => flags[t])][0]].txt}`}>{ok}/{items.length} đạt</span>
                             </li>
                           );
                         })}
@@ -486,61 +486,61 @@ export default function StoreReview() {
 
                   {s.tab === "perm" ? (
                     <>
-                      <div className="flex items-center gap-2 text-[13px]">
+                      <div className="flex items-center gap-2 text-sm">
                         <span className="text-strong font-medium">{R.perms.length} quyền</span>
                         {R.perms.some((p) => p.isNew) ? <span className="text-muted">· 1 quyền mới so với {R.from}</span> : R.from ? <span className="text-muted">· không thêm quyền so với {R.from}</span> : null}
                       </div>
                       <ul className={BOXL}>
                         {R.perms.map((p, i) => (
                           <li key={i} className={`flex gap-3 items-center px-3.5 py-2.5 border-t border-t-line first:border-t-0 ${p.isNew ? "bg-[#fffdf5]" : ""}`}>
-                            <span className={ICB_SM + " bg-[#e8edf8] text-primary"}><Ic d={p.ic} s={15} /></span>
+                            <span className={ICB_SM + " bg-primary-100 text-primary"}><Ic d={p.ic} s={15} /></span>
                             <span className="flex-1 min-w-0">
-                              <span className="block text-[13.5px] font-medium text-strong leading-[1.45]">{p.t}</span>
-                              <small className="text-[12.5px]">{p.why}</small>
+                              <span className="block text-sm font-medium text-strong leading-[1.45]">{p.t}</span>
+                              <small className="text-xs">{p.why}</small>
                             </span>
                             {p.isNew || p.ext ? (
                               <span className="flex flex-col items-end gap-1 flex-none">
                                 {p.isNew ? <span className="chip chip-warn">Mới so với {R.from}</span> : null}
-                                {p.ext ? <span className="text-[11.5px] text-muted inline-flex gap-1 items-center"><Ic d={D.shield} s={12} />Cần An toàn thông tin duyệt</span> : null}
+                                {p.ext ? <span className="text-xs text-muted inline-flex gap-1 items-center"><Ic d={D.shield} s={12} />Cần An toàn thông tin duyệt</span> : null}
                               </span>
                             ) : null}
                           </li>
                         ))}
                       </ul>
-                      <p className="m-0 flex gap-1.5 items-start text-[12.5px] text-muted leading-[1.45]"><Ic d={D.info} s={14} className="flex-none mt-px" /><span>Gói chạy bằng danh tính gói: chỉ ghi được bảng của gói, chỉ dùng quyền nơi cài cấp.</span></p>
+                      <p className="m-0 flex gap-1.5 items-start text-xs text-muted leading-[1.45]"><Ic d={D.info} s={14} className="flex-none mt-px" /><span>Gói chạy bằng danh tính gói: chỉ ghi được bảng của gói, chỉ dùng quyền nơi cài cấp.</span></p>
                     </>
                   ) : null}
 
                   {s.tab === "diff" ? (
                     <>
                       {R.log ? (
-                        <div className="flex gap-3 items-start px-3.5 py-3 rounded-xl bg-[#fbfbfc] border border-line">
-                          <span className={R.by ? "avatar w-7 h-7 text-[10.5px] flex-none" : "w-7 h-7 rounded-lg bg-[#e8edf8] text-primary inline-flex items-center justify-center text-[10.5px] font-bold flex-none"}>{R.av}</span>
+                        <div className="flex gap-3 items-start px-3.5 py-3 rounded-xl bg-subtle-bg border border-line">
+                          <span className={R.by ? "avatar w-7 h-7 text-xs flex-none" : "w-7 h-7 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center text-xs font-bold flex-none"}>{R.av}</span>
                           <span className="flex-1 min-w-0 leading-[1.5]">
-                            <span className="flex items-baseline gap-2 text-[12.5px]"><b className="font-semibold text-strong">Nhật ký thay đổi</b><span className="text-muted">{R.by ? `${R.by} ghi khi gửi` : `${R.unit} ghi khi gửi`}</span></span>
-                            {R.log.map((l) => <span key={l} className="block text-[13.5px] text-fg">{l}</span>)}
+                            <span className="flex items-baseline gap-2 text-xs"><b className="font-semibold text-strong">Nhật ký thay đổi</b><span className="text-muted">{R.by ? `${R.by} ghi khi gửi` : `${R.unit} ghi khi gửi`}</span></span>
+                            {R.log.map((l) => <span key={l} className="block text-sm text-fg">{l}</span>)}
                           </span>
                         </div>
                       ) : null}
                       <div className="flex items-center gap-2.5 flex-wrap">
                         <h4 className={H4}>{R.from ? `Thay đổi từ ${R.from} lên ${R.ver}` : `Bản đầu ${R.ver} gồm`}</h4>
-                        <span className="text-[12px] text-muted">{R.from ? "Tính từ hai manifest" : "Theo manifest"} · {R.diff.reduce((k, g) => k + g.rows.length, 0)} mục</span>
+                        <span className="text-xs text-muted">{R.from ? "Tính từ hai manifest" : "Theo manifest"} · {R.diff.reduce((k, g) => k + g.rows.length, 0)} mục</span>
                         <span className="grow" />
                         {R.diff.some((g) => g.rows.some((r) => r.chip)) ? <span className="chip chip-info"><Ic d={D.shuffle} s={12} w={2} />Có bước chuyển dữ liệu</span> : null}
                       </div>
                       <div className="border border-line rounded-xl overflow-hidden">
                         {R.diff.map((g) => (
                           <div key={g.obj} className="grid grid-cols-[216px_minmax(0,1fr)] border-t border-t-line first:border-t-0">
-                            <div className="flex gap-2.5 items-start px-3.5 py-3 bg-[#fbfbfc] border-r border-r-line">
+                            <div className="flex gap-2.5 items-start px-3.5 py-3 bg-subtle-bg border-r border-r-line">
                               <Ic d={g.ic} s={15} className="text-muted flex-none mt-0.5" />
-                              <b className="text-[13px] font-semibold text-strong leading-[1.45]">{g.obj}</b>
+                              <b className="text-sm font-semibold text-strong leading-[1.45]">{g.obj}</b>
                             </div>
                             <ul className="list-none m-0 p-0">
                               {g.rows.map((r, i) => (
                                 <li key={i} className="flex gap-3 items-start px-3.5 py-3 border-t border-t-line first:border-t-0 [border-top-style:dashed]">
                                   <span className="flex-1 min-w-0 leading-[1.55]">
-                                    <span className="block text-[13.5px] text-fg">{r.t}</span>
-                                    {r.sub ? <small className="text-[12.5px] mt-0.5">{r.sub}</small> : null}
+                                    <span className="block text-sm text-fg">{r.t}</span>
+                                    {r.sub ? <small className="text-xs mt-0.5">{r.sub}</small> : null}
                                   </span>
                                   <span className={"chip flex-none " + r.tag[1]}>{r.tag[0]}</span>
                                 </li>
@@ -555,14 +555,14 @@ export default function StoreReview() {
                   {s.tab === "run" ? (
                     <>
                       <div className="flex gap-4 items-start p-4 rounded-xl border border-line">
-                        <span className="w-10 h-10 rounded-xl bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={D.eye} s={19} /></span>
+                        <span className="w-10 h-10 rounded-xl bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.eye} s={19} /></span>
                         <div className="flex-1 min-w-0 flex flex-col gap-3">
                           <div className="leading-[1.5]">
-                            <b className="block text-[14px] font-semibold text-strong">Không gian xem trước</b>
-                            <span className="text-[13px] text-muted">Gói cài tạm trên dữ liệu mẫu, xóa sau 24 giờ. Không đụng dữ liệu thật.</span>
+                            <b className="block text-base font-semibold text-strong">Không gian xem trước</b>
+                            <span className="text-sm text-muted">Gói cài tạm trên dữ liệu mẫu, xóa sau 24 giờ. Không đụng dữ liệu thật.</span>
                           </div>
                           <div className="flex items-center gap-3 flex-wrap">
-                            <span className="text-[13px] font-medium text-strong">Xem với vai trò</span>
+                            <span className="text-sm font-medium text-strong">Xem với vai trò</span>
                             <div className="segmented inline-grid grid-cols-none [grid-auto-flow:column] [grid-auto-columns:max-content]" role="radiogroup" aria-label="Vai trò xem trước">
                               {R.roles.map(([k, label]) => (
                                 <button key={k} className={`${role === k ? "on" : ""} px-3`} type="button" role="radio" aria-checked={role === k} onClick={() => set({ role: k })}>{label}</button>
@@ -583,10 +583,10 @@ export default function StoreReview() {
                         <h4 className={H4}>Kịch bản thử của người dựng</h4>
                         <ul className={BOXL}>
                           {R.tests.map(([t, r]) => (
-                            <li key={t} className="flex items-center gap-2.5 px-3.5 py-2.5 border-t border-t-line first:border-t-0 text-[13px]">
+                            <li key={t} className="flex items-center gap-2.5 px-3.5 py-2.5 border-t border-t-line first:border-t-0 text-sm">
                               <Ic d={D.play} s={13} className="text-muted flex-none" />
                               <span className="flex-1 min-w-0 text-fg">{t}</span>
-                              <span className="text-muted tabular-nums text-[12px]">{R.check.at}</span>
+                              <span className="text-muted tabular-nums text-xs">{R.check.at}</span>
                               <span className="text-success font-medium tabular-nums w-[92px] text-right">{r}</span>
                             </li>
                           ))}
@@ -600,44 +600,44 @@ export default function StoreReview() {
                 <div className="border-t border-t-line px-5 pt-4.5 pb-5 flex flex-col gap-3">
                   <div className="flex items-center gap-2">
                     <h3 className={H3}>Nhận xét theo đối tượng</h3>
-                    <span className="text-[12px] text-muted tabular-nums">{nComments}</span>
+                    <span className="text-xs text-muted tabular-nums">{nComments}</span>
                     <span className="grow" />
-                    {readOnly ? null : <span className="text-[12px] text-muted">{R.by || R.unit} nhận thông báo khi có nhận xét mới</span>}
+                    {readOnly ? null : <span className="text-xs text-muted">{R.by || R.unit} nhận thông báo khi có nhận xét mới</span>}
                   </div>
                   {threads.length ? threads.map((th) => (
                     <div key={th.obj} className="flex flex-col gap-2.5 p-3.5 rounded-xl border border-line">
-                      <span className="self-start inline-flex gap-1.5 items-center px-2 py-0.5 rounded-md bg-[#f2f5fc] text-primary text-[12.5px] font-medium"><Ic d={th.ic} s={13} w={2} />{th.obj}</span>
+                      <span className="self-start inline-flex gap-1.5 items-center px-2 py-0.5 rounded-md bg-primary-50 text-primary text-xs font-medium"><Ic d={th.ic} s={13} w={2} />{th.obj}</span>
                       {th.items.map((c, i) => (
                         <div key={i} className="flex gap-3 items-start">
                           <Avatar c={c} />
                           <div className="flex-1 min-w-0 leading-[1.5]">
-                            <div className="flex items-baseline gap-2 text-[12.5px]"><b className="font-semibold text-strong text-[13px]">{c.who}</b><span className="text-muted">{c.role}</span><span className="text-muted tabular-nums">· {c.at}</span></div>
-                            <p className="m-0 text-[13.5px] text-fg">{c.t}</p>
+                            <div className="flex items-baseline gap-2 text-xs"><b className="font-semibold text-strong text-sm">{c.who}</b><span className="text-muted">{c.role}</span><span className="text-muted tabular-nums">· {c.at}</span></div>
+                            <p className="m-0 text-sm text-fg">{c.t}</p>
                           </div>
                         </div>
                       ))}
                     </div>
-                  )) : <p className="m-0 text-[13px] text-muted">Chưa có nhận xét.</p>}
+                  )) : <p className="m-0 text-sm text-muted">Chưa có nhận xét.</p>}
                   {readOnly ? null : (
                     <div className="flex items-center gap-2">
-                      <select className="input h-9 w-[236px] flex-none text-[13px]" aria-label="Gắn nhận xét vào đối tượng" value={s.obj} onChange={(e) => set({ obj: e.target.value })}>
+                      <select className="input h-9 w-[236px] flex-none text-sm" aria-label="Gắn nhận xét vào đối tượng" value={s.obj} onChange={(e) => set({ obj: e.target.value })}>
                         {R.objs.map((o) => <option key={o}>{o}</option>)}
                         <option>Cả gói</option>
                       </select>
-                      <input className="input h-9 text-[13.5px]" aria-label="Nhận xét" placeholder="Thêm nhận xét…" value={s.draft} onChange={(e) => set({ draft: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") sendComment(); }} />
+                      <input className="input h-9 text-sm" aria-label="Nhận xét" placeholder="Thêm nhận xét…" value={s.draft} onChange={(e) => set({ draft: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") sendComment(); }} />
                       <button className="btn sm min-h-9 flex-none" type="button" disabled={!s.draft.trim()} onClick={sendComment}><Ic d={D.send} s={14} />Gửi</button>
                     </div>
                   )}
                 </div>
 
                 {/* Chân: quyết định */}
-                <div className="border-t border-t-line bg-[#fbfbfc] rounded-b-2xl px-5 py-3.5" aria-label="Quyết định">
+                <div className="border-t border-t-line bg-subtle-bg rounded-b-2xl px-5 py-3.5" aria-label="Quyết định">
                   {st === "ok" ? (
                     <div className="flex gap-3 items-center">
                       <span className={ICB + " bg-success-bg text-success"}><Ic d={D.check} s={17} w={2.4} /></span>
                       <div className="flex-1 min-w-0 leading-[1.5]">
-                        <b className="block text-[14px] font-semibold text-success">Đã duyệt {dec ? dec.at : R.at} · Trần Minh Quân</b>
-                        <span className="text-[13px] text-fg">{R.name} {R.ver} lên tầng Toàn công ty, hiện ở thẻ Gói đơn vị chia sẻ.{dec && R.by ? ` ${R.by} đã nhận thông báo.` : ""}</span>
+                        <b className="block text-base font-semibold text-success">Đã duyệt {dec ? dec.at : R.at} · Trần Minh Quân</b>
+                        <span className="text-sm text-fg">{R.name} {R.ver} lên tầng Toàn công ty, hiện ở thẻ Gói đơn vị chia sẻ.{dec && R.by ? ` ${R.by} đã nhận thông báo.` : ""}</span>
                       </div>
                       <a className="btn sm no-underline text-fg hover:text-fg flex-none" href={s.sel === "car" ? "#/StoreInstall" : "#/PackManage"}>{s.sel === "car" ? "Xem trang gói" : "Xem ở Quản lý gói"}<Ic d={D.arrow} s={14} /></a>
                     </div>
@@ -645,22 +645,22 @@ export default function StoreReview() {
                     <div className="flex gap-3 items-start">
                       <span className={ICB + " bg-error-bg text-error"}><Ic d={D.undo} s={16} w={2} /></span>
                       <div className="flex-1 min-w-0 flex flex-col gap-1 leading-[1.5]">
-                        <b className="text-[14px] font-semibold text-error">Đã trả lại {dec ? dec.at : R.at} · Trần Minh Quân</b>
-                        <span className="text-[13.5px] text-fg"><span className="text-muted">Lý do: </span>{reason}</span>
+                        <b className="text-base font-semibold text-error">Đã trả lại {dec ? dec.at : R.at} · Trần Minh Quân</b>
+                        <span className="text-sm text-fg"><span className="text-muted">Lý do: </span>{reason}</span>
                         {reasonObjs.length ? (
-                          <span className="flex gap-1.5 items-center flex-wrap text-[12.5px]"><span className="text-muted">Liên quan:</span>{reasonObjs.map((o) => <span key={o} className="chip chip-plain">{o}</span>)}</span>
+                          <span className="flex gap-1.5 items-center flex-wrap text-xs"><span className="text-muted">Liên quan:</span>{reasonObjs.map((o) => <span key={o} className="chip chip-plain">{o}</span>)}</span>
                         ) : null}
-                        <span className="text-[12.5px] text-muted">{R.by || R.unit} thấy lý do ở Gói của tôi và trang Kiểm tra và gửi.</span>
+                        <span className="text-xs text-muted">{R.by || R.unit} thấy lý do ở Gói của tôi và trang Kiểm tra và gửi.</span>
                       </div>
                     </div>
                   ) : (
                     <div className="flex items-center gap-3">
                       {blocked ? (
-                        <span className="text-[13px] text-muted inline-flex gap-1.5 items-center"><Ic d={D.x} s={15} w={2.2} className="text-error" />Chưa duyệt được: phiếu kiểm còn {n.err} lỗi.</span>
+                        <span className="text-sm text-muted inline-flex gap-1.5 items-center"><Ic d={D.x} s={15} w={2.2} className="text-error" />Chưa duyệt được: phiếu kiểm còn {n.err} lỗi.</span>
                       ) : waiting.length ? (
-                        <span className="text-[13px] text-warning font-medium inline-flex gap-1.5 items-center"><Ic d={D.clock} s={15} w={2} />Còn chờ: {waiting.join(", ")}.</span>
+                        <span className="text-sm text-warning font-medium inline-flex gap-1.5 items-center"><Ic d={D.clock} s={15} w={2} />Còn chờ: {waiting.join(", ")}.</span>
                       ) : (
-                        <span className="text-[13px] text-fg inline-flex gap-1.5 items-center"><Ic d={D.check} s={15} w={2.4} className="text-success" />{R.reviewers.length ? "Mọi người duyệt khác đã đồng ý." : "Lượt này chỉ cần nhóm duyệt kho."}</span>
+                        <span className="text-sm text-fg inline-flex gap-1.5 items-center"><Ic d={D.check} s={15} w={2.4} className="text-success" />{R.reviewers.length ? "Mọi người duyệt khác đã đồng ý." : "Lượt này chỉ cần nhóm duyệt kho."}</span>
                       )}
                       <span className="grow" />
                       <button className="btn" type="button" disabled={blocked} onClick={() => set({ dlg: true })}><Ic d={D.undo} s={16} />Trả lại kèm lý do</button>
@@ -679,7 +679,7 @@ export default function StoreReview() {
           <p>{R.name} {R.ver} chuyển sang Bị trả lại. {R.by || R.unit} thấy lý do ở Gói của tôi và trang Kiểm tra và gửi.</p>
           <label className="af mt-1">
             <span className="af-label">Lý do<span className="req-star"> *</span></span>
-            <textarea className="input text-[13.5px] py-2" rows={3} aria-label="Lý do trả lại" placeholder="Cần sửa gì để gửi lại" value={s.why} onChange={(e) => set({ why: e.target.value })} />
+            <textarea className="input text-sm py-2" rows={3} aria-label="Lý do trả lại" placeholder="Cần sửa gì để gửi lại" value={s.why} onChange={(e) => set({ why: e.target.value })} />
           </label>
           <div className="af">
             <span className="af-label">Đối tượng liên quan</span>
@@ -688,7 +688,7 @@ export default function StoreReview() {
                 const on = s.whyObjs.includes(o);
                 return (
                   <button key={o} type="button" aria-pressed={on} onClick={() => toggleWhyObj(o)}
-                    className={`inline-flex gap-1.5 items-center h-8 px-2.5 rounded-lg border text-[13px] cursor-pointer [font:inherit] ${on ? "border-primary bg-[#f2f5fc] text-primary font-medium" : "border-line-strong bg-white text-fg hover:border-[#c3c8d1]"}`}>
+                    className={`inline-flex gap-1.5 items-center h-8 px-2.5 rounded-lg border text-sm cursor-pointer [font:inherit] ${on ? "border-primary bg-primary-50 text-primary font-medium" : "border-line-strong bg-white text-fg hover:border-line-strong"}`}>
                     {on ? <Ic d={D.check} s={13} w={2.4} /> : null}{o}
                   </button>
                 );

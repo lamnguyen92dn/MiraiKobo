@@ -9,19 +9,18 @@ const current = () => decodeURIComponent(location.hash.replace(/^#\/?/, "").spli
 /* Trang danh sách: mỗi hàng một nhóm màn, bấm để mở. */
 function Gallery() {
   return (
-    <div className="mx-auto flex max-w-[1200px] flex-col gap-6 p-9">
-      <header>
-        <p className="eyebrow">MiraiKobo</p>
-        <h1>Mockup nền tảng</h1>
-        <p className="sub">{SCREENS.length} màn trong {ROWS.length} hàng. Bấm một màn để mở; Esc để quay lại danh sách.</p>
+    <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-6 py-8">
+      <header className="flex items-baseline gap-3">
+        <h1>Mockup MiraiKobo</h1>
+        <span className="text-sm text-muted tabular-nums">{SCREENS.length} màn · {ROWS.length} nhóm · Esc để quay lại</span>
       </header>
       {ROWS.map((row) => (
-        <section key={row.title} className="card flex flex-col gap-3">
-          <h3 className="m-0">{row.title}</h3>
-          <div className="grid grid-cols-3 gap-2.5">
+        <section key={row.title} className="flex flex-col gap-2">
+          <h2 className="m-0 text-sm font-semibold text-strong">{row.title}</h2>
+          <div className="grid grid-cols-3 overflow-hidden rounded-lg border border-line bg-white">
             {row.screens.map((s) => (
-              <a key={s.name} href={`#/${s.name}`} className="flex items-baseline gap-2 rounded-xl border border-line bg-white px-3 py-2.5 no-underline hover:border-primary">
-                <b className="font-mono text-[12px] text-muted">{s.code}</b>
+              <a key={s.name} href={`#/${s.name}`} className="flex items-baseline gap-2 border-b border-r border-line px-3 py-2 text-sm no-underline hover:bg-subtle-bg">
+                <span className="w-6 flex-none font-medium text-muted tabular-nums">{s.code}</span>
                 <span className="text-fg">{s.title}</span>
                 {COMPONENT[s.name] ? null : <span className="chip chip-warn ml-auto">chưa có</span>}
               </a>
@@ -37,7 +36,8 @@ export default function App() {
   const [name, setName] = useState(current);
   useEffect(() => {
     const onHash = () => { setName(current()); window.scrollTo(0, 0); };
-    const onKey = (e) => { if (e.key === "Escape") location.hash = ""; };
+    // Esc về danh sách, trừ khi một lớp nổi (ngăn kéo, hộp thoại) đã nhận phím.
+    const onKey = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("[role=dialog]")) location.hash = ""; };
     window.addEventListener("hashchange", onHash);
     window.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("hashchange", onHash); window.removeEventListener("keydown", onKey); };

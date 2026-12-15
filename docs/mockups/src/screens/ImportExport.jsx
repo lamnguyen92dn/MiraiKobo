@@ -87,18 +87,18 @@ const RECENT = [
 
 // Lớp Tailwind dùng chung của màn.
 const fmtCls = (on) => 'flex flex-col gap-1 items-start rounded-xl [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer min-h-23 disabled:opacity-50 disabled:cursor-not-allowed '
-  + (on ? 'border-2 border-primary p-[11.5px] bg-[#f7f9fd]' : 'p-3 border-[1.5px] border-line-strong hover:border-[#b9c6e4] bg-white');
+  + (on ? 'border-2 border-primary p-[11.5px] bg-primary-50' : 'p-3 border-[1.5px] border-line-strong hover:border-primary-200 bg-white');
 // Hàng chọn bảng (tb) và kiểu xem (vw): không đặt màu chữ, giữ màu mặc định của nút như trước.
-const pickRowCls = (on) => 'flex gap-2.25 items-center py-2 px-2.5 border rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-left cursor-pointer '
-  + (on ? 'border-primary bg-[#f2f5fc] text-primary font-semibold' : 'border-line bg-white [font-weight:inherit]');
+const pickRowCls = (on) => 'flex gap-2.25 items-center py-2 px-2.5 border rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm text-left cursor-pointer '
+  + (on ? 'border-primary bg-primary-50 text-primary font-semibold' : 'border-line bg-white [font-weight:inherit]');
 const PR_CELL = 'py-1.75 px-2 border-r border-r-[#f1f2f5] border-b border-b-line whitespace-nowrap overflow-hidden text-ellipsis';
-const PR_HEAD = PR_CELL + ' bg-[#f7f8fa] font-semibold';
-const PR_NUM = 'text-[#9aa1ad] text-center';
-const PR_ROW = 'grid grid-cols-[44px_92px_minmax(0,1.6fr)_minmax(0,1fr)_84px_96px_minmax(0,1fr)] text-[13px]';
+const PR_HEAD = PR_CELL + ' bg-subtle-bg font-semibold';
+const PR_NUM = 'text-muted text-center';
+const PR_ROW = 'grid grid-cols-[44px_92px_minmax(0,1.6fr)_minmax(0,1fr)_84px_96px_minmax(0,1fr)] text-sm';
 const MAP = 'grid grid-cols-[minmax(0,1fr)_22px_minmax(0,1.2fr)_minmax(0,1.3fr)] gap-2 items-center py-1.5 px-0 border-b';
-const MAP_ROW = MAP + ' text-[13px] border-b-[#f1f2f5]';
-const ROW_NOTE = 'ml-auto text-[12px] font-normal text-muted';
-const BAR = 'h-2 rounded-full bg-[#eef0f3] overflow-hidden';
+const MAP_ROW = MAP + ' text-sm border-b-[#f1f2f5]';
+const ROW_NOTE = 'ml-auto text-xs font-normal text-muted';
+const BAR = 'h-2 rounded-full bg-sunken overflow-hidden';
 const BAR_FILL = 'block h-full rounded-full bg-primary';
 
 function useImportExport() {
@@ -130,7 +130,7 @@ function useImportExport() {
     fmts: FMTS.map((x) => ({ ...x, cls: fmtCls(x.id === fmt), pick: () => setState({ fmt: x.id }) })),
     dests: [['existing', 'Bảng có sẵn'], ['new', 'Bảng mới']].map(([id, label]) => ({ label, on: id === dest, cls: id === dest ? 'on' : '', pick: () => setState({ dest: id }) })),
     toExisting, toNew: !toExisting,
-    tables: TABLES.map((x) => ({ ...x, d: I[x.ic], off: !!x.off, why: x.why || x.name, cls: pickRowCls(x.id === tbl) + ' disabled:text-[#9aa1ad] disabled:cursor-not-allowed disabled:bg-[#fafafb]', pick: () => setState({ tbl: x.id }) })),
+    tables: TABLES.map((x) => ({ ...x, d: I[x.ic], off: !!x.off, why: x.why || x.name, cls: pickRowCls(x.id === tbl) + ' disabled:text-muted disabled:cursor-not-allowed disabled:bg-[#fafafb]', pick: () => setState({ tbl: x.id }) })),
     tableName: T.name,
     isPaste: fmt === 'paste', notPaste: fmt !== 'paste',
     file: { name: F.file.split(' · ')[0], meta: F.file.split(' · ').slice(1).join(' · '), btn: 'Chọn tệp ' + F.name + ' khác' },
@@ -187,13 +187,13 @@ export default function ImportExport() {
           </div>
           {isImp ? (
             <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
-              <section className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Nhập dữ liệu">
+              <section className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Nhập dữ liệu">
                 <ol className="steps">
                   {(steps || []).map((st, i_st) => (
                     <li key={i_st} className={`${st.cls} cursor-pointer`} onClick={st.pick} role="button" aria-current={st.cur}>
                       <span />
-                      <b className="text-[13px]">{st.label}</b>
-                      <small className="text-[11.5px]">{st.hint}</small>
+                      <b className="text-sm">{st.label}</b>
+                      <small className="text-xs">{st.hint}</small>
                     </li>
                   ))}
                 </ol>
@@ -205,9 +205,9 @@ export default function ImportExport() {
                       <div className="grid grid-cols-4 gap-2">
                         {(fmts || []).map((f, i_f) => (
                           <button key={i_f} className={f.cls} type="button" onClick={f.pick}>
-                            <b className="text-[13.5px] text-strong">{f.name}</b>
-                            <span className="font-mono text-[11px] text-primary bg-[#e8edf8] rounded-md py-px px-1.5">{f.ext}</span>
-                            <small className="text-[11.5px] text-muted leading-[1.4]">{f.desc}</small>
+                            <b className="text-sm text-strong">{f.name}</b>
+                            <span className="font-mono text-xs text-primary bg-primary-100 rounded-md py-px px-1.5">{f.ext}</span>
+                            <small className="text-xs text-muted leading-[1.4]">{f.desc}</small>
                           </button>
                         ))}
                       </div>
@@ -247,7 +247,7 @@ export default function ImportExport() {
                 {s2 ? (
                   <>
                     {notPaste ? (
-                      <div className="border-[1.5px] border-dashed border-[#c9d3ea] rounded-xl bg-[#f7f9fd] p-4 flex gap-3 items-center">
+                      <div className="border-[1.5px] border-dashed border-primary-200 rounded-xl bg-primary-50 p-4 flex gap-3 items-center">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1746a2" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14l3-3 3 3" />
                         </svg>
@@ -258,7 +258,7 @@ export default function ImportExport() {
                     {isPaste ? (
                       <div className="af m-0">
                         <span className="af-label">Dán dữ liệu từ bảng tính (chép các ô rồi dán vào đây)</span>
-                        <div className="w-full min-h-24 border border-line-strong rounded-[10px] py-2 px-2.5 font-mono text-[12px] leading-[1.6] text-fg bg-white box-border whitespace-pre">
+                        <div className="w-full min-h-24 border border-line-strong rounded-lg py-2 px-2.5 font-mono text-xs leading-[1.6] text-fg bg-white box-border whitespace-pre">
                           {"Mã\tNội dung\tVị trí\tMức độ\tHạn\tNgười phụ trách\nYC-0369\tThay ổ cắm phòng họp 2B\tTầng 2\tThường\t28/11/2026\tĐỗ Văn Long\nYC-0370\tSửa tay nắm cửa phòng khách tầng 1\tTầng 1\tKhẩn\t27/11/2026\tĐỗ Văn Long"}
                         </div>
                       </div>
@@ -267,7 +267,7 @@ export default function ImportExport() {
                       {(opts || []).map((o, i_o) => (
                         <div key={i_o} className="af m-0">
                           <span className="af-label">{o.k}</span>
-                          <div className="h-9.5 border border-line-strong rounded-[10px] py-0 px-2.5 flex items-center justify-between bg-white text-[13.5px]">
+                          <div className="h-9.5 border border-line-strong rounded-lg py-0 px-2.5 flex items-center justify-between bg-white text-sm">
                             <span>{o.v}</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 9l6 6 6-6" />
@@ -321,12 +321,12 @@ export default function ImportExport() {
                           <p className="small muted m-0">Đã tự ghép cột trong tệp với trường trong bảng theo tên. Đổi được ở dưới. Ô không hợp kiểu sẽ để trống.</p>
                         </div>
                         <div>
-                          <div className={MAP + " text-[11.5px] font-bold text-[#9aa1ad] tracking-[.04em] uppercase border-b-line"}><span>Cột trong tệp</span><span /><span>Trường trong bảng</span><span>Kết quả</span></div>
+                          <div className={MAP + " text-xs font-bold text-muted tracking-[.04em] uppercase border-b-line"}><span>Cột trong tệp</span><span /><span>Trường trong bảng</span><span>Kết quả</span></div>
                           {(maps || []).map((m, i_m) => (
                             <div key={i_m} className={MAP_ROW}>
                               <span className="font-medium">{m.col}</span>
                               <span className="muted">→</span>
-                              <div className="h-8 text-[13px] border border-line-strong rounded-[10px] py-0 px-2.5 flex items-center justify-between bg-white">
+                              <div className="h-8 text-sm border border-line-strong rounded-lg py-0 px-2.5 flex items-center justify-between bg-white">
                                 <span>{m.field}</span>
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d="M6 9l6 6 6-6" />
@@ -356,7 +356,7 @@ export default function ImportExport() {
                             <div key={i_m} className={MAP_ROW}>
                               <span className="font-medium">{m.col}</span>
                               <span className="muted">→</span>
-                              <div className="h-8 text-[13px] border border-line-strong rounded-[10px] py-0 px-2.5 flex items-center justify-between bg-white"><span>{m.field}</span></div>
+                              <div className="h-8 text-sm border border-line-strong rounded-lg py-0 px-2.5 flex items-center justify-between bg-white"><span>{m.field}</span></div>
                               <span className="small muted">{m.note}</span>
                             </div>
                           ))}
@@ -394,7 +394,7 @@ export default function ImportExport() {
                     <div>
                       <h3 className="mt-0 mb-1 mx-0">Các dòng không nhập được</h3>
                       {(errs || []).map((e, i_e) => (
-                        <div key={i_e} className="grid grid-cols-[76px_minmax(0,1fr)] gap-2 text-[13px] py-1.75 px-0 border-b border-b-[#f1f2f5]"><b>Dòng {e.n}</b><span>{e.why}</span></div>
+                        <div key={i_e} className="grid grid-cols-[76px_minmax(0,1fr)] gap-2 text-sm py-1.75 px-0 border-b border-b-[#f1f2f5]"><b>Dòng {e.n}</b><span>{e.why}</span></div>
                       ))}
                     </div>
                     <div className="actions-bar justify-start flex-wrap">
@@ -411,7 +411,7 @@ export default function ImportExport() {
                   <button className="btn primary" type="button" onClick={next} disabled={atLast}>{nextLabel}</button>
                 </div>
               </section>
-              <aside className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Tóm tắt lần nhập">
+              <aside className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Tóm tắt lần nhập">
                 <h3 className="m-0">Tóm tắt</h3>
                 <dl className="kv plain m-0">
                   {(summary || []).map((x, i_x) => (
@@ -430,9 +430,9 @@ export default function ImportExport() {
           ) : null}
           {isExp ? (
             <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
-              <section className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Xuất dữ liệu">
+              <section className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Xuất dữ liệu">
                 <div>
-                  <h2 className="m-0 text-[18px]">Xuất Yêu cầu sửa chữa</h2>
+                  <h2 className="m-0 text-lg">Xuất Yêu cầu sửa chữa</h2>
                   <p className="small muted mt-1 mb-0 mx-0">Chọn kiểu xem để xuất. Bộ lọc, sắp xếp, trường ẩn của kiểu xem được giữ nguyên.</p>
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -451,9 +451,9 @@ export default function ImportExport() {
                   <div className="grid grid-cols-4 gap-2">
                     {(efmts || []).map((f, i_f) => (
                       <button key={i_f} className={f.cls} type="button" onClick={f.pick}>
-                        <b className="text-[13.5px] text-strong">{f.name}</b>
-                        <span className="font-mono text-[11px] text-primary bg-[#e8edf8] rounded-md py-px px-1.5">{f.ext}</span>
-                        <small className="text-[11.5px] text-muted leading-[1.4]">{f.desc}</small>
+                        <b className="text-sm text-strong">{f.name}</b>
+                        <span className="font-mono text-xs text-primary bg-primary-100 rounded-md py-px px-1.5">{f.ext}</span>
+                        <small className="text-xs text-muted leading-[1.4]">{f.desc}</small>
                       </button>
                     ))}
                   </div>
@@ -462,7 +462,7 @@ export default function ImportExport() {
                   {(eopts || []).map((o, i_o) => (
                     <div key={i_o} className="af m-0">
                       <span className="af-label">{o.k}</span>
-                      <div className="h-9.5 border border-line-strong rounded-[10px] py-0 px-2.5 flex items-center justify-between bg-white text-[13.5px]">
+                      <div className="h-9.5 border border-line-strong rounded-lg py-0 px-2.5 flex items-center justify-between bg-white text-sm">
                         <span>{o.v}</span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M6 9l6 6 6-6" />
@@ -499,7 +499,7 @@ export default function ImportExport() {
                 {expDone ? (
                   <div className="flex flex-col gap-1.5">
                     <div className="row-between">
-                      <b className="text-[13.5px] text-strong">Đã xuất xong {expN} dòng</b>
+                      <b className="text-sm text-strong">Đã xuất xong {expN} dòng</b>
                       <span className="chip chip-ok">Xong</span>
                     </div>
                     <div className={BAR}><span className={BAR_FILL + " w-full"} /></div>
@@ -510,7 +510,7 @@ export default function ImportExport() {
                   </div>
                 ) : null}
               </section>
-              <aside className="border border-line rounded-[14px] bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Lịch sử xuất">
+              <aside className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Lịch sử xuất">
                 <h3 className="m-0">Lịch sử xuất</h3>
                 <ul className="mlist m-0">
                   {(recent || []).map((r, i_r) => (

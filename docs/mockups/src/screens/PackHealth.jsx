@@ -52,7 +52,7 @@ function Ic({ d, s = 18, w = 1.8, className }) {
 }
 
 function Code({ children }) {
-  return <code className="font-mono text-[12px] bg-bg border border-line rounded-[5px] px-1 py-px text-strong">{children}</code>;
+  return <code className="font-mono text-xs bg-bg border border-line rounded-sm px-1 py-px text-strong">{children}</code>;
 }
 
 const NOW = "05/12 10:30";
@@ -204,20 +204,20 @@ const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-ca
 const STAT = "border border-line rounded-xl bg-white py-2.5 px-3.5 flex flex-col gap-0.5 text-left [font:inherit]";
 const COLS_A = "grid grid-cols-[minmax(0,1fr)_96px_108px_56px_80px_72px_56px_72px_76px_96px] gap-3 px-5";
 const COLS_O = "grid grid-cols-[minmax(0,1fr)_124px_56px_80px_72px_56px_72px_76px_72px_96px] gap-3 px-5";
-const H3 = "m-0 text-[15px] font-semibold text-strong";
-const H4 = "m-0 text-[13.5px] font-semibold text-strong";
+const H3 = "m-0 text-base font-semibold text-strong";
+const H4 = "m-0 text-sm font-semibold text-strong";
 const NUM = "tabular-nums";
-const ICB = "w-8 h-8 rounded-[9px] inline-flex items-center justify-center flex-none";
+const ICB = "w-8 h-8 rounded-md inline-flex items-center justify-center flex-none";
 
 function Dialog({ title, sub, icon, tone, w = "w-[520px]", children, onClose }) {
   return (
     <div className="dlg-backdrop" onClick={onClose}>
       <div className={`dlg ${w} max-w-full`} role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start gap-3">
-          {icon ? <span className={`w-9 h-9 rounded-[10px] inline-flex items-center justify-center flex-none ${tone === "err" ? "bg-error-bg text-error" : "bg-[#e8edf8] text-primary"}`}><Ic d={icon} s={18} /></span> : null}
+          {icon ? <span className={`w-9 h-9 rounded-lg inline-flex items-center justify-center flex-none ${tone === "err" ? "bg-error-bg text-error" : "bg-primary-100 text-primary"}`}><Ic d={icon} s={18} /></span> : null}
           <div className="flex-1 min-w-0 flex flex-col gap-0.5 pt-px">
             <h3>{title}</h3>
-            {sub ? <span className="text-[12.5px] text-muted">{sub}</span> : null}
+            {sub ? <span className="text-xs text-muted">{sub}</span> : null}
           </div>
           <button className="btn ghost sm px-1.5 -mr-1.5 -mt-1" type="button" aria-label="Đóng" onClick={onClose}><Ic d={D.x} s={16} /></button>
         </div>
@@ -242,7 +242,7 @@ function RunChart({ p, n, hov, onHov }) {
       <div className="relative h-[160px] ml-10">
         {[1, 0.5, 0].map((f) => (
           <div key={f} className="absolute left-0 right-0 border-t border-t-line" style={{ bottom: `${f * 100}%` }}>
-            <span className={`absolute -left-10 w-8 -translate-y-1/2 text-right text-[11px] text-muted ${NUM}`}>{nf(Math.round(top * f))}</span>
+            <span className={`absolute -left-10 w-8 -translate-y-1/2 text-right text-xs text-muted ${NUM}`}>{nf(Math.round(top * f))}</span>
           </div>
         ))}
         <div className={`absolute inset-0 flex items-end ${n === 14 ? "gap-2.5" : "gap-1"}`}>
@@ -257,18 +257,18 @@ function RunChart({ p, n, hov, onHov }) {
               <div key={d.lab} className="relative flex-1 h-full flex items-end justify-center cursor-default" onMouseEnter={() => onHov(i)} onMouseLeave={() => onHov(null)}>
                 {mark ? (
                   <span className="absolute -left-[5px] top-0 bottom-0 border-l border-l-[#8a95ab] [border-left-style:dashed]">
-                    <span className="absolute -top-0.5 left-1 whitespace-nowrap text-[10.5px] font-semibold text-[#5b6578] bg-white px-1 rounded">{mark.t}</span>
+                    <span className="absolute -top-0.5 left-1 whitespace-nowrap text-xs font-semibold text-[#5b6578] bg-white px-1 rounded">{mark.t}</span>
                   </span>
                 ) : null}
-                <span className={`block w-full rounded-t-[4px] ${on ? "bg-primary-hover" : end ? "bg-[#b8c6e6]" : "bg-[#3d68c4]"} ${n === 14 ? "max-w-[30px]" : "max-w-[14px]"}`} style={{ height: `${Math.max(h, v ? 1.5 : 0)}%` }} />
+                <span className={`block w-full rounded-t-sm ${on ? "bg-primary-hover" : end ? "bg-[#b8c6e6]" : "bg-[#3d68c4]"} ${n === 14 ? "max-w-[30px]" : "max-w-[14px]"}`} style={{ height: `${Math.max(h, v ? 1.5 : 0)}%` }} />
                 {e ? (
                   <span className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5" style={{ bottom: `calc(${h}% + 5px)` }}>
-                    <span className={`text-[11px] font-bold text-error leading-none ${NUM}`}>{e}</span>
+                    <span className={`text-xs font-bold text-error leading-none ${NUM}`}>{e}</span>
                     <span className="w-2.5 h-2.5 rounded-full bg-error [box-shadow:0_0_0_2px_#fff]" />
                   </span>
                 ) : null}
                 {on ? (
-                  <span className={`absolute z-10 ${i >= n - 2 ? "right-0" : i <= 1 ? "left-0" : "left-1/2 -translate-x-1/2"} whitespace-nowrap rounded-lg bg-strong text-white text-[12px] px-2.5 py-1.5 leading-[1.35] [box-shadow:var(--elevation-popover)]`} style={{ bottom: `calc(${h}% + ${e ? 34 : 10}px)` }}>
+                  <span className={`absolute z-10 ${i >= n - 2 ? "right-0" : i <= 1 ? "left-0" : "left-1/2 -translate-x-1/2"} whitespace-nowrap rounded-lg bg-strong text-white text-xs px-2.5 py-1.5 leading-[1.35] [box-shadow:var(--elevation-popover)]`} style={{ bottom: `calc(${h}% + ${e ? 34 : 10}px)` }}>
                     <b className="font-semibold">{WD[d.wd]} {d.lab}</b> · {nf(v)} lượt{e ? <span className="text-[#ffb4b4]"> · {e} lỗi</span> : null}
                   </span>
                 ) : null}
@@ -280,7 +280,7 @@ function RunChart({ p, n, hov, onHov }) {
       <div className={`ml-10 flex ${n === 14 ? "gap-2.5" : "gap-1"}`}>
         {days.map((d, i) => (
           <span key={d.lab} className="relative flex-1 min-w-0 h-4">
-            {labs.includes(i) ? <span className={`absolute left-1/2 -translate-x-1/2 text-[11px] text-muted whitespace-nowrap ${NUM}`}>{d.lab}</span> : null}
+            {labs.includes(i) ? <span className={`absolute left-1/2 -translate-x-1/2 text-xs text-muted whitespace-nowrap ${NUM}`}>{d.lab}</span> : null}
           </span>
         ))}
       </div>
@@ -292,13 +292,13 @@ function QuotaRow({ label, v, max, f }) {
   const w = Math.min(100, Math.max(f * 100, f > 0 ? 1.5 : 0));
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex items-baseline gap-2 text-[13px]">
+      <div className="flex items-baseline gap-2 text-sm">
         <span className="text-fg">{label}</span>
         <span className="grow" />
         <span className={NUM}><b className="font-semibold text-strong">{v}</b> <span className="text-muted">/ {max}</span></span>
       </div>
-      <div className="h-1.5 rounded-full bg-[#eceef2] overflow-hidden">
-        <span className={`block h-full rounded-full ${f >= 0.8 ? "bg-error" : f >= 0.5 ? "bg-[#f2a600]" : "bg-success"}`} style={{ width: `${w}%` }} />
+      <div className="h-1.5 rounded-full bg-sunken overflow-hidden">
+        <span className={`block h-full rounded-full ${f >= 0.8 ? "bg-error" : f >= 0.5 ? "bg-warning-solid" : "bg-success"}`} style={{ width: `${w}%` }} />
       </div>
     </div>
   );
@@ -435,15 +435,15 @@ export default function PackHealth() {
     const pzp = s.paused[p.id];
     return (
       <div key={p.id} className="border-t border-t-line">
-        <div role="row" aria-selected={on} className={`${COLS} items-center relative py-3 text-[13.5px] cursor-pointer ${on ? "bg-[#f2f5fc]" : "hover:bg-[#f8f9fb]"}`} onClick={() => pick(p.id)}>
+        <div role="row" aria-selected={on} className={`${COLS} items-center relative py-3 text-sm cursor-pointer ${on ? "bg-primary-50" : "hover:bg-[#f8f9fb]"}`} onClick={() => pick(p.id)}>
           {on ? <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-primary" /> : null}
           <span className="flex gap-2.5 items-center min-w-0">
-            <span className={`${ICB} ${sp === "pause" ? "bg-error-bg text-error" : "bg-[#e8edf8] text-primary"}`}><Ic d={p.ic} s={16} /></span>
+            <span className={`${ICB} ${sp === "pause" ? "bg-error-bg text-error" : "bg-primary-100 text-primary"}`}><Ic d={p.ic} s={16} /></span>
             <span className="min-w-0 leading-[1.35]">
-              <b className="block font-semibold text-[13.5px] text-strong truncate">{p.name}</b>
-              <small className={`flex items-center gap-1.5 text-[12px] ${NUM}`}>
+              <b className="block font-semibold text-sm text-strong truncate">{p.name}</b>
+              <small className={`flex items-center gap-1.5 text-xs ${NUM}`}>
                 <span className="truncate">{verLine(p)}{s.retired[p.id] ? " · ngừng phát triển" : ""}</span>
-                {p.roll ? <span className={p.roll[1] + " text-[10.5px] px-1.5 py-0 leading-[1.6] flex-none"}>{p.roll[0]}</span> : null}
+                {p.roll ? <span className={p.roll[1] + " text-xs px-1.5 py-0 leading-[1.6] flex-none"}>{p.roll[0]}</span> : null}
               </small>
             </span>
           </span>
@@ -451,8 +451,8 @@ export default function PackHealth() {
             <span><span className={TIER[p.tier][1]}>{TIER[p.tier][0]}</span></span>
           ) : (
             <>
-              <span className="text-[13px]">{p.src === "official" ? "Chính thức" : "Đơn vị chia sẻ"}</span>
-              <span className="text-[13px] truncate">{p.owner}</span>
+              <span className="text-sm">{p.src === "official" ? "Chính thức" : "Đơn vị chia sẻ"}</span>
+              <span className="text-sm truncate">{p.owner}</span>
             </>
           )}
           <span className={`text-right ${NUM}`}>{p.units}</span>
@@ -465,7 +465,7 @@ export default function PackHealth() {
           <span className="pl-2"><span className={STATE[sp][1]}>{STATE[sp][0]}</span></span>
         </div>
         {pzp ? (
-          <div className="flex items-center gap-3 pl-[63px] pr-5 py-2 bg-[#fff7f7] border-t border-t-error-line [border-top-style:dashed] text-[12.5px]">
+          <div className="flex items-center gap-3 pl-[63px] pr-5 py-2 bg-error-bg border-t border-t-error-line [border-top-style:dashed] text-xs">
             <Ic d={D.pause} s={14} className="text-error flex-none" />
             <span className="flex-1 min-w-0 truncate"><span className="text-error font-medium">Tạm dừng {pzp.at} · {pzp.by}</span><span className="text-muted"> · Lý do: </span><span className="text-fg">{pzp.why}</span></span>
             {owner ? null : <button className="btn sm min-h-7 py-0 flex-none" type="button" onClick={(ev) => { ev.stopPropagation(); resume(p); }}><Ic d={D.play} s={14} />Bật lại</button>}
@@ -496,7 +496,7 @@ export default function PackHealth() {
                   {filters.map(([k, label, c]) => (
                     <button key={k} className={`${s.f === k ? "on" : ""} px-3`} type="button" role="tab" aria-selected={s.f === k} onClick={() => pickF(k)}>
                       {label}
-                      <span className={`inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full text-[11.5px] font-semibold ${NUM} ${k === "warn" && c ? "bg-warning-bg text-warning" : k === "pause" && c ? "bg-error-bg text-error" : s.f === k ? "bg-[#e8edf8] text-primary" : "bg-[#e6e8ec] text-muted"}`}>{c}</span>
+                      <span className={`inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full text-xs font-semibold ${NUM} ${k === "warn" && c ? "bg-warning-bg text-warning" : k === "pause" && c ? "bg-error-bg text-error" : s.f === k ? "bg-primary-100 text-primary" : "bg-sunken text-muted"}`}>{c}</span>
                     </button>
                   ))}
                 </div>
@@ -511,7 +511,7 @@ export default function PackHealth() {
 
           <div className="grid grid-cols-5 gap-3">
             {stats.map((x) => {
-              const body = (<><b className={`text-[22px] leading-[1.2] font-bold ${NUM} ${x.cls || "text-strong"}`}>{x.n}</b><small className="text-[12.5px] text-muted">{x.t}</small></>);
+              const body = (<><b className={`text-xl leading-[1.2] font-bold ${NUM} ${x.cls || "text-strong"}`}>{x.n}</b><small className="text-xs text-muted">{x.t}</small></>);
               return x.k
                 ? <button key={x.t} type="button" className={`${STAT} cursor-pointer hover:border-line-strong ${s.f === x.k && x.k !== "all" ? "border-primary" : ""}`} onClick={() => pickF(x.k)}>{body}</button>
                 : <div key={x.t} className={STAT}>{body}</div>;
@@ -520,7 +520,7 @@ export default function PackHealth() {
 
           {/* Bảng gói */}
           <section className={SEC + " overflow-hidden"} role="table" aria-label="Gói đã cài">
-            <div className={`${COLS} items-end py-2.5 text-[12.5px] font-medium text-muted bg-[#fbfbfc] leading-[1.35]`} role="row">
+            <div className={`${COLS} items-end py-2.5 text-xs font-medium text-muted bg-subtle-bg leading-[1.35]`} role="row">
               <span>Gói</span>
               {owner ? <span>Tầng</span> : <><span>Nguồn</span><span>Chủ gói</span></>}
               <span className="text-right">Đơn vị<br />dùng</span>
@@ -537,16 +537,16 @@ export default function PackHealth() {
               <>
                 <div className="border-t border-t-line">
                   <button type="button" aria-expanded={s.more} onClick={() => set({ more: !s.more })}
-                    className={`${COLS} items-center w-full py-3 border-0 bg-[#fbfbfc] hover:bg-[#f5f6f8] text-left [font:inherit] text-[13.5px] text-fg cursor-pointer`}>
+                    className={`${COLS} items-center w-full py-3 border-0 bg-subtle-bg hover:bg-subtle-bg text-left [font:inherit] text-sm text-fg cursor-pointer`}>
                     <span className="flex gap-2.5 items-center min-w-0" title={OTHERS.map((p) => p.name).join(", ")}>
                       <span className={ICB + " bg-white border border-line-strong text-muted"}><Ic d={s.more ? D.up : D.down} s={16} w={2} /></span>
                       <span className="min-w-0 leading-[1.35]">
-                        <b className="block font-semibold text-[13.5px] text-strong">{s.more ? "Thu gọn 11 gói khác" : "+ 11 gói khác"}</b>
-                        <small className="text-[12px]">Bộ Giao việc (8) và 3 gói khác</small>
+                        <b className="block font-semibold text-sm text-strong">{s.more ? "Thu gọn 11 gói khác" : "+ 11 gói khác"}</b>
+                        <small className="text-xs">Bộ Giao việc (8) và 3 gói khác</small>
                       </span>
                     </span>
-                    <span className="text-[13px]">Chính thức</span>
-                    <span className="text-[13px]">{PCN}</span>
+                    <span className="text-sm">Chính thức</span>
+                    <span className="text-sm">{PCN}</span>
                     <span className={`text-right text-muted ${NUM}`}>3–38</span>
                     <span className="text-right text-muted">–</span>
                     <span className={`text-right ${NUM}`}>{nf(oRuns)}</span>
@@ -562,8 +562,8 @@ export default function PackHealth() {
             {!rows.length ? (
               <div className="border-t border-t-line px-5 py-8 flex flex-col items-center gap-1.5 text-center">
                 <span className="w-10 h-10 rounded-full bg-success-bg text-success inline-flex items-center justify-center"><Ic d={D.check} s={18} w={2.2} /></span>
-                <b className="text-[14px] font-semibold text-strong">{s.f === "pause" ? "Không có gói nào đang tạm dừng" : "Không có gói nào cần chú ý"}</b>
-                <span className="text-[13px] text-muted">{s.f === "pause" ? "Mọi luồng của các gói đang chạy bình thường." : "Không gói nào vượt hạn mức hay lỗi lặp lại trong 7 ngày."}</span>
+                <b className="text-base font-semibold text-strong">{s.f === "pause" ? "Không có gói nào đang tạm dừng" : "Không có gói nào cần chú ý"}</b>
+                <span className="text-sm text-muted">{s.f === "pause" ? "Mọi luồng của các gói đang chạy bình thường." : "Không gói nào vượt hạn mức hay lỗi lặp lại trong 7 ngày."}</span>
               </div>
             ) : null}
           </section>
@@ -572,15 +572,15 @@ export default function PackHealth() {
           {P ? (
             <section className={SEC + " flex flex-col min-w-0"} aria-label="Chi tiết gói">
               <div className="flex gap-3.5 items-start px-5 pt-5 pb-4">
-                <span className={`w-11 h-11 rounded-xl inline-flex items-center justify-center flex-none ${st === "pause" ? "bg-error-bg text-error" : "bg-[#e8edf8] text-primary"}`}><Ic d={P.ic} s={22} /></span>
+                <span className={`w-11 h-11 rounded-xl inline-flex items-center justify-center flex-none ${st === "pause" ? "bg-error-bg text-error" : "bg-primary-100 text-primary"}`}><Ic d={P.ic} s={22} /></span>
                 <div className="flex-1 min-w-0 flex flex-col gap-1">
-                  <h2 className="m-0 flex gap-2 items-center flex-wrap text-[19px] font-bold text-strong leading-[1.3]">
+                  <h2 className="m-0 flex gap-2 items-center flex-wrap text-xl font-bold text-strong leading-[1.3]">
                     {P.name} <span className={NUM}>{verLine(P)}</span>
-                    {P.tier ? <span className={TIER[P.tier][1] + " text-[12px]"}>{TIER[P.tier][0]}</span> : <span className="chip chip-plain text-[12px]">Chính thức</span>}
-                    <span className={STATE[st][1] + " text-[12px]"}>{STATE[st][0]}</span>
-                    {ret ? <span className="chip chip-plain text-[12px]"><Ic d={D.archive} s={12} w={2} />Ngừng phát triển</span> : null}
+                    {P.tier ? <span className={TIER[P.tier][1] + " text-xs"}>{TIER[P.tier][0]}</span> : <span className="chip chip-plain text-xs">Chính thức</span>}
+                    <span className={STATE[st][1] + " text-xs"}>{STATE[st][0]}</span>
+                    {ret ? <span className="chip chip-plain text-xs"><Ic d={D.archive} s={12} w={2} />Ngừng phát triển</span> : null}
                   </h2>
-                  <p className="m-0 text-[13px] text-muted leading-[1.5]">
+                  <p className="m-0 text-sm text-muted leading-[1.5]">
                     {P.src === "official" ? "Chính thức" : "Đơn vị chia sẻ"} · chủ gói {P.owner} · {P.units} đơn vị · {P.users} người
                     {P.note ? <> · {P.note}</> : null}
                     {ret ? <> · không nhận cài mới, hạn chuyển {ret.due}</> : null}
@@ -610,15 +610,15 @@ export default function PackHealth() {
               {pz ? (
                 <div className="mx-5 mb-4 flex gap-2.5 items-start px-3.5 py-3 rounded-xl bg-error-bg border border-error-line">
                   <Ic d={D.pause} s={16} className="text-error flex-none mt-0.5" />
-                  <span className="flex-1 text-[13.5px] text-fg leading-[1.5]">
+                  <span className="flex-1 text-sm text-fg leading-[1.5]">
                     <b className="font-semibold text-error">Tạm dừng {pz.at} · {pz.by}.</b> Mọi luồng của gói đã dừng trên toàn công ty; trang của gói hiện Đang bảo trì. Dữ liệu và quyền đã cấp giữ nguyên.
-                    <span className="block text-[13px] text-muted mt-0.5">Lý do: <span className="text-fg">{pz.why}</span></span>
+                    <span className="block text-sm text-muted mt-0.5">Lý do: <span className="text-fg">{pz.why}</span></span>
                   </span>
                 </div>
               ) : P.warn ? (
                 <div className="mx-5 mb-4 flex gap-2.5 items-start px-3.5 py-3 rounded-xl bg-warning-bg border border-warning-line">
                   <Ic d={D.alert} s={16} className="text-warning flex-none mt-0.5" />
-                  <span className="flex-1 text-[13.5px] text-fg leading-[1.5]">
+                  <span className="flex-1 text-sm text-fg leading-[1.5]">
                     <b className="font-semibold text-warning">Cảnh báo.</b> {P.warn} Hệ thống đã báo {owner ? "bạn và Lê Minh Tâm" : "chủ gói"} lúc 07:01. Lỗi liên tục quá 1 giờ thì luồng tự tạm dừng.
                   </span>
                 </div>
@@ -632,14 +632,14 @@ export default function PackHealth() {
                       <div className="flex items-center gap-3">
                         <h3 className={H3 + " flex-1"}>Lượt chạy và lỗi {r === 7 ? 14 : 30} ngày</h3>
                       {Math.max(...P.s) ? (
-                        <div className="flex gap-3.5 items-center text-[12px] text-muted flex-none">
-                          <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2.5 h-2.5 rounded-[3px] bg-[#3d68c4]" />Ngày làm việc</span>
-                          <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2.5 h-2.5 rounded-[3px] bg-[#b8c6e6]" />Cuối tuần</span>
+                        <div className="flex gap-3.5 items-center text-xs text-muted flex-none">
+                          <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2.5 h-2.5 rounded-sm bg-[#3d68c4]" />Ngày làm việc</span>
+                          <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2.5 h-2.5 rounded-sm bg-[#b8c6e6]" />Cuối tuần</span>
                           <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2.5 h-2.5 rounded-full bg-error" />Ngày có lỗi</span>
                         </div>
                       ) : null}
                       </div>
-                      <span className="text-[12.5px] text-muted">
+                      <span className="text-xs text-muted">
                         {P.flows ? <>Luồng {P.flows} · </> : null}
                         {r === 7
                           ? <><b className={`font-semibold text-fg ${NUM}`}>{nf(runs7)}</b> lượt tuần này, tuần trước {nf(prev7)}{prev7 ? <> ({pct1(((runs7 - prev7) / prev7) * 100)})</> : null}</>
@@ -649,9 +649,9 @@ export default function PackHealth() {
                     {Math.max(...P.s.slice(r === 7 ? -14 : -30)) ? (
                       <RunChart p={P} n={r === 7 ? 14 : 30} hov={s.hov} onHov={(i) => set({ hov: i })} />
                     ) : (
-                      <div className="h-[140px] rounded-xl border border-line bg-[#fbfbfc] flex flex-col items-center justify-center gap-1.5 text-center px-6">
+                      <div className="h-[140px] rounded-xl border border-line bg-subtle-bg flex flex-col items-center justify-center gap-1.5 text-center px-6">
                         <Ic d={D.bolt} s={18} className="text-muted" />
-                        <span className="text-[13px] text-muted max-w-[420px]">{P.noFlow}</span>
+                        <span className="text-sm text-muted max-w-[420px]">{P.noFlow}</span>
                       </div>
                     )}
                   </div>
@@ -659,7 +659,7 @@ export default function PackHealth() {
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-2">
                       <h4 className={H4}>Lỗi gần đây</h4>
-                      <span className={`text-[12px] text-muted ${NUM}`}>{sum(errsR.map((e) => e.n))} lỗi {r} ngày</span>
+                      <span className={`text-xs text-muted ${NUM}`}>{sum(errsR.map((e) => e.n))} lỗi {r} ngày</span>
                     </div>
                     {errsR.length ? (
                       <ul className="list-none m-0 p-0 border border-line rounded-xl overflow-hidden">
@@ -667,50 +667,50 @@ export default function PackHealth() {
                           <li key={e.at} className="flex gap-3 items-start px-3.5 py-3 border-t border-t-line first:border-t-0">
                             <span className="w-6 h-6 mt-px rounded-full bg-error-bg text-error inline-flex items-center justify-center flex-none"><Ic d={D.alert} s={13} w={2.2} /></span>
                             <span className="flex-1 min-w-0 leading-[1.5]">
-                              <span className="flex items-center gap-2 text-[13px]">
+                              <span className="flex items-center gap-2 text-sm">
                                 <span className={`text-muted ${NUM}`}>{e.at}</span>
                                 <span className="inline-flex gap-1 items-center font-medium text-strong"><Ic d={D.bolt} s={12} w={2} className="text-muted" />Luồng {e.flow}</span>
                                 <span className="grow" />
                                 <span className={`chip ${e.n > 1 ? "chip-err" : "chip-plain"} flex-none ${NUM}`}>{e.n > 1 ? `lặp ${e.n} lần` : "1 lần"}</span>
                               </span>
-                              <span className="block text-[13.5px] text-fg">{e.msg}</span>
-                              {e.fix ? <span className="block text-[12.5px] text-muted">{e.fix}.</span> : null}
+                              <span className="block text-sm text-fg">{e.msg}</span>
+                              {e.fix ? <span className="block text-xs text-muted">{e.fix}.</span> : null}
                             </span>
                           </li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="m-0 flex gap-2 items-center text-[13px] text-muted px-3.5 py-3 rounded-xl border border-line"><Ic d={D.check} s={14} w={2.2} className="text-success" />Không có lỗi trong {r} ngày.</p>
+                      <p className="m-0 flex gap-2 items-center text-sm text-muted px-3.5 py-3 rounded-xl border border-line"><Ic d={D.check} s={14} w={2.2} className="text-success" />Không có lỗi trong {r} ngày.</p>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-2 min-h-8">
                       <h4 className={H4}>Phiên bản đang dùng</h4>
-                      <span className="text-[12px] text-muted">số gộp theo đơn vị</span>
+                      <span className="text-xs text-muted">số gộp theo đơn vị</span>
                       <span className="grow" />
                       {owner ? null : <button className="btn sm" type="button" onClick={openPeople}><Ic d={D.users} s={15} />Xem theo người…</button>}
                     </div>
                     <div className="border border-line rounded-xl overflow-hidden" role="table" aria-label="Phiên bản đang dùng">
-                      <div className="grid grid-cols-[64px_minmax(0,1fr)_64px_92px_64px] gap-3 items-end px-3.5 py-2 bg-[#fbfbfc] text-[12px] font-medium text-muted leading-[1.35]" role="row">
+                      <div className="grid grid-cols-[64px_minmax(0,1fr)_64px_92px_64px] gap-3 items-end px-3.5 py-2 bg-subtle-bg text-xs font-medium text-muted leading-[1.35]" role="row">
                         <span>Bản</span><span>Trạng thái</span><span className="text-right">Đơn vị<br />dùng</span><span className="text-right">Người dùng<br />30 ngày</span><span className="text-right">Lỗi<br />7 ngày</span>
                       </div>
                       {versOf(P).map((v) => (
-                        <div key={v.v} className="grid grid-cols-[64px_minmax(0,1fr)_64px_92px_64px] gap-3 items-center px-3.5 py-2.5 border-t border-t-line text-[13.5px]" role="row">
+                        <div key={v.v} className="grid grid-cols-[64px_minmax(0,1fr)_64px_92px_64px] gap-3 items-center px-3.5 py-2.5 border-t border-t-line text-sm" role="row">
                           <b className={`font-semibold text-strong ${NUM}`}>{v.v}</b>
-                          <span className="min-w-0"><span className={v.cls + " text-[12px]"}>{v.st}</span></span>
+                          <span className="min-w-0"><span className={v.cls + " text-xs"}>{v.st}</span></span>
                           <span className={`text-right ${NUM}`}>{v.units}</span>
                           <span className={`text-right ${NUM}`}>{fmtU(v.users)}</span>
                           <span className="text-right">{v.errs ? <span className={`chip chip-err font-semibold ${NUM}`}>{v.errs}</span> : <span className={`text-muted ${NUM}`}>0</span>}</span>
                         </div>
                       ))}
                       {P.rid ? (
-                        <a className="flex items-center gap-2 px-3.5 py-2.5 border-t border-t-line bg-[#fbfbfc] text-[13px] font-medium no-underline hover:bg-[#f5f7fc]" href={`#/PackRollout?r=${P.rid}`}>
+                        <a className="flex items-center gap-2 px-3.5 py-2.5 border-t border-t-line bg-subtle-bg text-sm font-medium no-underline hover:bg-[#f5f7fc]" href={`#/PackRollout?r=${P.rid}`}>
                           <Ic d={D.layers} s={15} className="flex-none" />Mở triển khai<span className="grow" /><Ic d={D.arrow} s={14} w={2} className="flex-none" />
                         </a>
                       ) : null}
                     </div>
-                    {owner ? <span className="text-[12px] text-muted">Nhóm dưới 5 người hiện “&lt; 5”.</span> : null}
+                    {owner ? <span className="text-xs text-muted">Nhóm dưới 5 người hiện “&lt; 5”.</span> : null}
                   </div>
 
                   <div className="flex flex-col gap-2">
@@ -725,10 +725,10 @@ export default function PackHealth() {
                           return (
                             <li key={fb.id} className="flex flex-col gap-2.5 px-3.5 py-3 border-t border-t-line first:border-t-0">
                               <div className="flex gap-3 items-start">
-                                <span className="w-6 h-6 mt-px rounded-full bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={D.chat} s={12} w={2} /></span>
+                                <span className="w-6 h-6 mt-px rounded-full bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.chat} s={12} w={2} /></span>
                                 <span className="flex-1 min-w-0 leading-[1.5]">
-                                  <span className="block text-[13.5px] text-strong font-medium">{fb.t}</span>
-                                  <span className="block text-[12.5px] text-muted">{fb.kind} · {fb.by} · {fb.at}</span>
+                                  <span className="block text-sm text-strong font-medium">{fb.t}</span>
+                                  <span className="block text-xs text-muted">{fb.kind} · {fb.by} · {fb.at}</span>
                                 </span>
                                 {done
                                   ? <span className="chip chip-ok flex-none"><Ic d={D.check} s={12} w={2.4} />Đã trả lời {done.slice(6)}</span>
@@ -738,9 +738,9 @@ export default function PackHealth() {
                               </div>
                               {open && !done ? (
                                 <div className="flex flex-col gap-2 pl-9">
-                                  <textarea className="input text-[13.5px] py-2 h-auto" rows={2} aria-label="Trả lời phản hồi" placeholder={`Trả lời ${fb.by}…`} value={s.reply} onChange={(ev) => set({ reply: ev.target.value })} />
+                                  <textarea className="input text-sm py-2 h-auto" rows={2} aria-label="Trả lời phản hồi" placeholder={`Trả lời ${fb.by}…`} value={s.reply} onChange={(ev) => set({ reply: ev.target.value })} />
                                   <div className="flex gap-2 items-center">
-                                    <span className="text-[12px] text-muted flex-1">{fb.by} nhận thông báo khi bạn gửi.</span>
+                                    <span className="text-xs text-muted flex-1">{fb.by} nhận thông báo khi bạn gửi.</span>
                                     <button className="btn sm" type="button" onClick={() => set({ replyTo: null, reply: "" })}>Hủy</button>
                                     <button className="btn sm primary" type="button" disabled={!s.reply.trim()} onClick={() => sendReply(fb)}><Ic d={D.send} s={14} />Gửi trả lời</button>
                                   </div>
@@ -751,7 +751,7 @@ export default function PackHealth() {
                         })}
                       </ul>
                     ) : (
-                      <p className="m-0 text-[13px] text-muted px-3.5 py-3 rounded-xl border border-line">Không có phản hồi mở.</p>
+                      <p className="m-0 text-sm text-muted px-3.5 py-3 rounded-xl border border-line">Không có phản hồi mở.</p>
                     )}
                   </div>
                 </div>
@@ -761,28 +761,28 @@ export default function PackHealth() {
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-2">
                       <h4 className={H4}>Hạn mức</h4>
-                      <span className="text-[12px] text-muted">{P.q ? "đã nâng cho gói này" : "mặc định của hệ thống"}</span>
+                      <span className="text-xs text-muted">{P.q ? "đã nâng cho gói này" : "mặc định của hệ thống"}</span>
                     </div>
                     <QuotaRow label="Lượt chạy" v={nf(runs7)} max={`${nf((P.q || Q0).runs)} mỗi tuần`} f={runs7 / (P.q || Q0).runs} />
                     <QuotaRow label="Dung lượng" v={mb(P.size)} max={mb((P.q || Q0).size)} f={P.size / (P.q || Q0).size} />
                     <QuotaRow label="Thời gian chạy TB" v={P.dur || "–"} max={`giới hạn ${(P.q || Q0).dur} s mỗi lượt`} f={durN / (P.q || Q0).dur} />
-                    {P.q && P.q.raised ? <span className="text-[12px] text-muted">{P.q.raised} · Trần Minh Quân</span> : null}
+                    {P.q && P.q.raised ? <span className="text-xs text-muted">{P.q.raised} · Trần Minh Quân</span> : null}
                   </div>
 
                   <div className="flex flex-col gap-2.5 pt-4 border-t border-t-line">
                     <h4 className={H4}>Người phụ trách</h4>
-                    <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2 text-[13px] items-center">
+                    <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm items-center">
                       <span className="text-muted">Chủ gói</span>
                       <span className="text-fg">{P.owner}</span>
                       <span className="text-muted self-start pt-1">Người bảo trì</span>
                       {P.src === "shared" ? (
                         <span className="flex flex-col gap-1.5">
                           {MAINT_TH.map(([av, n]) => (
-                            <span key={n} className="flex gap-2 items-center"><span className="avatar w-6.5 h-6.5 text-[10px] flex-none">{av}</span><span className="text-fg">{n}{owner && n === "Phạm Thu Hà" ? <span className="text-muted"> (bạn)</span> : null}</span></span>
+                            <span key={n} className="flex gap-2 items-center"><span className="avatar w-6.5 h-6.5 text-xs flex-none">{av}</span><span className="text-fg">{n}{owner && n === "Phạm Thu Hà" ? <span className="text-muted"> (bạn)</span> : null}</span></span>
                           ))}
                         </span>
                       ) : (
-                        <span className="flex gap-2 items-center pt-0.5"><span className="w-6.5 h-6.5 rounded-full bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={D.users} s={13} /></span><span className="text-fg">{people}</span></span>
+                        <span className="flex gap-2 items-center pt-0.5"><span className="w-6.5 h-6.5 rounded-full bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.users} s={13} /></span><span className="text-fg">{people}</span></span>
                       )}
                       {P.unitList ? (<><span className="text-muted">Đơn vị dùng</span><span className="text-fg">{P.unitList}</span></>) : null}
                     </div>
@@ -795,7 +795,7 @@ export default function PackHealth() {
                         <li key={i} className="relative flex gap-3 items-start pb-2.5 last:pb-0">
                           {i < logs.length - 1 ? <span className="absolute left-[3.5px] top-3 bottom-0 w-px bg-line-strong" /> : null}
                           <span className={`relative w-2 h-2 mt-1.5 rounded-full flex-none ${i === 0 && s.logs[P.id] ? "bg-primary" : "bg-[#c3c8d1]"}`} />
-                          <span className="flex-1 min-w-0 leading-[1.5] text-[13px]">
+                          <span className="flex-1 min-w-0 leading-[1.5] text-sm">
                             <span className={`text-muted ${NUM}`}>{at}</span>
                             <span className="block text-fg">{t}</span>
                           </span>
@@ -813,13 +813,13 @@ export default function PackHealth() {
       {s.dlg === "pause" && P ? (
         <Dialog title={`Tạm dừng ${P.name}?`} sub={`${P.units} đơn vị · ${P.users} người dùng 30 ngày`} icon={D.pause} tone="err" onClose={() => set({ dlg: null })}>
           <p>Mọi luồng của gói dừng trên toàn công ty trong 1 phút. Trang của gói hiện Đang bảo trì. Dữ liệu giữ nguyên.</p>
-          <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-[13px]">
+          <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-sm">
             <li className="flex gap-2 items-start"><Ic d={D.bell} s={14} className="text-muted flex-none mt-0.5" /><span>Báo chủ gói {P.owner} và quản trị {P.units} đơn vị đang dùng.</span></li>
             <li className="flex gap-2 items-start"><Ic d={D.play} s={14} className="text-muted flex-none mt-0.5" /><span>Khi bật lại, luồng chạy từ lần kích hoạt kế tiếp, không chạy bù.</span></li>
           </ul>
           <label className="af mt-1">
             <span className="af-label">Lý do<span className="req-star"> *</span></span>
-            <textarea className="input text-[13.5px] py-2 h-auto" rows={3} aria-label="Lý do tạm dừng" placeholder="Chủ gói và các đơn vị đang dùng thấy lý do này" value={s.why} onChange={(e) => set({ why: e.target.value })} />
+            <textarea className="input text-sm py-2 h-auto" rows={3} aria-label="Lý do tạm dừng" placeholder="Chủ gói và các đơn vị đang dùng thấy lý do này" value={s.why} onChange={(e) => set({ why: e.target.value })} />
           </label>
           <div className="dlg-actions">
             <button className="btn" type="button" onClick={() => set({ dlg: null })}>Hủy</button>
@@ -834,8 +834,8 @@ export default function PackHealth() {
             <span className="af-label">Gửi tới</span>
             <div className="flex flex-wrap gap-1.5">
               {(P.src === "shared" ? MAINT_TH : [["", DEV]]).map(([av, n]) => (
-                <span key={n} className="inline-flex gap-1.5 items-center h-8 pl-1 pr-2.5 rounded-full border border-line-strong bg-white text-[13px]">
-                  {av ? <span className="avatar w-6 h-6 text-[9.5px]">{av}</span> : <span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary inline-flex items-center justify-center"><Ic d={D.users} s={12} /></span>}
+                <span key={n} className="inline-flex gap-1.5 items-center h-8 pl-1 pr-2.5 rounded-full border border-line-strong bg-white text-sm">
+                  {av ? <span className="avatar w-6 h-6 text-xs">{av}</span> : <span className="w-6 h-6 rounded-full bg-primary-100 text-primary inline-flex items-center justify-center"><Ic d={D.users} s={12} /></span>}
                   {n}
                 </span>
               ))}
@@ -844,7 +844,7 @@ export default function PackHealth() {
           {errsIn(P, 7)[0] ? (
             <div className="af">
               <span className="af-label">Kèm lỗi</span>
-              <div className="flex gap-2.5 items-start px-3 py-2.5 rounded-xl bg-error-bg border border-error-line text-[13px] leading-[1.5]">
+              <div className="flex gap-2.5 items-start px-3 py-2.5 rounded-xl bg-error-bg border border-error-line text-sm leading-[1.5]">
                 <Ic d={D.alert} s={14} w={2} className="text-error flex-none mt-0.5" />
                 <span><span className={`text-muted ${NUM}`}>{errsIn(P, 7)[0].at}</span> · Luồng {errsIn(P, 7)[0].flow} · lặp {errsIn(P, 7)[0].n} lần<span className="block text-fg">{errsIn(P, 7)[0].msg}</span></span>
               </div>
@@ -852,7 +852,7 @@ export default function PackHealth() {
           ) : null}
           <label className="af">
             <span className="af-label">Lời nhắn</span>
-            <textarea className="input text-[13.5px] py-2 h-auto" rows={3} aria-label="Lời nhắn cho chủ gói" placeholder="Cần chủ gói làm gì" value={s.msg} onChange={(e) => set({ msg: e.target.value })} />
+            <textarea className="input text-sm py-2 h-auto" rows={3} aria-label="Lời nhắn cho chủ gói" placeholder="Cần chủ gói làm gì" value={s.msg} onChange={(e) => set({ msg: e.target.value })} />
           </label>
           <div className="dlg-actions">
             <button className="btn" type="button" onClick={() => set({ dlg: null })}>Hủy</button>
@@ -864,21 +864,21 @@ export default function PackHealth() {
       {s.dlg === "people" && P ? (
         s.pSeen ? (
           <Dialog title="Số liệu theo người" sub={`${P.name} · lần xem đã ghi nhật ký lúc ${s.pSeen.at}`} icon={D.users} w="w-[680px]" onClose={() => set({ dlg: null })}>
-            <p className="text-[13px] text-muted">Lý do: <span className="text-fg">{s.pSeen.why}</span></p>
+            <p className="text-sm text-muted">Lý do: <span className="text-fg">{s.pSeen.why}</span></p>
             <div className="border border-line rounded-xl overflow-hidden" role="table" aria-label="Số liệu theo người">
-              <div className="grid grid-cols-[minmax(0,1fr)_120px_76px_96px_112px] gap-3 px-3.5 py-2 bg-[#fbfbfc] text-[12px] font-medium text-muted leading-[1.35] items-end" role="row">
+              <div className="grid grid-cols-[minmax(0,1fr)_120px_76px_96px_112px] gap-3 px-3.5 py-2 bg-subtle-bg text-xs font-medium text-muted leading-[1.35] items-end" role="row">
                 <span>Người</span><span>Đơn vị</span><span>Phiên bản</span><span className="text-right">Lượt mở trang 7 ngày</span><span className="text-right">Lần dùng gần nhất</span>
               </div>
               {PEOPLE.map(([av, n, k, at]) => (
-                <div key={n} className="grid grid-cols-[minmax(0,1fr)_120px_76px_96px_112px] gap-3 items-center px-3.5 py-2 border-t border-t-line text-[13.5px]" role="row">
-                  <span className="flex gap-2.5 items-center min-w-0"><span className="avatar w-7 h-7 text-[10.5px] flex-none">{av}</span><span className="truncate text-fg">{n}</span></span>
-                  <span className="text-[13px] truncate">Phòng Tổng hợp</span>
+                <div key={n} className="grid grid-cols-[minmax(0,1fr)_120px_76px_96px_112px] gap-3 items-center px-3.5 py-2 border-t border-t-line text-sm" role="row">
+                  <span className="flex gap-2.5 items-center min-w-0"><span className="avatar w-7 h-7 text-xs flex-none">{av}</span><span className="truncate text-fg">{n}</span></span>
+                  <span className="text-sm truncate">Phòng Tổng hợp</span>
                   <span><span className={`chip chip-plain ${NUM}`}>{VER_TH[P.id] || P.ver}</span></span>
                   <span className={`text-right ${NUM}`}>{k}</span>
-                  <span className={`text-right text-[13px] ${NUM}`}>{at}</span>
+                  <span className={`text-right text-sm ${NUM}`}>{at}</span>
                 </div>
               ))}
-              <div className={`px-3.5 py-2 border-t border-t-line bg-[#fbfbfc] text-[12.5px] text-muted ${NUM}`}>Sắp theo lần dùng gần nhất · 5 trong {P.users} người dùng 30 ngày</div>
+              <div className={`px-3.5 py-2 border-t border-t-line bg-subtle-bg text-xs text-muted ${NUM}`}>Sắp theo lần dùng gần nhất · 5 trong {P.users} người dùng 30 ngày</div>
             </div>
             <div className="dlg-actions">
               <button className="btn" type="button" onClick={() => set({ dlg: null })}>Đóng</button>
@@ -886,13 +886,13 @@ export default function PackHealth() {
           </Dialog>
         ) : (
           <Dialog title="Xem số liệu theo người" sub={`${P.name} · ${P.units} đơn vị · ${P.users} người dùng 30 ngày`} icon={D.users} onClose={() => set({ dlg: null })}>
-            <div className="flex gap-2.5 items-start px-3.5 py-3 rounded-xl bg-warning-bg border border-warning-line text-[13.5px] leading-[1.5]">
+            <div className="flex gap-2.5 items-start px-3.5 py-3 rounded-xl bg-warning-bg border border-warning-line text-sm leading-[1.5]">
               <Ic d={D.alert} s={16} className="text-warning flex-none mt-0.5" />
               <span>Số liệu theo từng người là thông tin cá nhân. Chỉ xem khi cần hỗ trợ hoặc xử lý sự cố. Lần xem này được ghi vào nhật ký.</span>
             </div>
             <label className="af mt-1">
               <span className="af-label">Lý do<span className="req-star"> *</span></span>
-              <textarea className="input text-[13.5px] py-2 h-auto" rows={3} aria-label="Lý do xem theo người" placeholder="Hỗ trợ hoặc sự cố cần xem" value={s.pWhy} onChange={(e) => set({ pWhy: e.target.value })} />
+              <textarea className="input text-sm py-2 h-auto" rows={3} aria-label="Lý do xem theo người" placeholder="Hỗ trợ hoặc sự cố cần xem" value={s.pWhy} onChange={(e) => set({ pWhy: e.target.value })} />
             </label>
             <div className="dlg-actions">
               <button className="btn" type="button" onClick={() => set({ dlg: null })}>Hủy</button>
@@ -913,7 +913,7 @@ export default function PackHealth() {
           </label>
           <label className="af">
             <span className="af-label">Lý do<span className="req-star"> *</span></span>
-            <textarea className="input text-[13.5px] py-2 h-auto" rows={3} aria-label="Lý do ngừng phát triển" placeholder="Các đơn vị đang dùng thấy lý do này" value={s.rWhy} onChange={(e) => set({ rWhy: e.target.value })} />
+            <textarea className="input text-sm py-2 h-auto" rows={3} aria-label="Lý do ngừng phát triển" placeholder="Các đơn vị đang dùng thấy lý do này" value={s.rWhy} onChange={(e) => set({ rWhy: e.target.value })} />
           </label>
           <div className="dlg-actions">
             <button className="btn" type="button" onClick={() => set({ dlg: null })}>Hủy</button>
@@ -923,7 +923,7 @@ export default function PackHealth() {
       ) : null}
 
       {s.toast ? (
-        <div className="fixed z-50 bottom-6 left-[calc(50%+124px)] -translate-x-1/2 flex gap-2.5 items-center max-w-[640px] pl-3.5 pr-2 py-2 rounded-xl bg-strong text-white text-[13.5px] [box-shadow:var(--elevation-modal)]" role="status">
+        <div className="fixed z-50 bottom-6 left-[calc(50%+124px)] -translate-x-1/2 flex gap-2.5 items-center max-w-[640px] pl-3.5 pr-2 py-2 rounded-xl bg-strong text-white text-sm [box-shadow:var(--elevation-modal)]" role="status">
           <Ic d={D.check} s={16} w={2.4} className="text-[#6ee7b7] flex-none" />
           <span className="flex-1">{s.toast}</span>
           <button className="w-7 h-7 rounded-md border-0 bg-transparent text-white/70 hover:text-white hover:bg-white/10 inline-flex items-center justify-center cursor-pointer flex-none" type="button" aria-label="Ẩn" onClick={() => set({ toast: "" })}><Ic d={D.x} s={14} /></button>

@@ -75,32 +75,32 @@ const TT = { 'Bình thường': 'background: #e3f4ec; color: #0f6b4e;', 'Sắp h
 const SLICE = [['Hoàn thành', '#0f6b4e'], ['Đang thực hiện', '#1746a2'], ['Chờ duyệt hoàn thành', '#d99a00'], ['Chờ duyệt', '#8fa3cf'], ['Nháp', '#9aa1ad'], ['Đã hủy', '#d5d9e0']];
 const QL = ['Duyệt công việc', 'Điều chỉnh công việc', 'Hoàn thành công việc', 'Gia hạn công việc', 'Phê duyệt dự án', 'Hoàn thành việc chi tiết', 'Xét duyệt phiếu KNL', 'Duyệt K'];
 // Nút trên thanh trình dựng trang; on là nút đang chọn.
-const HB = 'inline-flex gap-1.5 items-center py-1.75 px-2.75 border-0 rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] cursor-pointer';
+const HB = 'inline-flex gap-1.5 items-center py-1.75 px-2.75 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer';
 const HB_OFF = ' bg-transparent [font-weight:inherit] text-fg hover:bg-bg';
-const HB_ON = ' bg-[#f2f5fc] text-primary font-semibold';
+const HB_ON = ' bg-primary-50 text-primary font-semibold';
 // Nhãn tên phần tử đang chọn, nằm trên góc trái phần tử.
-const ETOOL = 'absolute -top-7.5 -left-1 flex gap-0.5 items-center bg-primary text-white rounded-[8px_8px_8px_0] py-0.75 px-2 text-[12px] z-[3] whitespace-nowrap [&_span]:px-0.75';
+const ETOOL = 'absolute -top-7.5 -left-1 flex gap-0.5 items-center bg-primary text-white rounded-[8px_8px_8px_0] py-0.75 px-2 text-xs z-[3] whitespace-nowrap [&_span]:px-0.75';
 // Hàng của danh sách dạng lưới; số cột đặt bằng biến --cols. HD là hàng tiêu đề.
-const ROW = 'grid grid-cols-[var(--cols)] gap-2.5 items-center rounded-[10px]';
-const ROW_HD = ROW + ' pt-0 px-2 pb-0.5 text-[11.5px] text-muted font-semibold';
-const ROW_D = ROW + ' py-1.75 px-2 text-[13px]';
+const ROW = 'grid grid-cols-[var(--cols)] gap-2.5 items-center rounded-lg';
+const ROW_HD = ROW + ' pt-0 px-2 pb-0.5 text-xs text-muted font-semibold';
+const ROW_D = ROW + ' py-1.75 px-2 text-sm';
 // Nhãn tình trạng tròn; màu đặt riêng ở từng chỗ.
-const ST = 'inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap';
+const ST = 'inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap';
 // Thanh phần trăm nằm ngang và phần đã đạt.
-const BAR = 'h-2 rounded-full bg-[#eef0f3] overflow-hidden flex-1 min-w-10';
+const BAR = 'h-2 rounded-full bg-sunken overflow-hidden flex-1 min-w-10';
 const BAR_I = 'block h-full rounded-full';
 // Nhãn trường dữ liệu tra cứu (có dấu xích).
-const PILL_LINK = "link inline-flex items-center py-px px-2 rounded-full bg-[#e8edf8] text-primary text-[12px] font-medium whitespace-nowrap before:content-['⛓_'] before:text-[10px]";
+const PILL_LINK = "link inline-flex items-center py-px px-2 rounded-full bg-primary-100 text-primary text-xs font-medium whitespace-nowrap before:content-['⛓_'] before:text-xs";
 // Danh sách khóa–giá trị hai cột.
 const KVG = 'grid gap-y-1.5 gap-x-3 m-0 [&_dt]:text-muted [&_dd]:m-0 [&_dd]:text-fg [&_dd]:min-w-0';
 // Khối sự kiện, điều kiện ở bảng thuộc tính.
-const ACT = 'border border-line rounded-xl py-2.5 px-3 flex flex-col bg-white text-[12.5px]';
+const ACT = 'border border-line rounded-xl py-2.5 px-3 flex flex-col bg-white text-xs';
 // Ô nhập nhiều dòng (giả lập bằng div).
 const TA = 'min-h-13.5 leading-[1.5] py-1.75 whitespace-normal h-auto';
 // Thẻ số liệu: tw vàng, te đỏ; tk chỉ đổi màu số.
-const KP_B = 'flex flex-col gap-0.5 py-3 px-3.5 border rounded-[14px] no-underline text-inherit min-w-0';
-const KP_TONE = { tw: ' bg-[#fffbf3] border-[#f3dfb8]', te: ' bg-[#fff7f7] border-[#f2c9c9]' };
-const KP_N = { tw: 'text-[#8a5300]', te: 'text-[#a12a2a]', tk: 'text-[#0f6b4e]' };
+const KP_B = 'flex flex-col gap-0.5 py-3 px-3.5 border rounded-lg no-underline text-inherit min-w-0';
+const KP_TONE = { tw: ' bg-[#fffbf3] border-[#f3dfb8]', te: ' bg-error-bg border-[#f2c9c9]' };
+const KP_N = { tw: 'text-warning', te: 'text-error', tk: 'text-success' };
 const ROLE_LBL = { lead: 'Lãnh đạo', staff: 'Chuyên viên', dir: 'Giám đốc' };
 const V = {
   lead: {
@@ -190,7 +190,7 @@ function useGvInterface() {
       show: visible, on, ghost: editing && !visible,
       // Khi sửa trang, phần tử có viền chấm (đang chọn: viền liền xanh); phần tử ẩn với vai trò hiện ô sọc.
       cls: editing ? 'relative min-w-0 rounded-2xl outline-offset-3 cursor-pointer ' + (on ? 'outline-2 outline-primary' : 'outline-[1.5px] outline-dashed outline-[#c9d0dc] hover:outline-[#8fa3cf]') : 'relative min-w-0',
-      ghostCls: 'flex gap-2 items-center min-h-11 py-2 px-3.5 rounded-[14px] bg-[repeating-linear-gradient(135deg,#fafbfc_0_8px,#f3f4f7_8px_16px)] text-[12.5px] cursor-pointer ' + (on ? 'border-2 border-primary text-primary' : 'border-[1.5px] border-dashed border-[#c9d0dc] text-muted'),
+      ghostCls: 'flex gap-2 items-center min-h-11 py-2 px-3.5 rounded-lg bg-[repeating-linear-gradient(135deg,#fafbfc_0_8px,#f3f4f7_8px_16px)] text-xs cursor-pointer ' + (on ? 'border-2 border-primary text-primary' : 'border-[1.5px] border-dashed border-line-strong text-muted'),
       ghostText: 'Ẩn với vai trò ' + ROLE_LBL[role] + ' · ' + d.name,
       name: d.name, type: d.type, pick: pick(id)
     };
@@ -226,15 +226,15 @@ function useGvInterface() {
     dueCols: editing ? '--cols: 58px minmax(0, 1fr) ' + (role === 'dir' ? '104px' : '92px') + ' 40px 112px 36px;' : '--cols: 64px minmax(0, 1fr) ' + (role === 'dir' ? '150px' : '104px') + ' 48px 136px 48px;',
     view: {
       name: R.name, scope: R.scope, createLabel: R.createLabel,
-      kpis: R.kpis.map(([l, n, sub, tone]) => ({ l, n, s: sub, href: editing ? '#' : '#/GvData', cls: KP_B + (KP_TONE[tone] || ' bg-white border-line hover:border-[#b9c6e4]'), nCls: 'text-[28px] font-semibold tabular-nums leading-[1.15] ' + (KP_N[tone] || 'text-strong') })),
+      kpis: R.kpis.map(([l, n, sub, tone]) => ({ l, n, s: sub, href: editing ? '#' : '#/GvData', cls: KP_B + (KP_TONE[tone] || ' bg-white border-line hover:border-primary-200'), nCls: 'text-2xl font-semibold tabular-nums leading-[1.15] ' + (KP_N[tone] || 'text-strong') })),
       donutStyle: 'background: conic-gradient(' + stops.join(', ') + ');',
       donePct: R.donePct, doneOf: R.doneOf,
       legend: SLICE.map(([l, c], i) => ({ l, n: String(R.slices[i]), sw: 'background: ' + c + ';' })),
       dueWhoHead: R.dueWhoHead, dueMore: R.dueMore,
-      due: R.due.map(([ma, ten, who, han, tt, ttText, pct, hasExt]) => ({ ma, ten, who, han, ttText, pct, hasExt, tt: TT[tt], cls: ROW_D + ' cursor-pointer ' + (tt === 'Quá hạn' ? 'bg-[#fff7f7] hover:bg-[#fdeeee]' : 'hover:bg-bg'), open: editing ? noop : (ma === 'GV-0136' ? openDetail : noop) })),
+      due: R.due.map(([ma, ten, who, han, tt, ttText, pct, hasExt]) => ({ ma, ten, who, han, ttText, pct, hasExt, tt: TT[tt], cls: ROW_D + ' cursor-pointer ' + (tt === 'Quá hạn' ? 'bg-error-bg hover:bg-[#fdeeee]' : 'hover:bg-bg'), open: editing ? noop : (ma === 'GV-0136' ? openDetail : noop) })),
       queueTitle: R.queueTitle, queueReadOnly: R.queueReadOnly,
       queueTotal: R.queue.reduce((a, b) => a + b, 0) + ' hồ sơ',
-      queue: QL.map((l, i) => ({ l, n: String(R.queue[i]), cls: 'flex flex-col gap-0.5 p-2.5 border rounded-xl no-underline text-inherit min-w-0 ' + (R.queue[i] === 0 ? 'border-line bg-white opacity-45' : 'border-[#c9d3ea] bg-[#f7f9fd]'), bCls: 'text-[22px] tabular-nums leading-[1.15] ' + (R.queue[i] === 0 ? 'text-strong' : 'text-primary') })),
+      queue: QL.map((l, i) => ({ l, n: String(R.queue[i]), cls: 'flex flex-col gap-0.5 p-2.5 border rounded-xl no-underline text-inherit min-w-0 ' + (R.queue[i] === 0 ? 'border-line bg-white opacity-45' : 'border-primary-200 bg-primary-50'), bCls: 'text-xl tabular-nums leading-[1.15] ' + (R.queue[i] === 0 ? 'text-strong' : 'text-primary') })),
       knl: R.knl.map(([l, p]) => ({ l, p: fmtPct(p), w: 'width: ' + p + '%;' })),
       staff: R.staff.map(([ini, name, dang, sap, qua, ht, rate]) => ({ ini, name, dang: String(dang), sap: String(sap), qua: String(qua), ht: String(ht), rate: rate + '%', w: 'width: ' + rate + '%;', sapCss: sap ? 'color: #8a5300; font-weight: 600;' : '', quaCss: qua ? 'color: #a12a2a; font-weight: 600;' : '' })),
       actions: R.actions.map(([l, cls, go, tip]) => ({ l, cls, tip: tip || '', go: go === 'ext' ? () => setState({ ext: true }) : go === 'cancel' ? () => setState({ cancel: true, cancelErr: false, cancelDone: false }) : go === 'none' ? noop : () => setState({ rtab: go, ext: false }) })),
@@ -253,7 +253,7 @@ function useGvInterface() {
     rt: { reports: rtab === 'reports', form: rtab === 'form', done: rtab === 'done', req: rtab === 'req' },
     reports: REPORTS.map(([week, who, st, chip, text, meta]) => ({ week, who, st, chip, text, meta })),
     wfields: WFIELDS.map(([k, v, cls]) => ({ k, v, cls })),
-    stars: STARS.map((l, i) => ({ l, cls: 'border-0 bg-transparent text-[22px] leading-none cursor-pointer py-0 px-0.5 ' + (i < stars ? 'text-[#d99a00]' : 'text-[#d5d9e0]'), pick: () => setState({ stars: i + 1 }) })),
+    stars: STARS.map((l, i) => ({ l, cls: 'border-0 bg-transparent text-xl leading-none cursor-pointer py-0 px-0.5 ' + (i < stars ? 'text-[#d99a00]' : 'text-[#d5d9e0]'), pick: () => setState({ stars: i + 1 }) })),
     starText: stars + '/5 · ' + STARS[stars - 1],
     sel: {
       type: sd.type, name: sd.name,
@@ -305,7 +305,7 @@ export default function GvInterface() {
           <div style={css(gridStyle)}>
             <div className="min-w-0">
               {editing ? (
-                <div className="flex gap-1 items-center p-1.5 border border-line rounded-[14px] bg-white mb-3.5" role="toolbar" aria-label="Trình dựng trang">
+                <div className="flex gap-1 items-center p-1.5 border border-line rounded-lg bg-white mb-3.5" role="toolbar" aria-label="Trình dựng trang">
                   <button className={HB + HB_OFF} type="button">+ Phần tử</button>
                   {" "}
                   <button className={HB + HB_ON} type="button">Nguồn dữ liệu · {srcCount}</button>
@@ -315,7 +315,7 @@ export default function GvInterface() {
                   <span className="grow" />
                   {" "}
                   <small className="muted">{editHint}</small>
-                  <div className="inline-flex border border-line-strong rounded-[10px] overflow-hidden" aria-label="Thiết bị"><span className="w-9 h-7.5 inline-flex items-center justify-center text-[12px] bg-[#f2f5fc] text-primary">▭</span><span className="w-9 h-7.5 inline-flex items-center justify-center text-[12px] text-muted">▯</span></div>
+                  <div className="inline-flex border border-line-strong rounded-lg overflow-hidden" aria-label="Thiết bị"><span className="w-9 h-7.5 inline-flex items-center justify-center text-xs bg-primary-50 text-primary">▭</span><span className="w-9 h-7.5 inline-flex items-center justify-center text-xs text-muted">▯</span></div>
                   <button className="btn sm primary" type="button">Xuất bản</button>
                 </div>
               ) : null}
@@ -327,13 +327,13 @@ export default function GvInterface() {
                         <div className={ETOOL}><span>⋮⋮</span><span>{el.hello.name}</span><span>↑</span><span>↓</span></div>
                       ) : null}
                       {editing ? (
-                        <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.hello.type}</span>
+                        <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.hello.type}</span>
                       ) : null}
                       <div className="py-1 px-0.5">
-                        <h2 className="m-0 text-[20px] text-strong">Chào buổi sáng, {view.name}</h2>
-                        <p className="muted mt-0.5 mb-0 mx-0 text-[13px]">
+                        <h2 className="m-0 text-xl text-strong">Chào buổi sáng, {view.name}</h2>
+                        <p className="muted mt-0.5 mb-0 mx-0 text-sm">
                           {view.scope}{" · "}
-                          <span className="chip chip-plain text-[11px]">01/01/2026 – 31/12/2026</span>
+                          <span className="chip chip-plain text-xs">01/01/2026 – 31/12/2026</span>
                         </p>
                       </div>
                     </div>
@@ -344,7 +344,7 @@ export default function GvInterface() {
                         <div className={ETOOL}><span>⋮⋮</span><span>{el.acts.name}</span></div>
                       ) : null}
                       {editing ? (
-                        <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.acts.type}</span>
+                        <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.acts.type}</span>
                       ) : null}
                       {" "}
                       <button className="btn primary m-1" type="button">+ {view.createLabel}</button>
@@ -358,16 +358,16 @@ export default function GvInterface() {
                       <div className={ETOOL}><span>⋮⋮</span><span>{el.kpi.name}</span><span>↑</span><span>↓</span></div>
                     ) : null}
                     {editing ? (
-                      <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.kpi.type}</span>
+                      <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.kpi.type}</span>
                     ) : null}
                     <div className="grid grid-cols-6 gap-2.5">
                       {(view.kpis || []).map((k, i_k) => (
                         <Fragment key={i_k}>
                           {" "}
                           <a className={k.cls} href={k.href}>
-                            <span className="text-[12px] text-muted leading-[1.3] whitespace-nowrap overflow-hidden text-ellipsis">{k.l}</span>
+                            <span className="text-xs text-muted leading-[1.3] whitespace-nowrap overflow-hidden text-ellipsis">{k.l}</span>
                             <span className={k.nCls}>{k.n}</span>
-                            <span className="text-[11.5px] text-[#9aa1ad] whitespace-nowrap overflow-hidden text-ellipsis">{k.s}</span>
+                            <span className="text-xs text-muted whitespace-nowrap overflow-hidden text-ellipsis">{k.s}</span>
                           </a>
                           {" "}
                         </Fragment>
@@ -379,16 +379,16 @@ export default function GvInterface() {
                       <div className={ETOOL}><span>⋮⋮</span><span>{el.donut.name}</span></div>
                     ) : null}
                     {editing ? (
-                      <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.donut.type}</span>
+                      <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.donut.type}</span>
                     ) : null}
                     <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
-                      <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Tình hình công việc</h3>
+                      <h3 className="font-semibold text-base text-strong leading-[1.3] m-0">Tình hình công việc</h3>
                       <div className="flex gap-3.5 items-center flex-wrap">
-                        <div className="w-34 h-34 rounded-full relative flex-none" style={css(view.donutStyle)}><div className="absolute inset-5 rounded-full bg-white flex flex-col items-center justify-center leading-[1.2]"><b className="text-[19px] text-strong">{view.donePct}</b><small className="text-[11px] text-muted">{view.doneOf}</small></div></div>
+                        <div className="w-34 h-34 rounded-full relative flex-none" style={css(view.donutStyle)}><div className="absolute inset-5 rounded-full bg-white flex flex-col items-center justify-center leading-[1.2]"><b className="text-xl text-strong">{view.donePct}</b><small className="text-xs text-muted">{view.doneOf}</small></div></div>
                         <div className="flex flex-col gap-1.25 min-w-0">
                           {(view.legend || []).map((x, i_x) => (
-                            <span key={i_x} className="flex gap-2 items-center text-[12.5px]">
-                              <i className="w-2.5 h-2.5 rounded-[3px] inline-block flex-none" style={css(x.sw)} />
+                            <span key={i_x} className="flex gap-2 items-center text-xs">
+                              <i className="w-2.5 h-2.5 rounded-sm inline-block flex-none" style={css(x.sw)} />
                               <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{x.l}</span>
                               <b className="tabular-nums">{x.n}</b>
                             </span>
@@ -402,12 +402,12 @@ export default function GvInterface() {
                       <div className={ETOOL}><span>⋮⋮</span><span>{el.due.name}</span></div>
                     ) : null}
                     {editing ? (
-                      <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.due.type}</span>
+                      <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.due.type}</span>
                     ) : null}
                     <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
                       <div className="row-between">
-                        <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Việc sắp và quá hạn</h3>
-                        <a className="link text-[12.5px]" href="#/GvData">{view.dueMore}</a>
+                        <h3 className="font-semibold text-base text-strong leading-[1.3] m-0">Việc sắp và quá hạn</h3>
+                        <a className="link text-xs" href="#/GvData">{view.dueMore}</a>
                       </div>
                       <div>
                         <div className={ROW_HD} style={css(dueCols)}>
@@ -420,13 +420,13 @@ export default function GvInterface() {
                         </div>
                         {(view.due || []).map((d, i_d) => (
                           <div key={i_d} className={d.cls} onClick={d.open} style={css(dueCols)}>
-                            <b className="mono text-[12px] font-mono">{d.ma}</b>
+                            <b className="mono text-xs font-mono">{d.ma}</b>
                             <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">
                               {d.ten}
                               {d.hasExt ? (
                                 <>
                                   {" "}
-                                  <span className={`${ST} bg-[#fdf1dc] text-[#8a5300]`}>Gia hạn chờ duyệt</span>
+                                  <span className={`${ST} bg-warning-bg text-warning`}>Gia hạn chờ duyệt</span>
                                 </>
                               ) : null}
                             </span>
@@ -445,16 +445,16 @@ export default function GvInterface() {
                         <div className={ETOOL}><span>⋮⋮</span><span>{el.queue.name}</span></div>
                       ) : null}
                       {editing ? (
-                        <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.queue.type}</span>
+                        <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.queue.type}</span>
                       ) : null}
                       <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
                         <div className="row-between">
-                          <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">{view.queueTitle}</h3>
-                          <span className="chip chip-info text-[11px]">{view.queueTotal}</span>
+                          <h3 className="font-semibold text-base text-strong leading-[1.3] m-0">{view.queueTitle}</h3>
+                          <span className="chip chip-info text-xs">{view.queueTotal}</span>
                         </div>
                         <div className="grid grid-cols-4 gap-2">
                           {(view.queue || []).map((q, i_q) => (
-                            <a key={i_q} className={q.cls} href="#/GvApprovals"><b className={q.bCls}>{q.n}</b><span className="text-[11.5px] text-[#4b5563] leading-[1.3]">{q.l}</span></a>
+                            <a key={i_q} className={q.cls} href="#/GvApprovals"><b className={q.bCls}>{q.n}</b><span className="text-xs text-subtle leading-[1.3]">{q.l}</span></a>
                           ))}
                         </div>
                         {view.queueReadOnly ? (
@@ -471,12 +471,12 @@ export default function GvInterface() {
                       <div className={ETOOL}><span>⋮⋮</span><span>{el.knl.name}</span></div>
                     ) : null}
                     {editing ? (
-                      <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.knl.type}</span>
+                      <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.knl.type}</span>
                     ) : null}
                     <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
-                      <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Phần trăm theo khung năng lực</h3>
+                      <h3 className="font-semibold text-base text-strong leading-[1.3] m-0">Phần trăm theo khung năng lực</h3>
                       {(view.knl || []).map((x, i_x) => (
-                        <div key={i_x} className="grid grid-cols-[minmax(0,160px)_minmax(0,1fr)_40px] gap-2.5 items-center text-[12.5px]">
+                        <div key={i_x} className="grid grid-cols-[minmax(0,160px)_minmax(0,1fr)_40px] gap-2.5 items-center text-xs">
                           <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{x.l}</span>
                           <span className={BAR}><i className={BAR_I + ' bg-primary'} style={css(x.w)} /></span>
                           <b className="text-right tabular-nums">{x.p}</b>
@@ -490,10 +490,10 @@ export default function GvInterface() {
                         <div className={ETOOL}><span>⋮⋮</span><span>{el.staff.name}</span></div>
                       ) : null}
                       {editing ? (
-                        <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.staff.type}</span>
+                        <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.staff.type}</span>
                       ) : null}
                       <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
-                        <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Công việc theo nhân sự</h3>
+                        <h3 className="font-semibold text-base text-strong leading-[1.3] m-0">Công việc theo nhân sự</h3>
                         <div>
                           <div className={`${ROW_HD} [--cols:minmax(0,1.4fr)_1fr_1fr_1fr_1fr_minmax(0,1.6fr)]`}>
                             <span>Nhân sự</span>
@@ -506,7 +506,7 @@ export default function GvInterface() {
                           {(view.staff || []).map((p, i_p) => (
                             <div key={i_p} className={`${ROW_D} [--cols:minmax(0,1.4fr)_1fr_1fr_1fr_1fr_minmax(0,1.6fr)] border-t border-t-[#f1f2f5]`}>
                               <span className="flex gap-2 items-center min-w-0">
-                                <span className="avatar w-6.5 h-6.5 text-[11px]">{p.ini}</span>
+                                <span className="avatar w-6.5 h-6.5 text-xs">{p.ini}</span>
                                 <span className="overflow-hidden text-ellipsis whitespace-nowrap min-w-0">{p.name}</span>
                               </span>
                               <span>{p.dang}</span>
@@ -514,8 +514,8 @@ export default function GvInterface() {
                               <span style={css(p.quaCss)}>{p.qua}</span>
                               <span>{p.ht}</span>
                               <span className="flex gap-2 items-center">
-                                <span className={BAR}><i className={BAR_I + ' bg-[#0f6b4e]'} style={css(p.w)} /></span>
-                                <b className="text-[12px] w-9 text-right">{p.rate}</b>
+                                <span className={BAR}><i className={BAR_I + ' bg-success'} style={css(p.w)} /></span>
+                                <b className="text-xs w-9 text-right">{p.rate}</b>
                               </span>
                             </div>
                           ))}
@@ -532,10 +532,10 @@ export default function GvInterface() {
                         <div className={ETOOL}><span>⋮⋮</span><span>{el.units.name}</span></div>
                       ) : null}
                       {editing ? (
-                        <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.units.type}</span>
+                        <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.units.type}</span>
                       ) : null}
                       <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
-                        <div className="row-between"><h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Tổng hợp đơn vị</h3><small className="muted">Công ty Demo · 5 phòng</small></div>
+                        <div className="row-between"><h3 className="font-semibold text-base text-strong leading-[1.3] m-0">Tổng hợp đơn vị</h3><small className="muted">Công ty Demo · 5 phòng</small></div>
                         <div>
                           <div className={`${ROW_HD} [--cols:minmax(0,1.6fr)_repeat(6,minmax(0,1fr))]`}>
                             <span>Phòng</span>
@@ -573,21 +573,21 @@ export default function GvInterface() {
                       <div className={ETOOL}><span>⋮⋮</span><span>{el.dhead.name}</span></div>
                     ) : null}
                     {editing ? (
-                      <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dhead.type}</span>
+                      <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dhead.type}</span>
                     ) : null}
                     <div className="flex-row items-center gap-3.5 flex p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
                       <div className="flex-1 min-w-0">
                         <div className="flex gap-2 items-center flex-wrap">
-                          <b className="mono text-[13px] text-muted font-mono">GV-0136</b>
-                          <span className={`${ST} bg-[#e8edf8] text-primary`}>Đang thực hiện</span>
-                          <span className={`${ST} bg-[#fde7e7] text-[#a12a2a]`}>Quá hạn 1 ngày</span>
-                          <span className={`${ST} bg-[#fdf1dc] text-[#8a5300]`}>Hồ sơ gia hạn tới 10/12 đang chờ</span>
+                          <b className="mono text-sm text-muted font-mono">GV-0136</b>
+                          <span className={`${ST} bg-primary-100 text-primary`}>Đang thực hiện</span>
+                          <span className={`${ST} bg-error-bg text-error`}>Quá hạn 1 ngày</span>
+                          <span className={`${ST} bg-warning-bg text-warning`}>Hồ sơ gia hạn tới 10/12 đang chờ</span>
                         </div>
-                        <h2 className="mt-1.5 mb-0.5 mx-0 text-[19px] text-strong">Báo cáo an toàn vệ sinh lao động quý 4</h2>
+                        <h2 className="mt-1.5 mb-0.5 mx-0 text-xl text-strong">Báo cáo an toàn vệ sinh lao động quý 4</h2>
                         <small className="muted">Chủ trì Phạm Thu Hà · Phối hợp Lê Minh Tâm · Người giao Nguyễn Văn An · Hạn 03/12/2026</small>
                       </div>
                       <div className="w-45">
-                        <div className="row-between text-[12px]"><span className="muted">Tiến độ</span><b>80%</b></div>
+                        <div className="row-between text-xs"><span className="muted">Tiến độ</span><b>80%</b></div>
                         <span className={BAR + ' block mt-1.5'}><i className={BAR_I + ' bg-primary w-[80%]'} /></span>
                       </div>
                     </div>
@@ -597,7 +597,7 @@ export default function GvInterface() {
                       <div className={ETOOL}><span>⋮⋮</span><span>{el.dstrip.name}</span></div>
                     ) : null}
                     {editing ? (
-                      <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dstrip.type}</span>
+                      <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dstrip.type}</span>
                     ) : null}
                     <div className="flex gap-2 flex-wrap items-center p-0.5">
                       {(view.actions || []).map((b, i_b) => (
@@ -613,12 +613,12 @@ export default function GvInterface() {
                       <small className="muted">{view.actionNote}</small>
                     </div>
                     {extBlocked ? (
-                      <div className="callout warn mt-2 text-[13px]">
+                      <div className="callout warn mt-2 text-sm">
                         <span><b>Không thể xin gia hạn.</b> Công việc này đã có hồ sơ gia hạn đang chờ duyệt (GH-0034, hạn mới đề xuất 10/12).</span>
                       </div>
                     ) : null}
                     {cancelOpen ? (
-                      <div className="callout warn mt-2 text-[13px] flex-col items-stretch gap-2">
+                      <div className="callout warn mt-2 text-sm flex-col items-stretch gap-2">
                         <span>
                           <b>Hủy công việc GV-0136?</b>
                           {" Hồ sơ gia hạn GH-0034 đang chờ duyệt sẽ tự đóng (“Đã đóng vì việc bị hủy”) và Phạm Thu Hà nhận thông báo. Chủ trì, Phối hợp được báo việc đã hủy."}
@@ -628,7 +628,7 @@ export default function GvInterface() {
                           <input className="input" placeholder="Ví dụ: gộp vào báo cáo năm" aria-label="Lý do hủy" onInput={setCancelReason} onChange={setCancelReason} />
                         </div>
                         {cancelErr ? (
-                          <small className="text-[#a12a2a]">Nhập lý do hủy.</small>
+                          <small className="text-error">Nhập lý do hủy.</small>
                         ) : null}
                         <div className="flex gap-2 justify-end">
                           <button className="btn sm ghost" type="button" onClick={closeCancel}>Thôi</button>
@@ -637,7 +637,7 @@ export default function GvInterface() {
                       </div>
                     ) : null}
                     {cancelDone ? (
-                      <div className="callout info mt-2 text-[13px]">
+                      <div className="callout info mt-2 text-sm">
                         <span><b>Đã hủy GV-0136.</b> GH-0034 đã đóng vì việc bị hủy; Phạm Thu Hà và Lê Minh Tâm nhận thông báo.</span>
                       </div>
                     ) : null}
@@ -649,11 +649,11 @@ export default function GvInterface() {
                           <div className={ETOOL}><span>⋮⋮</span><span>{el.dinfo.name}</span></div>
                         ) : null}
                         {editing ? (
-                          <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dinfo.type}</span>
+                          <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dinfo.type}</span>
                         ) : null}
                         <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
-                          <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Thông tin chung</h3>
-                          <dl className={KVG + ' grid-cols-[130px_minmax(0,1fr)] text-[13px]'}>
+                          <h3 className="font-semibold text-base text-strong leading-[1.3] m-0">Thông tin chung</h3>
+                          <dl className={KVG + ' grid-cols-[130px_minmax(0,1fr)] text-sm'}>
                             {(info || []).map((x, i_x) => (
                               <Fragment key={i_x}>
                                 <dt>{x.k}</dt>
@@ -668,11 +668,11 @@ export default function GvInterface() {
                           <div className={ETOOL}><span>⋮⋮</span><span>{el.dextra.name}</span></div>
                         ) : null}
                         {editing ? (
-                          <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dextra.type}</span>
+                          <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dextra.type}</span>
                         ) : null}
                         <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
-                          <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Trường bổ sung · Báo cáo định kỳ</h3>
-                          <dl className={KVG + ' grid-cols-[130px_minmax(0,1fr)] text-[13px]'}>
+                          <h3 className="font-semibold text-base text-strong leading-[1.3] m-0">Trường bổ sung · Báo cáo định kỳ</h3>
+                          <dl className={KVG + ' grid-cols-[130px_minmax(0,1fr)] text-sm'}>
                             {(extra || []).map((x, i_x) => (
                               <Fragment key={i_x}>
                                 <dt>{x.k}</dt>
@@ -687,10 +687,10 @@ export default function GvInterface() {
                           <div className={ETOOL}><span>⋮⋮</span><span>{el.dknl.name}</span></div>
                         ) : null}
                         {editing ? (
-                          <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dknl.type}</span>
+                          <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dknl.type}</span>
                         ) : null}
                         <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
-                          <h3 className="font-semibold text-[14.5px] text-strong leading-[1.3] m-0">Phân bổ khung năng lực</h3>
+                          <h3 className="font-semibold text-base text-strong leading-[1.3] m-0">Phân bổ khung năng lực</h3>
                           <div>
                             <div className={`${ROW_HD} [--cols:minmax(0,1.4fr)_1fr_1fr]`}>
                               <span>Khung năng lực</span>
@@ -714,7 +714,7 @@ export default function GvInterface() {
                         <div className={ETOOL}><span>⋮⋮</span><span>{el.dright.name}</span></div>
                       ) : null}
                       {editing ? (
-                        <span className="absolute right-2.5 -top-2.5 text-[10.5px] bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dright.type}</span>
+                        <span className="absolute right-2.5 -top-2.5 text-xs bg-white border border-line-strong rounded-full py-0 px-1.5 text-muted z-[2]">{el.dright.type}</span>
                       ) : null}
                       <div className="flex flex-col gap-2.5 p-4 border border-line rounded-2xl bg-white [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0 h-full box-border">
                         <div className="tabs">
@@ -725,9 +725,9 @@ export default function GvInterface() {
                         {rt.reports ? (
                           <>
                             {(reports || []).map((r, i_r) => (
-                              <div key={i_r} className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1 text-[13px]">
+                              <div key={i_r} className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1 text-sm">
                                 <div className="row-between">
-                                  <b className="text-[13px] text-strong">{r.week} · {r.who}</b>
+                                  <b className="text-sm text-strong">{r.week} · {r.who}</b>
                                   <span className={r.chip}>{r.st}</span>
                                 </div>
                                 <span>{r.text}</span>
@@ -738,7 +738,7 @@ export default function GvInterface() {
                         ) : null}
                         {rt.form ? (
                           <>
-                            <div className="callout info text-[12.5px]">
+                            <div className="callout info text-xs">
                               <span>Báo cáo tuần 30/11–06/12 đã gửi lúc 03/12 16:40. Bạn vẫn sửa được cho tới khi báo cáo được rà soát.</span>
                             </div>
                             {(wfields || []).map((f, i_f) => (
@@ -755,7 +755,7 @@ export default function GvInterface() {
                         ) : null}
                         {rt.done ? (
                           <>
-                            <div className="callout info text-[12.5px]">
+                            <div className="callout info text-xs">
                               <span>
                                 Hồ sơ “Hoàn thành công việc” sẽ được gửi tới Nguyễn Văn An để duyệt và chấm sao. Cần ít nhất một tệp minh chứng hoặc ghi chú kết quả.
                               </span>
@@ -784,12 +784,12 @@ export default function GvInterface() {
                           </>
                         ) : null}
                         {rt.req ? (
-                          <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1 text-[13px]">
+                          <div className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1 text-sm">
                             <div className="row-between">
-                              <b className="text-[13px] text-strong">GH-0034 · Gia hạn công việc</b>
+                              <b className="text-sm text-strong">GH-0034 · Gia hạn công việc</b>
                               <span className="chip chip-warn">Chờ duyệt</span>
                             </div>
-                            <dl className={KVG + ' grid-cols-[110px_minmax(0,1fr)] text-[12.5px]'}>
+                            <dl className={KVG + ' grid-cols-[110px_minmax(0,1fr)] text-xs'}>
                               <dt>Hạn cũ → đề xuất</dt>
                               <dd>03/12/2026 → 10/12/2026</dd>
                               <dt>Lý do</dt>
@@ -818,8 +818,8 @@ export default function GvInterface() {
               <aside className="card flex flex-col gap-3 sticky top-3" aria-label="Thuộc tính phần tử">
                 <div><small>{sel.type}</small><h3 className="mt-0.5 mb-0 mx-0">{sel.name}</h3></div>
                 <div className="flex flex-col gap-1.5">
-                  <p className="text-[11px] tracking-[.06em] uppercase text-[#9aa1ad] font-semibold m-0">Nguồn dữ liệu</p>
-                  <div className="border border-line-strong rounded-[10px] py-1.75 px-2.5 text-[12px] leading-[1.6] bg-white">
+                  <p className="text-xs tracking-[.06em] uppercase text-muted font-semibold m-0">Nguồn dữ liệu</p>
+                  <div className="border border-line-strong rounded-lg py-1.75 px-2.5 text-xs leading-[1.6] bg-white">
                     {(sel.src || []).map((x, i_x) => (
                       <span key={i_x} className={PILL_LINK + ' my-0.5 mr-1 ml-0'}>{x.t}</span>
                     ))}
@@ -830,32 +830,32 @@ export default function GvInterface() {
                   <small className="muted leading-[1.45]">{sel.srcNote}</small>
                 </div>
                 <div className="flex flex-col gap-1.5 border-t border-t-line pt-3">
-                  <p className="text-[11px] tracking-[.06em] uppercase text-[#9aa1ad] font-semibold m-0">Hiển thị</p>
+                  <p className="text-xs tracking-[.06em] uppercase text-muted font-semibold m-0">Hiển thị</p>
                   <div className="flex gap-1.5 flex-wrap">
                     {(sel.roles || []).map((x, i_x) => (
                       <span key={i_x} className={x.cls}>{x.l}</span>
                     ))}
                   </div>
                   {sel.hasCond ? (
-                    <div className="mono font-mono border border-line-strong rounded-[10px] py-1.75 px-2.5 text-[12px] leading-[1.6] bg-white">{sel.cond}</div>
+                    <div className="mono font-mono border border-line-strong rounded-lg py-1.75 px-2.5 text-xs leading-[1.6] bg-white">{sel.cond}</div>
                   ) : null}
                   <small style={css(sel.nowCss)}>{sel.now}</small>
                 </div>
                 {sel.hasRules ? (
                   <div className="flex flex-col gap-1.5 border-t border-t-line pt-3">
-                    <p className="text-[11px] tracking-[.06em] uppercase text-[#9aa1ad] font-semibold m-0">Điều kiện từng nút</p>
+                    <p className="text-xs tracking-[.06em] uppercase text-muted font-semibold m-0">Điều kiện từng nút</p>
                     {(sel.rules || []).map((x, i_x) => (
                       <div key={i_x} className={ACT + ' gap-0.5'}>
-                        <b className="text-[12.5px] text-strong">{x.b}</b>
-                        <span className="mono text-[11.5px] text-[#4b5563] font-mono">{x.c}</span>
+                        <b className="text-xs text-strong">{x.b}</b>
+                        <span className="mono text-xs text-subtle font-mono">{x.c}</span>
                       </div>
                     ))}
                   </div>
                 ) : null}
                 <div className="flex flex-col gap-1.5 border-t border-t-line pt-3">
-                  <p className="text-[11px] tracking-[.06em] uppercase text-[#9aa1ad] font-semibold m-0">Sự kiện → hành động</p>
+                  <p className="text-xs tracking-[.06em] uppercase text-muted font-semibold m-0">Sự kiện → hành động</p>
                   {(sel.events || []).map((x, i_x) => (
-                    <div key={i_x} className={ACT + ' gap-1'}><div className="flex gap-2 items-center font-semibold text-[13px] text-strong"><i className="not-italic w-5 h-5 rounded-full bg-[#e8edf8] text-primary text-[11px] font-bold inline-flex items-center justify-center">{x.i}</i>{x.on} → {x.act}</div><span className="muted">{x.d}</span></div>
+                    <div key={i_x} className={ACT + ' gap-1'}><div className="flex gap-2 items-center font-semibold text-sm text-strong"><i className="not-italic w-5 h-5 rounded-full bg-primary-100 text-primary text-xs font-bold inline-flex items-center justify-center">{x.i}</i>{x.on} → {x.act}</div><span className="muted">{x.d}</span></div>
                   ))}
                   {sel.noEvents ? (
                     <small className="muted">Phần tử này không có sự kiện.</small>

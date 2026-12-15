@@ -70,21 +70,21 @@ const WHO6 = {
 /* ---------- Lớp Tailwind dùng chung trong màn ---------- */
 // Chip trạng thái theo màu.
 const CHIP = {
-  blue: 'chip bg-[#e8edf8] text-primary',
-  amber: 'chip bg-[#fdf1dc] text-[#8a5300]',
-  red: 'chip bg-[#fde7e7] text-[#a12a2a]',
-  green: 'chip bg-[#e3f4ec] text-[#0f6b4e]',
-  gray: 'chip bg-[#eef0f3] text-[#4b5563]'
+  blue: 'chip bg-primary-100 text-primary',
+  amber: 'chip bg-warning-bg text-warning',
+  red: 'chip bg-error-bg text-error',
+  green: 'chip bg-success-bg text-success',
+  gray: 'chip bg-sunken text-subtle'
 };
 // Đặt lại phông của nút theo phần tử cha (không có preflight).
 const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
 // Nút của 6 bước; ST_NUM là số thứ tự trong nút.
 const ST = `flex gap-2 items-center rounded-xl ${FONT_INH} text-inherit text-left cursor-pointer min-w-0`;
-const ST_OFF = ' py-2 px-2.5 border-[1.5px] border-line bg-white hover:border-[#b9c6e4]';
-const ST_ON = ' py-[7.5px] px-[9.5px] border-2 border-primary bg-[#f7f9fd]';
-const ST_NUM = 'w-6 h-6 rounded-full flex-none inline-flex items-center justify-center text-[12px] font-bold';
+const ST_OFF = ' py-2 px-2.5 border-[1.5px] border-line bg-white hover:border-primary-200';
+const ST_ON = ' py-[7.5px] px-[9.5px] border-2 border-primary bg-primary-50';
+const ST_NUM = 'w-6 h-6 rounded-full flex-none inline-flex items-center justify-center text-xs font-bold';
 // Ô hiển thị giá trị của biểu mẫu: thường, chỉ đọc, lỗi, đang sửa được.
-const FLD_B = 'border rounded-[10px] py-2 px-2.5 text-[13.5px] min-h-5 leading-[1.5]';
+const FLD_B = 'border rounded-lg py-2 px-2.5 text-sm min-h-5 leading-[1.5]';
 const FLD = {
   def: FLD_B + ' border-line-strong bg-white text-fg',
   ro: FLD_B + ' border-line-strong bg-bg text-muted',
@@ -92,49 +92,49 @@ const FLD = {
   edit: FLD_B + ' border-[#9fb3df] bg-[#fbfcff] text-fg'
 };
 // Chip chọn nhanh (giá trị, lý do, tiến độ); RCHIP_ON là đang chọn.
-const RCHIP = 'inline-flex items-center py-1.25 px-2.5 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] cursor-pointer text-left';
+const RCHIP = 'inline-flex items-center py-1.25 px-2.5 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer text-left';
 const RCHIP_OFF = ' border-line-strong bg-white text-fg [font-weight:inherit] hover:border-primary hover:text-primary';
-const RCHIP_ON = ' border-primary bg-[#f2f5fc] text-primary font-medium';
+const RCHIP_ON = ' border-primary bg-primary-50 text-primary font-medium';
 // Nút −10 / +10.
-const PM = 'min-w-7 h-6.5 py-0 px-1.5 border border-line-strong rounded-lg bg-white text-fg [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer tabular-nums hover:border-primary hover:text-primary';
+const PM = 'min-w-7 h-6.5 py-0 px-1.5 border border-line-strong rounded-lg bg-white text-fg [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer tabular-nums hover:border-primary hover:text-primary';
 // Ô của ma trận thành viên × KNL: tiêu đề, tên thành viên, giá trị, dòng tổng.
 const MX = 'flex gap-1.5 py-2 px-2.5 min-h-7.5 min-w-0';
-const MX_H = ' justify-center flex-col bg-[#f9fafb] text-[12px] text-[#4b5563] text-center border-b border-b-[#f1f2f5]';
+const MX_H = ' justify-center flex-col bg-subtle-bg text-xs text-subtle text-center border-b border-b-[#f1f2f5]';
 const MX_TH0 = MX + MX_H + ' items-start border-l-0';
 const MX_TH = MX + MX_H + ' items-center border-l border-l-[#f1f2f5]';
-const MX_NAME = MX + ' justify-start flex-col items-start text-[13px] border-b border-b-[#f1f2f5] border-l-0';
+const MX_NAME = MX + ' justify-start flex-col items-start text-sm border-b border-b-[#f1f2f5] border-l-0';
 const MX_TD = MX + ' items-center justify-center border-b border-b-[#f1f2f5] border-l border-l-[#f1f2f5]';
-const MX_FOOT0 = MX + ' justify-start flex-col items-start text-[13px] border-l-0 border-b-0';
+const MX_FOOT0 = MX + ' justify-start flex-col items-start text-sm border-l-0 border-b-0';
 const MX_FOOT = MX + ' items-center justify-center border-l border-l-[#f1f2f5] border-b-0';
-const TOT = 'inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full font-semibold text-[12.5px]';
+const TOT = 'inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full font-semibold text-xs';
 // Hàng của các bảng dạng lưới; hàng tiêu đề thêm TH.
-const TH = ' bg-[#f9fafb] text-[#4b5563] font-medium text-[12px]';
+const TH = ' bg-subtle-bg text-subtle font-medium text-xs';
 const WI = 'grid grid-cols-[56px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1.1fr)_104px_104px_minmax(0,1fr)] gap-y-0 gap-x-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] leading-[1.35]';
 const PG = 'grid grid-cols-[48px_minmax(0,2fr)_minmax(0,1fr)_88px_150px_236px_178px] gap-y-0 gap-x-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] leading-[1.35]';
 const DR = 'grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_72px] gap-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] last:border-b-0';
 // Dòng kiểm tra hồ sơ ở Bước 6 và dấu tròn đầu dòng.
-const CHK = 'grid grid-cols-[22px_minmax(0,1fr)_minmax(0,1.2fr)_auto] gap-2.5 items-center py-2 px-2.5 border-b border-b-[#f1f2f5] text-[13px]';
-const CHK_I = 'not-italic w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold';
+const CHK = 'grid grid-cols-[22px_minmax(0,1fr)_minmax(0,1.2fr)_auto] gap-2.5 items-center py-2 px-2.5 border-b border-b-[#f1f2f5] text-sm';
+const CHK_I = 'not-italic w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-bold';
 // Nút của tuyến duyệt: xong, đang chờ, trả lại, chưa tới.
 const RN_B = 'flex-1 min-w-0 rounded-xl flex flex-col gap-0.5';
 const RN_1 = RN_B + ' border-[1.5px] py-2.25 px-3';
 const RN = {
   done: RN_1 + ' border-[#b7dcc9] bg-[#f6fbf8]',
-  wait: RN_B + ' border-2 border-primary py-[8.5px] px-[11.5px] bg-[#f7f9fd]',
-  ret: RN_1 + ' border-[#e8b4b4] bg-[#fff7f7]',
-  idle: RN_1 + ' border-line-strong border-dashed bg-white text-[#9aa1ad]'
+  wait: RN_B + ' border-2 border-primary py-[8.5px] px-[11.5px] bg-primary-50',
+  ret: RN_1 + ' border-[#e8b4b4] bg-error-bg',
+  idle: RN_1 + ' border-line-strong border-dashed bg-white text-muted'
 };
 // Mục trong hàng chờ bên trái; Q_ON là đang mở.
 const Q = `flex flex-col gap-1 w-full py-3 px-3.5 border-0 border-b border-b-[#f1f2f5] ${FONT_INH} text-inherit text-left cursor-pointer`;
-const Q_OFF = ' bg-white hover:bg-[#fafbfc]';
-const Q_ON = ' bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]';
+const Q_OFF = ' bg-white hover:bg-subtle-bg';
+const Q_ON = ' bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]';
 // Ô ghi nhận xét / lý do.
-const RBOX = 'border rounded-[10px] py-2 px-2.5 min-h-10 text-[13px] bg-white leading-[1.5]';
+const RBOX = 'border rounded-lg py-2 px-2.5 min-h-10 text-sm bg-white leading-[1.5]';
 // Thanh báo kết quả (căn dọc đặt riêng từng chỗ).
-const OKBAR = 'flex gap-2 py-2.5 px-3 rounded-xl bg-[#e3f4ec] text-[#0f6b4e] text-[13px] border border-[#b7dcc9]';
+const OKBAR = 'flex gap-2 py-2.5 px-3 rounded-xl bg-success-bg text-success text-sm border border-[#b7dcc9]';
 // Nút chưa bấm được; nút trả lại.
 const DIM = 'opacity-45 cursor-not-allowed';
-const DANGER = 'text-[#a12a2a] border-[#e8b4b4]';
+const DANGER = 'text-error border-[#e8b4b4]';
 const WST = { 'Chưa bắt đầu': CHIP.gray, 'Đang làm': CHIP.blue, 'Chờ duyệt hoàn thành': CHIP.amber, 'Hoàn thành': CHIP.green, 'Ngừng': CHIP.gray };
 const TODAY = Date.UTC(2026, 11, 4);
 const PD = (s) => { const [d, m, y] = s.split('/').map(Number); return Date.UTC(y || 2026, m - 1, d); };
@@ -278,8 +278,8 @@ function buildWizard(d, o) {
       const n = i + 1; const on = n === step; const er = errs[i].length > 0 || (n === 6 && bad > 0);
       const ch = (n === 1 && chg1) || (n === 3 && chg3);
       return { n, sm: ch ? 'Đã sửa' : 'Bước ' + n, label: n === 6 && o.mode === 'review' ? 'Kiểm tra & quyết định' : label, on, mark: er ? '!' : n < 6 ? '✓' : '6', cls: ST + (on ? ST_ON : ST_OFF),
-        numCls: ST_NUM + (on ? ' bg-primary text-white' : er ? ' bg-[#fde7e7] text-[#a12a2a]' : ' bg-[#e3f4ec] text-[#0f6b4e]'),
-        smCls: 'block text-[11px]' + (ch ? ' text-[#8a5300] font-semibold' : ' text-muted'), pick: () => o.setStep(n) };
+        numCls: ST_NUM + (on ? ' bg-primary text-white' : er ? ' bg-error-bg text-error' : ' bg-success-bg text-success'),
+        smCls: 'block text-xs' + (ch ? ' text-warning font-semibold' : ' text-muted'), pick: () => o.setStep(n) };
     }),
     hasErr: stepErr.length > 0, errTitle: 'Bước này còn ' + stepErr.length + ' lỗi:', errs: stepErr,
     isS1: step === 1, isS2: step === 2, isS3: step === 3, isS4: step === 4, isS5: step === 5, isS6: step === 6,
@@ -308,8 +308,8 @@ function buildWizard(d, o) {
     },
     s3: {
       cols: KK.map((k) => KNL[k]),
-      rows: people.map((p) => ({ name: p.name, role: p.role, cells: KK.map((k) => ({ v: av(k, p.name), ed: o.ed || !!o.edAlloc, cls: MX_TD + (o.base && chgOf(k, p.name) ? ' bg-[#f2f5fc] [box-shadow:inset_0_-2px_0_#1746a2]' : ''), dec: () => o.setAlloc(k, p.name, Math.max(0, av(k, p.name) - 10)), inc: () => o.setAlloc(k, p.name, Math.min(100, av(k, p.name) + 10)) })) })),
-      tots: tots.map((t) => ({ v: t + '% ' + (t === 100 ? '✓' : '≠ 100%'), cls: TOT + (t === 100 ? ' bg-[#e3f4ec] text-[#0f6b4e]' : ' bg-[#fde7e7] text-[#a12a2a]') }))
+      rows: people.map((p) => ({ name: p.name, role: p.role, cells: KK.map((k) => ({ v: av(k, p.name), ed: o.ed || !!o.edAlloc, cls: MX_TD + (o.base && chgOf(k, p.name) ? ' bg-primary-50 [box-shadow:inset_0_-2px_0_#1746a2]' : ''), dec: () => o.setAlloc(k, p.name, Math.max(0, av(k, p.name) - 10)), inc: () => o.setAlloc(k, p.name, Math.min(100, av(k, p.name) + 10)) })) })),
+      tots: tots.map((t) => ({ v: t + '% ' + (t === 100 ? '✓' : '≠ 100%'), cls: TOT + (t === 100 ? ' bg-success-bg text-success' : ' bg-error-bg text-error') }))
     },
     s4: {
       range: d.s + ' → ' + d.e, end: d.e,
@@ -320,11 +320,11 @@ function buildWizard(d, o) {
             const kids = []; for (let j = idx + 1; j < d.items.length && !d.items[j].group; j++) kids.push(d.items[j]);
             const a = kids.reduce((m, k) => (PD(k.s) < PD(m) ? k.s : m), kids[0].s);
             const b = kids.reduce((m, k) => (PD(k.e) > PD(m) ? k.e : m), kids[0].e);
-            rows.push({ cls: WI + ' text-[12.5px] bg-bg font-semibold text-strong [box-shadow:inset_3px_0_0_#1746a2]', seq: w.seq, ind: '0px', name: w.name, lead: PTH, sup: '—', s: a, e: b + ' (tự tính)', eC: 'inherit', eW: '600', who: '— nhóm việc —' });
+            rows.push({ cls: WI + ' text-xs bg-bg font-semibold text-strong [box-shadow:inset_3px_0_0_#1746a2]', seq: w.seq, ind: '0px', name: w.name, lead: PTH, sup: '—', s: a, e: b + ' (tự tính)', eC: 'inherit', eW: '600', who: '— nhóm việc —' });
             gi = idx; return;
           }
           const isOut = PD(w.s) < PD(d.s) || PD(w.e) > PD(d.e);
-          rows.push({ cls: WI + ' text-[12.5px]' + (w.isNew ? ' bg-[#f2f5fc]' : isOut ? ' bg-[#fff7f7]' : ''), seq: w.seq, ind: '14px', name: w.name, lead: w.lead, sup: w.sup, s: w.s, e: w.e, eC: isOut ? '#a12a2a' : 'inherit', eW: isOut ? '600' : '400', who: w.who });
+          rows.push({ cls: WI + ' text-xs' + (w.isNew ? ' bg-primary-50' : isOut ? ' bg-error-bg' : ''), seq: w.seq, ind: '14px', name: w.name, lead: w.lead, sup: w.sup, s: w.s, e: w.e, eC: isOut ? '#a12a2a' : 'inherit', eW: isOut ? '600' : '400', who: w.who });
         });
         return rows;
       })(),
@@ -340,7 +340,7 @@ function buildWizard(d, o) {
         { k: 'Tên dự án', v: d.name }, { k: 'Thời hạn', v: d.s + ' → ' + d.e }, { k: 'Thành viên', v: people.length + ' người (Chủ trì ' + d.lead + ')' },
         { k: 'Việc chi tiết', v: leaf.length + ' việc trong ' + d.items.filter((w) => w.group).length + ' nhóm' }, { k: 'Kinh phí dự kiến', v: d.budget }, { k: 'Hồ sơ ban đầu', v: d.files.length + ' tệp' }
       ],
-      checks: checks.map((c) => ({ ...c, mark: c.ok ? '✓' : '!', bad: !c.ok, cls: CHK + (c.ok ? '' : ' bg-[#fffafa]'), iCls: CHK_I + (c.ok ? ' bg-[#e3f4ec] text-[#0f6b4e]' : ' bg-[#fde7e7] text-[#a12a2a]'), go: () => o.setStep(c.n) })),
+      checks: checks.map((c) => ({ ...c, mark: c.ok ? '✓' : '!', bad: !c.ok, cls: CHK + (c.ok ? '' : ' bg-[#fffafa]'), iCls: CHK_I + (c.ok ? ' bg-success-bg text-success' : ' bg-error-bg text-error'), go: () => o.setStep(c.n) })),
       left: bad ? 'Còn ' + bad + ' mục chưa hợp lệ' : 'Hợp lệ, gửi được',
       leftCls: bad ? CHIP.red : CHIP.green
     },
@@ -519,7 +519,7 @@ function useGvProjectFlow() {
       else if (chg && w.sel >= 100) { note = 'Lưu báo cáo trước, rồi gửi duyệt'; noteC = '#6b7280'; }
       return {
         seq: w.seq, name: w.name, who: w.who, e: FD(w.e), eC: over ? '#a12a2a' : 'inherit', st: w.st, stCls: WST[w.st],
-        cls: PG + ' text-[12.5px]' + (ed ? '' : ' text-muted') + (chg ? ' bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]' : ''), ed, w: w.sel + '%', barC: w.sel >= 100 ? '#0f6b4e' : '#1746a2',
+        cls: PG + ' text-xs' + (ed ? '' : ' text-muted') + (chg ? ' bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]' : ''), ed, w: w.sel + '%', barC: w.sel >= 100 ? '#0f6b4e' : '#1746a2',
         vT: chg ? w.saved + '→' + w.sel + '%' : w.sel + '%',
         dec: () => set({ prSel: { ...prSel, [w.seq]: Math.max(0, w.sel - 10) }, prMsg: '' }),
         inc: () => set({ prSel: { ...prSel, [w.seq]: Math.min(100, w.sel + 10) }, prMsg: '' }),
@@ -642,7 +642,7 @@ export default function GvProjectFlow() {
               {isRv ? (
                 <aside className="card p-0 overflow-hidden">
                   <div className="pt-3.5 pb-2.5 px-3.5 border-b border-b-line">
-                    <b className="text-[14px] text-strong">Phê duyệt dự án</b>
+                    <b className="text-base text-strong">Phê duyệt dự án</b>
                     <small className="muted block">{rv.qNote}</small>
                   </div>
                   {(rv.queue || []).map((q, i_q) => (
@@ -650,11 +650,11 @@ export default function GvProjectFlow() {
                       {" "}
                       <button className={q.cls} type="button" onClick={q.pick}>
                         <span className="flex gap-1.5 items-center">
-                          <span className="mono text-[12px] text-primary font-semibold font-mono">{q.code}</span>
+                          <span className="mono text-xs text-primary font-semibold font-mono">{q.code}</span>
                           <span className={q.chipCls}>{q.chip}</span>
                         </span>
-                        <b className="text-[13.5px] font-semibold text-strong leading-[1.35]">{q.name}</b>
-                        <small className="text-[12px] text-muted">{q.by} · gửi {q.at}</small>
+                        <b className="text-sm font-semibold text-strong leading-[1.35]">{q.name}</b>
+                        <small className="text-xs text-muted">{q.by} · gửi {q.at}</small>
                       </button>
                       {" "}
                     </Fragment>
@@ -675,7 +675,7 @@ export default function GvProjectFlow() {
                     <section className="card flex flex-col gap-3">
                       <div className="row-between items-start">
                         <div>
-                          <span className="mono text-[12px] text-primary font-semibold font-mono">{rv.p.code}</span>
+                          <span className="mono text-xs text-primary font-semibold font-mono">{rv.p.code}</span>
                           <h3 className="mt-0.5 mb-0 mx-0">{rv.p.name}</h3>
                           <small className="muted">Người đề nghị {rv.p.by} · gửi {rv.p.at} · {rv.p.scale}</small>
                         </div>
@@ -685,9 +685,9 @@ export default function GvProjectFlow() {
                         {(rv.route || []).map((n, i_n) => (
                           <Fragment key={i_n}>
                             {n.arrow ? (
-                              <span className="flex-none w-7 flex items-center justify-center text-[#9aa1ad] text-[16px]">{n.sep}</span>
+                              <span className="flex-none w-7 flex items-center justify-center text-muted text-lg">{n.sep}</span>
                             ) : null}
-                            <div className={n.cls}><small className="text-[11.5px] text-muted">{n.k}</small><b className="text-[13px] font-semibold text-strong">{n.who}</b><small className="text-[11.5px] text-muted">{n.st}</small></div>
+                            <div className={n.cls}><small className="text-xs text-muted">{n.k}</small><b className="text-sm font-semibold text-strong">{n.who}</b><small className="text-xs text-muted">{n.st}</small></div>
                           </Fragment>
                         ))}
                       </div>
@@ -712,7 +712,7 @@ export default function GvProjectFlow() {
                         <div className="border border-line rounded-xl overflow-hidden">
                           <div className={DR + TH}><span>Trường</span><span>Trước khi sửa</span><span>Sau khi sửa</span><span /></div>
                           {(rv.diff || []).map((d, i_d) => (
-                            <div key={i_d} className={DR + ' text-[13px]'}>
+                            <div key={i_d} className={DR + ' text-sm'}>
                               <span>{d.k}</span>
                               <span className="text-muted line-through">{d.from}</span>
                               <b className="font-semibold text-primary">{d.to}</b>
@@ -743,7 +743,7 @@ export default function GvProjectFlow() {
                     {(wz.steps || []).map((s, i_s) => (
                       <button key={i_s} className={s.cls} type="button" role="tab" aria-selected={s.on} onClick={s.pick}>
                         <span className={s.numCls}>{s.mark}</span>
-                        <span className="min-w-0"><small className={s.smCls}>{s.sm}</small><b className="block text-[12.5px] font-semibold text-strong leading-[1.3]">{s.label}</b></span>
+                        <span className="min-w-0"><small className={s.smCls}>{s.sm}</small><b className="block text-xs font-semibold text-strong leading-[1.3]">{s.label}</b></span>
                       </button>
                     ))}
                   </div>
@@ -765,13 +765,13 @@ export default function GvProjectFlow() {
                               {f.req ? (
                                 <>
                                   {" "}
-                                  <span className="text-[#a12a2a]">*</span>
+                                  <span className="text-error">*</span>
                                 </>
                               ) : null}
                               {f.chg ? (
                                 <>
                                   {" "}
-                                  <span className={CHIP.blue + ' text-[11px] ml-1'}>Đã sửa</span>
+                                  <span className={CHIP.blue + ' text-xs ml-1'}>Đã sửa</span>
                                 </>
                               ) : null}
                             </span>
@@ -788,7 +788,7 @@ export default function GvProjectFlow() {
                             ) : null}
                             {f.bad ? (
                               <span className="flex gap-2 items-center">
-                                <span className="text-[12px] text-[#a12a2a]">{f.err}</span>
+                                <span className="text-xs text-error">{f.err}</span>
                                 {f.hasFix ? (
                                   <button className="btn sm" type="button" onClick={f.fix}>{f.fixLabel}</button>
                                 ) : null}
@@ -797,7 +797,7 @@ export default function GvProjectFlow() {
                           </div>
                         ))}
                       </div>
-                      <p className="text-[12px] font-semibold text-[#4b5563] tracking-[.02em] uppercase mt-1 mb-0 mx-0">Thông tin bổ sung theo loại dự án</p>
+                      <p className="text-xs font-semibold text-subtle tracking-[.02em] uppercase mt-1 mb-0 mx-0">Thông tin bổ sung theo loại dự án</p>
                       <div className="grid-cols-3 grid gap-y-3 gap-x-4">
                         {(wz.s1.extra || []).map((f, i_f) => (
                           <div key={i_f} className="af"><span className="af-label">{f.k}</span><div className={FLD.def}>{f.v}</div></div>
@@ -809,7 +809,7 @@ export default function GvProjectFlow() {
                     <>
                       <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                         <div className="af">
-                          <span className="af-label">Chủ trì <span className="text-[#a12a2a]">*</span></span>
+                          <span className="af-label">Chủ trì <span className="text-error">*</span></span>
                           <div className={FLD.def}>{wz.s2.lead}</div>
                           <small className="muted">Chủ trì báo cáo tiến độ và báo hoàn thành dự án.</small>
                         </div>
@@ -817,7 +817,7 @@ export default function GvProjectFlow() {
                           <span className="af-label">Thêm Phối hợp</span>
                           <div className="flex gap-2 flex-wrap items-center">
                             {(wz.s2.avail || []).map((a, i_a) => (
-                              <button key={i_a} className="inline-flex items-center gap-1.5 py-1.5 px-3 border border-dashed border-[#b9c6e4] rounded-full bg-[#f7f9fd] text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer" type="button" onClick={a.add}>+ {a.name}</button>
+                              <button key={i_a} className="inline-flex items-center gap-1.5 py-1.5 px-3 border border-dashed border-primary-200 rounded-full bg-primary-50 text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer" type="button" onClick={a.add}>+ {a.name}</button>
                             ))}
                             {wz.s2.noAvail ? (
                               <small className="muted">Đã thêm hết chuyên viên của phòng.</small>
@@ -827,17 +827,17 @@ export default function GvProjectFlow() {
                       </div>
                       <div className="flex gap-2 flex-wrap items-center">
                         {(wz.s2.people || []).map((p, i_p) => (
-                          <span key={i_p} className="inline-flex gap-2 items-center py-1.5 pr-2 pl-3 border border-line-strong rounded-full bg-white text-[13px]">
+                          <span key={i_p} className="inline-flex gap-2 items-center py-1.5 pr-2 pl-3 border border-line-strong rounded-full bg-white text-sm">
                             <b className="font-semibold">{p.name}</b>
                             <small className="text-muted">{p.role}</small>
                             {p.rm ? (
-                              <button className="w-5.5 h-5.5 border-0 rounded-full bg-[#eef0f3] text-[#4b5563] cursor-pointer [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-[13px] leading-none p-0 hover:bg-[#fde7e7] hover:text-[#a12a2a]" type="button" aria-label="Bỏ thành viên" onClick={p.remove}>×</button>
+                              <button className="w-5.5 h-5.5 border-0 rounded-full bg-sunken text-subtle cursor-pointer [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-sm leading-none p-0 hover:bg-error-bg hover:text-error" type="button" aria-label="Bỏ thành viên" onClick={p.remove}>×</button>
                             ) : null}
                           </span>
                         ))}
                       </div>
                       {wz.s2.hasWarn ? (
-                        <div className="text-[12px] text-[#a12a2a]">{wz.s2.warn}</div>
+                        <div className="text-xs text-error">{wz.s2.warn}</div>
                       ) : null}
                     </>
                   ) : null}
@@ -851,18 +851,18 @@ export default function GvProjectFlow() {
                         </div>
                         <small className="muted">4 KNL cố định theo loại dự án</small>
                       </div>
-                      <b className="text-[13px] text-strong">Ma trận tỷ lệ thành viên theo KNL (mỗi cột phải bằng 100%)</b>
+                      <b className="text-sm text-strong">Ma trận tỷ lệ thành viên theo KNL (mỗi cột phải bằng 100%)</b>
                       <div className="grid border border-line rounded-xl overflow-hidden bg-white grid-cols-[220px_repeat(4,minmax(0,1fr))]">
                         <span className={MX_TH0}>Thành viên</span>
                         {" "}
                         {(wz.s3.cols || []).map((c, i_c) => (
-                          <span key={i_c} className={MX_TH}><b className="mono font-mono">{c.code}</b><small className="text-[11px] text-muted leading-[1.3]">{c.name}</small></span>
+                          <span key={i_c} className={MX_TH}><b className="mono font-mono">{c.code}</b><small className="text-xs text-muted leading-[1.3]">{c.name}</small></span>
                         ))}
                         {" "}
                         {(wz.s3.rows || []).map((r, i_r) => (
                           <Fragment key={i_r}>
                             {" "}
-                            <span className={MX_NAME}><b>{r.name}</b><small className="text-[11.5px] text-muted">{r.role}</small></span>
+                            <span className={MX_NAME}><b>{r.name}</b><small className="text-xs text-muted">{r.role}</small></span>
                             {" "}
                             {(r.cells || []).map((x, i_x) => (
                               <span key={i_x} className={x.cls}>
@@ -937,7 +937,7 @@ export default function GvProjectFlow() {
                       <span className="af-label">Tệp đính kèm</span>
                       <div className="flex gap-2 flex-wrap items-center">
                         {(wz.s5.files || []).map((f, i_f) => (
-                          <span key={i_f} className="inline-flex gap-2 items-center py-1.5 px-2.5 border border-line-strong rounded-[10px] bg-white text-[13px]">
+                          <span key={i_f} className="inline-flex gap-2 items-center py-1.5 px-2.5 border border-line-strong rounded-lg bg-white text-sm">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
                             </svg>
@@ -946,7 +946,7 @@ export default function GvProjectFlow() {
                           </span>
                         ))}
                         {wz.ed ? (
-                          <button className="inline-flex items-center gap-1.5 py-1.5 px-3 border border-dashed border-[#b9c6e4] rounded-full bg-[#f7f9fd] text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer" type="button" onClick={wz.s5.add}>+ Đính kèm</button>
+                          <button className="inline-flex items-center gap-1.5 py-1.5 px-3 border border-dashed border-primary-200 rounded-full bg-primary-50 text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer" type="button" onClick={wz.s5.add}>+ Đính kèm</button>
                         ) : null}
                       </div>
                       <small className="muted">Tệp lưu vào ngăn “Hồ sơ ban đầu” trong Tài liệu của dự án.</small>
@@ -961,8 +961,8 @@ export default function GvProjectFlow() {
                           ))}
                         </dl>
                         <div className="border border-line rounded-xl overflow-hidden">
-                          <div className="row-between py-2 px-2.5 bg-[#f9fafb] border-b border-b-line">
-                            <b className="text-[13px]">Kiểm tra hồ sơ</b>
+                          <div className="row-between py-2 px-2.5 bg-subtle-bg border-b border-b-line">
+                            <b className="text-sm">Kiểm tra hồ sơ</b>
                             <span className={wz.s6.leftCls}>{wz.s6.left}</span>
                           </div>
                           {(wz.s6.checks || []).map((c, i_c) => (
@@ -985,9 +985,9 @@ export default function GvProjectFlow() {
                               {(cr.route || []).map((n, i_n) => (
                                 <Fragment key={i_n}>
                                   {n.arrow ? (
-                                    <span className="flex-none w-7 flex items-center justify-center text-[#9aa1ad] text-[16px]">{n.sep}</span>
+                                    <span className="flex-none w-7 flex items-center justify-center text-muted text-lg">{n.sep}</span>
                                   ) : null}
-                                  <div className={n.cls}><small className="text-[11.5px] text-muted">{n.k}</small><b className="text-[13px] font-semibold text-strong">{n.who}</b><small className="text-[11.5px] text-muted">{n.st}</small></div>
+                                  <div className={n.cls}><small className="text-xs text-muted">{n.k}</small><b className="text-sm font-semibold text-strong">{n.who}</b><small className="text-xs text-muted">{n.st}</small></div>
                                 </Fragment>
                               ))}
                             </div>
@@ -1001,7 +1001,7 @@ export default function GvProjectFlow() {
                             </div>
                           ) : null}
                           {cr.confirming ? (
-                            <div className="flex gap-2.5 items-center py-2.5 px-3 border border-[#c9d3ea] rounded-xl bg-[#f7f9fd] text-[13px]">
+                            <div className="flex gap-2.5 items-center py-2.5 px-3 border border-primary-200 rounded-xl bg-primary-50 text-sm">
                               <span className="flex-1">{cr.confirmMsg}</span>
                               <button className="btn sm" type="button" onClick={cr.cancel}>Hủy</button>
                               <button className="btn sm primary" type="button" onClick={cr.confirm}>{cr.submitLabel}</button>
@@ -1028,12 +1028,12 @@ export default function GvProjectFlow() {
                                 <button className="link" type="button" onClick={rvd.clear}>Xóa</button>
                               </div>
                               {rvd.hasErr ? (
-                                <span className="text-[12px] text-[#a12a2a]">{rvd.err}</span>
+                                <span className="text-xs text-error">{rvd.err}</span>
                               ) : null}
                             </div>
                           ) : null}
                           {rvd.confirming ? (
-                            <div className="flex gap-2.5 items-center py-2.5 px-3 border border-[#c9d3ea] rounded-xl bg-[#f7f9fd] text-[13px]">
+                            <div className="flex gap-2.5 items-center py-2.5 px-3 border border-primary-200 rounded-xl bg-primary-50 text-sm">
                               <span className="flex-1">{rvd.confirmMsg}</span>
                               <button className="btn sm" type="button" onClick={rvd.cancel}>Hủy</button>
                               <button className={rvd.okCls} type="button" onClick={rvd.confirm}>{rvd.okLabel}</button>
@@ -1068,12 +1068,12 @@ export default function GvProjectFlow() {
               <div className="row-between items-start">
                 <div>
                   <a className="link" href="#/GvProjects">‹ Chi tiết dự án</a>
-                  <h2 className="mt-1.5 mb-0 mx-0 text-[20px] text-strong">DA-07 — Số hóa hồ sơ lưu trữ 2026</h2>
+                  <h2 className="mt-1.5 mb-0 mx-0 text-xl text-strong">DA-07 — Số hóa hồ sơ lưu trữ 2026</h2>
                   <small className="muted">Chủ trì: Phạm Thu Hà · 18 việc chi tiết</small>
                 </div>
                 <div className="text-right">
                   <small className="muted">Tiến độ dự án hiện tại</small>
-                  <div className="text-[24px] font-bold text-strong tabular-nums">{pr.proj}</div>
+                  <div className="text-2xl font-bold text-strong tabular-nums">{pr.proj}</div>
                   <small className="muted">{pr.projNote}</small>
                 </div>
               </div>
@@ -1103,7 +1103,7 @@ export default function GvProjectFlow() {
                       {r.ed ? (
                         <button className={PM} type="button" aria-label="Giảm 10" onClick={r.dec}>−10</button>
                       ) : null}
-                      <span className="flex-1 h-2 rounded-full bg-[#eef0f3] overflow-hidden min-w-12.5" title={r.vT}><i className="block h-full rounded-full bg-primary" style={{ width: `${r.w}`, background: `${r.barC}` }} /></span>
+                      <span className="flex-1 h-2 rounded-full bg-sunken overflow-hidden min-w-12.5" title={r.vT}><i className="block h-full rounded-full bg-primary" style={{ width: `${r.w}`, background: `${r.barC}` }} /></span>
                       {r.ed ? (
                         <button className={PM} type="button" aria-label="Tăng 10" onClick={r.inc}>+10</button>
                       ) : null}
@@ -1120,7 +1120,7 @@ export default function GvProjectFlow() {
                     </span>
                   </div>
                 ))}
-                <div className="row-between py-3 px-3.5 bg-[#fbfbfc]">
+                <div className="row-between py-3 px-3.5 bg-subtle-bg">
                   <small className="muted">{pr.footNote}</small>
                   <span className="flex gap-2">
                     {pr.hasChanges ? (
@@ -1136,7 +1136,7 @@ export default function GvProjectFlow() {
             <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-4 items-start">
               <aside className="card p-0 overflow-hidden">
                 <div className="pt-3.5 pb-2.5 px-3.5 border-b border-b-line">
-                  <b className="text-[14px] text-strong">Chờ duyệt</b>
+                  <b className="text-base text-strong">Chờ duyệt</b>
                   <small className="muted block">{wa.qNote}</small>
                 </div>
                 {(wa.queue || []).map((q, i_q) => (
@@ -1147,8 +1147,8 @@ export default function GvProjectFlow() {
                         <span className={CHIP.blue}>mới</span>
                       ) : null}
                     </span>
-                    <b className="text-[13.5px] font-semibold text-strong leading-[1.35]">{q.name}</b>
-                    <small className="text-[12px] text-muted">{q.by} · {q.at}</small>
+                    <b className="text-sm font-semibold text-strong leading-[1.35]">{q.name}</b>
+                    <small className="text-xs text-muted">{q.by} · {q.at}</small>
                   </button>
                 ))}
                 {wa.empty ? (
@@ -1186,7 +1186,7 @@ export default function GvProjectFlow() {
                         <dd>
                           <span className="flex gap-2 flex-wrap items-center">
                             {(wa.sel.files || []).map((f, i_f) => (
-                              <a key={i_f} className="inline-flex gap-2 items-center py-1.5 px-2.5 border border-line-strong rounded-[10px] bg-white text-[13px]" href="#">{f}</a>
+                              <a key={i_f} className="inline-flex gap-2 items-center py-1.5 px-2.5 border border-line-strong rounded-lg bg-white text-sm" href="#">{f}</a>
                             ))}
                             {wa.sel.noFiles ? (
                               <small className="muted">Không có tệp đính kèm</small>
@@ -1195,7 +1195,7 @@ export default function GvProjectFlow() {
                         </dd>
                       </div>
                     </dl>
-                    <div className="border border-dashed border-[#c9d3ea] rounded-xl py-2.5 px-3 text-[13px] bg-[#fbfcfe] leading-[1.55]">{wa.impact}</div>
+                    <div className="border border-dashed border-primary-200 rounded-xl py-2.5 px-3 text-sm bg-[#fbfcfe] leading-[1.55]">{wa.impact}</div>
                     {wa.modeNone ? (
                       <div className="flex justify-end gap-2 items-center">
                         <button className={'btn ' + DANGER} type="button" onClick={wa.ret}>Trả lại</button>
@@ -1218,7 +1218,7 @@ export default function GvProjectFlow() {
                     {wa.modeReturn ? (
                       <div className="border-t border-t-line pt-3 flex flex-col gap-2.5">
                         <div className="af">
-                          <span className="af-label">Tiến độ mới (0–99%) <span className="text-[#a12a2a]">*</span></span>
+                          <span className="af-label">Tiến độ mới (0–99%) <span className="text-error">*</span></span>
                           <div className="max-w-115 flex gap-1.5 items-center">
                             {(wa.quick || []).map((o, i_o) => (
                               <button key={i_o} className={o.cls} type="button" onClick={o.pick}>{o.t}</button>
@@ -1229,7 +1229,7 @@ export default function GvProjectFlow() {
                           </div>
                         </div>
                         <div className="af">
-                          <span className="af-label">Lý do trả lại <span className="text-[#a12a2a]">*</span></span>
+                          <span className="af-label">Lý do trả lại <span className="text-error">*</span></span>
                           <div className={wa.boxCls}>{wa.reasonT}</div>
                           <div className="flex gap-2 flex-wrap items-center">
                             {(wa.chips || []).map((c, i_c) => (
@@ -1238,7 +1238,7 @@ export default function GvProjectFlow() {
                           </div>
                         </div>
                         {wa.hasErr ? (
-                          <span className="text-right text-[12px] text-[#a12a2a]">{wa.err}</span>
+                          <span className="text-right text-xs text-error">{wa.err}</span>
                         ) : null}
                         <div className="flex justify-end gap-2">
                           <button className="btn" type="button" onClick={wa.cancel}>Hủy</button>

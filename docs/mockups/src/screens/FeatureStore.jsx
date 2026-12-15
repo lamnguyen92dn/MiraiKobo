@@ -151,11 +151,11 @@ export default function FeatureStore() {
                         </svg>
                       </span>
                       {" "}
-                      <span className="flex-1 min-w-0"><b className="block text-[15px] font-semibold text-strong">{f.name}</b><small>{f.by}</small></span>
+                      <span className="flex-1 min-w-0"><b className="block text-base font-semibold text-strong">{f.name}</b><small>{f.by}</small></span>
                       {" "}
                       <span className={f.chipCls}>{f.status}</span>
                     </div>
-                    <small className="text-[13px] text-fg">{f.desc}</small>
+                    <small className="text-sm text-fg">{f.desc}</small>
                     <div className="pl-chips gap-1.5">
                       {(f.has || []).map((h, i_h) => (
                         <span key={i_h} className={h.cls}>{h.t}</span>
@@ -173,10 +173,10 @@ export default function FeatureStore() {
                     <path d={sel.d} />
                   </svg>
                 </span>
-                <div className="flex-1 min-w-0"><h2 className="text-[18px]">{sel.name}</h2><small>{sel.by}</small></div>
+                <div className="flex-1 min-w-0"><h2 className="text-lg">{sel.name}</h2><small>{sel.by}</small></div>
                 <span className={sel.chipCls}>{sel.status}</span>
               </div>
-              <p className="m-0 text-[14px]">{sel.desc}</p>
+              <p className="m-0 text-base">{sel.desc}</p>
               <div>
                 <h4>Gồm có</h4>
                 <div className="pl-chips gap-1.5">

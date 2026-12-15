@@ -4,6 +4,7 @@
 #   sh cong_cu/chup_anh.sh              # mọi màn
 #   sh cong_cu/chup_anh.sh GvPack Main  # một hoặc vài màn, theo tên file trong src/screens
 #   OUT=/duong/dan sh cong_cu/chup_anh.sh   # ghi ảnh ra thư mục khác (để so sánh)
+#   W=1366 H=768 OUT=... sh cong_cu/chup_anh.sh Main   # chụp một khung màn cố định (mặc định rộng 1440, cao theo src/screens.js)
 # Cần Node.js và Microsoft Edge.
 set -e
 cd "$(dirname "$0")/.."
@@ -33,9 +34,9 @@ for (const s of SCREENS) console.log(s.code, s.name, s.h);
   # lần đầu với hồ sơ Edge mới có khi không ghi ảnh, nên thử tối đa 3 lần
   for try in 1 2 3; do
     "$EDGE" --headless=new --disable-gpu --hide-scrollbars --user-data-dir="$PROFILE" \
-      --window-size=1440,"$h" --virtual-time-budget=6000 \
+      --window-size="${W:-1440}","${H:-$h}" --virtual-time-budget=6000 \
       --screenshot="$(cygpath -w "$png")" "http://127.0.0.1:$PORT/#/$name" >/dev/null 2>&1 || true
     [ -s "$png" ] && break
   done
-  if [ -s "$png" ]; then echo "$code $name ($h px)"; else echo "LỖI: không tạo được $png"; fi
+  if [ -s "$png" ]; then echo "$code $name (${W:-1440}×${H:-$h})"; else echo "LỖI: không tạo được $png"; fi
 done

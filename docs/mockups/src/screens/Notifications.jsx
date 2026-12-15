@@ -78,12 +78,12 @@ const RECENT = [
 // Lớp Tailwind dùng chung của màn.
 const FONT_INHERIT = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
 const ntItemCls = (unread) => `grid grid-cols-[36px_minmax(0,1fr)_10px] gap-2.5 items-start w-full py-2.5 px-4 border-0 ${FONT_INHERIT} text-inherit text-left cursor-pointer `
-  + (unread ? 'bg-[#f6f8fd] hover:bg-[#eef2fb]' : 'bg-transparent hover:bg-[#f7f8fa]');
-const NT_IC = { person: 'bg-[#e8edf8] text-primary', sys: 'bg-[#eef0f3] text-[#4b5563]', bad: 'bg-[#fde7e7] text-[#a12a2a]', wait: 'bg-[#fdf1dc] text-[#8a5300]' };
+  + (unread ? 'bg-primary-50 hover:bg-[#eef2fb]' : 'bg-transparent hover:bg-subtle-bg');
+const NT_IC = { person: 'bg-primary-100 text-primary', sys: 'bg-sunken text-subtle', bad: 'bg-error-bg text-error', wait: 'bg-warning-bg text-warning' };
 const sxRowCls = (on) => `grid grid-cols-[30px_minmax(0,1fr)_auto] gap-2.5 items-center w-full py-2 px-4 border-0 ${FONT_INHERIT} text-inherit text-left cursor-pointer `
-  + (on ? 'bg-[#f2f5fc]' : 'bg-transparent hover:bg-[#f7f8fa]');
-const sxIcCls = (on) => 'size-7.5 rounded-lg inline-flex items-center justify-center ' + (on ? 'bg-primary text-white' : 'bg-[#eef0f3] text-[#4b5563]');
-const MX_HEAD = 'text-[11.5px] text-muted font-semibold text-center';
+  + (on ? 'bg-primary-50' : 'bg-transparent hover:bg-subtle-bg');
+const sxIcCls = (on) => 'size-7.5 rounded-lg inline-flex items-center justify-center ' + (on ? 'bg-primary text-white' : 'bg-sunken text-subtle');
+const MX_HEAD = 'text-xs text-muted font-semibold text-center';
 const MX_CELL = 'flex justify-center';
 
 function useNotifications() {
@@ -123,7 +123,7 @@ function useNotifications() {
     hasUnread: unreadCount > 0, unreadCount,
     ntabs: [['all', 'Tất cả'], ['unread', 'Chưa đọc']].map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => set({ tab: id }) })),
     markAll: () => { const r = {}; NOTES.forEach((n) => { r[n.id] = true; }); set({ read: r }); },
-    groups: days.map((g) => ({ label: g.label, items: g.items.map((n) => ({ ...n, unread: isUnread(n), hasQuote: !!n.quote, icCls: 'size-9 rounded-full inline-flex items-center justify-center text-[12.5px] font-bold flex-none ' + NT_IC[n.icCls], cls: ntItemCls(isUnread(n)), pick: () => set({ read: { ...read, [n.id]: true } }) })) })),
+    groups: days.map((g) => ({ label: g.label, items: g.items.map((n) => ({ ...n, unread: isUnread(n), hasQuote: !!n.quote, icCls: 'size-9 rounded-full inline-flex items-center justify-center text-xs font-bold flex-none ' + NT_IC[n.icCls], cls: ntItemCls(isUnread(n)), pick: () => set({ read: { ...read, [n.id]: true } }) })) })),
     noItems: list.length === 0,
     matrix: MATRIX.map((m) => ({ ...m, lock: !!m.lock, free: !m.lock, aApp: 'Trong ứng dụng: ' + m.label, aMail: 'Email: ' + m.label, aTeams: 'Teams: ' + m.label })),
     freqs: FREQ.map(([id, label]) => ({ label, on: id === freq, cls: id === freq ? 'on' : '', pick: () => set({ freq: id }) })),
@@ -152,9 +152,9 @@ export default function Notifications() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0" />
                 </svg>
-                <h3 className="m-0 text-[16px]">{panelTitle}</h3>
+                <h3 className="m-0 text-lg">{panelTitle}</h3>
                 {hasUnread ? (
-                  <span className="inline-flex items-center justify-center min-w-5 h-5 py-0 px-1.5 rounded-full bg-primary text-white text-[11.5px] font-bold">{unreadCount}</span>
+                  <span className="inline-flex items-center justify-center min-w-5 h-5 py-0 px-1.5 rounded-full bg-primary text-white text-xs font-bold">{unreadCount}</span>
                 ) : null}
                 <span className="grow" />
                 {" "}
@@ -174,35 +174,35 @@ export default function Notifications() {
                     </div>
                     <span className="grow" />
                     {" "}
-                    <button className="link text-[13px] min-h-0" type="button" onClick={markAll}>Đánh dấu đã đọc hết</button>
+                    <button className="link text-sm min-h-0" type="button" onClick={markAll}>Đánh dấu đã đọc hết</button>
                   </div>
-                  <div className="mt-0 mb-2 mx-4 py-1.75 px-2.5 rounded-[10px] bg-[#f2f5fc] text-primary text-[12.5px] flex items-center gap-2">
+                  <div className="mt-0 mb-2 mx-4 py-1.75 px-2.5 rounded-lg bg-primary-50 text-primary text-xs flex items-center gap-2">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
                     </svg>
                     <span>Có thông báo mới</span>
                     <span className="grow" />
-                    <button className="link text-[12.5px] min-h-0" type="button">Làm mới</button>
+                    <button className="link text-xs min-h-0" type="button">Làm mới</button>
                   </div>
                   {(groups || []).map((gr, i_gr) => (
                     <Fragment key={i_gr}>
-                      <div className="pt-2 pb-1 px-4 text-[10.5px] tracking-[.08em] font-bold text-[#9aa1ad] uppercase">{gr.label}</div>
+                      <div className="pt-2 pb-1 px-4 text-xs tracking-[.08em] font-bold text-muted uppercase">{gr.label}</div>
                       {(gr.items || []).map((n, i_n) => (
                         <Fragment key={i_n}>
                           {" "}
                           <button className={n.cls} type="button" onClick={n.pick}>
                             <span className={n.icCls}>{n.ic}</span>
                             {" "}
-                            <span className="text-[13px] leading-[1.5] text-fg">
+                            <span className="text-sm leading-[1.5] text-fg">
                               <span>{n.pre}</span>
                               <b className="font-semibold text-strong">{n.strong}</b>
                               <span>{n.post}</span>
                               {" "}
                               {n.hasQuote ? (
-                                <span className="block mt-1 py-1.5 px-2.5 border-l-3 border-l-[#c9d3ea] bg-white rounded-[0_8px_8px_0] text-[12.5px] text-[#4b5563]">{n.quote}</span>
+                                <span className="block mt-1 py-1.5 px-2.5 border-l-3 border-l-[#c9d3ea] bg-white rounded-[0_8px_8px_0] text-xs text-subtle">{n.quote}</span>
                               ) : null}
                               {" "}
-                              <span className="block mt-0.75 text-[11.5px] text-[#9aa1ad]">{n.time} · {n.where}</span>
+                              <span className="block mt-0.75 text-xs text-muted">{n.time} · {n.where}</span>
                             </span>
                             {" "}
                             {n.unread ? (
@@ -224,16 +224,16 @@ export default function Notifications() {
                     </div>
                   ) : null}
                   <div className="flex gap-2 items-center py-2.5 px-4 border-t border-t-line">
-                    <button className="link text-[13px] min-h-0 text-muted" type="button">Xóa hết</button>
+                    <button className="link text-sm min-h-0 text-muted" type="button">Xóa hết</button>
                     <span className="grow" />
-                    <button className="link text-[13px] min-h-0" type="button" onClick={toggleSettings}>Cài đặt thông báo</button>
+                    <button className="link text-sm min-h-0" type="button" onClick={toggleSettings}>Cài đặt thông báo</button>
                   </div>
                 </>
               ) : null}
               {settingsOpen ? (
                 <div className="pt-1 pb-4 px-4 flex flex-col gap-3.5">
                   <p className="small muted m-0">Chọn kênh cho từng loại thông báo. Thông báo trong ứng dụng về hồ sơ không tắt được.</p>
-                  <div className="grid grid-cols-[minmax(0,1fr)_74px_54px_54px] gap-y-1.5 gap-x-2 items-center text-[13px]">
+                  <div className="grid grid-cols-[minmax(0,1fr)_74px_54px_54px] gap-y-1.5 gap-x-2 items-center text-sm">
                     <span />
                     <span className={MX_HEAD}>Trong ứng dụng</span>
                     <span className={MX_HEAD}>Email</span>
@@ -280,7 +280,7 @@ export default function Notifications() {
             <div className="flex flex-col gap-4">
               <section aria-label="Tìm kiếm">
                 <div className="row-between mb-2">
-                  <h3 className="m-0">Tìm kiếm <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">Ctrl</span> <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">K</span></h3>
+                  <h3 className="m-0">Tìm kiếm <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">Ctrl</span> <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">K</span></h3>
                   <div className="flex gap-1.5 items-center flex-wrap">
                     <small className="muted">Tìm gần đây:</small>
                     {(queries || []).map((q, i_q) => (
@@ -290,7 +290,7 @@ export default function Notifications() {
                 </div>
                 <div className="rounded-2xl bg-[rgb(15_23_42_/_.22)] p-6.5 flex justify-center">
                   <div className="w-full max-w-160 rounded-2xl bg-white [box-shadow:0_24px_48px_rgb(16_24_40_/_.22)] overflow-hidden flex flex-col" role="dialog" aria-label="Tìm kiếm">
-                    <div className="flex gap-2.5 items-center py-3.5 px-4 border-b border-b-line text-[15px]">
+                    <div className="flex gap-2.5 items-center py-3.5 px-4 border-b border-b-line text-base">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
                       </svg>
@@ -307,15 +307,15 @@ export default function Notifications() {
                       ) : null}
                       {" "}
                       {noQuery ? (
-                        <span className="flex-1 text-[#9aa1ad]">Tìm mọi thứ…</span>
+                        <span className="flex-1 text-muted">Tìm mọi thứ…</span>
                       ) : null}
                       {" "}
-                      <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">Esc</span>
+                      <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">Esc</span>
                     </div>
                     <div className="py-2 px-0 max-h-130 overflow-auto">
                       {showWelcome ? (
                         <>
-                          <div className="pt-2 pb-1 px-4 text-[10.5px] tracking-[.08em] font-bold text-[#9aa1ad] uppercase">Xem gần đây</div>
+                          <div className="pt-2 pb-1 px-4 text-xs tracking-[.08em] font-bold text-muted uppercase">Xem gần đây</div>
                           {(recent || []).map((r, i_r) => (
                             <Fragment key={i_r}>
                               {" "}
@@ -325,7 +325,7 @@ export default function Notifications() {
                                     <path d={r.d} />
                                   </svg>
                                 </span>
-                                <span><span className="text-[13.5px] text-strong">{r.t}</span><span className="block text-[12px] text-muted">{r.s}</span></span>
+                                <span><span className="text-sm text-strong">{r.t}</span><span className="block text-xs text-muted">{r.s}</span></span>
                                 <small className="muted">{r.when}</small>
                               </button>
                               {" "}
@@ -338,7 +338,7 @@ export default function Notifications() {
                         <>
                           {(results || []).map((g, i_g) => (
                             <Fragment key={i_g}>
-                              <div className="pt-2 pb-1 px-4 text-[10.5px] tracking-[.08em] font-bold text-[#9aa1ad] uppercase">{g.label} · {g.count}</div>
+                              <div className="pt-2 pb-1 px-4 text-xs tracking-[.08em] font-bold text-muted uppercase">{g.label} · {g.count}</div>
                               {(g.items || []).map((r, i_r) => (
                                 <Fragment key={i_r}>
                                   {" "}
@@ -348,7 +348,7 @@ export default function Notifications() {
                                         <path d={r.d} />
                                       </svg>
                                     </span>
-                                    <span><span className="text-[13.5px] text-strong">{r.a}<mark className="bg-[#fdf1dc] text-strong rounded-[3px] py-0 px-px">{r.hit}</mark>{r.b}</span><span className="block text-[12px] text-muted">{r.s}</span></span>
+                                    <span><span className="text-sm text-strong">{r.a}<mark className="bg-warning-bg text-strong rounded-sm py-0 px-px">{r.hit}</mark>{r.b}</span><span className="block text-xs text-muted">{r.s}</span></span>
                                     <small className="muted">{r.kind}</small>
                                   </button>
                                   {" "}
@@ -367,10 +367,10 @@ export default function Notifications() {
                         </div>
                       ) : null}
                     </div>
-                    <div className="flex gap-3.5 items-center py-2.5 px-4 border-t border-t-line text-[12px] text-muted bg-[#fafbfc]">
-                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">↑</span> <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">↓</span> Di chuyển</span>
-                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">↵</span> Mở</span>
-                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-[#d5dbe6] [border-bottom-width:2px] rounded-md bg-white text-[11px] text-[#4b5563] font-mono">Esc</span> Đóng</span>
+                    <div className="flex gap-3.5 items-center py-2.5 px-4 border-t border-t-line text-xs text-muted bg-subtle-bg">
+                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">↑</span> <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">↓</span> Di chuyển</span>
+                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">↵</span> Mở</span>
+                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">Esc</span> Đóng</span>
                       <span className="grow" />
                       <span>{footNote}</span>
                     </div>
@@ -381,8 +381,8 @@ export default function Notifications() {
                 <div className="row-between"><h3 className="m-0">Bản tin qua email</h3><span className="chip chip-info">{digest.badge}</span></div>
                 {digest.show ? (
                   <div className="border border-line-strong rounded-xl overflow-hidden bg-white">
-                    <div className="py-2.5 px-3.5 bg-[#fafbfc] border-b border-b-line text-[12.5px] text-[#4b5563] leading-[1.6]"><b>Từ:</b> MiraiKobo (thư tự động)<br /><b>Tiêu đề:</b> {digest.subject}</div>
-                    <div className="py-3 px-3.5 text-[13px] leading-[1.6]">
+                    <div className="py-2.5 px-3.5 bg-subtle-bg border-b border-b-line text-xs text-subtle leading-[1.6]"><b>Từ:</b> MiraiKobo (thư tự động)<br /><b>Tiêu đề:</b> {digest.subject}</div>
+                    <div className="py-3 px-3.5 text-sm leading-[1.6]">
                       Chào chị Thu Hà, {digest.lead}{" "}
                       <ul className="mt-1.5 mx-0 mb-0 pl-4.5">
                         {(digest.lines || []).map((l, i_l) => (

@@ -75,47 +75,47 @@ const ST = { 'Nháp': ['#eef0f3', '#4b5563'], 'Chờ duyệt': ['#e8edf8', '#174
 const DS = { 'Bình thường': ['#e3f4ec', '#0f6b4e'], 'Sắp hết thời lượng': ['#fdf1dc', '#8a5300'], 'Quá hạn': ['#fde7e7', '#a12a2a'], 'Hoàn thành muộn': ['#fde7e7', '#a12a2a'], 'Đã kết thúc': ['#eef0f3', '#4b5563'] };
 const BAR = { 'Bình thường': '#5fb58f', 'Sắp hết thời lượng': '#e8a33d', 'Quá hạn': '#d64545', 'Hoàn thành muộn': '#d64545', 'Đã kết thúc': '#c3c8d0' };
 // Nhãn trạng thái tròn; màu nền, màu chữ đặt bằng style.
-const ST_PILL = 'inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap';
+const ST_PILL = 'inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap';
 // Thẻ bảng của gói; bảng đang mở gạch chân đậm.
-const TT = 'inline-flex gap-1.5 items-center h-9.5 px-3 border-0 border-b-2 bg-transparent [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] whitespace-nowrap cursor-pointer';
+const TT = 'inline-flex gap-1.5 items-center h-9.5 px-3 border-0 border-b-2 bg-transparent [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm whitespace-nowrap cursor-pointer';
 const TT_ON = ' border-b-strong text-strong font-semibold';
-const TT_OFF = ' border-b-transparent [font-weight:inherit] text-[#4b5563] hover:text-strong';
+const TT_OFF = ' border-b-transparent [font-weight:inherit] text-subtle hover:text-strong';
 // Nút trên thanh công cụ: thường, kiểu xem đang chọn (on), công cụ đang bật (act).
 const TB_B = 'inline-flex gap-1.5 items-center px-2.25 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] cursor-pointer whitespace-nowrap';
-const TB_PLAIN = 'bg-transparent [font-weight:inherit] text-[#4b5563] hover:bg-bg hover:text-strong';
+const TB_PLAIN = 'bg-transparent [font-weight:inherit] text-subtle hover:bg-bg hover:text-strong';
 const TB = {
-  plain: `${TB_B} h-8 text-[13px] ${TB_PLAIN}`,
-  on: `${TB_B} h-8 text-[13px] bg-[#e8edf8] text-primary font-semibold`,
-  act: `${TB_B} h-8 text-[13px] bg-[#f2f5fc] text-primary font-medium`
+  plain: `${TB_B} h-8 text-sm ${TB_PLAIN}`,
+  on: `${TB_B} h-8 text-sm bg-primary-100 text-primary font-semibold`,
+  act: `${TB_B} h-8 text-sm bg-primary-50 text-primary font-medium`
 };
 // Lưới công việc. Ô có viền dưới và vạch phải nhạt; cột Mã có vạch phải đậm.
-const GRID = 'grid grid-cols-[34px_68px_196px_118px_56px_56px_144px_72px_78px_156px_50px_88px] text-[13px] min-w-279';
+const GRID = 'grid grid-cols-[34px_68px_196px_118px_56px_56px_144px_72px_78px_156px_50px_88px] text-sm min-w-279';
 const CELL = 'min-w-0 overflow-hidden whitespace-nowrap border-b border-b-line';
 const CELL_F = CELL + ' flex items-center gap-1.25';
 const VR = 'border-r border-r-[#f1f2f5]', VR2 = 'border-r-2 border-r-line-strong';
 // Ô tiêu đề; ô tiêu đề của trường công thức (ƒ) nền vàng nhạt, bấm được.
-const TH = `${CELL_F} min-h-8.5 font-medium text-[12.5px]`;
-const TH_N = `${TH} px-2 ${VR} bg-[#f9fafb] text-[#4b5563]`;
+const TH = `${CELL_F} min-h-8.5 font-medium text-xs`;
+const TH_N = `${TH} px-2 ${VR} bg-subtle-bg text-subtle`;
 const TH_FX = `${TH} px-2 ${VR} bg-[#f6f5ee] cursor-pointer`;
 // Ô dữ liệu.
 const TD = `${CELL_F} min-h-9.5 px-2 ${VR}`;
 // Thanh tiến độ (chiều cao đặt riêng ở từng chỗ).
-const PBAR = 'flex-1 rounded-full bg-[#eef0f3] overflow-hidden min-w-6';
+const PBAR = 'flex-1 rounded-full bg-sunken overflow-hidden min-w-6';
 const PBAR_I = 'block h-full rounded-full bg-primary';
-const NOTE = 'text-[12px] rounded-lg py-1.25 px-2';
+const NOTE = 'text-xs rounded-lg py-1.25 px-2';
 // Đoạn trên dòng thời gian theo tình trạng; late là phần trễ, ext là phần xin gia hạn.
-const SEG_B = 'absolute top-2.5 h-4.5 rounded-md text-[11px] flex items-center px-1.5 whitespace-nowrap overflow-hidden';
+const SEG_B = 'absolute top-2.5 h-4.5 rounded-md text-xs flex items-center px-1.5 whitespace-nowrap overflow-hidden';
 const SEG = {
   ok: 'bg-[#5fb58f] text-white',
   near: 'bg-[#e8a33d] text-white',
   over: 'bg-[#d64545] text-white',
   end: 'bg-[#b8bec8] text-white',
-  late: 'bg-[repeating-linear-gradient(135deg,#f3b4b4_0_5px,#fde7e7_5px_10px)] text-[#a12a2a] border border-[#e9a3a3]',
+  late: 'bg-[repeating-linear-gradient(135deg,#f3b4b4_0_5px,#fde7e7_5px_10px)] text-error border border-[#e9a3a3]',
   ext: 'bg-white border-[1.5px] border-dashed border-primary text-primary'
 };
 const TLH = 'relative h-7 border-b border-b-line';
-const TLH_S = 'absolute top-1.5 text-[12px] text-muted font-semibold h-5.5';
-const AUX_CODE = 'font-mono text-[11.5px] text-[#4b5563] [word-break:break-word]';
+const TLH_S = 'absolute top-1.5 text-xs text-muted font-semibold h-5.5';
+const AUX_CODE = 'font-mono text-xs text-subtle [word-break:break-word]';
 const TASKS = [
   { id: 'GV-0141', name: 'Lập báo cáo tổng kết năm 2026', owner: 'Phạm Thu Hà', av: 'PH', start: D(1, 11), due: D(15, 12), st: 'Đang thực hiện', prog: 60, pend: 0 },
   { id: 'GV-0138', name: 'Rà soát quy chế chi tiêu nội bộ', owner: 'Đỗ Văn Long', av: 'ĐL', start: D(1, 11), due: D(30, 11), st: 'Đang thực hiện', prog: 70, pend: 0 },
@@ -160,8 +160,8 @@ const tokenize = (line) => {
   const re = /(field\('[^']*'\))|('[^']*')|([a-z_]+(?=\())|([(),])|([^'(),a-z_]+|[a-z_]+)/g;
   let m;
   while ((m = re.exec(line))) {
-    if (m[1]) out.push({ t: m[1], c: 'text-[#8a5300]' });
-    else if (m[2]) out.push({ t: m[2], c: 'text-[#0f6b4e]' });
+    if (m[1]) out.push({ t: m[1], c: 'text-warning' });
+    else if (m[2]) out.push({ t: m[2], c: 'text-success' });
     else if (m[3]) out.push({ t: m[3], c: 'text-primary font-semibold' });
     else if (m[4]) out.push({ t: m[4], c: 'text-muted' });
     else out.push({ t: m[5], c: '' });
@@ -207,22 +207,22 @@ function useGvData() {
       bar: BAR[t.ds],
       cls: GRID + ' group cursor-pointer',
       // Nền ô: dòng đang chọn, dòng trễ hạn; ô công thức nền vàng nhạt.
-      bg: t.i === s.sel ? 'bg-[#f2f5fc]' : late ? 'bg-[#fff5f5]' : 'group-hover:bg-[#fafbfc]',
-      fxBg: late ? 'bg-[#fdeeee]' : t.i === s.sel ? 'bg-[#f2f5fc]' : 'bg-[#fcfcf8] group-hover:bg-[#fafbfc]',
+      bg: t.i === s.sel ? 'bg-primary-50' : late ? 'bg-[#fff5f5]' : 'group-hover:bg-subtle-bg',
+      fxBg: late ? 'bg-[#fdeeee]' : t.i === s.sel ? 'bg-primary-50' : 'bg-[#fcfcf8] group-hover:bg-subtle-bg',
       pick: () => setState({ sel: t.i })
     };
   });
   const sumDs = Object.keys(DS).map((k) => ({ t: k, n: String(all.filter((t) => t.ds === k).length), bg: DS[k][0], fg: DS[k][1] })).filter((g) => g.n !== '0');
   const mineTasks = all.filter((t) => t.owner === s.who);
   const cards = mineTasks.map((t) => {
-    let note = '', noteCls = NOTE + ' bg-bg text-[#4b5563]', acts = [];
+    let note = '', noteCls = NOTE + ' bg-bg text-subtle', acts = [];
     const left = days(TODAY, t.due);
     if (t.st === 'Đang thực hiện') {
       acts = [{ t: 'Báo cáo tuần', cls: 'btn sm' }];
-      if (t.ext) { note = 'Hồ sơ gia hạn GH-0034 (đề nghị hạn ' + dm(t.ext) + ') đang chờ Nguyễn Văn An duyệt.'; noteCls = NOTE + ' bg-[#fdf1dc] text-[#8a5300]'; }
+      if (t.ext) { note = 'Hồ sơ gia hạn GH-0034 (đề nghị hạn ' + dm(t.ext) + ') đang chờ Nguyễn Văn An duyệt.'; noteCls = NOTE + ' bg-warning-bg text-warning'; }
       else acts.push({ t: 'Xin gia hạn', cls: 'btn sm' });
       acts.push({ t: 'Báo hoàn thành', cls: 'btn sm primary' });
-    } else if (t.st === 'Chờ duyệt hoàn thành') { note = 'Đã báo hoàn thành 03/12, chờ Nguyễn Văn An duyệt và chấm sao.'; noteCls = NOTE + ' bg-[#fdf1dc] text-[#8a5300]'; acts = [{ t: 'Xem hồ sơ', cls: 'btn sm' }]; }
+    } else if (t.st === 'Chờ duyệt hoàn thành') { note = 'Đã báo hoàn thành 03/12, chờ Nguyễn Văn An duyệt và chấm sao.'; noteCls = NOTE + ' bg-warning-bg text-warning'; acts = [{ t: 'Xem hồ sơ', cls: 'btn sm' }]; }
     else if (t.st === 'Chờ duyệt') { note = 'Đề xuất đang chờ lãnh đạo duyệt.'; acts = [{ t: 'Xem đề xuất', cls: 'btn sm' }]; }
     else if (t.st === 'Hoàn thành') { note = 'Đã duyệt 29/11 · ★★★★☆ · xong sau hạn ' + lateDays(t) + ' ngày.'; acts = [{ t: 'Xem đánh giá', cls: 'btn sm' }]; }
     else { note = 'Đã hủy 15/10, lý do: gộp vào quy chế văn thư mới.'; }
@@ -260,14 +260,14 @@ function useGvData() {
     chips: s.chips.concat(s.view === 'mine' ? ['Chủ trì hoặc Phối hợp là Người đang xem'] : []).map((t) => ({ t, drop: () => setState({ chips: s.chips.filter((x) => x !== t) }) })),
     isGrid: s.view === 'grid', isMine: s.view === 'mine', isKanban: s.view === 'kanban', isTimeline: s.view === 'timeline',
     whoTabs: WHO.map((w) => ({ label: w, cls: s.who === w ? 'on' : '', pick: () => setState({ who: w }) })),
-    fxHeadCls: TH_FX + (s.ed ? ' text-primary [box-shadow:inset_0_-2px_0_#1746a2]' : ' text-[#5b4210]'), toggleEd: () => setState({ ed: !s.ed }),
+    fxHeadCls: TH_FX + (s.ed ? ' text-primary [box-shadow:inset_0_-2px_0_#1746a2]' : ' text-warning'), toggleEd: () => setState({ ed: !s.ed }),
     rows, rowCount: all.length + ' dòng', avgProg: String(Math.round(all.reduce((a, t) => a + t.prog, 0) / all.length)), sumDs,
     cards, cols,
     months: [{ t: 'Tháng 10', l: 0 }, { t: 'Tháng 11', l: pos(D(1, 11)) }, { t: 'Tháng 12', l: pos(D(1, 12)) }],
     tlRows, todayL: pos(TODAY + DAY / 2),
     fLines,
     dsLegend: Object.keys(DS).map((t) => ({ t, bg: DS[t][0], fg: DS[t][1] })),
-    thrs: THRS.map((v) => ({ label: v + '%', sub: v === SAVED ? 'đang dùng' : v === thr ? 'xem trước' : '', cls: 'min-h-8.5 border-0 rounded-[9px] [font-family:inherit] [font-style:inherit] text-[13px] font-medium cursor-pointer flex flex-col items-center justify-center leading-[1.15] ' + (v === thr ? 'bg-white text-strong [box-shadow:0_1px_3px_rgb(0_0_0_/_.1)]' : 'bg-transparent text-[#4b5563]'), pick: () => setState({ thr: v }) })),
+    thrs: THRS.map((v) => ({ label: v + '%', sub: v === SAVED ? 'đang dùng' : v === thr ? 'xem trước' : '', cls: 'min-h-8.5 border-0 rounded-md [font-family:inherit] [font-style:inherit] text-sm font-medium cursor-pointer flex flex-col items-center justify-center leading-[1.15] ' + (v === thr ? 'bg-white text-strong [box-shadow:0_1px_3px_rgb(0_0_0_/_.1)]' : 'bg-transparent text-subtle'), pick: () => setState({ thr: v }) })),
     diffs, noDiff: diffs.length === 0, noDiffText, thrChanged: thr !== SAVED,
     links: LINKS
   };
@@ -282,7 +282,7 @@ export default function GvData() {
           <header className="page-head">
             <div>
               <p className="eyebrow">Giao việc › Công việc</p>
-              <h1 className="flex gap-2.5 items-center">Công việc <span className="chip chip-info text-[12px]">Thuộc gói Giao việc</span></h1>
+              <h1 className="flex gap-2.5 items-center">Công việc <span className="chip chip-info text-xs">Thuộc gói Giao việc</span></h1>
               <p className="sub">Công việc giao cho các phòng: người chủ trì, hạn, tiến độ và tình trạng thời hạn.</p>
             </div>
             <span className="grow" />
@@ -308,11 +308,11 @@ export default function GvData() {
                   <path d="M4 5h16v14H4zM4 10h16M10 10v9" />
                 </svg>
                 {t.name}{" "}
-                <small className="text-[#9aa1ad] text-[11.5px] font-medium">{t.n}</small>
+                <small className="text-muted text-xs font-medium">{t.n}</small>
               </button>
             ))}
           </div>
-          <div className="border border-line rounded-[14px] bg-white overflow-hidden">
+          <div className="border border-line rounded-lg bg-white overflow-hidden">
             <div className="flex gap-0.5 items-center py-1.75 px-2.5 border-b border-b-line flex-wrap" role="toolbar" aria-label="Kiểu xem và công cụ">
               {(views || []).map((v, i_v) => (
                 <button key={i_v} className={v.cls} type="button" onClick={v.pick}>
@@ -353,12 +353,12 @@ export default function GvData() {
                 Ẩn 4 trường
               </button>
             </div>
-            <div className="flex gap-1.5 items-center py-2 px-3 border-b border-b-line flex-wrap text-[12.5px]">
+            <div className="flex gap-1.5 items-center py-2 px-3 border-b border-b-line flex-wrap text-xs">
               {(chips || []).map((c, i_c) => (
-                <span key={i_c} className="inline-flex gap-1.5 items-center h-6.5 pr-1 pl-2.5 rounded-full bg-[#f2f5fc] text-primary font-medium">{c.t}<button className="w-5 h-5 border-0 rounded-full bg-transparent text-primary cursor-pointer [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-none hover:bg-[#dfe6f6]" type="button" aria-label="Gỡ bộ lọc" onClick={c.drop}>×</button></span>
+                <span key={i_c} className="inline-flex gap-1.5 items-center h-6.5 pr-1 pl-2.5 rounded-full bg-primary-50 text-primary font-medium">{c.t}<button className="w-5 h-5 border-0 rounded-full bg-transparent text-primary cursor-pointer [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-none hover:bg-[#dfe6f6]" type="button" aria-label="Gỡ bộ lọc" onClick={c.drop}>×</button></span>
               ))}
               {" "}
-              <button className={`${TB_B} h-6.5 text-[12.5px] ${TB_PLAIN}`} type="button">+ Thêm bộ lọc</button>
+              <button className={`${TB_B} h-6.5 text-xs ${TB_PLAIN}`} type="button">+ Thêm bộ lọc</button>
               {" "}
               <span className="grow" />
               {isMine ? (
@@ -366,7 +366,7 @@ export default function GvData() {
                   <span className="small muted">Xem trước với</span>
                   <div className="segmented grid-cols-[repeat(3,auto)]">
                     {(whoTabs || []).map((w, i_w) => (
-                      <button key={i_w} className={`${w.cls} py-0 px-2.5 min-h-7 text-[12.5px]`} type="button" onClick={w.pick}>{w.label}</button>
+                      <button key={i_w} className={`${w.cls} py-0 px-2.5 min-h-7 text-xs`} type="button" onClick={w.pick}>{w.label}</button>
                     ))}
                   </div>
                 </div>
@@ -375,8 +375,8 @@ export default function GvData() {
             {isGrid ? (
               <div className="overflow-x-auto" role="grid" aria-label="Lưới công việc">
                 <div className={GRID}>
-                  <span className={`${TH} p-0 justify-center ${VR} bg-[#f9fafb] text-[#4b5563]`}>#</span>
-                  <span className={`${TH} px-2 ${VR2} bg-[#f9fafb] text-[#4b5563]`}>Mã</span>
+                  <span className={`${TH} p-0 justify-center ${VR} bg-subtle-bg text-subtle`}>#</span>
+                  <span className={`${TH} px-2 ${VR2} bg-subtle-bg text-subtle`}>Mã</span>
                   <span className={TH_N}>Tên</span>
                   <span className={TH_N}>Chủ trì</span>
                   <span className={TH_N}>Bắt đầu</span>
@@ -384,23 +384,23 @@ export default function GvData() {
                   <span className={TH_N}>Trạng thái</span>
                   <span className={TH_N}>Tiến độ</span>
                   {" "}
-                  <span className={TH_FX + ' text-[#5b4210]'} title="% thời gian còn lại (công thức)"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i>Còn %</span>
+                  <span className={TH_FX + ' text-warning'} title="% thời gian còn lại (công thức)"><i className="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-[#efe9d6] text-warning text-xs italic font-bold flex-none">ƒ</i>Còn %</span>
                   {" "}
-                  <span className={fxHeadCls} onClick={toggleEd} title="Bấm để sửa công thức"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i>Tình trạng thời hạn</span>
+                  <span className={fxHeadCls} onClick={toggleEd} title="Bấm để sửa công thức"><i className="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-[#efe9d6] text-warning text-xs italic font-bold flex-none">ƒ</i>Tình trạng thời hạn</span>
                   {" "}
-                  <span className={TH_FX + ' text-[#5b4210]'}><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i>Trễ</span>
+                  <span className={TH_FX + ' text-warning'}><i className="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-[#efe9d6] text-warning text-xs italic font-bold flex-none">ƒ</i>Trễ</span>
                   {" "}
                   <span className={TH_N}>Hồ sơ chờ</span>
                 </div>
                 {(rows || []).map((r, i_r) => (
                   <div key={i_r} className={r.cls} onClick={r.pick}>
-                    <span className={`${CELL_F} min-h-9.5 p-0 justify-center ${VR} text-[#9aa1ad] text-[12px] ${r.bg}`} style={{ boxShadow: `inset 3px 0 0 ${r.bar}` }}>{r.i}</span>
+                    <span className={`${CELL_F} min-h-9.5 p-0 justify-center ${VR} text-muted text-xs ${r.bg}`} style={{ boxShadow: `inset 3px 0 0 ${r.bar}` }}>{r.i}</span>
                     {" "}
-                    <span className={`${CELL_F} min-h-9.5 px-2 ${VR2} font-semibold text-strong text-[12.5px] ${r.bg}`}>{r.id}</span>
+                    <span className={`${CELL_F} min-h-9.5 px-2 ${VR2} font-semibold text-strong text-xs ${r.bg}`}>{r.id}</span>
                     {" "}
                     <span className={`${CELL} block min-h-9.5 px-2 ${VR} leading-[38px] text-ellipsis text-strong ${r.bg}`} title={r.name}>{r.name}</span>
                     {" "}
-                    <span className={`${TD} ${r.bg}`}><i className="not-italic w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.av}</i>{r.owner}</span>
+                    <span className={`${TD} ${r.bg}`}><i className="not-italic w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{r.av}</i>{r.owner}</span>
                     {" "}
                     <span className={`${TD} ${r.bg}`}>{r.startT}</span>
                     {" "}
@@ -410,7 +410,7 @@ export default function GvData() {
                     {" "}
                     <span className={`${TD} ${r.bg}`}>
                       <span className={PBAR + ' h-1.5'}><i className={PBAR_I} style={{ width: `${r.prog}%` }} /></span>
-                      <small className="text-[11.5px] text-[#4b5563]">{r.prog}%</small>
+                      <small className="text-xs text-subtle">{r.prog}%</small>
                     </span>
                     {" "}
                     <span className={`${TD} justify-end tabular-nums ${r.fxBg}`}>{r.remT}</span>
@@ -423,12 +423,12 @@ export default function GvData() {
                     {" "}
                     <span className={`${TD} ${r.bg}`}>
                       {r.hasPend ? (
-                        <span className="inline-flex items-center py-px px-1.5 rounded-md text-[11.5px] bg-[#fdf1dc] text-[#8a5300] font-medium" title="Hồ sơ đang chờ duyệt">{r.pendT}</span>
+                        <span className="inline-flex items-center py-px px-1.5 rounded-md text-xs bg-warning-bg text-warning font-medium" title="Hồ sơ đang chờ duyệt">{r.pendT}</span>
                       ) : null}
                     </span>
                   </div>
                 ))}
-                <div className="flex gap-2 items-center flex-wrap py-2 px-3 bg-[#f9fafb] text-[12.5px] text-muted min-w-279">
+                <div className="flex gap-2 items-center flex-wrap py-2 px-3 bg-subtle-bg text-xs text-muted min-w-279">
                   <b className="text-strong">{rowCount}</b>
                   <span>Tiến độ trung bình {avgProg}%</span>
                   <span className="w-px h-5 bg-line my-0 mx-1.5" />
@@ -439,17 +439,17 @@ export default function GvData() {
               </div>
             ) : null}
             {isMine ? (
-              <div className="grid grid-cols-3 gap-3 p-3.5 bg-[#f9fafb]">
+              <div className="grid grid-cols-3 gap-3 p-3.5 bg-subtle-bg">
                 {(cards || []).map((c, i_c) => (
-                  <div key={i_c} className="border border-line-strong rounded-[14px] bg-white p-3.5 flex flex-col gap-2">
-                    <div className="flex gap-2 items-center text-[12.5px] text-[#4b5563] flex-wrap">
+                  <div key={i_c} className="border border-line-strong rounded-lg bg-white p-3.5 flex flex-col gap-2">
+                    <div className="flex gap-2 items-center text-xs text-subtle flex-wrap">
                       <b className="text-strong">{c.id}</b>
                       <span className="grow" />
                       <span className={ST_PILL} style={{ background: `${c.dsBg}`, color: `${c.dsFg}` }}>{c.ds}</span>
                     </div>
-                    <h4 className="m-0 text-[14.5px] font-semibold text-strong leading-[1.35]">{c.name}</h4>
-                    <div className="flex gap-2 items-center text-[12.5px] text-[#4b5563] flex-wrap"><span>Hạn {c.dueT}</span><span>·</span><span>{c.left}</span></div>
-                    <div className="flex gap-2 items-center text-[12.5px] text-[#4b5563] flex-wrap">
+                    <h4 className="m-0 text-base font-semibold text-strong leading-[1.35]">{c.name}</h4>
+                    <div className="flex gap-2 items-center text-xs text-subtle flex-wrap"><span>Hạn {c.dueT}</span><span>·</span><span>{c.left}</span></div>
+                    <div className="flex gap-2 items-center text-xs text-subtle flex-wrap">
                       <span className={PBAR + ' h-1.75'}><i className={PBAR_I} style={{ width: `${c.prog}%` }} /></span>
                       <span>{c.prog}%</span>
                       <span className={ST_PILL} style={{ background: `${c.stBg}`, color: `${c.stFg}` }}>{c.st}</span>
@@ -467,17 +467,17 @@ export default function GvData() {
               </div>
             ) : null}
             {isKanban ? (
-              <div className="grid grid-cols-6 gap-2 p-3 bg-[#f9fafb] min-h-95 items-start">
+              <div className="grid grid-cols-6 gap-2 p-3 bg-subtle-bg min-h-95 items-start">
                 {(cols || []).map((k, i_k) => (
-                  <div key={i_k} className="bg-[#f1f3f6] rounded-xl p-2 flex flex-col gap-1.5 min-h-30">
-                    <div className="flex gap-1.5 items-center text-[12.5px] font-semibold pt-0.5 pb-1 px-0.5"><span className={ST_PILL} style={{ background: `${k.bg}`, color: `${k.fg}` }}>{k.name}</span><small className="text-muted font-medium">{k.n}</small></div>
+                  <div key={i_k} className="bg-sunken rounded-xl p-2 flex flex-col gap-1.5 min-h-30">
+                    <div className="flex gap-1.5 items-center text-xs font-semibold pt-0.5 pb-1 px-0.5"><span className={ST_PILL} style={{ background: `${k.bg}`, color: `${k.fg}` }}>{k.name}</span><small className="text-muted font-medium">{k.n}</small></div>
                     {(k.cards || []).map((c, i_c) => (
-                      <div key={i_c} className="bg-white border border-line-strong rounded-[10px] p-2 flex flex-col gap-1.25 text-[12.5px] cursor-not-allowed" title="Trạng thái do quy trình quản lý, không kéo được">
-                        <span className="muted text-[11.5px] font-semibold">{c.id}</span>
+                      <div key={i_c} className="bg-white border border-line-strong rounded-lg p-2 flex flex-col gap-1.25 text-xs cursor-not-allowed" title="Trạng thái do quy trình quản lý, không kéo được">
+                        <span className="muted text-xs font-semibold">{c.id}</span>
                         {" "}
-                        <b className="font-semibold text-strong leading-[1.35] text-[12.5px]">{c.name}</b>
+                        <b className="font-semibold text-strong leading-[1.35] text-xs">{c.name}</b>
                         {" "}
-                        <span className="flex gap-1.25 items-center"><i className="not-italic w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{c.av}</i>{c.owner}</span>
+                        <span className="flex gap-1.25 items-center"><i className="not-italic w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{c.av}</i>{c.owner}</span>
                         {" "}
                         <span className={ST_PILL + ' self-start'} style={{ background: `${c.dsBg}`, color: `${c.dsFg}` }}>{c.ds}</span>
                       </div>
@@ -496,14 +496,14 @@ export default function GvData() {
                 </div>
                 <div className="border-r border-r-line">
                   {(tlRows || []).map((r, i_r) => (
-                    <div key={i_r} className="h-9.5 flex items-center gap-2 text-[12.5px] border-b border-b-[#f1f2f5] whitespace-nowrap overflow-hidden pr-2">
-                      <span className="muted text-[11.5px] font-semibold w-13.5 flex-none">{r.id}</span>
+                    <div key={i_r} className="h-9.5 flex items-center gap-2 text-xs border-b border-b-[#f1f2f5] whitespace-nowrap overflow-hidden pr-2">
+                      <span className="muted text-xs font-semibold w-13.5 flex-none">{r.id}</span>
                       <b className="font-medium text-strong overflow-hidden text-ellipsis" title={r.name}>{r.name}</b>
                     </div>
                   ))}
                 </div>
                 <div className="relative">
-                  <div className="absolute top-0 bottom-0 w-0 border-l-2 border-l-primary z-[2]" style={{ left: `${todayL}%` }}><span className="absolute -bottom-4.75 left-1 text-[11px] text-primary font-semibold bg-white px-0.75 whitespace-nowrap">Hôm nay 04/12</span></div>
+                  <div className="absolute top-0 bottom-0 w-0 border-l-2 border-l-primary z-[2]" style={{ left: `${todayL}%` }}><span className="absolute -bottom-4.75 left-1 text-xs text-primary font-semibold bg-white px-0.75 whitespace-nowrap">Hôm nay 04/12</span></div>
                   {(tlRows || []).map((r, i_r) => (
                     <div key={i_r} className="relative h-9.5 border-b border-b-[#f1f2f5]">
                       {(r.segs || []).map((g, i_g) => (
@@ -516,11 +516,11 @@ export default function GvData() {
             ) : null}
           </div>
           <div className="grid grid-cols-[minmax(0,1fr)_350px] gap-3.5 items-start">
-            <div className="border border-line-strong rounded-[14px] bg-white [box-shadow:0_10px_28px_rgb(16_24_40_/_.08)] flex flex-col">
+            <div className="border border-line-strong rounded-lg bg-white [box-shadow:0_10px_28px_rgb(16_24_40_/_.08)] flex flex-col">
               <div className="flex gap-2.5 items-center py-3 px-3.5 border-b border-b-line flex-wrap">
-                <span className="min-w-55 h-8.5 border border-line-strong rounded-[9px] py-0 px-2.5 inline-flex items-center gap-1.5 text-[13.5px] bg-white text-strong">Tình trạng thời hạn</span>
+                <span className="min-w-55 h-8.5 border border-line-strong rounded-md py-0 px-2.5 inline-flex items-center gap-1.5 text-sm bg-white text-strong">Tình trạng thời hạn</span>
                 {" "}
-                <span className="h-8.5 border border-line-strong rounded-[9px] py-0 px-2.5 inline-flex items-center gap-1.5 text-[13.5px] bg-white text-strong"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i>Công thức</span>
+                <span className="h-8.5 border border-line-strong rounded-md py-0 px-2.5 inline-flex items-center gap-1.5 text-sm bg-white text-strong"><i className="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-[#efe9d6] text-warning text-xs italic font-bold flex-none">ƒ</i>Công thức</span>
                 {" "}
                 <span className="grow" />
                 {" "}
@@ -528,7 +528,7 @@ export default function GvData() {
                 <button className="btn sm primary" type="button">Lưu</button>
               </div>
               <div className="py-3 px-3.5 flex flex-col gap-3">
-                <pre className="m-0 py-2.5 px-0 bg-[#fbfbfc] border border-line-strong rounded-[10px] font-mono text-[12.5px] leading-[1.75] overflow-x-auto" aria-label="Công thức">
+                <pre className="m-0 py-2.5 px-0 bg-subtle-bg border border-line-strong rounded-lg font-mono text-xs leading-[1.75] overflow-x-auto" aria-label="Công thức">
                   {(fLines || []).map((l, i_l) => (
                     <span key={i_l} className={l.cls}>
                       <i className="inline-block w-7.5 text-right pr-2.5 text-[#b4bac4] not-italic flex-none select-none">{l.n}</i>
@@ -538,7 +538,7 @@ export default function GvData() {
                     </span>
                   ))}
                 </pre>
-                <div className="row-between text-[12.5px]">
+                <div className="row-between text-xs">
                   <span className="muted">Kết quả: văn bản · Tô màu theo giá trị</span>
                   <span className="flex gap-1 flex-wrap">
                     {(dsLegend || []).map((g, i_g) => (
@@ -546,17 +546,17 @@ export default function GvData() {
                     ))}
                   </span>
                 </div>
-                <p className="text-[12px] font-semibold text-muted m-0">Trường công thức được dùng</p>
-                <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-y-1 gap-x-2.5 text-[12px] items-baseline">
-                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i> % thời gian còn lại</span>
+                <p className="text-xs font-semibold text-muted m-0">Trường công thức được dùng</p>
+                <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-y-1 gap-x-2.5 text-xs items-baseline">
+                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-[#efe9d6] text-warning text-xs italic font-bold flex-none">ƒ</i> % thời gian còn lại</span>
                   <code className={AUX_CODE}>
                     {"if(date_diff('dd', field('Bắt đầu'), field('Hạn')) <= 0, 0, least(100, greatest(0, round(date_diff('dd', today(), field('Hạn')) * 100 / date_diff('dd', field('Bắt đầu'), field('Hạn')), 2))))"}
                   </code>
                   {" "}
-                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i> Ngưỡng cảnh báo</span>
+                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-[#efe9d6] text-warning text-xs italic font-bold flex-none">ƒ</i> Ngưỡng cảnh báo</span>
                   <code className={AUX_CODE}>unit_setting('Ngưỡng cảnh báo')</code>
                   {" "}
-                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-[5px] bg-[#efe9d6] text-[#5b4210] text-[11px] italic font-bold flex-none">ƒ</i> Số ngày trễ</span>
+                  <span className="muted"><i className="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-[#efe9d6] text-warning text-xs italic font-bold flex-none">ƒ</i> Số ngày trễ</span>
                   <code className={AUX_CODE}>
                     if(field('Trạng thái') = 'Đã hủy', 0, greatest(0, date_diff('dd', field('Hạn'), if(field('Trạng thái') = 'Hoàn thành', todate(field('Hoàn thành lúc')), today()))))
                   </code>
@@ -564,17 +564,17 @@ export default function GvData() {
               </div>
             </div>
             <div className="flex flex-col gap-3">
-              <div className="border border-line rounded-[14px] bg-white p-3.5 flex flex-col gap-2.5">
-                <h3 className="m-0 text-[14.5px] font-semibold text-strong">Ngưỡng cảnh báo · Phòng Tổng hợp</h3>
+              <div className="border border-line rounded-lg bg-white p-3.5 flex flex-col gap-2.5">
+                <h3 className="m-0 text-base font-semibold text-strong">Ngưỡng cảnh báo · Phòng Tổng hợp</h3>
                 <span className="small muted">Cài đặt gói theo đơn vị, đang kế thừa 25% của Công ty Demo. Xem trước các dòng đổi tình trạng trước khi lưu.</span>
                 <div className="grid grid-cols-[repeat(4,1fr)] gap-0.5 p-0.75 bg-[#f2f3f5] rounded-xl" role="radiogroup" aria-label="Ngưỡng cảnh báo">
                   {(thrs || []).map((t, i_t) => (
-                    <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}<small className="text-[10.5px] text-[#9aa1ad] font-medium">{t.sub}</small></button>
+                    <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}<small className="text-xs text-muted font-medium">{t.sub}</small></button>
                   ))}
                 </div>
-                <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-[12.5px]">
+                <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-xs">
                   {(diffs || []).map((d, i_d) => (
-                    <li key={i_d} className="flex flex-wrap gap-1.25 items-center py-1.75 px-2.25 rounded-[9px] bg-[#f9fafb]">
+                    <li key={i_d} className="flex flex-wrap gap-1.25 items-center py-1.75 px-2.25 rounded-md bg-subtle-bg">
                       <b className="text-strong">{d.id}</b>
                       <span className={ST_PILL} style={{ background: `${d.aBg}`, color: `${d.aFg}` }}>{d.a}</span>
                       <span className="muted">→</span>
@@ -584,7 +584,7 @@ export default function GvData() {
                   ))}
                 </ul>
                 {noDiff ? (
-                  <div className="text-[12.5px] leading-[1.6] text-fg bg-[#f9fafb] rounded-[10px] py-2.25 px-2.75">{noDiffText}</div>
+                  <div className="text-xs leading-[1.6] text-fg bg-subtle-bg rounded-lg py-2.25 px-2.75">{noDiffText}</div>
                 ) : null}
                 {thrChanged ? (
                   <div className="row-between">
@@ -595,10 +595,10 @@ export default function GvData() {
               </div>
             </div>
           </div>
-          <b className="text-[14.5px] text-strong">Bảng liên kết với Công việc</b>
+          <b className="text-base text-strong">Bảng liên kết với Công việc</b>
           <div className="grid grid-cols-4 gap-2.5">
             {(links || []).map((l, i_l) => (
-              <div key={i_l} className="border border-line rounded-xl bg-white py-2.5 px-3 flex flex-col gap-1 text-[12.5px] text-[#4b5563]"><b className="text-strong text-[13px] flex gap-1.5 items-center">{l.t}</b><span className="text-[11px] text-muted bg-bg rounded-md py-px px-1.5 self-start">{l.rel}</span><span>{l.d}</span><span className="text-primary">{l.to}</span></div>
+              <div key={i_l} className="border border-line rounded-xl bg-white py-2.5 px-3 flex flex-col gap-1 text-xs text-subtle"><b className="text-strong text-sm flex gap-1.5 items-center">{l.t}</b><span className="text-xs text-muted bg-bg rounded-md py-px px-1.5 self-start">{l.rel}</span><span>{l.d}</span><span className="text-primary">{l.to}</span></div>
             ))}
           </div>
         </div>

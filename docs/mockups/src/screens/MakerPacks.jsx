@@ -97,10 +97,10 @@ const TEMPLATES = [
 // Lớp dùng chung của màn
 const STAT = "border border-line rounded-xl bg-white py-2.5 px-3.5 flex flex-col gap-0.5 no-underline";
 const COLS = "grid grid-cols-[minmax(0,1.1fr)_108px_128px_96px_88px_74px_96px_minmax(0,1fr)] gap-3 items-center px-5";
-const TH = COLS + " py-2.5 text-[12.5px] font-medium text-muted bg-[#fbfbfc]";
+const TH = COLS + " py-2.5 text-xs font-medium text-muted bg-subtle-bg";
 const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-card)]";
 const CARD = SEC + " p-4.5 flex flex-col gap-3";
-const H3 = "m-0 text-[15px] font-semibold text-strong";
+const H3 = "m-0 text-base font-semibold text-strong";
 const NUM = "tabular-nums";
 
 function Dialog({ title, wide, children, onClose }) {
@@ -167,12 +167,12 @@ export default function MakerPacks() {
               {s.menu ? (
                 <div className="sel-pop left-auto right-0 w-[340px] top-[calc(100%+6px)]" role="menu">
                   <button className="sel-opt w-full border-0 bg-transparent hover:bg-hover [font:inherit] text-left items-start justify-start gap-3 py-2.5" type="button" role="menuitem" onClick={() => openCreate("blank")}>
-                    <span className="w-8 h-8 rounded-lg bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={D.plus} s={16} /></span>
-                    <span><b className="block font-semibold text-strong text-[13.5px]">Từ đầu</b><small className="text-[12px]">Không gian trống, bảng thử trong kobo_dev</small></span>
+                    <span className="w-8 h-8 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.plus} s={16} /></span>
+                    <span><b className="block font-semibold text-strong text-sm">Từ đầu</b><small className="text-xs">Không gian trống, bảng thử trong kobo_dev</small></span>
                   </button>
                   <button className="sel-opt w-full border-0 bg-transparent hover:bg-hover [font:inherit] text-left items-start justify-start gap-3 py-2.5" type="button" role="menuitem" onClick={() => openCreate("tpl")}>
-                    <span className="w-8 h-8 rounded-lg bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={D.grid} s={16} /></span>
-                    <span><b className="block font-semibold text-strong text-[13.5px]">Từ mẫu khởi đầu</b><small className="text-[12px]">6 mẫu có sẵn bảng, biểu mẫu, trang và luồng</small></span>
+                    <span className="w-8 h-8 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.grid} s={16} /></span>
+                    <span><b className="block font-semibold text-strong text-sm">Từ mẫu khởi đầu</b><small className="text-xs">6 mẫu có sẵn bảng, biểu mẫu, trang và luồng</small></span>
                   </button>
                 </div>
               ) : null}
@@ -181,7 +181,7 @@ export default function MakerPacks() {
 
           <div className="grid grid-cols-5 gap-3">
             {STATS.map((x) => {
-              const body = (<><b className={`text-[22px] leading-[1.2] font-bold text-strong ${NUM} ${x.cls || ""}`}>{x.n}</b><small className="text-[12.5px] text-muted">{x.t}</small></>);
+              const body = (<><b className={`text-xl leading-[1.2] font-bold text-strong ${NUM} ${x.cls || ""}`}>{x.n}</b><small className="text-xs text-muted">{x.t}</small></>);
               return x.href
                 ? <a key={x.t} className={`${STAT} hover:border-error-line`} href={x.href}>{body}</a>
                 : <div key={x.t} className={STAT}>{body}</div>;
@@ -192,7 +192,7 @@ export default function MakerPacks() {
             {tabs.map(([k, label, n]) => (
               <button key={k} className={s.tab === k ? "on" : ""} type="button" role="tab" aria-selected={s.tab === k} onClick={() => set({ tab: k })}>
                 {label}
-                <span className={`ml-1.5 inline-flex min-w-5 h-5 px-1.5 items-center justify-center rounded-full text-[11.5px] font-semibold ${s.tab === k ? "bg-strong text-white" : "bg-[#eceef2] text-muted"}`}>{n}</span>
+                <span className={`ml-1.5 inline-flex min-w-5 h-5 px-1.5 items-center justify-center rounded-full text-xs font-semibold ${s.tab === k ? "bg-strong text-white" : "bg-sunken text-muted"}`}>{n}</span>
               </button>
             ))}
           </div>
@@ -203,43 +203,43 @@ export default function MakerPacks() {
                 <span>Gói</span><span>Tầng</span><span>Phiên bản</span><span>Người bảo trì</span><span>Đơn vị dùng</span><span>Lỗi 7 ngày</span><span>Phản hồi</span><span>Việc tiếp theo</span>
               </div>
               {PACKS.map((p) => (
-                <div key={p.id} role="row" className={`${COLS} py-3.5 border-t border-t-line text-[13.5px] ${p.href ? "cursor-pointer hover:bg-[#f8f9fb]" : ""}`} onClick={p.href ? () => go(p.href) : undefined}>
+                <div key={p.id} role="row" className={`${COLS} py-3.5 border-t border-t-line text-sm ${p.href ? "cursor-pointer hover:bg-[#f8f9fb]" : ""}`} onClick={p.href ? () => go(p.href) : undefined}>
                   <span className="flex gap-2.5 items-center min-w-0">
-                    <span className="w-8.5 h-8.5 rounded-[10px] bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={p.ic} /></span>
+                    <span className="w-8.5 h-8.5 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={p.ic} /></span>
                     <span className="min-w-0">
                       {p.href
-                        ? <a className="block font-semibold text-[14px] text-strong no-underline hover:text-primary hover:underline leading-[1.3]" href={p.href} onClick={(e) => e.stopPropagation()}>{p.name}</a>
-                        : <b className="block font-semibold text-[14px] text-strong leading-[1.3]">{p.name}</b>}
-                      <small className="text-[12px] truncate">{p.desc}</small>
+                        ? <a className="block font-semibold text-base text-strong no-underline hover:text-primary hover:underline leading-[1.3]" href={p.href} onClick={(e) => e.stopPropagation()}>{p.name}</a>
+                        : <b className="block font-semibold text-base text-strong leading-[1.3]">{p.name}</b>}
+                      <small className="text-xs truncate">{p.desc}</small>
                     </span>
                   </span>
                   <span><span className={TIER[p.tier].c}>{TIER[p.tier].t}</span></span>
                   <span className="leading-[1.35]">
                     <span className="block text-strong font-medium">{p.ver}</span>
-                    {p.ver2 ? <small className={`text-[12px] ${p.ver2Cls}`}>{p.ver2}</small> : null}
+                    {p.ver2 ? <small className={`text-xs ${p.ver2Cls}`}>{p.ver2}</small> : null}
                   </span>
                   <span className="leading-[1.35]">
                     {p.maint.map((m) => <span key={m} className="block whitespace-nowrap">{m}</span>)}
                   </span>
                   <span className="leading-[1.35]">
-                    {p.unitsPre ? <small className="text-[12px]">{p.unitsPre}</small> : null}
+                    {p.unitsPre ? <small className="text-xs">{p.unitsPre}</small> : null}
                     <span className={`block ${NUM}`}>{p.units}</span>
-                    {p.people ? <small className={`text-[12px] ${NUM}`}>{p.people}</small> : null}
+                    {p.people ? <small className={`text-xs ${NUM}`}>{p.people}</small> : null}
                   </span>
                   <span>
                     {p.err === null
                       ? <span className="text-muted">–</span>
                       : p.err > 0
-                        ? <a className={`chip chip-err no-underline hover:underline ${NUM} text-[12.5px] font-semibold`} href="#/PackHealth?view=owner" onClick={(e) => e.stopPropagation()} title="Mở Sức khỏe gói">{p.err} lỗi</a>
+                        ? <a className={`chip chip-err no-underline hover:underline ${NUM} text-xs font-semibold`} href="#/PackHealth?view=owner" onClick={(e) => e.stopPropagation()} title="Mở Sức khỏe gói">{p.err} lỗi</a>
                         : <a className={`text-fg no-underline hover:underline ${NUM}`} href="#/PackHealth?view=owner" onClick={(e) => e.stopPropagation()} title="Mở Sức khỏe gói">0</a>}
                   </span>
                   <span className="leading-[1.35]">
                     <span className={`block ${NUM}`}>{p.fb}</span>
-                    {p.fbOpen ? <small className="text-[12px] text-warning">{p.fbOpen} chưa trả lời</small> : null}
+                    {p.fbOpen ? <small className="text-xs text-warning">{p.fbOpen} chưa trả lời</small> : null}
                   </span>
                   <span className={`flex gap-1.5 items-start leading-[1.4] ${p.nextCls}`}>
                     <Ic d={p.nextIc} s={15} className="flex-none mt-0.5" />
-                    <span className="text-[13px]">{p.next}</span>
+                    <span className="text-sm">{p.next}</span>
                   </span>
                 </div>
               ))}
@@ -248,18 +248,18 @@ export default function MakerPacks() {
 
           {s.tab === "invited" ? (
             <section className={SEC + " overflow-hidden"} aria-label="Gói được mời thử">
-              <div className="grid grid-cols-[minmax(0,1.6fr)_150px_110px_150px_140px_auto] gap-3 items-center px-5 py-2.5 text-[12.5px] font-medium text-muted bg-[#fbfbfc]">
+              <div className="grid grid-cols-[minmax(0,1.6fr)_150px_110px_150px_140px_auto] gap-3 items-center px-5 py-2.5 text-xs font-medium text-muted bg-subtle-bg">
                 <span>Gói</span><span>Đơn vị mời</span><span>Phiên bản</span><span>Mời ngày</span><span>Trạng thái</span><span className="w-[214px]" />
               </div>
               {INVITED.map((x) => (
-                <div key={x.name} className="grid grid-cols-[minmax(0,1.6fr)_150px_110px_150px_140px_auto] gap-3 items-center px-5 py-3.5 border-t border-t-line text-[13.5px]">
+                <div key={x.name} className="grid grid-cols-[minmax(0,1.6fr)_150px_110px_150px_140px_auto] gap-3 items-center px-5 py-3.5 border-t border-t-line text-sm">
                   <span className="flex gap-2.5 items-center min-w-0">
-                    <span className="w-8.5 h-8.5 rounded-[10px] bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={D.book} /></span>
-                    <span className="min-w-0"><b className="block font-semibold text-[14px] text-strong">{x.name}</b><small className="text-[12px] truncate">{x.by}</small></span>
+                    <span className="w-8.5 h-8.5 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.book} /></span>
+                    <span className="min-w-0"><b className="block font-semibold text-base text-strong">{x.name}</b><small className="text-xs truncate">{x.by}</small></span>
                   </span>
                   <span>{x.from}</span>
                   <span className={`text-strong font-medium ${NUM}`}>{x.ver}</span>
-                  <span className="leading-[1.35]"><span className="block">{x.at}</span><small className="text-[12px]">mời đến {x.until}</small></span>
+                  <span className="leading-[1.35]"><span className="block">{x.at}</span><small className="text-xs">mời đến {x.until}</small></span>
                   <span><span className="chip chip-plain">{x.st}</span></span>
                   <span className="flex gap-2 justify-end w-[214px]">
                     <button className="btn sm" type="button">Từ chối</button>
@@ -267,7 +267,7 @@ export default function MakerPacks() {
                   </span>
                 </div>
               ))}
-              <p className="small muted m-0 px-5 py-3 border-t border-t-line bg-[#fbfbfc]">Chạy thử trên dữ liệu mẫu của gói, không đụng dữ liệu của Phòng Tổng hợp. Góp ý của bạn đến thẳng người bảo trì.</p>
+              <p className="small muted m-0 px-5 py-3 border-t border-t-line bg-subtle-bg">Chạy thử trên dữ liệu mẫu của gói, không đụng dữ liệu của Phòng Tổng hợp. Góp ý của bạn đến thẳng người bảo trì.</p>
             </section>
           ) : null}
 
@@ -275,24 +275,24 @@ export default function MakerPacks() {
             <section className={SEC + " overflow-hidden"} aria-label="Đề nghị loại mới">
               <div className="flex items-center gap-3 px-5 py-3.5 border-b border-b-line">
                 <div className="flex-1 min-w-0">
-                  <b className="block text-[14.5px] text-strong">Đề nghị gửi đội phát triển</b>
-                  <small className="text-[12.5px]">Khi gói cần một loại bảng, trường, phần tử trang hay bước luồng chưa có.</small>
+                  <b className="block text-base text-strong">Đề nghị gửi đội phát triển</b>
+                  <small className="text-xs">Khi gói cần một loại bảng, trường, phần tử trang hay bước luồng chưa có.</small>
                 </div>
                 <button className="btn sm primary" type="button" onClick={() => set({ dlg: "req" })}><Ic d={D.plus} s={15} />Gửi đề nghị loại mới</button>
               </div>
-              <div className="grid grid-cols-[minmax(0,1.5fr)_160px_130px_90px_minmax(0,1.2fr)] gap-3 items-center px-5 py-2.5 text-[12.5px] font-medium text-muted bg-[#fbfbfc]">
+              <div className="grid grid-cols-[minmax(0,1.5fr)_160px_130px_90px_minmax(0,1.2fr)] gap-3 items-center px-5 py-2.5 text-xs font-medium text-muted bg-subtle-bg">
                 <span>Đề nghị</span><span>Cho gói</span><span>Trạng thái</span><span>Gửi ngày</span><span>Phản hồi của đội phát triển</span>
               </div>
               {s.reqs.map((r, i) => (
-                <div key={r.name + i} className="grid grid-cols-[minmax(0,1.5fr)_160px_130px_90px_minmax(0,1.2fr)] gap-3 items-center px-5 py-3.5 border-t border-t-line text-[13.5px]">
+                <div key={r.name + i} className="grid grid-cols-[minmax(0,1.5fr)_160px_130px_90px_minmax(0,1.2fr)] gap-3 items-center px-5 py-3.5 border-t border-t-line text-sm">
                   <span className="flex gap-2.5 items-center min-w-0">
-                    <span className="w-8.5 h-8.5 rounded-[10px] bg-warning-bg text-warning inline-flex items-center justify-center flex-none"><Ic d={D.bulb} /></span>
-                    <span className="min-w-0"><b className="block font-semibold text-[14px] text-strong">{r.name}</b><small className="text-[12px] truncate">{r.why}</small></span>
+                    <span className="w-8.5 h-8.5 rounded-lg bg-warning-bg text-warning inline-flex items-center justify-center flex-none"><Ic d={D.bulb} /></span>
+                    <span className="min-w-0"><b className="block font-semibold text-base text-strong">{r.name}</b><small className="text-xs truncate">{r.why}</small></span>
                   </span>
                   <span>{r.use}</span>
                   <span><span className={r.chip}>{r.st}</span></span>
                   <span className={NUM}>{r.at}</span>
-                  <span className="text-[13px] text-muted">{r.reply}</span>
+                  <span className="text-sm text-muted">{r.reply}</span>
                 </div>
               ))}
             </section>
@@ -310,18 +310,18 @@ export default function MakerPacks() {
                   return (
                     <li key={t.id} className="flex gap-3 items-start py-2.5 border-t border-t-line first:border-t-0 first:pt-0.5">
                       <button
-                        className={`w-5 h-5 mt-0.5 rounded-full border-[1.5px] inline-flex items-center justify-center flex-none cursor-pointer p-0 ${done ? "bg-success border-success text-white" : "bg-white border-line-strong text-transparent hover:border-[#c3c8d1]"}`}
+                        className={`w-5 h-5 mt-0.5 rounded-full border-[1.5px] inline-flex items-center justify-center flex-none cursor-pointer p-0 ${done ? "bg-success border-success text-white" : "bg-white border-line-strong text-transparent hover:border-line-strong"}`}
                         type="button" aria-pressed={done} aria-label={done ? "Bỏ đánh dấu xong" : "Đánh dấu xong"}
                         onClick={() => set({ done: { ...s.done, [t.id]: !done } })}
                       >
                         <Ic d={D.check} s={12} w={2.6} />
                       </button>
                       <span className="flex-1 min-w-0">
-                        <span className={`block text-[13.5px] leading-[1.4] ${done ? "line-through text-muted" : "text-strong font-medium"}`}>{t.t}</span>
+                        <span className={`block text-sm leading-[1.4] ${done ? "line-through text-muted" : "text-strong font-medium"}`}>{t.t}</span>
                         <span className="flex gap-3 items-center mt-0.5">
-                          <small className={`text-[12px] flex gap-1 items-center ${t.tone === "err" && !done ? "text-error" : ""}`}><Ic d={t.ic} s={12} />{t.meta}</small>
+                          <small className={`text-xs flex gap-1 items-center ${t.tone === "err" && !done ? "text-error" : ""}`}><Ic d={t.ic} s={12} />{t.meta}</small>
                           <span className="grow" />
-                          {!done ? <a className="text-[12.5px] font-medium no-underline hover:underline inline-flex items-center gap-0.5" href={t.href}>{t.act}<Ic d={D.arrow} s={13} w={2} /></a> : null}
+                          {!done ? <a className="text-xs font-medium no-underline hover:underline inline-flex items-center gap-0.5" href={t.href}>{t.act}<Ic d={D.arrow} s={13} w={2} /></a> : null}
                         </span>
                       </span>
                     </li>
@@ -335,7 +335,7 @@ export default function MakerPacks() {
                 <h3 className={H3}>Quyền dựng của tôi</h3>
                 <span className="chip chip-ok">Đang hiệu lực</span>
               </div>
-              <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-[13.5px]">
+              <ul className="list-none m-0 p-0 flex flex-col gap-2.5 text-sm">
                 <li className="flex gap-2.5 items-start"><Ic d={D.key} s={16} className="text-muted flex-none mt-0.5" /><span>Do Nguyễn Văn An cấp ngày 15/10/2026</span></li>
                 <li className="flex gap-2.5 items-start"><Ic d={D.unit} s={16} className="text-muted flex-none mt-0.5" /><span>Phạm vi: Phòng Tổng hợp và đơn vị con</span></li>
                 <li className="flex gap-2.5 items-start"><Ic d={D.shield} s={16} className="text-muted flex-none mt-0.5" /><span>Tự phát hành tới tầng Chia sẻ có mời. Tầng Toàn công ty cần duyệt kho.</span></li>
@@ -345,13 +345,13 @@ export default function MakerPacks() {
                   {[["Trong đơn vị", 1], ["Chia sẻ có mời", 1], ["Toàn công ty", 0], ["Chính thức", 0]].map(([t, ok]) => (
                     <div key={t} className="flex flex-col gap-1.5">
                       <span className={`h-1.5 rounded-full ${ok ? "bg-success" : "bg-[#e3e6eb]"}`} />
-                      <span className={`text-[11px] leading-[1.3] whitespace-nowrap ${ok ? "text-success font-medium" : "text-muted"}`}>{t}</span>
+                      <span className={`text-xs leading-[1.3] whitespace-nowrap ${ok ? "text-success font-medium" : "text-muted"}`}>{t}</span>
                     </div>
                   ))}
                 </div>
-                <div className="flex gap-4 mt-2 text-[11.5px] text-muted">
+                <div className="flex gap-4 mt-2 text-xs text-muted">
                   <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-success" />Tự phát hành</span>
-                  <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-[#d4d8df]" />Cần duyệt kho</span>
+                  <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-line-strong" />Cần duyệt kho</span>
                 </div>
               </div>
             </section>
@@ -361,7 +361,7 @@ export default function MakerPacks() {
               <ul className="list-none m-0 -mx-2 p-0 flex flex-col">
                 {[[D.book, "Hướng dẫn dựng gói", ""], [D.grid, "Mẫu khởi đầu", "6"], [D.people, "Kênh hỏi đáp của người dựng", ""]].map(([ic, t, n]) => (
                   <li key={t}>
-                    <a className="flex gap-2.5 items-center px-2 py-2 rounded-[10px] no-underline text-fg hover:bg-hover text-[13.5px]" href="#" onClick={t === "Mẫu khởi đầu" ? (e) => { e.preventDefault(); set({ dlg: "tpl" }); } : undefined}>
+                    <a className="flex gap-2.5 items-center px-2 py-2 rounded-lg no-underline text-fg hover:bg-hover text-sm" href="#" onClick={t === "Mẫu khởi đầu" ? (e) => { e.preventDefault(); set({ dlg: "tpl" }); } : undefined}>
                       <span className="w-7.5 h-7.5 rounded-lg bg-bg text-muted inline-flex items-center justify-center flex-none"><Ic d={ic} s={16} /></span>
                       <span className="flex-1 min-w-0">{t}{n ? <span className="text-muted"> ({n})</span> : null}</span>
                       <Ic d={D.arrow} s={15} className="text-muted flex-none" />
@@ -396,9 +396,9 @@ export default function MakerPacks() {
               const on = s.tpl === t.id;
               return (
                 <button key={t.id} type="button" role="radio" aria-checked={on} onClick={() => set({ tpl: t.id })}
-                  className={`flex gap-2.5 items-start text-left p-3 rounded-xl border cursor-pointer [font:inherit] ${on ? "border-primary bg-[#f2f5fc]" : "border-line-strong bg-white hover:border-[#c3c8d1]"}`}>
-                  <span className={`w-4 h-4 mt-0.5 rounded-full border-[1.5px] flex-none ${on ? "border-primary [box-shadow:inset_0_0_0_3px_#fff] bg-primary" : "border-[#c3c8d1] bg-white"}`} />
-                  <span><b className="block text-[13.5px] font-semibold text-strong">{t.t}</b><small className="text-[12px] leading-[1.4] mt-0.5">{t.d}</small></span>
+                  className={`flex gap-2.5 items-start text-left p-3 rounded-xl border cursor-pointer [font:inherit] ${on ? "border-primary bg-primary-50" : "border-line-strong bg-white hover:border-line-strong"}`}>
+                  <span className={`w-4 h-4 mt-0.5 rounded-full border-[1.5px] flex-none ${on ? "border-primary [box-shadow:inset_0_0_0_3px_#fff] bg-primary" : "border-line-strong bg-white"}`} />
+                  <span><b className="block text-sm font-semibold text-strong">{t.t}</b><small className="text-xs leading-[1.4] mt-0.5">{t.d}</small></span>
                 </button>
               );
             })}

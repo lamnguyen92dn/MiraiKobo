@@ -243,26 +243,26 @@ const REVIEWS = [
 const ALL = PACKS.concat([GV_SET], GV_PACKS);
 const verGe = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return true; };
 // Lớp Tailwind dùng chung của màn.
-const ROLE_BTN_BASE = 'w-full flex items-center justify-between gap-2 h-8.5 py-0 px-2.5 border rounded-[10px] [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer';
+const ROLE_BTN_BASE = 'w-full flex items-center justify-between gap-2 h-8.5 py-0 px-2.5 border rounded-lg [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer';
 const ROLE_BTN = { '': ROLE_BTN_BASE + ' border-line-strong bg-white text-strong', inh: ROLE_BTN_BASE + ' border-line-strong border-dashed bg-white text-muted', err: ROLE_BTN_BASE + ' border-[#fb2c36] bg-error-bg text-strong' };
-const ROLE_SRC = { '': 'text-[11.5px] mt-0.75 text-muted', err: 'text-[11.5px] mt-0.75 text-error', warn: 'text-[11.5px] mt-0.75 text-[#b45309]' };
+const ROLE_SRC = { '': 'text-xs mt-0.75 text-muted', err: 'text-xs mt-0.75 text-error', warn: 'text-xs mt-0.75 text-[#b45309]' };
 const UG_ROW = 'grid grid-cols-[minmax(0,1fr)_90px_230px] gap-3 items-center py-2.25 px-3.5 border-t border-t-line first:border-t-0';
-const UG_HEAD = UG_ROW + ' text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]';
+const UG_HEAD = UG_ROW + ' text-xs text-muted font-semibold bg-subtle-bg rounded-[12px_12px_0_0]';
 const UGA_ROW = 'grid grid-cols-[minmax(0,1fr)_64px_230px_164px] gap-3 items-center py-2.25 px-3.5 border-t border-t-line first:border-t-0';
-const UGA_HEAD = UGA_ROW + ' text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]';
+const UGA_HEAD = UGA_ROW + ' text-xs text-muted font-semibold bg-subtle-bg rounded-[12px_12px_0_0]';
 const VR_ROW = 'grid grid-cols-[minmax(0,1fr)_76px_124px_212px] gap-3 items-center py-2.5 px-3.5 border-t border-t-line first:border-t-0';
-const VR_HEAD = VR_ROW + ' text-[12px] text-muted font-semibold bg-[#fbfbfc] rounded-[12px_12px_0_0]';
+const VR_HEAD = VR_ROW + ' text-xs text-muted font-semibold bg-subtle-bg rounded-[12px_12px_0_0]';
 const VMENU = 'absolute right-0 z-40 w-65 p-1 rounded-xl border border-line bg-white [box-shadow:var(--elevation-popover)] flex flex-col';
-const VMI = 'flex gap-2.5 items-center w-full min-h-9 px-2.5 py-1.5 rounded-lg border-0 bg-transparent text-left [font:inherit] text-[13.5px] text-fg cursor-pointer hover:bg-hover disabled:text-muted disabled:cursor-not-allowed disabled:hover:bg-transparent';
+const VMI = 'flex gap-2.5 items-center w-full min-h-9 px-2.5 py-1.5 rounded-lg border-0 bg-transparent text-left [font:inherit] text-sm text-fg cursor-pointer hover:bg-hover disabled:text-muted disabled:cursor-not-allowed disabled:hover:bg-transparent';
 const DOTS = 'w-8 h-8 rounded-lg border-0 inline-flex items-center justify-center cursor-pointer text-muted hover:bg-hover hover:text-fg';
 const RV_GRID = 'grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_120px_90px] gap-3 items-center py-2.5 px-3.5 w-full [font-family:inherit] text-left';
-const RV_HEAD = RV_GRID + ' border-0 bg-[#fbfbfc] text-[12px] text-muted font-semibold cursor-default rounded-[12px_12px_0_0]';
-const rvRow = (on) => RV_GRID + ' border-t border-t-line border-l-0 border-r-0 border-b-0 text-[13.5px] text-inherit cursor-pointer ' + (on ? 'bg-[#f2f5fc]' : 'bg-white hover:bg-[#fbfbfc]');
-const TREE = 'list-none m-0 p-0 text-[13px] leading-[1.5]';
+const RV_HEAD = RV_GRID + ' border-0 bg-subtle-bg text-xs text-muted font-semibold cursor-default rounded-[12px_12px_0_0]';
+const rvRow = (on) => RV_GRID + ' border-t border-t-line border-l-0 border-r-0 border-b-0 text-sm text-inherit cursor-pointer ' + (on ? 'bg-primary-50' : 'bg-white hover:bg-subtle-bg');
+const TREE = 'list-none m-0 p-0 text-sm leading-[1.5]';
 const TREE_K = 'font-semibold text-strong flex gap-1.5 items-center';
-const TREE_V = 'pl-5.5 text-[#4b5563]';
+const TREE_V = 'pl-5.5 text-subtle';
 const PM_PICK_ROW = 'grid grid-cols-[56px_minmax(0,1fr)] gap-2.5 items-center';
-const PM_DL = 'list-none mt-0.5 mb-0 mx-0 p-0 border border-line rounded-[10px]';
+const PM_DL = 'list-none mt-0.5 mb-0 mx-0 p-0 border border-line rounded-lg';
 const isOn = (p) => p.st === 'installed' || p.st === 'update';
 const nm = (p) => p.short || p.name;
 
@@ -566,7 +566,7 @@ function usePackManage() {
     isList: tab !== 'review' && view === 'list',
     isDetail: tab !== 'review' && view === 'detail',
     isReview: tab === 'review',
-    cats: CATS.map(([id, label]) => ({ label, n: id === 'all' ? inTab.length : inTab.filter((x) => x.cat === id).length, cls: 'w-full flex justify-between items-center py-2 px-2.5 border-0 rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] cursor-pointer text-left ' + (id === cat ? 'bg-[#f2f5fc] text-primary font-semibold' : 'bg-transparent hover:bg-bg text-fg [font-weight:inherit]'), pick: () => setState({ cat: id }) })),
+    cats: CATS.map(([id, label]) => ({ label, n: id === 'all' ? inTab.length : inTab.filter((x) => x.cat === id).length, cls: 'w-full flex justify-between items-center py-2 px-2.5 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer text-left ' + (id === cat ? 'bg-primary-50 text-primary font-semibold' : 'bg-transparent hover:bg-bg text-fg [font-weight:inherit]'), pick: () => setState({ cat: id }) })),
     listHint: tab === 'shared' ? 'Gói do đơn vị tự làm, đã qua duyệt. Cài bản sao; đơn vị làm gói vẫn giữ bản gốc.' : 'Gói do MiraiKobo và plugin đã cài cung cấp.',
     sections,
     back: () => setState({ view: 'list', openRole: null, verMenu: null, dlg: null }),
@@ -623,7 +623,7 @@ export default function PackManage() {
                 </label>
                 <ul className="list-none mt-2.5 mb-0 mx-0 p-0 flex flex-col gap-0.5">
                   {(cats || []).map((c, i_c) => (
-                    <li key={i_c}><button className={c.cls} type="button" onClick={c.pick}><span>{c.label}</span><small className="text-[#9aa1ad] font-medium">{c.n}</small></button></li>
+                    <li key={i_c}><button className={c.cls} type="button" onClick={c.pick}><span>{c.label}</span><small className="text-muted font-medium">{c.n}</small></button></li>
                   ))}
                 </ul>
                 <p className="small muted mt-3.5 mb-0 mx-1">{listHint}</p>
@@ -631,22 +631,22 @@ export default function PackManage() {
               <div>
                 {(sections || []).map((sec, i_sec) => (
                   <section key={i_sec} className="flex flex-col gap-2.5 mb-5.5">
-                    <div className="text-[12px] tracking-[.06em] uppercase text-muted font-semibold">{sec.label}</div>
+                    <div className="text-xs tracking-[.06em] uppercase text-muted font-semibold">{sec.label}</div>
                     <div className="grid grid-cols-3 gap-3">
                       {(sec.items || []).map((p, i_p) => (
                         <Fragment key={i_p}>
                           {" "}
-                          <button className="flex flex-col gap-2 p-3.5 border border-line-strong rounded-[14px] bg-white hover:border-[#b9c6e4] hover:[box-shadow:0_4px_16px_rgb(16_24_40_/_.06)] [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer min-h-29.5" type="button" onClick={p.open}>
+                          <button className="flex flex-col gap-2 p-3.5 border border-line-strong rounded-lg bg-white hover:border-primary-200 hover:[box-shadow:0_4px_16px_rgb(16_24_40_/_.06)] [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer min-h-29.5" type="button" onClick={p.open}>
                             <span className="flex gap-2.5 items-center">
-                              <span className="w-8.5 h-8.5 rounded-[10px] bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
+                              <span className="w-8.5 h-8.5 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d={p.d} />
                                 </svg>
                               </span>
-                              <span className="flex-1 min-w-0"><span className="block font-semibold text-[14px] text-strong leading-[1.3]">{p.name}</span><small>{p.by}</small></span>
+                              <span className="flex-1 min-w-0"><span className="block font-semibold text-base text-strong leading-[1.3]">{p.name}</span><small>{p.by}</small></span>
                             </span>
                             {" "}
-                            <span className="text-[12.5px] text-[#4b5563] leading-[1.45]">{p.desc}</span>
+                            <span className="text-xs text-subtle leading-[1.45]">{p.desc}</span>
                             {" "}
                             <span className="flex gap-1.5 mt-auto flex-wrap">
                               {(p.tags || []).map((tg, i_tg) => (
@@ -665,7 +665,7 @@ export default function PackManage() {
           ) : null}
           {isDetail ? (
             <div className="relative grid grid-cols-[300px_minmax(0,1fr)] border border-line rounded-2xl bg-white overflow-hidden min-h-190">
-              <aside className="border-r border-r-line p-4 flex flex-col gap-3.5 bg-[#fbfbfc]">
+              <aside className="border-r border-r-line p-4 flex flex-col gap-3.5 bg-subtle-bg">
                 <button className="link self-start inline-flex gap-1.5 items-center" type="button" onClick={back}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M15 6l-6 6 6 6" />
@@ -673,14 +673,14 @@ export default function PackManage() {
                   Quay lại danh sách
                 </button>
                 <div className="flex gap-3 items-center">
-                  <span className="w-12 h-12 rounded-[14px] bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
+                  <span className="w-12 h-12 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d={p.d} />
                     </svg>
                   </span>
-                  <div className="min-w-0"><h2 className="text-[18px] m-0">{p.name}</h2><small>{p.by} · v{p.verLabel}</small></div>
+                  <div className="min-w-0"><h2 className="text-lg m-0">{p.name}</h2><small>{p.by} · v{p.verLabel}</small></div>
                 </div>
-                <p className="m-0 text-[13.5px]">{p.desc}</p>
+                <p className="m-0 text-sm">{p.desc}</p>
                 <div className="flex gap-1.5 flex-wrap"><span className="chip chip-plain">{p.catLabel}</span><span className={p.chip}>{p.status}</span></div>
                 <div>
                   <h4 className="mt-0 mb-1.5 mx-0">Bên trong có</h4>
@@ -792,14 +792,14 @@ export default function PackManage() {
                       <button className="btn sm" type="button">+ Thêm đơn vị hoặc nhóm</button>
                     </div>
                     {strip ? (
-                      <div className="flex items-center gap-2.5 py-2.5 px-3.5 rounded-xl border border-[#d6e0f5] bg-[#f2f5fc] text-[13.5px]">
+                      <div className="flex items-center gap-2.5 py-2.5 px-3.5 rounded-xl border border-[#d6e0f5] bg-primary-50 text-sm">
                         <svg className="text-primary flex-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d={I.layers} />
                         </svg>
                         <span className="grow min-w-0">
                           <b className="font-semibold text-strong">{strip.main}</b>
                           {(strip.rest || []).map((x, i_x) => (
-                            <span key={i_x} className="text-[#4b5563] tabular-nums"> · {x}</span>
+                            <span key={i_x} className="text-subtle tabular-nums"> · {x}</span>
                           ))}
                         </span>
                         <a className="link inline-flex items-center gap-1 font-medium whitespace-nowrap" href={strip.href}>
@@ -813,9 +813,9 @@ export default function PackManage() {
                     <div className="border border-line rounded-xl" role="table" aria-label="Quyền và phiên bản của đơn vị với gói">
                       <div className={UGA_HEAD} role="row"><span>Đơn vị</span><span>Số người</span><span>Quyền với gói</span><span>Phiên bản</span></div>
                       {(units || []).map((u, i_u) => (
-                        <div key={i_u} className={`${UGA_ROW} text-[13.5px]`} role="row">
+                        <div key={i_u} className={`${UGA_ROW} text-sm`} role="row">
                           <span className="flex gap-2 items-center min-w-0" style={{ paddingLeft: `${u.pad}px` }}>
-                            <span className="avatar w-6.5 h-6.5 text-[11px] flex-none">{u.ab}</span>
+                            <span className="avatar w-6.5 h-6.5 text-xs flex-none">{u.ab}</span>
                             <span className="min-w-0"><b className="font-medium block">{u.name}</b><small>{u.sub}</small></span>
                           </span>
                           {" "}
@@ -832,8 +832,8 @@ export default function PackManage() {
                               <div className="sel-pop left-auto right-0 w-75 top-10" role="listbox">
                                 {(u.opts || []).map((o, i_o) => (
                                   <div key={i_o} className={`${o.cls} items-start flex-col gap-0.5`} role="option" aria-selected={o.on} onClick={o.pick}>
-                                    <b className="font-semibold text-[13px]">{o.label}</b>
-                                    <small className="text-[12px]">{o.desc}</small>
+                                    <b className="font-semibold text-sm">{o.label}</b>
+                                    <small className="text-xs">{o.desc}</small>
                                   </div>
                                 ))}
                               </div>
@@ -851,8 +851,8 @@ export default function PackManage() {
                                 {u.ver.open ? (
                                   <div className={`${VMENU} ${u.ver.up ? 'bottom-[calc(100%+4px)]' : 'top-[calc(100%+4px)]'}`} role="menu" aria-label={`Phiên bản của ${u.name}`}>
                                     <div className="px-2.5 pt-1.5 pb-1.5 mb-0.5 border-b border-b-line leading-[1.35]">
-                                      <b className="block text-[13px] font-semibold text-strong truncate">{u.name}</b>
-                                      <small className="text-[12px] tabular-nums">Đang ở {u.ver.v}</small>
+                                      <b className="block text-sm font-semibold text-strong truncate">{u.name}</b>
+                                      <small className="text-xs tabular-nums">Đang ở {u.ver.v}</small>
                                     </div>
                                     {(u.ver.items || []).map((it2, i_it) => (
                                       <button key={i_it} className={VMI} type="button" role="menuitem" disabled={it2.dis} onClick={it2.act}>
@@ -860,7 +860,7 @@ export default function PackManage() {
                                           <path d={it2.d} />
                                         </svg>
                                         <span className="flex-1 tabular-nums">{it2.label}</span>
-                                        {it2.hint ? <span className="text-[11.5px] text-muted">{it2.hint}</span> : null}
+                                        {it2.hint ? <span className="text-xs text-muted">{it2.hint}</span> : null}
                                       </button>
                                     ))}
                                   </div>
@@ -901,9 +901,9 @@ export default function PackManage() {
                         ))}
                       </div>
                       {(setRows || []).map((r, i_r) => (
-                        <div key={i_r} className={`${UG_ROW} text-[13.5px]`} role="row" style={{ gridTemplateColumns: `${setCols}` }}>
+                        <div key={i_r} className={`${UG_ROW} text-sm`} role="row" style={{ gridTemplateColumns: `${setCols}` }}>
                           <span className="flex gap-2 items-center min-w-0" style={{ paddingLeft: `${r.pad}px` }}>
-                            <span className="avatar w-6.5 h-6.5 text-[11px] flex-none">{r.ab}</span>
+                            <span className="avatar w-6.5 h-6.5 text-xs flex-none">{r.ab}</span>
                             <span className="min-w-0"><b className="font-medium block">{r.name}</b><small>{r.sub}</small></span>
                           </span>
                           {(r.cells || []).map((c, i_c) => (
@@ -948,16 +948,16 @@ export default function PackManage() {
                       <div><h3 className="m-0">Xem trước trang chính</h3><small>Dữ liệu mẫu đi kèm gói, chưa ghi gì vào hệ thống</small></div>
                       <span className="chip chip-plain">Dữ liệu mẫu</span>
                     </div>
-                    <div className="border border-line-strong rounded-[14px] bg-bg p-3.5 flex flex-col gap-2.5">
-                      <div className="flex gap-3.5 text-[12.5px] items-center">
-                        <b className="wordmark text-[14px]">{p.name}</b>
+                    <div className="border border-line-strong rounded-lg bg-bg p-3.5 flex flex-col gap-2.5">
+                      <div className="flex gap-3.5 text-xs items-center">
+                        <b className="wordmark text-base">{p.name}</b>
                         {(p.pages || []).map((pg, i_pg) => (
                           <span key={i_pg}>{pg}</span>
                         ))}
                       </div>
-                      <div className="grid gap-0 border border-line rounded-[10px] bg-white text-[12.5px] overflow-hidden" style={{ "--c": `${p.pv.c}` }}>
+                      <div className="grid gap-0 border border-line rounded-lg bg-white text-xs overflow-hidden" style={{ "--c": `${p.pv.c}` }}>
                         {(p.pv.rows || []).map((r, i_r) => (
-                          <div key={i_r} className="grid grid-cols-[var(--c)] gap-2.5 py-1.75 px-2.5 border-t border-t-[#f0f1f4] first:border-t-0 first:text-muted first:font-semibold first:bg-[#fbfbfc]">
+                          <div key={i_r} className="grid grid-cols-[var(--c)] gap-2.5 py-1.75 px-2.5 border-t border-t-[#f0f1f4] first:border-t-0 first:text-muted first:font-semibold first:bg-subtle-bg">
                             {(r || []).map((cell, i_cell) => (
                               <span key={i_cell}>{cell}</span>
                             ))}
@@ -974,14 +974,14 @@ export default function PackManage() {
                     <div className="border border-line rounded-xl" role="table" aria-label="Phiên bản của gói">
                       <div className={VR_HEAD} role="row"><span>Phiên bản</span><span>Loại</span><span>Đơn vị đang ghim</span><span>Trạng thái</span></div>
                       {(p.versions || []).map((v, i_v) => (
-                        <div key={i_v} className={`${VR_ROW} text-[13.5px]`} role="row">
+                        <div key={i_v} className={`${VR_ROW} text-sm`} role="row">
                           <span className="min-w-0"><b className="font-medium block tabular-nums">v{v.v} · {v.at}</b><small>{v.note}</small></span>
-                          <span className="text-[13px]">{v.kind}</span>
-                          <span className={`text-[13px] tabular-nums ${v.n != null ? '' : 'text-muted'}`}>{v.units}</span>
+                          <span className="text-sm">{v.kind}</span>
+                          <span className={`text-sm tabular-nums ${v.n != null ? '' : 'text-muted'}`}>{v.units}</span>
                           <span className="flex flex-col items-start gap-1">
                             <span className={v.chip}>{v.tag}</span>
                             {v.href ? (
-                              <a className="link text-[13px] font-medium whitespace-nowrap" href={v.href}>Mở triển khai</a>
+                              <a className="link text-sm font-medium whitespace-nowrap" href={v.href}>Mở triển khai</a>
                             ) : null}
                           </span>
                         </div>
@@ -995,11 +995,11 @@ export default function PackManage() {
                     <div className={`dlg ${dlg.w}`} role="alertdialog" aria-label={dlg.title}>
                       <div className="flex flex-col gap-0.5">
                         <h3>{dlg.title}</h3>
-                        {dlg.sub ? <span className="text-[12.5px] text-muted tabular-nums">{dlg.sub}</span> : null}
+                        {dlg.sub ? <span className="text-xs text-muted tabular-nums">{dlg.sub}</span> : null}
                       </div>
                       {dlg.text ? <p>{dlg.text}</p> : null}
                       {(dlg.notes || []).length ? (
-                        <ul className="m-0 pl-4.5 text-[13.5px] leading-[1.55] flex flex-col gap-0.5">
+                        <ul className="m-0 pl-4.5 text-sm leading-[1.55] flex flex-col gap-0.5">
                           {dlg.notes.map((n, i_n) => (
                             <li key={i_n}>{n}</li>
                           ))}
@@ -1040,7 +1040,7 @@ export default function PackManage() {
                       {dlg.hasItems ? (
                         <ul className={dlg.listCls}>
                           {(dlg.items || []).map((x, i_x) => (
-                            <li key={i_x} className="flex justify-between items-center gap-2.5 py-2 px-3 border-t border-t-line first:border-t-0 text-[13.5px]"><span><b className="block font-semibold text-strong">{x.t}</b><small className="block text-muted text-[12px]">{x.s}</small></span><span className={x.chip}>{x.tag}</span></li>
+                            <li key={i_x} className="flex justify-between items-center gap-2.5 py-2 px-3 border-t border-t-line first:border-t-0 text-sm"><span><b className="block font-semibold text-strong">{x.t}</b><small className="block text-muted text-xs">{x.s}</small></span><span className={x.chip}>{x.tag}</span></li>
                           ))}
                         </ul>
                       ) : null}
@@ -1049,13 +1049,13 @@ export default function PackManage() {
                           <span className="af-label">Cách triển khai</span>
                           <div className="flex flex-col gap-2" role="radiogroup" aria-label="Cách triển khai">
                             {dlg.modes.map((o, i_o) => (
-                              <button key={i_o} className={`flex gap-2.5 items-start w-full py-2.5 px-3 border rounded-xl [font:inherit] text-inherit text-left ${o.on ? 'border-primary bg-[#f2f5fc]' : 'border-line-strong bg-white'} ${o.dis ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'}`} type="button" role="radio" aria-checked={o.on} disabled={o.dis} onClick={o.pick}>
-                                <span className={`w-4 h-4 mt-0.5 rounded-full border-[1.5px] flex-none inline-flex items-center justify-center ${o.on ? 'border-primary' : 'border-[#c3c8d1]'}`}>
+                              <button key={i_o} className={`flex gap-2.5 items-start w-full py-2.5 px-3 border rounded-xl [font:inherit] text-inherit text-left ${o.on ? 'border-primary bg-primary-50' : 'border-line-strong bg-white'} ${o.dis ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'}`} type="button" role="radio" aria-checked={o.on} disabled={o.dis} onClick={o.pick}>
+                                <span className={`w-4 h-4 mt-0.5 rounded-full border-[1.5px] flex-none inline-flex items-center justify-center ${o.on ? 'border-primary' : 'border-line-strong'}`}>
                                   {o.on ? <span className="w-2 h-2 rounded-full bg-primary" /> : null}
                                 </span>
                                 <span className="min-w-0 flex flex-col gap-0.5">
-                                  <span className="flex gap-2 items-center flex-wrap"><b className="font-semibold text-[13.5px] text-strong">{o.label}</b>{o.tag ? <span className="chip chip-plain">{o.tag}</span> : null}</span>
-                                  <small className="text-[12.5px] leading-[1.45]">{o.desc}</small>
+                                  <span className="flex gap-2 items-center flex-wrap"><b className="font-semibold text-sm text-strong">{o.label}</b>{o.tag ? <span className="chip chip-plain">{o.tag}</span> : null}</span>
+                                  <small className="text-xs leading-[1.45]">{o.desc}</small>
                                 </span>
                               </button>
                             ))}
@@ -1065,10 +1065,10 @@ export default function PackManage() {
                       {dlg.why ? (
                         <label className="flex flex-col gap-1.5">
                           <span className="af-label">Lý do</span>
-                          <textarea className="input text-[13.5px] py-2 h-auto" rows={3} aria-label="Lý do hạ bản" placeholder="Quản trị đơn vị thấy lý do này" value={dlg.why.value} onChange={(e) => dlg.why.set(e.target.value)} />
+                          <textarea className="input text-sm py-2 h-auto" rows={3} aria-label="Lý do hạ bản" placeholder="Quản trị đơn vị thấy lý do này" value={dlg.why.value} onChange={(e) => dlg.why.set(e.target.value)} />
                         </label>
                       ) : null}
-                      {dlg.foot ? <p className="m-0 text-[12.5px] text-muted leading-[1.5]">{dlg.foot}</p> : null}
+                      {dlg.foot ? <p className="m-0 text-xs text-muted leading-[1.5]">{dlg.foot}</p> : null}
                       <div className="dlg-actions">
                         <button className="btn" type="button" onClick={dlg.cancel}>{dlg.cancelLabel}</button>
                         {dlg.hasOk ? (
@@ -1100,7 +1100,7 @@ export default function PackManage() {
               </div>
               <section className="card flex flex-col gap-3">
                 <div><small>{rv.unit} · v{rv.ver}</small><h3 className="mt-0.5 mb-0 mx-0">{rv.name}</h3></div>
-                <p className="m-0 text-[13.5px]">{rv.desc}</p>
+                <p className="m-0 text-sm">{rv.desc}</p>
                 <div>
                   <h4 className="mt-0 mb-1.5 mx-0">Kiểm tra tự động</h4>
                   <ul className="chk-list compact">

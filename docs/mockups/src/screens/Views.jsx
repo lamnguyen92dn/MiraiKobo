@@ -35,26 +35,26 @@ const NAV = [
   { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', '#/Tables'), it('forms', 'Biểu mẫu', 'form', '#/FormBuilder'), it('auto', 'Tự động hóa', 'bolt', '#/Automations'), it('page', 'Trang của đơn vị', 'grid', '#/PageBuilder')] }
 ];
 // Nút trên thanh kiểu xem. view: nút tên kiểu xem, chữ đậm hơn.
-const HB_B = 'inline-flex gap-1.5 items-center py-1.75 px-2.5 border-0 rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] cursor-pointer whitespace-nowrap';
-const HB = (on, view) => HB_B + (on ? ' bg-[#f2f5fc]' : ' bg-transparent hover:bg-bg') + (view ? ' font-semibold text-strong' : on ? ' font-semibold text-primary' : ' [font-weight:inherit] text-fg');
+const HB_B = 'inline-flex gap-1.5 items-center py-1.75 px-2.5 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer whitespace-nowrap';
+const HB = (on, view) => HB_B + (on ? ' bg-primary-50' : ' bg-transparent hover:bg-bg') + (view ? ' font-semibold text-strong' : on ? ' font-semibold text-primary' : ' [font-weight:inherit] text-fg');
 // Hộp bật lên dưới thanh kiểu xem; khoảng đệm và khoảng cách đặt riêng từng hộp.
-const POP = 'absolute top-13 border border-line-strong rounded-[14px] bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] flex flex-col z-[5]';
+const POP = 'absolute top-13 border border-line-strong rounded-lg bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] flex flex-col z-[5]';
 // Dòng kiểu xem trong hộp chọn (VL) và nút tạo kiểu xem (VT).
 // Dòng là liên kết thì vẫn gạch chân khi focus bàn phím, như a:focus-visible của styles.css.
-const VL = (on) => 'flex gap-2.25 items-center w-full py-1.75 px-2.5 border-0 rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-left cursor-pointer no-underline '
-  + (on ? 'bg-[#f2f5fc] text-primary font-semibold' : 'bg-transparent [font-weight:inherit] text-fg hover:bg-bg hover:text-fg');
-const TAG = 'ml-auto text-[11px] text-muted font-normal';
-const VT = (on) => 'flex gap-1.5 items-center py-1.75 px-2 border-0 rounded-[9px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] cursor-pointer text-left '
-  + (on ? 'bg-[#f2f5fc] text-primary font-semibold' : 'bg-transparent [font-weight:inherit] text-fg hover:bg-bg');
+const VL = (on) => 'flex gap-2.25 items-center w-full py-1.75 px-2.5 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm text-left cursor-pointer no-underline '
+  + (on ? 'bg-primary-50 text-primary font-semibold' : 'bg-transparent [font-weight:inherit] text-fg hover:bg-bg hover:text-fg');
+const TAG = 'ml-auto text-xs text-muted font-normal';
+const VT = (on) => 'flex gap-1.5 items-center py-1.75 px-2 border-0 rounded-md [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer text-left '
+  + (on ? 'bg-primary-50 text-primary font-semibold' : 'bg-transparent [font-weight:inherit] text-fg hover:bg-bg');
 // Ô giá trị trong bộ lọc; FDD có mũi tên thả xuống, FDD_S là ô liên từ hẹp hơn.
-const FB = 'border border-line-strong rounded-lg py-1.5 text-[13px] bg-white whitespace-nowrap overflow-hidden text-ellipsis';
+const FB = 'border border-line-strong rounded-lg py-1.5 text-sm bg-white whitespace-nowrap overflow-hidden text-ellipsis';
 const FBOX = FB + ' px-2.5';
 const FDD = FBOX + ' flex items-center justify-between gap-1';
 const FDD_S = FB + ' px-2 flex items-center justify-between gap-1';
-const KADD = 'border-0 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13px] text-muted text-left cursor-pointer';
+const KADD = 'border-0 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm text-muted text-left cursor-pointer';
 // Ô lịch tháng, ô dòng thời gian.
 const DAY = 'border-r border-b border-[#f1f2f5] flex flex-col gap-1 min-w-0';
-const DH = DAY + ' min-h-0 p-2 bg-[#f9fafb] text-muted text-[12px] font-medium';
+const DH = DAY + ' min-h-0 p-2 bg-subtle-bg text-muted text-xs font-medium';
 const TLC = 'min-h-9.5 border-b border-b-[#f1f2f5] flex items-center';
 const KIND_IC = { grid: 'table', gallery: 'grid', form: 'form', kanban: 'kanban', calendar: 'cal', timeline: 'timeline' };
 const VIEWS = {
@@ -88,7 +88,7 @@ const HEAD = {
 const CTX = [
   ['Xuất kiểu xem (CSV, Excel, JSON, ICS)', 'export'], ['Nhân bản kiểu xem', 'copy'], ['Chép cấu hình từ kiểu xem khác', 'copy'], ['Giá trị mặc định khi thêm dòng', 'edit'],
   ['Đổi tên', 'edit'], ['Chuyển thành riêng của tôi', 'swap'], ['Khóa kiểu xem', 'lock'], ['Webhook', 'hook'], ['Xóa kiểu xem', 'trash']
-].map(([t, ic]) => ({ t, d: I[ic], cls: 'flex gap-2.25 items-center py-1.75 px-2.5 rounded-[9px] text-[13.5px] hover:bg-bg' + (ic === 'trash' ? ' text-[#a12a2a]' : '') }));
+].map(([t, ic]) => ({ t, d: I[ic], cls: 'flex gap-2.25 items-center py-1.75 px-2.5 rounded-md text-sm hover:bg-bg' + (ic === 'trash' ? ' text-error' : '') }));
 const INIT = { 'Đỗ Văn Long': 'ĐL', 'Phạm Thu Hà': 'PH' };
 // Ngày tính theo chỉ số: 0 = 27/11/2026. Hôm nay 04/12 = 7.
 const TOTAL = 41;
@@ -184,7 +184,7 @@ export default function Views() {
               Thêm yêu cầu
             </button>
           </header>
-          <div className="flex gap-0.5 items-center p-1.5 border border-line rounded-[14px] bg-white relative flex-wrap" role="toolbar" aria-label="Thanh công cụ kiểu xem">
+          <div className="flex gap-0.5 items-center p-1.5 border border-line rounded-lg bg-white relative flex-wrap" role="toolbar" aria-label="Thanh công cụ kiểu xem">
             <button className={viewBtnCls} type="button" onClick={toggleSel} aria-expanded={selOpen} aria-haspopup="listbox">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={cur.d} />
@@ -201,7 +201,7 @@ export default function Views() {
               </svg>
             </button>
             {" "}
-            <span className={`${cur.badgeCls} text-[11.5px] my-0 mx-1`}>{cur.badge}</span>
+            <span className={`${cur.badgeCls} text-xs my-0 mx-1`}>{cur.badge}</span>
             {" "}
             <span className="w-px h-5.5 bg-line my-0 mx-1" />
             {" "}
@@ -258,7 +258,7 @@ export default function Views() {
                         {" "}
                         {v.isLink ? (
                           <a className={VL() + ' focus-visible:underline'} href={v.href}>
-                            <span className="text-[#9aa1ad] text-[12px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
+                            <span className="text-muted text-xs tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={v.d} />
                             </svg>
@@ -269,7 +269,7 @@ export default function Views() {
                         {" "}
                         {v.isBtn ? (
                           <button className={v.cls} type="button" onClick={v.pick} aria-pressed={v.on}>
-                            <span className="text-[#9aa1ad] text-[12px] tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
+                            <span className="text-muted text-xs tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={v.d} />
                             </svg>
@@ -291,7 +291,7 @@ export default function Views() {
                         <path d={t.d} />
                       </svg>
                       <span>{t.name}</span>
-                      <span className="ml-auto text-[#9aa1ad]">+</span>
+                      <span className="ml-auto text-muted">+</span>
                     </button>
                   ))}
                 </div>
@@ -300,7 +300,7 @@ export default function Views() {
             {createOpen ? (
               <div className={POP + ' left-1.5 w-95 gap-2.5 p-3.5'} role="dialog" aria-label="Tạo kiểu xem mới">
                 <div className="row-between">
-                  <b className="text-[14px] text-strong">Tạo kiểu xem {newType.name} mới</b>
+                  <b className="text-base text-strong">Tạo kiểu xem {newType.name} mới</b>
                   <button className="icon-btn w-7 h-7" type="button" aria-label="Quay lại danh sách" onClick={backToSel}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                       <path d="M6 6l12 12M18 6 6 18" />
@@ -352,51 +352,51 @@ export default function Views() {
               <div className={POP + ' left-57.5 w-160 p-3.5 gap-2'} role="dialog" aria-label="Bộ lọc">
                 {cur.mine ? (
                   <div className="grid grid-cols-[64px_170px_140px_minmax(0,1fr)_26px] gap-1.5 items-center">
-                    <span className="text-[13px] text-muted pl-1">Khi</span>
+                    <span className="text-sm text-muted pl-1">Khi</span>
                     <span className={FDD}>Phụ trách<span>▾</span></span>
                     <span className={FDD}>là<span>▾</span></span>
                     <span className={FBOX}>tôi (người đang xem)</span>
-                    <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
+                    <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-muted cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                   </div>
                 ) : null}
                 <div className="grid grid-cols-[64px_170px_140px_minmax(0,1fr)_26px] gap-1.5 items-center">
-                  <span className="text-[13px] text-muted pl-1">{firstConj}</span>
+                  <span className="text-sm text-muted pl-1">{firstConj}</span>
                   <span className={FDD}>Đơn vị yêu cầu<span>▾</span></span>
                   <span className={FDD}>thuộc<span>▾</span></span>
                   <span className={FBOX}>đơn vị của tôi và cấp dưới</span>
-                  <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
+                  <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-muted cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                 </div>
                 <div className="grid grid-cols-[64px_170px_140px_minmax(0,1fr)_26px] gap-1.5 items-center">
                   <span className={FDD_S}>và<span>▾</span></span>
                   <span className={FDD}>Trạng thái<span>▾</span></span>
                   <span className={FDD}>khác<span>▾</span></span>
-                  <span className={FBOX}><span className="chip chip-plain text-[11px]">Đã hủy</span></span>
-                  <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
+                  <span className={FBOX}><span className="chip chip-plain text-xs">Đã hủy</span></span>
+                  <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-muted cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                 </div>
                 <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-1.5 items-start">
-                  <span className="pt-3.5 text-[13px] text-muted pl-1">và</span>
-                  <div className="border border-line-strong bg-[#f9fafb] rounded-xl p-2 flex flex-col gap-1.5">
+                  <span className="pt-3.5 text-sm text-muted pl-1">và</span>
+                  <div className="border border-line-strong bg-subtle-bg rounded-xl p-2 flex flex-col gap-1.5">
                     <div className="grid-cols-[56px_150px_120px_minmax(0,1fr)_26px] grid gap-1.5 items-center">
-                      <span className="text-[13px] text-muted pl-1">Khi</span>
+                      <span className="text-sm text-muted pl-1">Khi</span>
                       <span className={FDD}>Trạng thái<span>▾</span></span>
                       <span className={FDD}>khác<span>▾</span></span>
-                      <span className={FBOX}><span className="chip chip-ok text-[11px]">Hoàn thành</span></span>
-                      <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
+                      <span className={FBOX}><span className="chip chip-ok text-xs">Hoàn thành</span></span>
+                      <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-muted cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                     </div>
                     <div className="grid-cols-[56px_150px_120px_minmax(0,1fr)_26px] grid gap-1.5 items-center">
                       <span className={FDD_S}>hoặc<span>▾</span></span>
                       <span className={FDD}>Hạn<span>▾</span></span>
                       <span className={FDD}>trong<span>▾</span></span>
                       <span className={FBOX}>7 ngày qua</span>
-                      <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-[#9aa1ad] cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
+                      <button className="w-6.5 h-6.5 border-0 rounded-lg bg-transparent text-muted cursor-pointer inline-flex items-center justify-center" type="button" aria-label="Xóa bộ lọc">✕</button>
                     </div>
-                    <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm bộ lọc vào nhóm</button>
+                    <button className="link text-sm min-h-6 self-start" type="button">+ Thêm bộ lọc vào nhóm</button>
                   </div>
                 </div>
                 <div className="flex gap-3.5 items-center border-t border-t-line pt-2.5 mt-0.5">
-                  <button className="link text-[13px]" type="button">+ Thêm bộ lọc</button>
-                  <button className="link text-[13px]" type="button">+ Thêm nhóm bộ lọc</button>
-                  <button className="link text-[13px] text-muted" type="button">Chép từ kiểu xem khác</button>
+                  <button className="link text-sm" type="button">+ Thêm bộ lọc</button>
+                  <button className="link text-sm" type="button">+ Thêm nhóm bộ lọc</button>
+                  <button className="link text-sm text-muted" type="button">Chép từ kiểu xem khác</button>
                   <span className="grow" />
                   <span className="small muted">{matchText}</span>
                 </div>
@@ -414,7 +414,7 @@ export default function Views() {
           {isKanban ? (
             <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_120px] gap-3 items-start">
               {(columns || []).map((c, i_c) => (
-                <div key={i_c} className="bg-bg rounded-[14px] p-2.5 flex flex-col gap-2 min-w-0">
+                <div key={i_c} className="bg-bg rounded-lg p-2.5 flex flex-col gap-2 min-w-0">
                   <div className="row-between py-0.5 px-1">
                     <span className="flex gap-2 items-center"><span className={c.chip}>{c.name}</span><small>{c.count}</small></span>
                     <button className="icon-btn w-7 h-7" type="button" aria-label={c.menuLabel}>
@@ -427,14 +427,14 @@ export default function Views() {
                     <div key={i_k} className="bg-white border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5" style={{ boxShadow: `${k.ring}` }}>
                       <small className="mono font-mono">{k.id}</small>
                       {" "}
-                      <b className="font-semibold text-[13.5px] text-strong leading-[1.35]">{k.t}</b>
+                      <b className="font-semibold text-sm text-strong leading-[1.35]">{k.t}</b>
                       {" "}
                       <small>{k.where}</small>
                       <div className="row-between">
-                        <span className={`${k.prCls} text-[11.5px]`}>{k.pr}</span>
+                        <span className={`${k.prCls} text-xs`}>{k.pr}</span>
                         <span className="flex gap-1.5 items-center">
                           <small style={{ color: `${k.dueColor}` }}>Hạn {k.due}</small>
-                          <span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{k.init}</span>
+                          <span className="w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{k.init}</span>
                         </span>
                       </div>
                     </div>
@@ -442,13 +442,13 @@ export default function Views() {
                   <button className={KADD + ' bg-transparent py-1 px-1.5 rounded-lg hover:bg-line'} type="button">+ Thêm thẻ</button>
                 </div>
               ))}
-              <button className={KADD + ' bg-bg rounded-[14px] p-3'} type="button">+ Thêm cột</button>
+              <button className={KADD + ' bg-bg rounded-lg p-3'} type="button">+ Thêm cột</button>
             </div>
           ) : null}
           {isCal ? (
             <>
               <div className="row-between">
-                <span className="flex gap-2 items-center"><b className="text-strong text-[16px]">Tháng 12 2026</b></span>
+                <span className="flex gap-2 items-center"><b className="text-strong text-lg">Tháng 12 2026</b></span>
                 {" "}
                 <span className="flex gap-1.5 items-center">
                   <button className="icon-btn w-8 h-8" type="button" aria-label="Tháng trước">
@@ -477,7 +477,7 @@ export default function Views() {
                     <small style={{ color: `${d.numColor}`, fontWeight: `${d.numWeight}` }}>{d.label}</small>
                     {" "}
                     {(d.ev || []).map((e, i_e) => (
-                      <span key={i_e} className="text-[11.5px] rounded-md py-0.5 px-1.5 whitespace-nowrap overflow-hidden text-ellipsis" style={{ background: `${e.bg}`, color: `${e.fg}` }}>{e.t}</span>
+                      <span key={i_e} className="text-xs rounded-md py-0.5 px-1.5 whitespace-nowrap overflow-hidden text-ellipsis" style={{ background: `${e.bg}`, color: `${e.fg}` }}>{e.t}</span>
                     ))}
                   </div>
                 ))}
@@ -486,10 +486,10 @@ export default function Views() {
           ) : null}
           {isTimeline ? (
             <div className="grid grid-cols-[210px_repeat(20,minmax(0,1fr))] items-center border border-line rounded-xl bg-white overflow-hidden" role="grid" aria-label="Dòng thời gian từ 27/11 đến 16/12">
-              <span className={TLC + ' pl-3 bg-[#f9fafb] text-[12px] text-muted'}>Yêu cầu</span>
+              <span className={TLC + ' pl-3 bg-subtle-bg text-xs text-muted'}>Yêu cầu</span>
               {" "}
               {(tlDays || []).map((td, i_td) => (
-                <span key={i_td} className={TLC + ' justify-center text-[11px]'} style={{ background: `${td.bg}`, color: `${td.fg}`, fontWeight: `${td.w}` }}>
+                <span key={i_td} className={TLC + ' justify-center text-xs'} style={{ background: `${td.bg}`, color: `${td.fg}`, fontWeight: `${td.w}` }}>
                   {td.label}
                 </span>
               ))}
@@ -497,13 +497,13 @@ export default function Views() {
               {(tlRows || []).map((tr, i_tr) => (
                 <Fragment key={i_tr}>
                   {" "}
-                  <span className={TLC + ' pl-3 text-[13px] gap-1.5 col-[1]'}>
+                  <span className={TLC + ' pl-3 text-sm gap-1.5 col-[1]'}>
                     <small className="mono font-mono">{tr.id}</small>
                     <span className="whitespace-nowrap overflow-hidden text-ellipsis">{tr.t}</span>
                   </span>
                   {" "}
                   <span className={TLC + ' py-0 px-0.5'} style={{ gridColumn: `${tr.col}` }}>
-                    <span className="block w-full h-5.5 rounded-md text-[11px] leading-[22px] py-0 px-2 whitespace-nowrap overflow-hidden" style={{ background: `${tr.bg}`, color: `${tr.fg}` }}>
+                    <span className="block w-full h-5.5 rounded-md text-xs leading-[22px] py-0 px-2 whitespace-nowrap overflow-hidden" style={{ background: `${tr.bg}`, color: `${tr.fg}` }}>
                       {tr.status}
                     </span>
                   </span>
@@ -526,8 +526,8 @@ export default function Views() {
                   </div>
                   <div className="p-3 flex flex-col gap-1.5">
                     <small className="mono font-mono">{k.id}</small>
-                    <b className="font-semibold text-[13.5px] text-strong leading-[1.35]">{k.t}</b>
-                    <div className="row-between"><small>{k.where}</small><span className={`${k.stCls} text-[11.5px]`}>{k.status}</span></div>
+                    <b className="font-semibold text-sm text-strong leading-[1.35]">{k.t}</b>
+                    <div className="row-between"><small>{k.where}</small><span className={`${k.stCls} text-xs`}>{k.status}</span></div>
                   </div>
                 </div>
               ))}

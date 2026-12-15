@@ -98,59 +98,59 @@ const clamp = (v) => Math.max(0, Math.min(100, v));
 const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
 // Đầu khối: tiêu đề, chip trạng thái dồn sang phải (thêm ml-auto trên chip).
 const BH = 'flex gap-2.5 items-center';
-const BH_H3 = 'm-0 text-[15px]';
+const BH_H3 = 'm-0 text-base';
 // Biểu mẫu: lưới hai cột, ô trường, nhãn, ô nhập, ô chỉ đọc, dòng báo lỗi.
 const G2 = 'grid grid-cols-2 gap-3';
 const FLD = 'flex flex-col gap-1.25 min-w-0';
-const LBL = 'text-[13px] font-medium text-fg flex gap-1.5 items-center flex-wrap';
-const INPUT = 'input h-9 text-[13.5px]';
-const AREA = 'input h-auto py-2 px-3 text-[13.5px] leading-[1.45] resize-none';
-const SEL = 'sel-trigger h-9 text-[13.5px]';
-const RO = 'flex items-center min-h-9 py-1.5 px-3 rounded-xl bg-bg text-[13.5px] leading-[1.4]';
-const ERR = 'text-[12px] text-[#a12a2a] flex gap-2 items-center';
+const LBL = 'text-sm font-medium text-fg flex gap-1.5 items-center flex-wrap';
+const INPUT = 'input h-9 text-sm';
+const AREA = 'input h-auto py-2 px-3 text-sm leading-[1.45] resize-none';
+const SEL = 'sel-trigger h-9 text-sm';
+const RO = 'flex items-center min-h-9 py-1.5 px-3 rounded-xl bg-bg text-sm leading-[1.4]';
+const ERR = 'text-xs text-error flex gap-2 items-center';
 // Nút chọn ngày của trường bổ sung; ph là chưa chọn, bad là bắt buộc mà trống.
-const dateBtn = (ph, bad) => 'flex items-center justify-between gap-2 w-full h-9 py-0 pr-2.5 pl-3 border rounded-xl bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] cursor-pointer text-left'
-  + (ph ? ' text-[#9aa1ad]' : ' text-fg') + (bad ? ' border-[#e5484d]' : ' border-line-strong');
+const dateBtn = (ph, bad) => 'flex items-center justify-between gap-2 w-full h-9 py-0 pr-2.5 pl-3 border rounded-xl bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer text-left'
+  + (ph ? ' text-muted' : ' text-fg') + (bad ? ' border-[#e5484d]' : ' border-line-strong');
 // Nút của nhóm lựa chọn; on là đang chọn, bad là bắt buộc mà trống.
-const segBtn = (on, bad) => 'h-7.5 py-0 px-2.5 border rounded-[9px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] cursor-pointer'
+const segBtn = (on, bad) => 'h-7.5 py-0 px-2.5 border rounded-md [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer'
   + (bad ? ' border-[#f0b3b3]' : on ? ' border-primary' : ' border-line-strong')
-  + (on ? ' bg-[#f2f5fc] text-primary font-semibold' : ' bg-white text-fg [font-weight:inherit]');
+  + (on ? ' bg-primary-50 text-primary font-semibold' : ' bg-white text-fg [font-weight:inherit]');
 // Thẻ tệp đính kèm và thẻ thành viên, kèm nút gỡ.
-const FILE = 'inline-flex gap-1.5 items-center py-1 pr-1.5 pl-2.5 border border-line-strong rounded-full text-[12.5px] bg-white';
-const FILE_X = `w-5 h-5 border-0 rounded-full bg-transparent text-[#9aa1ad] cursor-pointer ${FONT_INH}`;
+const FILE = 'inline-flex gap-1.5 items-center py-1 pr-1.5 pl-2.5 border border-line-strong rounded-full text-xs bg-white';
+const FILE_X = `w-5 h-5 border-0 rounded-full bg-transparent text-muted cursor-pointer ${FONT_INH}`;
 // Ma trận phân bổ KNL: mỗi hàng là một lưới, mỗi ô là một span. Hàng tổng (MC_F) không có viền dưới.
-const MR3 = 'grid grid-cols-[132px_repeat(3,minmax(0,1fr))] text-[12.5px]';
-const MR2 = 'grid grid-cols-[132px_repeat(2,minmax(0,1fr))] text-[12.5px]';
+const MR3 = 'grid grid-cols-[132px_repeat(3,minmax(0,1fr))] text-xs';
+const MR2 = 'grid grid-cols-[132px_repeat(2,minmax(0,1fr))] text-xs';
 const MC0 = 'py-1.75 px-2 border-r border-r-[#f1f2f5] last:border-r-0 flex flex-col justify-center gap-px min-w-0';
 const MC = MC0 + ' border-b border-b-line';
-const MC_H = MC + ' bg-[#f9fafb]';
+const MC_H = MC + ' bg-subtle-bg';
 const MC_W = MC + ' bg-[#fbfcfe]';
-const MC_F = MC0 + ' bg-[#f9fafb]';
-const MC_SMALL = 'text-[11px] text-muted';
-const MC_EM = 'not-italic text-[11px] font-semibold';
-const OK_C = 'text-[#0f6b4e]', BAD_C = 'text-[#a12a2a]';
+const MC_F = MC0 + ' bg-subtle-bg';
+const MC_SMALL = 'text-xs text-muted';
+const MC_EM = 'not-italic text-xs font-semibold';
+const OK_C = 'text-success', BAD_C = 'text-error';
 // Ô tăng giảm tỷ lệ trong ma trận.
-const STEP = 'inline-flex items-center gap-0.5 border border-line-strong rounded-[9px] bg-white p-px';
-const STEP_BTN = 'w-5.5 h-5.5 border-0 rounded-[7px] bg-transparent text-[#4b5563] [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-[14px] leading-none cursor-pointer hover:bg-[#eef1f6] hover:text-primary';
-const STEP_B = 'min-w-10 text-center tabular-nums text-[12.5px]';
+const STEP = 'inline-flex items-center gap-0.5 border border-line-strong rounded-md bg-white p-px';
+const STEP_BTN = 'w-5.5 h-5.5 border-0 rounded-md bg-transparent text-subtle [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-base leading-none cursor-pointer hover:bg-[#eef1f6] hover:text-primary';
+const STEP_B = 'min-w-10 text-center tabular-nums text-xs';
 // Nhãn tổng mỗi cột: đủ hoặc lệch 100%.
-const TOT_B = 'inline-flex items-center justify-center py-px px-2 rounded-full text-[11.5px] font-semibold whitespace-nowrap';
-const TOT = { ok: TOT_B + ' bg-[#e3f4ec] text-[#0f6b4e]', bad: TOT_B + ' bg-[#fde7e7] text-[#a12a2a]' };
+const TOT_B = 'inline-flex items-center justify-center py-px px-2 rounded-full text-xs font-semibold whitespace-nowrap';
+const TOT = { ok: TOT_B + ' bg-success-bg text-success', bad: TOT_B + ' bg-error-bg text-error' };
 // Bước của tuyến duyệt; RS_M là bước tự động.
-const RS = 'flex gap-2.5 items-start text-[13px] leading-[1.45]';
-const RS_I = 'not-italic w-5.5 h-5.5 rounded-full text-[12px] font-bold inline-flex items-center justify-center flex-none';
-const RS_N = RS_I + ' bg-[#e8edf8] text-primary';
-const RS_M = RS_I + ' bg-[#fdf1dc] text-[#8a5300]';
-const RS_SMALL = 'block text-muted text-[12px]';
+const RS = 'flex gap-2.5 items-start text-sm leading-[1.45]';
+const RS_I = 'not-italic w-5.5 h-5.5 rounded-full text-xs font-bold inline-flex items-center justify-center flex-none';
+const RS_N = RS_I + ' bg-primary-100 text-primary';
+const RS_M = RS_I + ' bg-warning-bg text-warning';
+const RS_SMALL = 'block text-muted text-xs';
 // Dòng lịch sử: chấm tròn bên trái, vạch nối xuống dòng sau (trừ dòng cuối).
-const TL_LI = "relative pb-3 pl-5.5 text-[12.5px] leading-[1.45] before:content-[''] before:absolute before:left-1.5 before:top-3.5 before:bottom-0 before:w-0.5 before:bg-line-strong last:before:hidden";
+const TL_LI = "relative pb-3 pl-5.5 text-xs leading-[1.45] before:content-[''] before:absolute before:left-1.5 before:top-3.5 before:bottom-0 before:w-0.5 before:bg-line-strong last:before:hidden";
 const TL_I = 'absolute left-0 top-0.75 rounded-full [box-shadow:0_0_0_3px_#fff]';
-const TL_SMALL = 'block text-muted text-[11.5px]';
+const TL_SMALL = 'block text-muted text-xs';
 // Mục trong danh sách hồ sơ hồi tố; on là hồ sơ đang xem.
-const hi = (on) => `flex flex-col gap-0.5 w-full py-2 px-2.5 border-0 rounded-[10px] ${FONT_INH} text-left cursor-pointer text-fg `
-  + (on ? 'bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]' : 'bg-transparent hover:bg-bg');
+const hi = (on) => `flex flex-col gap-0.5 w-full py-2 px-2.5 border-0 rounded-lg ${FONT_INH} text-left cursor-pointer text-fg `
+  + (on ? 'bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]' : 'bg-transparent hover:bg-bg');
 // Thanh trạng thái dính ở cuối biểu mẫu: đỏ khi còn mục chưa hợp lệ, xanh khi đã đủ.
-const BAR = 'sticky bottom-0 z-5 flex gap-3 items-center py-3 px-4 border rounded-[14px] [box-shadow:0_-4px_16px_rgb(16_24_40_/_.06)]';
+const BAR = 'sticky bottom-0 z-5 flex gap-3 items-center py-3 px-4 border rounded-lg [box-shadow:0_-4px_16px_rgb(16_24_40_/_.06)]';
 const goiTen = (ds) => (ds.length <= 2 ? ds.join(', ') : ds.slice(0, 2).join(', ') + ' và ' + (ds.length - 2) + ' mục nữa');
 
 function useGvTaskForm() {
@@ -253,12 +253,12 @@ function useGvTaskForm() {
     rows: PEOPLE.map((p) => ({ name: p.name, role: p.role, cells: KNL.map((k) => {
       const key = p.id + '|' + k.id; const v = a[key];
       return { v, aria: p.name + ' trong ' + k.name, cls: MC + ' items-center' + (p.role === 'Chủ trì' ? ' bg-[#fbfdff]' : ''),
-        bCls: STEP_B + (v === 0 ? ' text-[#9aa1ad] font-medium' : ' text-strong'),
+        bCls: STEP_B + (v === 0 ? ' text-muted font-medium' : ' text-strong'),
         dec: () => set({ a: { ...a, [key]: clamp(v - 10) } }), inc: () => set({ a: { ...a, [key]: clamp(v + 10) } }) };
     }) })),
     hasMsg: !!msg, msgCls: msg ? MSG[msg][0] : '', msgIcon: msg ? MSG[msg][1] : '', msgText: msg ? MSG[msg][2] : '',
     barCls: BAR + (count ? ' border-[#f0c9c9] bg-[#fff8f8]' : ' border-[#bfe5d3] bg-[#f4fbf7]'),
-    barTitleCls: 'text-[14px] ' + (count ? BAD_C : OK_C),
+    barTitleCls: 'text-base ' + (count ? BAD_C : OK_C),
     barTitle: count ? 'Còn ' + count + ' mục chưa hợp lệ' : 'Đã đủ thông tin',
     barText: count ? summary : 'Bấm Giao việc để giao và thông báo cho người thực hiện.',
     draftLabel: isEdit ? 'Lưu thay đổi' : 'Lưu nháp',
@@ -307,11 +307,11 @@ export default function GvTaskForm() {
           </div>
           {isGiao ? (
             <>
-              <div className="flex gap-4.5 flex-wrap items-center text-[13px] text-muted">
+              <div className="flex gap-4.5 flex-wrap items-center text-sm text-muted">
                 <span>Phòng quản lý <b className="text-strong font-semibold">Phòng Tổng hợp</b></span>
                 <span>Người lập <b className="text-strong font-semibold">Nguyễn Văn An · Lãnh đạo</b></span>
                 <span>Mã <b className="text-strong font-semibold">{codeText}</b></span>
-                <span>Trạng thái hiện tại <span className="bg-[#eef0f3] text-[#4b5563] inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">{curStatus}</span></span>
+                <span>Trạng thái hiện tại <span className="bg-sunken text-subtle inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap">{curStatus}</span></span>
               </div>
               {isEdit ? (
                 <div className="callout info">
@@ -372,7 +372,7 @@ export default function GvTaskForm() {
                             </svg>
                           </button>
                         </div>
-                        <span className="text-[11.5px] text-muted leading-[1.4]">{leadHint}</span>
+                        <span className="text-xs text-muted leading-[1.4]">{leadHint}</span>
                       </div>
                       <div className={FLD}>
                         <label className={LBL}>Ưu tiên <span className="req-star">*</span></label>
@@ -402,7 +402,7 @@ export default function GvTaskForm() {
                       </div>
                     ) : null}
                     {noExtra ? (
-                      <div className="justify-center border-[1.5px] border-dashed border-[#d5dbe6] rounded-xl py-2.5 px-3 text-[12.5px] text-muted flex gap-2.5 items-center">Loại "Công việc thường" không có trường bổ sung.</div>
+                      <div className="justify-center border-[1.5px] border-dashed border-line-strong rounded-xl py-2.5 px-3 text-xs text-muted flex gap-2.5 items-center">Loại "Công việc thường" không có trường bổ sung.</div>
                     ) : null}
                     <div className={G2}>
                       {(extra || []).map((f, i_f) => (
@@ -475,9 +475,9 @@ export default function GvTaskForm() {
                     </div>
                     <div className="flex gap-1.5 flex-wrap">
                       {(people || []).map((pp, i_pp) => (
-                        <span key={i_pp} className="inline-flex gap-1.5 items-center py-1 pr-1.5 pl-2.5 rounded-full bg-[#f2f5fc] text-[12.5px]">
+                        <span key={i_pp} className="inline-flex gap-1.5 items-center py-1 pr-1.5 pl-2.5 rounded-full bg-primary-50 text-xs">
                           <b className="font-semibold text-strong">{pp.name}</b>
-                          <small className="text-primary text-[11.5px]">{pp.role}</small>
+                          <small className="text-primary text-xs">{pp.role}</small>
                           {pp.removable ? (
                             <button className="w-4.5 h-4.5 border-0 rounded-full bg-transparent text-muted cursor-pointer [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-none" type="button" aria-label={`Xóa ${pp.name}`}>✕</button>
                           ) : null}
@@ -495,15 +495,15 @@ export default function GvTaskForm() {
                         </button>
                       </div>
                     </div>
-                    <p className="m-0 py-2 px-2.5 rounded-[10px] bg-[#f7f8fa] text-[12px] text-[#4b5563] leading-[1.5]">Tỷ trọng các KNL cộng lại phải bằng 100%. Trong mỗi KNL, tổng tỷ lệ của các thành viên phải bằng 100%.</p>
+                    <p className="m-0 py-2 px-2.5 rounded-lg bg-subtle-bg text-xs text-subtle leading-[1.5]">Tỷ trọng các KNL cộng lại phải bằng 100%. Trong mỗi KNL, tổng tỷ lệ của các thành viên phải bằng 100%.</p>
                     <div className="border border-line-strong rounded-xl overflow-hidden" role="grid" aria-label="Ma trận phân bổ KNL">
                       <div className={MR3}>
-                        <span className={MC_H}><b className="text-[12px]">Thành viên</b></span>
+                        <span className={MC_H}><b className="text-xs">Thành viên</b></span>
                         {(knl || []).map((k, i_k) => (
                           <span key={i_k} className={MC_H}>
-                            <span className="font-mono text-[11px] text-primary font-semibold">{k.code}</span>
-                            <span className="font-semibold text-strong text-[12px] leading-[1.25]">{k.name}</span>
-                            <small className={MC_SMALL}>{k.level} · <button className="link text-[11px] min-h-0" type="button">Bỏ</button></small>
+                            <span className="font-mono text-xs text-primary font-semibold">{k.code}</span>
+                            <span className="font-semibold text-strong text-xs leading-[1.25]">{k.name}</span>
+                            <small className={MC_SMALL}>{k.level} · <button className="link text-xs min-h-0" type="button">Bỏ</button></small>
                           </span>
                         ))}
                       </div>
@@ -547,7 +547,7 @@ export default function GvTaskForm() {
                       {(files || []).map((x, i_x) => (
                         <span key={i_x} className={FILE}>{x.name} <small className="text-muted">{x.size}</small><button className={FILE_X} type="button" aria-label="Gỡ tệp">✕</button></span>
                       ))}
-                      <span className="py-1 px-2.5 border-[1.5px] border-dashed border-[#d5dbe6] rounded-xl text-[12.5px] text-muted flex gap-2.5 items-center">
+                      <span className="py-1 px-2.5 border-[1.5px] border-dashed border-line-strong rounded-xl text-xs text-muted flex gap-2.5 items-center">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
                         </svg>
@@ -567,7 +567,7 @@ export default function GvTaskForm() {
                 </div>
               ) : null}
               <div className={barCls} role="status" aria-live="polite">
-                <div className="flex flex-col gap-0.5 min-w-0 text-[12.5px] text-[#4b5563] leading-[1.45]"><b className={barTitleCls}>{barTitle}</b><span>{barText}</span></div>
+                <div className="flex flex-col gap-0.5 min-w-0 text-xs text-subtle leading-[1.45]"><b className={barTitleCls}>{barTitle}</b><span>{barText}</span></div>
                 <span className="grow" />
                 {" "}
                 <button className="btn" type="button" onClick={saveDraft}>{draftLabel}</button>
@@ -601,13 +601,13 @@ export default function GvTaskForm() {
                   <div className={FLD}>
                     <label className={LBL}>Chủ trì <span className="req-star">*</span></label>
                     <div className={RO + ' text-muted'}>Lê Minh Tâm</div>
-                    <span className="text-[11.5px] text-muted leading-[1.4]">Chủ trì mặc định là người gửi đề xuất. Chỉ Lãnh đạo phòng mới đổi được.</span>
+                    <span className="text-xs text-muted leading-[1.4]">Chủ trì mặc định là người gửi đề xuất. Chỉ Lãnh đạo phòng mới đổi được.</span>
                   </div>
                   <div className="border border-line-strong rounded-xl overflow-hidden">
                     <div className={MR2}>
-                      <span className={MC_H}><b className="text-[12px]">Thành viên</b></span>
-                      <span className={MC_H}><span className="font-mono text-[11px] text-primary font-semibold">KNL01</span><span className="font-semibold text-strong text-[12px] leading-[1.25]">Tổng hợp – báo cáo</span></span>
-                      <span className={MC_H}><span className="font-mono text-[11px] text-primary font-semibold">KNL04</span><span className="font-semibold text-strong text-[12px] leading-[1.25]">Nhân sự – đào tạo</span></span>
+                      <span className={MC_H}><b className="text-xs">Thành viên</b></span>
+                      <span className={MC_H}><span className="font-mono text-xs text-primary font-semibold">KNL01</span><span className="font-semibold text-strong text-xs leading-[1.25]">Tổng hợp – báo cáo</span></span>
+                      <span className={MC_H}><span className="font-mono text-xs text-primary font-semibold">KNL04</span><span className="font-semibold text-strong text-xs leading-[1.25]">Nhân sự – đào tạo</span></span>
                     </div>
                     <div className={MR2}>
                       <span className={MC_W}><b>Tỷ trọng</b><em className={MC_EM + ' ' + OK_C}>100% · đủ</em></span>
@@ -644,7 +644,7 @@ export default function GvTaskForm() {
                                 <path d={c.d} />
                               </svg>
                             </span>
-                            <div><b className="text-[13px]">{c.t}</b><small>{c.s}</small></div>
+                            <div><b className="text-sm">{c.t}</b><small>{c.s}</small></div>
                           </li>
                         ))}
                       </ul>
@@ -678,7 +678,7 @@ export default function GvTaskForm() {
                           <small className={TL_SMALL}>03/12 16:20 · 5/5 mục kiểm tra đạt · GV-0147 ở trạng thái Chờ duyệt</small>
                         </li>
                         <li className={TL_LI}><i className={TL_I + ' w-3.5 h-3.5 bg-primary'} />Chờ Nguyễn Văn An duyệt<small className={TL_SMALL}>Hàng chờ "Duyệt công việc"</small></li>
-                        <li className={TL_LI}><i className={TL_I + ' w-2.5 h-2.5 bg-white border-2 border-dashed border-[#9aa1ad]'} />GV-0147 chuyển sang Đang thực hiện<small className={TL_SMALL}>08/12 → 31/12</small></li>
+                        <li className={TL_LI}><i className={TL_I + ' w-2.5 h-2.5 bg-white border-2 border-dashed border-line-strong'} />GV-0147 chuyển sang Đang thực hiện<small className={TL_SMALL}>08/12 → 31/12</small></li>
                       </ul>
                     </>
                   ) : null}
@@ -720,15 +720,15 @@ export default function GvTaskForm() {
                 </div>
                 <div className="grid grid-cols-5 gap-1.5">
                   {(ht.stats || []).map((x, i_x) => (
-                    <div key={i_x} className="border border-line rounded-[10px] py-1.5 px-2 bg-white text-[11.5px] text-muted"><b className="block text-[17px] text-strong">{x.n}</b>{x.k}</div>
+                    <div key={i_x} className="border border-line rounded-lg py-1.5 px-2 bg-white text-xs text-muted"><b className="block text-lg text-strong">{x.n}</b>{x.k}</div>
                   ))}
                 </div>
-                <div className="flex flex-col gap-0.5 border border-line rounded-[14px] bg-white p-2" role="listbox" aria-label="Hồ sơ hồi tố">
+                <div className="flex flex-col gap-0.5 border border-line rounded-lg bg-white p-2" role="listbox" aria-label="Hồ sơ hồi tố">
                   {(ht.items || []).map((h, i_h) => (
                     <button key={i_h} className={h.cls} type="button" onClick={h.pick}>
-                      <span className="row-between gap-1.5"><small className="mono text-[11.5px] text-muted">{h.code}</small><span className={h.chip}>{h.st}</span></span>
-                      <b className="text-[13px] font-semibold text-strong leading-[1.35]">{h.name}</b>
-                      <small className="text-[11.5px] text-muted">{h.when}</small>
+                      <span className="row-between gap-1.5"><small className="mono text-xs text-muted">{h.code}</small><span className={h.chip}>{h.st}</span></span>
+                      <b className="text-sm font-semibold text-strong leading-[1.35]">{h.name}</b>
+                      <small className="text-xs text-muted">{h.when}</small>
                     </button>
                   ))}
                 </div>
@@ -760,7 +760,7 @@ export default function GvTaskForm() {
                     {ht.dateBad ? (
                       <span className={ERR}>
                         {"Ngày bắt đầu/kết thúc phải ở quá khứ (hôm nay 04/12/2026) "}
-                        <button className="link text-[12px] min-h-5" type="button" onClick={ht.fixDate}>Đổi thành 03/12/2026</button>
+                        <button className="link text-xs min-h-5" type="button" onClick={ht.fixDate}>Đổi thành 03/12/2026</button>
                       </span>
                     ) : null}
                   </div>
@@ -781,7 +781,7 @@ export default function GvTaskForm() {
                       {(ht.files || []).map((x, i_x) => (
                         <span key={i_x} className={FILE}>{x.name} <small className="text-muted">{x.size}</small></span>
                       ))}
-                      <button className="link text-[12.5px] min-h-6.5" type="button">+ Đính kèm</button>
+                      <button className="link text-xs min-h-6.5" type="button">+ Đính kèm</button>
                     </div>
                   </div>
                 </div>

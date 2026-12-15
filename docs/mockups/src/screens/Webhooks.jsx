@@ -64,15 +64,15 @@ const payloadFor = (names, hookNo) => '{\n  "table_id": 112,\n  "group_id": 7,\n
 const ST = (ok) => 'chip ' + (ok ? 'chip-ok' : 'chip-err');
 
 // Lớp Tailwind dùng chung của màn.
-const TB = 'inline-flex gap-1.5 items-center py-1.5 px-2.5 rounded-[9px] text-[13px]';
+const TB = 'inline-flex gap-1.5 items-center py-1.5 px-2.5 rounded-md text-sm';
 const FONT_INHERIT = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
 const itemCls = (on) => `grid grid-cols-[minmax(0,1fr)_auto] gap-y-1 gap-x-4 items-center w-full rounded-xl bg-white ${FONT_INHERIT} text-inherit text-left cursor-pointer `
-  + (on ? 'border-2 border-primary py-2.75 px-3.25' : 'py-3 px-3.5 border border-line-strong hover:border-[#b9c6e4]');
-const radioCls = (on) => 'flex gap-2.5 items-center w-full py-2 px-2.5 border rounded-[10px] [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-inherit cursor-pointer text-left '
-  + (on ? 'border-primary bg-[#f6f8fd]' : 'border-line-strong bg-white');
+  + (on ? 'border-2 border-primary py-2.75 px-3.25' : 'py-3 px-3.5 border border-line-strong hover:border-primary-200');
+const radioCls = (on) => 'flex gap-2.5 items-center w-full py-2 px-2.5 border rounded-lg [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm text-inherit cursor-pointer text-left '
+  + (on ? 'border-primary bg-primary-50' : 'border-line-strong bg-white');
 const dotCls = (on) => 'size-4 rounded-full border-[1.5px] flex-none inline-flex items-center justify-center '
-  + (on ? "border-primary after:content-[''] after:size-2 after:rounded-full after:bg-primary" : 'border-[#9aa1ad]');
-const BOX = 'flex items-center gap-2 min-h-9.5 py-0 px-3 border border-line-strong rounded-[10px] bg-white text-[13.5px]';
+  + (on ? "border-primary after:content-[''] after:size-2 after:rounded-full after:bg-primary" : 'border-line-strong');
+const BOX = 'flex items-center gap-2 min-h-9.5 py-0 px-3 border border-line-strong rounded-lg bg-white text-sm';
 const SEC = 'border-t border-t-line pt-3.5 flex flex-col gap-2.5';
 
 function useWebhooks() {
@@ -114,7 +114,7 @@ function useWebhooks() {
       let filter = '';
       if (kind === 'fields') filter = on && h.fields ? 'Khi đổi: ' + h.fields : 'Chỉ khi các trường này đổi…';
       if (kind === 'view') filter = 'Chọn kiểu xem…';
-      return { type, name, on, filter, filterCls: kind ? 'text-[12px] border border-line-strong rounded-lg py-1 px-2 whitespace-nowrap overflow-hidden text-ellipsis ' + (on ? 'text-[#4b5563] bg-white' : 'text-[#b0b6c0] bg-[#f7f8fa]') : '' };
+      return { type, name, on, filter, filterCls: kind ? 'text-xs border border-line-strong rounded-lg py-1 px-2 whitespace-nowrap overflow-hidden text-ellipsis ' + (on ? 'text-subtle bg-white' : 'text-faint bg-subtle-bg') : '' };
     }),
     toggleNames: () => set({ names: { ...names, [h.id]: !useNames } }),
     toggleActive: () => set({ actives: { ...actives, [h.id]: !active } }),
@@ -155,7 +155,7 @@ export default function Webhooks() {
               Tạo webhook
             </button>
           </header>
-          <div className="flex gap-1 items-center p-1.5 border border-line rounded-[14px] bg-white flex-wrap" role="toolbar" aria-label="Thanh công cụ bảng">
+          <div className="flex gap-1 items-center p-1.5 border border-line rounded-lg bg-white flex-wrap" role="toolbar" aria-label="Thanh công cụ bảng">
             <span className={TB + " font-semibold text-strong"}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 5h16v14H4zM4 10h16M10 10v9" />
@@ -165,16 +165,16 @@ export default function Webhooks() {
             {" "}
             <span className="w-px h-5 bg-line my-0 mx-1" />
             {" "}
-            <span className={TB + " text-[#4b5563]"}>Lọc</span>
-            <span className={TB + " text-[#4b5563]"}>Sắp xếp</span>
-            <span className={TB + " text-[#4b5563]"}>Gom nhóm</span>
-            <span className={TB + " text-[#4b5563]"}>Ẩn trường</span>
+            <span className={TB + " text-subtle"}>Lọc</span>
+            <span className={TB + " text-subtle"}>Sắp xếp</span>
+            <span className={TB + " text-subtle"}>Gom nhóm</span>
+            <span className={TB + " text-subtle"}>Ẩn trường</span>
             {" "}
             <span className="grow" />
             {" "}
-            <span className={TB + " text-[#4b5563]"}>Chia sẻ kiểu xem</span>
+            <span className={TB + " text-subtle"}>Chia sẻ kiểu xem</span>
             {" "}
-            <span className={TB + " bg-[#f2f5fc] text-primary font-semibold"}>
+            <span className={TB + " bg-primary-50 text-primary font-semibold"}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
               </svg>
@@ -190,11 +190,11 @@ export default function Webhooks() {
                     {" "}
                     <button className={w.cls} type="button" onClick={w.pick} aria-pressed={w.on}>
                       <span className="flex flex-col gap-0.75 min-w-0">
-                        <span className="font-semibold text-[14px] text-strong">{w.name}</span>
-                        <span className="mono font-mono text-[12.5px] text-muted">{w.method} · {w.host} › {w.path}</span>
+                        <span className="font-semibold text-base text-strong">{w.name}</span>
+                        <span className="mono font-mono text-xs text-muted">{w.method} · {w.host} › {w.path}</span>
                       </span>
                       {" "}
-                      <span className="flex flex-col items-end gap-1 text-[12px] text-muted">
+                      <span className="flex flex-col items-end gap-1 text-xs text-muted">
                         <span>{w.trigger}</span>
                         <span>Lần gọi cuối: {w.last} <span className={w.stChip}>{w.lastSt}</span></span>
                         {w.off ? (
@@ -239,11 +239,11 @@ export default function Webhooks() {
                       </div>
                       <div className="af m-0">
                         <span className="af-label">Máy chủ đã khai</span>
-                        <div className={BOX}><b className="mono text-[13px] font-mono">{cur.host}</b><span className="grow" /><small className="text-muted">▾</small></div>
+                        <div className={BOX}><b className="mono text-sm font-mono">{cur.host}</b><span className="grow" /><small className="text-muted">▾</small></div>
                       </div>
                       <div className="af m-0 col-span-full">
                         <span className="af-label">Đường dẫn</span>
-                        <input className="input mono text-[13px] font-mono" defaultValue={cur.path} aria-label="Đường dẫn" readOnly />
+                        <input className="input mono text-sm font-mono" defaultValue={cur.path} aria-label="Đường dẫn" readOnly />
                       </div>
                       <div className="af m-0 col-span-full">
                         <span className="af-label">Tên trường trong dữ liệu gửi</span>
@@ -268,7 +268,7 @@ export default function Webhooks() {
                         <>
                           <div className="border border-line rounded-xl py-1 px-2.5">
                             {(events || []).map((e, i_e) => (
-                              <div key={i_e} className="grid grid-cols-[20px_minmax(0,1fr)_230px] gap-2 items-center py-1.5 px-1 border-b border-b-[#f0f1f4] text-[13px] last:border-b-0">
+                              <div key={i_e} className="grid grid-cols-[20px_minmax(0,1fr)_230px] gap-2 items-center py-1.5 px-1 border-b border-b-[#f0f1f4] text-sm last:border-b-0">
                                 <input type="checkbox" readOnly checked={e.on} aria-label={e.name} />
                                 <span>{e.name} <small className="muted mono font-mono">{e.type}</small></span>
                                 <span className={e.filterCls}>{e.filter}</span>
@@ -283,8 +283,8 @@ export default function Webhooks() {
                       <h4 className="m-0">Tiêu đề bổ sung</h4>
                       {(cur.headers || []).map((h, i_h) => (
                         <div key={i_h} className="grid grid-cols-[200px_minmax(0,1fr)_32px] gap-2 items-center mb-1.5">
-                          <input className="input mono text-[12.5px] font-mono" defaultValue={h.k} aria-label="Tên tiêu đề" readOnly />
-                          <input className="input mono text-[12.5px] font-mono" defaultValue={h.v} aria-label="Giá trị tiêu đề" readOnly />
+                          <input className="input mono text-xs font-mono" defaultValue={h.k} aria-label="Tên tiêu đề" readOnly />
+                          <input className="input mono text-xs font-mono" defaultValue={h.v} aria-label="Giá trị tiêu đề" readOnly />
                           <button className="icon-btn w-8 h-8" type="button" aria-label="Xóa tiêu đề">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
@@ -309,10 +309,10 @@ export default function Webhooks() {
                             {" "}
                             <small className="muted">· trong kho bí mật</small>
                             {" "}
-                            <button className="link min-h-0 text-[13px]" type="button">Xoay khóa</button>
+                            <button className="link min-h-0 text-sm" type="button">Xoay khóa</button>
                           </dd>
                         </div>
-                        <div><dt>Tiêu đề ký</dt><dd className="mono text-[12.5px] font-mono">webhook-id · webhook-timestamp · webhook-signature</dd></div>
+                        <div><dt>Tiêu đề ký</dt><dd className="mono text-xs font-mono">webhook-id · webhook-timestamp · webhook-signature</dd></div>
                         <div><dt>Gửi lại khi lỗi</dt><dd>Mỗi sự kiện gửi tối đa 5 lần: lần đầu và 4 lần gửi lại sau 1, 5, 15, 60 phút</dd></div>
                         <div><dt>Tự tắt</dt><dd>Khi 5 sự kiện liên tiếp đều lỗi, báo người tạo webhook</dd></div>
                       </dl>
@@ -331,7 +331,7 @@ export default function Webhooks() {
                       {" "}
                       <span className="grow" />
                       {" "}
-                      <button className="link text-[#a12a2a]" type="button">Xóa webhook</button>
+                      <button className="link text-error" type="button">Xóa webhook</button>
                       {" "}
                       <button className="btn primary" type="button">Lưu</button>
                     </div>
@@ -342,9 +342,9 @@ export default function Webhooks() {
                     <div className="row-between"><small>{cur.callSummary}</small><small className="muted">Giữ nhật ký 30 ngày</small></div>
                     {(calls || []).map((c, i_c) => (
                       <div key={i_c} className="border border-line rounded-xl bg-white overflow-hidden">
-                        <button className={`grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 items-center w-full py-2.5 px-3 border-0 bg-white hover:bg-[#fafbfc] ${FONT_INHERIT} text-inherit text-left cursor-pointer`} type="button" onClick={c.toggle} aria-expanded={c.open}>
+                        <button className={`grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 items-center w-full py-2.5 px-3 border-0 bg-white hover:bg-subtle-bg ${FONT_INHERIT} text-inherit text-left cursor-pointer`} type="button" onClick={c.toggle} aria-expanded={c.open}>
                           <span className="flex flex-col gap-0.5 min-w-0">
-                            <span className="font-mono text-[12.5px] text-strong font-semibold">{c.type}</span>
+                            <span className="font-mono text-xs text-strong font-semibold">{c.type}</span>
                             <small className="muted mono overflow-hidden text-ellipsis whitespace-nowrap font-mono">{c.url}</small>
                           </span>
                           <small className="muted">{c.at} · {c.attempt}</small>
@@ -352,8 +352,8 @@ export default function Webhooks() {
                         </button>
                         {c.open ? (
                           <div className="grid grid-cols-[1fr_1fr] gap-2.5 pt-0 pb-3 px-3">
-                            <div><span className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] uppercase">Yêu cầu</span><pre className="pl-pre max-h-55">{c.req}</pre></div>
-                            <div><span className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] uppercase">Phản hồi</span><pre className="pl-pre max-h-55">{c.res}</pre></div>
+                            <div><span className="text-xs tracking-[.06em] font-bold text-muted uppercase">Yêu cầu</span><pre className="pl-pre max-h-55">{c.req}</pre></div>
+                            <div><span className="text-xs tracking-[.06em] font-bold text-muted uppercase">Phản hồi</span><pre className="pl-pre max-h-55">{c.res}</pre></div>
                           </div>
                         ) : null}
                       </div>
@@ -375,9 +375,9 @@ export default function Webhooks() {
                     {" "}
                     <small className="muted">{test.note}</small>
                     {" "}
-                    <span className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] uppercase">Yêu cầu</span>
+                    <span className="text-xs tracking-[.06em] font-bold text-muted uppercase">Yêu cầu</span>
                     <pre className="pl-pre max-h-57.5">{test.req}</pre>
-                    <span className="text-[11px] tracking-[.06em] font-bold text-[#9aa1ad] uppercase">Phản hồi</span>
+                    <span className="text-xs tracking-[.06em] font-bold text-muted uppercase">Phản hồi</span>
                     <pre className="pl-pre max-h-30">{test.res}</pre>
                   </>
                 ) : null}

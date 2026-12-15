@@ -46,7 +46,7 @@ function Ic({ d, s = 18, w = 1.8, className }) {
 
 function Box({ on, part }) {
   return (
-    <span className={`w-4.5 h-4.5 rounded-[5px] border-[1.5px] inline-flex items-center justify-center flex-none ${on || part ? "bg-primary border-primary text-white" : "bg-white border-[#c3c8d1] text-transparent"}`}>
+    <span className={`w-4.5 h-4.5 rounded-sm border-[1.5px] inline-flex items-center justify-center flex-none ${on || part ? "bg-primary border-primary text-white" : "bg-white border-line-strong text-transparent"}`}>
       <Ic d={part && !on ? "M7 12h10" : D.check} s={12} w={2.6} />
     </span>
   );
@@ -278,26 +278,26 @@ const PICK_GROUPS = [["up", "Đã nâng"], ["appt", "Đã hẹn ngày"], ["none"
 
 // Lớp dùng chung của màn
 const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-card)]";
-const H3 = "m-0 text-[15px] font-semibold text-strong";
-const H4 = "m-0 text-[13.5px] font-semibold text-strong";
+const H3 = "m-0 text-base font-semibold text-strong";
+const H4 = "m-0 text-sm font-semibold text-strong";
 const NUM = "tabular-nums";
 const ICB = "w-8 h-8 rounded-lg inline-flex items-center justify-center flex-none";
-const GROUP = "flex items-center gap-2 px-4 pt-3.5 pb-1.5 text-[11.5px] font-semibold text-[#8a909b] uppercase tracking-[.04em]";
-const TGROUP = "flex items-center gap-2 px-5 pt-3 pb-1.5 border-t border-t-line text-[11.5px] font-semibold text-[#8a909b] uppercase tracking-[.04em]";
+const GROUP = "flex items-center gap-2 px-4 pt-3.5 pb-1.5 text-xs font-semibold text-muted uppercase tracking-[.04em]";
+const TGROUP = "flex items-center gap-2 px-5 pt-3 pb-1.5 border-t border-t-line text-xs font-semibold text-muted uppercase tracking-[.04em]";
 const COLS_W = "grid grid-cols-[minmax(0,1fr)_88px_104px_208px_120px_36px] gap-4 px-5";
 const COLS_P = "grid grid-cols-[minmax(0,1fr)_104px_296px_120px_36px] gap-4 px-5";
 const MENU = "absolute right-0 top-[calc(100%+4px)] z-40 w-[260px] p-1 rounded-xl border border-line bg-white [box-shadow:var(--elevation-popover)] flex flex-col";
-const MI = "flex gap-2.5 items-center w-full min-h-9 px-2.5 py-1.5 rounded-lg border-0 bg-transparent text-left [font:inherit] text-[13.5px] text-fg cursor-pointer hover:bg-hover disabled:text-muted disabled:cursor-not-allowed disabled:hover:bg-transparent";
+const MI = "flex gap-2.5 items-center w-full min-h-9 px-2.5 py-1.5 rounded-lg border-0 bg-transparent text-left [font:inherit] text-sm text-fg cursor-pointer hover:bg-hover disabled:text-muted disabled:cursor-not-allowed disabled:hover:bg-transparent";
 
 function Dialog({ title, sub, icon, w = "w-[540px]", children, onClose }) {
   return (
     <div className="dlg-backdrop" onClick={onClose}>
       <div className={`dlg ${w} max-w-full`} role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start gap-3">
-          {icon ? <span className="w-9 h-9 rounded-[10px] inline-flex items-center justify-center flex-none bg-[#e8edf8] text-primary"><Ic d={icon} s={18} /></span> : null}
+          {icon ? <span className="w-9 h-9 rounded-lg inline-flex items-center justify-center flex-none bg-primary-100 text-primary"><Ic d={icon} s={18} /></span> : null}
           <div className="flex-1 min-w-0 flex flex-col gap-0.5 pt-px">
             <h3>{title}</h3>
-            {sub ? <span className="text-[12.5px] text-muted">{sub}</span> : null}
+            {sub ? <span className="text-xs text-muted">{sub}</span> : null}
           </div>
           <button className="btn ghost sm px-1.5 -mr-1.5 -mt-1" type="button" aria-label="Đóng" onClick={onClose}><Ic d={D.x} s={16} /></button>
         </div>
@@ -493,23 +493,23 @@ export default function PackRollout() {
               : <span className="text-muted">chưa chọn ngày</span>;
     } else {
       when = o
-        ? <span className="flex flex-col leading-[1.35]"><span className={NUM}>{o.at}</span><small className={`text-[11.5px] ${o.v === "old" ? "text-warning" : "text-muted"}`}>{o.how}</small></span>
-        : nw ? <span className="flex flex-col leading-[1.35]"><span className={NUM}>{x.at}</span>{x.parent ? <small className="text-[11.5px]">kế thừa</small> : null}</span>
+        ? <span className="flex flex-col leading-[1.35]"><span className={NUM}>{o.at}</span><small className={`text-xs ${o.v === "old" ? "text-warning" : "text-muted"}`}>{o.how}</small></span>
+        : nw ? <span className="flex flex-col leading-[1.35]"><span className={NUM}>{x.at}</span>{x.parent ? <small className="text-xs">kế thừa</small> : null}</span>
           : hd ? <span className="chip chip-warn">Giữ đến {hd.slice(0, 5)}</span>
-            : <span className="text-muted text-[12.5px]">{waveOfStart(waves[x.w - 1])}</span>;
+            : <span className="text-muted text-xs">{waveOfStart(waves[x.w - 1])}</span>;
     }
     return (
-      <div key={x.id} className={`${R.mode === "pick" ? COLS_P : COLS_W} items-center min-h-11 py-1.5 border-t border-t-line text-[13.5px] ${inGroup ? "bg-[#fbfbfc]" : ""}`} role="row">
+      <div key={x.id} className={`${R.mode === "pick" ? COLS_P : COLS_W} items-center min-h-11 py-1.5 border-t border-t-line text-sm ${inGroup ? "bg-subtle-bg" : ""}`} role="row">
         <span className={`flex items-center gap-2 min-w-0 ${x.parent ? "pl-5" : ""} ${inGroup ? "pl-7" : ""} ${inGroup && x.parent ? "pl-12" : ""}`}>
-          {x.parent ? <span className="w-2.5 h-3 -mt-2 border-l-[1.5px] border-b-[1.5px] border-line-strong rounded-bl-[4px] flex-none" /> : null}
+          {x.parent ? <span className="w-2.5 h-3 -mt-2 border-l-[1.5px] border-b-[1.5px] border-line-strong rounded-bl-sm flex-none" /> : null}
           <span className="min-w-0 leading-[1.35]">
             <span className="block truncate text-strong font-medium">{x.name}</span>
-            {x.parent ? <small className="block text-[11.5px] truncate">Kế thừa từ {x.parent}</small> : null}
+            {x.parent ? <small className="block text-xs truncate">Kế thừa từ {x.parent}</small> : null}
           </span>
         </span>
-        {R.mode === "wave" ? <span className={`text-[13px] ${NUM}`}>Đợt {x.w}</span> : null}
+        {R.mode === "wave" ? <span className={`text-sm ${NUM}`}>Đợt {x.w}</span> : null}
         <span>{verChip(nw ? R.to : R.from)}</span>
-        <span className="text-[13px] min-w-0">{when}</span>
+        <span className="text-sm min-w-0">{when}</span>
         <span className={`text-right ${NUM}`}>{x.ppl}</span>
         <span className="relative flex justify-end">
           {done ? null : (
@@ -521,8 +521,8 @@ export default function PackRollout() {
           {menuOn ? (
             <div className={MENU} role="menu" aria-label={`Thao tác với ${x.name}`}>
               <div className="px-2.5 pt-1.5 pb-1.5 mb-0.5 border-b border-b-line leading-[1.35]">
-                <b className="block text-[13px] font-semibold text-strong truncate">{x.name}</b>
-                <small className={`text-[12px] ${NUM}`}>Đang ở {nw ? R.to : R.from}{hd ? ` · giữ đến ${hd}` : ""}</small>
+                <b className="block text-sm font-semibold text-strong truncate">{x.name}</b>
+                <small className={`text-xs ${NUM}`}>Đang ở {nw ? R.to : R.from}{hd ? ` · giữ đến ${hd}` : ""}</small>
               </div>
               <button className={MI} type="button" role="menuitem" disabled={nw} onClick={() => upNow(x)}><Ic d={D.up} s={16} className="text-muted" />Nâng ngay lên {R.to}</button>
               <button className={MI} type="button" role="menuitem" disabled={!nw} onClick={() => openDown([x.id])}><Ic d={D.undo} s={16} className="text-muted" />Hạ về {R.from}</button>
@@ -536,8 +536,8 @@ export default function PackRollout() {
               {s.sub && !nw && !hd ? (
                 <div className="flex flex-col ml-[30px] mb-1 border-l border-l-line pl-1">
                   {holdDays.map((d, i) => (
-                    <button key={d} className={MI + " min-h-8 text-[13px]"} type="button" role="menuitem" onClick={() => holdTo(x, d)}>
-                      <span className={`flex-1 ${NUM}`}>{d}</span>{i === holdDays.length - 1 ? <span className="text-[11.5px] text-muted">hạn chuyển</span> : null}
+                    <button key={d} className={MI + " min-h-8 text-sm"} type="button" role="menuitem" onClick={() => holdTo(x, d)}>
+                      <span className={`flex-1 ${NUM}`}>{d}</span>{i === holdDays.length - 1 ? <span className="text-xs text-muted">hạn chuyển</span> : null}
                     </button>
                   ))}
                 </div>
@@ -559,21 +559,21 @@ export default function PackRollout() {
     const ppl = sum(us.map((x) => x.ppl)) + rp;
     const up = us.filter(isNew).length;
     const nHold = us.filter((x) => holds[x.id] && !isNew(x)).length;
-    const when = R.mode === "pick" ? <span className="text-muted">chưa chọn ngày</span> : <span className="text-muted text-[12.5px]">{waveOfStart(waves[g - 1])}</span>;
+    const when = R.mode === "pick" ? <span className="text-muted">chưa chọn ngày</span> : <span className="text-muted text-xs">{waveOfStart(waves[g - 1])}</span>;
     return (
       <div key={key}>
         <button type="button" aria-expanded={on} onClick={() => set({ open: { ...s.open, [key]: !on }, menu: null })}
-          className={`${R.mode === "pick" ? COLS_P : COLS_W} items-center w-full min-h-13 py-2 border-0 border-t border-t-line bg-[#fbfbfc] hover:bg-[#f5f6f8] text-left [font:inherit] text-[13.5px] text-fg cursor-pointer`}>
+          className={`${R.mode === "pick" ? COLS_P : COLS_W} items-center w-full min-h-13 py-2 border-0 border-t border-t-line bg-subtle-bg hover:bg-subtle-bg text-left [font:inherit] text-sm text-fg cursor-pointer`}>
           <span className="flex items-center gap-2.5 min-w-0">
             <span className="w-6 h-6 rounded-md bg-white border border-line-strong text-muted inline-flex items-center justify-center flex-none"><Ic d={on ? D.down : D.right} s={14} w={2} /></span>
             <span className="min-w-0 leading-[1.35]">
               <span className="block text-strong font-semibold">{label}</span>
-              <small className={`block text-[11.5px] ${NUM}`}>{n} đơn vị{up ? ` · ${up} đã nâng ${R.to}` : ""}{nHold ? ` · ${nHold} giữ ở ${R.from}` : ""}</small>
+              <small className={`block text-xs ${NUM}`}>{n} đơn vị{up ? ` · ${up} đã nâng ${R.to}` : ""}{nHold ? ` · ${nHold} giữ ở ${R.from}` : ""}</small>
             </span>
           </span>
-          {R.mode === "wave" ? <span className={`text-[13px] ${NUM}`}>Đợt {g}</span> : null}
+          {R.mode === "wave" ? <span className={`text-sm ${NUM}`}>Đợt {g}</span> : null}
           <span>{verChip(up === n ? R.to : R.from)}</span>
-          <span className="text-[13px]">{when}</span>
+          <span className="text-sm">{when}</span>
           <span className={`text-right font-medium ${NUM}`}>{nf(ppl)}</span>
           <span />
         </button>
@@ -581,14 +581,14 @@ export default function PackRollout() {
           <>
             {us.map((x) => unitRow(x, true))}
             {rn ? (
-              <div className={`${R.mode === "pick" ? COLS_P : COLS_W} items-center min-h-11 py-1.5 border-t border-t-line bg-[#fbfbfc] text-[13px]`}>
+              <div className={`${R.mode === "pick" ? COLS_P : COLS_W} items-center min-h-11 py-1.5 border-t border-t-line bg-subtle-bg text-sm`}>
                 <span className="pl-7 flex items-center gap-2 min-w-0">
                   <span className="text-muted">{rn} đơn vị khác</span>
-                  <a className="link text-[13px] min-h-0 inline-flex items-center gap-1 no-underline hover:underline" href="#/PackManage">Xem trong Quản lý gói<Ic d={D.right} s={13} w={2} /></a>
+                  <a className="link text-sm min-h-0 inline-flex items-center gap-1 no-underline hover:underline" href="#/PackManage">Xem trong Quản lý gói<Ic d={D.right} s={13} w={2} /></a>
                 </span>
-                {R.mode === "wave" ? <span className={`text-[13px] ${NUM}`}>Đợt {g}</span> : null}
+                {R.mode === "wave" ? <span className={`text-sm ${NUM}`}>Đợt {g}</span> : null}
                 <span>{verChip(R.from)}</span>
-                <span className="text-[13px]">{when}</span>
+                <span className="text-sm">{when}</span>
                 <span className={`text-right ${NUM}`}>{nf(rp)}</span>
                 <span />
               </div>
@@ -632,7 +632,7 @@ export default function PackRollout() {
               {[["all", "Tất cả", RUNNING.length + DONE.length], ["run", "Đang chạy", RUNNING.length], ["done", "Đã xong", DONE.length]].map(([k, label, c]) => (
                 <button key={k} className={`${s.f === k ? "on" : ""} px-3.5`} type="button" role="tab" aria-selected={s.f === k} onClick={() => pickF(k)}>
                   {label}
-                  <span className={`inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full text-[11.5px] font-semibold ${NUM} ${s.f === k ? "bg-[#e8edf8] text-primary" : "bg-[#e6e8ec] text-muted"}`}>{c}</span>
+                  <span className={`inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full text-xs font-semibold ${NUM} ${s.f === k ? "bg-primary-100 text-primary" : "bg-sunken text-muted"}`}>{c}</span>
                 </button>
               ))}
             </div>
@@ -656,20 +656,20 @@ export default function PackRollout() {
                         <li key={id} className="relative">
                           {on ? <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-primary" /> : null}
                           <button type="button" aria-pressed={on} onClick={() => pick(id)}
-                            className={`w-full flex gap-3 items-start px-4 py-3 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-[#f2f5fc]" : "bg-white hover:bg-[#fbfbfc]"}`}>
-                            <span className={`${ICB} mt-0.5 ${r.done ? "bg-success-bg text-success" : "bg-[#e8edf8] text-primary"}`}><Ic d={r.ic} s={16} /></span>
+                            className={`w-full flex gap-3 items-start px-4 py-3 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-primary-50" : "bg-white hover:bg-subtle-bg"}`}>
+                            <span className={`${ICB} mt-0.5 ${r.done ? "bg-success-bg text-success" : "bg-primary-100 text-primary"}`}><Ic d={r.ic} s={16} /></span>
                             <span className="flex-1 min-w-0 flex flex-col gap-0.5">
                               <span className="flex items-baseline gap-2">
-                                <b className="flex-1 min-w-0 truncate text-[13.5px] font-semibold text-strong leading-[1.35]">{r.pack}</b>
-                                {pz ? <span className="chip chip-warn text-[11px] py-0 flex-none">Tạm dừng</span> : <span className={`text-[12px] flex-none ${NUM} ${r.done ? "text-success" : "text-muted"}`}>{stageOf(id)}</span>}
+                                <b className="flex-1 min-w-0 truncate text-sm font-semibold text-strong leading-[1.35]">{r.pack}</b>
+                                {pz ? <span className="chip chip-warn text-xs py-0 flex-none">Tạm dừng</span> : <span className={`text-xs flex-none ${NUM} ${r.done ? "text-success" : "text-muted"}`}>{stageOf(id)}</span>}
                               </span>
-                              <small className={`text-[12px] leading-[1.4] ${NUM}`}>{r.from} → {r.to} · {r.kind}</small>
-                              <small className="text-[12px] leading-[1.4] inline-flex gap-1.5 items-center"><Ic d={r.mode === "wave" ? D.layers : r.mode === "pick" ? D.cal : D.moon} s={12} className="flex-none" />{MODE[r.mode]}</small>
+                              <small className={`text-xs leading-[1.4] ${NUM}`}>{r.from} → {r.to} · {r.kind}</small>
+                              <small className="text-xs leading-[1.4] inline-flex gap-1.5 items-center"><Ic d={r.mode === "wave" ? D.layers : r.mode === "pick" ? D.cal : D.moon} s={12} className="flex-none" />{MODE[r.mode]}</small>
                               <span className="flex items-center gap-2.5 mt-1.5">
-                                <span className="flex-1 h-1.5 rounded-full bg-[#eceef2] overflow-hidden">
-                                  <span className={`block h-full rounded-full ${r.done ? "bg-success" : pz ? "bg-[#f2a600]" : "bg-primary"}`} style={{ width: `${Math.max(3, (n / tot) * 100)}%` }} />
+                                <span className="flex-1 h-1.5 rounded-full bg-sunken overflow-hidden">
+                                  <span className={`block h-full rounded-full ${r.done ? "bg-success" : pz ? "bg-warning-solid" : "bg-primary"}`} style={{ width: `${Math.max(3, (n / tot) * 100)}%` }} />
                                 </span>
-                                <span className={`text-[12px] text-fg flex-none ${NUM}`}>{n}/{tot}{r.done ? "" : " đơn vị"}</span>
+                                <span className={`text-xs text-fg flex-none ${NUM}`}>{n}/{tot}{r.done ? "" : " đơn vị"}</span>
                               </span>
                             </span>
                           </button>
@@ -684,7 +684,7 @@ export default function PackRollout() {
             <section className={SEC + " pb-2 overflow-hidden"} aria-label="Lịch chuyển">
               <div className="flex flex-col gap-0.5 px-4 pt-3.5 pb-2">
                 <h3 className={H4}>Lịch chuyển</h3>
-                <span className="text-[12px] text-muted">Đơn vị đổi bản trong khung 20:00–06:00</span>
+                <span className="text-xs text-muted">Đơn vị đổi bản trong khung 20:00–06:00</span>
               </div>
               <ul className="list-none m-0 p-0">
                 {sched.map((x, i) => {
@@ -694,13 +694,13 @@ export default function PackRollout() {
                   return (
                     <li key={x.id + x.t}>
                       <button type="button" onClick={() => pick(x.id)}
-                        className={`w-full flex gap-3 items-start px-4 py-2 border-0 text-left cursor-pointer [font:inherit] ${s.sel === x.id ? "bg-[#f7f9fd]" : "bg-white"} hover:bg-[#f2f5fc]`}>
+                        className={`w-full flex gap-3 items-start px-4 py-2 border-0 text-left cursor-pointer [font:inherit] ${s.sel === x.id ? "bg-primary-50" : "bg-white"} hover:bg-primary-50`}>
                         <span className={`w-[54px] flex-none flex flex-col leading-[1.35] ${NUM}`}>
-                          {x.pz ? <span className="chip chip-warn text-[10.5px] px-1.5 py-0 self-start">Dừng</span> : same ? null : <><b className="text-[12.5px] font-semibold text-strong">{day === "05/12" ? "Hôm nay" : day}</b><small className="text-[11.5px]">20:00</small></>}
+                          {x.pz ? <span className="chip chip-warn text-xs px-1.5 py-0 self-start">Dừng</span> : same ? null : <><b className="text-xs font-semibold text-strong">{day === "05/12" ? "Hôm nay" : day}</b><small className="text-xs">20:00</small></>}
                         </span>
                         <span className="flex-1 min-w-0 leading-[1.4]">
-                          <span className="block text-[13px] text-strong font-medium truncate">{x.t}</span>
-                          <small className={`block text-[12px] ${NUM}`}>{x.pz ? "Tạm dừng, chờ tiếp tục" : x.sub}</small>
+                          <span className="block text-sm text-strong font-medium truncate">{x.t}</span>
+                          <small className={`block text-xs ${NUM}`}>{x.pz ? "Tạm dừng, chờ tiếp tục" : x.sub}</small>
                         </span>
                       </button>
                     </li>
@@ -714,20 +714,20 @@ export default function PackRollout() {
             <div className="flex flex-col gap-4 min-w-0">
               <section className={SEC + " flex flex-col min-w-0"} aria-label="Chi tiết lần triển khai">
                 <div className="flex gap-3.5 items-start px-5 pt-5 pb-4">
-                  <span className={`w-11 h-11 rounded-xl inline-flex items-center justify-center flex-none ${done ? "bg-success-bg text-success" : "bg-[#e8edf8] text-primary"}`}><Ic d={R.ic} s={22} /></span>
+                  <span className={`w-11 h-11 rounded-xl inline-flex items-center justify-center flex-none ${done ? "bg-success-bg text-success" : "bg-primary-100 text-primary"}`}><Ic d={R.ic} s={22} /></span>
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
-                    <h2 className="m-0 flex gap-2 items-center flex-wrap text-[19px] font-bold text-strong leading-[1.3]">
+                    <h2 className="m-0 flex gap-2 items-center flex-wrap text-xl font-bold text-strong leading-[1.3]">
                       {R.pack} <span className={`${NUM} inline-flex items-center gap-1.5`}>{R.from}<Ic d={D.arrow} s={16} w={2} className="text-muted" />{R.to}</span>
-                      <span className={`chip ${R.kind === "Bản lớn" ? "chip-warn" : "chip-plain"} text-[12px]`}>{R.kind}</span>
-                      <span className="chip chip-plain text-[12px]">{MODE[R.mode]}</span>
-                      <span className={status[1] + " text-[12px]"}>{status[0]}</span>
+                      <span className={`chip ${R.kind === "Bản lớn" ? "chip-warn" : "chip-plain"} text-xs`}>{R.kind}</span>
+                      <span className="chip chip-plain text-xs">{MODE[R.mode]}</span>
+                      <span className={status[1] + " text-xs"}>{status[0]}</span>
                     </h2>
-                    <p className="m-0 text-[13px] text-muted leading-[1.5]">{R.meta}</p>
+                    <p className="m-0 text-sm text-muted leading-[1.5]">{R.meta}</p>
                     <div className="mt-2 flex flex-col gap-1">
-                      <span className="text-[12.5px] font-medium text-muted">Thay đổi ở {R.to}</span>
+                      <span className="text-xs font-medium text-muted">Thay đổi ở {R.to}</span>
                       <ul className="list-none m-0 p-0 flex flex-col gap-0.5">
                         {R.notes.map((t) => (
-                          <li key={t} className="flex gap-2 items-start text-[13.5px] text-fg leading-[1.5]"><span className="w-1.5 h-1.5 rounded-full bg-[#9aa3b2] mt-2 flex-none" />{t}</li>
+                          <li key={t} className="flex gap-2 items-start text-sm text-fg leading-[1.5]"><span className="w-1.5 h-1.5 rounded-full bg-[#9aa3b2] mt-2 flex-none" />{t}</li>
                         ))}
                       </ul>
                     </div>
@@ -748,14 +748,14 @@ export default function PackRollout() {
                 {paused ? (
                   <div className="mx-5 mb-4 flex gap-2.5 items-start px-3.5 py-3 rounded-xl bg-warning-bg border border-warning-line">
                     <Ic d={D.pause} s={16} className="text-warning flex-none mt-0.5" />
-                    <span className="flex-1 text-[13.5px] text-fg leading-[1.5]">
+                    <span className="flex-1 text-sm text-fg leading-[1.5]">
                       <b className="font-semibold text-warning">Tạm dừng {paused.at} · Trần Minh Quân.</b> Không chuyển thêm đơn vị; {nNew} đơn vị đã nâng giữ nguyên bản {R.to}.
                     </span>
                   </div>
                 ) : done ? (
                   <div className="mx-5 mb-4 flex gap-2.5 items-center px-3.5 py-3 rounded-xl bg-success-bg border border-[#bfe8cf]">
                     <Ic d={D.check} s={16} w={2.2} className="text-success flex-none" />
-                    <span className="flex-1 text-[13.5px] text-fg leading-[1.5]"><b className="font-semibold text-success">Đã chuyển {R.total}/{R.total} đơn vị · xong {R.done}.</b> Không vượt ngưỡng nào trong lúc chuyển.</span>
+                    <span className="flex-1 text-sm text-fg leading-[1.5]"><b className="font-semibold text-success">Đã chuyển {R.total}/{R.total} đơn vị · xong {R.done}.</b> Không vượt ngưỡng nào trong lúc chuyển.</span>
                   </div>
                 ) : null}
 
@@ -765,26 +765,26 @@ export default function PackRollout() {
                     <>
                       <div className="flex items-baseline gap-3">
                         <h3 className={H3 + " flex-1"}>Các đợt</h3>
-                        <span className="text-[12.5px] text-muted">Theo dõi {th.watch} giờ mỗi đợt, trong ngưỡng thì tự sang đợt sau</span>
+                        <span className="text-xs text-muted">Theo dõi {th.watch} giờ mỗi đợt, trong ngưỡng thì tự sang đợt sau</span>
                       </div>
                       <ol className="list-none m-0 p-0 grid grid-cols-3 gap-4">
                         {waves.map((w) => {
                           const inf = waveInfo(w);
                           const last = w.i === waves.length - 1;
-                          const node = inf.st === "done" ? "bg-success text-white" : inf.st === "run" ? "bg-primary text-white [box-shadow:0_0_0_4px_#dfe7f7]" : inf.st === "pause" ? "bg-[#f2a600] text-white" : "bg-white border-[1.5px] border-[#c3c8d1] text-muted";
+                          const node = inf.st === "done" ? "bg-success text-white" : inf.st === "run" ? "bg-primary text-white [box-shadow:0_0_0_4px_#dfe7f7]" : inf.st === "pause" ? "bg-warning-solid text-white" : "bg-white border-[1.5px] border-line-strong text-muted";
                           return (
                             <li key={w.i} className="flex flex-col gap-1 min-w-0">
                               <div className="flex items-center h-7 mb-1.5">
-                                <span className={`w-6 h-6 rounded-full inline-flex items-center justify-center flex-none text-[12px] font-bold ${NUM} ${node}`}>
+                                <span className={`w-6 h-6 rounded-full inline-flex items-center justify-center flex-none text-xs font-bold ${NUM} ${node}`}>
                                   {inf.st === "done" ? <Ic d={D.check} s={13} w={2.6} /> : inf.st === "pause" ? <Ic d="M10 8v8M14 8v8" s={13} w={2.6} /> : w.i + 1}
                                 </span>
                                 {last ? null : <span className={`flex-1 h-0.5 ml-2.5 -mr-4 rounded-full ${w.i < curIdx ? "bg-success" : w.i === curIdx ? "bg-[linear-gradient(90deg,#1746a2_0,#1746a2_50%,#d5d9e0_50%)]" : "bg-[#d5d9e0]"}`} />}
                               </div>
-                              <b className="text-[13.5px] font-semibold text-strong leading-[1.4]">Đợt {w.i + 1}{w.title ? ` · ${w.title}` : ""}</b>
-                              <span className="text-[13px] text-fg leading-[1.45]">{w.who}</span>
-                              <span className={`text-[12.5px] text-muted ${NUM}`}>{w.n} đơn vị · {nf(w.ppl)} người{w.down ? <span className="text-warning"> · {w.down} đã hạ về {R.from}</span> : null}</span>
-                              <span className={`text-[12.5px] text-muted ${NUM}`}>{inf.sub}</span>
-                              <span className={`mt-1 flex gap-1.5 items-start text-[13px] font-medium leading-[1.4] ${inf.st === "done" ? "text-success" : inf.st === "run" ? "text-primary" : inf.st === "pause" ? "text-warning" : inf.st === "next" ? "text-fg" : "text-muted"}`}>
+                              <b className="text-sm font-semibold text-strong leading-[1.4]">Đợt {w.i + 1}{w.title ? ` · ${w.title}` : ""}</b>
+                              <span className="text-sm text-fg leading-[1.45]">{w.who}</span>
+                              <span className={`text-xs text-muted ${NUM}`}>{w.n} đơn vị · {nf(w.ppl)} người{w.down ? <span className="text-warning"> · {w.down} đã hạ về {R.from}</span> : null}</span>
+                              <span className={`text-xs text-muted ${NUM}`}>{inf.sub}</span>
+                              <span className={`mt-1 flex gap-1.5 items-start text-sm font-medium leading-[1.4] ${inf.st === "done" ? "text-success" : inf.st === "run" ? "text-primary" : inf.st === "pause" ? "text-warning" : inf.st === "next" ? "text-fg" : "text-muted"}`}>
                                 <Ic d={inf.st === "done" ? D.check : inf.st === "pause" ? D.pause : D.clock} s={14} w={2.2} className="flex-none mt-px" />{inf.text}
                               </span>
                               {inf.st === "run" ? (
@@ -804,18 +804,18 @@ export default function PackRollout() {
                         <>
                           <div className="flex items-baseline gap-3">
                             <h3 className={H3 + " flex-1"}>Ngày nâng của các đơn vị</h3>
-                            <span className={`text-[12.5px] text-muted ${NUM}`}>Hạn chuyển {R.due} · còn {R.dueLeft} ngày</span>
+                            <span className={`text-xs text-muted ${NUM}`}>Hạn chuyển {R.due} · còn {R.dueLeft} ngày</span>
                           </div>
-                          <div className="flex h-2.5 rounded-full overflow-hidden bg-[#eceef2] gap-0.5">
+                          <div className="flex h-2.5 rounded-full overflow-hidden bg-sunken gap-0.5">
                             <span className="bg-success" style={{ width: `${(nUp / total) * 100}%` }} />
                             <span className="bg-[#7fa0dc]" style={{ width: `${(nAppt / total) * 100}%` }} />
                           </div>
-                          <div className="flex gap-5 items-center text-[13px] flex-wrap">
-                            <span className="inline-flex gap-2 items-center"><i className="w-2.5 h-2.5 rounded-[3px] bg-success" />Đã nâng <b className={`font-semibold text-strong ${NUM}`}>{nUp}</b></span>
-                            <span className="inline-flex gap-2 items-center"><i className="w-2.5 h-2.5 rounded-[3px] bg-[#7fa0dc]" />Đã hẹn ngày <b className={`font-semibold text-strong ${NUM}`}>{nAppt}</b></span>
-                            <span className="inline-flex gap-2 items-center"><i className="w-2.5 h-2.5 rounded-[3px] bg-[#d5d9e0]" />Chưa chọn ngày <b className={`font-semibold text-strong ${NUM}`}>{nNone}</b></span>
+                          <div className="flex gap-5 items-center text-sm flex-wrap">
+                            <span className="inline-flex gap-2 items-center"><i className="w-2.5 h-2.5 rounded-sm bg-success" />Đã nâng <b className={`font-semibold text-strong ${NUM}`}>{nUp}</b></span>
+                            <span className="inline-flex gap-2 items-center"><i className="w-2.5 h-2.5 rounded-sm bg-[#7fa0dc]" />Đã hẹn ngày <b className={`font-semibold text-strong ${NUM}`}>{nAppt}</b></span>
+                            <span className="inline-flex gap-2 items-center"><i className="w-2.5 h-2.5 rounded-sm bg-[#d5d9e0]" />Chưa chọn ngày <b className={`font-semibold text-strong ${NUM}`}>{nNone}</b></span>
                             <span className="grow" />
-                            <span className="text-[12.5px] text-muted">Hết hạn thì đơn vị còn lại tự được nâng đêm {R.due}</span>
+                            <span className="text-xs text-muted">Hết hạn thì đơn vị còn lại tự được nâng đêm {R.due}</span>
                           </div>
                         </>
                       );
@@ -824,12 +824,12 @@ export default function PackRollout() {
                     <>
                       <div className="flex items-baseline gap-3">
                         <h3 className={H3 + " flex-1"}>Tự động ban đêm</h3>
-                        <span className="text-[12.5px] text-muted">Mọi đơn vị trong khung 20:00–06:00</span>
+                        <span className="text-xs text-muted">Mọi đơn vị trong khung 20:00–06:00</span>
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="w-8 h-8 rounded-lg bg-success-bg text-success inline-flex items-center justify-center flex-none"><Ic d={D.moon} s={16} /></span>
                         <span className="flex-1 h-2 rounded-full bg-success" />
-                        <span className={`text-[13px] text-fg ${NUM}`}><b className="font-semibold text-strong">{R.total}/{R.total}</b> đơn vị · {nf(R.ppl)} người</span>
+                        <span className={`text-sm text-fg ${NUM}`}><b className="font-semibold text-strong">{R.total}/{R.total}</b> đơn vị · {nf(R.ppl)} người</span>
                       </div>
                     </>
                   )}
@@ -841,68 +841,68 @@ export default function PackRollout() {
                     <div className="flex flex-col gap-2.5">
                       <div className="flex items-baseline gap-2">
                         <h4 className={H4}>So bản mới với bản cũ</h4>
-                        <span className="text-[12px] text-muted">{R.cmp.since}</span>
+                        <span className="text-xs text-muted">{R.cmp.since}</span>
                       </div>
                       <div className="border border-line rounded-xl overflow-hidden" role="table" aria-label="So bản mới với bản cũ">
-                        <div className="grid grid-cols-[minmax(0,1fr)_112px_112px] gap-3 px-3.5 py-2 bg-[#fbfbfc] text-[12.5px] text-muted font-medium items-center" role="row">
+                        <div className="grid grid-cols-[minmax(0,1fr)_112px_112px] gap-3 px-3.5 py-2 bg-subtle-bg text-xs text-muted font-medium items-center" role="row">
                           <span>Chỉ số</span>
                           <span className="text-right"><span className={`chip chip-info ${NUM}`}>{R.to}</span></span>
                           <span className="text-right"><span className={`chip chip-plain ${NUM}`}>{R.from}</span></span>
                         </div>
                         {[["Đơn vị · người dùng", `${nNew} · ${nf(pNew)}`, "", `${nOld} · ${nf(pOld)}`], ...R.cmp.rows].map(([k, a, as, b, bs]) => (
-                          <div key={k} className="grid grid-cols-[minmax(0,1fr)_112px_112px] gap-3 px-3.5 py-2.5 border-t border-t-line text-[13.5px] items-start" role="row">
+                          <div key={k} className="grid grid-cols-[minmax(0,1fr)_112px_112px] gap-3 px-3.5 py-2.5 border-t border-t-line text-sm items-start" role="row">
                             <span className="text-fg pt-px">{k}</span>
                             <span className="text-right leading-[1.35]">
                               <b className={`block font-semibold text-strong ${NUM}`}>{a}</b>
-                              {as ? <small className={`block text-[11.5px] ${as.startsWith("−") ? "text-success" : "text-muted"} ${NUM}`}>{as}</small> : null}
+                              {as ? <small className={`block text-xs ${as.startsWith("−") ? "text-success" : "text-muted"} ${NUM}`}>{as}</small> : null}
                             </span>
                             <span className="text-right leading-[1.35]">
                               <span className={`block text-fg ${NUM}`}>{b}</span>
-                              {bs ? <small className={`block text-[11.5px] text-muted ${NUM}`}>{bs}</small> : null}
+                              {bs ? <small className={`block text-xs text-muted ${NUM}`}>{bs}</small> : null}
                             </span>
                           </div>
                         ))}
                       </div>
-                      {R.cmp.foot ? <span className="flex gap-2 items-start text-[12.5px] text-muted leading-[1.5]"><Ic d={D.doc} s={14} className="flex-none mt-px" />{R.cmp.foot}</span> : null}
+                      {R.cmp.foot ? <span className="flex gap-2 items-start text-xs text-muted leading-[1.5]"><Ic d={D.doc} s={14} className="flex-none mt-px" />{R.cmp.foot}</span> : null}
                     </div>
 
                     <div className="flex flex-col gap-2.5">
                       <div className="flex items-center gap-2">
                         <h4 className={H4}>Ngưỡng tự dừng</h4>
-                        <span className="chip chip-ok text-[11.5px]"><Ic d={D.check} s={11} w={2.6} />{done ? "Không vượt ngưỡng" : "Trong ngưỡng"}</span>
+                        <span className="chip chip-ok text-xs"><Ic d={D.check} s={11} w={2.6} />{done ? "Không vượt ngưỡng" : "Trong ngưỡng"}</span>
                         <span className="grow" />
                         {done ? null : <button className="btn sm" type="button" onClick={() => set({ dlg: "th", draft: { ...th } })}><Ic d={D.sliders} s={15} />Sửa ngưỡng</button>}
                       </div>
                       <ul className="list-none m-0 p-0 border border-line rounded-xl overflow-hidden">
                         {thRows.map(([t, v]) => (
-                          <li key={t} className="flex gap-3 items-center px-3.5 py-2.5 border-t border-t-line first:border-t-0 text-[13.5px]">
+                          <li key={t} className="flex gap-3 items-center px-3.5 py-2.5 border-t border-t-line first:border-t-0 text-sm">
                             <span className="w-5 h-5 rounded-full bg-success-bg text-success inline-flex items-center justify-center flex-none"><Ic d={D.check} s={11} w={2.6} /></span>
                             <span className="flex-1 text-fg">{t}</span>
-                            <span className={`text-[12.5px] text-muted ${NUM}`}>hiện {v}</span>
+                            <span className={`text-xs text-muted ${NUM}`}>hiện {v}</span>
                           </li>
                         ))}
                       </ul>
-                      <span className="text-[12.5px] text-muted leading-[1.5]">Vượt một ngưỡng thì triển khai tự dừng, không chuyển thêm đơn vị, báo chủ gói và quản trị hệ thống.</span>
+                      <span className="text-xs text-muted leading-[1.5]">Vượt một ngưỡng thì triển khai tự dừng, không chuyển thêm đơn vị, báo chủ gói và quản trị hệ thống.</span>
                     </div>
 
                     <div className="flex flex-col gap-2.5">
                       <h4 className={H4}>Dữ liệu</h4>
-                      <span className="flex gap-2 items-center text-[13px] text-fg"><Ic d={D.layers} s={15} className="text-muted flex-none" />{R.data.note}</span>
+                      <span className="flex gap-2 items-center text-sm text-fg"><Ic d={D.layers} s={15} className="text-muted flex-none" />{R.data.note}</span>
                       {R.data.steps.length ? (
                         <ol className="list-none m-0 p-0 border border-line rounded-xl px-3.5 py-3 flex flex-col">
                           {R.data.steps.map(([st, t, d, meta], i) => (
                             <li key={t} className="relative flex gap-3 items-start pb-3 last:pb-0">
                               {i < R.data.steps.length - 1 ? <span className={`absolute left-[11.5px] top-7 bottom-0.5 w-px ${st === "done" ? "bg-success" : "bg-line-strong"}`} /> : null}
-                              <span className={`w-6 h-6 rounded-full inline-flex items-center justify-center flex-none ${st === "done" ? "bg-success-bg text-success" : st === "run" ? "bg-[#e8edf8] text-primary" : "bg-[#eef0f3] text-muted"}`}>
+                              <span className={`w-6 h-6 rounded-full inline-flex items-center justify-center flex-none ${st === "done" ? "bg-success-bg text-success" : st === "run" ? "bg-primary-100 text-primary" : "bg-sunken text-muted"}`}>
                                 <Ic d={t === "Mở rộng" ? D.plus : t === "Song song" ? D.sync : D.shrink} s={13} w={2.2} />
                               </span>
                               <span className="flex-1 min-w-0 leading-[1.5]">
                                 <span className="flex items-center gap-2">
-                                  <b className="text-[13.5px] font-semibold text-strong">{t}</b>
-                                  <span className={`chip text-[11px] py-0 ${st === "done" ? "chip-ok" : st === "run" ? "chip-info" : "chip-plain"}`}>{st === "done" ? "Xong" : st === "run" ? "Đang chạy" : "Chờ"}</span>
+                                  <b className="text-sm font-semibold text-strong">{t}</b>
+                                  <span className={`chip text-xs py-0 ${st === "done" ? "chip-ok" : st === "run" ? "chip-info" : "chip-plain"}`}>{st === "done" ? "Xong" : st === "run" ? "Đang chạy" : "Chờ"}</span>
                                 </span>
-                                <span className="block text-[13px] text-fg">{d}</span>
-                                <span className={`block text-[12.5px] ${st === "run" ? "text-success" : "text-muted"} ${NUM}`}>{meta}</span>
+                                <span className="block text-sm text-fg">{d}</span>
+                                <span className={`block text-xs ${st === "run" ? "text-success" : "text-muted"} ${NUM}`}>{meta}</span>
                               </span>
                             </li>
                           ))}
@@ -922,12 +922,12 @@ export default function PackRollout() {
                           return (
                             <li key={k} className="flex flex-col gap-1 px-3 py-2.5 rounded-xl border border-line bg-white">
                               <span className="flex items-center gap-2">
-                                <b className={`text-[14px] font-bold text-strong ${NUM}`}>{v}</b>
-                                <span className={cls + " text-[11.5px]"}>{st}</span>
+                                <b className={`text-base font-bold text-strong ${NUM}`}>{v}</b>
+                                <span className={cls + " text-xs"}>{st}</span>
                                 <span className="grow" />
-                                <span className={`text-[12.5px] text-fg ${NUM}`}>{n} đơn vị</span>
+                                <span className={`text-xs text-fg ${NUM}`}>{n} đơn vị</span>
                               </span>
-                              <span className="text-[12.5px] text-muted leading-[1.45]">{note}</span>
+                              <span className="text-xs text-muted leading-[1.45]">{note}</span>
                             </li>
                           );
                         })}
@@ -940,7 +940,7 @@ export default function PackRollout() {
                           <li key={i} className="relative flex gap-3 items-start pb-2.5 last:pb-0">
                             {i < logs.length - 1 ? <span className="absolute left-[3.5px] top-3 bottom-0 w-px bg-line-strong" /> : null}
                             <span className={`relative w-2 h-2 mt-1.5 rounded-full flex-none ${i < (s.logs[rid] || []).length ? "bg-primary" : "bg-[#c3c8d1]"}`} />
-                            <span className="flex-1 min-w-0 leading-[1.5] text-[13px]">
+                            <span className="flex-1 min-w-0 leading-[1.5] text-sm">
                               <span className={`text-muted ${NUM}`}>{at}</span>
                               <span className="block text-fg">{t}</span>
                             </span>
@@ -959,7 +959,7 @@ export default function PackRollout() {
                   <div className="flex items-center gap-3 px-5 pt-4 pb-3.5">
                     <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                       <h3 className={H3}>Đơn vị · {R.pack} {R.from} → {R.to}</h3>
-                      <span className={`text-[12.5px] text-muted ${NUM}`}>{nNew}/{total} đơn vị ở {R.to} · {nf(pNew)}/{nf(totalPpl)} người</span>
+                      <span className={`text-xs text-muted ${NUM}`}>{nNew}/{total} đơn vị ở {R.to} · {nf(pNew)}/{nf(totalPpl)} người</span>
                     </div>
                     {R.mode === "pick" ? (
                       s.told[rid]
@@ -969,7 +969,7 @@ export default function PackRollout() {
                     <a className="btn sm no-underline text-fg hover:text-fg" href="#/PackManage">Mở trong Quản lý gói<Ic d={D.right} s={14} w={2} /></a>
                   </div>
                   <div role="table" aria-label="Phiên bản theo đơn vị">
-                    <div className={`${R.mode === "pick" ? COLS_P : COLS_W} items-end py-2 bg-[#fbfbfc] border-t border-t-line text-[12.5px] font-medium text-muted leading-[1.35]`} role="row">
+                    <div className={`${R.mode === "pick" ? COLS_P : COLS_W} items-end py-2 bg-subtle-bg border-t border-t-line text-xs font-medium text-muted leading-[1.35]`} role="row">
                       <span>Đơn vị</span>
                       {R.mode === "wave" ? <span>Đợt</span> : null}
                       <span>Phiên bản</span>
@@ -991,7 +991,7 @@ export default function PackRollout() {
                         );
                       })
                     )}
-                    <div className={`${R.mode === "pick" ? COLS_P : COLS_W} items-center py-2.5 border-t border-t-line bg-[#fbfbfc] rounded-b-2xl text-[13px]`} role="row">
+                    <div className={`${R.mode === "pick" ? COLS_P : COLS_W} items-center py-2.5 border-t border-t-line bg-subtle-bg rounded-b-2xl text-sm`} role="row">
                       <span className="font-semibold text-strong">Cộng {total} đơn vị</span>
                       {R.mode === "wave" ? <span /> : null}
                       <span className="col-span-2 text-muted"><span className={NUM}>{R.to}: {nNew} · {R.from}: {nOld}</span></span>
@@ -1013,11 +1013,11 @@ export default function PackRollout() {
             <div className="af-label-row">
               <span className="af-label">Đơn vị</span>
               <span className="grow" />
-              <span className={`text-[12.5px] text-muted ${NUM}`}>{nPicked}/{downList.length} đơn vị · {nf(nPickedPpl)} người</span>
+              <span className={`text-xs text-muted ${NUM}`}>{nPicked}/{downList.length} đơn vị · {nf(nPickedPpl)} người</span>
             </div>
             <div className="border border-line rounded-xl overflow-hidden">
               <button type="button" role="checkbox" aria-checked={nPicked === downList.length} onClick={() => set({ picked: nPicked === downList.length ? [] : downList.map((x) => x.id) })}
-                className="w-full flex gap-3 items-center px-3.5 py-2 border-0 bg-[#fbfbfc] text-left cursor-pointer [font:inherit] text-[13px] font-medium text-fg hover:bg-[#f5f6f8]">
+                className="w-full flex gap-3 items-center px-3.5 py-2 border-0 bg-subtle-bg text-left cursor-pointer [font:inherit] text-sm font-medium text-fg hover:bg-subtle-bg">
                 <Box on={nPicked === downList.length} part={nPicked > 0} />Mọi đơn vị đang ở {R.to}
               </button>
               <ul className="list-none m-0 p-0 max-h-[232px] overflow-auto">
@@ -1026,10 +1026,10 @@ export default function PackRollout() {
                   return (
                     <li key={x.id} className="border-t border-t-line">
                       <button type="button" role="checkbox" aria-checked={on} onClick={() => set({ picked: on ? s.picked.filter((k) => k !== x.id) : [...s.picked, x.id] })}
-                        className={`w-full flex gap-3 items-center py-2 pr-3.5 border-0 bg-transparent text-left cursor-pointer [font:inherit] text-[13.5px] hover:bg-[#f5f7fc] ${x.parent ? "pl-9" : "pl-3.5"}`}>
+                        className={`w-full flex gap-3 items-center py-2 pr-3.5 border-0 bg-transparent text-left cursor-pointer [font:inherit] text-sm hover:bg-[#f5f7fc] ${x.parent ? "pl-9" : "pl-3.5"}`}>
                         <Box on={on} />
                         <span className="flex-1 min-w-0 truncate text-fg">{x.name}</span>
-                        <span className={`text-[12px] text-muted flex-none ${NUM}`}>{R.mode === "wave" ? `Đợt ${x.w} · ` : ""}{x.ppl} người</span>
+                        <span className={`text-xs text-muted flex-none ${NUM}`}>{R.mode === "wave" ? `Đợt ${x.w} · ` : ""}{x.ppl} người</span>
                       </button>
                     </li>
                   );
@@ -1039,15 +1039,15 @@ export default function PackRollout() {
           </div>
           <label className="af">
             <span className="af-label">Lý do<span className="req-star"> *</span></span>
-            <textarea className="input text-[13.5px] py-2 h-auto" rows={2} aria-label="Lý do hạ bản" placeholder="Quản trị các đơn vị được hạ thấy lý do này" value={s.why} onChange={(e) => set({ why: e.target.value })} />
+            <textarea className="input text-sm py-2 h-auto" rows={2} aria-label="Lý do hạ bản" placeholder="Quản trị các đơn vị được hạ thấy lý do này" value={s.why} onChange={(e) => set({ why: e.target.value })} />
           </label>
-          <p className="flex gap-2.5 items-start px-3 py-2.5 rounded-xl bg-[#f5f7fc] border border-[#dfe6f5] text-[13px] leading-[1.5]">
+          <p className="flex gap-2.5 items-start px-3 py-2.5 rounded-xl bg-[#f5f7fc] border border-[#dfe6f5] text-sm leading-[1.5]">
             <Ic d={D.layers} s={15} className="text-primary flex-none mt-0.5" />
             <span>Đơn vị về {R.from} từ lần mở trang kế tiếp. {R.keep}</span>
           </p>
           {paused || R.mode === "night" ? null : (
             <button type="button" role="checkbox" aria-checked={s.alsoPause} onClick={() => set({ alsoPause: !s.alsoPause })}
-              className="flex gap-2.5 items-center p-0 border-0 bg-transparent text-left cursor-pointer [font:inherit] text-[13.5px] text-fg">
+              className="flex gap-2.5 items-center p-0 border-0 bg-transparent text-left cursor-pointer [font:inherit] text-sm text-fg">
               <Box on={s.alsoPause} />Tạm dừng triển khai, không chuyển thêm đơn vị
             </button>
           )}
@@ -1067,10 +1067,10 @@ export default function PackRollout() {
               ["fb", "Số báo lỗi của người dùng đạt", "báo lỗi", 1],
             ].map(([k, t, unit, step]) => (
               <li key={k} className="flex gap-3 items-center px-3.5 py-2.5 border-t border-t-line first:border-t-0">
-                <span className="flex-1 text-[13.5px] text-fg">{t}</span>
-                <input className={`input w-18 h-8.5 text-right text-[13.5px] px-2.5 ${NUM}`} type="number" min={step} step={step} aria-label={t} value={s.draft[k]}
+                <span className="flex-1 text-sm text-fg">{t}</span>
+                <input className={`input w-18 h-8.5 text-right text-sm px-2.5 ${NUM}`} type="number" min={step} step={step} aria-label={t} value={s.draft[k]}
                   onChange={(e) => set({ draft: { ...s.draft, [k]: e.target.value === "" ? "" : Number(e.target.value) } })} />
-                <span className="w-14 text-[13px] text-muted">{unit}</span>
+                <span className="w-14 text-sm text-muted">{unit}</span>
               </li>
             ))}
           </ul>
@@ -1091,7 +1091,7 @@ export default function PackRollout() {
       ) : null}
 
       {s.toast ? (
-        <div className="fixed z-50 bottom-6 left-[calc(50%+124px)] -translate-x-1/2 flex gap-2.5 items-center max-w-[640px] pl-3.5 pr-2 py-2 rounded-xl bg-strong text-white text-[13.5px] [box-shadow:var(--elevation-modal)]" role="status">
+        <div className="fixed z-50 bottom-6 left-[calc(50%+124px)] -translate-x-1/2 flex gap-2.5 items-center max-w-[640px] pl-3.5 pr-2 py-2 rounded-xl bg-strong text-white text-sm [box-shadow:var(--elevation-modal)]" role="status">
           <Ic d={D.check} s={16} w={2.4} className="text-[#6ee7b7] flex-none" />
           <span className="flex-1">{s.toast}</span>
           <button className="w-7 h-7 rounded-md border-0 bg-transparent text-white/70 hover:text-white hover:bg-white/10 inline-flex items-center justify-center cursor-pointer flex-none" type="button" aria-label="Ẩn" onClick={() => set({ toast: "" })}><Ic d={D.x} s={14} /></button>

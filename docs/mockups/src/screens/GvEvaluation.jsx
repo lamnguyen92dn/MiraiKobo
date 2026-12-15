@@ -74,59 +74,59 @@ const ME = 'Nguyễn Văn An';
 /* ---------- Điểm K: kỳ ---------- */
 /* ---------- Lớp Tailwind dùng chung trong màn ---------- */
 // Thẻ chỉ số: nhãn, giá trị, ghi chú.
-const KPI = 'border border-line rounded-[14px] bg-white py-3 px-4 flex flex-col gap-px';
-const KPI_B = 'text-[22px] text-strong font-semibold tabular-nums leading-[1.3]';
-const KPI_S = 'text-muted text-[12.5px]';
+const KPI = 'border border-line rounded-lg bg-white py-3 px-4 flex flex-col gap-px';
+const KPI_B = 'text-xl text-strong font-semibold tabular-nums leading-[1.3]';
+const KPI_S = 'text-muted text-xs';
 // Hàng của các bảng dạng lưới (cột đặt riêng từng bảng); ROW_ON là hàng đang chọn.
-const ROW = 'grid items-center text-[13px] border-b border-b-[#f1f2f5] min-w-0';
-const ROW_H = ROW + ' bg-[#f9fafb]';
-const ROW_F = 'grid items-center text-[13px] border-b-0 min-w-0 bg-[#f9fafb]';
-const ROW_ON = ' cursor-pointer bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]';
-const ROW_CLICK = ' cursor-pointer hover:bg-[#fafbfc]';
+const ROW = 'grid items-center text-sm border-b border-b-[#f1f2f5] min-w-0';
+const ROW_H = ROW + ' bg-subtle-bg';
+const ROW_F = 'grid items-center text-sm border-b-0 min-w-0 bg-subtle-bg';
+const ROW_ON = ' cursor-pointer bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]';
+const ROW_CLICK = ' cursor-pointer hover:bg-subtle-bg';
 const GM = 'grid-cols-[128px_160px_76px_124px_minmax(0,1fr)_96px]';
 const GP = 'grid-cols-[32px_minmax(0,1fr)_156px_96px_112px_96px]';
 const GS = 'grid-cols-[minmax(0,1.25fr)_78px_150px_70px_210px_minmax(0,1fr)]';
 // Ô của hàng: TH tiêu đề, TD dữ liệu, TF dòng tổng; N là số căn phải.
 const TD = 'py-2.25 px-2.5 min-w-0 overflow-hidden';
-const TH = 'py-2 px-2.5 min-w-0 overflow-hidden text-[#4b5563] font-medium text-[12px]';
-const TF = TD + ' text-[#4b5563] text-[12.5px]';
+const TH = 'py-2 px-2.5 min-w-0 overflow-hidden text-subtle font-medium text-xs';
+const TF = TD + ' text-subtle text-xs';
 const N = ' text-right tabular-nums';
 // Nút lọc dạng viên thuốc; FB_ON là đang chọn.
-const FB = 'inline-flex gap-1 items-center h-7 py-0 px-2.5 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] cursor-pointer';
+const FB = 'inline-flex gap-1 items-center h-7 py-0 px-2.5 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer';
 const FB_OFF = ' bg-white border-line-strong text-fg [font-weight:inherit]';
-const FB_ON = ' bg-[#e8edf8] border-[#c9d3ea] text-primary font-semibold';
+const FB_ON = ' bg-primary-100 border-primary-200 text-primary font-semibold';
 // Danh sách điều kiện: dòng và dấu tròn theo kết quả (ok, wn, bad).
 const CHECKS = 'list-none m-0 p-0 flex flex-col gap-1.25';
-const CK_LI = 'flex gap-2 items-start text-[12.5px] leading-[1.45]';
-const CHECK_LI = { ok: CK_LI, wn: CK_LI, bad: CK_LI + ' text-[#a12a2a]' };
-const CK = 'w-4.5 h-4.5 rounded-full inline-flex items-center justify-center text-[11px] font-bold flex-none';
-const CHECK_MARK = { ok: CK + ' bg-[#e3f4ec] text-[#0f6b4e]', wn: CK + ' bg-[#fdf1dc] text-[#8a5300]', bad: CK + ' bg-[#fde7e7] text-[#a12a2a]' };
+const CK_LI = 'flex gap-2 items-start text-xs leading-[1.45]';
+const CHECK_LI = { ok: CK_LI, wn: CK_LI, bad: CK_LI + ' text-error' };
+const CK = 'w-4.5 h-4.5 rounded-full inline-flex items-center justify-center text-xs font-bold flex-none';
+const CHECK_MARK = { ok: CK + ' bg-success-bg text-success', wn: CK + ' bg-warning-bg text-warning', bad: CK + ' bg-error-bg text-error' };
 // Dòng thời gian: mục có vạch nối xuống mục sau; DOT là chấm tròn theo loại sự kiện.
 const TL = 'list-none m-0 p-0 flex flex-col';
-const TL_LI = "relative pb-2.75 pl-5 text-[12.5px] leading-[1.45] last:pb-0 before:content-[''] before:absolute before:left-1.25 before:top-2 before:-bottom-0.75 before:w-0.5 before:bg-line-strong last:before:hidden";
+const TL_LI = "relative pb-2.75 pl-5 text-xs leading-[1.45] last:pb-0 before:content-[''] before:absolute before:left-1.25 before:top-2 before:-bottom-0.75 before:w-0.5 before:bg-line-strong last:before:hidden";
 const DOT_B = 'absolute left-0 top-0.75 w-3 h-3 rounded-[50%] border-2 box-border';
 const DOT = {
-  'd-ok': DOT_B + ' border-[#0f6b4e] bg-[#e3f4ec]',
-  'd-warn': DOT_B + ' border-[#8a5300] bg-[#fdf1dc]',
-  'd-info': DOT_B + ' border-primary bg-[#e8edf8]'
+  'd-ok': DOT_B + ' border-[#0f6b4e] bg-success-bg',
+  'd-warn': DOT_B + ' border-[#8a5300] bg-warning-bg',
+  'd-info': DOT_B + ' border-primary bg-primary-100'
 };
 // Nút gợi ý chèn nhanh.
-const SUG = 'inline-flex items-center min-h-6.5 py-0.5 px-2.25 border border-dashed border-[#c9d3ea] rounded-lg bg-[#f7f9fd] text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer text-left hover:bg-[#eef2fb]';
+const SUG = 'inline-flex items-center min-h-6.5 py-0.5 px-2.25 border border-dashed border-primary-200 rounded-lg bg-primary-50 text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer text-left hover:bg-[#eef2fb]';
 // Nút chưa bấm được.
 const DIM = 'opacity-50 cursor-not-allowed';
 // Đoạn của thanh điểm đã dùng.
-const SEG_B = 'flex items-center py-0 px-1.75 text-[11px] font-semibold whitespace-nowrap overflow-hidden';
+const SEG_B = 'flex items-center py-0 px-1.75 text-xs font-semibold whitespace-nowrap overflow-hidden';
 const SEG = { s1: SEG_B + ' text-white bg-primary', s2: SEG_B + ' text-white bg-[#5b7fc4]', s3: SEG_B + ' bg-[#9db3e0] text-strong' };
 // Thanh tỷ lệ.
-const BAR = 'flex-1 h-2 rounded-full bg-[#eef0f3] overflow-hidden min-w-10';
+const BAR = 'flex-1 h-2 rounded-full bg-sunken overflow-hidden min-w-10';
 const BAR_I = 'block h-full rounded-full bg-primary';
 // Nút mức 0–5 và nút − / +; LV_ON là mức đang chọn.
-const LV = 'w-7 h-7 border rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12.5px] p-0 inline-flex items-center justify-center';
-const LV_OFF = ' bg-white border-line-strong text-[#4b5563] [font-weight:inherit] hover:border-[#b9c6e4]';
+const LV = 'w-7 h-7 border rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs p-0 inline-flex items-center justify-center';
+const LV_OFF = ' bg-white border-line-strong text-subtle [font-weight:inherit] hover:border-primary-200';
 const LV_ON = ' bg-primary border-primary text-white font-semibold';
 // Thẻ một kỳ ở Lịch sử KNL và dòng mức của từng KNL.
-const HCARD = 'border rounded-[14px] py-3.5 px-4 flex flex-col gap-2';
-const HB = 'grid grid-cols-[172px_minmax(0,1fr)_22px] gap-2 items-center text-[12.5px]';
+const HCARD = 'border rounded-lg py-3.5 px-4 flex flex-col gap-2';
+const HB = 'grid grid-cols-[172px_minmax(0,1fr)_22px] gap-2 items-center text-xs';
 const MST = { run: ['Đang thực hiện', 'chip chip-info'], adj: ['Đang điều chỉnh', 'chip chip-warn'], closed: ['Đã đóng', 'chip chip-plain'] };
 const PST = { run: ['Đang mở', 'chip chip-info'], adj: ['Đang điều chỉnh', 'chip chip-warn'], closed: ['Đã đóng', 'chip chip-plain'] };
 const HACT = { open: ['Mở kỳ', DOT['d-info']], close: ['Đóng kỳ', DOT['d-ok']], reopen: ['Mở lại', DOT['d-warn']], reclose: ['Chốt lại', DOT['d-ok']] };
@@ -501,7 +501,7 @@ function useGvEvaluation() {
       return {
         name: k.name, lvl: k.lvl, req: k.req, self: self === undefined ? '—' : self, prev: PREV[k.id], ok,
         dec: () => set({ apr: { ...apr, [k.id]: Math.max(0, ok - 1) } }), inc: () => set({ apr: { ...apr, [k.id]: Math.min(5, ok + 1) } }),
-        diff: d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '', diffCls: d > 0 ? 'small text-[#0f6b4e] font-semibold' : d < 0 ? 'small text-[#a12a2a] font-semibold' : 'small',
+        diff: d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '', diffCls: d > 0 ? 'small text-success font-semibold' : d < 0 ? 'small text-error font-semibold' : 'small',
         cmt: d !== 0 ? (d < 0 ? 'Hạ mức so với tự đánh giá' : 'Nâng mức so với tự đánh giá') : (cmts[k.id] || '—')
       };
     }),
@@ -530,7 +530,7 @@ function useGvEvaluation() {
     people: Object.keys(HIST).map((id) => ({ label: HIST[id].label, cls: FB + (id === person ? FB_ON : FB_OFF), pick: () => set({ person: id }) })),
     kpis: [{ l: 'Kỳ có kết quả', v: String(periods.length), s: hp.label }, { l: 'Mức trung bình gần nhất', v: avg(latest), s: periods[0].name }, { l: 'So với kỳ trước', v: (dAvg >= 0 ? '+' : '−') + f1(Math.abs(dAvg)), s: prevV ? 'trung bình 5 KNL' : 'chưa có kỳ trước' }],
     periods: periods.map((p) => ({
-      name: p.name, range: p.range, cls: HCARD + (p.isNew ? ' border-[#c9d3ea] bg-[#f7f9fd]' : ' border-line bg-white'),
+      name: p.name, range: p.range, cls: HCARD + (p.isNew ? ' border-primary-200 bg-primary-50' : ' border-line bg-white'),
       bars: KNL.map((k, i) => ({ name: k.name, v: p.v[i], st: 'width: ' + (p.v[i] * 20) + '%' })),
       foot: p.isNew ? 'Mới hoàn tất hôm nay · kỳ chưa đóng' : 'Trung bình ' + avg(p.v) + ' · kỳ đã đóng'
     }))
@@ -579,7 +579,7 @@ export default function GvEvaluation() {
                 {t.hasBadge ? (
                   <>
                     {" "}
-                    <span className="chip chip-info text-[11px] py-0 px-1.75">{t.badge}</span>
+                    <span className="chip chip-info text-xs py-0 px-1.75">{t.badge}</span>
                   </>
                 ) : null}
               </button>
@@ -589,7 +589,7 @@ export default function GvEvaluation() {
             {toast.show ? (
               <div className="callout info" role="status">
                 <span className="flex-1">{toast.text}</span>
-                <button className="link min-h-5 text-[12.5px]" type="button" onClick={toast.close}>Ẩn</button>
+                <button className="link min-h-5 text-xs" type="button" onClick={toast.close}>Ẩn</button>
               </div>
             ) : null}
             {v.kMonths ? (
@@ -600,14 +600,14 @@ export default function GvEvaluation() {
                       <div key={i_k} className={KPI}><small className={KPI_S}>{k.l}</small><b className={KPI_B}>{k.v}</b><small className={KPI_S}>{k.s}</small></div>
                     ))}
                   </div>
-                  <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
+                  <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
                     <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                      <span className="text-[14px] text-strong font-semibold">Tháng K của Phòng Tổng hợp</span>
+                      <span className="text-base text-strong font-semibold">Tháng K của Phòng Tổng hợp</span>
                       <span className="grow" />
                       <button className="btn sm primary" type="button" onClick={km.toggleCreate}>+ Mở tháng K mới</button>
                     </div>
                     {km.showCreate ? (
-                      <div className="grid grid-cols-[110px_110px_minmax(0,1fr)_auto] gap-2.5 items-end py-3 px-3.5 bg-[#f9fafb] border-b border-b-line">
+                      <div className="grid grid-cols-[110px_110px_minmax(0,1fr)_auto] gap-2.5 items-end py-3 px-3.5 bg-subtle-bg border-b border-b-line">
                         <div className="af"><span className="af-label">Năm</span><input className="input" defaultValue="2026" readOnly aria-label="Năm" /></div>
                         <div className="af"><span className="af-label">Tháng</span><input className="input" defaultValue="12" readOnly aria-label="Tháng" /></div>
                         <div className="af">
@@ -653,7 +653,7 @@ export default function GvEvaluation() {
                     ))}
                   </dl>
                   <div>
-                    <h4 className="mt-0 mb-1.5 mx-0 text-[13px] text-strong font-semibold">Điều kiện để đóng kỳ</h4>
+                    <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Điều kiện để đóng kỳ</h4>
                     <ul className={CHECKS}>
                       {(km.sel.checks || []).map((c, i_c) => (
                         <li key={i_c} className={CHECK_LI[c.cls]}><span className={CHECK_MARK[c.cls]}>{c.mark}</span><span>{c.t}</span></li>
@@ -661,7 +661,7 @@ export default function GvEvaluation() {
                     </ul>
                   </div>
                   <div>
-                    <h4 className="mt-0 mb-1.5 mx-0 text-[13px] text-strong font-semibold">Lịch sử kỳ</h4>
+                    <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Lịch sử kỳ</h4>
                     <ul className={TL}>
                       {(km.sel.hist || []).map((h, i_h) => (
                         <li key={i_h} className={TL_LI}>
@@ -686,9 +686,9 @@ export default function GvEvaluation() {
             ) : null}
             {v.kDept ? (
               <>
-                <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
+                <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
                   <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                    <span className="text-[14px] text-strong font-semibold">Điểm K phòng · Tháng 11/2026</span>
+                    <span className="text-base text-strong font-semibold">Điểm K phòng · Tháng 11/2026</span>
                     <span className="chip chip-info">Đang thực hiện</span>
                     <span className="small muted">{kd.sub}</span>
                     <span className="grow" />
@@ -714,9 +714,9 @@ export default function GvEvaluation() {
                   </div>
                   {(kd.rows || []).map((r, i_r) => (
                     <div key={i_r} className={`${ROW}${ROW_CLICK} grid-cols-[76px_176px_146px_minmax(0,1fr)_60px_60px_72px_108px_118px]`} onClick={r.open} title={`Mở chi tiết hồ sơ ${r.id}`}>
-                      <span className={`${TD} mono text-[12px]`}>{r.id}</span>
+                      <span className={`${TD} mono text-xs`}>{r.id}</span>
                       <span className={`${TD} whitespace-normal leading-[1.45]`}>
-                        <b className="mono text-[11.5px]">{r.code}</b>
+                        <b className="mono text-xs">{r.code}</b>
                         {" "}{r.crit}
                         <br />
                         <span className="small muted">{r.critMeta}</span>
@@ -743,12 +743,12 @@ export default function GvEvaluation() {
                   </div>
                 </div>
                 <div className="card flex flex-col gap-3 py-4 px-4.5">
-                  <h4 className="m-0 text-[13px] text-strong font-semibold">Điểm đã dùng theo tiêu chí và công việc</h4>
+                  <h4 className="m-0 text-sm text-strong font-semibold">Điểm đã dùng theo tiêu chí và công việc</h4>
                   <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                     {(kd.caps || []).map((c, i_c) => (
-                      <div key={i_c} className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 text-[12.5px]">
+                      <div key={i_c} className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 text-xs">
                         <div className="row-between"><b className="text-strong">{c.title}</b><span className={c.chip}>{c.sum}</span></div>
-                        <div className="flex h-5.5 rounded-[7px] bg-[#eef0f3] overflow-hidden">
+                        <div className="flex h-5.5 rounded-md bg-sunken overflow-hidden">
                           {(c.parts || []).map((p, i_p) => (
                             <span key={i_p} className={p.cls} title={p.t} style={css(p.st)}>{p.t}</span>
                           ))}
@@ -763,7 +763,7 @@ export default function GvEvaluation() {
             {v.kDetail ? (
               <div className="grid grid-cols-[320px_minmax(0,1fr)] gap-4 items-start">
                 <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Hồ sơ K trong tháng">
-                  <span className="text-[14px] text-strong font-semibold">Hồ sơ K · Tháng 11/2026</span>
+                  <span className="text-base text-strong font-semibold">Hồ sơ K · Tháng 11/2026</span>
                   <ul className="mlist m-0">
                     {(kp.list || []).map((p, i_p) => (
                       <li key={i_p}>
@@ -777,7 +777,7 @@ export default function GvEvaluation() {
                 </aside>
                 <div className="card flex flex-col gap-3 py-4 px-4.5">
                   <div className="flex gap-2 items-center flex-wrap">
-                    <div><span className="chip chip-plain">{kp.kind}</span><h2 className="mt-1.5 mb-0 mx-0 text-[20px] text-strong">{kp.title}</h2></div>
+                    <div><span className="chip chip-plain">{kp.kind}</span><h2 className="mt-1.5 mb-0 mx-0 text-xl text-strong">{kp.title}</h2></div>
                     <span className="grow" />
                     {kp.canEdit ? (
                       <button className="btn sm" type="button" title="Sửa được khi hồ sơ ở trạng thái Nháp, Đã trả lại hoặc Chờ duyệt">Sửa hồ sơ</button>
@@ -790,7 +790,7 @@ export default function GvEvaluation() {
                       <div key={i_x}><dt>{x.k}</dt><dd>{x.v}</dd></div>
                     ))}
                   </dl>
-                  <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
+                  <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
                     <div className={`${ROW_H} grid-cols-[32px_200px_52px_150px_minmax(0,1fr)_66px_66px]`}>
                       <span className={TH}>#</span>
                       <span className={TH}>Tiêu chí</span>
@@ -804,10 +804,10 @@ export default function GvEvaluation() {
                       <div key={i_i} className={`${ROW} grid-cols-[32px_200px_52px_150px_minmax(0,1fr)_66px_66px]`}>
                         <span className={`${TD} muted`}>{i.n}</span>
                         <span className={`${TD} whitespace-normal leading-[1.45]`}>
-                          <b className="mono text-[11.5px]">{i.code}</b>
+                          <b className="mono text-xs">{i.code}</b>
                           {" "}{i.crit}
                           <br />
-                          <span className={`${i.typeChip} text-[11px]`}>{i.type}</span>
+                          <span className={`${i.typeChip} text-xs`}>{i.type}</span>
                         </span>
                         <span className={TD + N}>{i.max}</span>
                         <span className={`${TD} small whitespace-normal leading-[1.45]`}>{i.task}</span>
@@ -828,7 +828,7 @@ export default function GvEvaluation() {
                   </div>
                   <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                     <div>
-                      <h4 className="mt-0 mb-1.5 mx-0 text-[13px] text-strong font-semibold">Lịch sử hồ sơ</h4>
+                      <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Lịch sử hồ sơ</h4>
                       <ul className={TL}>
                         {(kp.hist || []).map((h, i_h) => (
                           <li key={i_h} className={TL_LI}>
@@ -846,7 +846,7 @@ export default function GvEvaluation() {
                       </ul>
                     </div>
                     <div>
-                      <h4 className="mt-0 mb-1.5 mx-0 text-[13px] text-strong font-semibold">Kiểm tra khi gửi</h4>
+                      <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Kiểm tra khi gửi</h4>
                       <ul className={CHECKS}>
                         {(kp.rules || []).map((c, i_c) => (
                           <li key={i_c} className={CHECK_LI[c.cls]}><span className={CHECK_MARK[c.cls]}>{c.mark}</span><span>{c.t}</span></li>
@@ -865,9 +865,9 @@ export default function GvEvaluation() {
                       <div key={i_k} className={KPI}><small className={KPI_S}>{k.l}</small><b className={KPI_B}>{k.v}</b><small className={KPI_S}>{k.s}</small></div>
                     ))}
                   </div>
-                  <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
+                  <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
                     <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                      <span className="text-[14px] text-strong font-semibold">Kỳ đánh giá KNL của Phòng Tổng hợp</span>
+                      <span className="text-base text-strong font-semibold">Kỳ đánh giá KNL của Phòng Tổng hợp</span>
                       <span className="grow" />
                       <button className={'btn sm primary ' + DIM} type="button" title="Phòng đang có kỳ đánh giá mở. Đóng kỳ hiện tại trước khi mở kỳ mới.">
                         + Mở kỳ đánh giá mới
@@ -894,14 +894,14 @@ export default function GvEvaluation() {
                   </div>
                 </div>
                 <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Chi tiết kỳ đánh giá">
-                  <div className="row-between"><h3 className="m-0 text-[16px]">{kn.sel.name}</h3><span className={kn.sel.chip}>{kn.sel.st}</span></div>
+                  <div className="row-between"><h3 className="m-0 text-lg">{kn.sel.name}</h3><span className={kn.sel.chip}>{kn.sel.st}</span></div>
                   <dl className="kv plain m-0">
                     {(kn.sel.kv || []).map((x, i_x) => (
                       <div key={i_x}><dt>{x.k}</dt><dd>{x.v}</dd></div>
                     ))}
                   </dl>
                   <div>
-                    <h4 className="mt-0 mb-1.5 mx-0 text-[13px] text-strong font-semibold">Lịch sử kỳ</h4>
+                    <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Lịch sử kỳ</h4>
                     <ul className={TL}>
                       {(kn.sel.hist || []).map((h, i_h) => (
                         <li key={i_h} className={TL_LI}>
@@ -948,7 +948,7 @@ export default function GvEvaluation() {
                 {sr.locked ? (
                   <div className="callout info"><span>{sr.lockText}</span></div>
                 ) : null}
-                <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
+                <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
                   <div className={ROW_H + ' ' + GS}>
                     <span className={TH}>Khung năng lực</span>
                     <span className={TH}>Mức KNL</span>
@@ -982,7 +982,7 @@ export default function GvEvaluation() {
                   ))}
                 </div>
                 <div className="af">
-                  <span className="af-label">Nhận xét chung <span className="text-[#a12a2a]">*</span></span>
+                  <span className="af-label">Nhận xét chung <span className="text-error">*</span></span>
                   <input className={sr.ovCls} value={sr.overall} onChange={sr.setOverall} placeholder="Tự nhận xét chung về 6 tháng" aria-label="Nhận xét chung" />
                   {sr.canEdit ? (
                     <div className="flex gap-1.5 flex-wrap items-center">
@@ -992,7 +992,7 @@ export default function GvEvaluation() {
                   ) : null}
                 </div>
                 {sr.hasErr ? (
-                  <div className="border border-[#f3c7c7] bg-[#fff5f5] text-[#a12a2a] rounded-[10px] py-2 px-3 text-[12.5px] flex gap-2.5 flex-wrap">
+                  <div className="border border-[#f3c7c7] bg-[#fff5f5] text-error rounded-lg py-2 px-3 text-xs flex gap-2.5 flex-wrap">
                     <b>Còn {sr.errN} mục chưa hợp lệ:</b>
                     {(sr.errs || []).map((e, i_e) => (
                       <span key={i_e}>{e}</span>
@@ -1009,7 +1009,7 @@ export default function GvEvaluation() {
             {v.knlApprove ? (
               <div className="grid grid-cols-[320px_minmax(0,1fr)] gap-4 items-start">
                 <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Danh sách phiếu">
-                  <div className="row-between"><span className="text-[14px] text-strong font-semibold">Phiếu chờ duyệt</span><span className="chip chip-plain">{ap.n}</span></div>
+                  <div className="row-between"><span className="text-base text-strong font-semibold">Phiếu chờ duyệt</span><span className="chip chip-plain">{ap.n}</span></div>
                   {ap.has ? (
                     <ul className="mlist m-0">
                       <li>
@@ -1023,7 +1023,7 @@ export default function GvEvaluation() {
                   {ap.none ? (
                     <p className="small muted m-0">Không có phiếu nào chờ duyệt.</p>
                   ) : null}
-                  <h4 className="mt-1 mb-0 mx-0 text-[13px] text-strong font-semibold">Đã xử lý</h4>
+                  <h4 className="mt-1 mb-0 mx-0 text-sm text-strong font-semibold">Đã xử lý</h4>
                   <ul className={TL}>
                     {(ap.done || []).map((d, i_d) => (
                       <li key={i_d} className={TL_LI}><span className={d.dot} /><b>{d.who}</b> · {d.what}<br /><span className="muted">{d.at}</span></li>
@@ -1033,13 +1033,13 @@ export default function GvEvaluation() {
                 <div className="card flex flex-col gap-3 py-4 px-4.5">
                   {ap.none ? (
                     <div className="flex flex-col items-center text-center gap-2.5 py-9 px-5">
-                      <span className="w-12 h-12 rounded-[14px] bg-[#f2f5fc] text-primary inline-flex items-center justify-center">
+                      <span className="w-12 h-12 rounded-lg bg-primary-50 text-primary inline-flex items-center justify-center">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M4 13h4l2 3h4l2-3h4M4 13l2-8h12l2 8v6H4z" />
                         </svg>
                       </span>
                       {" "}
-                      <b className="text-[15px] text-strong">Chưa có phiếu KNL nào chờ duyệt</b>
+                      <b className="text-base text-strong">Chưa có phiếu KNL nào chờ duyệt</b>
                       <p className="small muted m-0 max-w-115">Phiếu xuất hiện ở đây khi chuyên viên trong phòng gửi phiếu tự đánh giá.</p>
                       <div className="actions-bar justify-center"><button className="btn sm" type="button" onClick={ap.goSelf}>Mở phiếu tự đánh giá</button></div>
                     </div>
@@ -1055,7 +1055,7 @@ export default function GvEvaluation() {
                         <span className="chip chip-info">Chờ duyệt</span>
                       </div>
                       <p className="small m-0"><b>Tự nhận xét:</b> {ap.overall}</p>
-                      <div className="border border-line rounded-[14px] bg-white overflow-hidden min-w-0">
+                      <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
                         <div className={`${ROW_H} grid-cols-[minmax(0,1.15fr)_58px_64px_76px_68px_150px_minmax(0,1.25fr)]`}>
                           <span className={TH}>Khung năng lực</span>
                           <span className={TH}>Mức</span>
@@ -1074,7 +1074,7 @@ export default function GvEvaluation() {
                             <span className={TD + N}>{r.prev}</span>
                             <span className={`${TD} inline-flex gap-1.5 items-center`}>
                               <button className={LV + LV_OFF + ' cursor-pointer'} type="button" onClick={r.dec} aria-label="Giảm mức">−</button>
-                              <b className="min-w-4.5 text-center text-[14px] text-strong">{r.ok}</b>
+                              <b className="min-w-4.5 text-center text-base text-strong">{r.ok}</b>
                               <button className={LV + LV_OFF + ' cursor-pointer'} type="button" onClick={r.inc} aria-label="Tăng mức">+</button>
                               <span className={r.diffCls}>{r.diff}</span>
                             </span>
@@ -1092,7 +1092,7 @@ export default function GvEvaluation() {
                         </div>
                         {ap.isRet ? (
                           <div className="af">
-                            <span className="af-label">Lý do trả lại <span className="text-[#a12a2a]">*</span></span>
+                            <span className="af-label">Lý do trả lại <span className="text-error">*</span></span>
                             <input className={ap.retInputCls} value={ap.ret} onChange={ap.setRet} placeholder="Người gửi thấy lý do này trên phiếu của mình" aria-label="Lý do trả lại" />
                             <div className="flex gap-1.5 flex-wrap items-center">
                               <span className="small muted">Chèn nhanh:</span>
@@ -1138,7 +1138,7 @@ export default function GvEvaluation() {
                 <div className="grid grid-cols-3 gap-3.5">
                   {(kh.periods || []).map((p, i_p) => (
                     <div key={i_p} className={p.cls}>
-                      <div className="row-between"><b className="text-strong text-[13.5px]">{p.name}</b><small className="muted">{p.range}</small></div>
+                      <div className="row-between"><b className="text-strong text-sm">{p.name}</b><small className="muted">{p.range}</small></div>
                       {(p.bars || []).map((b, i_b) => (
                         <div key={i_b} className={HB}>
                           <span className="overflow-hidden whitespace-nowrap text-ellipsis" title={b.name}>{b.name}</span>
@@ -1166,7 +1166,7 @@ export default function GvEvaluation() {
                     ))}
                   </ul>
                   <div className="af">
-                    <span className="af-label">Lý do <span className="text-[#a12a2a]">*</span></span>
+                    <span className="af-label">Lý do <span className="text-error">*</span></span>
                     {" "}
                     <input className={dlg.inputCls} value={dlg.reason} onChange={dlg.setReason} placeholder="Nhập lý do, ghi vào Lịch sử kỳ" aria-label="Lý do" />
                     <div className="flex gap-1.5 flex-wrap items-center">

@@ -81,40 +81,40 @@ const PI = {
   spark: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"
 };
 // Khung trắng chứa một phần nội dung, và tiêu đề của nó.
-const BOX = 'border border-line rounded-[14px] bg-white p-3.5 flex flex-col gap-2.5';
-const H3 = 'm-0 text-[14.5px] font-semibold text-strong';
+const BOX = 'border border-line rounded-lg bg-white p-3.5 flex flex-col gap-2.5';
+const H3 = 'm-0 text-base font-semibold text-strong';
 // Chú giải: ô vuông màu, hoặc vạch (liền: cần gói; đứt: mở rộng khi có).
-const LEG = 'flex gap-3.5 flex-wrap text-[12.5px] text-[#4b5563] items-center';
+const LEG = 'flex gap-3.5 flex-wrap text-xs text-subtle items-center';
 const LEG_I = 'inline-block w-3 h-3 rounded-sm mr-1.25 align-[-1px] border';
 const LEG_LN = 'inline-block w-5.5 h-0 mr-1.25 align-[3px] border-0 border-t-2';
 // Ma trận đơn vị × gói: dòng, ô thường.
-const MR = 'grid grid-cols-[176px_repeat(10,minmax(0,1fr))] items-stretch text-[12.5px]';
+const MR = 'grid grid-cols-[176px_repeat(10,minmax(0,1fr))] items-stretch text-xs';
 const MR_C = 'py-1.75 px-1.25 flex items-center justify-center min-w-0 border-l border-l-[#f1f2f5]';
 // Nút trong ô ma trận theo mức; err là ô báo thiếu gói Giao việc.
-const CELL_B = 'w-full min-h-10.5 border rounded-[9px] [font-family:inherit] [font-style:inherit] text-[11.5px] cursor-pointer flex flex-col items-center justify-center gap-0 leading-[1.25] p-0.5';
+const CELL_B = 'w-full min-h-10.5 border rounded-md [font-family:inherit] [font-style:inherit] text-xs cursor-pointer flex flex-col items-center justify-center gap-0 leading-[1.25] p-0.5';
 const CELL_FW = { inh: '[font-weight:inherit]', use: 'font-semibold', mgr: 'font-semibold', off: '[font-weight:inherit]' };
 const CELL_C = {
   inh: 'border-dashed border-line-strong bg-white text-muted',
-  use: 'border-[#c9d5ef] bg-[#e8edf8] text-primary',
-  mgr: 'border-[#bfe3d1] bg-[#e3f4ec] text-[#0f6b4e]',
-  off: 'border-line-strong bg-bg text-[#9aa1ad]',
+  use: 'border-[#c9d5ef] bg-primary-100 text-primary',
+  mgr: 'border-[#bfe3d1] bg-success-bg text-success',
+  off: 'border-line-strong bg-bg text-muted',
   err: 'border-[#fb2c36] bg-error-bg text-error'
 };
 // Bảng nhỏ (ghép bảng, vai trò): dòng tiêu đề và dòng thường; cột mặc định của bảng ghép.
-const TMR_H = 'grid gap-2.5 items-center py-2 px-3 bg-[#fbfbfc] text-muted font-semibold text-[12px]';
-const TMR = 'grid gap-2.5 items-center py-2 px-3 border-t border-t-line text-[12.5px]';
+const TMR_H = 'grid gap-2.5 items-center py-2 px-3 bg-subtle-bg text-muted font-semibold text-xs';
+const TMR = 'grid gap-2.5 items-center py-2 px-3 border-t border-t-line text-xs';
 const TMR_COLS = 'grid-cols-[minmax(0,1.25fr)_18px_minmax(0,1fr)_84px_minmax(0,1.2fr)]';
 // Bước chuyển dữ liệu: thẻ, và số thứ tự tròn (xong: xanh lá, đang làm: xanh đậm).
 const STEP_B = 'border rounded-xl bg-white py-2.25 px-3 flex gap-2.5 items-center [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer';
-const STEP_I = 'w-6 h-6 rounded-full inline-flex items-center justify-center not-italic text-[12px] font-semibold flex-none';
+const STEP_I = 'w-6 h-6 rounded-full inline-flex items-center justify-center not-italic text-xs font-semibold flex-none';
 // Mốc trên lịch chuyển: vạch ngang và chấm tròn; mốc đã qua tô đặc.
-const TL = "pt-5.5 pr-2.5 relative text-[12.5px] text-[#4b5563] before:content-[''] before:absolute before:top-1.75 before:left-0 before:right-0 before:h-0.5 before:bg-[#d7dce4] after:content-[''] after:absolute after:top-0.5 after:left-0 after:w-3 after:h-3 after:rounded-full after:border-2 after:border-primary";
-const TL_B = 'block text-strong text-[13px]';
+const TL = "pt-5.5 pr-2.5 relative text-xs text-subtle before:content-[''] before:absolute before:top-1.75 before:left-0 before:right-0 before:h-0.5 before:bg-[#d7dce4] after:content-[''] after:absolute after:top-0.5 after:left-0 after:w-3 after:h-3 after:rounded-full after:border-2 after:border-primary";
+const TL_B = 'block text-strong text-sm';
 // Sơ đồ phụ thuộc: ô gói thường, dòng phiên bản dưới tên gói.
 const ND_RECT = { fill: '#fff', stroke: '#d7dce4' };
 const ND_VER = { fontSize: '10.5', fontWeight: '400', fill: '#6b7280' };
 const TABS = [['inside', 'Các gói'], ['assign', 'Giao theo đơn vị'], ['move', 'Chuyển dữ liệu']];
-const DEP = (t, opt) => ({ cls: 'text-[11.5px] rounded-full py-0 px-2 border bg-white ' + (opt ? 'border-dashed border-[#c3c8d1] text-[#4b5563]' : 'border-[#c9d5ef] text-primary whitespace-nowrap'), t });
+const DEP = (t, opt) => ({ cls: 'text-xs rounded-full py-0 px-2 border bg-white ' + (opt ? 'border-dashed border-line-strong text-subtle' : 'border-[#c9d5ef] text-primary whitespace-nowrap'), t });
 const PACKS = [
   { id: 'giao_viec', name: 'Giao việc', short: 'Giao việc', ic: 'task', ver: '1.0.2', up: '1.1.0', href: '#/GvInterface', desc: 'Giao, đề xuất, điều chỉnh, gia hạn, báo hoàn thành; hồ sơ chờ duyệt.', deps: [DEP('6 gói cần gói này', true)] },
   { id: 'nhac_han', name: 'Nhắc hạn', short: 'Nhắc hạn', ic: 'bell', ver: '1.0.1', req: true, href: '#/GvAutomation', desc: 'Nhắc việc sắp hết thời lượng và quá hạn theo giờ nhắc của đơn vị.', deps: [DEP('Cần Giao việc 1.0'), DEP('Mở rộng: Dự án', true)] },
@@ -196,7 +196,7 @@ function useGvPack() {
   const countUnits = (i) => (usable('co', i) ? HIDDEN_UNITS : 0) + UNITS.filter((u) => usable(u.id, i)).length;
   const mods = PACKS.map((m, i) => {
     const st = m.up ? ['Có bản ' + m.up, 'chip chip-warn'] : ['Đã cài', 'chip chip-ok'];
-    return { ...m, d: PI[m.ic], cls: 'border border-line-strong rounded-[14px] bg-white p-3 flex flex-col gap-1.75', state: st[0], chip: st[1], use: countUnits(i) + '/' + TOTAL_UNITS + ' đơn vị' };
+    return { ...m, d: PI[m.ic], cls: 'border border-line-strong rounded-lg bg-white p-3 flex flex-col gap-1.75', state: st[0], chip: st[1], use: countUnits(i) + '/' + TOTAL_UNITS + ' đơn vị' };
   });
   const gvUnits = (gvOff('co') ? 0 : HIDDEN_UNITS) + UNITS.filter((u) => !gvOff(u.id)).length;
   const order = ['inh', 'use', 'mgr', 'off'];
@@ -206,7 +206,7 @@ function useGvPack() {
     return {
       unit: u.unit,
       pad: 12 + u.depth * 14,
-      cls: MR + ' border-t border-t-line' + (u.id === 'th' ? ' bg-[#f7f9fd]' : ''),
+      cls: MR + ' border-t border-t-line' + (u.id === 'th' ? ' bg-primary-50' : ''),
       cells: PACKS.map((pk, i) => {
         const v = mx[u.id][i];
         const e = eff(u.id, i, mx);
@@ -215,7 +215,7 @@ function useGvPack() {
         if (err) errs.push(u.unit + ': ' + pk.short);
         return {
           cls: CELL_B + ' ' + CELL_FW[v] + ' ' + CELL_C[err ? 'err' : v],
-          subCls: 'text-[10.5px] ' + (err ? 'text-error' : 'text-[#9aa1ad]'),
+          subCls: 'text-xs ' + (err ? 'text-error' : 'text-muted'),
           label: LBL[v],
           sub: err ? 'Cần Giao việc' : (v === 'inh' ? (blocked ? 'Ẩn' : LBL[e]) : ''),
           tip: err ? 'Cần gói Giao việc cho đơn vị này' : (blocked ? 'Giao việc đang Ẩn ở đơn vị này' : u.unit + ' · ' + pk.short),
@@ -233,7 +233,7 @@ function useGvPack() {
   });
   const depWarn = errs.length ? errs.join('; ') + ' cần gói Giao việc cho đơn vị này. Đổi ô Giao việc của đơn vị đó sang Sử dụng, hoặc đổi ô báo lỗi về Kế thừa hay Ẩn.' : '';
   const steps = STEPS.map(([t, d], i) => ({ n: i < s.step ? '✓' : String(i + 1), t, d, cls: STEP_B + (i === s.step ? ' border-primary [box-shadow:0_0_0_3px_#e8edf8]' : ' border-line-strong'),
-    icls: STEP_I + (i < s.step ? ' bg-[#e3f4ec] text-[#0f6b4e]' : i === s.step ? ' bg-primary text-white' : ' bg-[#eef0f3] text-[#4b5563]'), pick: () => setState({ step: i }) }));
+    icls: STEP_I + (i < s.step ? ' bg-success-bg text-success' : i === s.step ? ' bg-primary text-white' : ' bg-sunken text-subtle'), pick: () => setState({ step: i }) }));
   const tmap = TMAP.map((r) => ({ ...r, ncls: r.warn ? 'warn-text' : 'muted' }));
   const vmap = VMAP.map(([a, b, bg, fg]) => ({ a, b, bg, fg }));
   return {
@@ -266,7 +266,7 @@ export default function GvPack() {
           <header className="page-head">
             <div>
               <p className="eyebrow">Quản trị › Kho tính năng › Bộ Giao việc</p>
-              <h1 className="flex gap-2.5 items-center">Bộ Giao việc <span className="chip chip-ok text-[12px]">{instN}/10 gói đã cài</span></h1>
+              <h1 className="flex gap-2.5 items-center">Bộ Giao việc <span className="chip chip-ok text-xs">{instN}/10 gói đã cài</span></h1>
               <p className="sub">Giao việc, báo cáo tuần, dự án, Điểm K tháng và nhắc hạn. Mỗi gói giao cho đơn vị và cập nhật riêng.</p>
             </div>
             <span className="grow" />
@@ -282,7 +282,7 @@ export default function GvPack() {
           </header>
           <div className="grid grid-cols-5 gap-2.5">
             {(stats || []).map((s, i_s) => (
-              <div key={i_s} className="border border-line rounded-xl bg-white py-2.5 px-3 flex flex-col gap-0.5"><b className={`text-[20px] font-bold tabular-nums ${s.cls}`}>{s.n}</b><small className="text-[12px] text-muted">{s.t}</small></div>
+              <div key={i_s} className="border border-line rounded-xl bg-white py-2.5 px-3 flex flex-col gap-0.5"><b className={`text-xl font-bold tabular-nums ${s.cls}`}>{s.n}</b><small className="text-xs text-muted">{s.t}</small></div>
             ))}
           </div>
           <div className="tabs" role="tablist" aria-label="Phần của bộ gói">
@@ -360,7 +360,7 @@ export default function GvPack() {
                 </div>
                 <div className={BOX}>
                   <h3 className={H3}>Thông tin bộ gói</h3>
-                  <dl className="kv plain text-[13px] [&>div]:grid-cols-[104px_minmax(0,1fr)] [&>div]:gap-2">
+                  <dl className="kv plain text-sm [&>div]:grid-cols-[104px_minmax(0,1fr)] [&>div]:gap-2">
                     <div><dt>Phiên bản</dt><dd>1.0 · cài ngày 20/11/2026</dd></div>
                     <div><dt>Gói chính</dt><dd>Giao việc 1.0.2 · có bản 1.1.0</dd></div>
                     <div><dt>Đã cài</dt><dd>10/10 gói</dd></div>
@@ -380,7 +380,7 @@ export default function GvPack() {
                 {(mods || []).map((m, i_m) => (
                   <div key={i_m} className={m.cls}>
                     <div className="flex gap-2 items-center">
-                      <span className="w-7 h-7 rounded-lg bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none">
+                      <span className="w-7 h-7 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d={m.d} />
                         </svg>
@@ -388,8 +388,8 @@ export default function GvPack() {
                       <span className="grow" />
                       <span className={m.chip}>{m.state}</span>
                     </div>
-                    <div><a className="block font-semibold text-[14px] text-strong no-underline leading-[1.3] hover:text-primary hover:underline" href={m.href}>{m.name}</a><small className="block text-[11.5px] text-muted mt-px">v{m.ver} · {m.use}</small></div>
-                    <div className="text-[12.5px] text-[#4b5563] leading-[1.45]">{m.desc}</div>
+                    <div><a className="block font-semibold text-base text-strong no-underline leading-[1.3] hover:text-primary hover:underline" href={m.href}>{m.name}</a><small className="block text-xs text-muted mt-px">v{m.ver} · {m.use}</small></div>
+                    <div className="text-xs text-subtle leading-[1.45]">{m.desc}</div>
                     <div className="flex flex-wrap gap-1">
                       {(m.deps || []).map((d, i_d) => (
                         <span key={i_d} className={d.cls}>{d.t}</span>
@@ -404,24 +404,24 @@ export default function GvPack() {
             <>
               <div className="row-between">
                 <div>
-                  <b className="text-[14.5px] text-strong">Giao gói theo đơn vị</b>
+                  <b className="text-base text-strong">Giao gói theo đơn vị</b>
                   <div className="small muted">
                     Bấm ô để đổi mức. Quản lý: đơn vị tự chỉnh biểu mẫu, tuyến duyệt và cài đặt gói (ngưỡng cảnh báo, giờ nhắc, hạn nộp báo cáo tuần). {mxNote}
                   </div>
                 </div>
                 <div className={LEG}>
                   <span><i className={LEG_I + ' border-line-strong border-dashed'} />Kế thừa</span>
-                  <span><i className={LEG_I + ' border-line-strong bg-[#e8edf8]'} />Sử dụng</span>
-                  <span><i className={LEG_I + ' border-line-strong bg-[#e3f4ec]'} />Quản lý</span>
+                  <span><i className={LEG_I + ' border-line-strong bg-primary-100'} />Sử dụng</span>
+                  <span><i className={LEG_I + ' border-line-strong bg-success-bg'} />Quản lý</span>
                   <span><i className={LEG_I + ' border-line-strong bg-bg'} />Ẩn</span>
                   <span><i className={LEG_I + ' bg-error-bg border-[#fb2c36]'} />Thiếu gói cần có</span>
                 </div>
               </div>
-              <div className="border border-line rounded-[14px] bg-white overflow-hidden" role="grid" aria-label="Ma trận đơn vị và gói">
-                <div className={MR + ' bg-[#fbfbfc]'}>
-                  <div className="flex items-center min-w-0 py-2 px-1 gap-px text-[11.5px] text-muted font-semibold text-center leading-[1.25]">Đơn vị</div>
+              <div className="border border-line rounded-lg bg-white overflow-hidden" role="grid" aria-label="Ma trận đơn vị và gói">
+                <div className={MR + ' bg-subtle-bg'}>
+                  <div className="flex items-center min-w-0 py-2 px-1 gap-px text-xs text-muted font-semibold text-center leading-[1.25]">Đơn vị</div>
                   {(mxHead || []).map((h, i_h) => (
-                    <div key={i_h} className="flex flex-col items-center justify-center min-w-0 border-l border-l-[#f1f2f5] gap-px text-[11.5px] text-[#4b5563] text-center leading-[1.25] py-2 px-1"><b className="font-semibold text-strong">{h.name}</b><small className="text-[10.5px] text-[#9aa1ad]">{h.sub}</small></div>
+                    <div key={i_h} className="flex flex-col items-center justify-center min-w-0 border-l border-l-[#f1f2f5] gap-px text-xs text-subtle text-center leading-[1.25] py-2 px-1"><b className="font-semibold text-strong">{h.name}</b><small className="text-xs text-muted">{h.sub}</small></div>
                   ))}
                 </div>
                 {(mxRows || []).map((r, i_r) => (
@@ -464,7 +464,7 @@ export default function GvPack() {
                     </div>
                     {(people || []).map((p, i_p) => (
                       <div key={i_p} className={TMR + ' grid-cols-[minmax(0,1fr)_130px_minmax(0,1.4fr)]'}>
-                        <span className="flex gap-2 items-center"><span className="avatar w-6.5 h-6.5 text-[11px]">{p.av}</span>{p.name}</span>
+                        <span className="flex gap-2 items-center"><span className="avatar w-6.5 h-6.5 text-xs">{p.av}</span>{p.name}</span>
                         <span><span className={p.chip}>{p.role}</span></span>
                         <span className="muted">{p.can}</span>
                       </div>
@@ -474,34 +474,34 @@ export default function GvPack() {
                 </div>
                 <div className={BOX}>
                   <div className="row-between"><h3 className={H3}>Cài đặt gói theo đơn vị · Phòng Tổng hợp</h3></div>
-                  <ul className="list-none m-0 p-0 text-[12.5px] leading-[1.5] flex flex-col gap-1.5">
+                  <ul className="list-none m-0 p-0 text-xs leading-[1.5] flex flex-col gap-1.5">
                     <li>
                       <b className="text-strong font-semibold">Ngưỡng cảnh báo</b>
                       {" "}
-                      <span className="text-[11px] text-muted bg-bg rounded-md py-0 px-1.5 ml-1">Giao việc</span>
+                      <span className="text-xs text-muted bg-bg rounded-md py-0 px-1.5 ml-1">Giao việc</span>
                       <br />
-                      <span className="text-[#4b5563]">25%: còn 25% thời gian thì báo Sắp hết thời lượng · kế thừa Công ty Demo</span>
+                      <span className="text-subtle">25%: còn 25% thời gian thì báo Sắp hết thời lượng · kế thừa Công ty Demo</span>
                     </li>
                     <li>
                       <b className="text-strong font-semibold">Giờ nhắc hạn</b>
                       {" "}
-                      <span className="text-[11px] text-muted bg-bg rounded-md py-0 px-1.5 ml-1">Nhắc hạn</span>
+                      <span className="text-xs text-muted bg-bg rounded-md py-0 px-1.5 ml-1">Nhắc hạn</span>
                       <br />
-                      <span className="text-[#4b5563]">07:00 · kế thừa Công ty Demo. Phòng Kỹ thuật đặt riêng 07:30</span>
+                      <span className="text-subtle">07:00 · kế thừa Công ty Demo. Phòng Kỹ thuật đặt riêng 07:30</span>
                     </li>
                     <li>
                       <b className="text-strong font-semibold">Kênh nhắc</b>
                       {" "}
-                      <span className="text-[11px] text-muted bg-bg rounded-md py-0 px-1.5 ml-1">Nhắc hạn</span>
+                      <span className="text-xs text-muted bg-bg rounded-md py-0 px-1.5 ml-1">Nhắc hạn</span>
                       <br />
-                      <span className="text-[#4b5563]">Trong ứng dụng và Zalo qua <span className="text-[#4b5563] font-mono">zalo_gateway</span> · kế thừa Công ty Demo</span>
+                      <span className="text-subtle">Trong ứng dụng và Zalo qua <span className="text-subtle font-mono">zalo_gateway</span> · kế thừa Công ty Demo</span>
                     </li>
                     <li>
                       <b className="text-strong font-semibold">Hạn nộp báo cáo tuần</b>
                       {" "}
-                      <span className="text-[11px] text-muted bg-bg rounded-md py-0 px-1.5 ml-1">Báo cáo tuần</span>
+                      <span className="text-xs text-muted bg-bg rounded-md py-0 px-1.5 ml-1">Báo cáo tuần</span>
                       <br />
-                      <span className="text-[#4b5563]">17:00 thứ Sáu, nhắc lúc 15:00 · kế thừa Công ty Demo</span>
+                      <span className="text-subtle">17:00 thứ Sáu, nhắc lúc 15:00 · kế thừa Công ty Demo</span>
                     </li>
                   </ul>
                   <a className="btn sm self-start" href="#/PackManage">Mở Quản lý gói</a>
@@ -513,7 +513,7 @@ export default function GvPack() {
             <>
               <div className="grid grid-cols-4 gap-2">
                 {(steps || []).map((s, i_s) => (
-                  <button key={i_s} className={s.cls} type="button" onClick={s.pick}><i className={s.icls}>{s.n}</i><span><b className="block text-[13px] text-strong">{s.t}</b><small className="block text-[11.5px] text-muted">{s.d}</small></span></button>
+                  <button key={i_s} className={s.cls} type="button" onClick={s.pick}><i className={s.icls}>{s.n}</i><span><b className="block text-sm text-strong">{s.t}</b><small className="block text-xs text-muted">{s.d}</small></span></button>
                 ))}
               </div>
               <div className="grid grid-cols-[minmax(0,1fr)_330px] gap-3.5 items-start">
@@ -523,27 +523,27 @@ export default function GvPack() {
                     <div className={TMR_H + ' ' + TMR_COLS}><span>Bảng nguồn</span><span /><span>Bảng của gói</span><span className="text-right tabular-nums text-strong">Số dòng</span><span>Xử lý</span></div>
                     {(tmap || []).map((r, i_r) => (
                       <div key={i_r} className={TMR + ' ' + TMR_COLS}>
-                        <span className="flex flex-col gap-px min-w-0"><span className="truncate text-strong" title={r.src}>{r.src}</span><small className="text-[11.5px] text-muted">{r.k}</small></span>
-                        <span className="text-[#9aa1ad]">→</span>
+                        <span className="flex flex-col gap-px min-w-0"><span className="truncate text-strong" title={r.src}>{r.src}</span><small className="text-xs text-muted">{r.k}</small></span>
+                        <span className="text-muted">→</span>
                         <span className="text-strong">{r.dst}</span>
                         <span className="text-right tabular-nums text-strong">{r.n}</span>
                         <span className={r.ncls}>{r.note}</span>
                       </div>
                     ))}
                   </div>
-                  <b className="text-[13px] text-strong">Ghép giá trị Trạng thái (nguồn → trường Chọn một)</b>
+                  <b className="text-sm text-strong">Ghép giá trị Trạng thái (nguồn → trường Chọn một)</b>
                   <div className="grid grid-cols-2 gap-1.5">
                     {(vmap || []).map((v, i_v) => (
-                      <span key={i_v} className="flex justify-between gap-1.5 border border-line rounded-lg py-1.25 px-2 text-[12px] bg-white"><code className="font-mono text-[11px] text-muted">{v.a}</code><span className="inline-flex items-center py-px px-2 border border-line rounded-full text-[11.5px] font-medium whitespace-nowrap" style={{ background: `${v.bg}`, color: `${v.fg}` }}>{v.b}</span></span>
+                      <span key={i_v} className="flex justify-between gap-1.5 border border-line rounded-lg py-1.25 px-2 text-xs bg-white"><code className="font-mono text-xs text-muted">{v.a}</code><span className="inline-flex items-center py-px px-2 border border-line rounded-full text-xs font-medium whitespace-nowrap" style={{ background: `${v.bg}`, color: `${v.fg}` }}>{v.b}</span></span>
                     ))}
                   </div>
                 </div>
                 <div className="flex flex-col gap-3">
                   <div className={BOX}>
                     <h3 className={H3}>Kết nối nguồn</h3>
-                    <dl className="kv plain text-[13px] [&>div]:grid-cols-[104px_minmax(0,1fr)] [&>div]:gap-2">
+                    <dl className="kv plain text-sm [&>div]:grid-cols-[104px_minmax(0,1fr)] [&>div]:gap-2">
                       <div><dt>Loại</dt><dd>PostgreSQL 16</dd></div>
-                      <div><dt>Máy chủ đã khai</dt><dd><span className="text-[12.5px] font-mono">giaoviec_csdl</span></dd></div>
+                      <div><dt>Máy chủ đã khai</dt><dd><span className="text-xs font-mono">giaoviec_csdl</span></dd></div>
                       <div><dt>Đăng nhập</dt><dd>Đã lưu bí mật <span className="chip chip-plain">chỉ đọc</span></dd></div>
                     </dl>
                     <ul className="chk-list compact">

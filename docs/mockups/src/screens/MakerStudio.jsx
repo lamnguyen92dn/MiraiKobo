@@ -212,26 +212,26 @@ const AI_HINT = "Thêm báo cáo suất ăn theo tháng cho từng phòng";
 // Lớp dùng chung
 const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-card)]";
 const CARD = SEC + " p-4 flex flex-col gap-3";
-const H3 = "m-0 text-[14.5px] font-semibold text-strong";
-const H4 = "m-0 text-[13.5px] font-semibold text-strong";
+const H3 = "m-0 text-base font-semibold text-strong";
+const H4 = "m-0 text-sm font-semibold text-strong";
 const BOXL = "border border-line rounded-xl overflow-hidden";
 const ROWL = "flex gap-3 items-start px-3.5 py-2.5 border-t border-t-line first:border-t-0";
 const ICB = "w-7.5 h-7.5 rounded-lg inline-flex items-center justify-center flex-none";
-const AV = "avatar w-8 h-8 text-[11.5px]";
-const AV_UNIT = "w-8 h-8 rounded-lg bg-[#e8edf8] text-primary inline-flex items-center justify-center text-[11px] font-bold flex-none";
-const TH = "text-left font-medium text-[12px] text-muted bg-[#fbfbfc] px-3.5 py-2";
+const AV = "avatar w-8 h-8 text-xs";
+const AV_UNIT = "w-8 h-8 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center text-xs font-bold flex-none";
+const TH = "text-left font-medium text-xs text-muted bg-subtle-bg px-3.5 py-2";
 const TD = "px-3.5 py-2.5 border-t border-t-line align-middle";
 const STATUS = { "Đã chốt": "chip chip-info", "Đã nhận": "chip chip-ok", "Đã đăng ký": "chip chip-plain" };
 
 function Code({ children }) {
-  return <code className="font-mono text-[12px] bg-bg border border-line rounded-[5px] px-1 py-px text-strong">{children}</code>;
+  return <code className="font-mono text-xs bg-bg border border-line rounded-sm px-1 py-px text-strong">{children}</code>;
 }
 
 function SecHead({ title, n, children }) {
   return (
     <div className="flex items-center gap-2 min-h-8">
       <h4 className={H4}>{title}</h4>
-      {n !== undefined ? <span className="text-[12px] text-muted tabular-nums">{n}</span> : null}
+      {n !== undefined ? <span className="text-xs text-muted tabular-nums">{n}</span> : null}
       <span className="grow" />
       {children}
     </div>
@@ -260,10 +260,10 @@ function PickList({ items, picked, toggle, unit }) {
         return (
           <li key={x.name} className="border-t border-t-line first:border-t-0">
             <button type="button" onClick={() => toggle(x.name)} aria-pressed={on}
-              className={`w-full flex gap-3 items-center px-3 py-2.5 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-[#f2f5fc]" : "bg-white hover:bg-[#fbfbfc]"}`}>
-              <span className={`w-4.5 h-4.5 rounded-[5px] border-[1.5px] inline-flex items-center justify-center flex-none ${on ? "bg-primary border-primary text-white" : "bg-white border-[#c3c8d1] text-transparent"}`}><Ic d={D.check} s={12} w={2.6} /></span>
+              className={`w-full flex gap-3 items-center px-3 py-2.5 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-primary-50" : "bg-white hover:bg-subtle-bg"}`}>
+              <span className={`w-4.5 h-4.5 rounded-sm border-[1.5px] inline-flex items-center justify-center flex-none ${on ? "bg-primary border-primary text-white" : "bg-white border-line-strong text-transparent"}`}><Ic d={D.check} s={12} w={2.6} /></span>
               <span className={unit ? AV_UNIT : AV}>{x.av}</span>
-              <span className="min-w-0"><b className="block text-[13.5px] font-medium text-strong">{x.name}</b><small className="text-[12px]">{x.sub}</small></span>
+              <span className="min-w-0"><b className="block text-sm font-medium text-strong">{x.name}</b><small className="text-xs">{x.sub}</small></span>
             </button>
           </li>
         );
@@ -300,14 +300,14 @@ export default function MakerStudio() {
               <p className="eyebrow">Dựng gói › <a className="text-muted no-underline hover:underline" href="#/MakerPacks">Gói của tôi</a> › Đăng ký suất ăn</p>
               <h1 className="flex gap-2.5 items-center flex-wrap">
                 Đăng ký suất ăn
-                <span className="chip chip-info text-[12px]">Nháp 1.0.0</span>
-                <span className="chip chip-ok text-[12px]">Đang chạy 0.9.2 · Chia sẻ có mời</span>
+                <span className="chip chip-info text-xs">Nháp 1.0.0</span>
+                <span className="chip chip-ok text-xs">Đang chạy 0.9.2 · Chia sẻ có mời</span>
               </h1>
               <p className="sub mt-0.5">Bảng thử trong kobo_dev, 40 dòng dữ liệu mẫu. Không đụng dữ liệu thật.</p>
             </div>
             <span className="grow" />
             <div className="flex gap-2.5 items-center mt-4">
-              <span className="text-[12.5px] text-muted inline-flex gap-1 items-center mr-1"><Ic d={D.saved} s={14} w={2.2} className="text-success" />Đã lưu nháp 10:14</span>
+              <span className="text-xs text-muted inline-flex gap-1 items-center mr-1"><Ic d={D.saved} s={14} w={2.2} className="text-success" />Đã lưu nháp 10:14</span>
               <button className="btn" type="button" onClick={() => set({ tab: "run" })}><Ic d={D.play} s={16} />Chạy thử</button>
               <a className="btn primary no-underline text-white hover:text-white" href="#/MakerSubmit">Kiểm tra và gửi</a>
             </div>
@@ -322,16 +322,16 @@ export default function MakerStudio() {
               </div>
               {tree.map((g) => (
                 <div key={g.t} className="flex flex-col">
-                  <div className="flex items-center gap-2 px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-[#8a909b]">
+                  <div className="flex items-center gap-2 px-1.5 pt-2 pb-1 text-xs font-semibold text-muted">
                     <Ic d={g.ic} s={13} w={2} />
                     <span className="flex-1">{g.t}</span>
                     <span className="tabular-nums font-medium">{g.t === "Dữ liệu mẫu" ? "" : g.items.length}</span>
                   </div>
                   {g.items.map((it) => {
-                    const cls = "flex items-center gap-2 pl-7 pr-2 py-1.25 rounded-lg text-[13px] no-underline text-fg";
+                    const cls = "flex items-center gap-2 pl-7 pr-2 py-1.25 rounded-lg text-sm no-underline text-fg";
                     const body = (
                       <>
-                        <span className="flex-1 min-w-0 leading-[1.4]">{it.t}{it.note ? <small className="text-[11.5px]">{it.note}</small> : null}</span>
+                        <span className="flex-1 min-w-0 leading-[1.4]">{it.t}{it.note ? <small className="text-xs">{it.note}</small> : null}</span>
                         {it.mark ? <i className={`inline-block w-1.5 h-1.5 rounded-full flex-none ${MARK[it.mark].cls}`} title={MARK[it.mark].tip} /> : null}
                       </>
                     );
@@ -341,7 +341,7 @@ export default function MakerStudio() {
                   })}
                 </div>
               ))}
-              <div className="flex gap-3.5 px-1.5 pt-2.5 mt-1.5 border-t border-t-line text-[11.5px] text-muted">
+              <div className="flex gap-3.5 px-1.5 pt-2.5 mt-1.5 border-t border-t-line text-xs text-muted">
                 <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-1.5 h-1.5 rounded-full bg-success" />Mới ở 1.0.0</span>
                 <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-1.5 h-1.5 rounded-full bg-primary" />Đã sửa</span>
               </div>
@@ -359,9 +359,9 @@ export default function MakerStudio() {
                 <>
                   <div className="flex flex-col gap-2">
                     <SecHead title="Gói cần"><button className="btn sm" type="button"><Ic d={D.plus} s={14} />Thêm gói cần</button></SecHead>
-                    <div className="flex gap-3 items-center px-3.5 py-3 rounded-xl bg-[#fbfbfc] border border-line">
+                    <div className="flex gap-3 items-center px-3.5 py-3 rounded-xl bg-subtle-bg border border-line">
                       <span className={ICB + " bg-white border border-line text-muted"}><Ic d={D.box} s={16} /></span>
-                      <span className="text-[13.5px]">Không cần gói nào. Chỉ dùng phần lõi: Tài khoản, Cây đơn vị.</span>
+                      <span className="text-sm">Không cần gói nào. Chỉ dùng phần lõi: Tài khoản, Cây đơn vị.</span>
                     </div>
                   </div>
 
@@ -370,10 +370,10 @@ export default function MakerStudio() {
                     <ul className={"list-none m-0 p-0 " + BOXL}>
                       {PERMS.map((p, i) => (
                         <li key={i} className={ROWL + " items-center"}>
-                          <span className={ICB + " bg-[#e8edf8] text-primary"}><Ic d={p.ic} s={15} /></span>
+                          <span className={ICB + " bg-primary-100 text-primary"}><Ic d={p.ic} s={15} /></span>
                           <span className="flex-1 min-w-0">
-                            <span className="block text-[13.5px] font-medium text-strong leading-[1.45]">{p.t}</span>
-                            <small className="text-[12.5px]">{p.why}</small>
+                            <span className="block text-sm font-medium text-strong leading-[1.45]">{p.t}</span>
+                            <small className="text-xs">{p.why}</small>
                           </span>
                           {p.isNew ? <span className="chip chip-warn flex-none">Mới ở 1.0.0</span> : null}
                         </li>
@@ -389,10 +389,10 @@ export default function MakerStudio() {
                           {rows.map((r) => (
                             <li key={r.t} className={ROWL + " items-center gap-2.5"} title={`Dùng ở: ${r.at}`}>
                               <span className="flex-1 min-w-0">
-                                <b className="block text-[13.5px] font-medium text-strong leading-[1.4]">{r.t}</b>
-                                <small className="text-[12px] leading-[1.4]">{title === "Tham số khi cài" ? `${r.kind} · ${r.v.toLowerCase()}` : r.kind}</small>
+                                <b className="block text-sm font-medium text-strong leading-[1.4]">{r.t}</b>
+                                <small className="text-xs leading-[1.4]">{title === "Tham số khi cài" ? `${r.kind} · ${r.v.toLowerCase()}` : r.kind}</small>
                               </span>
-                              {title === "Tham số khi cài" ? null : <span className="flex-none text-right leading-[1.3]"><small className="text-[11px]">Mặc định</small><b className="font-semibold text-strong tabular-nums text-[13.5px]">{r.v}</b></span>}
+                              {title === "Tham số khi cài" ? null : <span className="flex-none text-right leading-[1.3]"><small className="text-xs">Mặc định</small><b className="font-semibold text-strong tabular-nums text-sm">{r.v}</b></span>}
                             </li>
                           ))}
                         </ul>
@@ -405,7 +405,7 @@ export default function MakerStudio() {
               {s.tab === "run" ? (
                 <>
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="af-label text-[13.5px]">Xem với vai trò</span>
+                    <span className="af-label text-sm">Xem với vai trò</span>
                     <div className="segmented flex-1 min-w-0" role="radiogroup" aria-label="Vai trò chạy thử">
                       {ROLES.map(([k, label]) => (
                         <button key={k} className={s.role === k ? "on" : ""} type="button" role="radio" aria-checked={s.role === k} onClick={() => set({ role: k })}>{label}</button>
@@ -413,30 +413,30 @@ export default function MakerStudio() {
                     </div>
                   </div>
 
-                  <div className="border border-line-strong rounded-[14px] bg-bg p-3 flex flex-col gap-2.5">
+                  <div className="border border-line-strong rounded-lg bg-bg p-3 flex flex-col gap-2.5">
                     <div className="flex items-center gap-2.5 px-1">
-                      <b className="text-[14px] text-strong">Suất ăn hôm nay</b>
-                      <span className="text-[12.5px] text-muted">Thứ Năm, 03/12/2026 · chốt lúc 09:30</span>
+                      <b className="text-base text-strong">Suất ăn hôm nay</b>
+                      <span className="text-xs text-muted">Thứ Năm, 03/12/2026 · chốt lúc 09:30</span>
                       <span className="grow" />
                       <span className="chip chip-plain">Dữ liệu mẫu</span>
                     </div>
-                    <div className="bg-white border border-line rounded-[10px] overflow-hidden">
-                      <div className="flex items-center gap-2 px-3 py-2 border-b border-b-line bg-[#fbfbfc] text-[12px] text-muted">
+                    <div className="bg-white border border-line rounded-lg overflow-hidden">
+                      <div className="flex items-center gap-2 px-3 py-2 border-b border-b-line bg-subtle-bg text-xs text-muted">
                         <Ic d={D.user} s={13} w={2} />
                         <span>Đang xem như: <b className="font-medium text-fg">{roleName}</b></span>
                       </div>
                       {s.role === "nv" ? (
                         <div className="p-3 flex flex-col gap-3">
-                          <div className="flex items-center gap-3 p-3 rounded-[10px] border border-line">
-                            <span className="w-10 h-10 rounded-[10px] bg-success-bg text-success inline-flex items-center justify-center flex-none"><Ic d={D.check} s={18} w={2.2} /></span>
+                          <div className="flex items-center gap-3 p-3 rounded-lg border border-line">
+                            <span className="w-10 h-10 rounded-lg bg-success-bg text-success inline-flex items-center justify-center flex-none"><Ic d={D.check} s={18} w={2.2} /></span>
                             <span className="flex-1 min-w-0">
-                              <b className="block text-[14px] text-strong">Cơm gà xối mỡ</b>
-                              <small className="text-[12px]">Suất hôm nay · Ít cơm</small>
+                              <b className="block text-base text-strong">Cơm gà xối mỡ</b>
+                              <small className="text-xs">Suất hôm nay · Ít cơm</small>
                             </span>
                             <button className="btn sm" type="button">Đổi món</button>
                             <button className="btn sm" type="button" disabled title="Đã qua giờ chốt 09:30">Hủy suất</button>
                           </div>
-                          <table className="w-full border-collapse text-[12.5px]">
+                          <table className="w-full border-collapse text-xs">
                             <thead><tr><th className={TH + " rounded-tl-lg"}>Ngày</th><th className={TH}>Món</th><th className={TH}>Ghi chú</th><th className={TH + " rounded-tr-lg"}>Trạng thái</th></tr></thead>
                             <tbody>
                               {MY_ROWS.map((r) => (
@@ -444,17 +444,17 @@ export default function MakerStudio() {
                               ))}
                             </tbody>
                           </table>
-                          <small className="text-[12px] px-1">3 dòng của bạn</small>
+                          <small className="text-xs px-1">3 dòng của bạn</small>
                         </div>
                       ) : null}
                       {s.role === "tp" ? (
                         <div className="p-3 flex flex-col gap-2.5">
                           <div className="grid grid-cols-3 gap-2">
                             {[["9", "suất hôm nay"], ["2", "chưa đăng ký"], ["315.000 đ", "thành tiền"]].map(([n, t]) => (
-                              <div key={t} className="border border-line rounded-[10px] px-3 py-2"><b className="block text-[16px] text-strong tabular-nums">{n}</b><small className="text-[11.5px]">{t}</small></div>
+                              <div key={t} className="border border-line rounded-lg px-3 py-2"><b className="block text-lg text-strong tabular-nums">{n}</b><small className="text-xs">{t}</small></div>
                             ))}
                           </div>
-                          <table className="w-full border-collapse text-[12.5px]">
+                          <table className="w-full border-collapse text-xs">
                             <thead><tr><th className={TH + " rounded-tl-lg"}>Người đăng ký</th><th className={TH}>Món</th><th className={TH}>Ghi chú</th><th className={TH + " rounded-tr-lg"}>Trạng thái</th></tr></thead>
                             <tbody>
                               {DEPT_ROWS.map((r) => (
@@ -462,12 +462,12 @@ export default function MakerStudio() {
                               ))}
                             </tbody>
                           </table>
-                          <small className="text-[12px] px-1">5 / 9 dòng của Phòng Tổng hợp · <a className="no-underline hover:underline" href="#">Xem tất cả</a></small>
+                          <small className="text-xs px-1">5 / 9 dòng của Phòng Tổng hợp · <a className="no-underline hover:underline" href="#">Xem tất cả</a></small>
                         </div>
                       ) : null}
                       {s.role === "nn" ? (
                         <div className="p-3 flex flex-col gap-3">
-                          <table className="w-full border-collapse text-[12.5px]">
+                          <table className="w-full border-collapse text-xs">
                             <thead><tr><th className={TH + " rounded-tl-lg"}>Đơn vị</th><th className={TH + " text-right"}>Suất</th><th className={TH + " text-right rounded-tr-lg"}>Thành tiền</th></tr></thead>
                             <tbody>
                               {SUMMARY.map((r) => (
@@ -479,15 +479,15 @@ export default function MakerStudio() {
                           <div className="grid grid-cols-3 gap-3 px-1">
                             {DISHES.map(([t, n]) => (
                               <div key={t} className="flex flex-col gap-1">
-                                <div className="flex text-[12px]"><span className="flex-1">{t}</span><b className="font-semibold tabular-nums">{n}</b></div>
-                                <span className="h-1.5 rounded-full bg-[#eef0f3] overflow-hidden"><span className="block h-full bg-primary rounded-full" style={{ width: `${(n / 26) * 100}%` }} /></span>
+                                <div className="flex text-xs"><span className="flex-1">{t}</span><b className="font-semibold tabular-nums">{n}</b></div>
+                                <span className="h-1.5 rounded-full bg-sunken overflow-hidden"><span className="block h-full bg-primary rounded-full" style={{ width: `${(n / 26) * 100}%` }} /></span>
                               </div>
                             ))}
                           </div>
                           <div className="flex items-center gap-2 px-1">
                             <span className="chip chip-ok"><Ic d={D.send} s={12} w={2} />Đã gửi bếp qua Zalo lúc 09:30</span>
                             <span className="grow" />
-                            <small className="text-[12px]">26 dòng hôm nay</small>
+                            <small className="text-xs">26 dòng hôm nay</small>
                           </div>
                         </div>
                       ) : null}
@@ -501,12 +501,12 @@ export default function MakerStudio() {
                         const st = s.run[sc.id];
                         return (
                           <li key={sc.id} className={ROWL + " items-center"}>
-                            <span className={ICB + (st === "running" ? " bg-[#e8edf8] text-primary" : " bg-success-bg text-success")}>
+                            <span className={ICB + (st === "running" ? " bg-primary-100 text-primary" : " bg-success-bg text-success")}>
                               {st === "running" ? <span className="spinner w-3.5 h-3.5" /> : <Ic d={D.check} s={15} w={2.2} />}
                             </span>
                             <span className="flex-1 min-w-0">
-                              <span className="block text-[13.5px] font-medium text-strong">{sc.t}</span>
-                              <small className="text-[12px]">
+                              <span className="block text-sm font-medium text-strong">{sc.t}</span>
+                              <small className="text-xs">
                                 {sc.steps} bước · {st === "running" ? "đang chạy trên dữ liệu mẫu…" : st === "done" ? <><span className="text-success font-medium">Đạt</span> · vừa chạy · {sc.id === "s1" ? "3,2 s" : "1,0 s"}</> : <><span className="text-success font-medium">Đạt</span> · {sc.last}</>}
                               </small>
                             </span>
@@ -515,7 +515,7 @@ export default function MakerStudio() {
                         );
                       })}
                     </ul>
-                    <small className="text-[12px]">Kiểm tự động chạy lại các kịch bản mỗi lần gửi.</small>
+                    <small className="text-xs">Kiểm tự động chạy lại các kịch bản mỗi lần gửi.</small>
                   </div>
                 </>
               ) : null}
@@ -525,14 +525,14 @@ export default function MakerStudio() {
                   <div className="flex flex-col gap-2">
                     <SecHead title="Máy đề nghị" />
                     <div className="border border-line rounded-xl overflow-hidden">
-                      <div className="flex items-center gap-3.5 px-3.5 py-3 bg-[#fbfbfc] border-b border-b-line">
-                        <b className="text-[22px] leading-none font-bold text-strong tabular-nums">1.0.0</b>
+                      <div className="flex items-center gap-3.5 px-3.5 py-3 bg-subtle-bg border-b border-b-line">
+                        <b className="text-xl leading-none font-bold text-strong tabular-nums">1.0.0</b>
                         <span className="chip chip-warn">Bản lớn</span>
-                        <span className="text-[13px] text-fg min-w-0">Trường Món đổi kiểu từ Văn bản sang Liên kết tới Thực đơn</span>
+                        <span className="text-sm text-fg min-w-0">Trường Món đổi kiểu từ Văn bản sang Liên kết tới Thực đơn</span>
                       </div>
                       <ul className="list-none m-0 p-0">
                         {CHANGES.map((c) => (
-                          <li key={c.t} className="flex gap-3 items-center px-3.5 py-2 border-t border-t-line first:border-t-0 text-[13px]">
+                          <li key={c.t} className="flex gap-3 items-center px-3.5 py-2 border-t border-t-line first:border-t-0 text-sm">
                             <Ic d={D.right} s={14} className="text-muted flex-none" />
                             <span className="flex-1 min-w-0">{c.t}</span>
                             <span className={c.cls}>{c.lv}</span>
@@ -546,16 +546,16 @@ export default function MakerStudio() {
                     <SecHead title="Bước chuyển dữ liệu"><button className="btn sm" type="button">Sửa bước chuyển</button></SecHead>
                     <div className="flex gap-3 items-start px-3.5 py-3 rounded-xl border border-warning-line bg-warning-bg">
                       <span className={ICB + " bg-white text-warning"}><Ic d={D.shuffle} s={15} /></span>
-                      <span className="flex-1 min-w-0 text-[13.5px] text-fg leading-[1.5]">
+                      <span className="flex-1 min-w-0 text-sm text-fg leading-[1.5]">
                         Ghép Món theo tên vào Thực đơn. 3 dòng không khớp để trống và báo người bảo trì.
-                        <a className="block text-[12.5px] font-medium no-underline hover:underline mt-1" href="#">Xem 3 dòng không khớp trong dữ liệu mẫu</a>
+                        <a className="block text-xs font-medium no-underline hover:underline mt-1" href="#">Xem 3 dòng không khớp trong dữ liệu mẫu</a>
                       </span>
                     </div>
                   </div>
 
                   <label className="af">
-                    <span className="af-label-row"><span className="af-label text-[13.5px] font-semibold text-strong">Nhật ký thay đổi</span><span className="req-star">*</span><span className="grow" /><span className="af-hint">Bắt buộc khi gửi · người cài thấy khi cập nhật</span></span>
-                    <textarea className="input text-[13.5px]" rows={3} aria-label="Nhật ký thay đổi" value={s.log} onChange={(e) => set({ log: e.target.value })} />
+                    <span className="af-label-row"><span className="af-label text-sm font-semibold text-strong">Nhật ký thay đổi</span><span className="req-star">*</span><span className="grow" /><span className="af-hint">Bắt buộc khi gửi · người cài thấy khi cập nhật</span></span>
+                    <textarea className="input text-sm" rows={3} aria-label="Nhật ký thay đổi" value={s.log} onChange={(e) => set({ log: e.target.value })} />
                   </label>
 
                   <div className="flex flex-col gap-2">
@@ -563,8 +563,8 @@ export default function MakerStudio() {
                     <ul className={"list-none m-0 p-0 " + BOXL}>
                       {OLD_VERS.map((v) => (
                         <li key={v.v} className={ROWL + " items-center"}>
-                          <b className="w-12 text-[13.5px] font-semibold text-strong tabular-nums flex-none">{v.v}</b>
-                          <span className="flex-1 min-w-0"><span className="block text-[13px]">{v.note}</span><small className="text-[12px]">{v.at}</small></span>
+                          <b className="w-12 text-sm font-semibold text-strong tabular-nums flex-none">{v.v}</b>
+                          <span className="flex-1 min-w-0"><span className="block text-sm">{v.note}</span><small className="text-xs">{v.at}</small></span>
                           <span className={v.chip}>{v.tag}</span>
                         </li>
                       ))}
@@ -588,7 +588,7 @@ export default function MakerStudio() {
                   </div>
                   <p className="small muted m-0">Manifest tự sinh từ các đối tượng của gói. Không sửa tay.</p>
                   {s.man === "tree" ? (
-                    <ul className="list-none m-0 p-2 border border-line rounded-xl bg-[#fbfbfc] font-mono text-[12.5px]">
+                    <ul className="list-none m-0 p-2 border border-line rounded-xl bg-subtle-bg font-mono text-xs">
                       {MAN_TREE.map((n, i) => {
                         const open = !!s.manOpen[n.k];
                         return (
@@ -623,12 +623,12 @@ export default function MakerStudio() {
                       })}
                     </ul>
                   ) : (
-                    <pre className="m-0 px-4 py-3 border border-line rounded-xl bg-[#fbfbfc] font-mono text-[12px] leading-[1.6] text-strong overflow-auto max-h-[520px]">
+                    <pre className="m-0 px-4 py-3 border border-line rounded-xl bg-subtle-bg font-mono text-xs leading-[1.6] text-strong overflow-auto max-h-[520px]">
                       {MAN_TEXT.split("\n").map((ln, i) => {
                         const m = ln.match(/^(\s*-?\s*)([a-z_]+)(:)(.*)$/);
                         return (
                           <div key={i} className="flex">
-                            <span className="w-7 flex-none text-right pr-3 text-[#b0b6c0] select-none">{i + 1}</span>
+                            <span className="w-7 flex-none text-right pr-3 text-faint select-none">{i + 1}</span>
                             {m ? <span className="whitespace-pre"><span>{m[1]}</span><span className="text-primary">{m[2]}</span><span className="text-muted">{m[3]}</span><span>{m[4]}</span></span> : <span className="whitespace-pre">{ln}</span>}
                           </div>
                         );
@@ -644,22 +644,22 @@ export default function MakerStudio() {
               <section className={CARD} aria-label="Kiểm tự động khi lưu">
                 <div className="flex items-center gap-2">
                   <h3 className={H3 + " flex-1"}>Kiểm tự động khi lưu</h3>
-                  <small className="text-[12px] tabular-nums">10:14</small>
+                  <small className="text-xs tabular-nums">10:14</small>
                 </div>
                 <div className="flex flex-col gap-2">
                   <div className="flex gap-0.5 h-2 rounded-full overflow-hidden" role="img" aria-label="11 đạt, 1 cảnh báo, 0 lỗi">
                     <span className="block h-full bg-success" style={{ width: `${(11 / 12) * 100}%` }} />
-                    <span className="block h-full bg-[#f2a600]" style={{ width: `${(1 / 12) * 100}%` }} />
+                    <span className="block h-full bg-warning-solid" style={{ width: `${(1 / 12) * 100}%` }} />
                   </div>
-                  <div className="flex gap-4 text-[13px]">
+                  <div className="flex gap-4 text-sm">
                     <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-success" /><b className="font-semibold text-strong tabular-nums">11</b> đạt</span>
-                    <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-[#f2a600]" /><b className="font-semibold text-strong tabular-nums">1</b> cảnh báo</span>
-                    <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-[#d4d8df]" /><b className="font-semibold text-strong tabular-nums">0</b> lỗi</span>
+                    <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-warning-solid" /><b className="font-semibold text-strong tabular-nums">1</b> cảnh báo</span>
+                    <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-line-strong" /><b className="font-semibold text-strong tabular-nums">0</b> lỗi</span>
                   </div>
                 </div>
-                <div className="flex gap-2.5 items-start p-2.5 rounded-[10px] bg-warning-bg border border-warning-line">
+                <div className="flex gap-2.5 items-start p-2.5 rounded-lg bg-warning-bg border border-warning-line">
                   <Ic d={D.alert} s={15} className="text-warning flex-none mt-0.5" />
-                  <span className="text-[12.5px] leading-[1.45]"><b className="block font-semibold text-warning">Truy vấn có chỉ mục</b><span className="text-fg">Bộ lọc theo Ngày ở trang Suất ăn hôm nay chưa có chỉ mục.</span></span>
+                  <span className="text-xs leading-[1.45]"><b className="block font-semibold text-warning">Truy vấn có chỉ mục</b><span className="text-fg">Bộ lọc theo Ngày ở trang Suất ăn hôm nay chưa có chỉ mục.</span></span>
                 </div>
                 <a className="btn sm no-underline text-fg hover:text-fg self-start" href="#/MakerSubmit">Xem phiếu kiểm<Ic d={D.right} s={14} w={2} /></a>
               </section>
@@ -673,7 +673,7 @@ export default function MakerStudio() {
                   {s.maint.map((m) => (
                     <li key={m.name} className="flex gap-2.5 items-center">
                       <span className={AV}>{m.av}</span>
-                      <span className="min-w-0"><b className="block text-[13.5px] font-medium text-strong">{m.name}</b><small className="text-[12px]">{m.sub}</small></span>
+                      <span className="min-w-0"><b className="block text-sm font-medium text-strong">{m.name}</b><small className="text-xs">{m.sub}</small></span>
                     </li>
                   ))}
                 </ul>
@@ -688,7 +688,7 @@ export default function MakerStudio() {
                   {s.inv.map((u) => (
                     <li key={u.name} className="flex gap-2.5 items-center">
                       <span className={AV_UNIT}>{u.av}</span>
-                      <span className="min-w-0 flex-1"><b className="block text-[13.5px] font-medium text-strong">{u.name}</b><small className={`text-[12px] ${u.wait ? "text-warning" : ""}`}>{u.sub}</small></span>
+                      <span className="min-w-0 flex-1"><b className="block text-sm font-medium text-strong">{u.name}</b><small className={`text-xs ${u.wait ? "text-warning" : ""}`}>{u.sub}</small></span>
                     </li>
                   ))}
                 </ul>
@@ -696,14 +696,14 @@ export default function MakerStudio() {
 
               <section className={CARD} aria-label="Trợ lý dựng gói">
                 <div className="flex items-center gap-2">
-                  <span className="w-6.5 h-6.5 rounded-lg bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={D.spark} s={14} /></span>
+                  <span className="w-6.5 h-6.5 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.spark} s={14} /></span>
                   <h3 className={H3 + " flex-1"}>Trợ lý dựng gói</h3>
                   <span className="chip chip-plain">Chỉ dựng nháp</span>
                 </div>
                 {s.aiDraft && !s.aiKept ? (
                   <div className="flex flex-col gap-2 p-3 rounded-xl border border-[#c9d5f0] bg-[#f5f8fe]">
-                    <small className="text-[12px] text-primary font-medium">Nháp từ trợ lý</small>
-                    <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-[13px]">
+                    <small className="text-xs text-primary font-medium">Nháp từ trợ lý</small>
+                    <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-sm">
                       <li className="flex gap-2 items-center"><Ic d={D.grid} s={14} className="text-muted" />Trang Báo cáo suất ăn tháng</li>
                       <li className="flex gap-2 items-center"><Ic d={D.table} s={14} className="text-muted" />Kiểu xem Suất ăn theo phòng và tháng</li>
                     </ul>
@@ -714,10 +714,10 @@ export default function MakerStudio() {
                   </div>
                 ) : null}
                 <div className="relative">
-                  <textarea className="input text-[13px] pr-11" rows={2} placeholder="Mô tả việc bạn muốn thêm…" aria-label="Mô tả việc muốn thêm" value={s.ai} onChange={(e) => set({ ai: e.target.value })} />
+                  <textarea className="input text-sm pr-11" rows={2} placeholder="Mô tả việc bạn muốn thêm…" aria-label="Mô tả việc muốn thêm" value={s.ai} onChange={(e) => set({ ai: e.target.value })} />
                   <button className="absolute right-2 bottom-2.5 w-7.5 h-7.5 rounded-lg border-0 bg-primary text-white inline-flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" type="button" aria-label="Gửi cho trợ lý" disabled={!s.ai.trim()} onClick={askAi}><Ic d={D.arrowR} s={15} w={2} /></button>
                 </div>
-                {s.aiDraft && !s.aiKept ? null : <button className="self-start flex gap-1.5 items-start text-left text-[12.5px] px-2.5 py-1.5 rounded-lg border border-line bg-[#fbfbfc] text-fg hover:border-[#c9d5f0] hover:bg-[#f5f8fe] cursor-pointer [font:inherit] leading-[1.4]" type="button" onClick={() => set({ ai: AI_HINT })}><Ic d={D.spark} s={13} className="text-primary flex-none mt-0.5" />{AI_HINT}</button>}
+                {s.aiDraft && !s.aiKept ? null : <button className="self-start flex gap-1.5 items-start text-left text-xs px-2.5 py-1.5 rounded-lg border border-line bg-subtle-bg text-fg hover:border-[#c9d5f0] hover:bg-[#f5f8fe] cursor-pointer [font:inherit] leading-[1.4]" type="button" onClick={() => set({ ai: AI_HINT })}><Ic d={D.spark} s={13} className="text-primary flex-none mt-0.5" />{AI_HINT}</button>}
               </section>
             </div>
           </div>

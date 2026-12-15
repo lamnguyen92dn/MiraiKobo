@@ -31,7 +31,7 @@ function Ic({ d, s = 18, w = 1.8, className }) {
 }
 
 function Code({ children }) {
-  return <code className="font-mono text-[12px] bg-bg border border-line rounded-[5px] px-1 py-px text-strong">{children}</code>;
+  return <code className="font-mono text-xs bg-bg border border-line rounded-sm px-1 py-px text-strong">{children}</code>;
 }
 
 /* Phiếu kiểm: 12 mục, 11 đạt, 1 cảnh báo. Mục Kịch bản thử gồm 2 kịch bản. */
@@ -99,8 +99,8 @@ const LOG0 = "Món chọn từ Thực đơn tuần thay vì gõ tay.\nGửi danh
 // Lớp dùng chung
 const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-card)]";
 const CARD = SEC + " p-5 flex flex-col gap-4 min-w-0";
-const H3 = "m-0 text-[15px] font-semibold text-strong";
-const H4 = "m-0 text-[13.5px] font-semibold text-strong";
+const H3 = "m-0 text-base font-semibold text-strong";
+const H4 = "m-0 text-sm font-semibold text-strong";
 const BOXL = "list-none m-0 p-0 border border-line rounded-xl overflow-hidden";
 const ICB = "w-8 h-8 rounded-lg inline-flex items-center justify-center flex-none";
 
@@ -145,8 +145,8 @@ export default function MakerSubmit() {
               <p className="eyebrow">Dựng gói › <a className="text-muted no-underline hover:underline" href="#/MakerPacks">Gói của tôi</a> › <a className="text-muted no-underline hover:underline" href="#/MakerStudio">Đăng ký suất ăn</a> › Kiểm tra và gửi</p>
               <h1 className="flex gap-2.5 items-center flex-wrap">
                 Kiểm tra và gửi lên kho
-                <span className="chip chip-warn text-[12px]">1.0.0 · bản lớn</span>
-                {s.sent ? (review ? <span className="chip chip-info text-[12px]">Chờ duyệt kho</span> : <span className="chip chip-ok text-[12px]">Đã phát hành · {tierName}</span>) : null}
+                <span className="chip chip-warn text-xs">1.0.0 · bản lớn</span>
+                {s.sent ? (review ? <span className="chip chip-info text-xs">Chờ duyệt kho</span> : <span className="chip chip-ok text-xs">Đã phát hành · {tierName}</span>) : null}
               </h1>
               <p className="sub mt-0.5">Gói Đăng ký suất ăn · đang chạy 0.9.2 ở tầng Chia sẻ có mời.</p>
             </div>
@@ -169,7 +169,7 @@ export default function MakerSubmit() {
 
               {running ? (
                 <div className="flex flex-col gap-2 p-3.5 rounded-xl bg-[#f5f8fe] border border-[#d6e0f5]">
-                  <div className="flex items-center gap-2 text-[13px]">
+                  <div className="flex items-center gap-2 text-sm">
                     <span className="spinner w-3.5 h-3.5 text-primary" />
                     <b className="font-medium text-strong">Đang chạy kịch bản thử {s.run}/2</b>
                     <span className="grow" />
@@ -178,17 +178,17 @@ export default function MakerSubmit() {
                   <span className="h-1.5 rounded-full bg-[#dfe6f5] overflow-hidden"><span className="block h-full bg-primary rounded-full transition-[width] duration-700" style={{ width: s.run === 1 ? "62%" : "88%" }} /></span>
                 </div>
               ) : (
-                <div className="flex flex-col gap-2.5 p-3.5 rounded-xl bg-[#fbfbfc] border border-line">
-                  <div className="flex items-center gap-4 text-[13px] flex-wrap">
+                <div className="flex flex-col gap-2.5 p-3.5 rounded-xl bg-subtle-bg border border-line">
+                  <div className="flex items-center gap-4 text-sm flex-wrap">
                     <span className="text-muted">Chạy lúc <span className="tabular-nums text-fg">{s.at}</span></span>
                     <span className="grow" />
                     <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-success" /><b className="font-semibold text-strong tabular-nums">{N.ok}</b> đạt</span>
-                    <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-[#f2a600]" /><b className="font-semibold text-strong tabular-nums">{N.warn}</b> cảnh báo</span>
-                    <span className="inline-flex gap-1.5 items-center"><i className={`inline-block w-2 h-2 rounded-full ${N.err ? "bg-error" : "bg-[#d4d8df]"}`} /><b className="font-semibold text-strong tabular-nums">{N.err}</b> lỗi</span>
+                    <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-warning-solid" /><b className="font-semibold text-strong tabular-nums">{N.warn}</b> cảnh báo</span>
+                    <span className="inline-flex gap-1.5 items-center"><i className={`inline-block w-2 h-2 rounded-full ${N.err ? "bg-error" : "bg-line-strong"}`} /><b className="font-semibold text-strong tabular-nums">{N.err}</b> lỗi</span>
                   </div>
                   <div className="flex gap-0.5 h-2 rounded-full overflow-hidden" role="img" aria-label={`${N.ok} đạt, ${N.warn} cảnh báo, ${N.err} lỗi`}>
                     <span className="block h-full bg-success" style={{ width: `${(N.ok / ALL_CHECKS.length) * 100}%` }} />
-                    <span className="block h-full bg-[#f2a600]" style={{ width: `${(N.warn / ALL_CHECKS.length) * 100}%` }} />
+                    <span className="block h-full bg-warning-solid" style={{ width: `${(N.warn / ALL_CHECKS.length) * 100}%` }} />
                     {N.err ? <span className="block h-full bg-error" style={{ width: `${(N.err / ALL_CHECKS.length) * 100}%` }} /> : null}
                   </div>
                 </div>
@@ -201,7 +201,7 @@ export default function MakerSubmit() {
                     <div key={g.t} className="flex flex-col gap-1.5">
                       <div className="flex items-center gap-2 px-0.5">
                         <h4 className={H4 + " flex-1"}>{g.t}</h4>
-                        <span className={`text-[12px] tabular-nums ${ok === g.items.length ? "text-muted" : g.items.some((it) => it.st === "err") ? "text-error font-medium" : "text-warning font-medium"}`}>{ok}/{g.items.length} đạt</span>
+                        <span className={`text-xs tabular-nums ${ok === g.items.length ? "text-muted" : g.items.some((it) => it.st === "err") ? "text-error font-medium" : "text-warning font-medium"}`}>{ok}/{g.items.length} đạt</span>
                       </div>
                       <ul className={BOXL}>
                         {g.items.map((it) => {
@@ -210,12 +210,12 @@ export default function MakerSubmit() {
                             <li key={it.t} className={`flex gap-3 items-start px-3.5 py-2 border-t border-t-line first:border-t-0 ${it.st === "warn" ? "bg-warning-bg" : it.st === "err" ? "bg-error-bg" : ""}`}>
                               <span className={`w-5.5 h-5.5 mt-px rounded-full inline-flex items-center justify-center flex-none ${st.cls} ${it.st === "ok" ? "" : "bg-white"}`}><Ic d={st.ic} s={12} w={2.4} /></span>
                               <span className="flex-1 min-w-0 leading-[1.45]">
-                                <span className="block text-[13.5px] font-medium text-strong leading-[1.4]">{it.t}</span>
-                                <span className={`block text-[12.5px] leading-[1.4] ${it.st === "ok" ? "text-muted" : "text-fg"}`}>{it.d}</span>
+                                <span className="block text-sm font-medium text-strong leading-[1.4]">{it.t}</span>
+                                <span className={`block text-xs leading-[1.4] ${it.st === "ok" ? "text-muted" : "text-fg"}`}>{it.d}</span>
                                 {it.subs ? (
-                                  <span className="flex flex-col mt-2 rounded-lg border border-line bg-[#fbfbfc]">
+                                  <span className="flex flex-col mt-2 rounded-lg border border-line bg-subtle-bg">
                                     {it.subs.map(([n, r]) => (
-                                      <span key={n} className="flex items-center gap-2 px-2.5 py-1.5 border-t border-t-line first:border-t-0 text-[12.5px]">
+                                      <span key={n} className="flex items-center gap-2 px-2.5 py-1.5 border-t border-t-line first:border-t-0 text-xs">
                                         <Ic d={D.play} s={12} className="text-muted flex-none" />
                                         <span className="flex-1 min-w-0 text-fg">{n}</span>
                                         <span className="text-success font-medium tabular-nums">{r}</span>
@@ -224,7 +224,7 @@ export default function MakerSubmit() {
                                   </span>
                                 ) : null}
                               </span>
-                              <span className={`text-[12.5px] font-medium flex-none mt-px ${st.txt}`}>{st.label}</span>
+                              <span className={`text-xs font-medium flex-none mt-px ${st.txt}`}>{st.label}</span>
                             </li>
                           );
                         })}
@@ -249,29 +249,29 @@ export default function MakerSubmit() {
                       <div key={t.k} role="radio" aria-checked={on} aria-disabled={dis} tabIndex={dis ? -1 : 0}
                         onClick={dis ? undefined : () => set({ tier: t.k, back: false })}
                         onKeyDown={dis ? undefined : (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set({ tier: t.k, back: false }); } }}
-                        className={`flex gap-2.5 items-start p-3 rounded-xl border min-h-[92px] ${on ? "border-primary bg-[#f2f5fc]" : t.locked ? "border-line bg-[#fbfbfc]" : "border-line-strong bg-white"} ${dis ? (on ? "cursor-default" : "cursor-not-allowed") : "cursor-pointer hover:border-[#c3c8d1]"} ${locked && !on ? "opacity-60" : ""}`}>
+                        className={`flex gap-2.5 items-start p-3 rounded-xl border min-h-[92px] ${on ? "border-primary bg-primary-50" : t.locked ? "border-line bg-subtle-bg" : "border-line-strong bg-white"} ${dis ? (on ? "cursor-default" : "cursor-not-allowed") : "cursor-pointer hover:border-line-strong"} ${locked && !on ? "opacity-60" : ""}`}>
                         {t.locked
                           ? <span className="w-4 h-4 mt-0.5 inline-flex items-center justify-center flex-none text-muted"><Ic d={D.lock} s={14} w={2} /></span>
-                          : <span className={`w-4 h-4 mt-0.5 rounded-full border-[1.5px] flex-none ${on ? "border-primary [box-shadow:inset_0_0_0_3px_#fff] bg-primary" : "border-[#c3c8d1] bg-white"}`} />}
+                          : <span className={`w-4 h-4 mt-0.5 rounded-full border-[1.5px] flex-none ${on ? "border-primary [box-shadow:inset_0_0_0_3px_#fff] bg-primary" : "border-line-strong bg-white"}`} />}
                         <span className="flex-1 min-w-0 flex flex-col gap-1">
-                          <b className={`text-[13.5px] font-semibold leading-[1.3] ${t.locked ? "text-muted" : "text-strong"}`}>{t.t}</b>
-                          <small className="text-[12px] leading-[1.4]">{t.cond.map((c) => <span key={c} className="block">{c}</span>)}</small>
-                          {t.now ? <span className="chip chip-ok self-start text-[11.5px] mt-0.5">{t.now}</span> : null}
-                          {t.tag ? <span className="chip chip-warn self-start text-[11.5px] mt-0.5">{t.tag}</span> : null}
+                          <b className={`text-sm font-semibold leading-[1.3] ${t.locked ? "text-muted" : "text-strong"}`}>{t.t}</b>
+                          <small className="text-xs leading-[1.4]">{t.cond.map((c) => <span key={c} className="block">{c}</span>)}</small>
+                          {t.now ? <span className="chip chip-ok self-start text-xs mt-0.5">{t.now}</span> : null}
+                          {t.tag ? <span className="chip chip-warn self-start text-xs mt-0.5">{t.tag}</span> : null}
                           {t.locked ? (s.offReq
-                            ? <span className="text-[12px] text-success font-medium mt-0.5 inline-flex gap-1 items-center"><Ic d={D.check} s={12} w={2.4} />Đã gửi đề nghị 03/12</span>
-                            : <button type="button" className="self-start p-0 border-0 bg-transparent text-left text-[12.5px] font-medium text-[#1746a2] hover:underline cursor-pointer [font-family:inherit] mt-0.5" onClick={(e) => { e.stopPropagation(); set({ dlg: "official" }); }}>Gửi đề nghị cho Phòng CNTT</button>) : null}
+                            ? <span className="text-xs text-success font-medium mt-0.5 inline-flex gap-1 items-center"><Ic d={D.check} s={12} w={2.4} />Đã gửi đề nghị 03/12</span>
+                            : <button type="button" className="self-start p-0 border-0 bg-transparent text-left text-xs font-medium text-[#1746a2] hover:underline cursor-pointer [font-family:inherit] mt-0.5" onClick={(e) => { e.stopPropagation(); set({ dlg: "official" }); }}>Gửi đề nghị cho Phòng CNTT</button>) : null}
                         </span>
                       </div>
                     );
                   })}
                 </div>
-                <ul className="list-none m-0 p-0 flex flex-col gap-1.5 px-3 py-2.5 rounded-xl bg-[#fbfbfc] border border-line" aria-label={`Điều kiện tầng ${tierName}`}>
+                <ul className="list-none m-0 p-0 flex flex-col gap-1.5 px-3 py-2.5 rounded-xl bg-subtle-bg border border-line" aria-label={`Điều kiện tầng ${tierName}`}>
                   {COND[s.tier].map(([k0, t0]) => {
                     const k = k0 === "check" ? (blocked ? "bad" : "ok") : k0;
                     const t = k0 === "check" && blocked ? `Phiếu kiểm còn ${N.err} lỗi` : t0;
                     return (
-                      <li key={t0} className="flex gap-2 items-start text-[12.5px] leading-[1.45]">
+                      <li key={t0} className="flex gap-2 items-start text-xs leading-[1.45]">
                         <Ic d={COND_IC[k][0]} s={14} w={2.2} className={`flex-none mt-px ${COND_IC[k][1]}`} />
                         <span className={k === "ok" ? "text-fg" : k === "bad" ? "text-error" : "text-muted"}>{t}</span>
                       </li>
@@ -283,10 +283,10 @@ export default function MakerSubmit() {
               <div className="flex flex-col gap-2">
                 <h4 className={H4}>Phiên bản</h4>
                 <div className="flex items-center gap-3.5 px-3.5 py-3 rounded-xl border border-line">
-                  <b className="text-[22px] leading-none font-bold text-strong tabular-nums">1.0.0</b>
+                  <b className="text-xl leading-none font-bold text-strong tabular-nums">1.0.0</b>
                   <span className="flex-1 min-w-0 leading-[1.4]">
-                    <span className="block text-[13.5px] text-strong"><span className="font-semibold">Bản lớn:</span> đổi kiểu trường Món</span>
-                    <small className="text-[12px]">So với 0.9.2 · 5 thay đổi</small>
+                    <span className="block text-sm text-strong"><span className="font-semibold">Bản lớn:</span> đổi kiểu trường Món</span>
+                    <small className="text-xs">So với 0.9.2 · 5 thay đổi</small>
                   </span>
                   <span className="chip chip-info flex-none"><Ic d={D.shuffle} s={12} w={2} />Có bước chuyển dữ liệu</span>
                 </div>
@@ -294,7 +294,7 @@ export default function MakerSubmit() {
 
               <label className="af gap-2">
                 <span className="af-label-row"><span className={H4}>Nhật ký thay đổi</span><span className="req-star">*</span><span className="grow" /><span className="af-hint">Người cài thấy khi cập nhật</span></span>
-                <textarea className={`input text-[13.5px] ${logOk ? "" : "invalid"}`} rows={3} aria-label="Nhật ký thay đổi" readOnly={locked} value={s.log} onChange={(e) => set({ log: e.target.value })} />
+                <textarea className={`input text-sm ${logOk ? "" : "invalid"}`} rows={3} aria-label="Nhật ký thay đổi" readOnly={locked} value={s.log} onChange={(e) => set({ log: e.target.value })} />
                 {logOk ? null : <span className="af-err">Cần ghi nhật ký thay đổi trước khi gửi.</span>}
               </label>
 
@@ -304,30 +304,30 @@ export default function MakerSubmit() {
                   <>
                     <ul className={BOXL}>
                       <li className="flex gap-3 items-center px-3.5 py-2.5">
-                        <span className={ICB + " bg-[#e8edf8] text-primary"}><Ic d={D.store} s={16} /></span>
-                        <span className="flex-1 min-w-0 leading-[1.4]"><b className="block text-[13.5px] font-medium text-strong">Kho tính năng</b><small className="text-[12px]">Nhóm duyệt kho</small></span>
+                        <span className={ICB + " bg-primary-100 text-primary"}><Ic d={D.store} s={16} /></span>
+                        <span className="flex-1 min-w-0 leading-[1.4]"><b className="block text-sm font-medium text-strong">Kho tính năng</b><small className="text-xs">Nhóm duyệt kho</small></span>
                         <span className="chip chip-plain flex-none">Luôn có</span>
                       </li>
                       <li className="flex gap-3 items-center px-3.5 py-2.5 border-t border-t-line">
-                        <span className={ICB + " bg-[#e8edf8] text-primary"}><Ic d={D.shield} s={16} /></span>
-                        <span className="flex-1 min-w-0 leading-[1.4]"><b className="block text-[13.5px] font-medium text-strong">An toàn thông tin</b><small className="text-[12px]">Nhóm an toàn thông tin, Phòng CNTT</small><small className="text-[12px] mt-0.5">Vì gói gửi qua máy chủ <Code>zalo_gateway</Code></small></span>
+                        <span className={ICB + " bg-primary-100 text-primary"}><Ic d={D.shield} s={16} /></span>
+                        <span className="flex-1 min-w-0 leading-[1.4]"><b className="block text-sm font-medium text-strong">An toàn thông tin</b><small className="text-xs">Nhóm an toàn thông tin, Phòng CNTT</small><small className="text-xs mt-0.5">Vì gói gửi qua máy chủ <Code>zalo_gateway</Code></small></span>
                         <span className="chip chip-warn flex-none">Theo nội dung</span>
                       </li>
                     </ul>
-                    <p className="m-0 flex gap-1.5 items-start text-[12.5px] text-muted leading-[1.45]"><Ic d={D.info} s={14} className="flex-none mt-px" /><span>Không tự duyệt vì: bản lớn; thêm quyền Gửi qua kênh Zalo.</span></p>
+                    <p className="m-0 flex gap-1.5 items-start text-xs text-muted leading-[1.45]"><Ic d={D.info} s={14} className="flex-none mt-px" /><span>Không tự duyệt vì: bản lớn; thêm quyền Gửi qua kênh Zalo.</span></p>
                   </>
                 ) : (
                   <div className="flex gap-3 items-center px-3.5 py-2.5 rounded-xl border border-line">
                     <span className={ICB + " bg-success-bg text-success"}><Ic d={D.check} s={16} w={2.2} /></span>
                     <span className="flex-1 min-w-0 leading-[1.4]">
-                      <b className="block text-[13.5px] font-medium text-strong">Không cần duyệt kho</b>
-                      <small className="text-[12px]">{s.tier === "unit" ? "Phát hành trong Phòng Tổng hợp; quản trị đơn vị bật cho đơn vị con." : "Bạn tự phát hành tới tầng Chia sẻ có mời; đơn vị được mời tự quyết cài."}</small>
+                      <b className="block text-sm font-medium text-strong">Không cần duyệt kho</b>
+                      <small className="text-xs">{s.tier === "unit" ? "Phát hành trong Phòng Tổng hợp; quản trị đơn vị bật cho đơn vị con." : "Bạn tự phát hành tới tầng Chia sẻ có mời; đơn vị được mời tự quyết cài."}</small>
                     </span>
                   </div>
                 )}
               </div>
 
-              <div className="flex items-center gap-3 text-[13.5px]">
+              <div className="flex items-center gap-3 text-sm">
                 <span className="w-24 flex-none font-semibold text-strong">{review ? "Hạn duyệt" : "Phát hành"}</span>
                 <span className="inline-flex gap-1.5 items-center text-fg"><Ic d={review ? D.clock : D.send} s={15} className="text-muted" />{review ? "3 ngày làm việc, đến 08/12/2026" : "Ngay khi bấm, phiếu kiểm đã đạt"}</span>
               </div>
@@ -336,7 +336,7 @@ export default function MakerSubmit() {
                 <div className="flex flex-col gap-3 pt-4 border-t border-t-line">
                   <div className="flex gap-2.5 items-start px-3.5 py-3 rounded-xl bg-success-bg border border-[#bfe5d0]">
                     <Ic d={D.check} s={16} w={2.4} className="text-success flex-none mt-0.5" />
-                    <span className="text-[13.5px] text-fg leading-[1.5]">
+                    <span className="text-sm text-fg leading-[1.5]">
                       {review
                         ? <><b className="font-semibold text-success">Đã gửi 03/12 10:20.</b> Chờ duyệt kho, hạn 08/12. Bạn nhận thông báo khi có kết quả.</>
                         : <><b className="font-semibold text-success">Đã phát hành 03/12 10:20</b> ở tầng {tierName}. {s.tier === "invite" ? "Phòng Kỹ thuật nhận lời mời cập nhật lên 1.0.0." : "Quản trị đơn vị nhận thông báo để bật cho đơn vị con."}</>}
@@ -351,8 +351,8 @@ export default function MakerSubmit() {
               ) : (
                 <div className="flex items-center gap-3 pt-4 border-t border-t-line">
                   {blocked
-                    ? <span className="text-[12.5px] text-error font-medium inline-flex gap-1.5 items-center"><Ic d={D.x} s={14} w={2.2} />Còn {N.err} lỗi trong phiếu kiểm. Sửa rồi chạy lại.</span>
-                    : s.back ? <span className="text-[12.5px] text-muted inline-flex gap-1.5 items-center"><Ic d={D.undo} s={14} />Đã rút lại lượt duyệt lúc 10:24.</span> : null}
+                    ? <span className="text-xs text-error font-medium inline-flex gap-1.5 items-center"><Ic d={D.x} s={14} w={2.2} />Còn {N.err} lỗi trong phiếu kiểm. Sửa rồi chạy lại.</span>
+                    : s.back ? <span className="text-xs text-muted inline-flex gap-1.5 items-center"><Ic d={D.undo} s={14} />Đã rút lại lượt duyệt lúc 10:24.</span> : null}
                   <span className="grow" />
                   <button className="btn primary min-w-[148px]" type="button" disabled={!logOk || running || blocked} onClick={submit}>
                     <Ic d={D.send} s={16} />{review ? "Gửi duyệt" : "Phát hành"}

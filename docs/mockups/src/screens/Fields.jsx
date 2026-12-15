@@ -43,27 +43,27 @@ const NAV = [
   { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', '#/Tables'), it('forms', 'Biểu mẫu', 'form', '#/FormBuilder'), it('auto', 'Tự động hóa', 'bolt', '#/Automations'), it('page', 'Trang của đơn vị', 'grid', '#/PageBuilder')] }
 ];
 // Lưới: dòng, ô. Cột chính có viền phải đậm.
-const ROW = 'grid grid-cols-[48px_180px_90px_84px_170px_150px_84px_44px] text-[13px]';
+const ROW = 'grid grid-cols-[48px_180px_90px_84px_170px_150px_84px_44px] text-sm';
 const CELL = 'min-h-8.5 px-2 border-b flex items-center gap-1.25 overflow-hidden whitespace-nowrap min-w-0';
 const C = CELL + ' border-b-line border-r border-r-[#f1f2f5]';
 const C1 = CELL + ' border-b-line border-r-2 border-r-line-strong';
-const HD = ' bg-[#f9fafb] text-[#4b5563] font-medium text-[12.5px]';
+const HD = ' bg-subtle-bg text-subtle font-medium text-xs';
 // Bộ lớp từng loại ô. h: dòng tiêu đề (1: cột chính, add: nút thêm trường), còn lại là ô dữ liệu.
 const G = {
   h: C + HD, h1: C1 + HD,
-  hadd: CELL + ' border-r border-primary bg-primary text-white font-medium text-[16px] justify-center cursor-pointer',
-  n: C + ' text-[#9aa1ad] text-[12px]', c1: C1 + ' font-medium text-strong', d: C, num: C + ' justify-end'
+  hadd: CELL + ' border-r border-primary bg-primary text-white font-medium text-lg justify-center cursor-pointer',
+  n: C + ' text-muted text-xs', c1: C1 + ' font-medium text-strong', d: C, num: C + ' justify-end'
 };
 // Nhãn lựa chọn và chấm màu của lựa chọn.
-const SEL = 'inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap';
-const TONE = { fl1: 'bg-[#e8edf8] text-primary', fl2: 'bg-[#e3f4ec] text-[#0f6b4e]', fl3: 'bg-[#fdf1dc] text-[#8a5300]', flr: 'bg-[#fde7e7] text-[#a12a2a]', gray: 'bg-[#eef0f3] text-[#4b5563]' };
+const SEL = 'inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap';
+const TONE = { fl1: 'bg-primary-100 text-primary', fl2: 'bg-success-bg text-success', fl3: 'bg-warning-bg text-warning', flr: 'bg-error-bg text-error', gray: 'bg-sunken text-subtle' };
 const CHIP = Object.fromEntries(Object.entries(TONE).map(([k, v]) => [k, SEL + ' ' + v]));
 const DOT = 'w-4.5 h-4.5 rounded-md';
 // Ô chọn kiểu trường (DD), mục trong danh sách kiểu trường (LI), mục trong cột trường, hàm của trình soạn công thức (IT).
-const DD = 'flex items-center gap-2 h-9.5 border rounded-[10px] py-0 px-2.5 bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-strong cursor-pointer w-full text-left';
-const LI = 'flex gap-2.25 items-center py-1.5 px-2 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer text-left w-full';
-const IT = 'flex gap-2 items-center py-1 px-2 border-0 rounded-[7px] font-mono text-[12.5px] cursor-pointer text-left w-full';
-const ON = ' bg-[#f2f5fc] text-primary font-semibold';
+const DD = 'flex items-center gap-2 h-9.5 border rounded-lg py-0 px-2.5 bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm text-strong cursor-pointer w-full text-left';
+const LI = 'flex gap-2.25 items-center py-1.5 px-2 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer text-left w-full';
+const IT = 'flex gap-2 items-center py-1 px-2 border-0 rounded-md font-mono text-xs cursor-pointer text-left w-full';
+const ON = ' bg-primary-50 text-primary font-semibold';
 // Dòng xem trước kết quả công thức.
 const PR = 'grid grid-cols-[22px_minmax(0,1fr)_110px_96px] gap-2 items-center border-b border-b-[#f1f2f5] last:border-b-0';
 const COLS = [['Tên phòng', 'text', true], ['Tầng', 'one'], ['Sức chứa', 'num'], ['Thiết bị', 'many'], ['Phụ trách', 'user'], ['Lượt đặt', 'count']]
@@ -185,8 +185,8 @@ export default function Fields() {
       <main className="content">
         <div className="page gap-3.5">
           <header className="page-head"><div><p className="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Hành chính</p><h1>Danh mục phòng họp</h1></div></header>
-          <div className="relative border border-line rounded-[14px] bg-white min-h-192.5 overflow-hidden">
-            <div className="flex gap-2 items-center py-2.5 px-3 border-b border-b-line text-[13px] text-[#4b5563]">
+          <div className="relative border border-line rounded-lg bg-white min-h-192.5 overflow-hidden">
+            <div className="flex gap-2 items-center py-2.5 px-3 border-b border-b-line text-sm text-subtle">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1746a2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 5h16v14H4zM4 10h16M10 10v9" />
               </svg>
@@ -219,13 +219,13 @@ export default function Fields() {
                       <span key={i_q} className={CHIP.gray}>{q}</span>
                     ))}
                   </span>
-                  <span className={G.d}><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ini}</span>{r.owner}</span>
+                  <span className={G.d}><span className="w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{r.ini}</span>{r.owner}</span>
                   <span className={G.num}>{r.bookings}</span>
                   <span className={G.d} />
                 </div>
               ))}
             </div>
-            <div className="absolute right-2.5 top-22 w-90 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.16)] pt-3 pb-3.5 px-3.5 flex flex-col gap-2.5 text-[13px] before:content-[''] before:absolute before:-top-1.75 before:left-18 before:w-3 before:h-3 before:bg-white before:border-l before:border-t before:border-line-strong before:rotate-45" role="dialog" aria-label="Tạo trường">
+            <div className="absolute right-2.5 top-22 w-90 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.16)] pt-3 pb-3.5 px-3.5 flex flex-col gap-2.5 text-sm before:content-[''] before:absolute before:-top-1.75 before:left-18 before:w-3 before:h-3 before:bg-white before:border-l before:border-t before:border-line-strong before:rotate-45" role="dialog" aria-label="Tạo trường">
               <div className="tabs -mt-1 mb-0 -mx-0.5">
                 {(ptabs || []).map((t, i_t) => (
                   <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
@@ -249,7 +249,7 @@ export default function Fields() {
                     <div className="flex flex-col gap-1.5">
                       <span className="small muted">Công thức</span>
                       {" "}
-                      <button className="mono font-mono h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden" type="button" onClick={openAdv} style={css(fxInStyle)}>{fxShort}</button>
+                      <button className="mono font-mono h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden" type="button" onClick={openAdv} style={css(fxInStyle)}>{fxShort}</button>
                       <div className="pl-row gap-1.5"><span className={fxChipCls}>{fxChip}</span><span className="chip chip-plain">Kết quả: Văn bản</span></div>
                     </div>
                   ) : null}
@@ -257,7 +257,7 @@ export default function Fields() {
                     <>
                       <div className="flex flex-col gap-1.5">
                         <span className="small muted">Chọn bảng để liên kết</span>
-                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">Lịch đặt phòng <span>▾</span></span>
+                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">Lịch đặt phòng <span>▾</span></span>
                       </div>
                       <label className="setting-row py-0.5 px-0">
                         <span><b>Tạo trường liên quan ở bảng kia</b><small>Tên ở bảng Lịch đặt phòng: “Phòng”</small></span>
@@ -280,11 +280,11 @@ export default function Fields() {
                     <>
                       <div className="flex flex-col gap-1.5">
                         <span className="small muted">Qua trường liên kết</span>
-                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">Lịch đặt phòng <span>▾</span></span>
+                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">Lịch đặt phòng <span>▾</span></span>
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <span className="small muted">Chọn trường để tra cứu</span>
-                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">Người đặt <span>▾</span></span>
+                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">Người đặt <span>▾</span></span>
                       </div>
                       <p className="small muted m-0">Xem trước · Phòng họp 3A: Nguyễn Văn An, Lê Minh Tâm, +4</p>
                     </>
@@ -293,7 +293,7 @@ export default function Fields() {
                     <>
                       <div className="flex flex-col gap-1.5">
                         <span className="small muted">Đếm các dòng liên kết qua trường</span>
-                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">Lịch đặt phòng <span>▾</span></span>
+                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">Lịch đặt phòng <span>▾</span></span>
                       </div>
                       <p className="small muted m-0">Xem trước · Phòng họp 3A: 27 lượt đặt</p>
                     </>
@@ -302,15 +302,15 @@ export default function Fields() {
                     <>
                       <div className="flex flex-col gap-1.5">
                         <span className="small muted">Qua trường liên kết</span>
-                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">Lịch đặt phòng <span>▾</span></span>
+                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">Lịch đặt phòng <span>▾</span></span>
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <span className="small muted">Chọn trường để tổng hợp</span>
-                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">Số người dự <span>▾</span></span>
+                        <span className="justify-between h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">Số người dự <span>▾</span></span>
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <span className="small muted">Hàm tổng hợp</span>
-                        <span className="mono justify-between font-mono h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">avg (trung bình) <span>▾</span></span>
+                        <span className="mono justify-between font-mono h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">avg (trung bình) <span>▾</span></span>
                       </div>
                     </>
                   ) : null}
@@ -322,11 +322,11 @@ export default function Fields() {
                         <div key={i_o} className="grid grid-cols-[14px_18px_minmax(0,1fr)_16px] gap-1.5 items-center">
                           <span className="muted tracking-[-2px]">⋮⋮</span>
                           <span className={o.cls} />
-                          <span className="h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">{o.t}</span>
+                          <span className="h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">{o.t}</span>
                           <span className="muted">✕</span>
                         </div>
                       ))}
-                      <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm lựa chọn</button>
+                      <button className="link text-sm min-h-6 self-start" type="button">+ Thêm lựa chọn</button>
                       {" "}
                     </>
                   ) : null}
@@ -334,7 +334,7 @@ export default function Fields() {
                     <>
                       <div className="flex flex-col gap-1.5">
                         <span className="small muted">Giá trị mặc định</span>
-                        <span className="muted h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-[13px] bg-white gap-1.5 whitespace-nowrap overflow-hidden">Để trống</span>
+                        <span className="muted h-8 border border-line-strong rounded-lg py-0 px-2.25 flex items-center text-sm bg-white gap-1.5 whitespace-nowrap overflow-hidden">Để trống</span>
                       </div>
                       <p className="small muted m-0">{cur.tip}</p>
                     </>
@@ -350,7 +350,7 @@ export default function Fields() {
                       <input className="switch" type="checkbox" checked={true} onChange={noop} />
                     </label>
                   </div>
-                  <button className="link text-[13px] min-h-5.5 self-start" type="button">+ Thêm mô tả</button>
+                  <button className="link text-sm min-h-5.5 self-start" type="button">+ Thêm mô tả</button>
                   {" "}
                 </>
               ) : null}
@@ -404,17 +404,17 @@ export default function Fields() {
               ) : null}
             </div>
             {showAdv ? (
-              <div className="absolute right-95.5 top-37.5 w-175 z-[7] border border-line-strong rounded-[14px] bg-white [box-shadow:0_16px_40px_rgb(16_24_40_/_.18)] overflow-hidden" role="dialog" aria-label="Trình soạn công thức">
-                <div className="font-mono text-[12.5px] leading-[1.7] py-3 px-3.5 whitespace-pre overflow-auto text-fg border-b border-b-line bg-[#fbfbfc]" role="textbox" aria-label="Công thức" aria-multiline="true" aria-invalid={fxErr} onClick={typeErr}>
+              <div className="absolute right-95.5 top-37.5 w-175 z-[7] border border-line-strong rounded-lg bg-white [box-shadow:0_16px_40px_rgb(16_24_40_/_.18)] overflow-hidden" role="dialog" aria-label="Trình soạn công thức">
+                <div className="font-mono text-xs leading-[1.7] py-3 px-3.5 whitespace-pre overflow-auto text-fg border-b border-b-line bg-subtle-bg" role="textbox" aria-label="Công thức" aria-multiline="true" aria-invalid={fxErr} onClick={typeErr}>
                   <span className="text-primary font-semibold">{"if"}</span>
                   {"("}
                   <span className="text-primary font-semibold">{"field"}</span>
                   {"("}
                   {fxErr ? (
-                    <span className="text-[#0f7b5f] [text-decoration:underline_wavy_#c0362c] [text-underline-offset:3px] bg-[#fde7e7] rounded-[3px]">{"'Bảo tri đến'"}</span>
+                    <span className="text-success [text-decoration:underline_wavy_#c0362c] [text-underline-offset:3px] bg-error-bg rounded-sm">{"'Bảo tri đến'"}</span>
                   ) : null}
                   {fxOk ? (
-                    <span className="text-[#0f7b5f]">{"'Bảo trì đến'"}</span>
+                    <span className="text-success">{"'Bảo trì đến'"}</span>
                   ) : null}
                   {") "}
                   <span className="text-muted">{">="}</span>
@@ -431,17 +431,17 @@ export default function Fields() {
                   {"("}
                   <span className="text-primary font-semibold">{"lookup"}</span>
                   {"("}
-                  <span className="text-[#0f7b5f]">{"'Lịch đặt phòng'"}</span>
+                  <span className="text-success">{"'Lịch đặt phòng'"}</span>
                   {", "}
-                  <span className="text-[#0f7b5f]">{"'Bắt đầu'"}</span>
+                  <span className="text-success">{"'Bắt đầu'"}</span>
                   {"),\n         "}
                   <span className="text-primary font-semibold">{"and"}</span>
                   {"("}
                   <span className="text-primary font-semibold">{"lookup"}</span>
                   {"("}
-                  <span className="text-[#0f7b5f]">{"'Lịch đặt phòng'"}</span>
+                  <span className="text-success">{"'Lịch đặt phòng'"}</span>
                   {", "}
-                  <span className="text-[#0f7b5f]">{"'Bắt đầu'"}</span>
+                  <span className="text-success">{"'Bắt đầu'"}</span>
                   {") "}
                   <span className="text-muted">{"<"}</span>
                   {" "}
@@ -455,9 +455,9 @@ export default function Fields() {
                   {"),\n             "}
                   <span className="text-primary font-semibold">{"lookup"}</span>
                   {"("}
-                  <span className="text-[#0f7b5f]">{"'Lịch đặt phòng'"}</span>
+                  <span className="text-success">{"'Lịch đặt phòng'"}</span>
                   {", "}
-                  <span className="text-[#0f7b5f]">{"'Kết thúc'"}</span>
+                  <span className="text-success">{"'Kết thúc'"}</span>
                   {") "}
                   <span className="text-muted">{">"}</span>
                   {" "}
@@ -471,10 +471,10 @@ export default function Fields() {
                   {"))"}
                 </div>
                 {fxOk ? (
-                  <div className="py-1.5 px-3.5 text-[12.5px] text-[#0f6b4e] bg-[#e3f4ec] border-b border-b-line">✓ Công thức hợp lệ · Kết quả: Văn bản · Phụ thuộc: Bảo trì đến, Lịch đặt phòng › Bắt đầu, Kết thúc</div>
+                  <div className="py-1.5 px-3.5 text-xs text-success bg-success-bg border-b border-b-line">✓ Công thức hợp lệ · Kết quả: Văn bản · Phụ thuộc: Bảo trì đến, Lịch đặt phòng › Bắt đầu, Kết thúc</div>
                 ) : null}
                 {fxErr ? (
-                  <div className="py-1.25 px-3.5 text-[12.5px] text-[#a12a2a] bg-[#fde7e7] border-b border-b-line flex gap-2.5 items-center" role="alert">
+                  <div className="py-1.25 px-3.5 text-xs text-error bg-error-bg border-b border-b-line flex gap-2.5 items-center" role="alert">
                     <span className="flex-1">✕ Dòng 1, cột 10: bảng này không có trường “Bảo tri đến”.</span>
                     <button className="btn sm" type="button" onClick={fixErr}>Sửa thành “Bảo trì đến”</button>
                   </div>
@@ -482,9 +482,9 @@ export default function Fields() {
                 <div className="border-b border-b-line pt-1.5 pb-2 px-3.5 flex flex-col" aria-label="Xem trước kết quả">
                   {fxOk ? (
                     <>
-                      <div className={PR + ' min-h-5.5 text-[11.5px] font-semibold text-[#8a909b]'}><span>#</span><span>Tên phòng</span><span>Bảo trì đến</span><span>Tình trạng</span></div>
+                      <div className={PR + ' min-h-5.5 text-xs font-semibold text-muted'}><span>#</span><span>Tên phòng</span><span>Bảo trì đến</span><span>Tình trạng</span></div>
                       {(preview || []).map((p, i_p) => (
-                        <div key={i_p} className={PR + ' min-h-6 text-[12.5px]'}>
+                        <div key={i_p} className={PR + ' min-h-6 text-xs'}>
                           <span className="muted">{p.n}</span>
                           <span className="overflow-hidden text-ellipsis whitespace-nowrap">{p.name}</span>
                           <span className="muted">{p.until}</span>
@@ -505,7 +505,7 @@ export default function Fields() {
                       </svg>
                       <input className="input sm w-full" placeholder="Lọc theo chỗ con trỏ" aria-label="Lọc trường và hàm" />
                     </label>
-                    <div className="text-[11.5px] font-semibold text-[#8a909b] pt-2 pb-1 px-2">Trường</div>
+                    <div className="text-xs font-semibold text-muted pt-2 pb-1 px-2">Trường</div>
                     {(fxFields || []).map((x, i_x) => (
                       <button key={i_x} className={x.cls} type="button" onClick={x.pick}>
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -514,23 +514,23 @@ export default function Fields() {
                         {x.label}
                       </button>
                     ))}
-                    <div className="text-[11.5px] font-semibold text-[#8a909b] pt-2 pb-1 px-2">Hàm <span className="font-normal">· 118 hàm</span></div>
+                    <div className="text-xs font-semibold text-muted pt-2 pb-1 px-2">Hàm <span className="font-normal">· 118 hàm</span></div>
                     {(fxFuncs || []).map((x, i_x) => (
                       <button key={i_x} className={x.cls} type="button" onClick={x.pick}><b className="text-primary font-semibold">ƒ</b>{x.label}</button>
                     ))}
-                    <div className="text-[11.5px] font-semibold text-[#8a909b] pt-2 pb-1 px-2">Toán tử</div>
+                    <div className="text-xs font-semibold text-muted pt-2 pb-1 px-2">Toán tử</div>
                     {(fxOps || []).map((x, i_x) => (
                       <button key={i_x} className={x.cls} type="button" onClick={x.pick}><b className="text-muted min-w-4.5">{x.sym}</b>{x.label}</button>
                     ))}
                   </div>
-                  <div className="py-3.5 px-4 flex flex-col gap-2 text-[13px]">
-                    <div className="flex gap-2 items-center text-[15px] font-semibold text-strong"><span className="chip chip-info text-[11px]">{doc.kind}</span>{doc.head}</div>
+                  <div className="py-3.5 px-4 flex flex-col gap-2 text-sm">
+                    <div className="flex gap-2 items-center text-base font-semibold text-strong"><span className="chip chip-info text-xs">{doc.kind}</span>{doc.head}</div>
                     <p className="m-0">{doc.desc}</p>
-                    <div className="text-[12px] font-semibold text-muted mt-1">Cú pháp</div>
-                    <pre className="m-0 font-mono text-[12px] bg-bg rounded-lg py-2 px-2.5 whitespace-pre-wrap text-strong">{doc.syntax}</pre>
-                    <div className="text-[12px] font-semibold text-muted mt-1">Ví dụ</div>
+                    <div className="text-xs font-semibold text-muted mt-1">Cú pháp</div>
+                    <pre className="m-0 font-mono text-xs bg-bg rounded-lg py-2 px-2.5 whitespace-pre-wrap text-strong">{doc.syntax}</pre>
+                    <div className="text-xs font-semibold text-muted mt-1">Ví dụ</div>
                     {(doc.examples || []).map((e, i_e) => (
-                      <pre key={i_e} className="m-0 font-mono text-[12px] bg-bg rounded-lg py-2 px-2.5 whitespace-pre-wrap text-strong">{e}</pre>
+                      <pre key={i_e} className="m-0 font-mono text-xs bg-bg rounded-lg py-2 px-2.5 whitespace-pre-wrap text-strong">{e}</pre>
                     ))}
                     <span className="grow" />
                     <div className="row-between border-t border-t-line pt-2">

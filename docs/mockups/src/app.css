@@ -1,21 +1,25 @@
 /* Mockup MiraiKobo: React + Tailwind 4.
    - styles.css của frontend giữ nguyên, đọc thẳng từ repo, đặt trong lớp base.
+   - ds.css là hệ thiết kế của mockup (token + lớp thành phần), đặt trong lớp components: thắng styles.css.
    - Không dùng preflight của Tailwind: styles.css đã là nền, preflight sẽ đổi giao diện.
-   - Tiện ích Tailwind ở lớp utilities nên luôn thắng styles.css. */
+   - Tiện ích Tailwind ở lớp utilities nên luôn thắng cả hai. */
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "../../../frontend/src/styles.css" layer(base);
+@import "./ds.css" layer(components);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-/* Màu, chữ, bóng lấy từ biến của styles.css: đổi thương hiệu ở styles.css là mockup đổi theo. */
-/* styles.css đặt cỡ chữ gốc 14px, nên thang của Tailwind (rem) bị nhỏ đi. Đặt lại theo px để p-4 = 16px, rounded-xl = 12px. */
+/* Thang của hệ thiết kế. styles.css đặt cỡ chữ gốc 14px nên đặt theo px.
+   Chữ: 5 bậc. xs 12 (phụ, nhãn bảng, huy hiệu) · sm 13 (ô điều khiển, ô bảng, chữ phụ) · base 14 (thân)
+        · lg 16 (tiêu đề khối) · xl 20 (tiêu đề trang, số liệu). 2xl 24 chỉ cho số liệu nổi bật.
+   Bo góc: sm 4 (huy hiệu) · md 6 (nút, ô nhập) · lg 8 (khối) · xl/2xl 8 · 3xl 12 (hộp thoại). */
 @theme {
   --spacing: 4px;
-  --radius-xs: 2px; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px; --radius-2xl: 16px; --radius-3xl: 24px;
+  --radius-xs: 2px; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 8px; --radius-2xl: 8px; --radius-3xl: 12px;
   --text-xs: 12px; --text-xs--line-height: 16px;
-  --text-sm: 14px; --text-sm--line-height: 20px;
-  --text-base: 16px; --text-base--line-height: 24px;
-  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-sm: 13px; --text-sm--line-height: 18px;
+  --text-base: 14px; --text-base--line-height: 20px;
+  --text-lg: 16px; --text-lg--line-height: 24px;
   --text-xl: 20px; --text-xl--line-height: 28px;
   --text-2xl: 24px; --text-2xl--line-height: 32px;
 }
@@ -25,33 +29,43 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-light: var(--primary-light);
+  --color-primary-50: var(--ds-primary-50);
+  --color-primary-100: var(--ds-primary-100);
+  --color-primary-200: var(--ds-primary-200);
   --color-bg: var(--background);
   --color-surface: var(--surface);
+  --color-subtle-bg: var(--ds-subtle-bg);
+  --color-sunken: var(--ds-sunken);
   --color-fg: var(--foreground);
   --color-strong: var(--strong);
+  --color-subtle: var(--ds-subtle);
   --color-muted: var(--muted);
+  --color-faint: var(--ds-faint);
   --color-line: var(--border);
   --color-line-strong: var(--border-strong);
   --color-hover: var(--item-hover);
   --color-success: var(--success);
   --color-success-bg: var(--success-bg);
+  --color-success-line: var(--ds-success-line);
   --color-warning: var(--warning);
   --color-warning-bg: var(--warning-bg);
   --color-warning-line: var(--warning-border);
+  --color-warning-solid: var(--ds-warning-solid);
   --color-error: var(--error-text);
   --color-error-bg: var(--error-bg);
   --color-error-line: var(--error-border);
   --color-danger: var(--danger);
   --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--elevation-popover);
   --radius-card: var(--r);
 }
 
-/* Chỉnh chung cho mọi màn mockup (trước đây lặp lại ở từng màn). */
+/* Chỉnh chung cho mọi màn mockup. */
 @layer base {
   body { margin: 0; }
   .shell { height: auto; min-height: 100vh; }
   .content { overflow: visible; }
   @media (min-width: 721px) { .mobilebar { display: none; } }
-  a { color: #1746a2; }
-  a:hover { color: #123a87; }
+  a { color: var(--primary); }
+  a:hover { color: var(--primary-hover); }
 }

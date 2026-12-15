@@ -43,48 +43,48 @@ const TI_B = 'flex gap-2 items-center py-1.5 px-2 rounded-lg whitespace-nowrap o
 const TI_CLS = {
   db: TI_B + ' text-strong font-semibold hover:bg-bg',
   sub: 'sub ' + TI_B + ' pl-6.5 text-fg hover:bg-bg',
-  'sub on': 'sub ' + TI_B + ' pl-6.5 bg-[#f2f5fc] text-primary font-semibold',
+  'sub on': 'sub ' + TI_B + ' pl-6.5 bg-primary-50 text-primary font-semibold',
   add: TI_B + ' pl-6.5 text-muted hover:bg-bg',
   bin: TI_B + ' text-fg hover:bg-bg'
 };
 // Nút trên thanh công cụ kiểu xem.
 const TB_B = 'inline-flex gap-1.5 items-center h-8 py-0 px-2.25 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] cursor-pointer whitespace-nowrap';
 const TB = {
-  base: TB_B + ' bg-transparent [font-weight:inherit] text-[13px] text-[#4b5563] hover:bg-bg hover:text-strong',
-  act: TB_B + ' bg-[#f2f5fc] font-medium text-[13px] text-primary',
-  on: TB_B + ' bg-[#e8edf8] font-semibold text-[13px] text-primary',
-  view: TB_B + ' bg-transparent font-semibold text-[13.5px] text-strong hover:bg-bg'
+  base: TB_B + ' bg-transparent [font-weight:inherit] text-sm text-subtle hover:bg-bg hover:text-strong',
+  act: TB_B + ' bg-primary-50 font-medium text-sm text-primary',
+  on: TB_B + ' bg-primary-100 font-semibold text-sm text-primary',
+  view: TB_B + ' bg-transparent font-semibold text-sm text-strong hover:bg-bg'
 };
 // Lưới: dòng, ô. Chiều cao ô dữ liệu lấy từ biến --rh đặt trên khung lưới.
-const ROW = 'grid grid-cols-[48px_168px_84px_76px_168px_136px_76px_106px_40px] text-[13px] min-w-225.5';
+const ROW = 'grid grid-cols-[48px_168px_84px_76px_168px_136px_76px_106px_40px] text-sm min-w-225.5';
 const CELL = 'flex items-center gap-1.25 overflow-hidden whitespace-nowrap min-w-0';
 const BR = ' border-r border-r-[#f1f2f5]';
 const BR1 = ' border-r-2 border-r-line-strong'; // sau cột chính
-const HEAD = CELL + ' min-h-8.5 border-b border-b-line bg-[#f9fafb] px-2';
+const HEAD = CELL + ' min-h-8.5 border-b border-b-line bg-subtle-bg px-2';
 const BODY = CELL + ' min-h-(--rh) border-b border-b-line';
-const FOOT = CELL + ' min-h-8 bg-[#f9fafb] px-2 text-[12px]';
+const FOOT = CELL + ' min-h-8 bg-subtle-bg px-2 text-xs';
 // Bộ lớp từng loại ô. h: dòng tiêu đề, d: dòng dữ liệu, add: dòng thêm, f: dòng tổng; n: cột số thứ tự, 1: cột chính, num: cột số (căn phải).
 const G = {
-  hn: HEAD + BR + ' justify-between pr-1 text-[#4b5563] font-medium text-[12.5px]',
-  h: HEAD + BR + ' text-[#4b5563] font-medium text-[12.5px]',
-  h1: HEAD + BR1 + ' text-[#4b5563] font-medium text-[12.5px]',
-  hadd: HEAD + BR + ' justify-center text-muted text-[16px] font-normal',
-  dn: BODY + BR + ' justify-between text-[#9aa1ad] text-[12px] pr-1 pl-2',
+  hn: HEAD + BR + ' justify-between pr-1 text-subtle font-medium text-xs',
+  h: HEAD + BR + ' text-subtle font-medium text-xs',
+  h1: HEAD + BR1 + ' text-subtle font-medium text-xs',
+  hadd: HEAD + BR + ' justify-center text-muted text-lg font-normal',
+  dn: BODY + BR + ' justify-between text-muted text-xs pr-1 pl-2',
   d: BODY + BR + ' px-2',
   d1: BODY + BR1 + ' px-2',
   num: BODY + BR + ' px-2 justify-end',
-  add: BODY + BR + ' px-2 text-muted text-[16px] cursor-pointer',
-  add1: BODY + BR1 + ' px-2 text-muted text-[16px] cursor-pointer',
+  add: BODY + BR + ' px-2 text-muted text-lg cursor-pointer',
+  add1: BODY + BR1 + ' px-2 text-muted text-lg cursor-pointer',
   f: FOOT + BR + ' text-muted justify-end'
 };
 const FOOT_B = 'text-strong font-semibold ml-1'; // số trong dòng tổng
-const SEL = 'inline-flex items-center py-px px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap';
+const SEL = 'inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap';
 // Ô của khung chi tiết dòng.
 const FL = 'flex flex-col gap-1';
-const FL_S = 'flex gap-1.5 items-center text-muted text-[12px] font-medium';
-const FV_B = 'min-h-9 border border-line-strong rounded-[10px] py-1.5 px-2.5 flex flex-wrap gap-1.25 items-center text-[13.5px]';
+const FL_S = 'flex gap-1.5 items-center text-muted text-xs font-medium';
+const FV_B = 'min-h-9 border border-line-strong rounded-lg py-1.5 px-2.5 flex flex-wrap gap-1.25 items-center text-sm';
 const FV = FV_B + ' bg-white';
-const FV_RO = FV_B + ' bg-[#f9fafb] text-[#4b5563]';
+const FV_RO = FV_B + ' bg-subtle-bg text-subtle';
 const TI = (name, ic, kind, mark, tip) => ({ name, d: I[ic], cls: TI_CLS[kind], mark: mark || '', tip: tip || name });
 const TREE = [
   TI('Hành chính', 'folder', 'db', '⋯', 'Nhóm bảng Hành chính'),
@@ -98,7 +98,7 @@ const TREE = [
   TI('Nhân viên', 'sync', 'sub', '🔒', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán'),
   TI('Phòng ban', 'sync', 'sub', '🔒', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán')
 ];
-const FLOOR = { 'Tầng 1': SEL + ' bg-[#e8edf8] text-primary', 'Tầng 2': SEL + ' bg-[#e3f4ec] text-[#0f6b4e]', 'Tầng 3': SEL + ' bg-[#fdf1dc] text-[#8a5300]', 'Tầng 4': SEL + ' bg-[#eef0f3] text-[#4b5563]' };
+const FLOOR = { 'Tầng 1': SEL + ' bg-primary-100 text-primary', 'Tầng 2': SEL + ' bg-success-bg text-success', 'Tầng 3': SEL + ' bg-warning-bg text-warning', 'Tầng 4': SEL + ' bg-sunken text-subtle' };
 const ST = { 'Trống': 'chip chip-ok', 'Có lịch': 'chip chip-warn', 'Bảo trì': 'chip chip-err' };
 const INIT = { 'Phạm Thu Hà': 'PH', 'Đỗ Văn Long': 'ĐL' };
 const COLS = [
@@ -160,7 +160,7 @@ function useTables() {
     return {
       name: f, count: rows.length, seats: rows.reduce((a, r) => a + r.seats, 0), cls: FLOOR[f],
       rows: rows.map((r) => ({ ...deco(r), on: r.n === sel,
-        cls: ROW + ' cursor-pointer bg-white ' + (r.n === sel ? '[&>span]:bg-[#f2f5fc]' : 'hover:[&>span]:bg-[#fafbfc]'),
+        cls: ROW + ' cursor-pointer bg-white ' + (r.n === sel ? '[&>span]:bg-primary-50' : 'hover:[&>span]:bg-subtle-bg'),
         nCls: G.dn + (r.n === sel ? ' [box-shadow:inset_3px_0_0_#1746a2]' : ''), pick: () => setState({ sel: r.n, open: true, pop: null }) }))
     };
   });
@@ -178,7 +178,7 @@ function useTables() {
     groups,
     sel: cur,
     isOpen: open,
-    areaCls: 'relative border border-line rounded-[14px] bg-white ' + (open ? 'min-h-215' : 'min-h-155'),
+    areaCls: 'relative border border-line rounded-lg bg-white ' + (open ? 'min-h-215' : 'min-h-155'),
     closeRow: () => setState({ open: false }),
     prevRow: go(-1), nextRow: go(1),
     tabs: [
@@ -199,7 +199,7 @@ export default function Tables() {
           <header className="page-head">
             <div>
               <p className="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Hành chính</p>
-              <h1 className="flex gap-2.5 items-center">Danh mục phòng họp <span className="chip chip-info text-[12px]">Thuộc gói Đặt phòng họp</span></h1>
+              <h1 className="flex gap-2.5 items-center">Danh mục phòng họp <span className="chip chip-info text-xs">Thuộc gói Đặt phòng họp</span></h1>
               <p className="sub">Bảng nội bộ của Phòng Tổng hợp. Phòng khác chỉ xem được 6 trường.</p>
             </div>
             <span className="grow" />
@@ -212,7 +212,7 @@ export default function Tables() {
             </button>
           </header>
           <div className="grid grid-cols-[180px_minmax(0,1fr)] gap-3 items-start">
-            <div className="border border-line rounded-[14px] bg-white py-2.5 px-2 flex flex-col gap-px text-[13px]" aria-label="Nhóm bảng và bảng">
+            <div className="border border-line rounded-lg bg-white py-2.5 px-2 flex flex-col gap-px text-sm" aria-label="Nhóm bảng và bảng">
               <div className="nav-label pt-0.5 pb-1.5 px-2">Nhóm bảng</div>
               {(tree || []).map((t, i_t) => (
                 <div key={i_t} className={t.cls} title={t.tip}>
@@ -220,7 +220,7 @@ export default function Tables() {
                     <path d={t.d} />
                   </svg>
                   <span className="overflow-hidden text-ellipsis">{t.name}</span>
-                  <span className="ml-auto text-[#9aa1ad] inline-flex">{t.mark}</span>
+                  <span className="ml-auto text-muted inline-flex">{t.mark}</span>
                 </div>
               ))}
               <div className="border-t border-t-line mt-2 pt-1.5">
@@ -264,65 +264,65 @@ export default function Tables() {
                   <input className="input sm w-full" placeholder="Tìm trong kiểu xem" aria-label="Tìm trong kiểu xem" />
                 </label>
                 {popFilter ? (
-                  <div className="left-49 w-117.5 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Bộ lọc">
+                  <div className="left-49 w-117.5 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Bộ lọc">
                     <div className="row-between">
                       <b className="text-strong">Lọc dòng</b>
-                      <button className="link text-[12.5px] min-h-5.5" type="button">Chép từ kiểu xem khác</button>
+                      <button className="link text-xs min-h-5.5" type="button">Chép từ kiểu xem khác</button>
                     </div>
                     <div className="grid grid-cols-[64px_118px_118px_minmax(0,1fr)_20px] gap-1.5 items-center">
                       <span className="muted">Khi</span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Sức chứa <span>▾</span></span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">lớn hơn hoặc bằng <span>▾</span></span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">6</span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Sức chứa <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">lớn hơn hoặc bằng <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">6</span>
                       <span className="muted">✕</span>
                     </div>
                     <div className="items-start grid grid-cols-[64px_118px_118px_minmax(0,1fr)_20px] gap-1.5">
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Và <span>▾</span></span>
-                      <div className="col-[2_/_5] border border-line-strong rounded-[10px] bg-[#f9fafb] p-2 flex flex-col gap-1.5">
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Và <span>▾</span></span>
+                      <div className="col-[2_/_5] border border-line-strong rounded-lg bg-subtle-bg p-2 flex flex-col gap-1.5">
                         <div className="grid-cols-[46px_100px_70px_minmax(0,1fr)_16px] grid gap-1.5 items-center">
                           <span className="muted">Khi</span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Thiết bị <span>▾</span></span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">có <span>▾</span></span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Màn hình</span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Thiết bị <span>▾</span></span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">có <span>▾</span></span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Màn hình</span>
                           <span className="muted">✕</span>
                         </div>
                         <div className="grid-cols-[46px_100px_70px_minmax(0,1fr)_16px] grid gap-1.5 items-center">
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Hoặc</span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Thiết bị <span>▾</span></span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">có <span>▾</span></span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Máy chiếu</span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Hoặc</span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Thiết bị <span>▾</span></span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">có <span>▾</span></span>
+                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Máy chiếu</span>
                           <span className="muted">✕</span>
                         </div>
-                        <button className="link text-[12.5px] min-h-5.5 self-start" type="button">+ Thêm điều kiện vào nhóm</button>
+                        <button className="link text-xs min-h-5.5 self-start" type="button">+ Thêm điều kiện vào nhóm</button>
                       </div>
                       <span className="muted">✕</span>
                     </div>
                     <div className="flex gap-3.5 border-t border-t-line pt-2">
-                      <button className="link text-[13px] min-h-6" type="button">+ Thêm điều kiện</button>
-                      <button className="link text-[13px] min-h-6" type="button">+ Thêm nhóm điều kiện</button>
+                      <button className="link text-sm min-h-6" type="button">+ Thêm điều kiện</button>
+                      <button className="link text-sm min-h-6" type="button">+ Thêm nhóm điều kiện</button>
                     </div>
                   </div>
                 ) : null}
                 {popSort ? (
-                  <div className="left-70 w-80 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Sắp xếp">
+                  <div className="left-70 w-80 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Sắp xếp">
                     <b className="text-strong">Chưa sắp xếp</b>
                     <p className="small muted m-0">Sắp xếp theo một hay nhiều trường. Dòng mới vẫn hiện đúng chỗ.</p>
-                    <span className="w-50 h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Chọn trường để sắp xếp <span>▾</span></span>
+                    <span className="w-50 h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Chọn trường để sắp xếp <span>▾</span></span>
                   </div>
                 ) : null}
                 {popGroup ? (
-                  <div className="left-90 w-90 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Gom nhóm">
+                  <div className="left-90 w-90 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Gom nhóm">
                     <b className="text-strong">Gom nhóm theo</b>
                     <div className="grid grid-cols-[minmax(0,1fr)_120px_16px] gap-1.5 items-center">
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">Tầng <span>▾</span></span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">A → Z <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Tầng <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">A → Z <span>▾</span></span>
                       <span className="muted">✕</span>
                     </div>
-                    <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm cấp gom nhóm</button>
+                    <button className="link text-sm min-h-6 self-start" type="button">+ Thêm cấp gom nhóm</button>
                   </div>
                 ) : null}
                 {popFields ? (
-                  <div className="left-115 w-75 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Ẩn trường">
+                  <div className="left-115 w-75 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Ẩn trường">
                     <label className="search">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
@@ -346,13 +346,13 @@ export default function Tables() {
                       </Fragment>
                     ))}
                     <div className="row-between border-t border-t-line pt-2">
-                      <button className="link text-[13px] min-h-6" type="button">Ẩn hết</button>
-                      <button className="link text-[13px] min-h-6" type="button">Hiện hết</button>
+                      <button className="link text-sm min-h-6" type="button">Ẩn hết</button>
+                      <button className="link text-sm min-h-6" type="button">Hiện hết</button>
                     </div>
                   </div>
                 ) : null}
                 {popHeight ? (
-                  <div className="left-140 w-65 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Chiều cao dòng">
+                  <div className="left-140 w-65 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Chiều cao dòng">
                     <b className="text-strong">Chiều cao dòng</b>
                     <div className="segmented" role="radiogroup" aria-label="Chiều cao dòng">
                       {(heights || []).map((h, i_h) => (
@@ -362,25 +362,25 @@ export default function Tables() {
                   </div>
                 ) : null}
                 {popShare ? (
-                  <div className="left-150 w-82.5 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-[13px]" role="dialog" aria-label="Chia sẻ kiểu xem">
+                  <div className="left-150 w-82.5 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Chia sẻ kiểu xem">
                     <div className="row-between">
                       <b className="text-strong">Chia sẻ kiểu xem trong công ty</b>
-                      <span className="chip chip-plain text-[11.5px]">
+                      <span className="chip chip-plain text-xs">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4" />
                         </svg>
                         Cần đăng nhập
                       </span>
                     </div>
-                    <div className="mono text-[12px] h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden">kobo.local/v/phong-hop-tat-ca <span>Chép</span></div>
+                    <div className="mono text-xs h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden">kobo.local/v/phong-hop-tat-ca <span>Chép</span></div>
                     <div className="grid grid-cols-[70px_minmax(0,1fr)] gap-1.5 items-center">
                       <span className="muted">Hết hạn</span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-[12.5px]">31/12/2026 <span>▾</span></span>
+                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">31/12/2026 <span>▾</span></span>
                     </div>
                     <p className="small muted m-0">
                       Người mở phải đăng nhập MiraiKobo và có quyền xem bảng. Trường bị ẩn với họ vẫn ẩn. Hết hạn thì liên kết ngừng mở được.
                     </p>
-                    <button className="link text-[12.5px] min-h-5.5 self-start text-[#a12a2a]" type="button">Thu hồi liên kết</button>
+                    <button className="link text-xs min-h-5.5 self-start text-error" type="button">Thu hồi liên kết</button>
                   </div>
                 ) : null}
               </div>
@@ -401,7 +401,7 @@ export default function Tables() {
                 </div>
                 {(groups || []).map((grp, i_grp) => (
                   <Fragment key={i_grp}>
-                    <div className="flex gap-2 items-center min-h-8 py-0 px-2.5 bg-bg border-b border-b-line text-[12.5px] text-strong font-semibold min-w-225.5">
+                    <div className="flex gap-2 items-center min-h-8 py-0 px-2.5 bg-bg border-b border-b-line text-xs text-strong font-semibold min-w-225.5">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M6 9l6 6 6-6" />
                       </svg>
@@ -428,15 +428,15 @@ export default function Tables() {
                         {" "}
                         <span className={G.d}>
                           {(r.eq || []).map((q, i_q) => (
-                            <span key={i_q} className={SEL + ' bg-[#eef0f3] text-[#4b5563]'}>{q}</span>
+                            <span key={i_q} className={SEL + ' bg-sunken text-subtle'}>{q}</span>
                           ))}
                         </span>
                         {" "}
-                        <span className={G.d}><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{r.ownerInit}</span>{r.owner}</span>
+                        <span className={G.d}><span className="w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{r.ownerInit}</span>{r.owner}</span>
                         {" "}
                         <span className={G.num}>{r.bookings}</span>
                         {" "}
-                        <span className={G.d}><span className={`${r.stCls} text-[11.5px]`}>{r.st}</span></span>
+                        <span className={G.d}><span className={`${r.stCls} text-xs`}>{r.st}</span></span>
                         {" "}
                         <span className={G.d} />
                       </div>
@@ -445,7 +445,7 @@ export default function Tables() {
                 ))}
                 <div className={ROW} role="row"><span className={G.add}>+</span><span className={G.add1} />{[0, 1, 2, 3, 4, 5, 6].map((i) => <span key={i} className={G.add} />)}</div>
                 <div className={ROW} role="row">
-                  <span className={FOOT + BR + ' justify-start text-[#4b5563]'}>7</span>
+                  <span className={FOOT + BR + ' justify-start text-subtle'}>7</span>
                   <span className={FOOT + BR1 + ' justify-start text-muted'}>dòng</span>
                   {" "}
                   <span className={G.f}>Duy nhất<b className={FOOT_B}>4</b></span>
@@ -458,13 +458,13 @@ export default function Tables() {
                 </div>
               </div>
               {isOpen ? (
-                <div className="absolute inset-0 bg-[rgb(20_24_32_/_.28)] rounded-[14px] z-[8] flex justify-center items-start py-6.5 px-5">
+                <div className="absolute inset-0 bg-[rgb(20_24_32_/_.28)] rounded-lg z-[8] flex justify-center items-start py-6.5 px-5">
                   <div className="w-full max-w-220 bg-white rounded-2xl [box-shadow:0_24px_60px_rgb(16_24_40_/_.25)] grid grid-cols-[minmax(0,1fr)_300px] overflow-hidden" role="dialog" aria-label="Chi tiết dòng">
                     <div className="py-4.5 px-5.5 flex flex-col gap-3">
                       <div className="flex gap-2.5 items-start">
                         <div className="flex-1 min-w-0">
                           <small className="muted">Danh mục phòng họp · dòng {sel.n}</small>
-                          <h2 className="text-[20px] mt-0.5 mb-0 mx-0">{sel.name}</h2>
+                          <h2 className="text-xl mt-0.5 mb-0 mx-0">{sel.name}</h2>
                         </div>
                         <button className="icon-btn w-8 h-8" type="button" aria-label="Dòng trước" onClick={prevRow}>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -492,18 +492,18 @@ export default function Tables() {
                         <small className={FL_S}>Thiết bị · Chọn nhiều</small>
                         <div className={FV}>
                           {(sel.eq || []).map((q, i_q) => (
-                            <span key={i_q} className={SEL + ' bg-[#eef0f3] text-[#4b5563]'}>{q}</span>
+                            <span key={i_q} className={SEL + ' bg-sunken text-subtle'}>{q}</span>
                           ))}
                         </div>
                       </div>
                       <div className={FL}>
                         <small className={FL_S}>Phụ trách · Người</small>
-                        <div className={FV}><span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{sel.ownerInit}</span>{sel.owner}</div>
+                        <div className={FV}><span className="w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{sel.ownerInit}</span>{sel.owner}</div>
                       </div>
                       <div className={FL}><small className={FL_S}>Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng</small><div className={FV_RO}>{sel.bookings}</div></div>
                       <div className={FL}><small className={FL_S}>Tình trạng · Công thức</small><div className={FV_RO}><span className={sel.stCls}>{sel.st}</span></div></div>
                       <div className="border-t [border-top-style:dashed] border-t-line-strong pt-2.5">
-                        <button className="link text-[13px] min-h-6" type="button">▾ Trường ẩn trong kiểu xem này (3)</button>
+                        <button className="link text-sm min-h-6" type="button">▾ Trường ẩn trong kiểu xem này (3)</button>
                         <div className={FL + ' mt-1.5'}><small className={FL_S}>Bảo trì đến · Ngày</small><div className={FV}>{sel.maint}</div></div>
                         <div className={FL + ' mt-2.5'}><small className={FL_S}>Lịch đặt phòng · Liên kết tới bảng</small><div className={FV}>{sel.links} lịch đặt</div></div>
                         <div className={FL + ' mt-2.5'}>
@@ -511,9 +511,9 @@ export default function Tables() {
                           <div className={FV}>{sel.note}</div>
                         </div>
                       </div>
-                      <button className="link text-[13px] min-h-6 self-start" type="button">+ Thêm trường</button>
+                      <button className="link text-sm min-h-6 self-start" type="button">+ Thêm trường</button>
                     </div>
-                    <div className="border-l border-l-line bg-[#fbfbfc] flex flex-col min-h-140">
+                    <div className="border-l border-l-line bg-subtle-bg flex flex-col min-h-140">
                       <div className="tabs pt-1.5 pb-0 px-3">
                         {(tabs || []).map((t, i_t) => (
                           <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
@@ -523,12 +523,12 @@ export default function Tables() {
                         <div className="flex flex-col gap-3 p-3.5 flex-1">
                           {(sel.comments || []).map((c, i_c) => (
                             <div key={i_c} className="flex gap-2 items-start">
-                              <span className="w-6.5 h-6.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{c.init}</span>
+                              <span className="w-6.5 h-6.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{c.init}</span>
                               <div className="min-w-0">
-                                <b className="text-[13px] font-semibold">{c.who}</b>
+                                <b className="text-sm font-semibold">{c.who}</b>
                                 {" "}
                                 <small className="muted">{c.at}</small>
-                                <p className="mt-0.5 mb-0 mx-0 text-[13px]"><span className="text-primary font-medium">{c.mention}</span>{c.text}</p>
+                                <p className="mt-0.5 mb-0 mx-0 text-sm"><span className="text-primary font-medium">{c.mention}</span>{c.text}</p>
                               </div>
                             </div>
                           ))}
@@ -545,14 +545,14 @@ export default function Tables() {
                           {(sel.history || []).map((h, i_h) => (
                             <div key={i_h} className="flex flex-col gap-0.75 py-2.5 px-0 border-b border-b-line">
                               <div className="flex gap-1.5 items-center">
-                                <span className="w-5.5 h-5.5 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{h.init}</span>
-                                <b className="text-[12.5px] font-semibold">{h.who}</b>
+                                <span className="w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{h.init}</span>
+                                <b className="text-xs font-semibold">{h.who}</b>
                                 <small className="muted ml-auto">{h.at}</small>
                               </div>
                               <small className="muted pl-7">{h.field}</small>
-                              <div className="pl-7 text-[12.5px] flex gap-1 flex-wrap">
-                                <span className="bg-[#fde7e7] text-[#a12a2a] line-through rounded-sm py-0 px-1">{h.from}</span>
-                                <span className="bg-[#e3f4ec] text-[#0f6b4e] rounded-sm py-0 px-1">{h.to}</span>
+                              <div className="pl-7 text-xs flex gap-1 flex-wrap">
+                                <span className="bg-error-bg text-error line-through rounded-sm py-0 px-1">{h.from}</span>
+                                <span className="bg-success-bg text-success rounded-sm py-0 px-1">{h.to}</span>
                               </div>
                             </div>
                           ))}

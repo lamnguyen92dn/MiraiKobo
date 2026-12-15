@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { PageHeader } from "../shared/ui.jsx";
 import { useMergeState } from "../shared/dc.js";
 
 const I = {
@@ -139,40 +140,40 @@ const RECENT = [['menucfg', 'Đang mở'], ['store', '10:15'], ['tasks', '09:52'
 const POP = 'absolute z-40 top-[calc(100%_+_6px)] bg-white border border-line rounded-xl [box-shadow:0_10px_15px_-3px_rgb(0_0_0_/_.1),0_4px_6px_-4px_rgb(0_0_0_/_.1)] p-1 flex flex-col gap-px';
 const POP_L = POP + ' left-0';
 const POP_R = POP + ' left-auto right-0';
-const POP_H = 'text-[12px] font-semibold text-muted pt-2 pb-1 px-2.5';
+const POP_H = 'text-xs font-semibold text-muted pt-2 pb-1 px-2.5';
 const POP_F = 'border-t border-t-line mt-1 pt-1 pb-0 px-2.5';
-const OPT_B = 'block font-medium text-[13.5px]';
-const OPT_SMALL = 'text-[12px] leading-[1.35]';
+const OPT_B = 'block font-medium text-sm';
+const OPT_SMALL = 'text-xs leading-[1.35]';
 // Hộp Thêm mục nằm trong đầu thẻ, nơi chữ nhỏ là 12.5px.
-const OPT_SMALL_CH = 'text-[12.5px] leading-[1.35]';
+const OPT_SMALL_CH = 'text-xs leading-[1.35]';
 const MC_F = 'flex flex-col gap-1.5 min-w-0';
-const H3 = 'm-0 text-[15px]';
+const H3 = 'm-0 text-base';
 const CARD = 'bg-white border border-line rounded-2xl [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0';
 const LB = 'flex items-center gap-1.5 min-w-0 whitespace-nowrap';
 const LB_T = 'overflow-hidden text-ellipsis font-medium';
-const NB = 'flex-none text-[10.5px] font-semibold leading-[17px] py-0 px-1.5 rounded-full';
+const NB = 'flex-none text-xs font-semibold leading-[17px] py-0 px-1.5 rounded-full';
 const NB_NEW = NB + ' bg-[rgba(23,70,162,.08)] text-primary';
 const MCOLS = 'grid grid-cols-[12px_16px_minmax(0,1fr)_40px_56px_64px] gap-2.5';
-const SRC_BASE = 'justify-self-start max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[11px] font-medium leading-[20px] py-0 px-1.75 rounded-full tracking-[-.005em]';
+const SRC_BASE = 'justify-self-start max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-xs font-medium leading-[20px] py-0 px-1.75 rounded-full tracking-[-.005em]';
 const SRC = { core: SRC_BASE + ' bg-line text-[#3d434d]', pack: SRC_BASE + ' bg-[rgba(23,70,162,.08)] text-primary', page: SRC_BASE + ' bg-success-bg text-success', link: SRC_BASE + ' bg-[#f3effc] text-[#6a3fb5]' };
-const opt = (on, dim) => 'flex gap-2.5 items-center w-full min-h-9 py-1.75 px-2.5 border-0 rounded-[9px] [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[13.5px] text-left '
-  + (on ? 'bg-[#f2f5fc] text-primary cursor-pointer' : dim ? 'bg-transparent text-[#9aa1ad] cursor-not-allowed' : 'bg-transparent hover:bg-hover text-fg cursor-pointer');
-const row = (on, own) => 'relative grid grid-cols-[12px_16px_minmax(0,1fr)_128px_132px_40px] gap-1.5 items-center h-8 ml-2.5 py-0 pr-2 pl-1.5 rounded-lg cursor-pointer text-[13px] text-fg '
+const opt = (on, dim) => 'flex gap-2.5 items-center w-full min-h-9 py-1.75 px-2.5 border-0 rounded-md [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm text-left '
+  + (on ? 'bg-primary-50 text-primary cursor-pointer' : dim ? 'bg-transparent text-muted cursor-not-allowed' : 'bg-transparent hover:bg-hover text-fg cursor-pointer');
+const row = (on, own) => 'relative grid grid-cols-[12px_16px_minmax(0,1fr)_128px_132px_40px] gap-1.5 items-center h-8 ml-2.5 py-0 pr-2 pl-1.5 rounded-lg cursor-pointer text-sm text-fg '
   + (on ? 'bg-[#eef3fc] [box-shadow:inset_0_0_0_1px_#c9d6f1]' : 'hover:bg-[#f6f7f9]')
   + (own ? " before:content-[''] before:absolute before:-left-1.75 before:top-2 before:bottom-2 before:w-0.75 before:rounded-xs before:bg-primary" : '');
 const rb = (on) => 'w-5 h-5 p-0 border rounded-md grid place-items-center cursor-pointer '
   + (on ? 'border-transparent bg-[rgba(23,70,162,.1)] text-primary' : 'border-dashed border-[#d5dae2] hover:border-[#9fb0d6] bg-transparent text-transparent');
 const mv = (dim) => 'w-4.5 h-5 p-0 border-0 rounded-md bg-transparent grid place-items-center ' + (dim ? 'text-[#c3c8d0] cursor-default' : 'text-primary cursor-pointer hover:bg-[#dce5f7]');
-const pmv = (dim) => 'w-9 h-9 flex-none p-0 border border-line-strong rounded-[10px] bg-white grid place-items-center ' + (dim ? 'text-[#c8cdd5] cursor-default' : 'text-[#4b5563] cursor-pointer hover:border-[#c4ccd8]');
-const ib = (on) => 'h-8 p-0 border rounded-lg grid place-items-center cursor-pointer ' + (on ? 'border-primary bg-[#eef3fc] text-primary' : 'border-line-strong bg-white text-[#4b5563] hover:border-[#c4ccd8]');
+const pmv = (dim) => 'w-9 h-9 flex-none p-0 border border-line-strong rounded-lg bg-white grid place-items-center ' + (dim ? 'text-[#c8cdd5] cursor-default' : 'text-subtle cursor-pointer hover:border-[#c4ccd8]');
+const ib = (on) => 'h-8 p-0 border rounded-lg grid place-items-center cursor-pointer ' + (on ? 'border-primary bg-[#eef3fc] text-primary' : 'border-line-strong bg-white text-subtle hover:border-[#c4ccd8]');
 // pv: nút trong khung Xem trước nhỏ chữ hơn
-const seg = (on, pv) => 'h-6.5 py-0 px-0.5 border-0 rounded-[7px] [font-family:inherit] [font-style:inherit] leading-[inherit] font-medium cursor-pointer whitespace-nowrap overflow-hidden text-ellipsis '
-  + (pv ? 'text-[11.5px] tracking-[-.01em] ' : 'text-[12px] ')
+const seg = (on, pv) => 'h-6.5 py-0 px-0.5 border-0 rounded-md [font-family:inherit] [font-style:inherit] leading-[inherit] font-medium cursor-pointer whitespace-nowrap overflow-hidden text-ellipsis '
+  + (pv ? 'text-xs tracking-[-.01em] ' : 'text-xs ')
   + (on ? 'bg-white text-strong [box-shadow:0_0_0_1px_rgb(0_0_0_/_.04),0_1px_2px_rgb(0_0_0_/_.08)]' : 'bg-transparent text-[#5b6270] hover:text-strong');
-const pin = (on) => 'justify-self-center w-7 h-7 p-0 border-0 rounded-lg bg-transparent grid place-items-center cursor-pointer hover:bg-[#f1f3f6] ' + (on ? 'text-primary' : 'text-[#b0b6c0] hover:text-[#4b5563]');
-const SEG = 'grid grid-cols-[repeat(3,1fr)] gap-0.5 p-0.5 bg-[#f1f3f6] rounded-[9px]';
-const VER = 'flex gap-2.5 items-start py-2 px-2.5 text-[13px]';
-const UL_LI = 'flex items-center gap-2.5 min-h-9.5 border-t border-t-[#f0f1f4] first:border-t-0 text-[13.5px]';
+const pin = (on) => 'justify-self-center w-7 h-7 p-0 border-0 rounded-lg bg-transparent grid place-items-center cursor-pointer hover:bg-sunken ' + (on ? 'text-primary' : 'text-faint hover:text-subtle');
+const SEG = 'grid grid-cols-[repeat(3,1fr)] gap-0.5 p-0.5 bg-sunken rounded-md';
+const VER = 'flex gap-2.5 items-start py-2 px-2.5 text-sm';
+const UL_LI = 'flex items-center gap-2.5 min-h-9.5 border-t border-t-[#f0f1f4] first:border-t-0 text-sm';
 const UL = 'list-none mt-2 mb-0 mx-0 p-0 flex flex-col';
 const noop = () => {};
 const val = (e) => (e && e.target && typeof e.target.value === 'string') ? e.target.value : '';
@@ -307,7 +308,7 @@ function useMenuConfig() {
         return {
           text: p.label, d: I[p.ic], pick: () => select(id),
           cls: row(on, own), icCls: po ? 'text-[#a7adb7]' : 'text-muted',
-          lbCls: LB_T + (po ? ' text-[#a7adb7]' : p.hidden ? ' text-[#9aa1ad]' : '') + (p.hidden ? ' line-through' : ''),
+          lbCls: LB_T + (po ? ' text-[#a7adb7]' : p.hidden ? ' text-muted' : '') + (p.hidden ? ' line-through' : ''),
           tip: own ? 'Đặt riêng cho Phòng Tổng hợp' : '',
           renamed: p.label !== ITEMS[id].label, renTip: 'Đã đổi tên · tên gốc: ' + ITEMS[id].label,
           packOff: po, packTip: 'Gói ' + p.pack + ' đang Ẩn với Phòng Tổng hợp',
@@ -337,7 +338,7 @@ function useMenuConfig() {
     inh: scope === 'org' ? 'Bố cục gốc · đơn vị con kế thừa' : spOwn ? 'Đặt riêng cho Phòng Tổng hợp' : 'Kế thừa từ Toàn tổ chức',
     inhCls: spOwn ? 'chip chip-info' : 'chip chip-plain',
     packOff: packOff(sp), packMsg: 'Gói ' + sp.pack + ' đang Ẩn với Phòng Tổng hợp nên mục này không hiện với ai trong đơn vị.',
-    label: sp.emptyLabel ? '' : sp.label, inCls: 'input h-9 rounded-[10px]' + (sp.emptyLabel ? ' invalid' : ''), emptyLabel: !!sp.emptyLabel,
+    label: sp.emptyLabel ? '' : sp.label, inCls: 'input h-9 rounded-lg' + (sp.emptyLabel ? ' invalid' : ''), emptyLabel: !!sp.emptyLabel,
     setLabel: (e) => { const v = val(e); setProp(selId, { label: v }, 'label', v && v !== ITEMS[selId].label ? 'Đổi nhãn ' + ITEMS[selId].label + ' thành ' + v : 'Dùng nhãn gốc ' + ITEMS[selId].label); },
     renamed: !sp.emptyLabel && sp.label !== ITEMS[selId].label, orig: ITEMS[selId].label,
     resetLabel: () => setProp(selId, { label: ITEMS[selId].label }, 'label', 'Dùng nhãn gốc ' + ITEMS[selId].label),
@@ -371,7 +372,7 @@ function useMenuConfig() {
     { k: 'page', name: ADD_NAME.page, sub: scope === 'th' ? 'Trang của Phòng Tổng hợp đã bật Hiện trong menu' : 'Chỉ thêm khi sửa bố cục của một đơn vị', d: I.page, dim: scope !== 'th' },
     { k: 'pack', name: ADD_NAME.pack, sub: 'Trang của gói chưa có trên menu', d: I.box, dim: false },
     { k: 'link', name: ADD_NAME.link, sub: 'Chỉ tới máy chủ đã khai trong Kết nối', d: I.link, dim: false }
-  ].map((o) => ({ ...o, cls: opt(false, o.dim), bCls: OPT_B + (o.dim ? ' text-[#9aa1ad]' : ''), pick: o.dim ? noop : () => set({ pop: 'add-' + o.k }) }));
+  ].map((o) => ({ ...o, cls: opt(false, o.dim), bCls: OPT_B + (o.dim ? ' text-muted' : ''), pick: o.dim ? noop : () => set({ pop: 'add-' + o.k }) }));
   
   const tray = lay.tray.map((id) => {
     const p = eff(id); const k = 'tray:' + id;
@@ -411,7 +412,7 @@ function useMenuConfig() {
       const pinned = me.pinned.includes(it.id); const lk = !!it.p.locked;
       const swap = (dir) => { const j = i + dir; if (j < 0 || j >= arr.length) return; const ids = arr.map((x) => x.id); const x = ids[i]; ids[i] = ids[j]; ids[j] = x; setMe({ order: { ...me.order, [g.gid]: ids } }); };
       return {
-        text: it.text, d: it.d, isNew: it.isNew, icCls: it.uh ? 'text-[#b8bec8]' : 'text-muted', lbCls: LB_T + (it.uh ? ' text-[#9aa1ad]' : ''),
+        text: it.text, d: it.d, isNew: it.isNew, icCls: it.uh ? 'text-faint' : 'text-muted', lbCls: LB_T + (it.uh ? ' text-muted' : ''),
         pinned, pinCls: pin(pinned), pinTip: pinned ? 'Bỏ ghim' : 'Ghim lên đầu menu', pin: () => togPin(it.id),
         up: () => swap(-1), down: () => swap(1), upCls: mv(i === 0), downCls: mv(i === arr.length - 1),
         free: !lk, locked: lk, shown: !it.uh, aria: 'Hiện ' + it.text + ' trên menu',
@@ -476,7 +477,8 @@ export default function MenuConfig() {
     <div className="shell [font-family:'Be_Vietnam_Pro',ui-sans-serif,system-ui,sans-serif] text-fg">
       <header className="mobilebar"><span className="wordmark">MiraiKobo</span><span className="grow" /></header>
       <nav className="sidebar" aria-label="Điều hướng chính">
-        <div className="brand"><span className="wordmark">MiraiKobo</span><small>Công ty Demo</small></div>
+        <div className="brand"><span className="ds-logo" aria-hidden="true">M</span><div><span className="wordmark">MiraiKobo</span><small>Công ty Demo</small></div></div>
+        <button className="ds-search" type="button" aria-label="Tìm kiếm (Ctrl K)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5" /></svg><span>Tìm kiếm</span><kbd className="kbd">Ctrl K</kbd></button>
         {(nav || []).map((g, i_g) => (
           <div key={i_g} className="nav-group" role="group">
             <div className="nav-label flex items-center gap-1 cursor-pointer select-none" onClick={g.toggle} title={g.tip}>
@@ -491,15 +493,15 @@ export default function MenuConfig() {
               <Fragment key={i_it}>
                 {" "}
                 <a className={it.cls} href={it.href}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={it.d} />
                   </svg>
                   <span>{it.text}</span>
                   {it.isNew ? (
-                    <span className="chip chip-info ml-auto py-0 px-1.75 text-[11px]">Mới</span>
+                    <span className="chip chip-info ml-auto py-0 px-1.75 text-xs">Mới</span>
                   ) : null}
                   {it.hasBadge ? (
-                    <span className="chip chip-err ml-auto py-0 px-1.75 text-[11px]">{it.badge}</span>
+                    <span className="chip chip-err ml-auto py-0 px-1.75 text-xs">{it.badge}</span>
                   ) : null}
                 </a>
                 {" "}
@@ -508,35 +510,46 @@ export default function MenuConfig() {
           </div>
         ))}
         <div className="side-foot">
+          <button className="nav-item" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></svg><span>Trợ lý</span></button>
           <div className="who"><span className="avatar">TQ</span><div><b>Trần Minh Quân</b><small>Quản trị hệ thống · Phòng CNTT</small></div></div>
         </div>
       </nav>
       <main className="content">
         <div className="page">
-          <header className="page-head">
-            <div>
-              <p className="eyebrow">Quản trị › Cấu hình menu</p>
-              <h1>Cấu hình menu</h1>
-              <p className="sub">Sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức hoặc từng đơn vị. Mỗi người chỉ thấy mục mình mở được.</p>
-            </div>
-            <span className="grow" />
-            <div className="segmented inline-grid grid-cols-[none] [grid-auto-flow:column] [grid-auto-columns:max-content]" role="tablist" aria-label="Chế độ">
-              {(tabs || []).map((t, i_t) => (
-                <button key={i_t} className={`${t.cls} py-0 px-4`} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
-              ))}
-            </div>
-          </header>
+          <PageHeader
+            crumbs={["Quản trị", "Cấu hình menu"]}
+            title="Cấu hình menu"
+            help={
+              <>
+                <h3>Phạm vi</h3>
+                <p>Bố cục của Toàn tổ chức áp cho mọi đơn vị. Đơn vị đặt riêng thì kế thừa phần còn lại từ Toàn tổ chức.</p>
+                <h3>Ai thấy mục nào</h3>
+                <p>Mỗi người chỉ thấy mục mình có quyền mở. Cột vai trò quyết định mục hiện với ai.</p>
+                <h3>Nháp và xuất bản</h3>
+                <p>Thay đổi lưu thành bản nháp. Người dùng chỉ thấy bố cục mới sau khi xuất bản. Bản cũ khôi phục được trong Lịch sử phiên bản.</p>
+                <h3>Mục mới từ gói</h3>
+                <p>Khi gói cập nhật, mục chưa xếp chỗ tạm hiện ở cuối nhóm của gói cho tới khi bạn đặt vào nhóm.</p>
+              </>
+            }
+            tabs={
+              <div className="tabs" role="tablist" aria-label="Chế độ">
+                {(tabs || []).map((t, i_t) => (
+                  <button key={i_t} className={t.on ? "on" : ""} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
+                ))}
+              </div>
+            }
+          />
           {isLayout ? (
             <>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <div className="relative">
-                  <button className={`flex items-center gap-2.5 min-h-12.5 py-1.5 pr-3 pl-2 border rounded-xl bg-white [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer min-w-80 ${scopeOpen ? 'border-primary [box-shadow:0_0_0_2px_rgba(23,70,162,.14)]' : 'border-line-strong hover:border-[#cfd5de]'}`} type="button" onClick={toggleScope} aria-expanded={scopeOpen} aria-haspopup="listbox">
-                    <span className="w-8.5 h-8.5 rounded-[10px] bg-[#e8edf8] text-primary grid place-items-center flex-none">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <button className={`flex items-center gap-2 min-h-9 py-1 pr-2.5 pl-1.5 border rounded-md bg-white [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer min-w-72 ${scopeOpen ? 'border-primary [box-shadow:0_0_0_2px_rgba(23,70,162,.14)]' : 'border-line-strong hover:border-[#cfd5de]'}`} type="button" onClick={toggleScope} aria-expanded={scopeOpen} aria-haspopup="listbox">
+                    <span className="w-7 h-7 rounded-md bg-primary-100 text-primary grid place-items-center flex-none">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={scopeIcon} />
                       </svg>
                     </span>
-                    <span><b className="block text-[14px] font-semibold text-strong leading-[1.3]">{scopeName}</b><small className="text-[12px]">{scopeSub}</small></span>
+                    <span className="flex items-baseline gap-2"><b className="text-sm font-semibold text-strong">{scopeName}</b><small className="text-xs">{scopeSub}</small></span>
                     <svg className="ml-auto text-muted flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M6 9l6 6 6-6" />
                     </svg>
@@ -546,7 +559,7 @@ export default function MenuConfig() {
                       <div className={POP_H}>Bố cục của</div>
                       {(scopes || []).map((o, i_o) => (
                         <button key={i_o} className={o.cls} type="button" role="option" aria-selected={o.on} onClick={o.pick} style={{ paddingLeft: `${o.pad}px` }}>
-                          <span className="w-7 h-7 rounded-lg bg-[#f1f3f6] text-[#4b5563] grid place-items-center flex-none">
+                          <span className="w-7 h-7 rounded-lg bg-sunken text-subtle grid place-items-center flex-none">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={o.d} />
                             </svg>
@@ -554,12 +567,12 @@ export default function MenuConfig() {
                           <span><b className={OPT_B}>{o.name}</b><small className={OPT_SMALL}>{o.sub}</small></span>
                         </button>
                       ))}
-                      <div className={POP_F}><button className="link text-[13px]" type="button">+ Đặt riêng cho đơn vị khác…</button></div>
+                      <div className={POP_F}><button className="link text-sm" type="button">+ Đặt riêng cho đơn vị khác…</button></div>
                     </div>
                   ) : null}
                 </div>
                 <span className={stChip}>{stLabel}</span>
-                <small className="text-[12.5px]">{stDetail}</small>
+                <small className="text-xs">{stDetail}</small>
                 {" "}
                 <span className="grow" />
                 <div className="relative">
@@ -574,13 +587,13 @@ export default function MenuConfig() {
                       <div className={POP_H}>Phiên bản · {scopeName}</div>
                       {(versions || []).map((v, i_v) => (
                         <div key={i_v} className={v.cls}>
-                          <span className="flex-none min-w-9 h-5.5 rounded-md bg-[#f1f3f6] text-[#4b5563] text-[12px] font-semibold grid place-items-center">{v.v}</span>
+                          <span className="flex-none min-w-9 h-5.5 rounded-md bg-sunken text-subtle text-xs font-semibold grid place-items-center">{v.v}</span>
                           <div className="flex-1 min-w-0"><b className="block font-medium text-strong leading-[1.4]">{v.note}</b><small>{v.at} · {v.by}</small></div>
                           {v.cur ? (
                             <span className="chip chip-ok">Đang dùng</span>
                           ) : null}
                           {v.notCur ? (
-                            <button className="link min-h-0 text-[13px]" type="button" onClick={v.restore}>Khôi phục</button>
+                            <button className="link min-h-0 text-sm" type="button" onClick={v.restore}>Khôi phục</button>
                           ) : null}
                         </div>
                       ))}
@@ -607,7 +620,7 @@ export default function MenuConfig() {
                 <section className={CARD} aria-label="Nhóm và mục">
                   <div className="flex items-center gap-2 py-3 px-3.5 border-b border-b-line">
                     <h3 className={H3}>Nhóm và mục</h3>
-                    <small className="text-[12.5px]">{treeCount}</small>
+                    <small className="text-xs">{treeCount}</small>
                     <span className="grow" />
                     {" "}
                     <button className="btn sm" type="button" onClick={addGroup}>
@@ -631,7 +644,7 @@ export default function MenuConfig() {
                               {" "}
                               {(addKinds || []).map((o, i_o) => (
                                 <button key={i_o} className={o.cls} type="button" onClick={o.pick}>
-                                  <span className="w-7 h-7 rounded-lg bg-[#f1f3f6] text-[#4b5563] grid place-items-center flex-none">
+                                  <span className="w-7 h-7 rounded-lg bg-sunken text-subtle grid place-items-center flex-none">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                       <path d={o.d} />
                                     </svg>
@@ -648,7 +661,7 @@ export default function MenuConfig() {
                               {" "}
                               {(addItems || []).map((o, i_o) => (
                                 <button key={i_o} className={opt(false)} type="button" onClick={o.pick}>
-                                  <span className="w-7 h-7 rounded-lg bg-[#f1f3f6] text-[#4b5563] grid place-items-center flex-none">
+                                  <span className="w-7 h-7 rounded-lg bg-sunken text-subtle grid place-items-center flex-none">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                       <path d={o.d} />
                                     </svg>
@@ -659,7 +672,7 @@ export default function MenuConfig() {
                               {addEmpty ? (
                                 <p className="small muted mt-1 mb-2 mx-2.5">Mọi mục loại này đã có trên menu.</p>
                               ) : null}
-                              <div className={POP_F}><button className="link text-[13px]" type="button" onClick={addBack}>‹ Chọn loại khác</button></div>
+                              <div className={POP_F}><button className="link text-sm" type="button" onClick={addBack}>‹ Chọn loại khác</button></div>
                             </>
                           ) : null}
                         </div>
@@ -667,8 +680,8 @@ export default function MenuConfig() {
                     </div>
                   </div>
                   {hasTray ? (
-                    <div className="mt-3 mb-0.5 mx-3 pt-2.5 pb-1.5 px-3 border border-dashed border-[#c9d4ec] rounded-xl bg-[#f7f9fd] flex flex-col gap-1">
-                      <div className="flex items-center gap-2 text-[13.5px] text-strong">
+                    <div className="mt-3 mb-0.5 mx-3 pt-2.5 pb-1.5 px-3 border border-dashed border-[#c9d4ec] rounded-xl bg-primary-50 flex flex-col gap-1">
+                      <div className="flex items-center gap-2 text-sm text-strong">
                         <svg className="text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" />
                         </svg>
@@ -678,13 +691,13 @@ export default function MenuConfig() {
                       <small>{traySub}</small>
                       {(tray || []).map((t, i_t) => (
                         <div key={i_t} className="flex items-center gap-2.5 py-1 px-0 border-t border-t-[#e4e9f4]">
-                          <span className="w-7.5 h-7.5 rounded-lg bg-[#e8edf8] text-primary grid place-items-center flex-none">
+                          <span className="w-7.5 h-7.5 rounded-lg bg-primary-100 text-primary grid place-items-center flex-none">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={t.d} />
                             </svg>
                           </span>
                           {" "}
-                          <span className="flex-1 min-w-0"><b className="block text-[13.5px] font-semibold text-strong">{t.text}</b><small>{t.meta}</small></span>
+                          <span className="flex-1 min-w-0"><b className="block text-sm font-semibold text-strong">{t.text}</b><small>{t.meta}</small></span>
                           <div className="relative">
                             <button className="btn sm" type="button" onClick={t.toggle} aria-expanded={t.open}>
                               Đặt vào nhóm…
@@ -710,12 +723,12 @@ export default function MenuConfig() {
                       ))}
                     </div>
                   ) : null}
-                  <div className="grid grid-cols-[12px_16px_minmax(0,1fr)_128px_132px_40px] gap-1.5 items-end pt-2.5 pb-1.5 pr-3.5 pl-5.5 text-[11.5px] text-muted font-semibold border-b border-b-[#f0f1f4]" aria-hidden="true">
+                  <div className="grid grid-cols-[12px_16px_minmax(0,1fr)_128px_132px_40px] gap-1.5 items-end pt-2.5 pb-1.5 pr-3.5 pl-5.5 text-xs text-muted font-semibold border-b border-b-[#f0f1f4]" aria-hidden="true">
                     <span />
                     <span />
                     <span>Mục</span>
                     <span>Nguồn</span>
-                    <span className="grid grid-cols-[repeat(4,1fr)] text-center leading-[1.2] text-[10px] tracking-[-.01em]">
+                    <span className="grid grid-cols-[repeat(4,1fr)] text-center leading-[1.2] text-xs tracking-[-.01em]">
                       {(roleHeads || []).map((h, i_h) => (
                         <span key={i_h} title={h.full}>{h.a}<br />{h.b}</span>
                       ))}
@@ -725,18 +738,18 @@ export default function MenuConfig() {
                   <div className="pt-1 pb-2.5 px-1.5">
                     {(treeGroups || []).map((g, i_g) => (
                       <div key={i_g} className="py-0.5 px-0">
-                        <div className="flex items-center gap-1.5 h-8 py-0 px-1.5 text-[12px] text-muted">
-                          <span className="text-[#b8bec8] inline-flex cursor-grab" title="Kéo để sắp xếp nhóm">
+                        <div className="flex items-center gap-1.5 h-8 py-0 px-1.5 text-xs text-muted">
+                          <span className="text-faint inline-flex cursor-grab" title="Kéo để sắp xếp nhóm">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">
                               <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
                             </svg>
                           </span>
-                          <button className="w-5 h-5 border-0 rounded-md bg-transparent hover:bg-[#eef0f3] text-muted grid place-items-center cursor-pointer p-0" type="button" onClick={g.toggle} aria-expanded={g.open} aria-label={g.aria}>
+                          <button className="w-5 h-5 border-0 rounded-md bg-transparent hover:bg-sunken text-muted grid place-items-center cursor-pointer p-0" type="button" onClick={g.toggle} aria-expanded={g.open} aria-label={g.aria}>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={g.chev} />
                             </svg>
                           </button>
-                          <span className="text-strong text-[13px] font-semibold">{g.label}</span>
+                          <span className="text-strong text-sm font-semibold">{g.label}</span>
                           <span>{g.n}</span>
                           {g.hasHint ? (
                             <span>· {g.hint}</span>
@@ -744,7 +757,7 @@ export default function MenuConfig() {
                         </div>
                         {(g.rows || []).map((r, i_r) => (
                           <div key={i_r} className={r.cls} onClick={r.pick} title={r.tip}>
-                            <span className="text-[#b8bec8] inline-flex cursor-grab" title="Kéo để sắp xếp">
+                            <span className="text-faint inline-flex cursor-grab" title="Kéo để sắp xếp">
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">
                                 <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
                               </svg>
@@ -777,7 +790,7 @@ export default function MenuConfig() {
                               ))}
                             </span>
                             {" "}
-                            <span className="flex items-center justify-end gap-1 text-[#9aa1ad]">
+                            <span className="flex items-center justify-end gap-1 text-muted">
                               {r.showSt ? (
                                 <>
                                   {" "}
@@ -826,7 +839,7 @@ export default function MenuConfig() {
                           </div>
                         ))}
                         {g.empty ? (
-                          <div className="mt-0 mb-1 mr-0 ml-7.5 py-1.75 px-2.5 border border-dashed border-[#dfe3ea] rounded-lg text-[12.5px] text-muted">Chưa có mục. Kéo mục vào đây hoặc chọn nhóm này ở ô Nhóm của một mục.</div>
+                          <div className="mt-0 mb-1 mr-0 ml-7.5 py-1.75 px-2.5 border border-dashed border-[#dfe3ea] rounded-lg text-xs text-muted">Chưa có mục. Kéo mục vào đây hoặc chọn nhóm này ở ô Nhóm của một mục.</div>
                         ) : null}
                       </div>
                     ))}
@@ -834,19 +847,19 @@ export default function MenuConfig() {
                 </section>
                 <aside className={`${CARD} p-3.5 flex flex-col gap-3.5`} aria-label="Thuộc tính mục">
                   <div className="flex gap-2.5 items-center">
-                    <span className="w-9.5 h-9.5 rounded-[11px] bg-[#e8edf8] text-primary grid place-items-center flex-none">
+                    <span className="w-9.5 h-9.5 rounded-lg bg-primary-100 text-primary grid place-items-center flex-none">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={pp.d} />
                       </svg>
                     </span>
-                    <div className="min-w-0"><b className="block text-[15px] font-semibold text-strong leading-[1.3] mb-0.75">{pp.text}</b><span className={pp.srcCls}>{pp.srcText}</span></div>
+                    <div className="min-w-0"><b className="block text-base font-semibold text-strong leading-[1.3] mb-0.75">{pp.text}</b><span className={pp.srcCls}>{pp.srcText}</span></div>
                   </div>
                   <span className={`${pp.inhCls} self-start`}>{pp.inh}</span>
                   {pp.packOff ? (
                     <div className="callout warn"><span>{pp.packMsg} <a href="#/PackManage">Quản lý gói</a></span></div>
                   ) : null}
                   <label className={MC_F}>
-                    <span className="text-[12.5px] font-semibold text-[#4b5260]">Nhãn</span>
+                    <span className="text-xs font-semibold text-subtle">Nhãn</span>
                     <input className={pp.inCls} value={pp.label} onChange={pp.setLabel} aria-label="Nhãn" />
                   </label>
                   {" "}
@@ -858,7 +871,7 @@ export default function MenuConfig() {
                     <small className="-mt-2">Tên gốc: {pp.orig} · <button className="link" type="button" onClick={pp.resetLabel}>Dùng tên gốc</button></small>
                   ) : null}
                   <div className={MC_F}>
-                    <span className="text-[12.5px] font-semibold text-[#4b5260]">Biểu tượng</span>
+                    <span className="text-xs font-semibold text-subtle">Biểu tượng</span>
                     <div className="grid grid-cols-[repeat(6,1fr)] gap-1">
                       {(pp.icons || []).map((ic, i_ic) => (
                         <button key={i_ic} className={ic.cls} type="button" onClick={ic.pick} aria-pressed={ic.on} aria-label="Chọn biểu tượng">
@@ -870,15 +883,15 @@ export default function MenuConfig() {
                     </div>
                   </div>
                   <div className={MC_F}>
-                    <span className="text-[12.5px] font-semibold text-[#4b5260]">Trang đích</span>
-                    <div className="readonly-box min-h-9 py-1.5 px-2.5 rounded-[10px] text-[12.5px] [overflow-wrap:anywhere]"><span className="mono">{pp.target}</span></div>
+                    <span className="text-xs font-semibold text-subtle">Trang đích</span>
+                    <div className="readonly-box min-h-9 py-1.5 px-2.5 rounded-lg text-xs [overflow-wrap:anywhere]"><span className="mono">{pp.target}</span></div>
                     <small>{pp.targetSub}</small>
                   </div>
                   <div className={MC_F}>
-                    <span className="text-[12.5px] font-semibold text-[#4b5260]">Nhóm</span>
+                    <span className="text-xs font-semibold text-subtle">Nhóm</span>
                     <div className="flex gap-1.5 items-center">
                       <div className="flex-1 min-w-0 relative">
-                        <button className="sel-trigger h-9 rounded-[10px] text-[13.5px]" type="button" onClick={pp.toggleGrp} aria-expanded={pp.grpOpen}>
+                        <button className="sel-trigger h-9 rounded-lg text-sm" type="button" onClick={pp.toggleGrp} aria-expanded={pp.grpOpen}>
                           <span className="sel-val">{pp.group}</span>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M6 9l6 6 6-6" />
@@ -907,10 +920,10 @@ export default function MenuConfig() {
                     <small>{pp.posText}</small>
                   </div>
                   <div className={MC_F}>
-                    <span className="text-[12.5px] font-semibold text-[#4b5260]">Hiện với vai trò</span>
+                    <span className="text-xs font-semibold text-subtle">Hiện với vai trò</span>
                     <div className="grid grid-cols-[1fr_1fr] gap-y-2 gap-x-2.5">
                       {(pp.roles || []).map((c, i_c) => (
-                        <label key={i_c} className="flex gap-2 items-center text-[13.5px] cursor-pointer"><input className="cb" type="checkbox" checked={c.on} onChange={c.toggle} />{c.label}</label>
+                        <label key={i_c} className="flex gap-2 items-center text-sm cursor-pointer"><input className="cb" type="checkbox" checked={c.on} onChange={c.toggle} />{c.label}</label>
                       ))}
                     </div>
                     {pp.noRole ? (
@@ -918,10 +931,10 @@ export default function MenuConfig() {
                     ) : null}
                   </div>
                   <div className={MC_F}>
-                    <span className="text-[12.5px] font-semibold text-[#4b5260]">Thứ tự riêng theo vai trò</span>
+                    <span className="text-xs font-semibold text-subtle">Thứ tự riêng theo vai trò</span>
                     {(pp.orders || []).map((o, i_o) => (
                       <div key={i_o} className="flex flex-col gap-1">
-                        <small className="text-[12px]">{o.label}</small>
+                        <small className="text-xs">{o.label}</small>
                         <div className={SEG} role="radiogroup" aria-label={o.label}>
                           {(o.opts || []).map((x, i_x) => (
                             <button key={i_x} className={x.cls} type="button" role="radio" aria-checked={x.on} onClick={x.pick}>{x.label}</button>
@@ -934,9 +947,9 @@ export default function MenuConfig() {
                     ) : null}
                   </div>
                   <div className={MC_F}>
-                    <span className="text-[12.5px] font-semibold text-[#4b5260]">Huy hiệu</span>
+                    <span className="text-xs font-semibold text-subtle">Huy hiệu</span>
                     <div className="relative">
-                      <button className="sel-trigger h-9 rounded-[10px] text-[13.5px]" type="button" onClick={pp.toggleBadge} aria-expanded={pp.badgeOpen}>
+                      <button className="sel-trigger h-9 rounded-lg text-sm" type="button" onClick={pp.toggleBadge} aria-expanded={pp.badgeOpen}>
                         <span className={pp.badgeCls}>{pp.badge}</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M6 9l6 6 6-6" />
@@ -956,19 +969,19 @@ export default function MenuConfig() {
                   </div>
                   <div className="flex flex-col my-0 -mx-2.5">
                     <label className="setting-row py-2 px-2.5">
-                      <span><b className="text-[13.5px]">Ẩn khỏi menu</b><small>{pp.hideSub}</small></span>
+                      <span><b className="text-sm">Ẩn khỏi menu</b><small>{pp.hideSub}</small></span>
                       <input className="switch" type="checkbox" checked={pp.hidden} onChange={pp.toggleHidden} />
                     </label>
                     {" "}
                     <label className="setting-row py-2 px-2.5">
-                      <span><b className="text-[13.5px]">Khóa</b><small>Người dùng không ẩn được</small></span>
+                      <span><b className="text-sm">Khóa</b><small>Người dùng không ẩn được</small></span>
                       <input className="switch" type="checkbox" checked={pp.locked} onChange={pp.toggleLocked} />
                     </label>
                   </div>
                   {pp.hasActions ? (
                     <div className="flex flex-col items-start gap-1 border-t border-t-line pt-2.5">
                       {pp.canRevert ? (
-                        <button className="link inline-flex gap-1.5 items-center text-[13px]" type="button" onClick={pp.revert}>
+                        <button className="link inline-flex gap-1.5 items-center text-sm" type="button" onClick={pp.revert}>
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" />
                           </svg>
@@ -985,14 +998,14 @@ export default function MenuConfig() {
                 <aside className={`${CARD} p-3 flex flex-col gap-2.5`} aria-label="Xem trước menu">
                   <div className="row-between"><h3 className={H3}>Xem trước</h3><span className="chip chip-plain">{pvTag}</span></div>
                   <div className={MC_F}>
-                    <span className="text-[12.5px] font-semibold text-[#4b5260]">Xem trước với vai trò</span>
+                    <span className="text-xs font-semibold text-subtle">Xem trước với vai trò</span>
                     <div className={SEG} role="radiogroup" aria-label="Xem trước với vai trò">
                       {(pvRoles || []).map((x, i_x) => (
                         <button key={i_x} className={x.cls} type="button" role="radio" aria-checked={x.on} onClick={x.pick}>{x.label}</button>
                       ))}
                     </div>
                     <div className="relative">
-                      <button className="sel-trigger h-9 rounded-[10px] text-[13.5px]" type="button" onClick={togglePerson} aria-expanded={personOpen}>
+                      <button className="sel-trigger h-9 rounded-lg text-sm" type="button" onClick={togglePerson} aria-expanded={personOpen}>
                         <span className={personCls}>{personText}</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M6 9l6 6 6-6" />
@@ -1003,26 +1016,26 @@ export default function MenuConfig() {
                           <div className={POP_H}>Xem trước với một người</div>
                           {(people || []).map((o, i_o) => (
                             <button key={i_o} className={o.cls} type="button" role="option" onClick={o.pick}>
-                              <span className="avatar w-7 h-7 text-[11px]">{o.ini}</span>
+                              <span className="avatar w-7 h-7 text-xs">{o.ini}</span>
                               <span><b className={OPT_B}>{o.name}</b><small className={OPT_SMALL}>{o.sub}</small></span>
                             </button>
                           ))}
                           {hasPerson ? (
-                            <div className={POP_F}><button className="link text-[13px]" type="button" onClick={clearPerson}>Xem theo vai trò</button></div>
+                            <div className={POP_F}><button className="link text-sm" type="button" onClick={clearPerson}>Xem theo vai trò</button></div>
                           ) : null}
                         </div>
                       ) : null}
                     </div>
                   </div>
                   <div className="border border-line rounded-xl bg-white pt-2.5 pb-1.5 px-1.5 flex flex-col gap-px">
-                    <div className="pt-0 pb-1.5 px-2 flex flex-col"><span className="wordmark text-[14px]">MiraiKobo</span><small className="text-[11px]">{pvUnit}</small></div>
+                    <div className="pt-0 pb-1.5 px-2 flex flex-col"><span className="wordmark text-base">MiraiKobo</span><small className="text-xs">{pvUnit}</small></div>
                     {(pvGroups || []).map((g, i_g) => (
                       <Fragment key={i_g}>
                         {g.hasLabel ? (
-                          <div className="text-[11px] font-semibold text-[#8a909b] pt-2 pb-0.75 px-2">{g.label}</div>
+                          <div className="text-xs font-semibold text-muted pt-2 pb-0.75 px-2">{g.label}</div>
                         ) : null}
                         {(g.items || []).map((it, i_it) => (
-                          <div key={i_it} className="flex items-center gap-2 h-6.5 py-0 px-2 rounded-[7px] text-[12.5px] font-medium text-[#4b5260]">
+                          <div key={i_it} className="flex items-center gap-2 h-6.5 py-0 px-2 rounded-md text-xs font-medium text-subtle">
                             <svg className="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d={it.d} />
                             </svg>
@@ -1037,11 +1050,11 @@ export default function MenuConfig() {
                         ))}
                       </Fragment>
                     ))}
-                    <div className="flex gap-2 items-center mt-1.5 p-2 rounded-[9px] bg-bg min-w-0"><span className="avatar w-7 h-7 text-[10.5px]">{pvIni}</span><div className="min-w-0"><b className="block text-[12px] font-semibold text-strong leading-[1.3] whitespace-nowrap overflow-hidden text-ellipsis">{pvWho}</b><small className="text-[11px]">{pvWhoSub}</small></div></div>
+                    <div className="flex gap-2 items-center mt-1.5 p-2 rounded-md bg-bg min-w-0"><span className="avatar w-7 h-7 text-xs">{pvIni}</span><div className="min-w-0"><b className="block text-xs font-semibold text-strong leading-[1.3] whitespace-nowrap overflow-hidden text-ellipsis">{pvWho}</b><small className="text-xs">{pvWhoSub}</small></div></div>
                   </div>
                   {hasWhy ? (
-                    <div className="flex flex-col gap-0.5 text-[12px] text-muted py-0 px-0.5">
-                      <b className="text-[12px] font-semibold text-[#4b5260]">Không hiện</b>
+                    <div className="flex flex-col gap-0.5 text-xs text-muted py-0 px-0.5">
+                      <b className="text-xs font-semibold text-subtle">Không hiện</b>
                       {(why || []).map((w, i_w) => (
                         <span key={i_w}>{w.t} · {w.w}</span>
                       ))}
@@ -1055,7 +1068,7 @@ export default function MenuConfig() {
             <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
               <section className={CARD} aria-label="Mục trên menu của bạn">
                 <div className="flex items-center gap-2 py-3 px-3.5 border-b border-b-line">
-                  <div><h3 className={H3}>Mục trên menu của bạn</h3><small className="text-[12.5px]">Theo bố cục của Phòng CNTT. Thay đổi chỉ áp dụng cho bạn và hiện ngay ở thanh bên.</small></div>
+                  <div><h3 className={H3}>Mục trên menu của bạn</h3><small className="text-xs">Theo bố cục của Phòng CNTT. Thay đổi chỉ áp dụng cho bạn và hiện ngay ở thanh bên.</small></div>
                   <span className="grow" />
                   {" "}
                   {restored ? (
@@ -1069,21 +1082,21 @@ export default function MenuConfig() {
                     Khôi phục mặc định của đơn vị
                   </button>
                 </div>
-                <div className={`${MCOLS} pt-2.5 pb-1.5 pr-4.5 pl-7 text-[11.5px] font-semibold text-muted text-center border-b border-b-[#f0f1f4]`} aria-hidden="true"><span /><span /><span className="text-left">Mục</span><span>Ghim</span><span>Thứ tự</span><span className="text-right">Hiện</span></div>
+                <div className={`${MCOLS} pt-2.5 pb-1.5 pr-4.5 pl-7 text-xs font-semibold text-muted text-center border-b border-b-[#f0f1f4]`} aria-hidden="true"><span /><span /><span className="text-left">Mục</span><span>Ghim</span><span>Thứ tự</span><span className="text-right">Hiện</span></div>
                 {(mineGroups || []).map((g, i_g) => (
                   <div key={i_g} className={i_g ? 'border-t border-t-[#f0f1f4]' : undefined}>
-                    <div className="flex items-center gap-2 h-10 py-0 pr-4.5 pl-4 text-[13px] font-semibold text-strong">
+                    <div className="flex items-center gap-2 h-10 py-0 pr-4.5 pl-4 text-sm font-semibold text-strong">
                       <span>{g.label}</span>
                       <small className="font-medium">{g.n}</small>
                       <span className="grow" />
-                      <label className="flex items-center gap-2 text-[12.5px] font-medium text-muted cursor-pointer">
+                      <label className="flex items-center gap-2 text-xs font-medium text-muted cursor-pointer">
                         <span>Thu gọn trên menu</span>
                         <input className="switch" type="checkbox" checked={g.collapsed} onChange={g.toggle} />
                       </label>
                     </div>
                     {(g.items || []).map((r, i_r) => (
-                      <div key={i_r} className={`${MCOLS} items-center h-9 py-0 pr-4.5 pl-7 text-[13.5px] hover:bg-[#fafbfc]`}>
-                        <span className="text-[#b8bec8] inline-flex cursor-grab" title="Kéo để sắp xếp">
+                      <div key={i_r} className={`${MCOLS} items-center h-9 py-0 pr-4.5 pl-7 text-sm hover:bg-subtle-bg`}>
+                        <span className="text-faint inline-flex cursor-grab" title="Kéo để sắp xếp">
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">
                             <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
                           </svg>
@@ -1119,7 +1132,7 @@ export default function MenuConfig() {
                           </button>
                         </span>
                         {" "}
-                        <span className="flex items-center justify-end gap-1.5 text-[#9aa1ad]">
+                        <span className="flex items-center justify-end gap-1.5 text-muted">
                           {r.free ? (
                             <input className="switch" type="checkbox" checked={r.shown} onChange={r.toggle} aria-label={r.aria} />
                           ) : null}
@@ -1172,7 +1185,7 @@ export default function MenuConfig() {
                         </svg>
                         <span className="flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">{p.text}</span>
                         <small className="flex-none">{p.at}</small>
-                        <button className="link min-h-0 text-[13px] flex-none min-w-13 text-right" type="button" onClick={p.pin}>{p.pinText}</button>
+                        <button className="link min-h-0 text-sm flex-none min-w-13 text-right" type="button" onClick={p.pin}>{p.pinText}</button>
                       </li>
                     ))}
                   </ul>

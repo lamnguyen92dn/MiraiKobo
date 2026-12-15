@@ -137,14 +137,14 @@ const PEOPLE = [WHO.long, WHO.ld];
 
 // Lớp dùng chung
 const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-card)]";
-const H3 = "m-0 text-[15px] font-semibold text-strong";
+const H3 = "m-0 text-base font-semibold text-strong";
 const ICB = "w-7.5 h-7.5 rounded-lg inline-flex items-center justify-center flex-none";
-const AV = "avatar w-8 h-8 text-[11.5px]";
+const AV = "avatar w-8 h-8 text-xs";
 const COLS = "grid grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.2fr)] gap-3.5 items-center";
-const BOX_CHK = "w-4.5 h-4.5 rounded-[5px] border-[1.5px] inline-flex items-center justify-center flex-none";
+const BOX_CHK = "w-4.5 h-4.5 rounded-sm border-[1.5px] inline-flex items-center justify-center flex-none";
 
 function Code({ children }) {
-  return <code className="font-mono text-[12px] bg-bg border border-line rounded-[5px] px-1 py-px text-strong">{children}</code>;
+  return <code className="font-mono text-xs bg-bg border border-line rounded-sm px-1 py-px text-strong">{children}</code>;
 }
 
 function slug(t) {
@@ -183,7 +183,7 @@ function Choice({ f, val, open, up, locked, onToggle, onPick }) {
   if (locked) {
     return (
       <div className="sel-trigger h-auto min-h-[46px] py-1.5 bg-bg border-transparent cursor-default">
-        <span className="min-w-0 leading-[1.35]"><small className="text-[11.5px]">Không cần</small><span className="block text-[13px] text-muted">{locked}</span></span>
+        <span className="min-w-0 leading-[1.35]"><small className="text-xs">Không cần</small><span className="block text-sm text-muted">{locked}</span></span>
       </div>
     );
   }
@@ -192,10 +192,10 @@ function Choice({ f, val, open, up, locked, onToggle, onPick }) {
       <button type="button" className={`sel-trigger h-auto min-h-[46px] py-1.5 ${cur ? "" : "border-warning-line bg-warning-bg"}`} aria-haspopup="listbox" aria-expanded={open} onClick={onToggle}>
         {cur ? (
           <span className="min-w-0 leading-[1.35]">
-            <small className="text-[11.5px]">{cur.t}</small>
-            <span className="block text-[13.5px] font-medium text-strong truncate">{cur.n}</span>
+            <small className="text-xs">{cur.t}</small>
+            <span className="block text-sm font-medium text-strong truncate">{cur.n}</span>
           </span>
-        ) : <span className="text-[13.5px] text-warning font-medium">Chọn cách xử lý</span>}
+        ) : <span className="text-sm text-warning font-medium">Chọn cách xử lý</span>}
         <Ic d={D.down} s={16} w={2} />
       </button>
       {open ? (
@@ -205,12 +205,12 @@ function Choice({ f, val, open, up, locked, onToggle, onPick }) {
             return (
               <li key={o.k} role="option" aria-selected={sel} aria-disabled={!!o.dis}>
                 <button type="button" disabled={o.dis} onClick={() => onPick(o.k)}
-                  className={`w-full flex gap-2.5 items-start text-left px-3 py-2 rounded-xl border-0 [font:inherit] ${o.dis ? "bg-transparent opacity-55 cursor-not-allowed" : sel ? "bg-[#f2f5fc] cursor-pointer" : "bg-transparent hover:bg-hover cursor-pointer"}`}>
+                  className={`w-full flex gap-2.5 items-start text-left px-3 py-2 rounded-xl border-0 [font:inherit] ${o.dis ? "bg-transparent opacity-55 cursor-not-allowed" : sel ? "bg-primary-50 cursor-pointer" : "bg-transparent hover:bg-hover cursor-pointer"}`}>
                   <span className={`w-4 mt-[15px] flex-none ${sel ? "text-primary" : "text-transparent"}`}>{o.dis ? <Ic d={D.lock} s={14} className="text-muted" /> : <Ic d={D.check} s={15} w={2.4} />}</span>
                   <span className="min-w-0 leading-[1.35]">
-                    <small className="text-[11.5px]">{o.t}</small>
-                    <span className="block text-[13.5px] font-medium text-strong">{o.n}</span>
-                    <small className="text-[12px] mt-0.5">{o.note}</small>
+                    <small className="text-xs">{o.t}</small>
+                    <span className="block text-sm font-medium text-strong">{o.n}</span>
+                    <small className="text-xs mt-0.5">{o.note}</small>
                   </span>
                 </button>
               </li>
@@ -241,8 +241,8 @@ function SumBlock({ title, n, ic, children }) {
     <div className="flex flex-col gap-1.5 py-3 border-t border-t-line">
       <div className="flex items-center gap-2">
         <Ic d={ic} s={15} className="text-muted flex-none" />
-        <span className="flex-1 text-[13px] font-medium text-strong">{title}</span>
-        {n !== undefined ? <b className="text-[13px] font-semibold text-strong tabular-nums">{n}</b> : null}
+        <span className="flex-1 text-sm font-medium text-strong">{title}</span>
+        {n !== undefined ? <b className="text-sm font-semibold text-strong tabular-nums">{n}</b> : null}
       </div>
       {children}
     </div>
@@ -299,7 +299,7 @@ export default function MakerPackage() {
             </div>
             <span className="grow" />
             <div className="flex gap-2.5 items-center mt-4">
-              <span className="text-[12.5px] text-muted inline-flex gap-1 items-center mr-1"><Ic d={D.saved} s={14} w={2.2} className="text-success" />Đã lưu {s.scanAt}</span>
+              <span className="text-xs text-muted inline-flex gap-1 items-center mr-1"><Ic d={D.saved} s={14} w={2.2} className="text-success" />Đã lưu {s.scanAt}</span>
               <a className="btn no-underline text-fg hover:text-fg" href="#/MakerPacks">Hủy</a>
             </div>
           </header>
@@ -312,13 +312,13 @@ export default function MakerPackage() {
               return (
                 <div key={st.n} className="flex-1 flex items-center gap-1 min-w-0">
                   <button type="button" aria-current={cur ? "step" : undefined} onClick={() => set({ step: st.n, open: null })}
-                    className={`flex-1 min-w-0 flex gap-3 items-center px-3.5 py-2.5 rounded-xl border-0 text-left cursor-pointer [font:inherit] ${cur ? "bg-[#f2f5fc]" : "bg-transparent hover:bg-[#fbfbfc]"}`}>
-                    <span className={`w-7.5 h-7.5 rounded-full inline-flex items-center justify-center flex-none text-[13px] font-semibold ${done ? "bg-success text-white" : cur ? "bg-primary text-white" : "bg-white border-[1.5px] border-line-strong text-muted"}`}>
+                    className={`flex-1 min-w-0 flex gap-3 items-center px-3.5 py-2.5 rounded-xl border-0 text-left cursor-pointer [font:inherit] ${cur ? "bg-primary-50" : "bg-transparent hover:bg-subtle-bg"}`}>
+                    <span className={`w-7.5 h-7.5 rounded-full inline-flex items-center justify-center flex-none text-sm font-semibold ${done ? "bg-success text-white" : cur ? "bg-primary text-white" : "bg-white border-[1.5px] border-line-strong text-muted"}`}>
                       {done ? <Ic d={D.check} s={15} w={2.6} /> : st.n}
                     </span>
                     <span className="min-w-0 leading-[1.35]">
-                      <b className={`block text-[14px] font-semibold ${cur ? "text-primary" : "text-strong"}`}>{st.t}</b>
-                      <small className={`text-[12px] truncate ${st.n === 2 && left ? "text-warning" : ""}`}>{st.sub}</small>
+                      <b className={`block text-base font-semibold ${cur ? "text-primary" : "text-strong"}`}>{st.t}</b>
+                      <small className={`text-xs truncate ${st.n === 2 && left ? "text-warning" : ""}`}>{st.sub}</small>
                     </span>
                   </button>
                   {i < steps.length - 1 ? <Ic d={D.right} s={16} w={2} className="text-[#c3c8d1] flex-none mx-1" /> : null}
@@ -334,12 +334,12 @@ export default function MakerPackage() {
                 <>
                   <div className="flex items-start gap-3">
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2"><h3 className={H3}>Đối tượng của Phòng Tổng hợp</h3><span className="text-[12.5px] text-muted tabular-nums">{ALL_OBJS.length}</span></div>
+                      <div className="flex items-center gap-2"><h3 className={H3}>Đối tượng của Phòng Tổng hợp</h3><span className="text-xs text-muted tabular-nums">{ALL_OBJS.length}</span></div>
                       <p className="small muted m-0 mt-1">Máy tự thêm đối tượng mà đối tượng đã chọn liên kết tới.</p>
                     </div>
                     <label className="relative w-60 flex-none">
                       <Ic d={D.search} s={16} className="absolute left-3 top-2.5 text-muted" />
-                      <input className="input h-9 pl-9 text-[13.5px]" placeholder="Tìm đối tượng" aria-label="Tìm đối tượng" value={s.q} onChange={(e) => set({ q: e.target.value })} />
+                      <input className="input h-9 pl-9 text-sm" placeholder="Tìm đối tượng" aria-label="Tìm đối tượng" value={s.q} onChange={(e) => set({ q: e.target.value })} />
                     </label>
                   </div>
 
@@ -349,7 +349,7 @@ export default function MakerPackage() {
                       if (!items.length) return null;
                       return (
                         <div key={g.g} className="flex flex-col gap-1.5">
-                          <div className="flex items-center gap-2 px-1 text-[12px] font-semibold text-[#8a909b]">
+                          <div className="flex items-center gap-2 px-1 text-xs font-semibold text-muted">
                             <Ic d={g.ic} s={14} w={2} />
                             <span>{g.g}</span>
                             <span className="font-medium tabular-nums">{g.items.filter((it) => picked.includes(it.id)).length}/{g.items.length}</span>
@@ -363,14 +363,14 @@ export default function MakerPackage() {
                                 <li key={it.id} className="border-t border-t-line first:border-t-0">
                                   <button type="button" onClick={() => toggleObj(it)} aria-pressed={on} disabled={dis}
                                     title={auto ? "Suất ăn liên kết tới bảng này" : dis ? `Đã thuộc gói ${it.pack}` : undefined}
-                                    className={`w-full flex gap-3 items-center px-3.5 py-2.5 border-0 text-left [font:inherit] ${dis ? "bg-[#fbfbfc] cursor-not-allowed" : auto ? "bg-[#f7f9fd] cursor-default" : on ? "bg-white hover:bg-[#fbfbfc] cursor-pointer" : "bg-white hover:bg-[#fbfbfc] cursor-pointer"}`}>
-                                    <span className={`${BOX_CHK} ${dis ? "bg-bg border-line-strong text-transparent" : on ? (auto ? "bg-[#8aa2d8] border-[#8aa2d8] text-white" : "bg-primary border-primary text-white") : "bg-white border-[#c3c8d1] text-transparent"}`}>
+                                    className={`w-full flex gap-3 items-center px-3.5 py-2.5 border-0 text-left [font:inherit] ${dis ? "bg-subtle-bg cursor-not-allowed" : auto ? "bg-primary-50 cursor-default" : on ? "bg-white hover:bg-subtle-bg cursor-pointer" : "bg-white hover:bg-subtle-bg cursor-pointer"}`}>
+                                    <span className={`${BOX_CHK} ${dis ? "bg-bg border-line-strong text-transparent" : on ? (auto ? "bg-[#8aa2d8] border-[#8aa2d8] text-white" : "bg-primary border-primary text-white") : "bg-white border-line-strong text-transparent"}`}>
                                       {dis ? null : <Ic d={D.check} s={12} w={2.6} />}
                                     </span>
-                                    <span className={`${ICB} ${dis ? "bg-bg text-[#b0b6c0]" : "bg-[#e8edf8] text-primary"}`}><Ic d={g.ic} s={15} /></span>
+                                    <span className={`${ICB} ${dis ? "bg-bg text-faint" : "bg-primary-100 text-primary"}`}><Ic d={g.ic} s={15} /></span>
                                     <span className="flex-1 min-w-0 leading-[1.4]">
-                                      <b className={`block text-[13.5px] font-medium ${dis ? "text-muted" : "text-strong"}`}>{g.g === "Luồng tự động" ? "Luồng" : g.g} {it.t}</b>
-                                      <small className="text-[12px]">{it.meta}</small>
+                                      <b className={`block text-sm font-medium ${dis ? "text-muted" : "text-strong"}`}>{g.g === "Luồng tự động" ? "Luồng" : g.g} {it.t}</b>
+                                      <small className="text-xs">{it.meta}</small>
                                     </span>
                                     {auto ? <span className="chip chip-info flex-none"><Ic d={D.link} s={12} w={2} />Thêm tự động vì Suất ăn liên kết tới</span> : null}
                                     {dis ? <span className="chip chip-plain flex-none"><Ic d={D.box} s={12} w={2} />Thuộc gói {it.pack}</span> : null}
@@ -388,7 +388,7 @@ export default function MakerPackage() {
                   </div>
 
                   <div className="flex items-center gap-3 pt-4 border-t border-t-line">
-                    <span className="text-[13px] text-muted"><b className="font-semibold text-strong tabular-nums">{picked.length}</b> đối tượng đã chọn{autoN ? `, ${autoN} thêm tự động` : ""}</span>
+                    <span className="text-sm text-muted"><b className="font-semibold text-strong tabular-nums">{picked.length}</b> đối tượng đã chọn{autoN ? `, ${autoN} thêm tự động` : ""}</span>
                     <span className="grow" />
                     <button className="btn primary" type="button" disabled={!picked.length} onClick={() => set({ step: 2 })}>Tiếp: Phụ thuộc và tham số<Ic d={D.arrowR} s={16} w={2} /></button>
                   </div>
@@ -399,10 +399,10 @@ export default function MakerPackage() {
                 <>
                   <div className="flex items-start gap-3">
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2"><h3 className={H3}>Máy phát hiện</h3><span className="text-[12.5px] text-muted tabular-nums">{rows.length}</span></div>
+                      <div className="flex items-center gap-2"><h3 className={H3}>Máy phát hiện</h3><span className="text-xs text-muted tabular-nums">{rows.length}</span></div>
                       <p className="small muted m-0 mt-1">Những thứ gắn với Phòng Tổng hợp. Chọn cách xử lý cho từng mục.</p>
                     </div>
-                    <span className="text-[12.5px] text-muted mt-1.5 whitespace-nowrap">{s.scan === "running" ? "Đang dò…" : `Dò lúc ${s.scanAt} · ${picked.length} đối tượng`}</span>
+                    <span className="text-xs text-muted mt-1.5 whitespace-nowrap">{s.scan === "running" ? "Đang dò…" : `Dò lúc ${s.scanAt} · ${picked.length} đối tượng`}</span>
                     <button className="btn sm flex-none" type="button" disabled={s.scan === "running"} onClick={rescan}>
                       {s.scan === "running" ? <span className="spinner w-3.5 h-3.5" /> : <Ic d={D.refresh} s={14} />}Dò lại
                     </button>
@@ -410,21 +410,21 @@ export default function MakerPackage() {
 
                   {s.open ? <div className="fixed inset-0 z-30" onClick={() => set({ open: null })} /> : null}
                   <div className={`border border-line rounded-xl ${s.scan === "running" ? "opacity-60" : ""}`} role="table" aria-label="Máy phát hiện">
-                    <div className={COLS + " px-3.5 py-2 rounded-t-xl bg-[#fbfbfc] text-[12.5px] font-medium text-muted"} role="row">
+                    <div className={COLS + " px-3.5 py-2 rounded-t-xl bg-subtle-bg text-xs font-medium text-muted"} role="row">
                       <span>Phát hiện</span><span>Ở đâu</span><span>Cách xử lý</span>
                     </div>
                     {rows.map((f, i) => (
                       <div key={f.id} className={COLS + " px-3.5 py-2.5 border-t border-t-line"} role="row">
                         <span className="flex gap-2.5 items-center min-w-0">
-                          <span className={ICB + " bg-[#e8edf8] text-primary"}><Ic d={f.ic} s={15} /></span>
+                          <span className={ICB + " bg-primary-100 text-primary"}><Ic d={f.ic} s={15} /></span>
                           <span className="min-w-0 leading-[1.4]">
-                            <small className="text-[11.5px]">{f.kind}</small>
-                            <span className="block text-[13.5px] font-medium text-strong truncate">{f.code ? <Code>{f.code}</Code> : f.v}</span>
+                            <small className="text-xs">{f.kind}</small>
+                            <span className="block text-sm font-medium text-strong truncate">{f.code ? <Code>{f.code}</Code> : f.v}</span>
                           </span>
                         </span>
                         <span className="flex gap-2 items-start min-w-0 leading-[1.4]">
                           <Ic d={f.atIc} s={14} className="text-muted flex-none mt-[3px]" />
-                          <span className="min-w-0"><span className="block text-[13px] text-fg">{f.at}</span><small className="text-[12px]">{f.at2}</small></span>
+                          <span className="min-w-0"><span className="block text-sm text-fg">{f.at}</span><small className="text-xs">{f.at2}</small></span>
                         </span>
                         <Choice f={f} val={s.choice[f.id]} open={s.open === f.id} up={i >= rows.length - 3 && rows.length > 4} locked={lockedOf(f)}
                           onToggle={() => set({ open: s.open === f.id ? null : f.id })} onPick={(k) => pickChoice(f.id, k)} />
@@ -435,9 +435,9 @@ export default function MakerPackage() {
 
                   <div className="flex items-center gap-3 pt-4 border-t border-t-line">
                     {left ? (
-                      <span className="inline-flex gap-1.5 items-center text-[13px] font-medium text-warning"><Ic d={D.alert} s={15} />Còn {left} mục chưa xử lý.</span>
+                      <span className="inline-flex gap-1.5 items-center text-sm font-medium text-warning"><Ic d={D.alert} s={15} />Còn {left} mục chưa xử lý.</span>
                     ) : (
-                      <span className="inline-flex gap-1.5 items-center text-[13px] font-medium text-success"><Ic d={D.check} s={15} w={2.4} />Còn 0 mục chưa xử lý.</span>
+                      <span className="inline-flex gap-1.5 items-center text-sm font-medium text-success"><Ic d={D.check} s={15} w={2.4} />Còn 0 mục chưa xử lý.</span>
                     )}
                     <span className="grow" />
                     <button className="btn" type="button" onClick={() => set({ step: 1, open: null })}><Ic d={D.left} s={16} />Quay lại</button>
@@ -459,7 +459,7 @@ export default function MakerPackage() {
                     </label>
                     <label className="af">
                       <span className="af-label">Mã gói</span>
-                      <input className="input font-mono text-[13px]" aria-label="Mã gói" readOnly value={slug(s.name) || "—"} />
+                      <input className="input font-mono text-sm" aria-label="Mã gói" readOnly value={slug(s.name) || "—"} />
                       <span className="af-hint">Tự sinh từ tên. Không đổi được sau khi phát hành.</span>
                     </label>
                     <label className="af af-wide">
@@ -484,7 +484,7 @@ export default function MakerPackage() {
                           const on = s.icon === k;
                           return (
                             <button key={k} type="button" role="radio" aria-checked={on} aria-label={k} onClick={() => set({ icon: k })}
-                              className={`w-11 h-11 rounded-xl inline-flex items-center justify-center cursor-pointer border-[1.5px] ${on ? "border-primary bg-[#e8edf8] text-primary" : "border-line bg-white text-muted hover:border-line-strong hover:text-fg"}`}>
+                              className={`w-11 h-11 rounded-xl inline-flex items-center justify-center cursor-pointer border-[1.5px] ${on ? "border-primary bg-primary-100 text-primary" : "border-line bg-white text-muted hover:border-line-strong hover:text-fg"}`}>
                               <Ic d={d} s={20} />
                             </button>
                           );
@@ -497,7 +497,7 @@ export default function MakerPackage() {
                         {s.maint.map((m) => (
                           <li key={m.name} className="flex gap-2.5 items-center px-3 py-2.5 rounded-xl border border-line">
                             <span className={AV}>{m.av}</span>
-                            <span className="flex-1 min-w-0"><b className="block text-[13.5px] font-medium text-strong">{m.name}</b><small className="text-[12px]">{m.sub}</small></span>
+                            <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-strong">{m.name}</b><small className="text-xs">{m.sub}</small></span>
                             {m.me ? null : <button className="btn ghost sm min-h-7 px-1.5" type="button" aria-label={`Bỏ ${m.name}`} onClick={() => set({ maint: s.maint.filter((x) => x.name !== m.name) })}><Ic d={D.x} s={14} /></button>}
                           </li>
                         ))}
@@ -508,8 +508,8 @@ export default function MakerPackage() {
                   <div className="flex items-center gap-3 pt-4 border-t border-t-line">
                     <button className="btn" type="button" onClick={() => set({ step: 2 })}><Ic d={D.left} s={16} />Quay lại</button>
                     <span className="grow" />
-                    {!s.name.trim() ? <span className="text-[13px] text-warning">Cần nhập tên gói.</span> : left ? <span className="inline-flex gap-1.5 items-center text-[13px] font-medium text-warning"><Ic d={D.alert} s={15} />Còn {left} mục chưa xử lý ở bước 2.</span> : (
-                      <span className="flex gap-4 text-[12.5px] text-success font-medium">
+                    {!s.name.trim() ? <span className="text-sm text-warning">Cần nhập tên gói.</span> : left ? <span className="inline-flex gap-1.5 items-center text-sm font-medium text-warning"><Ic d={D.alert} s={15} />Còn {left} mục chưa xử lý ở bước 2.</span> : (
+                      <span className="flex gap-4 text-xs text-success font-medium">
                         <span className="inline-flex gap-1.5 items-center"><Ic d={D.check} s={14} w={2.4} />Không chứa tên người thật</span>
                         <span className="inline-flex gap-1.5 items-center"><Ic d={D.check} s={14} w={2.4} />Không mang dữ liệu thật</span>
                       </span>
@@ -526,53 +526,53 @@ export default function MakerPackage() {
                 <span className="chip chip-plain">Nháp</span>
               </div>
               <div className="flex gap-3 items-center pb-3.5">
-                <span className="w-10 h-10 rounded-xl bg-[#e8edf8] text-primary inline-flex items-center justify-center flex-none"><Ic d={iconD} s={20} /></span>
+                <span className="w-10 h-10 rounded-xl bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={iconD} s={20} /></span>
                 <span className="min-w-0 leading-[1.35]">
-                  <b className="block text-[14.5px] font-semibold text-strong truncate">{s.name.trim() || "Chưa đặt tên"}</b>
-                  <small className="text-[12px]">Phòng Tổng hợp · {s.cat}</small>
+                  <b className="block text-base font-semibold text-strong truncate">{s.name.trim() || "Chưa đặt tên"}</b>
+                  <small className="text-xs">Phòng Tổng hợp · {s.cat}</small>
                 </span>
               </div>
 
               <SumBlock title="Đối tượng" n={sum.objN} ic={D.grid}>
-                <span className="text-[13px] text-fg pl-[23px]">{sum.objText}</span>
+                <span className="text-sm text-fg pl-[23px]">{sum.objText}</span>
               </SumBlock>
               <SumBlock title="Quyền gói xin" n={sum.perms.length} ic={D.key}>
                 {sum.perms.length ? (
-                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-[13px]">
+                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-sm">
                     {sum.perms.map((p, i) => <li key={i} className="leading-[1.45]">{p.t}</li>)}
                   </ul>
-                ) : <span className="text-[13px] text-muted pl-[23px]">Không xin quyền nào</span>}
+                ) : <span className="text-sm text-muted pl-[23px]">Không xin quyền nào</span>}
               </SumBlock>
               <SumBlock title="Tham số khi cài" n={sum.params.length} ic={D.sliders}>
                 {sum.params.length ? (
-                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-[13px]">
-                    {sum.params.map((p) => <li key={p.t} className="flex gap-2 items-baseline"><span className="flex-1 min-w-0">{p.t}</span><small className="text-[12px] flex-none">{p.kind}</small></li>)}
+                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-sm">
+                    {sum.params.map((p) => <li key={p.t} className="flex gap-2 items-baseline"><span className="flex-1 min-w-0">{p.t}</span><small className="text-xs flex-none">{p.kind}</small></li>)}
                   </ul>
-                ) : <span className="text-[13px] text-muted pl-[23px]">Không có</span>}
+                ) : <span className="text-sm text-muted pl-[23px]">Không có</span>}
               </SumBlock>
               <SumBlock title="Cài đặt theo đơn vị" n={sum.settings.length} ic={D.cog}>
                 {sum.settings.length ? (
-                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-[13px]">
-                    {sum.settings.map((p) => <li key={p.t} className="flex gap-2 items-baseline"><span className="flex-1 min-w-0">{p.t}</span><span className={`flex-none tabular-nums ${p.v === "Chưa đặt" ? "text-muted text-[12px]" : "font-medium text-strong"}`}>{p.v}</span></li>)}
+                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-sm">
+                    {sum.settings.map((p) => <li key={p.t} className="flex gap-2 items-baseline"><span className="flex-1 min-w-0">{p.t}</span><span className={`flex-none tabular-nums ${p.v === "Chưa đặt" ? "text-muted text-xs" : "font-medium text-strong"}`}>{p.v}</span></li>)}
                   </ul>
-                ) : <span className="text-[13px] text-muted pl-[23px]">Không có</span>}
+                ) : <span className="text-sm text-muted pl-[23px]">Không có</span>}
               </SumBlock>
               <SumBlock title="Gói cần" ic={D.box} n={sum.reqs.length ? sum.reqs.length : undefined}>
                 {sum.reqs.length
-                  ? sum.reqs.map((r) => <span key={r} className="text-[13px] text-fg pl-[23px]">{r}</span>)
-                  : <span className="text-[13px] text-muted pl-[23px]">Không, chỉ dùng phần lõi</span>}
+                  ? sum.reqs.map((r) => <span key={r} className="text-sm text-fg pl-[23px]">{r}</span>)
+                  : <span className="text-sm text-muted pl-[23px]">Không, chỉ dùng phần lõi</span>}
               </SumBlock>
               <div className="flex items-center gap-2 py-3 border-t border-t-line">
                 <Ic d={D.db} s={15} className="text-muted flex-none" />
-                <span className="flex-1 text-[13px] font-medium text-strong">Dữ liệu</span>
-                <span className={`text-[13px] ${sum.data === "Không có" ? "text-muted" : "font-semibold text-strong"}`}>{sum.data}</span>
+                <span className="flex-1 text-sm font-medium text-strong">Dữ liệu</span>
+                <span className={`text-sm ${sum.data === "Không có" ? "text-muted" : "font-semibold text-strong"}`}>{sum.data}</span>
               </div>
 
               <div className="flex flex-col gap-2 pt-3.5 border-t border-t-line">
                 {canCreate
                   ? <a className="btn primary no-underline text-white hover:text-white" href="#/MakerStudio"><Ic d={D.box} s={16} />Tạo gói nháp</a>
                   : <button className="btn primary" type="button" disabled title={s.step < 3 ? "Hoàn tất bước 3 để tạo" : undefined}><Ic d={D.box} s={16} />Tạo gói nháp</button>}
-                <small className="text-[12px] leading-[1.45] text-center">Chép sang bảng thử trong kobo_dev rồi mở xưởng. Đối tượng gốc của Phòng Tổng hợp không đổi.</small>
+                <small className="text-xs leading-[1.45] text-center">Chép sang bảng thử trong kobo_dev rồi mở xưởng. Đối tượng gốc của Phòng Tổng hợp không đổi.</small>
               </div>
             </aside>
           </div>
@@ -588,10 +588,10 @@ export default function MakerPackage() {
               return (
                 <li key={x.name} className="border-t border-t-line first:border-t-0">
                   <button type="button" onClick={() => togglePick(x.name)} aria-pressed={on}
-                    className={`w-full flex gap-3 items-center px-3 py-2.5 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-[#f2f5fc]" : "bg-white hover:bg-[#fbfbfc]"}`}>
-                    <span className={`${BOX_CHK} ${on ? "bg-primary border-primary text-white" : "bg-white border-[#c3c8d1] text-transparent"}`}><Ic d={D.check} s={12} w={2.6} /></span>
+                    className={`w-full flex gap-3 items-center px-3 py-2.5 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-primary-50" : "bg-white hover:bg-subtle-bg"}`}>
+                    <span className={`${BOX_CHK} ${on ? "bg-primary border-primary text-white" : "bg-white border-line-strong text-transparent"}`}><Ic d={D.check} s={12} w={2.6} /></span>
                     <span className={AV}>{x.av}</span>
-                    <span className="min-w-0"><b className="block text-[13.5px] font-medium text-strong">{x.name}</b><small className="text-[12px]">{x.sub}</small></span>
+                    <span className="min-w-0"><b className="block text-sm font-medium text-strong">{x.name}</b><small className="text-xs">{x.sub}</small></span>
                   </button>
                 </li>
               );

@@ -73,11 +73,11 @@ const INI = { 'Phạm Thu Hà': 'PH', 'Đỗ Văn Long': 'ĐL', 'Lê Minh Tâm':
 const TH = 'flex gap-2.5 items-center justify-between pt-3 pb-2.5 px-3.5 flex-wrap';
 // Hàng bảng (cột đặt riêng, COLS): ROW_H là hàng tiêu đề. rowCls cho hàng dữ liệu: btn hàng bấm được, on đang chọn, dim mờ.
 const ROW = 'grid gap-2 items-center py-2 px-3.5 border-t border-t-line w-full text-left [&>span]:min-w-0';
-const ROW_H = ROW + ' bg-[#fbfbfc] text-muted text-[12px] font-semibold min-h-8.5';
-const ON = ' bg-[#f2f5fc] [box-shadow:inset_3px_0_0_#1746a2]';
-const rowCls = (cols, btn, on, dim) => ROW + ' text-[13px] min-h-10.5 ' + cols
-  + (btn ? ' border-0 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] cursor-pointer' + (on ? '' : ' bg-transparent hover:bg-[#f7f8fa]') : '')
-  + (on ? ON : '') + (dim ? ' text-[#9aa1ad]' : ' text-inherit');
+const ROW_H = ROW + ' bg-subtle-bg text-muted text-xs font-semibold min-h-8.5';
+const ON = ' bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]';
+const rowCls = (cols, btn, on, dim) => ROW + ' text-sm min-h-10.5 ' + cols
+  + (btn ? ' border-0 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] cursor-pointer' + (on ? '' : ' bg-transparent hover:bg-subtle-bg') : '')
+  + (on ? ON : '') + (dim ? ' text-muted' : ' text-inherit');
 const COLS = {
   fld: 'grid-cols-[128px_minmax(0,1fr)_84px_62px_90px]', k: 'grid-cols-[50px_minmax(0,1fr)_70px_56px_96px]', knl: 'grid-cols-[58px_minmax(0,1fr)_120px]',
   pi: 'grid-cols-[minmax(0,1fr)_minmax(0,1fr)_56px_96px_96px_92px]', u: 'grid-cols-[minmax(0,1fr)_96px_120px]', kdv: 'grid-cols-[170px_minmax(0,1fr)_minmax(0,1fr)]',
@@ -88,43 +88,43 @@ const NUM = 'text-right tabular-nums';
 // Người: ảnh đại diện và tên, cắt bớt chữ khi hẹp.
 const WHO = 'flex items-center gap-2 min-w-0 [&_span]:overflow-hidden [&_span]:text-ellipsis [&_span]:whitespace-nowrap';
 // Mục menu quản trị; MI_ON là mục đang mở.
-const MI = 'flex flex-col gap-px w-full py-1.75 px-2.25 border-0 rounded-[9px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] text-left cursor-pointer';
-const MI_OFF = ' bg-transparent text-fg [font-weight:inherit] hover:bg-[#f5f6f8]';
-const MI_ON = ' bg-[#f2f5fc] text-primary font-semibold';
+const MI = 'flex flex-col gap-px w-full py-1.75 px-2.25 border-0 rounded-md [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm text-left cursor-pointer';
+const MI_OFF = ' bg-transparent text-fg [font-weight:inherit] hover:bg-subtle-bg';
+const MI_ON = ' bg-primary-50 text-primary font-semibold';
 // Mục danh sách loại công việc.
 const LI = 'flex flex-col gap-0.75 w-full py-2.5 px-3.5 border-0 border-t border-t-line [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer text-inherit';
 // Nút trạng thái trường mở rộng.
-const TG = 'border border-line-strong rounded-full py-px px-2.25 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer';
+const TG = 'border border-line-strong rounded-full py-px px-2.25 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer';
 // Ô nhập giả trên biểu mẫu xem trước (IN_PV) và điều kiện hiện trường.
-const IN = 'border border-[#d6dae1] rounded-[10px] bg-white py-1.75 px-2.75 text-[13px] flex gap-1.5 flex-wrap';
+const IN = 'border border-[#d6dae1] rounded-lg bg-white py-1.75 px-2.75 text-sm flex gap-1.5 flex-wrap';
 const IN_PV = IN + ' min-h-9 items-center';
-const COND = 'text-[11.5px] rounded-md py-px px-1.75 self-start';
+const COND = 'text-xs rounded-md py-px px-1.75 self-start';
 // Nút chọn người nhận bàn giao.
-const PK = 'rounded-[10px] [font-family:inherit] [font-style:inherit] leading-[inherit] text-[13px] cursor-pointer';
+const PK = 'rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer';
 // Bước của quy trình: số thứ tự đổi màu theo STEP_T.
-const STEP = 'grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 py-1.75 px-0 text-[13px] leading-[1.45] relative';
-const STEP_I = 'w-5.5 h-5.5 rounded-full not-italic text-[11.5px] font-bold inline-flex items-center justify-center';
-const STEP_T = { '': ' bg-[#e8edf8] text-primary', ok: ' bg-[#e3f4ec] text-[#0f6b4e]', wait: ' bg-[#fdf1dc] text-[#8a5300]' };
+const STEP = 'grid grid-cols-[26px_minmax(0,1fr)] gap-2.5 py-1.75 px-0 text-sm leading-[1.45] relative';
+const STEP_I = 'w-5.5 h-5.5 rounded-full not-italic text-xs font-bold inline-flex items-center justify-center';
+const STEP_T = { '': ' bg-primary-100 text-primary', ok: ' bg-success-bg text-success', wait: ' bg-warning-bg text-warning' };
 // Ô vai trò gói theo đơn vị (bấm để đổi): màu theo giá trị, viền theo giá trị hoặc báo lỗi.
-const ROLE = 'h-7 rounded-lg border [font-family:inherit] [font-style:inherit] leading-[inherit] text-[11.5px] cursor-pointer py-0 px-2 text-left whitespace-nowrap overflow-hidden text-ellipsis';
-const ROLE_V = { inh: ' bg-white text-muted border-dashed font-medium', use: ' bg-[#e3f4ec] text-[#0f6b4e] font-semibold', mgr: ' bg-[#e8edf8] text-primary font-semibold', off: ' bg-[#fde7e7] text-[#a12a2a] font-semibold' };
-const ROLE_BD = { inh: ' border-line-strong', use: ' border-[#c9e7d8]', mgr: ' border-[#c9d6f0]', off: ' border-[#f3c9c9]' };
+const ROLE = 'h-7 rounded-lg border [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer py-0 px-2 text-left whitespace-nowrap overflow-hidden text-ellipsis';
+const ROLE_V = { inh: ' bg-white text-muted border-dashed font-medium', use: ' bg-success-bg text-success font-semibold', mgr: ' bg-primary-100 text-primary font-semibold', off: ' bg-error-bg text-error font-semibold' };
+const ROLE_BD = { inh: ' border-line-strong', use: ' border-[#c9e7d8]', mgr: ' border-primary-200', off: ' border-[#f3c9c9]' };
 const ROLE_ERR = ' border-[#fb2c36] [box-shadow:0_0_0_2px_#fef2f2]';
 // Giá trị hiệu lực của gói.
-const EFF_B = { use: 'font-semibold text-[#0f6b4e]', mgr: 'font-semibold text-primary', off: 'font-semibold text-[#a12a2a]', err: 'font-semibold text-error' };
+const EFF_B = { use: 'font-semibold text-success', mgr: 'font-semibold text-primary', off: 'font-semibold text-error', err: 'font-semibold text-error' };
 // Nút chọn dạng viên thuốc (đơn vị, kênh, bộ lọc); CC_ON là đang chọn.
-const CC = 'border rounded-full py-px px-2.25 [font-family:inherit] [font-style:inherit] leading-[inherit] text-[12px] cursor-pointer';
-const CC_OFF = ' border-line-strong bg-white text-[#4b5563] [font-weight:inherit]';
-const CC_ON = ' bg-[#e8edf8] border-[#c9d6f0] text-primary font-semibold';
+const CC = 'border rounded-full py-px px-2.25 [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer';
+const CC_OFF = ' border-line-strong bg-white text-subtle [font-weight:inherit]';
+const CC_ON = ' bg-primary-100 border-primary-200 text-primary font-semibold';
 // Dòng nhãn và giá trị.
-const LN = 'grid grid-cols-[128px_minmax(0,1fr)] gap-2 text-[13px] items-baseline';
+const LN = 'grid grid-cols-[128px_minmax(0,1fr)] gap-2 text-sm items-baseline';
 // Chấm tròn 9px (màu đặt riêng).
 const DOT = 'w-2.25 h-2.25 rounded-full inline-block';
 // Ô một chữ số của mã liên kết.
-const OTP = 'w-7.5 h-9.5 border border-[#c9d6f0] bg-[#f7f9fd] rounded-lg inline-flex items-center justify-center text-[18px] font-bold text-primary tabular-nums';
+const OTP = 'w-7.5 h-9.5 border border-primary-200 bg-primary-50 rounded-lg inline-flex items-center justify-center text-lg font-bold text-primary tabular-nums';
 // Khung trang đăng nhập xem trước và biểu trưng.
 const LC = 'w-95 max-w-full bg-white border border-line-strong rounded-2xl p-6 flex flex-col gap-3 [box-shadow:0_8px_24px_rgb(16_24_40_/_.06)]';
-const MK = 'w-8.5 h-8.5 rounded-[10px] bg-primary text-white font-bold inline-flex items-center justify-center';
+const MK = 'w-8.5 h-8.5 rounded-lg bg-primary text-white font-bold inline-flex items-center justify-center';
 const seg = (opts, cur, pick) => opts.map(([id, label]) => ({ label, on: cur === id, cls: cur === id ? 'on' : '', pick: () => pick(id) }));
 const MENU = [
   { label: 'Danh mục', items: [['loai', 'Phân loại công việc'], ['k', 'Tiêu chí Điểm K'], ['knl', 'Danh mục KNL'], ['knlcn', 'KNL cá nhân']] },
@@ -300,15 +300,15 @@ function useGvAdmin() {
   const fstop = Object.assign({}, FSTOP0, s.fstop || {});
   const flds = lsel.fields.map(([code, label, type, opts, req]) => {
     const stop = !!fstop[code];
-    return { code, label, type, opts: opts.length ? opts.join(' · ') : 'không có lựa chọn', req: req ? 'Có' : '—', cls: rowCls(COLS.fld, false, false, stop), tg: stop ? 'Ngừng' : 'Đang dùng', tgCls: TG + (stop ? ' text-[#9aa1ad] bg-[#f5f6f8]' : ' bg-white text-[#0f6b4e]'), toggle: () => set({ fstop: Object.assign({}, fstop, { [code]: !stop }) }) };
+    return { code, label, type, opts: opts.length ? opts.join(' · ') : 'không có lựa chọn', req: req ? 'Có' : '—', cls: rowCls(COLS.fld, false, false, stop), tg: stop ? 'Ngừng' : 'Đang dùng', tgCls: TG + (stop ? ' text-muted bg-subtle-bg' : ' bg-white text-success'), toggle: () => set({ fstop: Object.assign({}, fstop, { [code]: !stop }) }) };
   });
   const cond = 'Hiện khi Loại = ' + lsel.code;
   const pv = [
-    { label: 'Tên công việc', req: true, ph: 'Nhập tên công việc', inCls: IN_PV + ' text-[#9aa1ad]', opts: [], cond: '' },
+    { label: 'Tên công việc', req: true, ph: 'Nhập tên công việc', inCls: IN_PV + ' text-muted', opts: [], cond: '' },
     { label: 'Loại công việc', req: true, ph: lsel.name, inCls: IN_PV + ' text-strong', opts: [], cond: '' },
-    { label: 'Ban/Phòng chủ trì', req: lsel.req, ph: lsel.req ? 'Bắt buộc với loại này' : 'Không bắt buộc với loại này', inCls: IN_PV + ' text-[#9aa1ad]', opts: [], cond: '' },
-    { label: 'Hạn hoàn thành', req: true, ph: 'dd/mm/yyyy', inCls: IN_PV + ' text-[#9aa1ad]', opts: [], cond: '' }
-  ].map((f) => Object.assign(f, { condCls: COND + ' text-muted bg-[#f5f6f8]' })).concat(lsel.fields.filter((f) => !fstop[f[0]]).map(([code, label, type, opts, req]) => ({ label, req, ph: PH[type], inCls: IN_PV + ' text-[#9aa1ad]', opts: opts.map((t) => ({ t })), cond: cond + (req ? ' · bắt buộc' : ''), condCls: COND + ' text-primary bg-[#f2f5fc]' })))
+    { label: 'Ban/Phòng chủ trì', req: lsel.req, ph: lsel.req ? 'Bắt buộc với loại này' : 'Không bắt buộc với loại này', inCls: IN_PV + ' text-muted', opts: [], cond: '' },
+    { label: 'Hạn hoàn thành', req: true, ph: 'dd/mm/yyyy', inCls: IN_PV + ' text-muted', opts: [], cond: '' }
+  ].map((f) => Object.assign(f, { condCls: COND + ' text-muted bg-subtle-bg' })).concat(lsel.fields.filter((f) => !fstop[f[0]]).map(([code, label, type, opts, req]) => ({ label, req, ph: PH[type], inCls: IN_PV + ' text-muted', opts: opts.map((t) => ({ t })), cond: cond + (req ? ' · bắt buộc' : ''), condCls: COND + ' text-primary bg-primary-50' })))
     .map((f) => Object.assign(f, { hasOpts: f.opts.length > 0, noOpts: f.opts.length === 0, hasCond: !!f.cond }));
   // k
   const kf = s.kf || 'all';
@@ -324,8 +324,8 @@ function useGvAdmin() {
   const knlRows = KNL.map((k) => ({ code: k[0], name: k[1], eff: k[3] + ' → không thời hạn', st: knlSt(k)[0], stChip: knlSt(k)[1], cls: rowCls(COLS.knl, true, k[0] === knlId), pick: () => set({ knlSel: k[0] }) }));
   const kk = KNL.find((k) => k[0] === knlId);
   const knl = { code: kk[0], name: kk[1], desc: kk[2], from: kk[3], to: 'Không thời hạn', live: 'Có', st: knlSt(kk)[0], stChip: knlSt(kk)[1], used: 'Đang phân bổ trên ' + kk[4] + ' công việc chưa xong nên không xóa được, chỉ vô hiệu hóa. Phân bổ cũ giữ nguyên.' };
-  const LV_CLS = [' bg-[#e3f4ec] border-[#c9e7d8] text-[#0f6b4e]', ' bg-[#e8edf8] border-[#c9d6f0] text-primary', ' bg-[#fdf1dc] border-[#f0d9ad] text-[#8a5300]'];
-  const levels = LEVELS.map((t, i) => ({ t, cls: 'text-center py-1.5 px-0 rounded-lg border text-[12.5px] font-semibold tabular-nums' + LV_CLS[Math.floor(i / 3)] }));
+  const LV_CLS = [' bg-success-bg border-[#c9e7d8] text-success', ' bg-primary-100 border-primary-200 text-primary', ' bg-warning-bg border-[#f0d9ad] text-warning'];
+  const levels = LEVELS.map((t, i) => ({ t, cls: 'text-center py-1.5 px-0 rounded-lg border text-xs font-semibold tabular-nums' + LV_CLS[Math.floor(i / 3)] }));
   // knlcn
   const ev = (e) => (e && e.target && typeof e.target.value === 'string') ? e.target.value : '';
   const pcKnl = s.pcKnl || 'KNL05';
@@ -454,7 +454,7 @@ function useGvAdmin() {
     isLoai: secId === 'loai', isK: secId === 'k', isKnl: secId === 'knl', isKnlcn: secId === 'knlcn', isUser: secId === 'user', isTn: secId === 'tn', isKenh: secId === 'kenh', isVh: secId === 'vh', isSso: secId === 'sso',
     loaiCount: String(loaisF.length),
     lstOpts: seg([['on', 'Đang hoạt động'], ['off', 'Đã tạm ngừng']], lst, (id) => set({ lst: id, lt: null })),
-    loais: loaisF.map((l) => ({ code: l.code, name: l.name, meta: 'Áp dụng: ' + l.scope + ' · ' + (l.req ? 'bắt buộc Ban/Phòng chủ trì' : 'không bắt buộc chủ trì') + ' · ' + l.fields.length + ' trường', cls: LI + (l.code === ltId ? ON : ' bg-transparent hover:bg-[#f7f8fa]'), bCls: 'font-semibold text-[13.5px]' + (l.on ? ' text-strong' : ' text-[#9aa1ad]'), pick: () => set({ lt: l.code }) })),
+    loais: loaisF.map((l) => ({ code: l.code, name: l.name, meta: 'Áp dụng: ' + l.scope + ' · ' + (l.req ? 'bắt buộc Ban/Phòng chủ trì' : 'không bắt buộc chủ trì') + ' · ' + l.fields.length + ' trường', cls: LI + (l.code === ltId ? ON : ' bg-transparent hover:bg-subtle-bg'), bCls: 'font-semibold text-sm' + (l.on ? ' text-strong' : ' text-muted'), pick: () => set({ lt: l.code }) })),
     lsel: { name: lsel.name }, flds, noFld: flds.length === 0, pv,
     kfOpts: seg([['all', 'Tất cả'], ['th', 'Thưởng'], ['ph', 'Phạt']], kf, (id) => set({ kf: id })),
     kRows, kShown: String(kRows.length), kTotal: kf === 'all' ? '33' : kf === 'th' ? '19' : '14', ksel,
@@ -469,7 +469,7 @@ function useGvAdmin() {
     openBg: () => set({ bg: true, usel: 'long' }), closeBg: () => set({ bg: false }), bgOpen: !!s.bg && usId === 'long',
     bgTasks: BG_TASKS.map((t) => Object.assign({}, t, { roleChip: t.role === 'Chủ trì' ? 'chip chip-info' : 'chip chip-plain' })),
     bgTo: { name: BG_TO.find((x) => x[0] === bgTo)[1].replace('★ Trưởng phòng · ', '') },
-    bgPicks: BG_TO.map(([id, label]) => ({ label, on: id === bgTo, cls: PK + (id === bgTo ? ' border-2 border-primary py-1.25 px-2.5 bg-[#f7f9fd] text-primary font-semibold' : ' border border-line-strong bg-white py-1.5 px-2.75 text-fg [font-weight:inherit]'), pick: () => set({ bgTo: id, bgSent: false }) })),
+    bgPicks: BG_TO.map(([id, label]) => ({ label, on: id === bgTo, cls: PK + (id === bgTo ? ' border-2 border-primary py-1.25 px-2.5 bg-primary-50 text-primary font-semibold' : ' border border-line-strong bg-white py-1.5 px-2.75 text-fg [font-weight:inherit]'), pick: () => set({ bgTo: id, bgSent: false }) })),
     bgSteps, bgSent, bgNotSent: !bgSent, sendBg: () => set({ bgSent: true }),
     waits: WAITS.map((w) => ({ name: w.name, code: w.code, ini: w.name.split(' ').slice(-2).map((x) => x[0]).join(''), unit: w.unit, at: '04/12/2026 01:00', aria: 'Chọn ' + w.name, st: waitsDone ? 'Đã kích hoạt' : 'Chờ kích hoạt', stChip: waitsDone ? 'chip chip-ok' : 'chip chip-warn' })),
     activate: () => set({ actDone: true }), actLabel: waitsDone ? 'Đã kích hoạt 3 người' : 'Kích hoạt 3 người đã chọn',
@@ -499,7 +499,7 @@ function useGvAdmin() {
     audF: seg([['all', 'Tất cả'], ['data', 'Dữ liệu'], ['admin', 'Quản trị'], ['sync', 'Đồng bộ']], audF0, (id) => set({ audF: id })).map((c) => ({ t: c.label, cls: CC + (c.on ? CC_ON : CC_OFF), pick: c.pick })),
     auds: AUDS.filter((a) => audF0 === 'all' || a[4] === audF0).map((a) => ({ at: a[0], obj: a[1], act: a[2], who: a[3], ini: INI[a[3]] || '?' })),
     errs, errOpen: String(errs.filter((e) => e.open).length),
-    health: HEALTH.map(([st, name, v, src]) => ({ name, v, src, dot: DOT + ' flex-none ' + (st === 'ok' ? 'bg-[#0f6b4e]' : 'bg-[#c98a14]'), cls: 'flex flex-col gap-1 p-3.5 border border-line rounded-[14px] bg-white' })),
+    health: HEALTH.map(([st, name, v, src]) => ({ name, v, src, dot: DOT + ' flex-none ' + (st === 'ok' ? 'bg-success' : 'bg-[#c98a14]'), cls: 'flex flex-col gap-1 p-3.5 border border-line rounded-lg bg-white' })),
     ssOpts: seg([['login', 'Trang đăng nhập'], ['local', 'Đăng nhập dự phòng'], ['loop', 'Lỗi phiên SSO'], ['no', 'Chưa phân quyền']], ss, (id) => set({ ss: id, retry: 0 })),
     ssUrl: ss === 'no' ? '/chua-phan-quyen' : ss === 'loop' ? '/dang-nhap?sso=loi' : '/dang-nhap',
     ssLogin: ss === 'login', ssLocal: ss === 'local', ssLoop: ss === 'loop', ssNo: ss === 'no',
@@ -525,10 +525,10 @@ export default function GvAdmin() {
             </div>
           </header>
           <div className="grid grid-cols-[222px_minmax(0,1fr)] gap-3.5 items-start">
-            <nav className="flex flex-col gap-0.5 border border-line rounded-[14px] bg-white p-2.5 sticky top-4" aria-label="Menu quản trị Giao việc">
+            <nav className="flex flex-col gap-0.5 border border-line rounded-lg bg-white p-2.5 sticky top-4" aria-label="Menu quản trị Giao việc">
               {(menu || []).map((g, i_g) => (
                 <Fragment key={i_g}>
-                  <div className="text-[11px] font-semibold tracking-[.05em] uppercase text-muted pt-2.5 pb-1 px-2 first:pt-0.5">{g.label}</div>
+                  <div className="text-xs font-semibold tracking-[.05em] uppercase text-muted pt-2.5 pb-1 px-2 first:pt-0.5">{g.label}</div>
                   {(g.items || []).map((m, i_m) => (
                     <button key={i_m} className={m.cls} type="button" aria-current={m.cur} onClick={m.pick}><span>{m.label}</span></button>
                   ))}
@@ -539,7 +539,7 @@ export default function GvAdmin() {
               {isLoai ? (
                 <>
                   <div className="grid grid-cols-[290px_minmax(0,1fr)] gap-3.5 items-start">
-                    <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                    <section className="border border-line rounded-lg bg-white overflow-hidden">
                       <div className="flex flex-col gap-2.5 items-stretch justify-between pt-3 pb-2.5 px-3.5 flex-wrap">
                         <div className="row-between"><h3 className="m-0">Loại công việc · {loaiCount}</h3><button className="btn sm" type="button">Thêm loại</button></div>
                         <div className="segmented grid-cols-[1fr_1fr]" role="radiogroup" aria-label="Trạng thái">
@@ -550,12 +550,12 @@ export default function GvAdmin() {
                       </div>
                       {(loais || []).map((l, i_l) => (
                         <button key={i_l} className={l.cls} type="button" onClick={l.pick}>
-                          <span className="row-between gap-2"><b className={l.bCls}>{l.name}</b><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{l.code}</span></span>
-                          <small className="text-muted text-[12px]">{l.meta}</small>
+                          <span className="row-between gap-2"><b className={l.bCls}>{l.name}</b><span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{l.code}</span></span>
+                          <small className="text-muted text-xs">{l.meta}</small>
                         </button>
                       ))}
                     </section>
-                    <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                    <section className="border border-line rounded-lg bg-white overflow-hidden">
                       <div className={TH}>
                         <div>
                           <h3 className="m-0">Trường mở rộng — {lsel.name}</h3>
@@ -572,7 +572,7 @@ export default function GvAdmin() {
                       </div>
                       {(flds || []).map((f, i_f) => (
                         <div key={i_f} className={f.cls}>
-                          <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{f.code}</span>
+                          <span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{f.code}</span>
                           <span><span className="block">{f.label}</span><small className="muted">{f.opts}</small></span>
                           <span className="chip chip-plain justify-self-start">{f.type}</span>
                           <span>{f.req}</span>
@@ -580,11 +580,11 @@ export default function GvAdmin() {
                         </div>
                       ))}
                       {noFld ? (
-                        <div className="p-5.5 text-center text-[13px] text-muted border-t border-t-line">
+                        <div className="p-5.5 text-center text-sm text-muted border-t border-t-line">
                           Loại này không có trường mở rộng: biểu mẫu chỉ có các trường chung.
                         </div>
                       ) : null}
-                      <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]">
+                      <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-xs text-muted bg-subtle-bg">
                         <span>Ngừng = ẩn khỏi biểu mẫu, dữ liệu cũ vẫn giữ và vẫn lọc được</span>
                         <span>6 kiểu: Chữ · Số · Ngày · Đúng/Sai · Chọn 1 · Chọn nhiều</span>
                       </div>
@@ -595,17 +595,17 @@ export default function GvAdmin() {
                     <div className="grid grid-cols-3 gap-y-3 gap-x-4">
                       {(pv || []).map((f, i_f) => (
                         <div key={i_f} className="flex flex-col gap-1.25 min-w-0">
-                          <b className="text-[12.5px] text-strong font-semibold">
+                          <b className="text-xs text-strong font-semibold">
                             {f.label}
                             {f.req ? (
-                              <i className="text-[#a12a2a] not-italic"> *</i>
+                              <i className="text-error not-italic"> *</i>
                             ) : null}
                           </b>
                           <div className={f.inCls}>
                             {f.hasOpts ? (
                               <>
                                 {(f.opts || []).map((o, i_o) => (
-                                  <span key={i_o} className="border border-line-strong rounded-full py-0 px-2 text-[12px] text-[#4b5563] bg-[#f7f8fa]">{o.t}</span>
+                                  <span key={i_o} className="border border-line-strong rounded-full py-0 px-2 text-xs text-subtle bg-subtle-bg">{o.t}</span>
                                 ))}
                               </>
                             ) : null}
@@ -626,7 +626,7 @@ export default function GvAdmin() {
               ) : null}
               {isK ? (
                 <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-3.5 items-start">
-                  <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                  <section className="border border-line rounded-lg bg-white overflow-hidden">
                     <div className={TH}>
                       <div><h3 className="m-0">Danh mục tiêu chí Điểm K · 33</h3><small className="muted">19 tiêu chí thưởng · 14 tiêu chí phạt · 1 đã vô hiệu hóa</small></div>
                       <div className="segmented w-62.5" role="radiogroup" aria-label="Lọc loại">
@@ -644,14 +644,14 @@ export default function GvAdmin() {
                     </div>
                     {(kRows || []).map((k, i_k) => (
                       <button key={i_k} className={k.cls} type="button" onClick={k.pick}>
-                        <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{k.code}</span>
+                        <span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{k.code}</span>
                         <span><span className="block">{k.name}</span><small className="muted">{k.scope}</small></span>
                         <span><span className={k.typeChip}>{k.type}</span></span>
                         <span className={`${NUM} font-semibold`}>{k.max}</span>
                         <span><span className={k.stChip}>{k.st}</span></span>
                       </button>
                     ))}
-                    <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]">
+                    <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-xs text-muted bg-subtle-bg">
                       <span>Đang hiện {kShown} / {kTotal} tiêu chí</span>
                       <button className="btn sm" type="button">Thêm tiêu chí</button>
                     </div>
@@ -698,7 +698,7 @@ export default function GvAdmin() {
               ) : null}
               {isKnl ? (
                 <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-3.5 items-start">
-                  <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                  <section className="border border-line rounded-lg bg-white overflow-hidden">
                     <div className={TH}>
                       <div><h3 className="m-0">Danh mục KNL · 7</h3><small className="muted">Khung năng lực dùng để phân bổ trên công việc và đánh giá 6 tháng</small></div>
                       <button className="btn sm" type="button">Thêm KNL</button>
@@ -706,7 +706,7 @@ export default function GvAdmin() {
                     <div className={`${ROW_H} ${COLS.knl}`}><span>Mã</span><span>Tên KNL · hiệu lực</span><span>Trạng thái</span></div>
                     {(knlRows || []).map((k, i_k) => (
                       <button key={i_k} className={k.cls} type="button" onClick={k.pick}>
-                        <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{k.code}</span>
+                        <span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{k.code}</span>
                         <span><span className="block">{k.name}</span><small className="muted">{k.eff}</small></span>
                         <span><span className={k.stChip}>{k.st}</span></span>
                       </button>
@@ -720,7 +720,7 @@ export default function GvAdmin() {
                       <div><dt>Hiệu lực đến</dt><dd>{knl.to}</dd></div>
                       <div><dt>Còn hiệu lực</dt><dd>{knl.live}</dd></div>
                     </dl>
-                    <b className="text-[13px] text-strong">Mức KNL · 9 mức</b>
+                    <b className="text-sm text-strong">Mức KNL · 9 mức</b>
                     <div className="grid grid-cols-9 gap-1.5">
                       {(levels || []).map((l, i_l) => (
                         <span key={i_l} className={l.cls}>{l.t}</span>
@@ -736,7 +736,7 @@ export default function GvAdmin() {
               ) : null}
               {isKnlcn ? (
                 <>
-                  <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                  <section className="border border-line rounded-lg bg-white overflow-hidden">
                     <div className={TH}>
                       <div>
                         <h3 className="m-0">KNL & hệ số Pi cá nhân · Phòng Tổng hợp</h3>
@@ -757,7 +757,7 @@ export default function GvAdmin() {
                     </div>
                     {(piRows || []).map((p, i_p) => (
                       <div key={i_p} className={p.cls}>
-                        <span className={WHO}><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{p.ini}</span><span>{p.who}</span></span>
+                        <span className={WHO}><span className="w-6 h-6 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{p.ini}</span><span>{p.who}</span></span>
                         <span>{p.knl}</span>
                         <span className={`${NUM} font-semibold`}>{p.pi}</span>
                         <span>{p.from}</span>
@@ -765,7 +765,7 @@ export default function GvAdmin() {
                         <span><span className={p.stChip}>{p.st}</span></span>
                       </div>
                     ))}
-                    <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Đang hiện 4 / 12 người của phòng</span><span>Pi hiện tại dùng khi tính Kết quả công việc</span></div>
+                    <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-xs text-muted bg-subtle-bg"><span>Đang hiện 4 / 12 người của phòng</span><span>Pi hiện tại dùng khi tính Kết quả công việc</span></div>
                   </section>
                   {pcOpen ? (
                     <section className="card flex flex-col gap-2.5">
@@ -822,7 +822,7 @@ export default function GvAdmin() {
                   {uAll ? (
                     <>
                       <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-3.5 items-start">
-                        <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                        <section className="border border-line rounded-lg bg-white overflow-hidden">
                           <div className={TH}>
                             <label className="search flex-[0_1_300px]">
                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -836,7 +836,7 @@ export default function GvAdmin() {
                           {(users || []).map((u, i_u) => (
                             <button key={i_u} className={u.cls} type="button" onClick={u.pick}>
                               <span className={WHO}>
-                                <span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{u.ini}</span>
+                                <span className="w-6 h-6 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{u.ini}</span>
                                 <span>
                                   <span className="block overflow-hidden text-ellipsis">{u.name}</span>
                                   <small className="muted">{u.code} · {u.unit}</small>
@@ -846,45 +846,45 @@ export default function GvAdmin() {
                               <span className="small">{u.adm}</span>
                             </button>
                           ))}
-                          <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Đang hiện 8 / 1.240 người dùng</span><span>38 đơn vị</span></div>
+                          <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-xs text-muted bg-subtle-bg"><span>Đang hiện 8 / 1.240 người dùng</span><span>38 đơn vị</span></div>
                         </section>
                         <section className="flex flex-col gap-2.5">
                           <div className="card py-3.5 px-4 flex gap-2.5 items-center">
-                            <span className="w-9 h-9 text-[13px] rounded-full bg-[#e8edf8] text-primary font-semibold inline-flex items-center justify-center flex-none">{us.ini}</span>
+                            <span className="w-9 h-9 text-sm rounded-full bg-primary-100 text-primary font-semibold inline-flex items-center justify-center flex-none">{us.ini}</span>
                             <div className="flex-1 min-w-0">
-                              <b className="text-strong text-[15px]">{us.name}</b>
+                              <b className="text-strong text-base">{us.name}</b>
                               <small className="muted block">{us.code} · {us.unit}</small>
                             </div>
                             <span className={us.stChip}>{us.st}</span>
                           </div>
                           <div className="flex flex-col gap-2 p-3 border border-line rounded-xl bg-white">
-                            <div className="flex justify-between items-baseline gap-2"><b className="text-[13.5px] text-strong">Vai trò nghiệp vụ</b></div>
+                            <div className="flex justify-between items-baseline gap-2"><b className="text-sm text-strong">Vai trò nghiệp vụ</b></div>
                             <div className="segmented" role="radiogroup" aria-label="Vai trò nghiệp vụ">
                               {(us.roles || []).map((o, i_o) => (
                                 <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
                               ))}
                             </div>
-                            <div className="text-[12px] text-primary bg-[#f2f5fc] rounded-lg py-1.25 px-2 leading-[1.45]">{us.roleMap}</div>
+                            <div className="text-xs text-primary bg-primary-50 rounded-lg py-1.25 px-2 leading-[1.45]">{us.roleMap}</div>
                           </div>
                           <div className="flex flex-col gap-2 p-3 border border-line rounded-xl bg-white">
-                            <div className="flex justify-between items-baseline gap-2"><b className="text-[13.5px] text-strong">Quyền quản trị</b></div>
+                            <div className="flex justify-between items-baseline gap-2"><b className="text-sm text-strong">Quyền quản trị</b></div>
                             <div className="segmented" role="radiogroup" aria-label="Quyền quản trị">
                               {(us.adms || []).map((o, i_o) => (
                                 <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
                               ))}
                             </div>
-                            <div className="text-[12px] text-primary bg-[#f2f5fc] rounded-lg py-1.25 px-2 leading-[1.45]">{us.admMap}</div>
+                            <div className="text-xs text-primary bg-primary-50 rounded-lg py-1.25 px-2 leading-[1.45]">{us.admMap}</div>
                           </div>
                           <div className="flex flex-col gap-2 p-3 border border-line rounded-xl bg-white">
-                            <div className="flex justify-between items-baseline gap-2"><b className="text-[13.5px] text-strong">Đơn vị công tác</b></div>
+                            <div className="flex justify-between items-baseline gap-2"><b className="text-sm text-strong">Đơn vị công tác</b></div>
                             {(us.asg || []).map((a, i_a) => (
-                              <div key={i_a} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center py-1.75 px-2.25 border border-line rounded-[10px] text-[13px]">
+                              <div key={i_a} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center py-1.75 px-2.25 border border-line rounded-lg text-sm">
                                 <span><b className="font-semibold text-strong">{a.unit}</b><small className="muted block">{a.range}</small></span>
                                 <span className={a.chip}>{a.st}</span>
                               </div>
                             ))}
                             <button className="btn sm self-start" type="button" onClick={openBg}>Gán / chuyển đơn vị</button>
-                            <div className="text-[12px] text-primary bg-[#f2f5fc] rounded-lg py-1.25 px-2 leading-[1.45]">Gán đơn vị mới thì phân công hiện tại tự kết thúc vào ngày trước đó.</div>
+                            <div className="text-xs text-primary bg-primary-50 rounded-lg py-1.25 px-2 leading-[1.45]">Gán đơn vị mới thì phân công hiện tại tự kết thúc vào ngày trước đó.</div>
                           </div>
                         </section>
                       </div>
@@ -904,12 +904,12 @@ export default function GvAdmin() {
                             </span>
                           </div>
                           <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-3.5 items-start">
-                            <div className="border border-line rounded-[14px] bg-white overflow-hidden">
+                            <div className="border border-line rounded-lg bg-white overflow-hidden">
                               <div className={`${ROW_H} grid-cols-[minmax(0,1fr)_78px_48px_50px]`}><span>Công việc</span><span>Vai trò</span><span className={NUM}>% KNL</span><span>Hạn</span></div>
                               {(bgTasks || []).map((t, i_t) => (
                                 <div key={i_t} className={rowCls('grid-cols-[minmax(0,1fr)_78px_48px_50px]')}>
                                   <span>
-                                    <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{t.code}</span>
+                                    <span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{t.code}</span>
                                     <span className="block overflow-hidden text-ellipsis whitespace-nowrap">{t.name}</span>
                                   </span>
                                   <span><span className={t.roleChip}>{t.role}</span></span>
@@ -917,10 +917,10 @@ export default function GvAdmin() {
                                   <span>{t.due}</span>
                                 </div>
                               ))}
-                              <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]"><span>Sau bàn giao: người nhận = {bgTo.name}</span><span>giữ nguyên vai trò và %</span></div>
+                              <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-xs text-muted bg-subtle-bg"><span>Sau bàn giao: người nhận = {bgTo.name}</span><span>giữ nguyên vai trò và %</span></div>
                             </div>
                             <div className="flex flex-col gap-2.5">
-                              <b className="text-[13.5px] text-strong">Người nhận</b>
+                              <b className="text-sm text-strong">Người nhận</b>
                               <div className="flex gap-1.5 flex-wrap">
                                 {(bgPicks || []).map((p, i_p) => (
                                   <button key={i_p} className={p.cls} type="button" aria-pressed={p.on} onClick={p.pick}>{p.label}</button>
@@ -929,7 +929,7 @@ export default function GvAdmin() {
                               <small className="muted">Mặc định là trưởng phòng.</small>
                               <div className="flex flex-col gap-0 [counter-reset:st]">
                                 {(bgSteps || []).map((s, i_s) => (
-                                  <div key={i_s} className={STEP}><i className={STEP_I + STEP_T[s.tone]}>{s.n}</i><span>{s.t}<small className="block text-muted text-[12px]">{s.sub}</small></span></div>
+                                  <div key={i_s} className={STEP}><i className={STEP_I + STEP_T[s.tone]}>{s.n}</i><span>{s.t}<small className="block text-muted text-xs">{s.sub}</small></span></div>
                                 ))}
                               </div>
                               {bgNotSent ? (
@@ -951,7 +951,7 @@ export default function GvAdmin() {
                     </>
                   ) : null}
                   {uWait ? (
-                    <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                    <section className="border border-line rounded-lg bg-white overflow-hidden">
                       <div className={TH}>
                         <div>
                           <h3 className="m-0">Chờ kích hoạt · 3</h3>
@@ -972,13 +972,13 @@ export default function GvAdmin() {
                       {(waits || []).map((w, i_w) => (
                         <div key={i_w} className={rowCls('grid-cols-[28px_minmax(0,1.3fr)_minmax(0,1fr)_150px_120px]')}>
                           <span><input className="cb" type="checkbox" aria-label={w.aria} defaultChecked /></span>
-                          <span className={WHO}><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{w.ini}</span><span>{w.name} <small className="muted">{w.code}</small></span></span>
+                          <span className={WHO}><span className="w-6 h-6 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{w.ini}</span><span>{w.name} <small className="muted">{w.code}</small></span></span>
                           <span>{w.unit}</span>
                           <span className="small">{w.at}</span>
                           <span><span className={w.stChip}>{w.st}</span></span>
                         </div>
                       ))}
-                      <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-[12px] text-muted bg-[#fbfbfc]">
+                      <div className="flex justify-between items-center gap-2.5 py-2.25 px-3.5 border-t border-t-line text-xs text-muted bg-subtle-bg">
                         <span>Kích hoạt chỉ mở tài khoản. Muốn dùng Giao việc, đơn vị phải được giao gói Giao việc và người đó phải có vai trò nghiệp vụ.</span>
                         <span>Người chưa có vai trò sẽ thấy trang “Chưa phân quyền”</span>
                       </div>
@@ -1002,10 +1002,10 @@ export default function GvAdmin() {
                       </div>
                       <div>
                         {(tnPacks || []).map((p, i_p) => (
-                          <div key={i_p} className="grid grid-cols-[minmax(0,1fr)_136px_112px] gap-2 items-center py-1.5 px-0 border-t border-t-line text-[13px] first:border-t-0">
-                            <span>{p.name}<small className="block text-[#9aa1ad] text-[11px]">{p.dep}</small></span>
+                          <div key={i_p} className="grid grid-cols-[minmax(0,1fr)_136px_112px] gap-2 items-center py-1.5 px-0 border-t border-t-line text-sm first:border-t-0">
+                            <span>{p.name}<small className="block text-muted text-xs">{p.dep}</small></span>
                             <button className={p.cls} type="button" onClick={p.pick} title={p.tip}>{p.role}</button>
-                            <span className="text-[12px] text-[#4b5563] leading-[1.35]">
+                            <span className="text-xs text-subtle leading-[1.35]">
                               {p.effPre}
                               <b className={p.effCls}>{p.eff}</b>
                               {p.hasNote ? (
@@ -1066,44 +1066,44 @@ export default function GvAdmin() {
                         <span className="small muted">Thông báo trong ứng dụng luôn được lưu, kể cả khi mọi kênh ngoài lỗi</span>
                       </div>
                       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3.5 items-start">
-                        <section className="flex flex-col gap-2.25 p-3.5 border border-line rounded-[14px] bg-white">
+                        <section className="flex flex-col gap-2.25 p-3.5 border border-line rounded-lg bg-white">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <b className="text-[14.5px] text-strong">eOffice</b>
+                            <b className="text-base text-strong">eOffice</b>
                             <span className="chip chip-ok">Chính thức</span>
                             <span className="grow" />
                             <span className="chip chip-ok">Đang chạy</span>
                           </div>
-                          <div className={LN}><span className="text-muted">Máy chủ đã khai</span><span><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">eoffice_api</span></span></div>
+                          <div className={LN}><span className="text-muted">Máy chủ đã khai</span><span><span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">eoffice_api</span></span></div>
                           <div className={LN}><span className="text-muted">Mã ứng dụng</span><span>MIRAIKOBO-GV</span></div>
                           <div className={LN}><span className="text-muted">Đơn vị chọn kênh</span><span>{chUse.eo}</span></div>
                           <div className={LN}>
                             <span className="text-muted">Khóa bí mật</span>
-                            <span><span className="font-mono text-[12px] text-[#0f6b4e] bg-[#e3f4ec] rounded-md py-px px-1.75">đã cấu hình</span> <small className="muted">không bao giờ hiện lại; để trống = giữ nguyên</small></span>
+                            <span><span className="font-mono text-xs text-success bg-success-bg rounded-md py-px px-1.75">đã cấu hình</span> <small className="muted">không bao giờ hiện lại; để trống = giữ nguyên</small></span>
                           </div>
                           <div className="row-between">
                             <small className="muted">Gửi tin vào hộp thư eOffice của người nhận.</small>
                             <button className="btn sm" type="button">Sửa</button>
                           </div>
                         </section>
-                        <section className="flex flex-col gap-2.25 p-3.5 border border-line rounded-[14px] bg-white">
+                        <section className="flex flex-col gap-2.25 p-3.5 border border-line rounded-lg bg-white">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <b className="text-[14.5px] text-strong">Zalo</b>
+                            <b className="text-base text-strong">Zalo</b>
                             <span className="chip chip-plain">Qua cổng</span>
                             <span className="grow" />
                             <span className={zalo.stChip}>{zalo.st}</span>
                           </div>
-                          <div className={LN}><span className="text-muted">Máy chủ đã khai</span><span><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">zalo_gateway</span></span></div>
+                          <div className={LN}><span className="text-muted">Máy chủ đã khai</span><span><span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">zalo_gateway</span></span></div>
                           <div className={LN}>
                             <span className="text-muted">Khóa gọi cổng</span>
-                            <span><span className="font-mono text-[12px] text-[#0f6b4e] bg-[#e3f4ec] rounded-md py-px px-1.75">đã cấu hình</span> <small className="muted">không bao giờ hiện lại</small></span>
+                            <span><span className="font-mono text-xs text-success bg-success-bg rounded-md py-px px-1.75">đã cấu hình</span> <small className="muted">không bao giờ hiện lại</small></span>
                           </div>
                           <div className={LN}><span className="text-muted">Đơn vị chọn kênh</span><span>{chUse.zl}</span></div>
-                          <b className="text-[13px] text-strong mt-0.5">Đăng nhập Zalo bằng QR</b>
-                          <div className="flex gap-3 items-center p-2.5 border border-line rounded-xl bg-[#fbfbfc]">
+                          <b className="text-sm text-strong mt-0.5">Đăng nhập Zalo bằng QR</b>
+                          <div className="flex gap-3 items-center p-2.5 border border-line rounded-xl bg-subtle-bg">
                             {zalo.isQr ? (
-                              <span className="w-29.5 h-29.5 rounded-[10px] border border-line-strong bg-white [background-image:linear-gradient(90deg,#141820_50%,transparent_50%),linear-gradient(#141820_50%,transparent_50%)] [background-size:14px_14px,14px_14px] opacity-86 flex-none" aria-label="Mã QR đăng nhập Zalo" />
+                              <span className="w-29.5 h-29.5 rounded-lg border border-line-strong bg-white [background-image:linear-gradient(90deg,#141820_50%,transparent_50%),linear-gradient(#141820_50%,transparent_50%)] [background-size:14px_14px,14px_14px] opacity-86 flex-none" aria-label="Mã QR đăng nhập Zalo" />
                             ) : null}
-                            <div className="flex-1 flex flex-col gap-1.5 text-[13px]">
+                            <div className="flex-1 flex flex-col gap-1.5 text-sm">
                               <b className="text-strong">{zalo.title}</b>
                               <span className="small muted">{zalo.desc}</span>
                               <div className="flex gap-1.5">
@@ -1119,7 +1119,7 @@ export default function GvAdmin() {
                   ) : null}
                   {kIsDv ? (
                     <>
-                      <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                      <section className="border border-line rounded-lg bg-white overflow-hidden">
                         <div className={`${ROW_H} ${COLS.kdv}`}><span>Đơn vị</span><span>Đặt tại đơn vị này</span><span>Đang áp dụng</span></div>
                         {(kdvRows || []).map((r, i_r) => (
                           <button key={i_r} className={r.cls} type="button" onClick={r.pick}>
@@ -1165,7 +1165,7 @@ export default function GvAdmin() {
                         <p className="small muted m-0">Trần Minh Quân · nhận tin của Giao việc qua Zalo, tài khoản gửi “Giao việc · Công ty Demo”</p>
                         <div className="flex flex-col gap-0 [counter-reset:st]">
                           {(lkSteps || []).map((s, i_s) => (
-                            <div key={i_s} className={STEP}><i className={STEP_I + STEP_T[s.tone]}>{s.n}</i><span>{s.t}<small className="block text-muted text-[12px]">{s.sub}</small></span></div>
+                            <div key={i_s} className={STEP}><i className={STEP_I + STEP_T[s.tone]}>{s.n}</i><span>{s.t}<small className="block text-muted text-xs">{s.sub}</small></span></div>
                           ))}
                         </div>
                         {lkCode ? (
@@ -1186,7 +1186,7 @@ export default function GvAdmin() {
                         {" "}
                         <small className="muted">Chỉ liên kết đã xác minh mới nhận được tin. Mã chỉ hiện cho chính chủ.</small>
                       </section>
-                      <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                      <section className="border border-line rounded-lg bg-white overflow-hidden">
                         <div className={TH}><div><h3 className="m-0">Nhật ký gửi</h3><small className="muted">Tin gửi qua kênh ngoài ứng dụng</small></div></div>
                         <div className={`${ROW_H} grid-cols-[76px_minmax(0,1fr)_minmax(0,1fr)_176px]`}>
                           <span>Thời gian</span>
@@ -1198,8 +1198,8 @@ export default function GvAdmin() {
                           <div key={i_l} className={rowCls('grid-cols-[76px_minmax(0,1fr)_minmax(0,1fr)_176px]')}>
                             <span className="small">{l.at}</span>
                             <span><span className="block">{l.to}</span><small className="muted">{l.kind}</small></span>
-                            <span><span className="block text-[12.5px]">{l.ch}</span><small className="muted">{l.note}</small></span>
-                            <span><span className={l.chip}>{l.st}</span><small className="block font-mono text-[11px] text-muted">{l.code}</small></span>
+                            <span><span className="block text-xs">{l.ch}</span><small className="muted">{l.note}</small></span>
+                            <span><span className={l.chip}>{l.st}</span><small className="block font-mono text-xs text-muted">{l.code}</small></span>
                           </div>
                         ))}
                       </section>
@@ -1216,11 +1216,11 @@ export default function GvAdmin() {
                   </div>
                   {vIsSync ? (
                     <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-3.5 items-start">
-                      <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                      <section className="border border-line rounded-lg bg-white overflow-hidden">
                         <div className={TH}>
                           <div>
                             <h3 className="m-0">Đồng bộ nhân sự eOffice</h3>
-                            <small className="muted">Nguồn chỉ đọc “Nhân sự eOffice” · chạy 01:00 hằng ngày · <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">eoffice_api</span></small>
+                            <small className="muted">Nguồn chỉ đọc “Nhân sự eOffice” · chạy 01:00 hằng ngày · <span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">eoffice_api</span></small>
                           </div>
                           <div className="flex gap-2">
                             <a className="btn sm" href="#/ApiSource">Mở nguồn ngoài</a>
@@ -1236,15 +1236,15 @@ export default function GvAdmin() {
                         </div>
                         {(runs || []).map((r, i_r) => (
                           <button key={i_r} className={r.cls} type="button" onClick={r.pick}>
-                            <span><span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{r.id}</span> <span className="small">{r.at}</span></span>
+                            <span><span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{r.id}</span> <span className="small">{r.at}</span></span>
                             <span><span className={r.chip}>{r.st}</span></span>
                             <span className={NUM}>{r.n}</span>
                             <span className={NUM}>{r.ok}</span>
                             <span className={NUM}>{r.err}</span>
                           </button>
                         ))}
-                        <div className="py-3 px-3.5 border-t border-t-line bg-[#fbfbfc] flex flex-col gap-1">
-                          <b className="text-[13px] text-strong">Lần {run.id} · {run.st}</b>
+                        <div className="py-3 px-3.5 border-t border-t-line bg-subtle-bg flex flex-col gap-1">
+                          <b className="text-sm text-strong">Lần {run.id} · {run.st}</b>
                           {(run.lines || []).map((l, i_l) => (
                             <span key={i_l} className="small">{l.t}</span>
                           ))}
@@ -1256,7 +1256,7 @@ export default function GvAdmin() {
                           <p className="small m-0">Tài khoản mới đồng bộ về <b>chưa được kích hoạt</b>, nằm ở Người dùng & phân quyền › Chờ kích hoạt.</p>
                           <button className="btn sm self-start" type="button" onClick={goWait}>Xem 3 người chờ kích hoạt</button>
                         </div>
-                        <div className="border border-line rounded-[14px] bg-white overflow-hidden">
+                        <div className="border border-line rounded-lg bg-white overflow-hidden">
                           <div className={TH}>
                             <div>
                               <b className="text-strong">Ghép đơn vị eOffice</b>
@@ -1265,7 +1265,7 @@ export default function GvAdmin() {
                           </div>
                           {(maps || []).map((m, i_m) => (
                             <div key={i_m} className={rowCls('grid-cols-[112px_14px_minmax(0,1fr)]')}>
-                              <span className="font-mono text-[11.5px] text-[#4b5563] bg-[#eef0f3] rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{m.code}</span>
+                              <span className="font-mono text-xs text-subtle bg-sunken rounded-md py-px px-1.5 whitespace-nowrap overflow-hidden text-ellipsis inline-block max-w-full">{m.code}</span>
                               <span className="muted">→</span>
                               <span>
                                 {m.ok ? (
@@ -1277,7 +1277,7 @@ export default function GvAdmin() {
                                   <>
                                     <button className="btn sm" type="button">Chọn đơn vị…</button>
                                     {" "}
-                                    <small className="text-[#a12a2a]">2 người đang chờ</small>
+                                    <small className="text-error">2 người đang chờ</small>
                                   </>
                                 ) : null}
                               </span>
@@ -1288,7 +1288,7 @@ export default function GvAdmin() {
                     </div>
                   ) : null}
                   {vIsAudit ? (
-                    <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                    <section className="border border-line rounded-lg bg-white overflow-hidden">
                       <div className={TH}>
                         <div>
                           <h3 className="m-0">Nhật ký thao tác</h3>
@@ -1306,13 +1306,13 @@ export default function GvAdmin() {
                           <span className="small">{a.at}</span>
                           <span>{a.obj}</span>
                           <span className="small">{a.act}</span>
-                          <span className={WHO}><span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">{a.ini}</span><span>{a.who}</span></span>
+                          <span className={WHO}><span className="w-6 h-6 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{a.ini}</span><span>{a.who}</span></span>
                         </div>
                       ))}
                     </section>
                   ) : null}
                   {vIsErr ? (
-                    <section className="border border-line rounded-[14px] bg-white overflow-hidden">
+                    <section className="border border-line rounded-lg bg-white overflow-hidden">
                       <div className={TH}>
                         <div><h3 className="m-0">Nhật ký lỗi</h3><small className="muted">Lỗi của luồng tự động, nguồn ngoài và máy chủ</small></div>
                         <span className="chip chip-warn">{errOpen} chưa xử lý</span>
@@ -1339,7 +1339,7 @@ export default function GvAdmin() {
                     <div className="grid grid-cols-4 gap-3">
                       {(health || []).map((h, i_h) => (
                         <div key={i_h} className={h.cls}>
-                          <span className="flex gap-2 items-center"><span className={h.dot} /><b className="text-[14px] text-strong">{h.name}</b></span>
+                          <span className="flex gap-2 items-center"><span className={h.dot} /><b className="text-base text-strong">{h.name}</b></span>
                           <span className="small">{h.v}</span>
                           <small className="muted">{h.src}</small>
                         </div>
@@ -1359,8 +1359,8 @@ export default function GvAdmin() {
                     </div>
                   </div>
                   <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3.5 items-start">
-                    <div className="border border-line-strong rounded-[14px] bg-bg overflow-hidden flex flex-col">
-                      <div className="flex gap-1.5 items-center py-1.75 px-3 bg-white border-b border-b-line-strong text-[12px] text-muted"><i className={`${DOT} bg-line-strong`} /><i className={`${DOT} bg-line-strong`} /><i className={`${DOT} bg-line-strong`} /><span className="ml-2">{ssUrl}</span></div>
+                    <div className="border border-line-strong rounded-lg bg-bg overflow-hidden flex flex-col">
+                      <div className="flex gap-1.5 items-center py-1.75 px-3 bg-white border-b border-b-line-strong text-xs text-muted"><i className={`${DOT} bg-line-strong`} /><i className={`${DOT} bg-line-strong`} /><i className={`${DOT} bg-line-strong`} /><span className="ml-2">{ssUrl}</span></div>
                       <div className="p-7 flex justify-center items-start min-h-107.5">
                         {ssLogin ? (
                           <div className={LC}>
@@ -1398,7 +1398,7 @@ export default function GvAdmin() {
                               <span className={MK}>M</span>
                               <span><b className="text-strong">MiraiKobo</b><small className="muted block">Công ty Demo</small></span>
                             </div>
-                            <div className="border border-[#f3c9c9] bg-[#fde7e7] text-[#a12a2a] rounded-[10px] py-2.25 px-2.75 text-[12.5px] leading-[1.45]">
+                            <div className="border border-[#f3c9c9] bg-error-bg text-error rounded-lg py-2.25 px-2.75 text-xs leading-[1.45]">
                               <b className="block mb-0.5">Không nhận được phiên đăng nhập SSO</b>
                               Bạn đã đăng nhập ở cổng SSO nhưng MiraiKobo chưa nhận được phiên đăng nhập. Hãy thử lại hoặc liên hệ quản trị.
                             </div>
@@ -1409,14 +1409,14 @@ export default function GvAdmin() {
                           <div className={LC}>
                             {ssNoWait ? (
                               <>
-                                <span className="w-11 h-11 text-[14px] bg-[#fdf1dc] text-[#8a5300] rounded-full font-semibold inline-flex items-center justify-center flex-none">!</span>
+                                <span className="w-11 h-11 text-base bg-warning-bg text-warning rounded-full font-semibold inline-flex items-center justify-center flex-none">!</span>
                                 <h3 className="m-0">Tài khoản chưa được phân quyền</h3>
                                 <p className="small m-0">
                                   Bạn đã đăng nhập thành công bằng SSO, hệ thống nhận ra bạn là nhân viên của Công ty Demo, nhưng tài khoản chưa được cấp quyền dùng Giao việc.
                                 </p>
                                 <p className="small muted m-0">Quản trị viên đã nhận được thông báo. Khi được cấp quyền, bấm <b>Thử lại</b> để vào hệ thống.</p>
                                 {ssStill ? (
-                                  <small className="text-[#8a5300]">Vẫn chưa có quyền. Không gửi thêm thông báo cho quản trị trong 24 giờ.</small>
+                                  <small className="text-warning">Vẫn chưa có quyền. Không gửi thêm thông báo cho quản trị trong 24 giờ.</small>
                                 ) : null}
                                 <div className="flex gap-2">
                                   <button className="btn primary" type="button" onClick={ssRetry}>Thử lại</button>
@@ -1426,7 +1426,7 @@ export default function GvAdmin() {
                             ) : null}
                             {ssIn ? (
                               <>
-                                <span className="w-11 h-11 text-[14px] bg-[#e3f4ec] text-[#0f6b4e] rounded-full font-semibold inline-flex items-center justify-center flex-none">✓</span>
+                                <span className="w-11 h-11 text-base bg-success-bg text-success rounded-full font-semibold inline-flex items-center justify-center flex-none">✓</span>
                                 <h3 className="m-0">Đã được cấp quyền</h3>
                                 <p className="small m-0">Tài khoản của bạn đã được cấp quyền dùng Giao việc. Đang chuyển tới Trang của tôi…</p>
                               </>
@@ -1442,10 +1442,10 @@ export default function GvAdmin() {
                       ))}
                       {ssNo ? (
                         <div className="border-t border-t-line pt-2.5 flex flex-col gap-2">
-                          <b className="text-[13px] text-strong">Đang chờ cấp quyền · 1</b>
-                          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center py-1.75 px-2.25 border border-line rounded-[10px] text-[13px]">
+                          <b className="text-sm text-strong">Đang chờ cấp quyền · 1</b>
+                          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 items-center py-1.75 px-2.25 border border-line rounded-lg text-sm">
                             <span className={WHO}>
-                              <span className="w-6 h-6 rounded-full bg-[#e8edf8] text-primary text-[10px] font-semibold inline-flex items-center justify-center flex-none">BT</span>
+                              <span className="w-6 h-6 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">BT</span>
                               <span>Bùi Đức Thắng <small className="muted">NV-0611 · Phòng Kỹ thuật</small></span>
                             </span>
                             <button className="btn sm" type="button" onClick={ssGrant}>{ssGrantLabel}</button>
