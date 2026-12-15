@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Modal, HelpTip, EmptyState, SearchInput, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -29,7 +30,13 @@ const I = {
   group: "M4 6h16M4 12h10M4 18h6",
   hide: "M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.4-1",
   height: "M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4",
-  share: "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4"
+  share: "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4",
+  lock: "M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4",
+  shield: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z",
+  trash: "M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14",
+  expand: "M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7",
+  chevL: "M15 6l-6 6 6 6",
+  arrow: "M5 12h14M13 6l6 6-6 6"
 };
 const ACTIVE = 'tables';
 const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
@@ -38,76 +45,80 @@ const NAV = [
   { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
   { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', '#/Tables'), it('forms', 'Biểu mẫu', 'form', '#/FormBuilder'), it('auto', 'Tự động hóa', 'bolt', '#/Automations'), it('page', 'Trang của đơn vị', 'grid', '#/PageBuilder')] }
 ];
-// Mục cây bảng. Giữ lớp "sub" của styles.css: nó cho mục con cỡ chữ 14px.
-const TI_B = 'flex gap-2 items-center py-1.5 px-2 rounded-lg whitespace-nowrap overflow-hidden text-ellipsis';
+// Mục cây bảng.
+const TI_B = 'flex-1 min-w-0 flex gap-2 items-center h-8 px-2 border-0 rounded-md [font-family:inherit] text-sm text-left cursor-pointer whitespace-nowrap';
 const TI_CLS = {
-  db: TI_B + ' text-strong font-semibold hover:bg-bg',
-  sub: 'sub ' + TI_B + ' pl-6.5 text-fg hover:bg-bg',
-  'sub on': 'sub ' + TI_B + ' pl-6.5 bg-primary-50 text-primary font-semibold',
-  add: TI_B + ' pl-6.5 text-muted hover:bg-bg',
-  bin: TI_B + ' text-fg hover:bg-bg'
+  db: TI_B + ' bg-transparent text-strong font-semibold hover:bg-hover',
+  sub: TI_B + ' pl-7 bg-transparent text-fg hover:bg-hover',
+  'sub on': TI_B + ' pl-7 bg-primary-50 text-primary font-medium',
+  add: TI_B + ' pl-7 bg-transparent text-muted hover:bg-hover hover:text-strong',
+  bin: TI_B + ' bg-transparent text-fg hover:bg-hover'
 };
 // Nút trên thanh công cụ kiểu xem.
-const TB_B = 'inline-flex gap-1.5 items-center h-8 py-0 px-2.25 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] cursor-pointer whitespace-nowrap';
+const TB_B = 'inline-flex gap-1.5 items-center h-8 px-1.5 border-0 rounded-md [font-family:inherit] text-sm cursor-pointer whitespace-nowrap';
 const TB = {
-  base: TB_B + ' bg-transparent [font-weight:inherit] text-sm text-subtle hover:bg-bg hover:text-strong',
-  act: TB_B + ' bg-primary-50 font-medium text-sm text-primary',
-  on: TB_B + ' bg-primary-100 font-semibold text-sm text-primary',
-  view: TB_B + ' bg-transparent font-semibold text-sm text-strong hover:bg-bg'
+  base: TB_B + ' bg-transparent text-subtle hover:bg-hover hover:text-strong',
+  act: TB_B + ' bg-primary-50 font-medium text-primary hover:bg-primary-100',
+  on: TB_B + ' bg-primary-100 font-medium text-primary',
+  view: TB_B + ' bg-transparent font-semibold text-strong hover:bg-hover'
 };
 // Lưới: dòng, ô. Chiều cao ô dữ liệu lấy từ biến --rh đặt trên khung lưới.
-const ROW = 'grid grid-cols-[48px_168px_84px_76px_168px_136px_76px_106px_40px] text-sm min-w-225.5';
-const CELL = 'flex items-center gap-1.25 overflow-hidden whitespace-nowrap min-w-0';
-const BR = ' border-r border-r-[#f1f2f5]';
+const ROW = 'grid grid-cols-[44px_160px_80px_76px_160px_132px_72px_104px_minmax(36px,1fr)] text-sm min-w-216';
+const CELL = 'flex items-center gap-1.5 overflow-hidden whitespace-nowrap min-w-0';
+const BR = ' border-r border-r-line';
 const BR1 = ' border-r-2 border-r-line-strong'; // sau cột chính
-const HEAD = CELL + ' min-h-8.5 border-b border-b-line bg-subtle-bg px-2';
+const HEAD = CELL + ' h-9 border-b border-b-line bg-subtle-bg px-2 text-xs font-medium text-muted';
 const BODY = CELL + ' min-h-(--rh) border-b border-b-line';
-const FOOT = CELL + ' min-h-8 bg-subtle-bg px-2 text-xs';
+const FOOT = CELL + ' h-8 bg-subtle-bg px-2 text-xs';
 // Bộ lớp từng loại ô. h: dòng tiêu đề, d: dòng dữ liệu, add: dòng thêm, f: dòng tổng; n: cột số thứ tự, 1: cột chính, num: cột số (căn phải).
 const G = {
-  hn: HEAD + BR + ' justify-between pr-1 text-subtle font-medium text-xs',
-  h: HEAD + BR + ' text-subtle font-medium text-xs',
-  h1: HEAD + BR1 + ' text-subtle font-medium text-xs',
-  hadd: HEAD + BR + ' justify-center text-muted text-lg font-normal',
-  dn: BODY + BR + ' justify-between text-muted text-xs pr-1 pl-2',
+  hn: HEAD + BR,
+  h: HEAD + BR,
+  hnum: HEAD + BR + ' justify-end',
+  h1: HEAD + BR1,
+  hadd: HEAD + ' justify-center px-0',
+  dn: BODY + BR + ' justify-between text-muted text-xs tabular-nums pr-1 pl-2',
   d: BODY + BR + ' px-2',
   d1: BODY + BR1 + ' px-2',
-  num: BODY + BR + ' px-2 justify-end',
-  add: BODY + BR + ' px-2 text-muted text-lg cursor-pointer',
-  add1: BODY + BR1 + ' px-2 text-muted text-lg cursor-pointer',
+  num: BODY + BR + ' px-2 justify-end tabular-nums',
+  last: BODY + ' px-2',
+  add: BODY + BR + ' px-2',
+  add1: BODY + BR1 + ' px-2',
   f: FOOT + BR + ' text-muted justify-end'
 };
-const FOOT_B = 'text-strong font-semibold ml-1'; // số trong dòng tổng
-const SEL = 'inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap';
-// Ô của khung chi tiết dòng.
+const FOOT_B = 'text-strong font-semibold tabular-nums ml-1'; // số trong dòng tổng
+const OPT = 'chip chip-plain whitespace-nowrap';
+const AV = 'w-6 h-6 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none';
+// Hộp nổi của thanh công cụ.
+const POP = 'absolute top-11 z-[6] border border-line rounded-lg bg-white shadow-pop p-3 flex flex-col gap-2.5 text-sm';
+const POP_T = 'text-sm font-semibold text-strong';
+// Ô của hộp chi tiết dòng.
 const FL = 'flex flex-col gap-1';
-const FL_S = 'flex gap-1.5 items-center text-muted text-xs font-medium';
-const FV_B = 'min-h-9 border border-line-strong rounded-lg py-1.5 px-2.5 flex flex-wrap gap-1.25 items-center text-sm';
-const FV = FV_B + ' bg-white';
+const FV_B = 'min-h-8 border border-line-strong rounded-md py-1 px-2.5 flex flex-wrap gap-1.5 items-center text-sm';
+const FV = FV_B + ' bg-white text-fg';
 const FV_RO = FV_B + ' bg-subtle-bg text-subtle';
-const TI = (name, ic, kind, mark, tip) => ({ name, d: I[ic], cls: TI_CLS[kind], mark: mark || '', tip: tip || name });
+const TI = (name, ic, kind, mark, tip) => ({ name, d: I[ic], cls: TI_CLS[kind], on: kind === 'sub on', mark: mark || '', tip: tip || name });
 const TREE = [
-  TI('Hành chính', 'folder', 'db', '⋯', 'Nhóm bảng Hành chính'),
+  TI('Hành chính', 'folder', 'db', 'more', 'Nhóm bảng Hành chính'),
   TI('Danh mục phòng họp', 'table', 'sub on'),
   TI('Lịch đặt phòng', 'table', 'sub'),
   TI('Văn phòng phẩm', 'table', 'sub'),
   TI('Yêu cầu sửa chữa', 'table', 'sub'),
   TI('Nhà cung cấp', 'table', 'sub'),
-  TI('+ Tạo bảng', 'plus', 'add'),
-  TI('Nhân sự (nguồn ngoài)', 'db', 'db', '🔒', 'Đồng bộ một chiều từ CSDL nhân sự, chỉ đọc'),
-  TI('Nhân viên', 'sync', 'sub', '🔒', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán'),
-  TI('Phòng ban', 'sync', 'sub', '🔒', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán')
+  TI('Tạo bảng', 'plus', 'add'),
+  TI('Nhân sự (nguồn ngoài)', 'db', 'db', 'lock', 'Đồng bộ một chiều từ CSDL nhân sự, chỉ đọc'),
+  TI('Nhân viên', 'sync', 'sub', 'lock', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán'),
+  TI('Phòng ban', 'sync', 'sub', 'lock', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán')
 ];
-const FLOOR = { 'Tầng 1': SEL + ' bg-primary-100 text-primary', 'Tầng 2': SEL + ' bg-success-bg text-success', 'Tầng 3': SEL + ' bg-warning-bg text-warning', 'Tầng 4': SEL + ' bg-sunken text-subtle' };
 const ST = { 'Trống': 'chip chip-ok', 'Có lịch': 'chip chip-warn', 'Bảo trì': 'chip chip-err' };
 const INIT = { 'Phạm Thu Hà': 'PH', 'Đỗ Văn Long': 'ĐL' };
 const COLS = [
   { id: 'name', name: 'Tên phòng', ic: 'text', tip: 'Trường chính · Văn bản', main: true },
   { id: 'floor', name: 'Tầng', ic: 'one', tip: 'Chọn một' },
-  { id: 'seats', name: 'Sức chứa', ic: 'num', tip: 'Số' },
+  { id: 'seats', name: 'Sức chứa', ic: 'num', tip: 'Số', num: true },
   { id: 'eq', name: 'Thiết bị', ic: 'many', tip: 'Chọn nhiều' },
   { id: 'owner', name: 'Phụ trách', ic: 'user', tip: 'Người' },
-  { id: 'bookings', name: 'Lượt đặt', ic: 'count', tip: 'Đếm · từ liên kết Lịch đặt phòng' },
+  { id: 'bookings', name: 'Lượt đặt', ic: 'count', tip: 'Đếm · từ liên kết Lịch đặt phòng', num: true },
   { id: 'st', name: 'Tình trạng', ic: 'fx', tip: 'Công thức' }
 ];
 const HIDDEN = [{ id: 'maint', name: 'Bảo trì đến', ic: 'cal' }, { id: 'link', name: 'Lịch đặt phòng', ic: 'link' }, { id: 'note', name: 'Ghi chú nội bộ', ic: 'para' }];
@@ -133,7 +144,7 @@ const ROWS = [
 const deco = (r) => ({
   ...r,
   ownerInit: INIT[r.owner],
-  floorCls: FLOOR[r.floor],
+  floorCls: OPT,
   stCls: ST[r.st],
   st: r.st + (r.stAt || ''),
   comments: r.comments || [],
@@ -153,15 +164,16 @@ function useTables() {
   const tab = s.tab || 'history';
   const pop = s.pop === undefined ? 'filter' : s.pop;
   const rh = s.rh || 's';
+  const find = !!s.find;
   const hidden = s.hidden || { maint: true, link: true, note: true };
   const floors = ['Tầng 1', 'Tầng 2', 'Tầng 3', 'Tầng 4'];
   const groups = floors.map((f) => {
     const rows = ROWS.filter((r) => r.floor === f);
     return {
-      name: f, count: rows.length, seats: rows.reduce((a, r) => a + r.seats, 0), cls: FLOOR[f],
+      name: f, count: rows.length, seats: rows.reduce((a, r) => a + r.seats, 0), cls: OPT,
       rows: rows.map((r) => ({ ...deco(r), on: r.n === sel,
         cls: ROW + ' cursor-pointer bg-white ' + (r.n === sel ? '[&>span]:bg-primary-50' : 'hover:[&>span]:bg-subtle-bg'),
-        nCls: G.dn + (r.n === sel ? ' [box-shadow:inset_3px_0_0_#1746a2]' : ''), pick: () => setState({ sel: r.n, open: true, pop: null }) }))
+        nCls: G.dn + (r.n === sel ? ' [box-shadow:inset_2px_0_0_var(--color-primary)]' : ''), pick: () => setState({ sel: r.n, open: true, pop: null }) }))
     };
   });
   const cur = deco(ROWS.find((r) => r.n === sel));
@@ -173,187 +185,185 @@ function useTables() {
     popFilter: pop === 'filter', popSort: pop === 'sort', popGroup: pop === 'group', popFields: pop === 'fields', popHeight: pop === 'height', popShare: pop === 'share',
     fieldList: COLS.slice(1).concat(HIDDEN).map((c) => ({ name: c.name, d: I[c.ic], on: !hidden[c.id], toggle: () => setState({ hidden: { ...hidden, [c.id]: !hidden[c.id] } }) })),
     heights: [['s', 'Nhỏ'], ['m', 'Vừa'], ['l', 'Lớn']].map(([id, label]) => ({ label, on: id === rh, cls: id === rh ? 'on' : '', pick: () => setState({ rh: id }) })),
-    gridCls: 'overflow-x-auto ' + (rh === 'm' ? '[--rh:48px]' : rh === 'l' ? '[--rh:72px]' : '[--rh:34px]'),
-    cols: COLS.map((c) => ({ name: c.name, d: I[c.ic], tip: c.tip, cls: c.main ? G.h1 : G.h })),
+    gridCls: 'overflow-x-auto ' + (rh === 'm' ? '[--rh:48px]' : rh === 'l' ? '[--rh:72px]' : '[--rh:36px]'),
+    cols: COLS.map((c) => ({ name: c.name, d: I[c.ic], tip: c.tip, cls: c.main ? G.h1 : c.num ? G.hnum : G.h })),
     groups,
     sel: cur,
     isOpen: open,
-    areaCls: 'relative border border-line rounded-lg bg-white ' + (open ? 'min-h-215' : 'min-h-155'),
+    find, openFind: () => setState({ find: true, pop: null }), closeFind: () => setState({ find: false }),
     closeRow: () => setState({ open: false }),
     prevRow: go(-1), nextRow: go(1),
     tabs: [
-      { label: 'Bình luận (' + cur.comments.length + ')', cls: tab === 'comments' ? 'on' : '', pick: () => setState({ tab: 'comments' }) },
-      { label: 'Lịch sử (' + cur.history.length + ')', cls: tab === 'history' ? 'on' : '', pick: () => setState({ tab: 'history' }) }
+      { label: 'Bình luận', n: cur.comments.length, on: tab === 'comments', cls: tab === 'comments' ? 'on' : '', pick: () => setState({ tab: 'comments' }) },
+      { label: 'Lịch sử', n: cur.history.length, on: tab === 'history', cls: tab === 'history' ? 'on' : '', pick: () => setState({ tab: 'history' }) }
     ],
     isComments: tab === 'comments',
     isHistory: tab === 'history'
   };
 }
 
+const HELP = (
+  <>
+    <h3>Quyền xem</h3>
+    <p>Bảng nội bộ của Phòng Tổng hợp. Phòng khác chỉ xem được 6 trường. Trường ẩn theo quyền không có ở lưới, chi tiết dòng, API, tệp xuất và câu trả lời của Trợ lý.</p>
+    <h3>Bảng đồng bộ</h3>
+    <p>Nhóm Nhân sự (nguồn ngoài) đồng bộ một chiều từ CSDL nhân sự. Bảng đồng bộ không sửa được dữ liệu, chỉ thêm được trường tính toán.</p>
+    <h3>Trường tính toán</h3>
+    <p>Lượt đặt và Tình trạng tự tính, chỉ đọc ở lưới và ở hộp chi tiết dòng.</p>
+    <h3>Kiểu xem</h3>
+    <ul>
+      <li>Ẩn trường chỉ để gọn lưới. Người có quyền vẫn thấy trường đó ở mục Trường ẩn trong kiểu xem này.</li>
+      <li>Sắp xếp theo một hay nhiều trường. Dòng mới vẫn hiện đúng chỗ.</li>
+      <li>Liên kết chia sẻ không công khai: người mở phải đăng nhập và có quyền xem bảng. Hết hạn thì liên kết ngừng mở được.</li>
+    </ul>
+    <h3>Lịch sử</h3>
+    <p>Lịch sử thay đổi của từng dòng được lưu 180 ngày.</p>
+  </>
+);
+const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
+// Ô chọn trong hộp nổi (mockup tĩnh).
+const Sel = ({ v, label, className = "" }) => (
+  <div className={`sel-sm min-w-0 ${className}`}>
+    <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label={`${label}: ${v}`}><span className="truncate">{v}</span><ChevD /></button>
+  </div>
+);
+const XBtn = ({ label }) => <button className="icon-btn" type="button" aria-label={label}><Icon d={IC.x} size={14} stroke={2} /></button>;
+const FR = 'grid grid-cols-[72px_128px_156px_minmax(0,1fr)_28px] gap-1.5 items-center';
+const FRG = 'grid grid-cols-[84px_96px_64px_minmax(0,1fr)_28px] gap-1.5 items-center';
+
 export default function Tables() {
-  const { nav, tree, areaCls, tools, popFilter, popSort, popGroup, popFields, fieldList, popHeight, heights, popShare, gridCls, cols, groups, isOpen, sel, prevRow, nextRow, closeRow, tabs, isComments, isHistory } = useTables();
+  const { nav, tree, tools, popFilter, popSort, popGroup, popFields, fieldList, popHeight, heights, popShare, gridCls, cols, groups, isOpen, find, openFind, closeFind, sel, prevRow, nextRow, closeRow, tabs, isComments, isHistory } = useTables();
   return (
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
-        <div className="page gap-3.5">
-          <header className="page-head">
-            <div>
-              <p className="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Hành chính</p>
-              <h1 className="flex gap-2.5 items-center">Danh mục phòng họp <span className="chip chip-info text-xs">Thuộc gói Đặt phòng họp</span></h1>
-              <p className="sub">Bảng nội bộ của Phòng Tổng hợp. Phòng khác chỉ xem được 6 trường.</p>
-            </div>
-            <span className="grow" />
-            {" "}
-            <button className="btn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />
-              </svg>
-              Quyền
-            </button>
-          </header>
-          <div className="grid grid-cols-[180px_minmax(0,1fr)] gap-3 items-start">
-            <div className="border border-line rounded-lg bg-white py-2.5 px-2 flex flex-col gap-px text-sm" aria-label="Nhóm bảng và bảng">
-              <div className="nav-label pt-0.5 pb-1.5 px-2">Nhóm bảng</div>
+        <div className="page">
+          <PageHeader
+            crumbs={["Phòng Tổng hợp", ["Bảng dữ liệu", "#/Tables"], "Hành chính"]}
+            title="Danh mục phòng họp"
+            status={<span className="chip chip-info">Thuộc gói Đặt phòng họp</span>}
+            meta="Bảng nội bộ của Phòng Tổng hợp · Phòng khác xem được 6 trường"
+            help={HELP}
+            actions={<button className="btn" type="button"><Icon d={I.shield} />Quyền</button>}
+          />
+          <div className="grid grid-cols-[184px_minmax(0,1fr)] gap-4 items-start">
+            <nav className="bg-white border border-line rounded-lg p-2 flex flex-col gap-px" aria-label="Nhóm bảng và bảng">
+              <div className="nav-label pt-1 pb-1.5 px-2">Nhóm bảng</div>
               {(tree || []).map((t, i_t) => (
-                <div key={i_t} className={t.cls} title={t.tip}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={t.d} />
-                  </svg>
-                  <span className="overflow-hidden text-ellipsis">{t.name}</span>
-                  <span className="ml-auto text-muted inline-flex">{t.mark}</span>
+                <div key={i_t} className="flex items-center gap-0.5 min-w-0">
+                  <button className={t.cls} type="button" title={t.tip} aria-current={t.on ? "page" : undefined}>
+                    <Icon d={t.d} size={15} className={t.on ? "flex-none" : "flex-none text-muted"} />
+                    <span className="truncate">{t.name}</span>
+                    {t.mark === "lock" ? <span className="ml-auto inline-flex text-muted" role="img" aria-label="Chỉ đọc"><Icon d={I.lock} size={13} /></span> : null}
+                  </button>
+                  {t.mark === "more" ? <button className="icon-btn flex-none" type="button" aria-label={`Thao tác với ${t.tip.toLowerCase()}`}><Icon d={IC.more} size={16} /></button> : null}
                 </div>
               ))}
-              <div className="border-t border-t-line mt-2 pt-1.5">
-                <div className={TI_CLS.bin}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
-                  </svg>
-                  Thùng rác
-                </div>
+              <div className="flex border-t border-line mt-1.5 pt-1.5">
+                <button className={TI_CLS.bin} type="button"><Icon d={I.trash} size={15} className="flex-none text-muted" />Thùng rác</button>
               </div>
-            </div>
-            <div className={areaCls}>
-              <div className="flex gap-0.5 items-center py-2 px-2.5 border-b border-b-line relative flex-wrap" role="toolbar" aria-label="Thanh công cụ kiểu xem">
-                <button className={TB.view} type="button">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1746a2" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 5h16v14H4zM4 10h16M10 10v9" />
-                  </svg>
+            </nav>
+            <section className="relative border border-line rounded-lg bg-white min-w-0" aria-label="Lưới · Tất cả phòng">
+              <div className="flex gap-0.5 items-center py-2 px-2 border-b border-line relative flex-wrap" role="toolbar" aria-label="Thanh công cụ kiểu xem">
+                <button className={TB.view} type="button" aria-haspopup="listbox">
+                  <Icon d={I.table} size={16} className="text-primary" />
                   Lưới · Tất cả phòng
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
+                  <ChevD />
                 </button>
-                {" "}
-                <span className="w-px h-5 bg-line my-0 mx-1.5" />
-                {" "}
+                <span className="w-px h-5 bg-line mx-1" aria-hidden="true" />
                 {(tools || []).map((b, i_b) => (
                   <button key={i_b} className={b.cls} type="button" onClick={b.pick} aria-expanded={b.open}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d={b.d} />
-                    </svg>
+                    <Icon d={b.d} size={15} />
                     {b.label}
                   </button>
                 ))}
-                {" "}
                 <span className="grow" />
-                {" "}
-                <label className="search flex-[0_1_190px]">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-                  </svg>
-                  <input className="input sm w-full" placeholder="Tìm trong kiểu xem" aria-label="Tìm trong kiểu xem" />
-                </label>
+                {find ? (
+                  <span className="flex items-center gap-0.5">
+                    <SearchInput placeholder="Tìm trong kiểu xem" className="w-52 min-w-0" />
+                    <button className="icon-btn" type="button" aria-label="Đóng ô tìm" onClick={closeFind}><Icon d={IC.x} size={14} stroke={2} /></button>
+                  </span>
+                ) : (
+                  <button className="icon-btn" type="button" aria-label="Tìm trong kiểu xem" title="Tìm trong kiểu xem" onClick={openFind}><Icon d={IC.search} size={16} /></button>
+                )}
                 {popFilter ? (
-                  <div className="left-49 w-117.5 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Bộ lọc">
-                    <div className="row-between">
-                      <b className="text-strong">Lọc dòng</b>
-                      <button className="link text-xs min-h-5.5" type="button">Chép từ kiểu xem khác</button>
+                  <div className={`${POP} left-48 w-136`} role="dialog" aria-label="Bộ lọc">
+                    <div className="flex items-center gap-2">
+                      <b className={POP_T}>Lọc dòng</b>
+                      <span className="grow" />
+                      <button className="btn ghost sm -mr-1.5" type="button">Chép từ kiểu xem khác</button>
                     </div>
-                    <div className="grid grid-cols-[64px_118px_118px_minmax(0,1fr)_20px] gap-1.5 items-center">
-                      <span className="muted">Khi</span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Sức chứa <span>▾</span></span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">lớn hơn hoặc bằng <span>▾</span></span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">6</span>
-                      <span className="muted">✕</span>
+                    <div className={FR}>
+                      <span className="text-muted">Khi</span>
+                      <Sel v="Sức chứa" label="Trường" />
+                      <Sel v="lớn hơn hoặc bằng" label="Phép so sánh" />
+                      <input className="input sm w-full" defaultValue="6" aria-label="Giá trị" />
+                      <XBtn label="Xóa điều kiện" />
                     </div>
-                    <div className="items-start grid grid-cols-[64px_118px_118px_minmax(0,1fr)_20px] gap-1.5">
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Và <span>▾</span></span>
-                      <div className="col-[2_/_5] border border-line-strong rounded-lg bg-subtle-bg p-2 flex flex-col gap-1.5">
-                        <div className="grid-cols-[46px_100px_70px_minmax(0,1fr)_16px] grid gap-1.5 items-center">
-                          <span className="muted">Khi</span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Thiết bị <span>▾</span></span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">có <span>▾</span></span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Màn hình</span>
-                          <span className="muted">✕</span>
+                    <div className="grid grid-cols-[72px_minmax(0,1fr)_28px] gap-1.5 items-start">
+                      <Sel v="Và" label="Nối điều kiện" />
+                      <div className="bg-subtle-bg rounded-md p-2 flex flex-col gap-1.5" role="group" aria-label="Nhóm điều kiện">
+                        <div className={FRG}>
+                          <span className="text-muted pl-1">Khi</span>
+                          <Sel v="Thiết bị" label="Trường" />
+                          <Sel v="có" label="Phép so sánh" />
+                          <input className="input sm w-full" defaultValue="Màn hình" aria-label="Giá trị" />
+                          <XBtn label="Xóa điều kiện" />
                         </div>
-                        <div className="grid-cols-[46px_100px_70px_minmax(0,1fr)_16px] grid gap-1.5 items-center">
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Hoặc</span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Thiết bị <span>▾</span></span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">có <span>▾</span></span>
-                          <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Máy chiếu</span>
-                          <span className="muted">✕</span>
+                        <div className={FRG}>
+                          <Sel v="Hoặc" label="Nối điều kiện" />
+                          <Sel v="Thiết bị" label="Trường" />
+                          <Sel v="có" label="Phép so sánh" />
+                          <input className="input sm w-full" defaultValue="Máy chiếu" aria-label="Giá trị" />
+                          <XBtn label="Xóa điều kiện" />
                         </div>
-                        <button className="link text-xs min-h-5.5 self-start" type="button">+ Thêm điều kiện vào nhóm</button>
+                        <button className="btn ghost sm self-start" type="button"><Icon d={IC.plus} />Thêm điều kiện vào nhóm</button>
                       </div>
-                      <span className="muted">✕</span>
+                      <XBtn label="Xóa nhóm điều kiện" />
                     </div>
-                    <div className="flex gap-3.5 border-t border-t-line pt-2">
-                      <button className="link text-sm min-h-6" type="button">+ Thêm điều kiện</button>
-                      <button className="link text-sm min-h-6" type="button">+ Thêm nhóm điều kiện</button>
+                    <div className="flex gap-1 border-t border-line pt-2">
+                      <button className="btn ghost sm -ml-1.5" type="button"><Icon d={IC.plus} />Thêm điều kiện</button>
+                      <button className="btn ghost sm" type="button"><Icon d={IC.plus} />Thêm nhóm điều kiện</button>
                     </div>
                   </div>
                 ) : null}
                 {popSort ? (
-                  <div className="left-70 w-80 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Sắp xếp">
-                    <b className="text-strong">Chưa sắp xếp</b>
-                    <p className="small muted m-0">Sắp xếp theo một hay nhiều trường. Dòng mới vẫn hiện đúng chỗ.</p>
-                    <span className="w-50 h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Chọn trường để sắp xếp <span>▾</span></span>
+                  <div className={`${POP} left-68 w-80`} role="dialog" aria-label="Sắp xếp">
+                    <div className="flex items-center gap-1"><b className={POP_T}>Chưa sắp xếp</b><HelpTip label="Giải thích sắp xếp">Sắp xếp theo một hay nhiều trường. Dòng mới vẫn hiện đúng chỗ.</HelpTip></div>
+                    <Sel v="Chọn trường để sắp xếp" label="Sắp xếp theo" className="w-56" />
                   </div>
                 ) : null}
                 {popGroup ? (
-                  <div className="left-90 w-90 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Gom nhóm">
-                    <b className="text-strong">Gom nhóm theo</b>
-                    <div className="grid grid-cols-[minmax(0,1fr)_120px_16px] gap-1.5 items-center">
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">Tầng <span>▾</span></span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">A → Z <span>▾</span></span>
-                      <span className="muted">✕</span>
+                  <div className={`${POP} left-88 w-90`} role="dialog" aria-label="Gom nhóm">
+                    <b className={POP_T}>Gom nhóm theo</b>
+                    <div className="grid grid-cols-[minmax(0,1fr)_112px_28px] gap-1.5 items-center">
+                      <Sel v="Tầng" label="Trường" />
+                      <Sel v="A → Z" label="Thứ tự" />
+                      <XBtn label="Bỏ cấp gom nhóm" />
                     </div>
-                    <button className="link text-sm min-h-6 self-start" type="button">+ Thêm cấp gom nhóm</button>
+                    <button className="btn ghost sm self-start -ml-1.5" type="button"><Icon d={IC.plus} />Thêm cấp gom nhóm</button>
                   </div>
                 ) : null}
                 {popFields ? (
-                  <div className="left-115 w-75 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Ẩn trường">
-                    <label className="search">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-                      </svg>
-                      <input className="input sm w-full" placeholder="Tìm trường" aria-label="Tìm trường" />
-                    </label>
-                    {" "}
-                    {(fieldList || []).map((f, i_f) => (
-                      <Fragment key={i_f}>
-                        {" "}
-                        <label className="setting-row py-0.75 px-0">
-                          <span className="flex gap-2 items-center">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d={f.d} />
-                            </svg>
-                            {f.name}
-                          </span>
+                  <div className={`${POP} left-112 w-72 gap-2`} role="dialog" aria-label="Ẩn trường">
+                    <SearchInput placeholder="Tìm trường" className="w-full" />
+                    <div className="flex flex-col">
+                      {(fieldList || []).map((f, i_f) => (
+                        <label key={i_f} className="flex items-center gap-2 h-8 cursor-pointer">
+                          <Icon d={f.d} size={14} className="text-muted flex-none" />
+                          <span className="flex-1 min-w-0 truncate">{f.name}</span>
                           <input className="switch" type="checkbox" checked={f.on} onChange={f.toggle} />
                         </label>
-                        {" "}
-                      </Fragment>
-                    ))}
-                    <div className="row-between border-t border-t-line pt-2">
-                      <button className="link text-sm min-h-6" type="button">Ẩn hết</button>
-                      <button className="link text-sm min-h-6" type="button">Hiện hết</button>
+                      ))}
+                    </div>
+                    <div className="flex justify-between border-t border-line pt-2">
+                      <button className="btn ghost sm -ml-1.5" type="button">Ẩn hết</button>
+                      <button className="btn ghost sm -mr-1.5" type="button">Hiện hết</button>
                     </div>
                   </div>
                 ) : null}
                 {popHeight ? (
-                  <div className="left-140 w-65 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Chiều cao dòng">
-                    <b className="text-strong">Chiều cao dòng</b>
+                  <div className={`${POP} left-136 w-64`} role="dialog" aria-label="Chiều cao dòng">
+                    <b className={POP_T}>Chiều cao dòng</b>
                     <div className="segmented" role="radiogroup" aria-label="Chiều cao dòng">
                       {(heights || []).map((h, i_h) => (
                         <button key={i_h} className={h.cls} type="button" role="radio" aria-checked={h.on} onClick={h.pick}>{h.label}</button>
@@ -362,211 +372,173 @@ export default function Tables() {
                   </div>
                 ) : null}
                 {popShare ? (
-                  <div className="left-150 w-82.5 absolute top-11.5 z-[6] border border-line-strong rounded-xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-2 text-sm" role="dialog" aria-label="Chia sẻ kiểu xem">
-                    <div className="row-between">
-                      <b className="text-strong">Chia sẻ kiểu xem trong công ty</b>
-                      <span className="chip chip-plain text-xs">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4" />
-                        </svg>
-                        Cần đăng nhập
-                      </span>
+                  <div className={`${POP} right-2 w-84`} role="dialog" aria-label="Chia sẻ kiểu xem">
+                    <div className="flex items-center gap-1">
+                      <b className={POP_T}>Chia sẻ kiểu xem trong công ty</b>
+                      <HelpTip label="Giải thích liên kết chia sẻ" align="end">Người mở phải đăng nhập MiraiKobo và có quyền xem bảng. Trường bị ẩn với họ vẫn ẩn. Hết hạn thì liên kết ngừng mở được.</HelpTip>
                     </div>
-                    <div className="mono text-xs h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden">kobo.local/v/phong-hop-tat-ca <span>Chép</span></div>
-                    <div className="grid grid-cols-[70px_minmax(0,1fr)] gap-1.5 items-center">
-                      <span className="muted">Hết hạn</span>
-                      <span className="h-7.5 border border-line-strong rounded-lg py-0 px-2 flex items-center justify-between gap-1 bg-white whitespace-nowrap overflow-hidden text-xs">31/12/2026 <span>▾</span></span>
+                    <span className="chip chip-plain self-start"><Icon d={I.lock} size={12} stroke={2} />Cần đăng nhập</span>
+                    <div className="flex gap-1.5">
+                      <input className="input sm flex-1 min-w-0 font-mono text-xs" value="kobo.local/v/phong-hop-tat-ca" readOnly aria-label="Liên kết kiểu xem" />
+                      <button className="btn sm" type="button">Chép</button>
                     </div>
-                    <p className="small muted m-0">
-                      Người mở phải đăng nhập MiraiKobo và có quyền xem bảng. Trường bị ẩn với họ vẫn ẩn. Hết hạn thì liên kết ngừng mở được.
-                    </p>
-                    <button className="link text-xs min-h-5.5 self-start text-error" type="button">Thu hồi liên kết</button>
+                    <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-1.5 items-center">
+                      <span className="text-muted">Hết hạn</span>
+                      <Sel v="31/12/2026" label="Hết hạn" />
+                    </div>
+                    <div className="border-t border-line pt-2.5">
+                      <button className="btn sm danger-outline" type="button">Thu hồi liên kết</button>
+                    </div>
                   </div>
                 ) : null}
               </div>
               <div className={gridCls} role="grid" aria-label="Danh mục phòng họp">
                 <div className={ROW} role="row">
-                  <span className={G.hn}>#</span>
-                  {" "}
+                  <span className={G.hn} role="columnheader">#</span>
                   {(cols || []).map((c, i_c) => (
-                    <span key={i_c} className={c.cls} title={c.tip}>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d={c.d} />
-                      </svg>
+                    <span key={i_c} className={c.cls} title={c.tip} role="columnheader">
+                      <Icon d={c.d} size={13} className="flex-none" />
                       {c.name}
                     </span>
                   ))}
-                  {" "}
-                  <span className={G.hadd} title="Thêm trường">+</span>
+                  <span className={G.hadd}><button className="icon-btn w-7 h-7" type="button" aria-label="Thêm trường"><Icon d={IC.plus} size={14} /></button></span>
                 </div>
                 {(groups || []).map((grp, i_grp) => (
                   <Fragment key={i_grp}>
-                    <div className="flex gap-2 items-center min-h-8 py-0 px-2.5 bg-bg border-b border-b-line text-xs text-strong font-semibold min-w-225.5">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                      <span className="muted font-medium">Tầng</span>
+                    <div className="flex gap-2 items-center h-8 px-2.5 bg-subtle-bg border-b border-line text-xs min-w-216" role="row">
+                      <Icon d={IC.chevD} size={13} stroke={2.2} className="text-muted" />
+                      <span className="text-muted">Tầng</span>
                       <span className={grp.cls}>{grp.name}</span>
-                      <span className="muted font-normal">{grp.count} dòng · tổng {grp.seats} chỗ</span>
+                      <span className="text-muted tabular-nums">{grp.count} dòng · tổng {grp.seats} chỗ</span>
                     </div>
                     {(grp.rows || []).map((r, i_r) => (
                       <div key={i_r} className={r.cls} role="row" onClick={r.pick} aria-selected={r.on}>
                         <span className={r.nCls}>
                           {r.n}
-                          <span className="w-5 h-5 rounded-md inline-flex items-center justify-center text-muted border border-line-strong bg-white" title="Mở rộng dòng">
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                            </svg>
-                          </span>
+                          <button className="w-6 h-6 rounded-sm border-0 bg-transparent inline-flex items-center justify-center text-muted hover:bg-hover hover:text-strong cursor-pointer" type="button" aria-label={`Mở rộng dòng ${r.n}`}>
+                            <Icon d={I.expand} size={12} stroke={2.2} />
+                          </button>
                         </span>
-                        {" "}
                         <span className={G.d1 + ' font-medium text-strong'}>{r.name}</span>
-                        {" "}
                         <span className={G.d}><span className={r.floorCls}>{r.floor}</span></span>
-                        {" "}
                         <span className={G.num}>{r.seats}</span>
-                        {" "}
                         <span className={G.d}>
                           {(r.eq || []).map((q, i_q) => (
-                            <span key={i_q} className={SEL + ' bg-sunken text-subtle'}>{q}</span>
+                            <span key={i_q} className={OPT}>{q}</span>
                           ))}
                         </span>
-                        {" "}
-                        <span className={G.d}><span className="w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{r.ownerInit}</span>{r.owner}</span>
-                        {" "}
+                        <span className={G.d}><span className={AV}>{r.ownerInit}</span>{r.owner}</span>
                         <span className={G.num}>{r.bookings}</span>
-                        {" "}
-                        <span className={G.d}><span className={`${r.stCls} text-xs`}>{r.st}</span></span>
-                        {" "}
-                        <span className={G.d} />
+                        <span className={G.d}><span className={r.stCls}>{r.st}</span></span>
+                        <span className={G.last} />
                       </div>
                     ))}
                   </Fragment>
                 ))}
-                <div className={ROW} role="row"><span className={G.add}>+</span><span className={G.add1} />{[0, 1, 2, 3, 4, 5, 6].map((i) => <span key={i} className={G.add} />)}</div>
                 <div className={ROW} role="row">
-                  <span className={FOOT + BR + ' justify-start text-subtle'}>7</span>
-                  <span className={FOOT + BR1 + ' justify-start text-muted'}>dòng</span>
-                  {" "}
+                  <span className={G.add}><button className="icon-btn w-7 h-7" type="button" aria-label="Thêm dòng"><Icon d={IC.plus} size={14} /></button></span>
+                  <span className={G.add1} />
+                  {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className={G.add} />)}
+                  <span className={G.last} />
+                </div>
+                <div className={ROW} role="row">
+                  <span className={FOOT + BR + ' text-strong font-semibold tabular-nums'}>7</span>
+                  <span className={FOOT + BR1 + ' text-muted'}>dòng</span>
                   <span className={G.f}>Duy nhất<b className={FOOT_B}>4</b></span>
                   <span className={G.f}>Tổng<b className={FOOT_B}>144</b></span>
                   <span className={G.f}>Có giá trị<b className={FOOT_B}>100%</b></span>
                   <span className={G.f}>Duy nhất<b className={FOOT_B}>2</b></span>
                   <span className={G.f}>TB<b className={FOOT_B}>13,3</b></span>
                   <span className={G.f}>Trống<b className={FOOT_B}>3</b></span>
-                  <span className={G.f} />
+                  <span className={FOOT} />
                 </div>
               </div>
-              {isOpen ? (
-                <div className="absolute inset-0 bg-[rgb(20_24_32_/_.28)] rounded-lg z-[8] flex justify-center items-start py-6.5 px-5">
-                  <div className="w-full max-w-220 bg-white rounded-2xl [box-shadow:0_24px_60px_rgb(16_24_40_/_.25)] grid grid-cols-[minmax(0,1fr)_300px] overflow-hidden" role="dialog" aria-label="Chi tiết dòng">
-                    <div className="py-4.5 px-5.5 flex flex-col gap-3">
-                      <div className="flex gap-2.5 items-start">
-                        <div className="flex-1 min-w-0">
-                          <small className="muted">Danh mục phòng họp · dòng {sel.n}</small>
-                          <h2 className="text-xl mt-0.5 mb-0 mx-0">{sel.name}</h2>
-                        </div>
-                        <button className="icon-btn w-8 h-8" type="button" aria-label="Dòng trước" onClick={prevRow}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M15 6l-6 6 6 6" />
-                          </svg>
-                        </button>
-                        {" "}
-                        <button className="icon-btn w-8 h-8" type="button" aria-label="Dòng sau" onClick={nextRow}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M9 6l6 6-6 6" />
-                          </svg>
-                        </button>
-                        {" "}
-                        <button className="icon-btn w-8 h-8" type="button" aria-label="Thêm thao tác">⋯</button>
-                        {" "}
-                        <button className="icon-btn w-8 h-8" type="button" aria-label="Đóng" onClick={closeRow}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                            <path d="M6 6l12 12M18 6 6 18" />
-                          </svg>
-                        </button>
-                      </div>
-                      <div className={FL}><small className={FL_S}>Tầng · Chọn một</small><div className={FV}><span className={sel.floorCls}>{sel.floor}</span></div></div>
-                      <div className={FL}><small className={FL_S}>Sức chứa · Số</small><div className={FV}>{sel.seats}</div></div>
-                      <div className={FL}>
-                        <small className={FL_S}>Thiết bị · Chọn nhiều</small>
-                        <div className={FV}>
-                          {(sel.eq || []).map((q, i_q) => (
-                            <span key={i_q} className={SEL + ' bg-sunken text-subtle'}>{q}</span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className={FL}>
-                        <small className={FL_S}>Phụ trách · Người</small>
-                        <div className={FV}><span className="w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{sel.ownerInit}</span>{sel.owner}</div>
-                      </div>
-                      <div className={FL}><small className={FL_S}>Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng</small><div className={FV_RO}>{sel.bookings}</div></div>
-                      <div className={FL}><small className={FL_S}>Tình trạng · Công thức</small><div className={FV_RO}><span className={sel.stCls}>{sel.st}</span></div></div>
-                      <div className="border-t [border-top-style:dashed] border-t-line-strong pt-2.5">
-                        <button className="link text-sm min-h-6" type="button">▾ Trường ẩn trong kiểu xem này (3)</button>
-                        <div className={FL + ' mt-1.5'}><small className={FL_S}>Bảo trì đến · Ngày</small><div className={FV}>{sel.maint}</div></div>
-                        <div className={FL + ' mt-2.5'}><small className={FL_S}>Lịch đặt phòng · Liên kết tới bảng</small><div className={FV}>{sel.links} lịch đặt</div></div>
-                        <div className={FL + ' mt-2.5'}>
-                          <small className={FL_S}>Ghi chú nội bộ · Văn bản dài · chỉ Phòng Tổng hợp thấy</small>
-                          <div className={FV}>{sel.note}</div>
-                        </div>
-                      </div>
-                      <button className="link text-sm min-h-6 self-start" type="button">+ Thêm trường</button>
-                    </div>
-                    <div className="border-l border-l-line bg-subtle-bg flex flex-col min-h-140">
-                      <div className="tabs pt-1.5 pb-0 px-3">
-                        {(tabs || []).map((t, i_t) => (
-                          <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
-                        ))}
-                      </div>
-                      {isComments ? (
-                        <div className="flex flex-col gap-3 p-3.5 flex-1">
-                          {(sel.comments || []).map((c, i_c) => (
-                            <div key={i_c} className="flex gap-2 items-start">
-                              <span className="w-6.5 h-6.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{c.init}</span>
-                              <div className="min-w-0">
-                                <b className="text-sm font-semibold">{c.who}</b>
-                                {" "}
-                                <small className="muted">{c.at}</small>
-                                <p className="mt-0.5 mb-0 mx-0 text-sm"><span className="text-primary font-medium">{c.mention}</span>{c.text}</p>
-                              </div>
-                            </div>
-                          ))}
-                          {sel.noComments ? (
-                            <p className="small muted m-0">Chưa có bình luận về dòng này.</p>
-                          ) : null}
-                          <span className="grow" />
-                          {" "}
-                          <input className="input" placeholder="Bình luận, gõ @ để nhắc tên…" aria-label="Viết bình luận" />
-                        </div>
-                      ) : null}
-                      {isHistory ? (
-                        <div className="pt-1 pb-3.5 px-3.5 flex flex-col">
-                          {(sel.history || []).map((h, i_h) => (
-                            <div key={i_h} className="flex flex-col gap-0.75 py-2.5 px-0 border-b border-b-line">
-                              <div className="flex gap-1.5 items-center">
-                                <span className="w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none">{h.init}</span>
-                                <b className="text-xs font-semibold">{h.who}</b>
-                                <small className="muted ml-auto">{h.at}</small>
-                              </div>
-                              <small className="muted pl-7">{h.field}</small>
-                              <div className="pl-7 text-xs flex gap-1 flex-wrap">
-                                <span className="bg-error-bg text-error line-through rounded-sm py-0 px-1">{h.from}</span>
-                                <span className="bg-success-bg text-success rounded-sm py-0 px-1">{h.to}</span>
-                              </div>
-                            </div>
-                          ))}
-                          <p className="small muted mt-2.5 mb-0 mx-0">Lịch sử thay đổi được lưu 180 ngày.</p>
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
-              ) : null}
-            </div>
+            </section>
           </div>
         </div>
       </main>
+      <Modal open={isOpen} title={sel.name} onClose={closeRow} width={880} className="pb-0">
+        <div className="flex items-center gap-1 -mt-2">
+          <span className="text-xs text-muted">Danh mục phòng họp · dòng {sel.n}</span>
+          <span className="grow" />
+          <button className="icon-btn" type="button" aria-label="Dòng trước" onClick={prevRow}><Icon d={I.chevL} size={16} stroke={2} /></button>
+          <button className="icon-btn" type="button" aria-label="Dòng sau" onClick={nextRow}><Icon d={IC.chevR} size={16} stroke={2} /></button>
+          <button className="icon-btn -mr-1" type="button" aria-label="Thêm thao tác"><Icon d={IC.more} size={16} /></button>
+        </div>
+        <div className="grid grid-cols-[minmax(0,1fr)_300px] -mx-4 border-t border-line">
+          <div className="p-4 flex flex-col gap-3">
+            <div className={FL}><span className="text-xs text-muted"><b className="font-medium text-subtle">Tầng</b> · Chọn một</span><div className={FV}><span className={sel.floorCls}>{sel.floor}</span></div></div>
+            <div className={FL}><span className="text-xs text-muted"><b className="font-medium text-subtle">Sức chứa</b> · Số</span><div className={FV + ' tabular-nums'}>{sel.seats}</div></div>
+            <div className={FL}>
+              <span className="text-xs text-muted"><b className="font-medium text-subtle">Thiết bị</b> · Chọn nhiều</span>
+              <div className={FV}>
+                {(sel.eq || []).map((q, i_q) => (
+                  <span key={i_q} className={OPT}>{q}</span>
+                ))}
+              </div>
+            </div>
+            <div className={FL}>
+              <span className="text-xs text-muted"><b className="font-medium text-subtle">Phụ trách</b> · Người</span>
+              <div className={FV}><span className={AV}>{sel.ownerInit}</span>{sel.owner}</div>
+            </div>
+            <div className={FL}><span className="text-xs text-muted"><b className="font-medium text-subtle">Lượt đặt tháng này</b> · Đếm, từ liên kết Lịch đặt phòng</span><div className={FV_RO + ' tabular-nums'}>{sel.bookings}</div></div>
+            <div className={FL}><span className="text-xs text-muted"><b className="font-medium text-subtle">Tình trạng</b> · Công thức</span><div className={FV_RO}><span className={sel.stCls}>{sel.st}</span></div></div>
+            <div className="border-t border-line pt-2 flex flex-col gap-3">
+              <button className="btn ghost sm self-start -ml-2" type="button" aria-expanded="true"><Icon d={IC.chevD} size={14} stroke={2} />Trường ẩn trong kiểu xem này (3)</button>
+              <div className={FL}><span className="text-xs text-muted"><b className="font-medium text-subtle">Bảo trì đến</b> · Ngày</span><div className={FV}>{sel.maint}</div></div>
+              <div className={FL}><span className="text-xs text-muted"><b className="font-medium text-subtle">Lịch đặt phòng</b> · Liên kết tới bảng</span><div className={FV}>{sel.links} lịch đặt</div></div>
+              <div className={FL}>
+                <span className="text-xs text-muted"><b className="font-medium text-subtle">Ghi chú nội bộ</b> · Văn bản dài · chỉ Phòng Tổng hợp thấy</span>
+                <div className={FV}>{sel.note}</div>
+              </div>
+            </div>
+            <button className="btn ghost sm self-start -ml-2" type="button"><Icon d={IC.plus} />Thêm trường</button>
+          </div>
+          <div className="border-l border-line flex flex-col min-h-120">
+            <div className="tabs px-4" role="tablist" aria-label="Hoạt động của dòng">
+              {(tabs || []).map((t, i_t) => (
+                <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}<span className="tab-count">{t.n}</span></button>
+              ))}
+            </div>
+            {isComments ? (
+              <div className="flex flex-col gap-3 p-4 flex-1">
+                {(sel.comments || []).map((c, i_c) => (
+                  <div key={i_c} className="flex gap-2 items-start">
+                    <span className={AV}>{c.init}</span>
+                    <div className="min-w-0">
+                      <div className="flex gap-2 items-baseline"><b className="text-sm font-semibold text-strong">{c.who}</b><span className="text-xs text-muted tabular-nums">{c.at}</span></div>
+                      <p className="mt-0.5 mb-0 mx-0 text-sm text-fg"><span className="text-primary font-medium">{c.mention}</span>{c.text}</p>
+                    </div>
+                  </div>
+                ))}
+                {sel.noComments ? <EmptyState compact title="Chưa có bình luận về dòng này" /> : null}
+                <span className="grow" />
+                <input className="input" placeholder="Bình luận, gõ @ để nhắc tên…" aria-label="Viết bình luận" />
+              </div>
+            ) : null}
+            {isHistory ? (
+              <div className="px-4 pb-4 flex flex-col">
+                {(sel.history || []).map((h, i_h) => (
+                  <div key={i_h} className="flex flex-col gap-1 py-2.5 border-b border-line">
+                    <div className="flex gap-2 items-center">
+                      <span className={AV}>{h.init}</span>
+                      <b className="text-sm font-medium text-strong">{h.who}</b>
+                      <span className="ml-auto text-xs text-muted tabular-nums">{h.at}</span>
+                    </div>
+                    <span className="pl-8 text-xs text-muted">{h.field}</span>
+                    <div className="pl-8 text-xs flex gap-1.5 flex-wrap items-center">
+                      <span className="text-muted line-through">{h.from}</span>
+                      <Icon d={I.arrow} size={12} className="text-faint" />
+                      <span className="text-fg">{h.to}</span>
+                    </div>
+                  </div>
+                ))}
+                <p className="text-xs text-muted mt-2.5 mb-0">Lịch sử thay đổi được lưu 180 ngày.</p>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </Modal>
       <button className="chat-fab" type="button" aria-label="Mở trợ lý">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 5h16v11H8l-4 4z" />

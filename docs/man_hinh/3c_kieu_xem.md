@@ -13,17 +13,17 @@
 Cho người dùng xem cùng một bảng theo nhiều cách: lưới, thẻ, kanban, lịch, dòng thời gian, biểu mẫu. Mỗi kiểu xem giữ bộ lọc, sắp xếp, trường hiện và cách tô màu riêng.
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Bảng dữ liệu › Yêu cầu sửa chữa", tiêu đề, nút "Thêm yêu cầu".
+- **Đầu trang:** "Phòng Tổng hợp › Bảng dữ liệu", tiêu đề "Yêu cầu sửa chữa", nút "Hướng dẫn" (kiểu xem chung và riêng, kiểu xem đã khóa, kéo đổi thứ tự), nút "Thêm yêu cầu".
 - **Thanh công cụ kiểu xem:**
-  - nút tên kiểu xem đang mở, nút ⋮ "Tùy chọn kiểu xem", nhãn "Chung", "Đã khóa" hoặc "Riêng của tôi";
+  - nút tên kiểu xem đang mở, nút ⋯ "Tùy chọn kiểu xem", nhãn "Chung", "Đã khóa" (có biểu tượng khóa) hoặc "Riêng của tôi";
   - nút "N bộ lọc", "1 sắp xếp";
-  - nút riêng theo loại. Kanban: "Xếp theo Trạng thái", "Tùy chỉnh thẻ", "Tô màu 1". Lịch: "Hiện theo trường “Hạn”", "Nhãn", "Tô màu". Dòng thời gian: "Cài đặt ngày", "Nhãn", "Theo ngày ▾", "Tô màu". Thẻ: "Tùy chỉnh thẻ", "Tô màu";
+  - nút riêng theo loại. Kanban: "Xếp theo Trạng thái", "Tùy chỉnh thẻ", "Tô màu 1". Lịch: "Hiện theo trường “Hạn”", "Nhãn", "Tô màu". Dòng thời gian: "Cài đặt ngày", "Nhãn", "Theo ngày" (mở danh sách), "Tô màu". Thẻ: "Tùy chỉnh thẻ", "Tô màu";
   - nút "Chia sẻ kiểu xem", nút tìm.
 - **Hộp "Chọn kiểu xem":**
   - ô "Tìm kiểu xem…";
   - nhóm Chung: Tất cả (Lưới), Theo trạng thái (Kanban), Lịch hạn xử lý (Lịch), Tiến độ (Dòng thời gian), Ảnh hiện trường (Thẻ), Báo hỏng (Biểu mẫu), Báo cáo tuần (Đã khóa);
   - nhóm Riêng của tôi: Việc tôi phụ trách (Kanban);
-  - mỗi mục có tay nắm ⋮⋮ để kéo đổi thứ tự;
+  - mỗi mục có tay nắm để kéo đổi thứ tự;
   - phần "Tạo kiểu xem" với 6 loại: Lưới, Thẻ, Biểu mẫu, Kanban, Lịch, Dòng thời gian.
 - **Hộp "Tạo kiểu xem <loại> mới":**
   - ô "Tên", mặc định "Kanban 2"…;
@@ -32,7 +32,7 @@ Cho người dùng xem cùng một bảng theo nhiều cách: lưới, thẻ, ka
   - nút "Tạo kiểu xem", "Hủy".
 - **Menu ⋮:** "Xuất kiểu xem (CSV, Excel, JSON)" (ở kiểu Lịch là "Xuất kiểu xem (CSV, Excel, JSON, ICS)"), "Nhân bản kiểu xem", "Chép cấu hình từ kiểu xem khác", "Giá trị mặc định khi thêm dòng", "Đổi tên", "Chuyển thành riêng của tôi", "Khóa kiểu xem", "Webhook", "Xóa kiểu xem".
 - **Hộp Bộ lọc:**
-  - mỗi dòng gồm: Khi / và / hoặc, trường, toán tử, giá trị, nút ✕; có nhóm lồng;
+  - mỗi dòng gồm: Khi / và / hoặc, trường, toán tử, giá trị, nút xóa; có nhóm lồng;
   - các nút "+ Thêm bộ lọc vào nhóm", "+ Thêm bộ lọc", "+ Thêm nhóm bộ lọc", "Chép từ kiểu xem khác";
   - số dòng khớp trên tổng số dòng của bảng: "9 / 41 dòng khớp" ở các kiểu xem chung, "2 / 41 dòng khớp" ở kiểu xem riêng.
   - Bộ lọc mẫu của các kiểu xem chung (4 bộ lọc): Khi Đơn vị yêu cầu thuộc "đơn vị của tôi và cấp dưới"; và Trạng thái khác Đã hủy; và nhóm (Khi Trạng thái khác Hoàn thành, hoặc Hạn trong 7 ngày qua). Kiểu xem riêng thêm điều kiện đầu "Phụ trách là tôi (người đang xem)" (5 bộ lọc).
@@ -59,7 +59,7 @@ Cho người dùng xem cùng một bảng theo nhiều cách: lưới, thẻ, ka
 | Thao tác | Ai | Kết quả |
 |---|---|---|
 | Chọn kiểu xem, tìm kiểu xem | Người xem | Mở kiểu xem đó |
-| Kéo ⋮⋮ trong danh sách | Người quản lý (nhóm Chung), chủ sở hữu (nhóm Riêng) | Đổi thứ tự kiểu xem |
+| Kéo tay nắm trong danh sách | Người quản lý (nhóm Chung), chủ sở hữu (nhóm Riêng) | Đổi thứ tự kiểu xem |
 | Tạo kiểu xem Chung | Người quản lý | Kiểu xem mới hiện với mọi người xem được bảng |
 | Tạo kiểu xem Riêng của tôi | Người xem | Kiểu xem chỉ người tạo thấy |
 | Sửa bộ lọc, "Chép từ kiểu xem khác" | Người có quyền sửa kiểu xem đó | Lưu cấu hình, cập nhật số dòng khớp |
@@ -75,9 +75,9 @@ Cho người dùng xem cùng một bảng theo nhiều cách: lưới, thẻ, ka
 | "Xuất kiểu xem", "Webhook" | Theo quyền ở 4b, 4c | Mở 4b hoặc 4c. Ở kiểu Lịch, xuất được tệp ICS để mở trong Outlook |
 
 ## Quy tắc và thông báo
-- Băng của kiểu xem khóa: "Kiểu xem đã khóa. Chỉ người quản lý gói sửa được bộ lọc và cột."
-- Băng của kiểu xem riêng: "Kiểu xem riêng, chỉ bạn thấy. Thay đổi bộ lọc ở đây không ảnh hưởng người khác."
-- Chú thích trong hộp tạo: "Chung: mọi người có quyền xem bảng đều thấy, người có quyền quản lý mới sửa được. Riêng: chỉ bạn thấy."
+- Gợi ý của nhãn "Đã khóa" (rê chuột hoặc focus): "Kiểu xem đã khóa. Chỉ người quản lý gói sửa được bộ lọc và cột."
+- Gợi ý của nhãn "Riêng của tôi": "Kiểu xem riêng, chỉ bạn thấy. Thay đổi bộ lọc ở đây không ảnh hưởng người khác."
+- Biểu tượng (?) cạnh "Ai thấy kiểu xem này" trong hộp tạo: "Chung: mọi người có quyền xem bảng đều thấy, người có quyền quản lý mới sửa được. Riêng: chỉ bạn thấy."
 - Điều kiện theo loại: kanban cần một trường chọn một; lịch cần một trường ngày; dòng thời gian cần ngày bắt đầu và ngày kết thúc.
 - Bộ lọc không phải quyền. Bỏ hết bộ lọc vẫn không thấy dòng ngoài phạm vi dòng hay trường bị ẩn.
 - Người chỉ được đọc một trường thì không kéo thẻ hay kéo thanh làm đổi trường đó.

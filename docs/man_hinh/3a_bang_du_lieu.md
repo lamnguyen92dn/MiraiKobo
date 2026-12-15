@@ -13,26 +13,26 @@
 Cho đơn vị xem và sửa dữ liệu của bảng nội bộ trên lưới như Airtable (D1). Mở chi tiết từng dòng để xem lịch sử và bình luận có nhắc tên.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tên bảng, nhãn "Thuộc gói Đặt phòng họp", dòng mô tả "Bảng nội bộ của Phòng Tổng hợp. Phòng khác chỉ xem được 6 trường.", nút "Quyền".
+- **Đầu trang:** đường dẫn "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tên bảng, nhãn "Thuộc gói Đặt phòng họp", dòng thông tin "Bảng nội bộ của Phòng Tổng hợp · Phòng khác xem được 6 trường", nút "Hướng dẫn" (quyền xem, bảng đồng bộ, trường tính toán, kiểu xem, lịch sử), nút "Quyền".
 - **Cây "Nhóm bảng"** (cột trái):
   - nhóm bảng Hành chính (biểu tượng thư mục, nút ⋯) gồm 5 bảng: Danh mục phòng họp (7 dòng), Lịch đặt phòng (128 dòng), Văn phòng phẩm, Yêu cầu sửa chữa (41 dòng), Nhà cung cấp; rồi "+ Tạo bảng";
-  - nhóm "Nhân sự (nguồn ngoài)" có dấu 🔒, gồm bảng đồng bộ Nhân viên, Phòng ban;
+  - nhóm "Nhân sự (nguồn ngoài)" có biểu tượng khóa (chỉ đọc), gồm bảng đồng bộ Nhân viên, Phòng ban;
   - cuối cây là mục "Thùng rác".
-- **Thanh công cụ kiểu xem:** nút chọn kiểu xem "Lưới · Tất cả phòng"; các nút "Lọc 3", "Sắp xếp", "Gom nhóm 1", "Ẩn 3 trường", "Chiều cao", "Chia sẻ kiểu xem"; ô "Tìm trong kiểu xem". Mỗi nút mở một hộp nổi:
+- **Thanh công cụ kiểu xem:** nút chọn kiểu xem "Lưới · Tất cả phòng"; các nút "Lọc 3", "Sắp xếp", "Gom nhóm 1", "Ẩn 3 trường", "Chiều cao", "Chia sẻ kiểu xem"; nút tìm ở cuối thanh mở ô "Tìm trong kiểu xem". Mỗi nút mở một hộp nổi:
   - Lọc dòng: điều kiện Khi / Và / Hoặc, có nhóm lồng (G4; ở G1 chỉ có một tầng điều kiện); các nút "Chép từ kiểu xem khác", "+ Thêm điều kiện", "+ Thêm nhóm điều kiện", "+ Thêm điều kiện vào nhóm";
-  - Sắp xếp: "Chưa sắp xếp", ô "Chọn trường để sắp xếp";
+  - Sắp xếp: "Chưa sắp xếp" (biểu tượng (?) giải thích), ô "Chọn trường để sắp xếp";
   - Gom nhóm theo: trường và thứ tự (A → Z), "+ Thêm cấp gom nhóm" (G4);
   - Ẩn trường: ô "Tìm trường", công tắc từng trường, "Ẩn hết", "Hiện hết";
   - Chiều cao dòng: Nhỏ / Vừa / Lớn;
-  - "Chia sẻ kiểu xem trong công ty": nhãn 🔒 "Cần đăng nhập", đường dẫn trong MiraiKobo `kobo.local/v/phong-hop-tat-ca` (đường dẫn nội bộ, mở ra vẫn qua màn đăng nhập) và nút "Chép", ô "Hết hạn" (31/12/2026), nút "Thu hồi liên kết".
+  - "Chia sẻ kiểu xem trong công ty": biểu tượng (?) giải thích, nhãn có biểu tượng khóa "Cần đăng nhập", đường dẫn trong MiraiKobo `kobo.local/v/phong-hop-tat-ca` (đường dẫn nội bộ, mở ra vẫn qua màn đăng nhập) và nút "Chép", ô "Hết hạn" (31/12/2026), nút "Thu hồi liên kết".
 - **Lưới:**
   - cột "#" kèm nút mở rộng dòng; cột chính "Tên phòng" cố định; mỗi cột có biểu tượng kiểu trường; cột "+" để thêm trường;
   - dòng tiêu đề nhóm "Tầng N · n dòng · tổng X chỗ"; dòng "+" để thêm dòng;
   - chân lưới tóm tắt từng cột (dòng tóm tắt là phần G4): "7 dòng", "Duy nhất 4", "Tổng 144", "Có giá trị 100%", "Duy nhất 2", "TB 13,3", "Trống 3".
 - **Hộp chi tiết dòng** (bấm một dòng):
   - đầu hộp: "Danh mục phòng họp · dòng N", tên dòng, các nút Dòng trước, Dòng sau, ⋯, Đóng;
-  - bên trái: trường kèm kiểu ("Tầng · Chọn một", "Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng"…). Trường tính toán chỉ đọc. Phần "▾ Trường ẩn trong kiểu xem này (3)" (Bảo trì đến, Lịch đặt phòng, Ghi chú nội bộ), rồi nút "+ Thêm trường";
-  - bên phải: thẻ "Bình luận (n)" và "Lịch sử (n)".
+  - bên trái: trường kèm kiểu ("Tầng · Chọn một", "Lượt đặt tháng này · Đếm, từ liên kết Lịch đặt phòng"…). Trường tính toán chỉ đọc. Phần thu gọn được "Trường ẩn trong kiểu xem này (3)" (Bảo trì đến, Lịch đặt phòng, Ghi chú nội bộ), rồi nút "+ Thêm trường";
+  - bên phải: thẻ "Bình luận" và "Lịch sử", mỗi thẻ có số đếm.
 - **Nút "Trợ lý"** nổi góc dưới.
 
 ## Dữ liệu

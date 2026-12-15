@@ -1,6 +1,6 @@
-import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Modal, EmptyState, SearchInput, HelpTip, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -17,7 +17,12 @@ const I = {
   filter: "M4 5h16l-6 8v6l-4-2v-4z",
   pack: "M12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8",
   sliders: "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4",
-  done: "M5 12.5 10 17l9-10"
+  done: "M5 12.5 10 17l9-10",
+  grip: "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01",
+  pin: "M12 17v4M8 3h8l-1.5 6 3.5 3v2H6v-2l3.5-3z",
+  lock: "M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z",
+  trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+  ext: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"
 };
 const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === 'home' ? ' active' : '') });
 const NAV = [
@@ -41,10 +46,10 @@ const W = [
     data: [['Dịch vụ', 'Hồ sơ của tôi · tổng hợp dòng'], ['Tóm tắt', 'Đếm dòng']], filters: ['Trạng thái = Chờ duyệt'] },
   { id: 'sd', kind: 'Số tổng hợp', type: 'sum', span: 2, title: 'Yêu cầu hỗ trợ đang mở', desc: 'SD-20419 · Cấp lại mật khẩu VPN', value: '1', unit: 'phiếu', src: 'Dịch vụ Phiếu hỗ trợ của tôi',
     data: [['Dịch vụ', 'Phiếu hỗ trợ của tôi · tổng hợp dòng'], ['Bộ dữ liệu', 'Phiếu hỗ trợ (bản ghi plugin ServiceDesk)'], ['Tóm tắt', 'Đếm dòng']], filters: ['Người gửi = tôi', 'Trạng thái ≠ Đã xong'] },
-  { id: 'notice', kind: 'Danh sách', type: 'list', span: 3, title: 'Thông báo của đơn vị', desc: 'Tin còn hiệu lực của Phòng PTPM và toàn công ty', locked: true, tag: 'Đơn vị ghim', tagCls: 'chip chip-info', src: 'Dịch vụ Thông báo đang hiệu lực',
+  { id: 'notice', kind: 'Danh sách', type: 'list', span: 3, title: 'Thông báo của đơn vị', desc: 'Tin còn hiệu lực của Phòng PTPM và toàn công ty', locked: true, tag: 'Đơn vị ghim', tagCls: 'chip chip-plain', src: 'Dịch vụ Thông báo đang hiệu lực',
     rows: [R('Bảo trì máy chủ tối thứ Bảy', '05/12 · 22:00–02:00', 'Quan trọng', 'chip chip-warn'), R('Nộp kế hoạch nghỉ Tết trước 15/12', 'Phòng Tổng hợp', 'Nhắc hạn', PAST), R('Chào mừng 3 thành viên mới', 'Phòng PTPM', 'Tin', PAST)],
     data: [['Dịch vụ', 'Thông báo đang hiệu lực · tìm dòng'], ['Bộ dữ liệu', 'Thông báo đơn vị'], ['Cột hiện', 'Tiêu đề · Thời gian · Mức độ']], filters: ['Đơn vị = Phòng PTPM hoặc Toàn công ty'] },
-  { id: 'week', kind: 'Danh sách', type: 'list', span: 3, title: 'Lịch tuần này', desc: 'Cuộc họp bạn tham dự, 30/11 – 06/12', locked: true, tag: 'Đơn vị ghim', tagCls: 'chip chip-info', src: 'Dịch vụ Lịch công tác tuần',
+  { id: 'week', kind: 'Danh sách', type: 'list', span: 3, title: 'Lịch tuần này', desc: 'Cuộc họp bạn tham dự, 30/11 – 06/12', locked: true, tag: 'Đơn vị ghim', tagCls: 'chip chip-plain', src: 'Dịch vụ Lịch công tác tuần',
     rows: [R('Giao ban tuần phòng PTPM', 'T2 30/11 · 08:00 · Phòng họp 3A', 'Đã diễn ra', PAST), R('Họp nhanh dự án HRM', 'T6 04/12 · 15:00 · Phòng họp 2B', 'Hôm nay', NOWC)],
     data: [['Dịch vụ', 'Lịch công tác tuần · gọi API đã khai'], ['Tham số truyền vào', 'from, to = tuần này · room để trống'], ['Cột hiện', 'Nội dung · Thời gian · Phòng']], filters: ['Người tham dự chứa tôi'] },
   { id: 'chart', kind: 'Biểu đồ', type: 'chart', span: 4, title: 'Giờ làm 7 ngày làm việc gần nhất', desc: 'Hôm nay đang tính tới 12:00', src: 'Dịch vụ Giờ làm theo ngày · nhóm theo Ngày · Tổng Giờ làm',
@@ -73,12 +78,28 @@ const CATALOG = [
   ] }
 ];
 // Lớp Tailwind dùng chung của màn.
-const WD = 'relative flex flex-col gap-2 p-4 rounded-2xl bg-white min-w-0 [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left';
-const WD_CARD = 'border border-line [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)]';
-const WD_ED = 'border-[1.5px] border-dashed border-line-strong cursor-pointer hover:border-[#8fa5d6] [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)]';
-const WD_ON = 'border-2 border-primary cursor-pointer hover:border-[#8fa5d6] [box-shadow:0_0_0_4px_rgb(23_70_162_/_.08)]';
-const DAY = { ev: 'bg-primary-100 text-primary font-semibold hover:bg-bg', ct: 'bg-warning-bg text-warning font-semibold hover:bg-bg' };
+const WD = 'relative flex flex-col gap-3 p-4 rounded-lg bg-white border min-w-0';
+const WD_VIEW = 'border-line';
+const WD_ED = 'border-line hover:border-primary-200';
+const WD_ON = 'border-primary ring-2 ring-primary-100';
+// Ngày có họp: nền xanh nhạt; ngày đi công tác: viền xanh.
+const DAY = { ev: 'bg-primary-100 text-primary font-semibold', ct: 'text-primary font-semibold [box-shadow:inset_0_0_0_1px_var(--ds-primary-200)]' };
 const RANGES = [['today', 'Hôm nay', '04/12'], ['week', 'Tuần này', '30/11 – 06/12'], ['month', 'Tháng này', '01/12 – 31/12']];
+
+const HELP = (
+  <>
+    <h3>Tùy chỉnh trang</h3>
+    <p>Bấm Tùy chỉnh trang để kéo, đổi cỡ (rộng 2, 3 hoặc 4 cột), thêm hoặc xóa tiện ích. Bấm vào một tiện ích để sửa cài đặt ở bảng bên. Thay đổi chỉ lưu khi bấm Xong và chỉ áp cho trang của bạn.</p>
+    <h3>Tiện ích đơn vị ghim</h3>
+    <p>Do quản trị đơn vị ghim cho cả phòng. Bạn đổi được vị trí và kích thước, không xóa và không sửa nguồn được.</p>
+    <h3>Bộ lọc Thời gian</h3>
+    <p>Áp cho tiện ích bật Nhận bộ lọc trang. Tiện ích đó nhận khoảng ngày đang chọn và có nhãn Lọc.</p>
+    <h3>Dữ liệu</h3>
+    <p>Mỗi tiện ích lấy dữ liệu từ một dịch vụ, chạy với quyền của bạn. Hộp Thêm tiện ích chỉ hiện dịch vụ bạn được đọc.</p>
+    <h3>Nhờ Trợ lý</h3>
+    <p>Ví dụ: “thêm lịch họp tuần này của phòng tôi”. Trợ lý dựng tiện ích ở chế độ sửa; bấm Xong để lưu, Hủy để bỏ.</p>
+  </>
+);
 
 function useWorkspace() {
   const [state, setState] = useMergeState(() => ({}));
@@ -94,12 +115,13 @@ function useWorkspace() {
   const meetRows = MEET.filter((m) => m.r.includes(range)).map((m) => m.row).slice(0, 5);
   const widgets = list.map((w) => {
     const tag = w.meet ? (draft ? 'Trợ lý vừa thêm' : '') : w.tag;
+    const on = edit && w.id === sel;
     return {
-      ...w,
-      cls: WD + ' [font-size:inherit] text-inherit ' + (!edit ? WD_CARD : w.id === sel ? WD_ON : WD_ED),
+      ...w, on,
+      cls: WD + ' ' + (!edit ? WD_VIEW : on ? WD_ON : WD_ED),
       pick: () => { if (edit) setState({ sel: w.id }); },
-      showGrip: edit, showMenu: edit && !w.locked,
-      tag, tagCls: w.meet ? 'chip chip-ok' : w.tagCls, hasTag: !!tag, filtered: !!w.pf, hasChips: !!tag || !!w.pf,
+      showGrip: edit, showMenu: edit && !w.locked, showSrc: edit,
+      tag, tagCls: w.meet ? 'chip chip-info' : w.tagCls, tagIcon: w.meet ? IC.ai : I.pin, hasTag: !!tag, filtered: !!w.pf,
       isSum: w.type === 'sum', isList: w.type === 'list', isChart: w.type === 'chart', isCal: w.type === 'cal',
       rows: w.meet ? meetRows : (w.rows || []), empty: w.meet && meetRows.length === 0
     };
@@ -114,7 +136,6 @@ function useWorkspace() {
     editBtnCls: edit ? 'btn primary' : 'btn',
     toggleEdit: () => setState(edit ? { edit: false, add: false, meet: draft ? 'saved' : meetSt } : { edit: true }),
     cancelEdit: () => setState({ edit: false, add: false, meet: draft ? 'discarded' : meetSt }),
-    cols: edit ? 'minmax(0, 1fr) 340px' : 'minmax(0, 1fr)',
     openAdd: () => setState({ add: true }),
     closeAdd: () => setState({ add: false }),
     add, catalog: CATALOG,
@@ -122,139 +143,111 @@ function useWorkspace() {
     rangeLabel: rg[1], rangeNote: rg[2],
     pfCount: list.filter((w) => w.pf).length,
     widgets,
-    bars: BARS.map(([d, v], i) => ({ d, v: String(v).replace('.', ','), h: Math.round(v / 10 * 120), cls: 'block w-full max-w-8.5 rounded-[6px_6px_0_0] ' + (i === BARS.length - 1 ? 'bg-[#b9c6e4]' : 'bg-primary') })),
+    bars: BARS.map(([d, v], i) => ({ d, v: String(v).replace('.', ','), h: Math.round(v / 10 * 80), cls: 'block w-full max-w-8 rounded-t-sm ' + (i === BARS.length - 1 ? 'bg-primary-200' : 'bg-primary') })),
     wds: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
-    days: DAYS.map((d) => ({ n: d.n, cls: 'cal-day h-7.5' + (d.other ? ' other' : '') + (!d.other && d.n === 4 ? ' today' : '') + (!d.other && EV[d.n] ? ' ' + DAY[EV[d.n]] : '') })),
+    days: DAYS.map((d) => ({ n: d.n, cls: 'cal-day h-7 rounded-md text-sm' + (d.other ? ' other' : '') + (!d.other && d.n === 4 ? ' today' : '') + (!d.other && EV[d.n] ? ' ' + DAY[EV[d.n]] : '') })),
     noSel: !sw, hasSel: !!sw,
     s: sw ? {
-      kind: sw.kind + (sw.type === 'chart' ? ' (cột)' : ''), title: sw.title, desc: sw.desc, locked: !!sw.locked, canEdit: !sw.locked,
+      id: sw.id, kind: sw.kind + (sw.type === 'chart' ? ' (cột)' : ''), title: sw.title, desc: sw.desc, locked: !!sw.locked, canEdit: !sw.locked,
       draft: !!sw.meet && draft,
-      fxCls: 'border border-line-strong rounded-lg py-1.75 px-2.5 text-sm leading-[1.6] ' + (sw.locked ? 'bg-bg text-muted' : 'bg-white'),
       data: sw.data.map(([k, v]) => ({ k, v })), filters: sw.filters,
-      pageFilter: !!sw.pf, noPageFilter: !!sw.locked,
-      pageFilterNote: sw.pf ? 'Truyền khoảng ngày vào tham số from, to của dịch vụ' : 'Đang tắt: tiện ích không đổi theo bộ lọc trang'
+      pageFilter: !!sw.pf, noPageFilter: !!sw.locked
     } : { data: [], filters: [] }
   };
 }
 
 export default function Workspace() {
-  const { nav, edit, hasDraft, cancelEdit, openAdd, toggleEdit, editBtnCls, editIcon, editLabel, cols, ranges, rangeNote, pfCount, widgets, rangeLabel, bars, wds, days, add, closeAdd, catalog, noSel, hasSel, s } = useWorkspace();
+  const { nav, edit, hasDraft, cancelEdit, openAdd, toggleEdit, editBtnCls, editIcon, editLabel, ranges, rangeNote, pfCount, widgets, rangeLabel, bars, wds, days, add, closeAdd, catalog, noSel, hasSel, s } = useWorkspace();
   return (
     <Shell nav={nav} who={{ av: "VN", name: "Vũ Hoàng Nam", sub: "Nhân viên · Phòng PTPM" }}>
       <main className="content">
         <div className="page">
-          <header className="page-head">
-            <div>
-              <p className="eyebrow">Thứ Sáu, 04/12/2026</p>
-              <h1>Xin chào, Nam</h1>
-              <p className="sub">Bạn có 1 hồ sơ chờ duyệt và 1 yêu cầu hỗ trợ đang mở.</p>
-            </div>
-            <span className="grow" />
-            {" "}
-            {edit ? (
+          <PageHeader
+            title="Xin chào, Nam"
+            meta={<span>Thứ Sáu, 04/12/2026</span>}
+            helpTitle="Hướng dẫn: Trang của tôi"
+            help={HELP}
+            actions={
               <>
-                {" "}
-                {hasDraft ? (
-                  <small className="muted">1 tiện ích mới chưa lưu</small>
+                {edit && hasDraft ? <span className="text-sm text-muted">1 tiện ích mới chưa lưu</span> : null}
+                {edit ? (
+                  <>
+                    <button className="btn ghost" type="button" onClick={cancelEdit}>Hủy</button>
+                    <button className="btn ghost" type="button">Đặt lại mặc định</button>
+                    <button className="btn" type="button" onClick={openAdd}><Icon d={IC.plus} />Thêm tiện ích</button>
+                  </>
                 ) : null}
-                {" "}
-                <button className="btn ghost" type="button" onClick={cancelEdit}>Hủy</button>
-                {" "}
-                <button className="btn ghost" type="button">Đặt lại mặc định</button>
-                {" "}
-                <button className="btn" type="button" onClick={openAdd}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                  Thêm tiện ích
-                </button>
-                {" "}
+                <button className={editBtnCls} type="button" onClick={toggleEdit} aria-pressed={edit}><Icon d={editIcon} />{editLabel}</button>
               </>
-            ) : null}
-            {" "}
-            <button className={editBtnCls} type="button" onClick={toggleEdit} aria-pressed={edit}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d={editIcon} />
-              </svg>
-              {editLabel}
-            </button>
-          </header>
-          <div className="grid gap-4 items-start" style={{ gridTemplateColumns: `${cols}` }}>
-            <div className="relative">
-              <div className="flex gap-3 items-center py-2.5 px-3.5 border border-line rounded-lg bg-white mb-3.5" aria-label="Bộ lọc của trang">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M4 5h16l-6 8v6l-4-2v-4z" />
-                </svg>
-                {" "}
-                <b className="text-sm text-strong">Thời gian</b>
-                <div className="segmented w-82.5" role="radiogroup" aria-label="Thời gian">
+            }
+          />
+          <div className={`grid gap-4 items-start ${edit ? 'grid-cols-[minmax(0,1fr)_320px]' : 'grid-cols-1'}`}>
+            <div className="flex flex-col gap-3 min-w-0">
+              <div className="flex items-center gap-3 flex-wrap" role="group" aria-label="Bộ lọc của trang">
+                <span className="text-sm font-medium text-strong">Thời gian</span>
+                <div className="segmented w-72" role="radiogroup" aria-label="Thời gian">
                   {(ranges || []).map((r, i_r) => (
                     <button key={i_r} className={r.cls} type="button" role="radio" aria-checked={r.on} onClick={r.pick}>{r.label}</button>
                   ))}
                 </div>
-                <small className="muted">{rangeNote}</small>
-                {" "}
+                <span className="text-sm text-muted tabular-nums">{rangeNote}</span>
                 <span className="grow" />
-                {" "}
-                {edit ? (
-                  <small className="muted">Áp dụng cho {pfCount} tiện ích</small>
-                ) : null}
+                {edit ? <span className="text-xs text-muted">Áp dụng cho {pfCount} tiện ích</span> : null}
               </div>
-              <div className="grid grid-cols-6 gap-3.5 items-stretch">
+              <div className="grid grid-cols-6 gap-3 items-stretch">
                 {(widgets || []).map((w, i_w) => (
-                  <div key={i_w} className={w.cls} onClick={w.pick} role="group" aria-label={w.title} style={{ gridColumn: `span ${w.span}` }}>
+                  <section key={i_w} className={w.cls} aria-label={w.title} style={{ gridColumn: `span ${w.span}` }}>
+                    {edit ? (
+                      <button className="absolute inset-0 z-[1] w-full p-0 border-0 rounded-lg bg-transparent cursor-pointer" type="button" aria-label={`Chọn tiện ích ${w.title}`} aria-pressed={w.on} onClick={w.pick} />
+                    ) : null}
                     <div className="flex gap-2 items-start">
-                      {w.showGrip ? (
-                        <span className="text-muted text-sm tracking-[-2px] cursor-grab flex-none" aria-hidden="true">⋮⋮</span>
-                      ) : null}
-                      <div className="flex-1 min-w-0"><div className="font-semibold text-base text-strong leading-[1.3]">{w.title}</div><div className="text-xs text-muted leading-[1.35]">{w.desc}</div></div>
-                      {w.hasChips ? (
-                        <div className="flex flex-col items-end gap-1">
-                          {w.filtered ? (
-                            <span className="inline-flex gap-1 items-center text-xs text-primary bg-primary-50 rounded-full py-px px-2 whitespace-nowrap">Lọc: {rangeLabel}</span>
-                          ) : null}
-                          {" "}
-                          {w.hasTag ? (
-                            <span className={w.tagCls}>{w.tag}</span>
-                          ) : null}
+                      {w.showGrip ? <span className="text-faint mt-0.5 -ml-1 cursor-grab flex-none" aria-hidden="true"><Icon d={I.grip} size={14} stroke={2.6} /></span> : null}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <h3 className="m-0 text-sm font-semibold text-strong leading-5">{w.title}</h3>
+                          {w.filtered ? <span className="chip chip-info whitespace-nowrap"><Icon d={I.filter} size={12} />Lọc: {rangeLabel}</span> : null}
+                          {w.hasTag ? <span className={`${w.tagCls} whitespace-nowrap`}><Icon d={w.tagIcon} size={12} />{w.tag}</span> : null}
                         </div>
-                      ) : null}
+                        <p className="m-0 mt-0.5 text-xs text-muted">{w.desc}</p>
+                      </div>
                       {w.showMenu ? (
-                        <span className="muted font-bold tracking-[1px]" aria-label="Thao tác tiện ích">···</span>
+                        <button className="icon-btn relative z-[2] -mr-1.5 -mt-1 flex-none" type="button" aria-label={`Thao tác với ${w.title}`}><Icon d={IC.more} stroke={2.6} /></button>
                       ) : null}
                     </div>
                     {w.isSum ? (
-                      <div className="text-2xl font-semibold text-strong tabular-nums leading-[1.1]">{w.value}<span className="text-base font-medium text-muted ml-1.5">{w.unit}</span></div>
+                      <div className="text-2xl font-semibold text-strong tabular-nums">{w.value}<span className="text-sm font-medium text-muted ml-1.5">{w.unit}</span></div>
                     ) : null}
                     {w.isList ? (
-                      <>
-                        <ul className="bucket-list m-0">
+                      w.empty ? (
+                        <EmptyState compact title="Không có cuộc họp trong khoảng này" />
+                      ) : (
+                        <ul className="list-none m-0 p-0 flex flex-col">
                           {(w.rows || []).map((r, i_r) => (
-                            <li key={i_r}><span><b className="font-medium block">{r.a}</b><small>{r.b}</small></span><span className={r.cls}>{r.c}</span></li>
+                            <li key={i_r} className="flex items-center gap-3 py-2 border-t border-line first:border-t-0 first:pt-0">
+                              <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-fg">{r.a}</b><span className="block text-xs text-muted tabular-nums">{r.b}</span></span>
+                              <span className={r.cls}>{r.c}</span>
+                            </li>
                           ))}
                         </ul>
-                        {w.empty ? (
-                          <p className="small muted m-0">Không có cuộc họp trong khoảng này.</p>
-                        ) : null}
-                      </>
+                      )
                     ) : null}
                     {w.isChart ? (
-                      <>
-                        <div className="flex gap-2.5 items-end h-37.5 py-0 px-1 border-b border-b-line">
+                      <div className="flex-1 flex flex-col">
+                        <div className="flex-1 min-h-36 flex gap-3 items-end px-1 border-b border-line" role="img" aria-label="Biểu đồ cột giờ làm theo ngày">
                           {(bars || []).map((b, i_b) => (
-                            <div key={i_b} className="flex-1 flex flex-col items-center justify-end gap-1 text-xs text-muted h-full"><span>{b.v}</span><i className={b.cls} style={{ height: `${b.h}px` }} /></div>
+                            <div key={i_b} className="flex-1 flex flex-col items-center justify-end gap-1 text-xs text-muted tabular-nums self-stretch"><span>{b.v}</span><i className={b.cls} style={{ height: `${b.h}%` }} /></div>
                           ))}
                         </div>
-                        <div className="flex gap-2.5 pt-1 pb-0 px-1 text-xs text-muted">
+                        <div className="flex gap-3 pt-1 px-1 text-xs text-muted tabular-nums">
                           {(bars || []).map((b, i_b) => (
                             <span key={i_b} className="flex-1 text-center">{b.d}</span>
                           ))}
                         </div>
-                      </>
+                      </div>
                     ) : null}
                     {w.isCal ? (
                       <>
-                        <div className="cal-grid">
+                        <div className="cal-grid gap-y-1">
                           {(wds || []).map((d, i_d) => (
                             <span key={i_d} className="cal-wd">{d}</span>
                           ))}
@@ -262,120 +255,74 @@ export default function Workspace() {
                             <span key={i_d} className={`${d.cls} grid place-items-center`}>{d.n}</span>
                           ))}
                         </div>
-                        <div className="flex gap-3 text-xs text-muted">
-                          <span><span className="chip chip-info text-xs">7</span> Có họp</span>
-                          <span><span className="chip chip-warn text-xs">15</span> Đi công tác</span>
+                        <div className="flex gap-4 text-xs text-muted">
+                          <span className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-sm bg-primary-100" aria-hidden="true" />Có họp</span>
+                          <span className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-sm [box-shadow:inset_0_0_0_1px_var(--ds-primary-200)]" aria-hidden="true" />Đi công tác</span>
                         </div>
                       </>
                     ) : null}
-                    <div className="mt-auto text-xs text-muted">{w.src}</div>
+                    {w.showSrc ? <div className="mt-auto text-xs text-muted">{w.src}</div> : null}
                     {w.showGrip ? (
-                      <span className="absolute right-1.5 bottom-1.5 w-2.5 h-2.5 border-r-2 border-r-[#9aa1ad] border-b-2 border-b-[#9aa1ad] rounded-[0_0_3px_0]" aria-hidden="true" />
+                      <span className="absolute right-1.5 bottom-1.5 w-2 h-2 border-r-2 border-b-2 border-line-strong rounded-br-xs" aria-hidden="true" />
                     ) : null}
-                  </div>
+                  </section>
                 ))}
                 {edit ? (
-                  <button className={`${WD} ${WD_ED} col-span-3 items-center justify-center min-h-35 text-muted text-sm`} type="button" onClick={openAdd}>
-                    + Thêm tiện ích
+                  <button className="col-span-3 flex items-center justify-center gap-1.5 min-h-32 rounded-lg border border-dashed border-line-strong bg-transparent text-sm text-muted cursor-pointer hover:border-primary-200 hover:text-primary [font-family:inherit]" type="button" onClick={openAdd}>
+                    <Icon d={IC.plus} size={14} />Thêm tiện ích
                   </button>
                 ) : null}
               </div>
-              {add ? (
-                <>
-                  <div className="absolute -inset-2 bg-[rgb(15_23_42_/_.18)] rounded-2xl z-[4]" onClick={closeAdd} />
-                  <div className="absolute top-10 left-1/2 [transform:translateX(-50%)] w-160 max-w-[calc(100%_-_24px)] bg-white border border-line-strong rounded-2xl [box-shadow:0_16px_40px_rgb(16_24_40_/_.18)] p-4 flex flex-col gap-2.5 z-[5]" role="dialog" aria-label="Thêm tiện ích">
-                    <div className="row-between">
-                      <b className="text-base text-strong">Thêm tiện ích</b>
-                      <button className="icon-btn w-7.5 h-7.5" type="button" aria-label="Đóng" onClick={closeAdd}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                          <path d="M6 6l12 12M18 6 6 18" />
-                        </svg>
-                      </button>
-                    </div>
-                    <label className="search">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-                      </svg>
-                      <input className="input" placeholder="Tìm tiện ích và bộ lọc…" aria-label="Tìm tiện ích và bộ lọc" />
-                    </label>
-                    {(catalog || []).map((g, i_g) => (
-                      <Fragment key={i_g}>
-                        <div className="nav-label pt-1 pb-0 px-0">{g.label}</div>
-                        <div className="grid grid-cols-3 gap-2">
-                          {(g.items || []).map((x, i_x) => (
-                            <button key={i_x} className="flex gap-2.5 items-start p-2.5 border border-line rounded-xl bg-white hover:border-primary-200 hover:bg-subtle-bg [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer" type="button" onClick={closeAdd}>
-                              <span className="w-7.5 h-7.5 rounded-md bg-primary-100 text-primary inline-flex items-center justify-center flex-none">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                  <path d={x.d} />
-                                </svg>
-                              </span>
-                              <span className="min-w-0">
-                                <b className="block text-sm font-semibold text-strong">{x.name}</b>
-                                <small className="text-xs">{x.desc}</small>
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-                      </Fragment>
-                    ))}
-                    <p className="small muted mt-0.5 mb-0 mx-0">
-                      Chỉ hiện dịch vụ bạn được đọc. Bạn cũng có thể nhờ Trợ lý: “thêm lịch họp tuần này của phòng tôi”.
-                    </p>
-                  </div>
-                </>
-              ) : null}
             </div>
             {edit ? (
-              <aside className="card flex flex-col gap-3" aria-label="Cài đặt tiện ích">
+              <aside className="card p-0 flex flex-col sticky top-4" aria-label="Cài đặt tiện ích">
                 {noSel ? (
-                  <>
-                    <h3 className="m-0">Chưa chọn tiện ích nào</h3>
-                    <p className="small muted m-0">Bấm vào một tiện ích để xem và sửa cài đặt của nó.</p>
-                  </>
+                  <EmptyState title="Chưa chọn tiện ích nào">Bấm vào một tiện ích để xem và sửa cài đặt.</EmptyState>
                 ) : null}
                 {hasSel ? (
                   <>
-                    <div><small>{s.kind}</small><h3 className="mt-0.5 mb-0 mx-0">{s.title}</h3></div>
-                    {s.locked ? (
-                      <div className="callout info">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z" />
-                        </svg>
-                        <span>Do Phòng PTPM ghim cho cả phòng. Bạn đổi được vị trí và kích thước; không xóa, không sửa nguồn được.</span>
-                      </div>
-                    ) : null}
-                    {s.draft ? (
-                      <div className="callout info">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M4 5h16v11H8l-4 4z" />
-                        </svg>
-                        <span>Trợ lý dựng tiện ích này từ câu “thêm lịch họp tuần này của phòng tôi”. Bấm Xong để lưu vào trang của bạn, hoặc Hủy để bỏ.</span>
-                      </div>
-                    ) : null}
-                    <div className="af m-0"><span className="af-label">Tiêu đề</span><div className={s.fxCls}>{s.title}</div></div>
-                    <div className="af m-0"><span className="af-label">Mô tả</span><div className={s.fxCls}>{s.desc}</div></div>
-                    <div className="border-t border-t-line pt-2.5 flex flex-col gap-2.5">
-                      <h4 className="m-0">Dữ liệu</h4>
-                      {(s.data || []).map((f, i_f) => (
-                        <div key={i_f} className="af m-0"><span className="af-label">{f.k}</span><div className={s.fxCls}>{f.v}</div></div>
-                      ))}
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <h4 className="m-0">Bộ lọc của tiện ích</h4>
-                      {(s.filters || []).map((c, i_c) => (
-                        <div key={i_c} className="flex gap-1.5 items-center text-xs py-1.5 px-2 border border-line rounded-lg bg-subtle-bg"><span className="chip chip-plain text-xs">Và</span>{c}</div>
-                      ))}
-                      {s.canEdit ? (
-                        <button className="link self-start text-sm" type="button">+ Thêm điều kiện</button>
+                    <div className="px-4 py-3 border-b border-line">
+                      <div className="text-xs text-muted">{s.kind}</div>
+                      <h2 className="m-0 text-base font-semibold text-strong">{s.title}</h2>
+                      {s.locked ? (
+                        <p className="m-0 mt-1 flex items-center gap-1.5 text-xs text-muted"><Icon d={I.lock} size={12} />Phòng PTPM ghim cho cả phòng: chỉ đổi được vị trí và kích thước</p>
                       ) : null}
                     </div>
-                    <label className="setting-row py-1 px-0">
-                      <span><b>Nhận bộ lọc trang “Thời gian”</b><small>{s.pageFilterNote}</small></span>
-                      <input className="switch" type="checkbox" readOnly checked={s.pageFilter} disabled={s.noPageFilter} />
+                    {s.draft ? (
+                      <div className="flex gap-2 items-start px-4 py-2.5 bg-subtle-bg border-b border-line text-sm text-fg">
+                        <span className="text-primary mt-0.5 flex-none"><Icon d={IC.ai} size={14} /></span>
+                        <span className="flex-1">Trợ lý dựng từ câu “thêm lịch họp tuần này của phòng tôi”.</span>
+                      </div>
+                    ) : null}
+                    <div className="p-4 flex flex-col gap-3" key={s.id}>
+                      <label className="af m-0"><span className="af-label">Tiêu đề</span><input className="input" defaultValue={s.title} readOnly={s.locked} /></label>
+                      <label className="af m-0"><span className="af-label">Mô tả</span><input className="input" defaultValue={s.desc} readOnly={s.locked} /></label>
+                    </div>
+                    <div className="px-4 pb-4 pt-3 border-t border-line flex flex-col gap-2">
+                      <h3 className="m-0 text-sm font-semibold">Dữ liệu</h3>
+                      <dl className="m-0 flex flex-col gap-2">
+                        {(s.data || []).map((f, i_f) => (
+                          <div key={i_f}><dt className="text-xs text-muted">{f.k}</dt><dd className="m-0 text-sm text-fg">{f.v}</dd></div>
+                        ))}
+                      </dl>
+                    </div>
+                    <div className="px-4 pb-4 pt-3 border-t border-line flex flex-col gap-2">
+                      <h3 className="m-0 text-sm font-semibold">Bộ lọc của tiện ích</h3>
+                      {(s.filters || []).map((c, i_c) => (
+                        <div key={i_c} className="flex gap-2 items-center text-sm py-1.5 px-2 rounded-md bg-subtle-bg"><span className="chip chip-plain">Và</span>{c}</div>
+                      ))}
+                      {s.canEdit ? (
+                        <button className="btn ghost sm self-start -ml-2" type="button"><Icon d={IC.plus} />Thêm điều kiện</button>
+                      ) : null}
+                    </div>
+                    <label className="flex items-center gap-3 px-4 py-3 border-t border-line cursor-pointer">
+                      <span className="flex-1 flex items-center gap-1 text-sm font-medium text-fg">Nhận bộ lọc trang “Thời gian”<HelpTip label="Giải thích Nhận bộ lọc trang" align="end">Truyền khoảng ngày đang chọn vào tham số from, to của dịch vụ.</HelpTip></span>
+                      <input className="switch" type="checkbox" readOnly checked={s.pageFilter} disabled={s.noPageFilter} aria-label="Nhận bộ lọc trang Thời gian" />
                     </label>
-                    <div className="actions-bar mt-1">
-                      <button className="btn sm" type="button">Xem dữ liệu nguồn</button>
-                      <button className="btn sm" type="button" disabled={s.locked}>Xóa tiện ích</button>
+                    <div className="flex gap-2 px-4 py-3 border-t border-line">
+                      <button className="btn sm" type="button"><Icon d={I.ext} />Xem dữ liệu nguồn</button>
+                      <span className="grow" />
+                      <button className="btn sm danger-outline" type="button" disabled={s.locked}><Icon d={I.trash} />Xóa tiện ích</button>
                     </div>
                   </>
                 ) : null}
@@ -383,6 +330,25 @@ export default function Workspace() {
             ) : null}
           </div>
         </div>
+        <Modal open={add} title="Thêm tiện ích" onClose={closeAdd} width={640}>
+          <SearchInput placeholder="Tìm tiện ích và bộ lọc…" label="Tìm tiện ích và bộ lọc" />
+          {(catalog || []).map((g, i_g) => (
+            <section key={i_g} className="flex flex-col gap-1">
+              <h4 className="m-0 mt-1 text-xs font-medium text-muted">{g.label}</h4>
+              <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+                {(g.items || []).map((x, i_x) => (
+                  <button key={i_x} className="flex gap-2.5 items-start p-2 border-0 rounded-md bg-transparent hover:bg-subtle-bg [font-family:inherit] text-left cursor-pointer" type="button" onClick={closeAdd}>
+                    <span className="w-7 h-7 rounded-md bg-primary-50 text-primary grid place-items-center flex-none"><Icon d={x.d} size={15} /></span>
+                    <span className="min-w-0">
+                      <b className="block text-sm font-medium text-strong">{x.name}</b>
+                      <span className="block text-xs text-muted">{x.desc}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          ))}
+        </Modal>
       </main>
       <button className="chat-fab" type="button" aria-label="Mở trợ lý">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

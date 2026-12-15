@@ -109,7 +109,8 @@ export function HelpTip({ children, label = "Giải thích", side, align }) {
   );
 }
 
-/* Đầu trang: đường dẫn, tiêu đề + trạng thái, dữ kiện ngắn, thao tác, nút hướng dẫn, thẻ. */
+/* Đầu trang: đường dẫn, tiêu đề + trạng thái, dữ kiện ngắn, thao tác, nút hướng dẫn, thẻ.
+   crumbs: chuỗi, [chữ, "#/Màn"] (liên kết) hoặc [chữ, () => …] (nút, ví dụ quay lại danh sách). */
 export function PageHeader({ crumbs = [], title, status, meta, actions, help, helpTitle, tabs, className = "" }) {
   return (
     <header className={`ph ${className}`}>
@@ -118,7 +119,8 @@ export function PageHeader({ crumbs = [], title, status, meta, actions, help, he
           <ol>
             {crumbs.map((c, i) => {
               const [text, href] = Array.isArray(c) ? c : [c];
-              return <li key={i}>{href ? <a href={href}>{text}</a> : <span>{text}</span>}</li>;
+              const link = typeof href === "function" ? <button type="button" className="link" onClick={href}>{text}</button> : href ? <a href={href}>{text}</a> : <span>{text}</span>;
+              return <li key={i}>{link}</li>;
             })}
           </ol>
         </nav>
@@ -162,14 +164,15 @@ export function Stepper({ steps, current = 0, onPick, label = "Các bước", cl
 }
 
 /* Hộp thoại giữa màn. Dùng lớp dlg của styles.css (đã chỉnh trong ds.css). */
-export function Modal({ open = true, title, onClose, children, footer, width = 480, className = "" }) {
+export function Modal({ open = true, title, onClose, children, footer, width = 480, className = "", headerActions }) {
   useEscape(open, onClose);
   if (!open) return null;
   return (
     <div className="dlg-backdrop" onClick={onClose}>
       <div className={`dlg ${className}`} style={{ width: `min(${width}px, 100%)` }} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-2">
-          <h3 className="m-0 flex-1">{title}</h3>
+          <h3 className="m-0 flex-1 min-w-0">{title}</h3>
+          {headerActions}
           <button className="icon-btn -mr-1" type="button" aria-label="Đóng" onClick={onClose}><Icon d={IC.x} /></button>
         </div>
         {children}

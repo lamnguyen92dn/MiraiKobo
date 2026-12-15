@@ -18,6 +18,7 @@ export function Sidebar({ nav, who, badge }) {
       <button className="ds-search" type="button" aria-label="Tìm kiếm (Ctrl K)">
         <Icon d={IC.search} size={14} /><span>Tìm kiếm</span><kbd className="kbd">Ctrl K</kbd>
       </button>
+      <div className="sb-scroll">
       {(nav || []).map((g, gi) => (
         <div className="nav-group" role="group" aria-label={g.label} key={gi}>
           <div className="nav-label">{g.label}</div>
@@ -30,6 +31,7 @@ export function Sidebar({ nav, who, badge }) {
           ))}
         </div>
       ))}
+      </div>
       <div className="side-foot">
         <button className="nav-item" type="button"><Icon d={IC.ai} /><span>Trợ lý</span></button>
         <div className="who"><span className="avatar">{who.av}</span><div><b>{who.name}</b><small>{who.sub}</small></div></div>

@@ -13,16 +13,16 @@
 Quản trị sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức hoặc từng đơn vị. Họ xem trước menu theo vai trò hoặc theo một người, rồi xuất bản thành phiên bản khôi phục được. Mỗi người dùng tự ghim, ẩn, thu gọn và đổi thứ tự mục trên menu của mình, trong giới hạn đơn vị cho phép.
 
 ## Bố cục
-- **Đầu trang:** "Quản trị › Cấu hình menu", tiêu đề "Cấu hình menu", dòng "Sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức hoặc từng đơn vị. Mỗi người chỉ thấy mục mình mở được.", segmented "Bố cục menu | Menu của tôi".
+- **Đầu trang:** đường dẫn "Quản trị", tiêu đề "Cấu hình menu", nút "Hướng dẫn" (ngăn kéo: phạm vi, ai thấy mục nào và tên đầy đủ của LĐ, CV, GĐ, QT, nháp và xuất bản, mục mới từ gói, huy hiệu, menu của tôi), thẻ "Bố cục menu | Menu của tôi".
 - **Tab Bố cục menu, thanh công cụ:**
-  - ô phạm vi: "Phòng Tổng hợp · Kế thừa từ Toàn tổ chức · đặt riêng 3 mục" hoặc "Toàn tổ chức · Bố cục gốc · Công ty Demo, 1.240 người". Danh sách "Bố cục của" có hai phạm vi và liên kết "+ Đặt riêng cho đơn vị khác…";
+  - ô phạm vi: "Phòng Tổng hợp · Kế thừa từ Toàn tổ chức · đặt riêng 3 mục" hoặc "Toàn tổ chức · Bố cục gốc · Công ty Demo, 1.240 người". Danh sách "Bố cục của" có hai phạm vi và nút "Đặt riêng cho đơn vị khác…";
   - chip trạng thái "Nháp" (vàng) hoặc "Đã xuất bản" (xanh), kèm dòng "1 thay đổi chưa xuất bản · đã lưu lúc 09:40" hoặc "v13 · 04/12/2026 09:50";
   - nút "Lịch sử phiên bản": danh sách phiên bản (số, nội dung, thời điểm, người xuất bản), bản đang dùng có chip "Đang dùng", bản khác có "Khôi phục";
   - nút "Lưu nháp", nút chính "Xuất bản" (mở hộp xác nhận).
 - **Cột trái "Nhóm và mục":**
   - đầu cột: số nhóm và mục ("9 nhóm · 25 mục"), nút "Thêm nhóm", nút "Thêm mục" mở danh sách "Thêm vào nhóm {nhóm của mục đang chọn}" gồm ba loại: "Trang của đơn vị", "Mục từ gói đã cài", "Liên kết";
-  - hàng "Mục mới từ gói" (viền đứt): chip "2 chờ xếp chỗ", dòng "Gói Dự án vừa cập nhật lên 2.1.0. Mục chưa xếp chỗ tạm hiện ở cuối nhóm Dự án.", mỗi mục có tên, gói, vai trò thấy và nút "Đặt vào nhóm…" (danh sách nhóm, nhóm gói đề nghị có chữ "Gói đề nghị");
-  - lưới cây có hàng tiêu đề "Mục · Nguồn · Lãnh đạo · Chuyên viên · Giám đốc · Quản trị". Mỗi nhóm có tay kéo, nút thu gọn, tên và số mục. Mỗi mục có: tay kéo; biểu tượng; nhãn (bút chì khi đã đổi tên, chú thích "Đã đổi tên · tên gốc: …"); chip nguồn ("Lõi", "Gói {tên gói}", "Trang đơn vị", "Liên kết"); bốn ô vai trò bật/tắt được; biểu tượng trạng thái (gói đang Ẩn, đã ẩn khỏi menu, đã khóa). Vạch xanh bên trái nghĩa là mục đặt riêng cho đơn vị. Mục đang chọn có nút lên/xuống;
+  - phần "Mục mới từ gói" ngay dưới đầu cột (một dải trong khối, không khung riêng): chip "2 chờ xếp chỗ", dòng "Gói Dự án vừa cập nhật lên 2.1.0. Mục chưa xếp chỗ tạm hiện ở cuối nhóm Dự án.", mỗi mục có tên, gói, vai trò thấy và nút "Đặt vào nhóm" (danh sách nhóm, nhóm gói đề nghị có chữ "Gói đề nghị");
+  - lưới cây có hàng tiêu đề "Mục · Nguồn · LĐ · CV · GĐ · QT" (rê chuột vào chữ viết tắt thấy tên vai trò). Mỗi nhóm có tay kéo, nút thu gọn, tên và số mục. Mỗi mục có: tay kéo; biểu tượng; nhãn (bút chì khi đã đổi tên, chú thích "Đã đổi tên · tên gốc: …"); chip nguồn ("Lõi", "Gói {tên gói}", "Trang đơn vị", "Liên kết"); bốn ô vai trò bật/tắt được; biểu tượng trạng thái (gói đang Ẩn, đã ẩn khỏi menu, đã khóa). Vạch xanh bên trái nghĩa là mục đặt riêng cho đơn vị. Mục đang chọn có nút lên/xuống;
   - mặc định thu gọn nhóm Dự án, Đánh giá, Quản trị.
 - **Cột giữa, thuộc tính mục đang chọn** (mặc định "Hồ sơ chờ duyệt"):
   - biểu tượng, nhãn, chip nguồn; chip "Kế thừa từ Toàn tổ chức" hoặc "Đặt riêng cho Phòng Tổng hợp";
@@ -32,15 +32,15 @@ Quản trị sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức 
   - "Nhóm" (chọn nhóm), nút lên/xuống, dòng "Vị trí 3 trên 3 trong nhóm";
   - "Hiện với vai trò" (4 ô chọn);
   - "Thứ tự riêng theo vai trò": mỗi vai trò nghiệp vụ đang thấy mục có segmented "Theo nhóm | Đầu nhóm | Đầu menu";
-  - "Huy hiệu": "Không hiện", "Hồ sơ chờ tôi duyệt" (dịch vụ của hệ thống), "Việc cần nhắc" (dịch vụ của gói Nhắc hạn), dòng "Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.";
+  - "Huy hiệu": "Không hiện", "Hồ sơ chờ tôi duyệt" (dịch vụ của hệ thống), "Việc cần nhắc" (dịch vụ của gói Nhắc hạn); biểu tượng (?) cạnh nhãn: "Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.";
   - công tắc "Ẩn khỏi menu" và "Khóa · Người dùng không ẩn được";
   - cuối thẻ: "Dùng lại cấu hình của Toàn tổ chức" (mục đặt riêng có ở bố cục gốc), "Gỡ khỏi menu" (trang đơn vị, liên kết).
-- **Cột phải "Xem trước":** chip "Bản nháp" hoặc "Đã xuất bản"; "Xem trước với vai trò" (Lãnh đạo / Chuyên viên / Giám đốc); ô "Hoặc chọn một người…" (Nguyễn Văn An, Phạm Thu Hà, Lê Minh Tâm của Phòng Tổng hợp; "Xem theo vai trò" để bỏ chọn). Bên dưới là thanh bên thu nhỏ: tên đơn vị, mục "Đầu menu" không có nhãn nhóm, "Đã ghim" (khi xem theo người), các nhóm, huy hiệu đỏ, chip "Mới" cho mục chưa xếp chỗ, dòng người xem. Cuối cột là danh sách "Không hiện" kèm lý do.
+- **Cột phải "Xem trước":** chip "Bản nháp" hoặc "Đã xuất bản"; chọn vai trò (Lãnh đạo / Chuyên viên / Giám đốc); ô "Hoặc chọn một người…" (Nguyễn Văn An, Phạm Thu Hà, Lê Minh Tâm của Phòng Tổng hợp; "Xem theo vai trò" để bỏ chọn). Bên dưới là thanh bên thu nhỏ: tên đơn vị, mục "Đầu menu" không có nhãn nhóm, "Đã ghim" (khi xem theo người), các nhóm, huy hiệu đỏ, chip "Mới" cho mục chưa xếp chỗ, dòng người xem. Cuối cột là danh sách "Không hiện" kèm lý do.
 - **Tab Menu của tôi:**
-  - thẻ "Mục trên menu của bạn": dòng "Theo bố cục của Phòng CNTT. Thay đổi chỉ áp dụng cho bạn và hiện ngay ở thanh bên.", nút "Khôi phục mặc định của đơn vị" (sau khi bấm có chip "Đã khôi phục"). Mỗi nhóm có công tắc "Thu gọn trên menu". Mỗi mục có nút ghim, nút lên/xuống, công tắc "Hiện". Mục khóa có biểu tượng khóa và công tắc mờ;
-  - thẻ "Đã ghim" (bỏ ghim bằng ✕; rỗng: "Chưa ghim mục nào. Bấm biểu tượng ghim ở danh sách để đưa mục lên đầu menu.");
+  - thẻ "Mục trên menu của bạn": dòng "Theo bố cục của Phòng CNTT", nút "Khôi phục mặc định của đơn vị" (sau khi bấm có thông báo nhanh "Đã khôi phục mặc định của đơn vị"). Câu "thay đổi chỉ áp dụng cho bạn và hiện ngay ở thanh bên" nằm trong Hướng dẫn. Mỗi nhóm có công tắc "Thu gọn trên menu". Mỗi mục có nút ghim, nút lên/xuống, công tắc "Hiện". Mục khóa có biểu tượng khóa và công tắc mờ;
+  - thẻ "Đã ghim" (bỏ ghim bằng ✕; rỗng: trạng thái trống "Chưa ghim mục nào" / "Bấm biểu tượng ghim ở danh sách để đưa mục lên đầu menu.");
   - thẻ "Gần đây" (5 trang mở gần nhất, giờ mở, "Ghim"/"Bỏ ghim"), công tắc "Hiện Gần đây trên menu · 3 trang mở gần nhất, ngay dưới mục đã ghim";
-  - dòng "Mục đã ẩn vẫn tìm được bằng Ctrl+K.";
+  - biểu tượng (?) cạnh cột "Hiện": "Mục đã ẩn vẫn tìm được bằng Ctrl+K. Mục đơn vị đã khóa thì không ẩn được.";
   - thanh bên thật của người đang đăng nhập đổi ngay theo các thao tác này.
 
 ## Dữ liệu
@@ -73,7 +73,7 @@ Quản trị sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức 
 | Đổi nhãn, biểu tượng, huy hiệu, thứ tự theo vai trò | Người sửa bố cục | Lưu vào nháp; nhãn khác gốc thì có bút chì |
 | Ẩn khỏi menu, Khóa | Người sửa bố cục | Ẩn: mục không hiện với ai trong phạm vi. Khóa: người dùng không ẩn được |
 | Lên/xuống, chọn Nhóm | Người sửa bố cục | Đổi thứ tự trong nhóm hoặc chuyển nhóm (kéo thả cho kết quả như nhau) |
-| Đặt vào nhóm… (hàng Mục mới từ gói) | Người sửa bố cục | Mục rời hàng chờ, vào cuối nhóm đã chọn |
+| Đặt vào nhóm (phần Mục mới từ gói) | Người sửa bố cục | Mục rời hàng chờ, vào cuối nhóm đã chọn |
 | Thêm nhóm | Người sửa bố cục | Thêm "Nhóm mới" trước nhóm Quản trị |
 | Thêm mục | Người sửa bố cục | Thêm sau mục đang chọn: trang đơn vị (chỉ ở bố cục đơn vị), mục gói chưa có trên menu, liên kết tới máy chủ đã khai |
 | Dùng lại cấu hình của Toàn tổ chức | Người sửa bố cục đơn vị | Bỏ phần đặt riêng của mục, đưa mục về vị trí ở bố cục gốc |
@@ -125,7 +125,7 @@ Quản trị sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức 
 - **Nhóm rỗng:** "Chưa có mục. Kéo mục vào đây hoặc chọn nhóm này ở ô Nhóm của một mục."
 - **Mục đã ẩn trong bố cục:** nhãn gạch ngang, biểu tượng mắt gạch.
 - **Đã ghim rỗng:** câu hướng dẫn ở thẻ "Đã ghim".
-- **Sau khi khôi phục mặc định:** chip "Đã khôi phục" tới thao tác kế tiếp.
+- **Sau khi khôi phục mặc định:** thông báo nhanh "Đã khôi phục mặc định của đơn vị", tự ẩn.
 - **Chỉ đọc (không vẽ):** người quản lý menu đơn vị xem bố cục Toàn tổ chức; mọi ô và nút sửa bị khóa.
 - **Không có quyền:** người không có quyền quản lý menu không thấy tab "Bố cục menu"; gọi API sửa `nav_layouts` bị từ chối.
 - **Đang tải, lỗi (không vẽ):** cây và xem trước hiện khung chờ; lưu lỗi thì giữ nháp ở trình duyệt và báo lỗi tại thanh công cụ.

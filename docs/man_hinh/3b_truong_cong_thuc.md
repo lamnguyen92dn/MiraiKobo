@@ -10,7 +10,7 @@
 Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt cấu hình riêng của từng kiểu, đặt quyền theo trường. Viết công thức bằng trình soạn có gợi ý và báo lỗi ngay khi gõ (D5).
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tên bảng "Danh mục phòng họp".
+- **Đầu trang:** "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tên bảng "Danh mục phòng họp", nút "Hướng dẫn" (kiểu trường nhập tay và tính toán, bắt buộc, liên kết tới bảng đồng bộ, trình soạn công thức).
 - **Lưới thu gọn:** dòng "Lưới · Tất cả phòng · Lọc 3 · Gom nhóm 1 · Ẩn 3 trường" (Bảo trì đến, Lịch đặt phòng, Ghi chú nội bộ); 7 phòng như 3a; cột "+" đang được chọn.
 - **Hộp "Tạo trường"** có hai thẻ Cơ bản và Nâng cao. Chân hộp có nút "Hủy" và "Tạo trường".
 - **Thẻ Cơ bản:**
@@ -18,7 +18,7 @@ Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt c
   - ô chọn kiểu: danh sách có ô "Tìm kiểu trường" và 29 kiểu kèm biểu tượng (Văn bản một dòng, Văn bản dài, Liên kết tới bảng, Số, Tiền tệ, Phần trăm, Đánh giá, Đúng / sai, Ngày, Ngày giờ, Thời lượng, URL, Email, Tệp, Chọn một, Chọn nhiều, Số điện thoại, Người, Nút, Công thức, Đếm, Tổng hợp, Tra cứu, Tạo lúc, Tạo bởi, Sửa lần cuối lúc, Sửa lần cuối bởi, UUID, Số tự tăng);
   - phần cấu hình theo kiểu (bảng dưới);
   - hai công tắc chung cho mọi kiểu:
-    - "Bắt buộc": "Không lưu được dòng khi trường này trống, dù nhập ở lưới, biểu mẫu, tệp, API hay luồng." Với trường tính toán (công thức, đếm, tổng hợp, tra cứu, tạo/sửa lúc/bởi, UUID, số tự tăng) công tắc bị khóa, chữ nhỏ "Trường tính toán do hệ thống điền.";
+    - "Bắt buộc": "Không lưu được dòng khi trường này trống." (các đường nhập áp dụng nằm trong Hướng dẫn). Với trường tính toán (công thức, đếm, tổng hợp, tra cứu, tạo/sửa lúc/bởi, UUID, số tự tăng) công tắc bị khóa, chữ nhỏ "Trường tính toán do hệ thống điền.";
     - "Cho trợ lý đọc trường này", mặc định bật. Chữ nhỏ ở trường công thức: "Trả lời câu như “phòng nào đang trống”"; ở kiểu khác: "Tắt với trường nhạy cảm để trợ lý bỏ qua trường này.";
   - nút "+ Thêm mô tả".
   - Nút "Tạo trường" bị khóa khi công thức đang lỗi (gợi ý "Sửa lỗi công thức trước khi tạo trường").
@@ -27,8 +27,8 @@ Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt c
   - khối "Ai thấy, ai sửa" theo mức giao gói: "Phòng Tổng hợp (Quản lý gói)" Sửa được; "Toàn công ty (Sử dụng gói)" Chỉ xem.
 - **Trình soạn công thức nâng cao** (mở khi bấm ô công thức):
   - ô mã nhiều dòng, tô màu hàm, trường, chuỗi;
-  - dòng trạng thái "✓ Công thức hợp lệ · Kết quả: Văn bản · Phụ thuộc: …";
-  - khi lỗi: chữ sai được gạch chân đỏ ngay trong ô mã, dòng trạng thái đổi thành "✕ Dòng 1, cột 10: bảng này không có trường “Bảo tri đến”." kèm nút "Sửa thành “Bảo trì đến”"; chip ở thẻ Cơ bản đổi thành "Lỗi ở dòng 1, cột 10";
+  - dòng trạng thái có dấu kiểm xanh "Công thức hợp lệ · Kết quả: Văn bản · Phụ thuộc: …";
+  - khi lỗi: chữ sai được gạch chân đỏ ngay trong ô mã, dòng trạng thái đổi thành dải lỗi "Dòng 1, cột 10: bảng này không có trường “Bảo tri đến”." kèm nút "Sửa thành “Bảo trì đến”"; chip ở thẻ Cơ bản đổi thành "Lỗi ở dòng 1, cột 10";
   - phần xem trước 5 dòng đầu: cột #, Tên phòng, Bảo trì đến, Tình trạng (Phòng họp 1A Trống, Phòng khách tầng 1 Có lịch, Phòng họp 2B Trống, Phòng họp 2C 09/12/2026 Bảo trì, Phòng họp 3A Có lịch). Khi công thức lỗi, phần này thay bằng "Sửa lỗi công thức để xem trước kết quả trên 5 dòng đầu.";
   - cột trái: ô "Lọc theo chỗ con trỏ", ba nhóm "Trường", "Hàm · 118 hàm", "Toán tử";
   - cột phải: mô tả mục đang chọn gồm loại, mô tả, "Cú pháp", "Ví dụ";
@@ -42,7 +42,7 @@ Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt c
 | Đếm | "Đếm các dòng liên kết qua trường", dòng "Xem trước · Phòng họp 3A: 27 lượt đặt" |
 | Tổng hợp | Trường liên kết, "Chọn trường để tổng hợp", "Hàm tổng hợp" (ví dụ avg) |
 | Chọn một, Chọn nhiều | Danh sách lựa chọn kéo để sắp xếp, có màu; "+ Thêm lựa chọn" |
-| Kiểu khác (kể cả Tiền tệ, Phần trăm, Ngày giờ) | "Giá trị mặc định" và một dòng gợi ý |
+| Kiểu khác (kể cả Tiền tệ, Phần trăm, Ngày giờ) | "Giá trị mặc định". Gợi ý của kiểu (nhập tay hay hệ thống tự điền) hiện khi rê chuột ở danh sách kiểu |
 
 ## Dữ liệu
 - `dataset_fields`: kiểu, tên, thứ tự, cấu hình (lựa chọn, định dạng, công thức), cờ bắt buộc, cờ nhạy cảm, cờ cho trợ lý đọc, quyền theo vai trò (§5 G1).

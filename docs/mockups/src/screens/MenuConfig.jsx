@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { PageHeader } from "../shared/ui.jsx";
+import { PageHeader, Modal, Tip, HelpTip, EmptyState, Toast, Icon, IC } from "../shared/ui.jsx";
 import { useMergeState } from "../shared/dc.js";
 
 const I = {
@@ -42,7 +42,7 @@ const NOW = '09:50';
 const TODAY = '04/12/2026';
 const ALL = ['ld', 'cv', 'gd', 'qt'];
 const RN = { ld: 'Lãnh đạo', cv: 'Chuyên viên', gd: 'Giám đốc', qt: 'Quản trị' };
-const RN2 = { ld: ['Lãnh', 'đạo'], cv: ['Chuyên', 'viên'], gd: ['Giám', 'đốc'], qt: ['Quản', 'trị'] };
+const RA = { ld: 'LĐ', cv: 'CV', gd: 'GĐ', qt: 'QT' };
 const BADGES = [['', 'Không hiện', 'Mục không có số đếm'], ['appr', 'Hồ sơ chờ tôi duyệt', 'Dịch vụ của hệ thống'], ['due', 'Việc cần nhắc', 'Dịch vụ của gói Nhắc hạn']];
 const ORDERS = [['def', 'Theo nhóm'], ['gtop', 'Đầu nhóm'], ['top', 'Đầu menu']];
 const ICONS = ['dash', 'task', 'report', 'folder', 'chart', 'book', 'cal', 'room', 'page', 'link', 'inbox', 'award'];
@@ -137,43 +137,39 @@ const PEOPLE = [
 const ADMIN = { roles: ['cv', 'qt'], r: 'cv', badges: { due: 2 }, deny: [] };
 const RECENT = [['menucfg', 'Đang mở'], ['store', '10:15'], ['tasks', '09:52'], ['leave', 'Hôm qua'], ['acl', 'Hôm qua']];
 // Lớp Tailwind dùng chung của màn.
-const POP = 'absolute z-40 top-[calc(100%_+_6px)] bg-white border border-line rounded-xl [box-shadow:0_10px_15px_-3px_rgb(0_0_0_/_.1),0_4px_6px_-4px_rgb(0_0_0_/_.1)] p-1 flex flex-col gap-px';
+const POP = 'absolute z-40 top-[calc(100%_+_4px)] bg-white border border-line rounded-lg shadow-pop p-1 flex flex-col gap-px';
 const POP_L = POP + ' left-0';
 const POP_R = POP + ' left-auto right-0';
-const POP_H = 'text-xs font-semibold text-muted pt-2 pb-1 px-2.5';
-const POP_F = 'border-t border-t-line mt-1 pt-1 pb-0 px-2.5';
+const POP_H = 'text-xs font-medium text-muted pt-1.5 pb-1 px-2';
+const POP_F = 'border-t border-line mt-1 pt-1 px-1';
 const OPT_B = 'block font-medium text-sm';
-const OPT_SMALL = 'text-xs leading-[1.35]';
-// Hộp Thêm mục nằm trong đầu thẻ, nơi chữ nhỏ là 12.5px.
-const OPT_SMALL_CH = 'text-xs leading-[1.35]';
+const OPT_SMALL = 'block text-xs text-muted';
 const MC_F = 'flex flex-col gap-1.5 min-w-0';
-const H3 = 'm-0 text-base';
-const CARD = 'bg-white border border-line rounded-2xl [box-shadow:0_1px_2px_rgb(16_24_40_/_.04),0_4px_16px_rgb(16_24_40_/_.04)] min-w-0';
+const FL = 'af-label inline-flex items-center gap-1';
+const H3 = 'm-0 text-sm font-semibold text-strong';
+const CARD = 'bg-white border border-line rounded-lg min-w-0';
 const LB = 'flex items-center gap-1.5 min-w-0 whitespace-nowrap';
 const LB_T = 'overflow-hidden text-ellipsis font-medium';
-const NB = 'flex-none text-xs font-semibold leading-[17px] py-0 px-1.5 rounded-full';
-const NB_NEW = NB + ' bg-[rgba(23,70,162,.08)] text-primary';
+const NB_NEW = 'chip chip-info flex-none';
+const NB = 'flex-none inline-flex items-center justify-center h-4.5 min-w-4.5 px-1.5 rounded-full bg-error text-white text-xs font-semibold tabular-nums leading-none';
 const MCOLS = 'grid grid-cols-[12px_16px_minmax(0,1fr)_40px_56px_64px] gap-2.5';
-const SRC_BASE = 'justify-self-start max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-xs font-medium leading-[20px] py-0 px-1.75 rounded-full tracking-[-.005em]';
-const SRC = { core: SRC_BASE + ' bg-line text-[#3d434d]', pack: SRC_BASE + ' bg-[rgba(23,70,162,.08)] text-primary', page: SRC_BASE + ' bg-success-bg text-success', link: SRC_BASE + ' bg-[#f3effc] text-[#6a3fb5]' };
-const opt = (on, dim) => 'flex gap-2.5 items-center w-full min-h-9 py-1.75 px-2.5 border-0 rounded-md [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm text-left '
+const SRC_BASE = 'chip justify-self-start max-w-full overflow-hidden text-ellipsis whitespace-nowrap inline-block';
+const SRC = { core: SRC_BASE + ' chip-plain', pack: SRC_BASE + ' chip-info', page: SRC_BASE + ' chip-plain', link: SRC_BASE + ' chip-plain' };
+const opt = (on, dim) => 'flex gap-2.5 items-center w-full min-h-8 py-1.5 px-2 border-0 rounded-md [font-family:inherit] text-sm text-left '
   + (on ? 'bg-primary-50 text-primary cursor-pointer' : dim ? 'bg-transparent text-muted cursor-not-allowed' : 'bg-transparent hover:bg-hover text-fg cursor-pointer');
-const row = (on, own) => 'relative grid grid-cols-[12px_16px_minmax(0,1fr)_128px_132px_40px] gap-1.5 items-center h-8 ml-2.5 py-0 pr-2 pl-1.5 rounded-lg cursor-pointer text-sm text-fg '
-  + (on ? 'bg-[#eef3fc] [box-shadow:inset_0_0_0_1px_#c9d6f1]' : 'hover:bg-[#f6f7f9]')
-  + (own ? " before:content-[''] before:absolute before:-left-1.75 before:top-2 before:bottom-2 before:w-0.75 before:rounded-xs before:bg-primary" : '');
-const rb = (on) => 'w-5 h-5 p-0 border rounded-md grid place-items-center cursor-pointer '
-  + (on ? 'border-transparent bg-[rgba(23,70,162,.1)] text-primary' : 'border-dashed border-[#d5dae2] hover:border-[#9fb0d6] bg-transparent text-transparent');
-const mv = (dim) => 'w-4.5 h-5 p-0 border-0 rounded-md bg-transparent grid place-items-center ' + (dim ? 'text-[#c3c8d0] cursor-default' : 'text-primary cursor-pointer hover:bg-[#dce5f7]');
-const pmv = (dim) => 'w-9 h-9 flex-none p-0 border border-line-strong rounded-lg bg-white grid place-items-center ' + (dim ? 'text-[#c8cdd5] cursor-default' : 'text-subtle cursor-pointer hover:border-[#c4ccd8]');
-const ib = (on) => 'h-8 p-0 border rounded-lg grid place-items-center cursor-pointer ' + (on ? 'border-primary bg-[#eef3fc] text-primary' : 'border-line-strong bg-white text-subtle hover:border-[#c4ccd8]');
-// pv: nút trong khung Xem trước nhỏ chữ hơn
-const seg = (on, pv) => 'h-6.5 py-0 px-0.5 border-0 rounded-md [font-family:inherit] [font-style:inherit] leading-[inherit] font-medium cursor-pointer whitespace-nowrap overflow-hidden text-ellipsis '
-  + (pv ? 'text-xs tracking-[-.01em] ' : 'text-xs ')
-  + (on ? 'bg-white text-strong [box-shadow:0_0_0_1px_rgb(0_0_0_/_.04),0_1px_2px_rgb(0_0_0_/_.08)]' : 'bg-transparent text-[#5b6270] hover:text-strong');
-const pin = (on) => 'justify-self-center w-7 h-7 p-0 border-0 rounded-lg bg-transparent grid place-items-center cursor-pointer hover:bg-sunken ' + (on ? 'text-primary' : 'text-faint hover:text-subtle');
-const SEG = 'grid grid-cols-[repeat(3,1fr)] gap-0.5 p-0.5 bg-sunken rounded-md';
-const VER = 'flex gap-2.5 items-start py-2 px-2.5 text-sm';
-const UL_LI = 'flex items-center gap-2.5 min-h-9.5 border-t border-t-[#f0f1f4] first:border-t-0 text-sm';
+// Cột của cây: tay kéo, biểu tượng, nhãn, nguồn, 4 vai trò, trạng thái
+const TCOLS = 'grid grid-cols-[12px_16px_minmax(0,1fr)_104px_144px_44px] gap-2 items-center';
+const row = (on, own) => 'relative ' + TCOLS + ' h-8 ml-2 pr-2 pl-2 rounded-md cursor-pointer text-sm text-fg '
+  + (on ? 'bg-primary-50 [box-shadow:inset_0_0_0_1px_var(--ds-primary-200)]' : 'hover:bg-subtle-bg')
+  + (own ? " before:content-[''] before:absolute before:-left-1.5 before:top-2 before:bottom-2 before:w-0.5 before:rounded-xs before:bg-primary" : '');
+const rb = (on) => 'w-5 h-5 p-0 border rounded-sm grid place-items-center cursor-pointer '
+  + (on ? 'border-transparent bg-primary-100 text-primary' : 'border-dashed border-line-strong hover:border-primary-200 bg-transparent text-transparent');
+const mv = (dim) => 'w-5 h-5 p-0 border-0 rounded-sm bg-transparent grid place-items-center ' + (dim ? 'text-faint opacity-50 cursor-default' : 'text-primary cursor-pointer hover:bg-primary-100');
+const pmv = (dim) => 'w-8 h-8 flex-none p-0 border border-line-strong rounded-md bg-white grid place-items-center ' + (dim ? 'text-faint opacity-60 cursor-default' : 'text-subtle cursor-pointer hover:bg-subtle-bg');
+const ib = (on) => 'h-8 p-0 border rounded-md grid place-items-center cursor-pointer ' + (on ? 'border-primary bg-primary-50 text-primary' : 'border-line bg-white text-subtle hover:bg-subtle-bg');
+const pin = (on) => 'justify-self-center w-7 h-7 p-0 border-0 rounded-md bg-transparent grid place-items-center cursor-pointer hover:bg-sunken ' + (on ? 'text-primary' : 'text-faint hover:text-subtle');
+const VER = 'flex gap-2.5 items-start py-2 px-2 text-sm';
+const UL_LI = 'flex items-center gap-2.5 min-h-9 border-t border-line first:border-t-0 text-sm';
 const UL = 'list-none mt-2 mb-0 mx-0 p-0 flex flex-col';
 const noop = () => {};
 const val = (e) => (e && e.target && typeof e.target.value === 'string') ? e.target.value : '';
@@ -307,8 +303,8 @@ function useMenuConfig() {
         const p = eff(id); const on = id === selId; const own = scope === 'th' && L.th.own.includes(id); const po = packOff(p);
         return {
           text: p.label, d: I[p.ic], pick: () => select(id),
-          cls: row(on, own), icCls: po ? 'text-[#a7adb7]' : 'text-muted',
-          lbCls: LB_T + (po ? ' text-[#a7adb7]' : p.hidden ? ' text-muted' : '') + (p.hidden ? ' line-through' : ''),
+          cls: row(on, own), icCls: po ? 'text-faint' : 'text-muted',
+          lbCls: LB_T + (po ? ' text-faint' : p.hidden ? ' text-muted' : '') + (p.hidden ? ' line-through' : ''),
           tip: own ? 'Đặt riêng cho Phòng Tổng hợp' : '',
           renamed: p.label !== ITEMS[id].label, renTip: 'Đã đổi tên · tên gốc: ' + ITEMS[id].label,
           packOff: po, packTip: 'Gói ' + p.pack + ' đang Ẩn với Phòng Tổng hợp',
@@ -338,7 +334,7 @@ function useMenuConfig() {
     inh: scope === 'org' ? 'Bố cục gốc · đơn vị con kế thừa' : spOwn ? 'Đặt riêng cho Phòng Tổng hợp' : 'Kế thừa từ Toàn tổ chức',
     inhCls: spOwn ? 'chip chip-info' : 'chip chip-plain',
     packOff: packOff(sp), packMsg: 'Gói ' + sp.pack + ' đang Ẩn với Phòng Tổng hợp nên mục này không hiện với ai trong đơn vị.',
-    label: sp.emptyLabel ? '' : sp.label, inCls: 'input h-9 rounded-lg' + (sp.emptyLabel ? ' invalid' : ''), emptyLabel: !!sp.emptyLabel,
+    label: sp.emptyLabel ? '' : sp.label, inCls: 'input' + (sp.emptyLabel ? ' invalid' : ''), emptyLabel: !!sp.emptyLabel,
     setLabel: (e) => { const v = val(e); setProp(selId, { label: v }, 'label', v && v !== ITEMS[selId].label ? 'Đổi nhãn ' + ITEMS[selId].label + ' thành ' + v : 'Dùng nhãn gốc ' + ITEMS[selId].label); },
     renamed: !sp.emptyLabel && sp.label !== ITEMS[selId].label, orig: ITEMS[selId].label,
     resetLabel: () => setProp(selId, { label: ITEMS[selId].label }, 'label', 'Dùng nhãn gốc ' + ITEMS[selId].label),
@@ -353,7 +349,7 @@ function useMenuConfig() {
     noRole: !sp.roles.length,
     orders: ['ld', 'cv', 'gd'].filter((r) => sp.roles.includes(r)).map((r) => {
       const cur = (sp.order || {})[r] || 'def';
-      return { label: RN[r], opts: ORDERS.map(([k, t]) => ({ label: t, on: k === cur, cls: seg(k === cur), pick: () => setProp(selId, { order: { ...(sp.order || {}), [r]: k } }, 'order', 'Đổi thứ tự riêng của ' + sp.label) })) };
+      return { label: RN[r], opts: ORDERS.map(([k, t]) => ({ label: t, on: k === cur, cls: k === cur ? 'on' : '', pick: () => setProp(selId, { order: { ...(sp.order || {}), [r]: k } }, 'order', 'Đổi thứ tự riêng của ' + sp.label) })) };
     }),
     noOrder: !['ld', 'cv', 'gd'].some((r) => sp.roles.includes(r)),
     badge: curBadge[1], badgeCls: curBadge[0] ? 'sel-val' : 'sel-ph', badgeOpen: pop === 'badge', toggleBadge: togglePop('badge'),
@@ -439,7 +435,7 @@ function useMenuConfig() {
     stLabel: lay.status === 'pub' ? 'Đã xuất bản' : 'Nháp',
     stDetail: lay.status === 'pub' ? 'v' + curV.v + ' · ' + curV.at : lay.log.length + ' thay đổi chưa xuất bản' + (lay.saved ? ' · đã lưu lúc ' + lay.savedAt : ' · chưa lưu'),
     histOpen: pop === 'hist', toggleHist: togglePop('hist'),
-    versions: lay.ver.map((v, i) => ({ cls: VER + (i ? ' border-t border-t-[#f0f1f4]' : ''), v: 'v' + v.v, at: v.at, by: v.by, note: v.note, cur: v.cur, notCur: !v.cur, restore: () => restoreV(v) })),
+    versions: lay.ver.map((v, i) => ({ cls: VER + (i ? ' border-t border-line' : ''), v: 'v' + v.v, at: v.at, by: v.by, note: v.note, cur: v.cur, notCur: !v.cur, restore: () => restoreV(v) })),
     canSave: lay.status === 'draft' && !lay.saved, noSave: !(lay.status === 'draft' && !lay.saved), saveDraft,
     canPublish: lay.status === 'draft', noPublish: lay.status !== 'draft', askPublish: () => set({ dlg: 'pub', pop: null }),
     treeCount: lay.groups.length + ' nhóm · ' + nItems + ' mục',
@@ -448,10 +444,10 @@ function useMenuConfig() {
     addMenu: !addKind, addList: !!addKind, addKinds, addItems, addEmpty: !!addKind && !addItems.length, addBack: () => set({ pop: 'add' }),
     hasTray: tray.length > 0, tray, trayCount: tray.length + ' chờ xếp chỗ',
     traySub: 'Gói Dự án vừa cập nhật lên 2.1.0. Mục chưa xếp chỗ tạm hiện ở cuối nhóm Dự án.',
-    roleHeads: ALL.map((r) => ({ a: RN2[r][0], b: RN2[r][1], full: RN[r] })),
+    roleHeads: ALL.map((r) => ({ short: RA[r], full: RN[r] })),
     treeGroups, pp,
     pvTag: lay.status === 'pub' ? 'Đã xuất bản' : 'Bản nháp',
-    pvRoles: ['ld', 'cv', 'gd'].map((r) => ({ label: RN[r], on: !person && r === pvRole, cls: seg(!person && r === pvRole, true), pick: () => set({ pv: r, person: null, pop: null }) })),
+    pvRoles: ['ld', 'cv', 'gd'].map((r) => ({ label: RN[r], on: !person && r === pvRole, cls: !person && r === pvRole ? 'on' : '', pick: () => set({ pv: r, person: null, pop: null }) })),
     personOpen: pop === 'person', togglePerson: togglePop('person'),
     personText: person ? person.name : 'Hoặc chọn một người…', personCls: person ? 'sel-val' : 'sel-ph',
     people: PEOPLE.map((p) => ({ ...p, sub: p.sub + ' · Phòng Tổng hợp', cls: opt(person && person.id === p.id), pick: () => set({ person: p.id, pop: null }) })),
@@ -464,73 +460,78 @@ function useMenuConfig() {
     dlgTitle: scope === 'th' ? 'Xuất bản menu cho Phòng Tổng hợp?' : 'Xuất bản menu cho toàn tổ chức?',
     dlgBody: scope === 'th' ? '23 người ở Phòng Tổng hợp và Tổ Lễ tân thấy menu mới ở lần tải trang tiếp theo.' : '1.240 người thấy menu mới ở lần tải trang tiếp theo. Đơn vị đã đặt riêng giữ nguyên phần đặt riêng.',
     dlgNote: 'Bản v' + curV.v + ' vẫn khôi phục được trong Lịch sử phiên bản.',
-    mineGroups, restored: !!s.restored, restoreMine: () => set({ me: clone(NOPREF), restored: true }),
+    mineGroups, restored: !!s.restored, restoreMine: () => set({ me: clone(NOPREF), restored: true }), clearRestored: () => set({ restored: false }),
     pins, hasPins: pins.length > 0, noPins: !pins.length, pinCount: pins.length + ' mục',
     recent: RECENT.map(([id, at]) => { const p = effOf(LR, 'org', id); const pinned = me.pinned.includes(id); return { text: p.label, d: I[p.ic], at, pinText: pinned ? 'Bỏ ghim' : 'Ghim', pin: () => togPin(id) }; }),
     recentOn: !!me.recentOn, toggleRecent: () => setMe({ recentOn: !me.recentOn })
   };
 }
 
+const HELP = (
+  <>
+    <h3>Phạm vi</h3>
+    <p>Bố cục của Toàn tổ chức áp cho mọi đơn vị. Đơn vị đặt riêng thì kế thừa phần còn lại từ Toàn tổ chức. Mục đặt riêng có vạch xanh bên trái.</p>
+    <h3>Ai thấy mục nào</h3>
+    <p>Mỗi người chỉ thấy mục mình có quyền mở. Cột vai trò quyết định mục hiện với ai.</p>
+    <dl>
+      <dt>LĐ</dt><dd>Lãnh đạo</dd>
+      <dt>CV</dt><dd>Chuyên viên</dd>
+      <dt>GĐ</dt><dd>Giám đốc</dd>
+      <dt>QT</dt><dd>Quản trị</dd>
+    </dl>
+    <h3>Nháp và xuất bản</h3>
+    <p>Thay đổi lưu thành bản nháp. Người dùng chỉ thấy bố cục mới sau khi xuất bản. Bản cũ khôi phục được trong Lịch sử phiên bản.</p>
+    <h3>Mục mới từ gói</h3>
+    <p>Khi gói cập nhật, mục chưa xếp chỗ tạm hiện ở cuối nhóm của gói cho tới khi bạn đặt vào nhóm.</p>
+    <h3>Huy hiệu</h3>
+    <p>Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.</p>
+    <h3>Menu của tôi</h3>
+    <p>Ghim, ẩn, sắp xếp và thu gọn nhóm chỉ áp dụng cho bạn và hiện ngay ở thanh bên. Mục đơn vị đã khóa thì không ẩn được. Mục đã ẩn vẫn tìm được bằng Ctrl+K.</p>
+  </>
+);
+const ChevD = ({ className = "" }) => <Icon d={I.chevD} size={14} stroke={2} className={className} />;
+const GRIP = "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01";
+const Grip = ({ title }) => <span className="text-faint inline-flex cursor-grab" title={title} aria-hidden="true"><Icon d={GRIP} size={12} stroke={3.4} /></span>;
+
 export default function MenuConfig() {
-  const { nav, tabs, isLayout, toggleScope, scopeOpen, scopeIcon, scopeName, scopeSub, scopes, stChip, stLabel, stDetail, toggleHist, histOpen, versions, canSave, saveDraft, noSave, canPublish, askPublish, noPublish, treeCount, addGroup, toggleAdd, addOpen, addHead, addMenu, addKinds, addList, addItems, addEmpty, addBack, hasTray, trayCount, traySub, tray, roleHeads, treeGroups, pp, pvTag, pvRoles, togglePerson, personOpen, personCls, personText, people, hasPerson, clearPerson, pvUnit, pvGroups, pvIni, pvWho, pvWhoSub, hasWhy, why, isMine, restored, restoreMine, mineGroups, pinCount, hasPins, pins, noPins, recent, recentOn, toggleRecent, dlgOpen, dlgTitle, dlgBody, dlgNote, closeDlg, publish } = useMenuConfig();
+  const { nav, tabs, isLayout, toggleScope, scopeOpen, scopeIcon, scopeName, scopeSub, scopes, stChip, stLabel, stDetail, toggleHist, histOpen, versions, canSave, saveDraft, noSave, canPublish, askPublish, noPublish, treeCount, addGroup, toggleAdd, addOpen, addHead, addMenu, addKinds, addList, addItems, addEmpty, addBack, hasTray, trayCount, traySub, tray, roleHeads, treeGroups, pp, pvTag, pvRoles, togglePerson, personOpen, personCls, personText, people, hasPerson, clearPerson, pvUnit, pvGroups, pvIni, pvWho, pvWhoSub, hasWhy, why, isMine, restored, restoreMine, clearRestored, mineGroups, pinCount, hasPins, pins, noPins, recent, recentOn, toggleRecent, dlgOpen, dlgTitle, dlgBody, dlgNote, closeDlg, publish } = useMenuConfig();
   return (
-    <div className="shell [font-family:'Be_Vietnam_Pro',ui-sans-serif,system-ui,sans-serif] text-fg">
+    <div className="shell font-sans text-fg">
       <header className="mobilebar"><span className="wordmark">MiraiKobo</span><span className="grow" /></header>
       <nav className="sidebar" aria-label="Điều hướng chính">
         <div className="brand"><span className="ds-logo" aria-hidden="true">M</span><div><span className="wordmark">MiraiKobo</span><small>Công ty Demo</small></div></div>
-        <button className="ds-search" type="button" aria-label="Tìm kiếm (Ctrl K)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5" /></svg><span>Tìm kiếm</span><kbd className="kbd">Ctrl K</kbd></button>
+        <button className="ds-search" type="button" aria-label="Tìm kiếm (Ctrl K)"><Icon d={IC.search} size={14} /><span>Tìm kiếm</span><kbd className="kbd">Ctrl K</kbd></button>
         {(nav || []).map((g, i_g) => (
-          <div key={i_g} className="nav-group" role="group">
-            <div className="nav-label flex items-center gap-1 cursor-pointer select-none" onClick={g.toggle} title={g.tip}>
-              <span>{g.label}</span>
-              {g.collapsed ? (
-                <svg className="text-[#a0a6b1]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              ) : null}
-            </div>
+          <div key={i_g} className="nav-group" role="group" aria-label={g.label}>
+            {g.tip ? (
+              <button className="nav-label flex items-center gap-1 w-full border-0 bg-transparent text-left cursor-pointer [font-family:inherit] hover:text-strong" type="button" onClick={g.toggle} aria-expanded={!g.collapsed} title={g.tip}>
+                <span>{g.label}</span>
+                {g.collapsed ? <Icon d={I.chevR} size={14} stroke={2} className="text-faint" /> : null}
+              </button>
+            ) : (
+              <div className="nav-label">{g.label}</div>
+            )}
             {(g.items || []).map((it, i_it) => (
-              <Fragment key={i_it}>
-                {" "}
-                <a className={it.cls} href={it.href}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={it.d} />
-                  </svg>
-                  <span>{it.text}</span>
-                  {it.isNew ? (
-                    <span className="chip chip-info ml-auto py-0 px-1.75 text-xs">Mới</span>
-                  ) : null}
-                  {it.hasBadge ? (
-                    <span className="chip chip-err ml-auto py-0 px-1.75 text-xs">{it.badge}</span>
-                  ) : null}
-                </a>
-                {" "}
-              </Fragment>
+              <a key={i_it} className={it.cls} href={it.href} aria-current={/\bactive\b/.test(it.cls) ? "page" : undefined}>
+                <Icon d={it.d} />
+                <span className="truncate">{it.text}</span>
+                {it.isNew ? <span className={`${NB_NEW} ml-auto`}>Mới</span> : null}
+                {it.hasBadge ? <span className={`${NB} ml-auto`}>{it.badge}</span> : null}
+              </a>
             ))}
           </div>
         ))}
         <div className="side-foot">
-          <button className="nav-item" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></svg><span>Trợ lý</span></button>
+          <button className="nav-item" type="button"><Icon d={IC.ai} /><span>Trợ lý</span></button>
           <div className="who"><span className="avatar">TQ</span><div><b>Trần Minh Quân</b><small>Quản trị hệ thống · Phòng CNTT</small></div></div>
         </div>
       </nav>
       <main className="content">
         <div className="page">
           <PageHeader
-            crumbs={["Quản trị", "Cấu hình menu"]}
+            crumbs={["Quản trị"]}
             title="Cấu hình menu"
-            help={
-              <>
-                <h3>Phạm vi</h3>
-                <p>Bố cục của Toàn tổ chức áp cho mọi đơn vị. Đơn vị đặt riêng thì kế thừa phần còn lại từ Toàn tổ chức.</p>
-                <h3>Ai thấy mục nào</h3>
-                <p>Mỗi người chỉ thấy mục mình có quyền mở. Cột vai trò quyết định mục hiện với ai.</p>
-                <h3>Nháp và xuất bản</h3>
-                <p>Thay đổi lưu thành bản nháp. Người dùng chỉ thấy bố cục mới sau khi xuất bản. Bản cũ khôi phục được trong Lịch sử phiên bản.</p>
-                <h3>Mục mới từ gói</h3>
-                <p>Khi gói cập nhật, mục chưa xếp chỗ tạm hiện ở cuối nhóm của gói cho tới khi bạn đặt vào nhóm.</p>
-              </>
-            }
+            help={HELP}
             tabs={
               <div className="tabs" role="tablist" aria-label="Chế độ">
                 {(tabs || []).map((t, i_t) => (
@@ -541,138 +542,77 @@ export default function MenuConfig() {
           />
           {isLayout ? (
             <>
-              <div className="flex items-center gap-2.5 flex-wrap">
+              <div className="flex items-center gap-3 flex-wrap">
                 <div className="relative">
-                  <button className={`flex items-center gap-2 min-h-9 py-1 pr-2.5 pl-1.5 border rounded-md bg-white [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer min-w-72 ${scopeOpen ? 'border-primary [box-shadow:0_0_0_2px_rgba(23,70,162,.14)]' : 'border-line-strong hover:border-[#cfd5de]'}`} type="button" onClick={toggleScope} aria-expanded={scopeOpen} aria-haspopup="listbox">
-                    <span className="w-7 h-7 rounded-md bg-primary-100 text-primary grid place-items-center flex-none">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d={scopeIcon} />
-                      </svg>
-                    </span>
-                    <span className="flex items-baseline gap-2"><b className="text-sm font-semibold text-strong">{scopeName}</b><small className="text-xs">{scopeSub}</small></span>
-                    <svg className="ml-auto text-muted flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
+                  <button className={`flex items-center gap-2 h-8 px-2.5 border rounded-md bg-white [font-family:inherit] text-sm text-left cursor-pointer min-w-72 ${scopeOpen ? 'border-primary ring-2 ring-primary-100' : 'border-line-strong hover:border-primary-200'}`} type="button" onClick={toggleScope} aria-haspopup="listbox" aria-expanded={scopeOpen} aria-label={`Bố cục của ${scopeName}`}>
+                    <Icon d={scopeIcon} className="text-muted flex-none" />
+                    <span className="flex items-baseline gap-2 min-w-0"><b className="font-semibold text-strong whitespace-nowrap">{scopeName}</b><span className="text-xs text-muted truncate">{scopeSub}</span></span>
+                    <ChevD className="ml-auto text-muted flex-none" />
                   </button>
                   {scopeOpen ? (
                     <div className={`${POP_L} w-90`} role="listbox" aria-label="Phạm vi">
                       <div className={POP_H}>Bố cục của</div>
                       {(scopes || []).map((o, i_o) => (
-                        <button key={i_o} className={o.cls} type="button" role="option" aria-selected={o.on} onClick={o.pick} style={{ paddingLeft: `${o.pad}px` }}>
-                          <span className="w-7 h-7 rounded-lg bg-sunken text-subtle grid place-items-center flex-none">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d={o.d} />
-                            </svg>
-                          </span>
-                          <span><b className={OPT_B}>{o.name}</b><small className={OPT_SMALL}>{o.sub}</small></span>
+                        <button key={i_o} className={o.cls} type="button" role="option" aria-selected={o.on} onClick={o.pick} style={{ paddingLeft: `${o.pad - 2}px` }}>
+                          <Icon d={o.d} className="text-muted flex-none" />
+                          <span className="min-w-0"><b className={OPT_B}>{o.name}</b><span className={OPT_SMALL}>{o.sub}</span></span>
                         </button>
                       ))}
-                      <div className={POP_F}><button className="link text-sm" type="button">+ Đặt riêng cho đơn vị khác…</button></div>
+                      <div className={POP_F}><button className="btn ghost sm w-full justify-start" type="button"><Icon d={IC.plus} />Đặt riêng cho đơn vị khác…</button></div>
                     </div>
                   ) : null}
                 </div>
                 <span className={stChip}>{stLabel}</span>
-                <small className="text-xs">{stDetail}</small>
-                {" "}
-                <span className="grow" />
+                <span className="flex-1 basis-0 min-w-0 truncate text-sm text-muted" title={stDetail}>{stDetail}</span>
                 <div className="relative">
-                  <button className="btn sm" type="button" onClick={toggleHist} aria-expanded={histOpen}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2" />
-                    </svg>
-                    Lịch sử phiên bản
-                  </button>
+                  <button className="btn" type="button" onClick={toggleHist} aria-haspopup="dialog" aria-expanded={histOpen}><Icon d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2" />Lịch sử phiên bản</button>
                   {histOpen ? (
-                    <div className={`${POP_R} w-100`}>
+                    <div className={`${POP_R} w-100`} role="dialog" aria-label="Lịch sử phiên bản">
                       <div className={POP_H}>Phiên bản · {scopeName}</div>
                       {(versions || []).map((v, i_v) => (
                         <div key={i_v} className={v.cls}>
-                          <span className="flex-none min-w-9 h-5.5 rounded-md bg-sunken text-subtle text-xs font-semibold grid place-items-center">{v.v}</span>
-                          <div className="flex-1 min-w-0"><b className="block font-medium text-strong leading-[1.4]">{v.note}</b><small>{v.at} · {v.by}</small></div>
-                          {v.cur ? (
-                            <span className="chip chip-ok">Đang dùng</span>
-                          ) : null}
-                          {v.notCur ? (
-                            <button className="link min-h-0 text-sm" type="button" onClick={v.restore}>Khôi phục</button>
-                          ) : null}
+                          <span className="chip chip-plain flex-none tabular-nums">{v.v}</span>
+                          <div className="flex-1 min-w-0"><b className="block font-medium text-strong">{v.note}</b><span className="text-xs text-muted tabular-nums">{v.at} · {v.by}</span></div>
+                          {v.cur ? <span className="chip chip-ok flex-none">Đang dùng</span> : null}
+                          {v.notCur ? <button className="btn ghost sm flex-none" type="button" onClick={v.restore}>Khôi phục</button> : null}
                         </div>
                       ))}
                     </div>
                   ) : null}
                 </div>
-                {canSave ? (
-                  <button className="btn sm" type="button" onClick={saveDraft}>Lưu nháp</button>
-                ) : null}
-                {" "}
-                {noSave ? (
-                  <button className="btn sm" type="button" disabled title="Bản nháp đã được lưu">Lưu nháp</button>
-                ) : null}
-                {" "}
-                {canPublish ? (
-                  <button className="btn sm primary" type="button" onClick={askPublish}>Xuất bản</button>
-                ) : null}
-                {" "}
-                {noPublish ? (
-                  <button className="btn sm primary" type="button" disabled title="Chưa có thay đổi để xuất bản">Xuất bản</button>
-                ) : null}
+                {canSave ? <button className="btn" type="button" onClick={saveDraft}>Lưu nháp</button> : null}
+                {noSave ? <Tip content="Bản nháp đã được lưu"><button className="btn" type="button" disabled>Lưu nháp</button></Tip> : null}
+                {canPublish ? <button className="btn primary" type="button" onClick={askPublish}>Xuất bản</button> : null}
+                {noPublish ? <Tip content="Chưa có thay đổi để xuất bản" align="end"><button className="btn primary" type="button" disabled>Xuất bản</button></Tip> : null}
               </div>
-              <div className="grid grid-cols-[minmax(0,1fr)_256px_248px] gap-4 items-start">
+              <div className="grid grid-cols-[minmax(0,1fr)_264px_256px] gap-4 items-start">
                 <section className={CARD} aria-label="Nhóm và mục">
-                  <div className="flex items-center gap-2 py-3 px-3.5 border-b border-b-line">
-                    <h3 className={H3}>Nhóm và mục</h3>
-                    <small className="text-xs">{treeCount}</small>
+                  <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
+                    <h2 className={H3}>Nhóm và mục</h2>
+                    <span className="text-xs text-muted tabular-nums">{treeCount}</span>
                     <span className="grow" />
-                    {" "}
-                    <button className="btn sm" type="button" onClick={addGroup}>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M12 5v14M5 12h14" />
-                      </svg>
-                      Thêm nhóm
-                    </button>
+                    <button className="btn sm" type="button" onClick={addGroup}><Icon d={IC.plus} />Thêm nhóm</button>
                     <div className="relative">
-                      <button className="btn sm" type="button" onClick={toggleAdd} aria-expanded={addOpen}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M12 5v14M5 12h14" />
-                        </svg>
-                        Thêm mục
-                      </button>
+                      <button className="btn sm" type="button" onClick={toggleAdd} aria-haspopup="menu" aria-expanded={addOpen}><Icon d={IC.plus} />Thêm mục</button>
                       {addOpen ? (
-                        <div className={`${POP_R} w-82.5`}>
+                        <div className={`${POP_R} w-82`} role="menu" aria-label={addHead}>
                           <div className={POP_H}>{addHead}</div>
-                          {addMenu ? (
-                            <>
-                              {" "}
-                              {(addKinds || []).map((o, i_o) => (
-                                <button key={i_o} className={o.cls} type="button" onClick={o.pick}>
-                                  <span className="w-7 h-7 rounded-lg bg-sunken text-subtle grid place-items-center flex-none">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                      <path d={o.d} />
-                                    </svg>
-                                  </span>
-                                  <span><b className={o.bCls}>{o.name}</b><small className={OPT_SMALL_CH}>{o.sub}</small></span>
-                                </button>
-                              ))}
-                              {" "}
-                            </>
-                          ) : null}
-                          {" "}
+                          {addMenu ? (addKinds || []).map((o, i_o) => (
+                            <button key={i_o} className={o.cls} type="button" role="menuitem" aria-disabled={o.dim || undefined} onClick={o.pick}>
+                              <Icon d={o.d} className="text-muted flex-none" />
+                              <span className="min-w-0"><b className={o.bCls}>{o.name}</b><span className={OPT_SMALL}>{o.sub}</span></span>
+                            </button>
+                          )) : null}
                           {addList ? (
                             <>
-                              {" "}
                               {(addItems || []).map((o, i_o) => (
-                                <button key={i_o} className={opt(false)} type="button" onClick={o.pick}>
-                                  <span className="w-7 h-7 rounded-lg bg-sunken text-subtle grid place-items-center flex-none">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                      <path d={o.d} />
-                                    </svg>
-                                  </span>
-                                  <span><b className={OPT_B}>{o.text}</b><small className={OPT_SMALL_CH}>{o.sub}</small></span>
+                                <button key={i_o} className={opt(false)} type="button" role="menuitem" onClick={o.pick}>
+                                  <Icon d={o.d} className="text-muted flex-none" />
+                                  <span className="min-w-0"><b className={OPT_B}>{o.text}</b><span className={OPT_SMALL}>{o.sub}</span></span>
                                 </button>
                               ))}
-                              {addEmpty ? (
-                                <p className="small muted mt-1 mb-2 mx-2.5">Mọi mục loại này đã có trên menu.</p>
-                              ) : null}
-                              <div className={POP_F}><button className="link text-sm" type="button" onClick={addBack}>‹ Chọn loại khác</button></div>
+                              {addEmpty ? <p className="m-0 px-2 py-2 text-sm text-muted">Mọi mục loại này đã có trên menu.</p> : null}
+                              <div className={POP_F}><button className="btn ghost sm w-full justify-start" type="button" onClick={addBack}><Icon d={I.chevR} className="rotate-180" />Chọn loại khác</button></div>
                             </>
                           ) : null}
                         </div>
@@ -680,40 +620,26 @@ export default function MenuConfig() {
                     </div>
                   </div>
                   {hasTray ? (
-                    <div className="mt-3 mb-0.5 mx-3 pt-2.5 pb-1.5 px-3 border border-dashed border-[#c9d4ec] rounded-xl bg-primary-50 flex flex-col gap-1">
-                      <div className="flex items-center gap-2 text-sm text-strong">
-                        <svg className="text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" />
-                        </svg>
-                        <b>Mục mới từ gói</b>
+                    <div className="border-b border-line" role="region" aria-label="Mục mới từ gói">
+                      <div className="flex items-center gap-2 px-4 pt-2.5">
+                        <Icon d={I.box} className="text-primary flex-none" />
+                        <b className="text-sm font-semibold text-strong">Mục mới từ gói</b>
                         <span className="chip chip-warn">{trayCount}</span>
                       </div>
-                      <small>{traySub}</small>
+                      <p className="m-0 pl-10 pr-4 pt-0.5 pb-2 text-xs text-muted">{traySub}</p>
                       {(tray || []).map((t, i_t) => (
-                        <div key={i_t} className="flex items-center gap-2.5 py-1 px-0 border-t border-t-[#e4e9f4]">
-                          <span className="w-7.5 h-7.5 rounded-lg bg-primary-100 text-primary grid place-items-center flex-none">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d={t.d} />
-                            </svg>
-                          </span>
-                          {" "}
-                          <span className="flex-1 min-w-0"><b className="block text-sm font-semibold text-strong">{t.text}</b><small>{t.meta}</small></span>
+                        <div key={i_t} className="flex items-center gap-2.5 py-1.5 pl-10 pr-4 border-t border-line">
+                          <Icon d={t.d} className="text-muted flex-none" />
+                          <span className="flex-1 min-w-0 truncate"><b className="text-sm font-medium text-strong">{t.text}</b><span className="ml-2 text-xs text-muted">{t.meta}</span></span>
                           <div className="relative">
-                            <button className="btn sm" type="button" onClick={t.toggle} aria-expanded={t.open}>
-                              Đặt vào nhóm…
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M6 9l6 6 6-6" />
-                              </svg>
-                            </button>
+                            <button className="btn sm" type="button" onClick={t.toggle} aria-haspopup="listbox" aria-expanded={t.open}>Đặt vào nhóm<ChevD /></button>
                             {t.open ? (
-                              <div className={`${POP_R} w-60`} role="listbox">
+                              <div className={`${POP_R} w-60`} role="listbox" aria-label={`Đặt ${t.text} vào nhóm`}>
                                 <div className={POP_H}>Đặt vào nhóm</div>
                                 {(t.groups || []).map((o, i_o) => (
-                                  <button key={i_o} className={o.cls} type="button" role="option" onClick={o.pick}>
+                                  <button key={i_o} className={o.cls} type="button" role="option" aria-selected={o.sugg} onClick={o.pick}>
                                     <span>{o.label}</span>
-                                    {o.sugg ? (
-                                      <small className={`${OPT_SMALL} ml-auto`}>Gói đề nghị</small>
-                                    ) : null}
+                                    {o.sugg ? <span className="ml-auto text-xs text-muted">Gói đề nghị</span> : null}
                                   </button>
                                 ))}
                               </div>
@@ -723,337 +649,212 @@ export default function MenuConfig() {
                       ))}
                     </div>
                   ) : null}
-                  <div className="grid grid-cols-[12px_16px_minmax(0,1fr)_128px_132px_40px] gap-1.5 items-end pt-2.5 pb-1.5 pr-3.5 pl-5.5 text-xs text-muted font-semibold border-b border-b-[#f0f1f4]" aria-hidden="true">
+                  <div className={`${TCOLS} h-8 pl-6 pr-4 text-xs font-medium text-muted bg-subtle-bg border-b border-line`}>
                     <span />
                     <span />
                     <span>Mục</span>
                     <span>Nguồn</span>
-                    <span className="grid grid-cols-[repeat(4,1fr)] text-center leading-[1.2] text-xs tracking-[-.01em]">
+                    <span className="grid grid-cols-4 justify-items-center">
                       {(roleHeads || []).map((h, i_h) => (
-                        <span key={i_h} title={h.full}>{h.a}<br />{h.b}</span>
+                        <Tip key={i_h} content={h.full} side="below"><span className="cursor-help" tabIndex={0} aria-label={h.full}>{h.short}</span></Tip>
                       ))}
                     </span>
                     <span />
                   </div>
-                  <div className="pt-1 pb-2.5 px-1.5">
+                  <div className="pt-1 pb-2 px-2">
                     {(treeGroups || []).map((g, i_g) => (
-                      <div key={i_g} className="py-0.5 px-0">
-                        <div className="flex items-center gap-1.5 h-8 py-0 px-1.5 text-xs text-muted">
-                          <span className="text-faint inline-flex cursor-grab" title="Kéo để sắp xếp nhóm">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">
-                              <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
-                            </svg>
-                          </span>
-                          <button className="w-5 h-5 border-0 rounded-md bg-transparent hover:bg-sunken text-muted grid place-items-center cursor-pointer p-0" type="button" onClick={g.toggle} aria-expanded={g.open} aria-label={g.aria}>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d={g.chev} />
-                            </svg>
-                          </button>
+                      <div key={i_g} className="py-0.5" role="group" aria-label={g.label}>
+                        <div className="flex items-center gap-1.5 h-8 px-2 text-xs text-muted">
+                          <Grip title="Kéo để sắp xếp nhóm" />
+                          <button className="w-5 h-5 border-0 rounded-sm bg-transparent hover:bg-sunken text-muted grid place-items-center cursor-pointer p-0" type="button" onClick={g.toggle} aria-expanded={g.open} aria-label={g.aria}><Icon d={g.chev} size={14} stroke={2} /></button>
                           <span className="text-strong text-sm font-semibold">{g.label}</span>
-                          <span>{g.n}</span>
-                          {g.hasHint ? (
-                            <span>· {g.hint}</span>
-                          ) : null}
+                          <span className="tabular-nums">{g.n}</span>
+                          {g.hasHint ? <span>· {g.hint}</span> : null}
                         </div>
                         {(g.rows || []).map((r, i_r) => (
-                          <div key={i_r} className={r.cls} onClick={r.pick} title={r.tip}>
-                            <span className="text-faint inline-flex cursor-grab" title="Kéo để sắp xếp">
-                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">
-                                <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
-                              </svg>
-                            </span>
-                            {" "}
-                            <svg className={r.icCls} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d={r.d} />
-                            </svg>
-                            {" "}
+                          <div key={i_r} className={r.cls} onClick={r.pick} title={r.tip || undefined}>
+                            <Grip title="Kéo để sắp xếp" />
+                            <Icon d={r.d} className={r.icCls} />
                             <span className={LB}>
-                              <span className={r.lbCls}>{r.text}</span>
-                              {r.renamed ? (
-                                <span className="text-[#8a93a3] inline-flex flex-none" title={r.renTip}>
-                                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    <path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
-                                  </svg>
-                                </span>
-                              ) : null}
+                              <button className={`${r.lbCls} min-w-0 p-0 border-0 bg-transparent [font-family:inherit] text-sm text-left text-inherit cursor-pointer`} type="button" aria-pressed={r.isSel} title={r.text}>{r.text}</button>
+                              {r.renamed ? <span className="text-muted inline-flex flex-none" title={r.renTip} role="img" aria-label={r.renTip}><Icon d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" size={12} stroke={2} /></span> : null}
                             </span>
-                            {" "}
                             <span className={r.srcCls} title={r.srcText}>{r.srcText}</span>
-                            {" "}
-                            <span className="grid grid-cols-[repeat(4,1fr)] justify-items-center">
+                            <span className="grid grid-cols-4 justify-items-center">
                               {(r.roles || []).map((c, i_c) => (
-                                <button key={i_c} className={c.cls} type="button" title={c.tip} aria-pressed={c.on} onClick={c.toggle}>
-                                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    <path d="M5 12.5 10 17l9-10" />
-                                  </svg>
-                                </button>
+                                <button key={i_c} className={c.cls} type="button" title={c.tip} aria-label={c.tip} aria-pressed={c.on} onClick={c.toggle}><Icon d={IC.check} size={12} stroke={2.6} /></button>
                               ))}
                             </span>
-                            {" "}
                             <span className="flex items-center justify-end gap-1 text-muted">
-                              {r.showSt ? (
-                                <>
-                                  {" "}
-                                  {r.packOff ? (
-                                    <span className="text-warning inline-flex" title={r.packTip}>
-                                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                        <path d="M21 8 12 3 3 8v8l9 5 9-5zM3 3l18 18" />
-                                      </svg>
-                                    </span>
-                                  ) : null}
-                                  {" "}
-                                  {r.hidden ? (
-                                    <span className="inline-flex" title="Đã ẩn khỏi menu">
-                                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                        <path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2" />
-                                      </svg>
-                                    </span>
-                                  ) : null}
-                                  {" "}
-                                  {r.locked ? (
-                                    <span className="inline-flex" title="Đã khóa: người dùng không ẩn được">
-                                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                        <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" />
-                                      </svg>
-                                    </span>
-                                  ) : null}
-                                  {" "}
-                                </>
-                              ) : null}
-                              {" "}
+                              {r.showSt && r.packOff ? <span className="text-warning inline-flex" title={r.packTip} role="img" aria-label={r.packTip}><Icon d="M21 8 12 3 3 8v8l9 5 9-5zM3 3l18 18" size={14} stroke={2} /></span> : null}
+                              {r.showSt && r.hidden ? <span className="inline-flex" title="Đã ẩn khỏi menu" role="img" aria-label="Đã ẩn khỏi menu"><Icon d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2" size={14} stroke={2} /></span> : null}
+                              {r.showSt && r.locked ? <span className="inline-flex" title="Đã khóa: người dùng không ẩn được" role="img" aria-label="Đã khóa"><Icon d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" size={14} stroke={2} /></span> : null}
                               {r.isSel ? (
                                 <>
-                                  <button className={r.upCls} type="button" onClick={r.up} title="Lên một bậc" aria-label="Lên một bậc">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                      <path d="M6 15l6-6 6 6" />
-                                    </svg>
-                                  </button>
-                                  <button className={r.downCls} type="button" onClick={r.down} title="Xuống một bậc" aria-label="Xuống một bậc">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                      <path d="M6 9l6 6 6-6" />
-                                    </svg>
-                                  </button>
+                                  <button className={r.upCls} type="button" onClick={r.up} title="Lên một bậc" aria-label="Lên một bậc"><Icon d="M6 15l6-6 6 6" size={14} stroke={2.2} /></button>
+                                  <button className={r.downCls} type="button" onClick={r.down} title="Xuống một bậc" aria-label="Xuống một bậc"><Icon d="M6 9l6 6 6-6" size={14} stroke={2.2} /></button>
                                 </>
                               ) : null}
                             </span>
                           </div>
                         ))}
                         {g.empty ? (
-                          <div className="mt-0 mb-1 mr-0 ml-7.5 py-1.75 px-2.5 border border-dashed border-[#dfe3ea] rounded-lg text-xs text-muted">Chưa có mục. Kéo mục vào đây hoặc chọn nhóm này ở ô Nhóm của một mục.</div>
+                          <div className="mb-1 ml-8 py-1.5 px-2.5 border border-dashed border-line-strong rounded-md text-xs text-muted">Chưa có mục. Kéo mục vào đây hoặc chọn nhóm này ở ô Nhóm của một mục.</div>
                         ) : null}
                       </div>
                     ))}
                   </div>
                 </section>
-                <aside className={`${CARD} p-3.5 flex flex-col gap-3.5`} aria-label="Thuộc tính mục">
-                  <div className="flex gap-2.5 items-center">
-                    <span className="w-9.5 h-9.5 rounded-lg bg-primary-100 text-primary grid place-items-center flex-none">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d={pp.d} />
-                      </svg>
-                    </span>
-                    <div className="min-w-0"><b className="block text-base font-semibold text-strong leading-[1.3] mb-0.75">{pp.text}</b><span className={pp.srcCls}>{pp.srcText}</span></div>
+                <aside className={`${CARD} flex flex-col`} aria-label="Thuộc tính mục">
+                  <div className="p-4 flex flex-col gap-2 border-b border-line">
+                    <div className="flex gap-2.5 items-center">
+                      <span className="w-8 h-8 rounded-md bg-primary-50 text-primary grid place-items-center flex-none"><Icon d={pp.d} /></span>
+                      <h2 className="m-0 min-w-0 text-sm font-semibold text-strong truncate">{pp.text}</h2>
+                    </div>
+                    <div className="flex gap-1.5 flex-wrap"><span className={`${pp.srcCls} max-w-full`}>{pp.srcText}</span><span className={pp.inhCls}>{pp.inh}</span></div>
                   </div>
-                  <span className={`${pp.inhCls} self-start`}>{pp.inh}</span>
                   {pp.packOff ? (
-                    <div className="callout warn"><span>{pp.packMsg} <a href="#/PackManage">Quản lý gói</a></span></div>
+                    <div className="callout warn mx-4 mt-3"><span>{pp.packMsg} <a href="#/PackManage">Quản lý gói</a></span></div>
                   ) : null}
-                  <label className={MC_F}>
-                    <span className="text-xs font-semibold text-subtle">Nhãn</span>
-                    <input className={pp.inCls} value={pp.label} onChange={pp.setLabel} aria-label="Nhãn" />
-                  </label>
-                  {" "}
-                  {pp.emptyLabel ? (
-                    <span className="field-error -mt-2 mb-0 mx-0">Nhãn không được để trống.</span>
-                  ) : null}
-                  {" "}
-                  {pp.renamed ? (
-                    <small className="-mt-2">Tên gốc: {pp.orig} · <button className="link" type="button" onClick={pp.resetLabel}>Dùng tên gốc</button></small>
-                  ) : null}
-                  <div className={MC_F}>
-                    <span className="text-xs font-semibold text-subtle">Biểu tượng</span>
-                    <div className="grid grid-cols-[repeat(6,1fr)] gap-1">
-                      {(pp.icons || []).map((ic, i_ic) => (
-                        <button key={i_ic} className={ic.cls} type="button" onClick={ic.pick} aria-pressed={ic.on} aria-label="Chọn biểu tượng">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d={ic.d} />
-                          </svg>
-                        </button>
-                      ))}
+                  <div className="p-4 flex flex-col gap-4">
+                    <label className={MC_F}>
+                      <span className="af-label">Nhãn</span>
+                      <input className={pp.inCls} value={pp.label} onChange={pp.setLabel} aria-invalid={pp.emptyLabel || undefined} />
+                      {pp.emptyLabel ? <span className="af-err">Nhãn không được để trống.</span> : null}
+                      {pp.renamed ? <span className="text-xs text-muted">Tên gốc: {pp.orig} · <button className="link min-h-0 text-xs" type="button" onClick={pp.resetLabel}>Dùng tên gốc</button></span> : null}
+                    </label>
+                    <div className={MC_F} role="group" aria-label="Biểu tượng">
+                      <span className="af-label">Biểu tượng</span>
+                      <div className="grid grid-cols-6 gap-1">
+                        {(pp.icons || []).map((ic, i_ic) => (
+                          <button key={i_ic} className={ic.cls} type="button" onClick={ic.pick} aria-pressed={ic.on} aria-label={`Biểu tượng ${i_ic + 1}`}><Icon d={ic.d} /></button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className={MC_F}>
+                      <span className="af-label">Trang đích</span>
+                      <input className="input font-mono text-xs" value={pp.target} readOnly aria-label="Trang đích" />
+                      <span className="text-xs text-muted">{pp.targetSub}</span>
+                    </div>
+                    <div className={MC_F}>
+                      <span className="af-label">Nhóm</span>
+                      <div className="flex gap-1.5 items-center">
+                        <div className="flex-1 min-w-0 relative">
+                          <button className="sel-trigger" type="button" onClick={pp.toggleGrp} aria-haspopup="listbox" aria-expanded={pp.grpOpen} aria-label={`Nhóm: ${pp.group}`}><span className="sel-val">{pp.group}</span><ChevD /></button>
+                          {pp.grpOpen ? (
+                            <div className={`${POP_L} w-full`} role="listbox" aria-label="Nhóm">
+                              {(pp.groups || []).map((o, i_o) => (
+                                <button key={i_o} className={o.cls} type="button" role="option" onClick={o.pick}>{o.label}</button>
+                              ))}
+                            </div>
+                          ) : null}
+                        </div>
+                        <button className={pp.upCls} type="button" onClick={pp.up} title="Lên một bậc" aria-label="Lên một bậc"><Icon d="M6 15l6-6 6 6" stroke={2} /></button>
+                        <button className={pp.downCls} type="button" onClick={pp.down} title="Xuống một bậc" aria-label="Xuống một bậc"><Icon d="M6 9l6 6 6-6" stroke={2} /></button>
+                      </div>
+                      <span className="text-xs text-muted">{pp.posText}</span>
                     </div>
                   </div>
-                  <div className={MC_F}>
-                    <span className="text-xs font-semibold text-subtle">Trang đích</span>
-                    <div className="readonly-box min-h-9 py-1.5 px-2.5 rounded-lg text-xs [overflow-wrap:anywhere]"><span className="mono">{pp.target}</span></div>
-                    <small>{pp.targetSub}</small>
-                  </div>
-                  <div className={MC_F}>
-                    <span className="text-xs font-semibold text-subtle">Nhóm</span>
-                    <div className="flex gap-1.5 items-center">
-                      <div className="flex-1 min-w-0 relative">
-                        <button className="sel-trigger h-9 rounded-lg text-sm" type="button" onClick={pp.toggleGrp} aria-expanded={pp.grpOpen}>
-                          <span className="sel-val">{pp.group}</span>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M6 9l6 6 6-6" />
-                          </svg>
-                        </button>
-                        {pp.grpOpen ? (
-                          <div className={`${POP_L} w-full`} role="listbox">
-                            {(pp.groups || []).map((o, i_o) => (
-                              <button key={i_o} className={o.cls} type="button" role="option" onClick={o.pick}>{o.label}</button>
+                  <div className="p-4 border-t border-line flex flex-col gap-4">
+                    <div className={MC_F} role="group" aria-label="Hiện với vai trò">
+                      <span className="af-label">Hiện với vai trò</span>
+                      <div className="grid grid-cols-2 gap-y-2 gap-x-2.5">
+                        {(pp.roles || []).map((c, i_c) => (
+                          <label key={i_c} className="flex gap-2 items-center text-sm cursor-pointer"><input className="cb" type="checkbox" checked={c.on} onChange={c.toggle} />{c.label}</label>
+                        ))}
+                      </div>
+                      {pp.noRole ? <span className="af-err">Không vai trò nào thấy mục này.</span> : null}
+                    </div>
+                    <div className={MC_F}>
+                      <span className="af-label">Thứ tự riêng theo vai trò</span>
+                      {(pp.orders || []).map((o, i_o) => (
+                        <div key={i_o} className="flex flex-col gap-1">
+                          <span className="text-xs text-muted">{o.label}</span>
+                          <div className="segmented [&>button]:px-1 [&>button]:text-xs" role="radiogroup" aria-label={`Thứ tự với ${o.label}`}>
+                            {(o.opts || []).map((x, i_x) => (
+                              <button key={i_x} className={x.cls} type="button" role="radio" aria-checked={x.on} onClick={x.pick}>{x.label}</button>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                      {pp.noOrder ? <span className="text-xs text-muted">Chỉ áp dụng cho Lãnh đạo, Chuyên viên, Giám đốc.</span> : null}
+                    </div>
+                    <div className={MC_F}>
+                      <span className={FL}>Huy hiệu<HelpTip label="Giải thích huy hiệu">Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.</HelpTip></span>
+                      <div className="relative">
+                        <button className="sel-trigger" type="button" onClick={pp.toggleBadge} aria-haspopup="listbox" aria-expanded={pp.badgeOpen} aria-label={`Huy hiệu: ${pp.badge}`}><span className={pp.badgeCls}>{pp.badge}</span><ChevD /></button>
+                        {pp.badgeOpen ? (
+                          <div className={`${POP_L} w-full`} role="listbox" aria-label="Huy hiệu">
+                            {(pp.badges || []).map((o, i_o) => (
+                              <button key={i_o} className={o.cls} type="button" role="option" onClick={o.pick}>
+                                <span className="min-w-0"><b className={OPT_B}>{o.label}</b><span className={OPT_SMALL}>{o.sub}</span></span>
+                              </button>
                             ))}
                           </div>
                         ) : null}
                       </div>
-                      <button className={pp.upCls} type="button" onClick={pp.up} title="Lên một bậc" aria-label="Lên một bậc">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M6 15l6-6 6 6" />
-                        </svg>
-                      </button>
-                      {" "}
-                      <button className={pp.downCls} type="button" onClick={pp.down} title="Xuống một bậc" aria-label="Xuống một bậc">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M6 9l6 6 6-6" />
-                        </svg>
-                      </button>
                     </div>
-                    <small>{pp.posText}</small>
                   </div>
-                  <div className={MC_F}>
-                    <span className="text-xs font-semibold text-subtle">Hiện với vai trò</span>
-                    <div className="grid grid-cols-[1fr_1fr] gap-y-2 gap-x-2.5">
-                      {(pp.roles || []).map((c, i_c) => (
-                        <label key={i_c} className="flex gap-2 items-center text-sm cursor-pointer"><input className="cb" type="checkbox" checked={c.on} onChange={c.toggle} />{c.label}</label>
-                      ))}
-                    </div>
-                    {pp.noRole ? (
-                      <span className="field-error m-0">Không vai trò nào thấy mục này.</span>
-                    ) : null}
-                  </div>
-                  <div className={MC_F}>
-                    <span className="text-xs font-semibold text-subtle">Thứ tự riêng theo vai trò</span>
-                    {(pp.orders || []).map((o, i_o) => (
-                      <div key={i_o} className="flex flex-col gap-1">
-                        <small className="text-xs">{o.label}</small>
-                        <div className={SEG} role="radiogroup" aria-label={o.label}>
-                          {(o.opts || []).map((x, i_x) => (
-                            <button key={i_x} className={x.cls} type="button" role="radio" aria-checked={x.on} onClick={x.pick}>{x.label}</button>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                    {pp.noOrder ? (
-                      <small>Chỉ áp dụng cho Lãnh đạo, Chuyên viên, Giám đốc.</small>
-                    ) : null}
-                  </div>
-                  <div className={MC_F}>
-                    <span className="text-xs font-semibold text-subtle">Huy hiệu</span>
-                    <div className="relative">
-                      <button className="sel-trigger h-9 rounded-lg text-sm" type="button" onClick={pp.toggleBadge} aria-expanded={pp.badgeOpen}>
-                        <span className={pp.badgeCls}>{pp.badge}</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M6 9l6 6 6-6" />
-                        </svg>
-                      </button>
-                      {pp.badgeOpen ? (
-                        <div className={`${POP_L} w-full`} role="listbox">
-                          {(pp.badges || []).map((o, i_o) => (
-                            <button key={i_o} className={o.cls} type="button" role="option" onClick={o.pick}>
-                              <span><b className={OPT_B}>{o.label}</b><small className={OPT_SMALL}>{o.sub}</small></span>
-                            </button>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                    <small>Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.</small>
-                  </div>
-                  <div className="flex flex-col my-0 -mx-2.5">
-                    <label className="setting-row py-2 px-2.5">
-                      <span><b className="text-sm">Ẩn khỏi menu</b><small>{pp.hideSub}</small></span>
+                  <div className="px-4 py-2 border-t border-line flex flex-col">
+                    <label className="flex items-center gap-3 py-2 cursor-pointer">
+                      <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-fg">Ẩn khỏi menu</b><span className="block text-xs text-muted">{pp.hideSub}</span></span>
                       <input className="switch" type="checkbox" checked={pp.hidden} onChange={pp.toggleHidden} />
                     </label>
-                    {" "}
-                    <label className="setting-row py-2 px-2.5">
-                      <span><b className="text-sm">Khóa</b><small>Người dùng không ẩn được</small></span>
+                    <label className="flex items-center gap-3 py-2 cursor-pointer">
+                      <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-fg">Khóa</b><span className="block text-xs text-muted">Người dùng không ẩn được</span></span>
                       <input className="switch" type="checkbox" checked={pp.locked} onChange={pp.toggleLocked} />
                     </label>
                   </div>
                   {pp.hasActions ? (
-                    <div className="flex flex-col items-start gap-1 border-t border-t-line pt-2.5">
-                      {pp.canRevert ? (
-                        <button className="link inline-flex gap-1.5 items-center text-sm" type="button" onClick={pp.revert}>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" />
-                          </svg>
-                          Dùng lại cấu hình của Toàn tổ chức
-                        </button>
-                      ) : null}
-                      {" "}
-                      {pp.canRemove ? (
-                        <button className="btn sm danger-outline pl-0" type="button" onClick={pp.remove}>Gỡ khỏi menu</button>
-                      ) : null}
+                    <div className="flex flex-col items-start gap-1 px-4 py-3 border-t border-line">
+                      {pp.canRevert ? <button className="btn ghost sm -ml-2" type="button" onClick={pp.revert}><Icon d={I.undo} />Dùng lại cấu hình của Toàn tổ chức</button> : null}
+                      {pp.canRemove ? <button className="btn sm danger-outline -ml-2" type="button" onClick={pp.remove}>Gỡ khỏi menu</button> : null}
                     </div>
                   ) : null}
                 </aside>
-                <aside className={`${CARD} p-3 flex flex-col gap-2.5`} aria-label="Xem trước menu">
-                  <div className="row-between"><h3 className={H3}>Xem trước</h3><span className="chip chip-plain">{pvTag}</span></div>
-                  <div className={MC_F}>
-                    <span className="text-xs font-semibold text-subtle">Xem trước với vai trò</span>
-                    <div className={SEG} role="radiogroup" aria-label="Xem trước với vai trò">
+                <aside className={`${CARD} flex flex-col`} aria-label="Xem trước menu">
+                  <div className="flex items-center gap-2 px-4 py-3 border-b border-line"><h2 className={H3}>Xem trước</h2><span className="grow" /><span className="chip chip-plain">{pvTag}</span></div>
+                  <div className="p-3 flex flex-col gap-2">
+                    <div className="segmented [&>button]:px-1 [&>button]:text-xs" role="radiogroup" aria-label="Xem trước với vai trò">
                       {(pvRoles || []).map((x, i_x) => (
                         <button key={i_x} className={x.cls} type="button" role="radio" aria-checked={x.on} onClick={x.pick}>{x.label}</button>
                       ))}
                     </div>
                     <div className="relative">
-                      <button className="sel-trigger h-9 rounded-lg text-sm" type="button" onClick={togglePerson} aria-expanded={personOpen}>
-                        <span className={personCls}>{personText}</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M6 9l6 6 6-6" />
-                        </svg>
-                      </button>
+                      <button className="sel-trigger" type="button" onClick={togglePerson} aria-haspopup="listbox" aria-expanded={personOpen}><span className={personCls}>{personText}</span><ChevD /></button>
                       {personOpen ? (
-                        <div className={`${POP_R} w-65`} role="listbox">
+                        <div className={`${POP_R} w-65`} role="listbox" aria-label="Xem trước với một người">
                           <div className={POP_H}>Xem trước với một người</div>
                           {(people || []).map((o, i_o) => (
                             <button key={i_o} className={o.cls} type="button" role="option" onClick={o.pick}>
                               <span className="avatar w-7 h-7 text-xs">{o.ini}</span>
-                              <span><b className={OPT_B}>{o.name}</b><small className={OPT_SMALL}>{o.sub}</small></span>
+                              <span className="min-w-0"><b className={OPT_B}>{o.name}</b><span className={OPT_SMALL}>{o.sub}</span></span>
                             </button>
                           ))}
-                          {hasPerson ? (
-                            <div className={POP_F}><button className="link text-sm" type="button" onClick={clearPerson}>Xem theo vai trò</button></div>
-                          ) : null}
+                          {hasPerson ? <div className={POP_F}><button className="btn ghost sm w-full justify-start" type="button" onClick={clearPerson}>Xem theo vai trò</button></div> : null}
                         </div>
                       ) : null}
                     </div>
                   </div>
-                  <div className="border border-line rounded-xl bg-white pt-2.5 pb-1.5 px-1.5 flex flex-col gap-px">
-                    <div className="pt-0 pb-1.5 px-2 flex flex-col"><span className="wordmark text-base">MiraiKobo</span><small className="text-xs">{pvUnit}</small></div>
+                  <div className="mx-3 mb-3 p-1.5 rounded-md bg-subtle-bg flex flex-col gap-px" aria-label="Menu xem trước">
+                    <div className="pt-1 pb-1.5 px-2 flex flex-col"><span className="text-sm font-bold text-strong">MiraiKobo</span><span className="text-xs text-muted">{pvUnit}</span></div>
                     {(pvGroups || []).map((g, i_g) => (
                       <Fragment key={i_g}>
-                        {g.hasLabel ? (
-                          <div className="text-xs font-semibold text-muted pt-2 pb-0.75 px-2">{g.label}</div>
-                        ) : null}
+                        {g.hasLabel ? <div className="text-xs font-medium text-muted pt-2 pb-0.5 px-2">{g.label}</div> : null}
                         {(g.items || []).map((it, i_it) => (
-                          <div key={i_it} className="flex items-center gap-2 h-6.5 py-0 px-2 rounded-md text-xs font-medium text-subtle">
-                            <svg className="flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d={it.d} />
-                            </svg>
-                            <span className="overflow-hidden text-ellipsis whitespace-nowrap">{it.text}</span>
-                            {it.isNew ? (
-                              <span className={`${NB_NEW} ml-auto`}>Mới</span>
-                            ) : null}
-                            {it.hasBadge ? (
-                              <span className={`${NB} ml-auto bg-error-bg text-error`}>{it.badge}</span>
-                            ) : null}
+                          <div key={i_it} className="flex items-center gap-2 h-6.5 px-2 rounded-sm text-xs font-medium text-subtle">
+                            <Icon d={it.d} size={14} className="flex-none text-faint" />
+                            <span className="truncate">{it.text}</span>
+                            {it.isNew ? <span className={`${NB_NEW} ml-auto`}>Mới</span> : null}
+                            {it.hasBadge ? <span className={`${NB} ml-auto`}>{it.badge}</span> : null}
                           </div>
                         ))}
                       </Fragment>
                     ))}
-                    <div className="flex gap-2 items-center mt-1.5 p-2 rounded-md bg-bg min-w-0"><span className="avatar w-7 h-7 text-xs">{pvIni}</span><div className="min-w-0"><b className="block text-xs font-semibold text-strong leading-[1.3] whitespace-nowrap overflow-hidden text-ellipsis">{pvWho}</b><small className="text-xs">{pvWhoSub}</small></div></div>
+                    <div className="flex gap-2 items-center mt-1.5 p-2 border-t border-line min-w-0"><span className="avatar w-7 h-7 text-xs">{pvIni}</span><div className="min-w-0"><b className="block text-xs font-semibold text-strong truncate">{pvWho}</b><span className="block text-xs text-muted truncate">{pvWhoSub}</span></div></div>
                   </div>
                   {hasWhy ? (
-                    <div className="flex flex-col gap-0.5 text-xs text-muted py-0 px-0.5">
+                    <div className="flex flex-col gap-0.5 px-4 py-3 border-t border-line text-xs text-muted">
                       <b className="text-xs font-semibold text-subtle">Không hiện</b>
                       {(why || []).map((w, i_w) => (
                         <span key={i_w}>{w.t} · {w.w}</span>
@@ -1065,29 +866,23 @@ export default function MenuConfig() {
             </>
           ) : null}
           {isMine ? (
-            <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
+            <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
               <section className={CARD} aria-label="Mục trên menu của bạn">
-                <div className="flex items-center gap-2 py-3 px-3.5 border-b border-b-line">
-                  <div><h3 className={H3}>Mục trên menu của bạn</h3><small className="text-xs">Theo bố cục của Phòng CNTT. Thay đổi chỉ áp dụng cho bạn và hiện ngay ở thanh bên.</small></div>
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
+                  <h2 className={H3}>Mục trên menu của bạn</h2>
+                  <span className="text-xs text-muted">Theo bố cục của Phòng CNTT</span>
                   <span className="grow" />
-                  {" "}
-                  {restored ? (
-                    <span className="chip chip-ok">Đã khôi phục</span>
-                  ) : null}
-                  {" "}
-                  <button className="btn sm" type="button" onClick={restoreMine}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" />
-                    </svg>
-                    Khôi phục mặc định của đơn vị
-                  </button>
+                  <button className="btn sm" type="button" onClick={restoreMine}><Icon d={I.undo} />Khôi phục mặc định của đơn vị</button>
                 </div>
-                <div className={`${MCOLS} pt-2.5 pb-1.5 pr-4.5 pl-7 text-xs font-semibold text-muted text-center border-b border-b-[#f0f1f4]`} aria-hidden="true"><span /><span /><span className="text-left">Mục</span><span>Ghim</span><span>Thứ tự</span><span className="text-right">Hiện</span></div>
+                <div className={`${MCOLS} items-center h-8 pr-4 pl-7 text-xs font-medium text-muted text-center bg-subtle-bg border-b border-line`}>
+                  <span /><span /><span className="text-left">Mục</span><span>Ghim</span><span>Thứ tự</span>
+                  <span className="inline-flex items-center justify-end gap-1">Hiện<HelpTip label="Giải thích cột Hiện" align="end">Mục đã ẩn vẫn tìm được bằng Ctrl+K. Mục đơn vị đã khóa thì không ẩn được.</HelpTip></span>
+                </div>
                 {(mineGroups || []).map((g, i_g) => (
-                  <div key={i_g} className={i_g ? 'border-t border-t-[#f0f1f4]' : undefined}>
-                    <div className="flex items-center gap-2 h-10 py-0 pr-4.5 pl-4 text-sm font-semibold text-strong">
+                  <div key={i_g} className={i_g ? 'border-t border-line' : undefined} role="group" aria-label={g.label}>
+                    <div className="flex items-center gap-2 h-10 pr-4 pl-4 text-sm font-semibold text-strong">
                       <span>{g.label}</span>
-                      <small className="font-medium">{g.n}</small>
+                      <span className="text-xs font-normal text-muted tabular-nums">{g.n}</span>
                       <span className="grow" />
                       <label className="flex items-center gap-2 text-xs font-medium text-muted cursor-pointer">
                         <span>Thu gọn trên menu</span>
@@ -1095,54 +890,24 @@ export default function MenuConfig() {
                       </label>
                     </div>
                     {(g.items || []).map((r, i_r) => (
-                      <div key={i_r} className={`${MCOLS} items-center h-9 py-0 pr-4.5 pl-7 text-sm hover:bg-subtle-bg`}>
-                        <span className="text-faint inline-flex cursor-grab" title="Kéo để sắp xếp">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">
-                            <path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />
-                          </svg>
-                        </span>
-                        {" "}
-                        <svg className={r.icCls} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d={r.d} />
-                        </svg>
-                        {" "}
+                      <div key={i_r} className={`${MCOLS} items-center h-9 pr-4 pl-7 text-sm hover:bg-subtle-bg`}>
+                        <Grip title="Kéo để sắp xếp" />
+                        <Icon d={r.d} className={r.icCls} />
                         <span className={LB}>
                           <span className={r.lbCls}>{r.text}</span>
-                          {r.isNew ? (
-                            <span className={`${NB_NEW} ml-0`}>Mới</span>
-                          ) : null}
+                          {r.isNew ? <span className={NB_NEW}>Mới</span> : null}
                         </span>
-                        {" "}
-                        <button className={r.pinCls} type="button" onClick={r.pin} title={r.pinTip} aria-label={r.pinTip} aria-pressed={r.pinned}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M12 17v5M8 3h8l-1.5 6L18 12H6l3.5-3z" />
-                          </svg>
-                        </button>
-                        {" "}
+                        <button className={r.pinCls} type="button" onClick={r.pin} title={r.pinTip} aria-label={`${r.pinTip}: ${r.text}`} aria-pressed={r.pinned}><Icon d="M12 17v5M8 3h8l-1.5 6L18 12H6l3.5-3z" /></button>
                         <span className="flex gap-0.5 justify-center">
-                          <button className={r.upCls} type="button" onClick={r.up} title="Lên một bậc" aria-label="Lên một bậc">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M6 15l6-6 6 6" />
-                            </svg>
-                          </button>
-                          <button className={r.downCls} type="button" onClick={r.down} title="Xuống một bậc" aria-label="Xuống một bậc">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M6 9l6 6 6-6" />
-                            </svg>
-                          </button>
+                          <button className={r.upCls} type="button" onClick={r.up} title="Lên một bậc" aria-label={`Đưa ${r.text} lên`}><Icon d="M6 15l6-6 6 6" size={14} stroke={2.2} /></button>
+                          <button className={r.downCls} type="button" onClick={r.down} title="Xuống một bậc" aria-label={`Đưa ${r.text} xuống`}><Icon d="M6 9l6 6 6-6" size={14} stroke={2.2} /></button>
                         </span>
-                        {" "}
                         <span className="flex items-center justify-end gap-1.5 text-muted">
-                          {r.free ? (
-                            <input className="switch" type="checkbox" checked={r.shown} onChange={r.toggle} aria-label={r.aria} />
-                          ) : null}
-                          {" "}
+                          {r.free ? <input className="switch" type="checkbox" checked={r.shown} onChange={r.toggle} aria-label={r.aria} /> : null}
                           {r.locked ? (
                             <span className="inline-flex gap-1.5 items-center" title="Đơn vị đã khóa mục này nên bạn không ẩn được">
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" />
-                              </svg>
-                              <input className="switch opacity-45 cursor-not-allowed" type="checkbox" defaultChecked disabled aria-label="Mục bị khóa" />
+                              <Icon d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" size={14} stroke={2} />
+                              <input className="switch opacity-45 cursor-not-allowed" type="checkbox" defaultChecked disabled aria-label={`${r.text}: đơn vị đã khóa`} />
                             </span>
                           ) : null}
                         </span>
@@ -1152,49 +917,38 @@ export default function MenuConfig() {
                 ))}
               </section>
               <div className="flex flex-col gap-4">
-                <section className={`${CARD} py-3.5 px-4`} aria-label="Đã ghim">
-                  <div className="row-between"><h3 className={H3}>Đã ghim</h3><small>{pinCount}</small></div>
+                <section className={`${CARD} px-4 py-3`} aria-label="Đã ghim">
+                  <div className="flex items-center gap-2"><h2 className={H3}>Đã ghim</h2><span className="grow" /><span className="text-xs text-muted tabular-nums">{pinCount}</span></div>
                   {hasPins ? (
                     <ul className={UL}>
                       {(pins || []).map((p, i_p) => (
                         <li key={i_p} className={UL_LI}>
-                          <svg className="text-muted flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d={p.d} />
-                          </svg>
-                          <span className="flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">{p.text}</span>
-                          <button className="icon-btn w-7 h-7" type="button" onClick={p.unpin} title="Bỏ ghim" aria-label="Bỏ ghim">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M6 6l12 12M18 6 6 18" />
-                            </svg>
-                          </button>
+                          <Icon d={p.d} className="text-muted flex-none" />
+                          <span className="flex-1 min-w-0 truncate">{p.text}</span>
+                          <button className="icon-btn" type="button" onClick={p.unpin} title="Bỏ ghim" aria-label={`Bỏ ghim ${p.text}`}><Icon d={IC.x} size={14} stroke={2} /></button>
                         </li>
                       ))}
                     </ul>
                   ) : null}
-                  {noPins ? (
-                    <p className="small muted mt-2 mb-0 mx-0">Chưa ghim mục nào. Bấm biểu tượng ghim ở danh sách để đưa mục lên đầu menu.</p>
-                  ) : null}
+                  {noPins ? <EmptyState compact icon={I.menu} title="Chưa ghim mục nào">Bấm biểu tượng ghim ở danh sách để đưa mục lên đầu menu.</EmptyState> : null}
                 </section>
-                <section className={`${CARD} py-3.5 px-4`} aria-label="Gần đây">
-                  <div className="row-between"><h3 className={H3}>Gần đây</h3></div>
+                <section className={`${CARD} px-4 py-3`} aria-label="Gần đây">
+                  <h2 className={H3}>Gần đây</h2>
                   <ul className={UL}>
                     {(recent || []).map((p, i_p) => (
                       <li key={i_p} className={UL_LI}>
-                        <svg className="text-muted flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d={p.d} />
-                        </svg>
-                        <span className="flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">{p.text}</span>
-                        <small className="flex-none">{p.at}</small>
-                        <button className="link min-h-0 text-sm flex-none min-w-13 text-right" type="button" onClick={p.pin}>{p.pinText}</button>
+                        <Icon d={p.d} className="text-muted flex-none" />
+                        <span className="flex-1 min-w-0 truncate">{p.text}</span>
+                        <span className="flex-none text-xs text-muted tabular-nums">{p.at}</span>
+                        <button className="btn ghost sm flex-none min-w-16" type="button" onClick={p.pin}>{p.pinText}</button>
                       </li>
                     ))}
                   </ul>
-                  <label className="setting-row mt-1.5 -mb-1.5 -mx-2.5">
-                    <span><b>Hiện Gần đây trên menu</b><small>3 trang mở gần nhất, ngay dưới mục đã ghim</small></span>
+                  <label className="flex items-center gap-3 pt-3 mt-1 border-t border-line cursor-pointer">
+                    <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-fg">Hiện Gần đây trên menu</b><span className="block text-xs text-muted">3 trang mở gần nhất, ngay dưới mục đã ghim</span></span>
                     <input className="switch" type="checkbox" checked={recentOn} onChange={toggleRecent} />
                   </label>
                 </section>
-                <p className="small muted my-0 mx-1">Mục đã ẩn vẫn tìm được bằng Ctrl+K.</p>
               </div>
             </div>
           ) : null}
@@ -1206,19 +960,12 @@ export default function MenuConfig() {
         </svg>
         <span>Trợ lý</span>
       </button>
-      {dlgOpen ? (
-        <div className="dlg-backdrop">
-          <div className="dlg" role="dialog" aria-modal="true" aria-labelledby="mc-pub-t">
-            <h3 id="mc-pub-t">{dlgTitle}</h3>
-            <p>{dlgBody}</p>
-            <p className="small muted">{dlgNote}</p>
-            <div className="dlg-actions">
-              <button className="btn" type="button" onClick={closeDlg}>Hủy</button>
-              <button className="btn primary" type="button" onClick={publish}>Xuất bản</button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <Modal open={dlgOpen} title={dlgTitle} onClose={closeDlg} width={440}
+        footer={<><button className="btn" type="button" onClick={closeDlg}>Hủy</button><button className="btn primary" type="button" onClick={publish}>Xuất bản</button></>}>
+        <p className="m-0 text-fg">{dlgBody}</p>
+        <p className="m-0 text-muted">{dlgNote}</p>
+      </Modal>
+      {restored ? <Toast onDone={clearRestored}>Đã khôi phục mặc định của đơn vị</Toast> : null}
     </div>
   );
 }
