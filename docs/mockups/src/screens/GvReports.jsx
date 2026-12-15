@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState, css } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, HelpTip, Tip, EmptyState, Toolbar, SearchInput, Toast, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -73,56 +74,52 @@ const fold = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-
 const n2 = (x) => x.toFixed(2).replace('.', ',');
 const n1 = (x) => x.toFixed(1).replace('.', ',');
 const thou = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-const pc = (a, b) => b ? n1(a / b * 100) + '%' : '—';
+const pc = (a, b) => b ? n1(a / b * 100) + '%' : '–';
 
 /* ---------- Lớp Tailwind dùng chung trong màn ---------- */
-// Nhóm chip; nút lọc dạng viên thuốc (FB_ON là đang chọn).
-const CHIPS = 'flex gap-1.5 items-center flex-wrap';
-const FB = 'inline-flex gap-1 items-center h-7 py-0 px-2.5 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer whitespace-nowrap';
-const FB_OFF = ' bg-white border-line-strong text-fg [font-weight:inherit]';
-const FB_ON = ' bg-primary-100 border-primary-200 text-primary font-semibold';
-// Thẻ báo cáo trong danh mục; IT_ON là đang chọn.
-const IT = 'flex flex-col gap-1.5 items-start rounded-xl [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit text-left cursor-pointer min-w-0';
-const IT_OFF = ' py-2.25 px-2.75 border-[1.5px] border-line bg-white hover:border-primary-200';
-const IT_ON = ' py-[8.5px] px-[10.5px] border-2 border-primary bg-primary-50';
+// Khối nền trắng có viền; PH_ROW dòng tiêu đề của khối bảng; HD tiêu đề khối.
+const PANEL = 'border border-line rounded-lg bg-white min-w-0';
+const PH_ROW = 'flex items-center gap-2 px-4 py-3 border-b border-line flex-wrap min-h-13';
+const HD = 'm-0 text-sm font-semibold text-strong';
+// Dải chỉ số: một khung chia bằng đường kẻ.
+const KPIS = 'grid border border-line rounded-lg bg-white divide-x divide-line';
+const KPI = 'flex flex-col gap-0.5 p-3 min-w-0';
+const KPI_L = 'text-xs text-muted truncate';
+const KPI_N = 'text-xl font-semibold text-strong tabular-nums';
+// Chip gợi ý tìm dạng nút; QCHIP_ON là đang chọn.
+const QCHIP = 'chip border cursor-pointer ';
+const QCHIP_ON = 'chip-info border-primary-200';
+const QCHIP_OFF = 'bg-white border-line text-subtle hover:border-line-strong hover:text-strong';
+// Phân đoạn rộng theo nội dung (nhiều lựa chọn dài).
+const SEG_FIT = 'segmented [grid-auto-columns:max-content]';
 // Ô màu chú giải (màu đặt riêng).
-const SW = 'inline-block w-2.5 h-2.5 rounded-sm mr-1 align-[-1px]';
-// Thanh xếp chồng (chiều cao đặt riêng) và đoạn của nó.
-const STACK = 'flex rounded-full overflow-hidden bg-sunken';
+const SW = 'inline-block w-2.5 h-2.5 rounded-sm mr-1.5 align-[-1px]';
+// Thanh xếp chồng và đoạn của nó.
+const STACK = 'flex gap-0.5 rounded-sm overflow-hidden';
 const STACK_I = 'block h-full';
 // Dòng chỉ số có thanh nhỏ (cột đặt riêng): số và phần trăm căn phải.
-const LI = 'grid gap-2.5 items-center text-sm py-1.25 px-0 border-b border-b-[#f1f2f5] last:border-b-0';
-const LI_B = 'text-right text-strong tabular-nums';
-const LI_P = 'muted text-right tabular-nums text-xs';
-const MINI = 'h-2 rounded-full bg-sunken overflow-hidden';
+const LI = 'grid gap-3 items-center text-sm py-1.5 border-b border-line last:border-b-0';
+const LI_B = 'text-right text-strong font-medium tabular-nums';
+const LI_P = 'text-right tabular-nums text-xs text-muted';
+const MINI = 'h-1.5 rounded-full bg-sunken overflow-hidden';
 const MINI_I = 'block h-full rounded-full bg-primary';
-// Hàng của các bảng dạng lưới (cột đặt riêng từng bảng).
-const ROW = 'grid items-center text-sm border-b border-b-[#f1f2f5] min-w-0';
-const ROW_H = ROW + ' bg-subtle-bg';
-const ROW_F = 'grid items-center text-sm border-b-0 min-w-0 bg-subtle-bg';
-const ROW_CLICK = ' cursor-pointer hover:bg-subtle-bg';
-// Ô của hàng: TH tiêu đề, TD dữ liệu, TF dòng tổng; N số căn phải, CC căn giữa, BAD số xấu.
-const TD = 'py-2 px-2.5 min-w-0 overflow-hidden';
-const TH = TD + ' text-subtle font-medium text-xs leading-[1.3]';
-const TF = TD + ' font-semibold text-strong';
-const N = ' text-right tabular-nums';
-const CC = ' text-center tabular-nums';
+// Ô bảng: N số căn phải, CC căn giữa, BAD số xấu, GL vạch chia nhóm cột.
+const N = 'text-right tabular-nums';
+const CC = 'text-center tabular-nums';
 const BAD = ' text-error font-semibold';
-// Thẻ chỉ số: nhãn, giá trị, ghi chú; KPI_WHO là thẻ người đang xem.
-const KPI_0 = 'border border-line rounded-lg bg-white py-3 px-4 flex min-w-0';
-const KPI = KPI_0 + ' flex-col gap-px';
-const KPI_WHO = KPI_0 + ' gap-3 items-center';
-const KPI_B = 'text-strong font-semibold tabular-nums leading-[1.3]';
-const KPI_S = 'text-muted text-xs';
+const GL = ' border-l border-line';
+// Dòng tổng của bảng.
+const TF = 'bg-subtle-bg font-semibold text-strong';
 // Thanh mức KNL: được giao (nền) và đã hoàn thành (đè lên).
-const LVBAR_I = 'absolute left-0 top-0 bottom-0 rounded-md';
-// Ô giải thích thành phần điểm.
-const PART = 'border border-line rounded-xl py-2.5 px-3 text-xs text-subtle leading-[1.5]';
-// Hạng; hạng nhất tô đậm.
-const RANK = 'inline-flex w-6 h-6 rounded-full items-center justify-center font-bold text-xs';
+const LVBAR_I = 'absolute left-0 top-0 bottom-0 rounded-sm';
+// Hạng; hạng nhất tô màu nhấn.
+const RANK = 'inline-flex w-5 h-5 rounded-full items-center justify-center font-semibold text-xs tabular-nums';
+// Nút chọn trong bảng (tên báo cáo, tên người): chữ thường, bấm được bằng bàn phím.
+const ROW_BTN = 'p-0 border-0 bg-transparent text-left cursor-pointer text-sm font-medium text-strong hover:text-primary';
+const DL = 'M12 3v12M7 10l5 5 5-5M5 21h14';
 /* ---------- Danh mục báo cáo ---------- */
 const GROUPS = [['cv', 'Công việc'], ['bct', 'Báo cáo tuần'], ['da', 'Dự án'], ['dg', 'Đánh giá'], ['kq', 'Kết quả và đơn vị']];
-const BK = { view: ['Danh sách', 'chip chip-info'], page: ['Tổng hợp', 'chip chip-ok'] };
+const BK = { view: ['Danh sách', 'chip chip-plain'], page: ['Tổng hợp', 'chip chip-info'] };
 const R = (id, grp, name, b, ex, src, desc, filters, cols, who, open, note) => ({ id, grp, name, code: id, b, ex, src, desc, filters, cols, who, open: open || null, note: note || '' });
 const LD = 'Lãnh đạo, Chuyên viên (phòng mình); Giám đốc (nhánh)';
 const REPORTS = [
@@ -154,7 +151,7 @@ const PKG_G = { cv: 'Giao việc', bct: 'Báo cáo tuần', da: 'Dự án', dg: 
 const PKG = { 'cv-by-competency': 'Giao việc, Khung năng lực và đánh giá KNL', retrospective: 'Hồi tố', 'task-documents': 'Kho tài liệu', 'pending-approval': 'Giao việc và các gói có loại hồ sơ', 'knl-allocation': 'Khung năng lực và đánh giá KNL', 'knl-history': 'Khung năng lực và đánh giá KNL', 'knl-period-summary': 'Khung năng lực và đánh giá KNL', 'ket-qua-cv': 'Giao việc, Dự án, Khung năng lực và đánh giá KNL' };
 
 /* ---------- Báo cáo mẫu: tình hình công việc ---------- */
-const STC = { 'Hoàn thành': ['chip chip-ok', 'bg-success'], 'Đang thực hiện': ['chip chip-info', 'bg-primary'], 'Chờ duyệt': ['chip chip-info', 'bg-[#7d97cf]'], 'Chờ duyệt hoàn thành': ['chip chip-warn', 'bg-[#d18a1c]'], 'Nháp': ['chip chip-plain', 'bg-[#9aa1ad]'], 'Đã hủy': ['chip chip-plain', 'bg-[#d5d9e0]'] };
+const STC = { 'Hoàn thành': ['chip chip-ok', 'bg-success'], 'Đang thực hiện': ['chip chip-info', 'bg-primary'], 'Chờ duyệt': ['chip chip-info', 'bg-[#7d97cf]'], 'Chờ duyệt hoàn thành': ['chip chip-warn', 'bg-warning-solid'], 'Nháp': ['chip chip-plain', 'bg-faint'], 'Đã hủy': ['chip chip-plain', 'bg-line-strong'] };
 const DUEC = { 'Bình thường': 'chip chip-ok', 'Sắp hết thời lượng': 'chip chip-warn', 'Quá hạn': 'chip chip-err', 'Hoàn thành muộn': 'chip chip-err' };
 const SMP = {
   q4: { label: 'Quý 4/2026', file: 'tinh_hinh_cong_viec_quy_4_2026.xlsx', range: '01/10 – 31/12/2026',
@@ -169,7 +166,8 @@ const DUE = [['Bình thường', 8], ['Sắp hết thời lượng', 3], ['Quá 
 /* ---------- Kết quả công việc (6 tháng cuối 2026) ---------- */
 const LVLS = ['P1+', 'P1', 'P1-', 'P2+', 'P2', 'P2-', 'P3+', 'P3', 'P3-'];
 const HESO = { 'P1+': 0.9, 'P1': 0.85, 'P1-': 0.8, 'P2+': 0.75, 'P2': 0.7, 'P2-': 0.65, 'P3+': 0.6, 'P3': 0.55, 'P3-': 0.5 };
-const MIXC = { 'P1': 'bg-primary', 'P2+': 'bg-[#7d97cf]', 'P2': 'bg-[#5aa98a]', 'P2-': 'bg-[#d18a1c]', 'P3+': 'bg-[#9aa1ad]' };
+// Thang xanh theo thứ bậc mức KNL (màu dữ liệu): P1 đậm nhất.
+const MIXC = { 'P1': 'bg-primary', 'P2+': 'bg-[#4a6fc0]', 'P2': 'bg-[#7d97cf]', 'P2-': 'bg-[#a8bbe3]', 'P3+': 'bg-primary-200' };
 const PEOPLE = [
   { id: 'ha', ini: 'PH', name: 'Phạm Thu Hà', role: 'Chuyên viên', knl: 'P2+', pi: 1.12, ct: 9, ph: 4, xong: 6, stars: 26, late: 1, lv: { 'P2+': [260, 170], 'P2': [150, 100], 'P3+': [90, 50] } },
   { id: 'long', ini: 'ĐL', name: 'Đỗ Văn Long', role: 'Chuyên viên', knl: 'P2', pi: 0.94, ct: 9, ph: 3, xong: 5, stars: 21, late: 1, lv: { 'P2+': [140, 70], 'P2': [300, 180], 'P2-': [80, 50] } },
@@ -208,6 +206,47 @@ const UNITS = [
   U('cnhc', 'Phòng Hành chính Chi nhánh', 'CTD.CNMT.PHC', 'cnmt', [18, 5, 0, 13], Z)
 ];
 
+const HESO_TXT = LVLS.map((l) => l + ' ' + n2(HESO[l])).join(', ');
+const HELP = (
+  <>
+    <h3>Danh mục</h3>
+    <p>Mỗi báo cáo lấy dữ liệu từ một gói. Đơn vị chưa cài gói thì báo cáo của gói đó không có trong danh mục.</p>
+    <dl>
+      <dt>Danh sách</dt><dd>Kiểu xem khóa theo bộ lọc của báo cáo, xuất được Excel.</dd>
+      <dt>Tổng hợp</dt><dd>Trang có biểu đồ và bảng tổng hợp.</dd>
+    </dl>
+    <h3>Phạm vi dữ liệu</h3>
+    <p>Lãnh đạo và Chuyên viên xem số liệu của phòng mình. Giám đốc xem các đơn vị trong nhánh và có thêm Tổng hợp đơn vị. Báo cáo chỉ đọc, không sửa dữ liệu.</p>
+    <h3>Xuất Excel</h3>
+    <p>Xuất trực tiếp tới 5.000 dòng. Nhiều hơn thì hệ thống xuất nền và gửi tệp vào Thông báo. Tệp giữ 7 ngày ở Lịch sử xuất.</p>
+    <h3>Tình hình công việc</h3>
+    <ul>
+      <li>Hoàn thành muộn tính trên số việc đã hoàn thành trong kỳ.</li>
+      <li>Cột Khác gồm Chờ duyệt, Chờ duyệt hoàn thành, Nháp, Đã hủy.</li>
+      <li>Tỷ trọng chủ trì = số việc chủ trì ÷ tổng việc của phòng.</li>
+    </ul>
+    <h3>Kết quả công việc</h3>
+    <ul>
+      <li>Khối lượng = tỷ trọng KNL × tỷ lệ tham gia. Dự án chưa nghiệm thu tính theo tiến độ việc chi tiết đã duyệt.</li>
+      <li>Mức KNL và hệ số Pi lấy theo giai đoạn hiệu lực tại ngày cuối kỳ.</li>
+    </ul>
+    <h3>Điểm hiệu quả</h3>
+    <p>Điểm = 60% × C + 20% × Q + 20% × T, xét thi đua 6 tháng. Bảng xếp hạng không gồm Lãnh đạo phòng.</p>
+    <dl>
+      <dt>C</dt><dd>Đóng góp: Σ % khối lượng hoàn thành so với phòng tại từng mức KNL × hệ số mức ({HESO_TXT}).</dd>
+      <dt>Q</dt><dd>Chất lượng: Sao TB ÷ 5 × 100. Sao TB = tổng số sao lãnh đạo chấm khi duyệt hoàn thành ÷ số việc đã hoàn thành.</dd>
+      <dt>T</dt><dd>Tiến độ: (1 − Tỷ lệ trễ hạn) × 100. Tỷ lệ trễ hạn = số việc hoàn thành trễ ÷ số việc đã hoàn thành.</dd>
+    </dl>
+    <ul>
+      <li>Công việc tính vào % khối lượng hoàn thành khi lãnh đạo đã duyệt hoàn thành; dự án chưa nghiệm thu tính theo tiến độ.</li>
+      <li>Trễ hạn: ngày gửi yêu cầu hoàn thành được duyệt muộn hơn hạn (hạn đã gồm gia hạn được duyệt). Dự án không tính trễ.</li>
+      <li>"Không xếp hạng" khi chưa có việc hoàn thành được chấm sao, không có nghĩa là 0 điểm.</li>
+    </ul>
+    <h3>Xem trước với vai trò</h3>
+    <p>Người quản lý trang của gói xem menu, tab và số liệu theo từng vai trò: Lãnh đạo, Chuyên viên, Giám đốc.</p>
+  </>
+);
+
 function useGvReports() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -229,20 +268,19 @@ function useGvReports() {
   const openReport = (o) => () => set({ tab: o.tab });
   const isGdLocked = S.open && S.open.tab === 'gd' && role !== 'gd';
   const cat = {
-    q, setQ: (e) => set({ q: val(e) }), hasQ: !!q, clearQ: () => set({ q: '' }),
+    q, setQ: (x) => set({ q: typeof x === 'string' ? x : val(x) }), hasQ: !!q, clearQ: () => set({ q: '' }),
     count: shownR.length + ' / ' + REPORTS.length + ' báo cáo',
-    sugs: SUGS.map((t) => ({ t, cls: FB + (q === t ? FB_ON : FB_OFF), pick: () => set({ q: q === t ? '' : t }) })),
-    groups: [['all', 'Tất cả']].concat(GROUPS).map(([id, label]) => ({ label, n: id === 'all' ? hits.length : hits.filter((r) => r.grp === id).length, cls: FB + (id === grp ? FB_ON : FB_OFF), pick: () => set({ grp: id }) })),
+    sugs: SUGS.map((t) => ({ t, on: q === t, pick: () => set({ q: q === t ? '' : t }) })),
+    groups: [['all', 'Tất cả']].concat(GROUPS).map(([id, label]) => ({ id, label, n: id === 'all' ? hits.length : hits.filter((r) => r.grp === id).length, on: id === grp, pick: () => set({ grp: id }) })),
     empty: shownR.length === 0,
     sections: GROUPS.map(([id, label]) => {
       const items = shownR.filter((r) => r.grp === id);
-      return { label, n: items.length, items: items.map((r) => ({ name: r.name, bLabel: BK[r.b][0], bChip: BK[r.b][1], eLabel: eLabel(r), eChip: r.ex ? 'chip chip-plain' : 'chip chip-warn', cls: IT + (r.id === S.id ? IT_ON : IT_OFF), pick: () => set({ rpt: r.id }) })) };
+      return { label, n: items.length, items: items.map((r) => ({ id: r.id, name: r.name, code: r.code, bLabel: BK[r.b][0], bChip: BK[r.b][1], eLabel: eLabel(r), ex: !!r.ex, on: r.id === S.id, pick: () => set({ rpt: r.id }) })) };
     }).filter((x) => x.n > 0)
   };
   const sel = {
-    grp: GROUPS.find((g) => g[0] === S.grp)[1], name: S.name, bLabel: BK[S.b][0], bChip: BK[S.b][1], eLabel: eLabel(S), eChip: S.ex ? 'chip chip-plain' : 'chip chip-warn',
-    kv: [{ k: 'Mô tả', v: S.desc }, { k: 'Nguồn dữ liệu', v: S.src }, { k: 'Dữ liệu từ gói', v: PKG[S.id] || PKG_G[S.grp] }, { k: 'Bộ lọc', v: S.filters }, { k: 'Cột', v: S.cols }, { k: 'Người xem', v: S.who }, { k: 'Mã báo cáo', v: S.code }],
-    hasNote: !!S.note, note: S.note,
+    grp: GROUPS.find((g) => g[0] === S.grp)[1], name: S.name, bLabel: BK[S.b][0], bChip: BK[S.b][1], eLabel: eLabel(S),
+    kv: [{ k: 'Mô tả', v: S.desc }, { k: 'Nguồn dữ liệu', v: S.src }, { k: 'Dữ liệu từ gói', v: PKG[S.id] || PKG_G[S.grp] }, { k: 'Bộ lọc', v: S.filters }, { k: 'Cột', v: S.cols }, { k: 'Người xem', v: S.who }].concat(S.note ? [{ k: 'Giới hạn xuất', v: S.note }] : []).concat([{ k: 'Mã báo cáo', v: S.code, mono: true }]),
     isBtn: !isGdLocked && !(S.open && S.open.href), isHref: !!(S.open && S.open.href), href: (S.open && S.open.href) || '#',
     openLabel: S.open ? S.open.label : 'Mở báo cáo', open: S.open && S.open.tab ? openReport(S.open) : noop, locked: isGdLocked
   };
@@ -256,16 +294,16 @@ function useGvReports() {
   const exps = s.exps || {};
   const sumCol = (i) => D.people.reduce((x, p) => x + p[i], 0);
   const smp = {
-    dept: role === 'gd' ? 'Phòng Tổng hợp ▾' : 'Phòng Tổng hợp',
-    periods: [['q4', 'Quý 4/2026'], ['year', 'Năm 2026']].map(([id, label]) => ({ label, on: id === per, cls: id === per ? 'on' : '', pick: () => set({ per: id }) })),
+    deptPick: role === 'gd',
+    periods: [['q4', 'Quý 4/2026'], ['year', 'Năm 2026']].map(([id, label]) => ({ label, on: id === per, pick: () => set({ per: id }) })),
     range: D.range, total,
     exp: () => set({ exps: { ...exps, [per]: true }, toast: 'Đã tạo ' + D.file + ' · tệp giữ 7 ngày ở Lịch sử xuất.' }),
     exported: !!exps[per], file: D.file, fileNote: '2 trang tính: Trạng thái (6 dòng), Nhân sự (4 dòng) · tệp giữ 7 ngày',
     stack: D.status.filter((r) => r[1] > 0).map(([l, n]) => ({ t: l + ': ' + n, cls: STC[l][1], st: 'width: ' + (n / total * 100).toFixed(2) + '%' })),
     status: D.status.map(([l, n]) => ({ l, n, chip: STC[l][0], p: pc(n, total), st: 'width: ' + (n / total * 100).toFixed(1) + '%' })),
     openN,
-    due: DUE.map(([l, n]) => ({ l, n, chip: DUEC[l], p: pc(n, openN), st: 'width: ' + (n / openN * 100).toFixed(1) + '%' })).concat([{ l: 'Hoàn thành muộn', n: D.late, chip: DUEC['Hoàn thành muộn'], p: pc(D.late, doneN), st: 'width: ' + (D.late / doneN * 100).toFixed(1) + '%' }]),
-    people: D.people.map(([name, r, ct, ph, dth, ht, qh, sh, khac]) => ({ name, role: r, ct, ph, dth, ht, qh, sh, khac, qhCls: TD + N + (qh ? BAD : ''), share: pc(ct, total), st: 'width: ' + (ct / total * 100).toFixed(1) + '%' })),
+    due: DUE.map(([l, n]) => ({ l, n, chip: DUEC[l], p: pc(n, openN), st: 'width: ' + (n / openN * 100).toFixed(1) + '%' })).concat([{ l: 'Hoàn thành muộn', n: D.late, chip: DUEC['Hoàn thành muộn'], p: pc(D.late, doneN), st: 'width: ' + (D.late / doneN * 100).toFixed(1) + '%', tip: 'Tính trên số việc đã hoàn thành trong kỳ.' }]),
+    people: D.people.map(([name, r, ct, ph, dth, ht, qh, sh, khac]) => ({ name, role: r, ct, ph, dth, ht, qh, sh, khac, qhCls: N + (qh ? BAD : ''), share: pc(ct, total), st: 'width: ' + (ct / total * 100).toFixed(1) + '%' })),
     sum: { ct: sumCol(2), ph: sumCol(3), dth: sumCol(4), ht: sumCol(5), qh: sumCol(6), sh: sumCol(7), khac: sumCol(8) }
   };
   
@@ -285,8 +323,8 @@ function useGvReports() {
     return { p, c, sao, qv, tyle, tv, score };
   }).sort((a, b) => b.score - a.score);
   const res = {
-    modes: [['phong', 'Thống kê phòng'], ['canhan', 'Thống kê cá nhân'], ['hieuqua', 'Hiệu quả công việc']].map(([id, label]) => ({ label, on: id === rv, cls: id === rv ? 'on' : '', pick: () => set({ rv: id }) })),
-    kys: [['Tháng này', false, 'Tháng 12/2026'], ['Quý này', false, 'Quý 4/2026'], ['6 tháng', true, 'Chu kỳ xét thi đua 6 tháng'], ['Năm nay', false, 'Năm 2026']].map(([label, on, tip]) => ({ label, cls: FB + (on ? FB_ON : FB_OFF), tip })),
+    modes: [['phong', 'Thống kê phòng'], ['canhan', 'Thống kê cá nhân'], ['hieuqua', 'Hiệu quả công việc']].map(([id, label]) => ({ label, on: id === rv, pick: () => set({ rv: id }) })),
+    kys: [['Tháng này', false, 'Tháng 12/2026'], ['Quý này', false, 'Quý 4/2026'], ['6 tháng', true, 'Chu kỳ xét thi đua 6 tháng'], ['Năm nay', false, 'Năm 2026']].map(([label, on, tip]) => ({ label, on, tip })),
     isPhong: rv === 'phong', isCaNhan: rv === 'canhan', isHieuQua: rv === 'hieuqua',
     lvls: LVLS,
     phong: {
@@ -300,11 +338,11 @@ function useGvReports() {
       mix: LVLS.filter((l) => PH[l][0] > 0).map((l) => ({ lvl: l, cls: MIXC[l], sw: SW + ' ' + MIXC[l], kl: thou(PH[l][0]), pct: pc(PH[l][0], TOTG), st: 'width: ' + (PH[l][0] / TOTG * 100).toFixed(1) + '%' })),
       matrix: PEOPLE.map((p) => ({
         name: p.name, role: p.role, knl: p.knl, pi: n2(p.pi), kl: thou(sumP(p, 0)), pct: pc(sumP(p, 1), sumP(p, 0)), ct: p.ct, ph: p.ph, open: toPerson(p.id),
-        cells: LVLS.map((l) => { const v = p.lv[l]; return { v: v ? n1(v[0] / PH[l][0] * 100) : '–', cls: TD + CC + (v ? '' : ' text-muted') }; })
+        cells: LVLS.map((l) => { const v = p.lv[l]; return { v: v ? n1(v[0] / PH[l][0] * 100) : '–', cls: CC + (v ? '' : ' text-faint') }; })
       }))
     },
-    listN: PEOPLE.length + ' người có việc',
-    list: PEOPLE.map((p) => ({ ini: p.ini, name: p.name, role: p.role, knl: p.knl, pi: n2(p.pi), cls: p.id === P.id ? 'on' : '', pick: () => set({ pid: p.id }) })),
+    listN: PEOPLE.length + ' người',
+    list: PEOPLE.map((p) => ({ ini: p.ini, name: p.name, role: p.role, knl: p.knl, pi: n2(p.pi), on: p.id === P.id, pick: () => set({ pid: p.id }) })),
     p: {
       ini: P.ini, name: P.name, role: P.role,
       kpis: [
@@ -317,7 +355,7 @@ function useGvReports() {
     },
     heSo: LVLS.map((l) => l + ' = ' + n2(HESO[l])).join('; '),
     rank: ranked.map((r, i) => ({
-      rank: i + 1, rankCls: RANK + (i === 0 ? ' bg-primary text-white' : ' bg-sunken text-subtle'), name: r.p.name, c: n2(r.c), sao: n2(r.sao), q: n2(r.qv), xong: r.p.xong, tre: r.p.late, tyle: n2(r.tyle) + '%', t: n2(r.tv),
+      rank: i + 1, rankCls: RANK + (i === 0 ? ' bg-primary text-white' : ' bg-sunken text-subtle'), name: r.p.name, id: r.p.id, c: n2(r.c), sao: n2(r.sao), q: n2(r.qv), xong: r.p.xong, tre: r.p.late, tyle: n2(r.tyle) + '%', t: n2(r.tv),
       c6: n2(0.6 * r.c), q2: n2(0.2 * r.qv), t2: n2(0.2 * r.tv), score: n2(r.score), open: toPerson(r.p.id)
     })),
     exp: () => set({ hqExp: true, toast: 'Đã xuất hieu_qua_cong_viec_6_thang_cuoi_2026.xlsx (3 người, 13 cột).' }),
@@ -349,19 +387,19 @@ function useGvReports() {
   const grpCell = (u, key) => {
     const r = roll(u, key);
     const isRollRow = !u[key];
-    return { total: r[0], ip: r[1], od: r[2], odCls: TD + N + (r[2] > 0 ? BAD : ''), rate: r[0] ? r[3] + ' · ' + Math.round(r[3] / r[0] * 100) + '%' : '—', isLink: r[0] > 0 && !isRollRow, isRoll: r[0] > 0 && isRollRow, isZero: r[0] === 0 };
+    return { total: r[0], ip: r[1], od: r[2], odCls: N + (r[2] > 0 ? BAD : ''), rate: r[0] ? r[3] + ' · ' + Math.round(r[3] / r[0] * 100) + '%' : '–', isLink: r[0] > 0 && !isRollRow, isRoll: r[0] > 0 && isRollRow, isZero: r[0] === 0 };
   };
   const gd = {
-    q: gq, setQ: (e) => set({ gq: val(e) }),
-    sugs: ['Kỹ thuật', 'Hành chính'].map((t) => ({ t, cls: FB + (gq === t ? FB_ON : FB_OFF), pick: () => set({ gq: gq === t ? '' : t }) })),
+    q: gq, setQ: (x) => set({ gq: typeof x === 'string' ? x : val(x) }),
+    sugs: ['Kỹ thuật', 'Hành chính'].map((t) => ({ t, on: gq === t, pick: () => set({ gq: gq === t ? '' : t }) })),
     shown: gdRows.length, empty: gdRows.length === 0,
     rows: gdRows.map((u) => {
       const hasKids = kids(u.id).length > 0;
       const isOpen = !!openSet[u.id];
       return {
-        name: u.name, meta: u.code + (hasKids ? ' · tổng nhánh' : ''), nameCls: hasKids ? 'font-semibold text-strong' : '',
-        pad: 'padding-left: ' + (10 + depthOf(u) * 22 + (hasKids && !fg ? 0 : 20)) + 'px;',
-        hasTog: hasKids && !fg, arrow: isOpen ? '▾' : '▸', togLabel: isOpen ? 'Thu gọn' : 'Mở rộng', tog: () => set({ gdOpen: { ...openSet, [u.id]: !isOpen } }),
+        id: u.id, name: u.name, code: u.code, branch: hasKids, nameCls: hasKids ? 'font-semibold text-strong' : 'text-fg',
+        pad: 'padding-left: ' + (12 + depthOf(u) * 20 + (hasKids && !fg ? 0 : 24)) + 'px;',
+        hasTog: hasKids && !fg, isOpen, togLabel: (isOpen ? 'Thu gọn ' : 'Mở rộng ') + u.name, tog: () => set({ gdOpen: { ...openSet, [u.id]: !isOpen } }),
         groups: [grpCell(u, 't'), grpCell(u, 'p')]
       };
     })
@@ -369,18 +407,12 @@ function useGvReports() {
   
   /* ---- khung chung ---- */
   const TABS = [['catalog', 'Danh mục báo cáo'], ['sample', 'Tình hình công việc'], ['result', 'Kết quả công việc'], ['gd', 'Tổng hợp đơn vị']];
-  const HEAD = {
-    catalog: ['Giao việc › Báo cáo', 'Danh mục báo cáo', REPORTS.length + ' báo cáo về công việc, báo cáo tuần, dự án, đánh giá và kết quả.'],
-    sample: ['Giao việc › Báo cáo › Tình hình công việc', 'Tình hình công việc', 'Cơ cấu theo trạng thái, tình trạng thời hạn và khối lượng theo nhân sự của Phòng Tổng hợp.'],
-    result: ['Giao việc › Báo cáo › Kết quả công việc', 'Kết quả triển khai công việc', 'Kết quả theo Khung năng lực của phòng và từng cán bộ, tính trên công việc, dự án được giao trong kỳ; bảng xếp hạng hiệu quả xét thi đua 6 tháng.'],
-    gd: ['Giao việc › Tổng hợp đơn vị', 'Tổng hợp đơn vị', 'Công việc và dự án của các đơn vị trong Công ty Demo, cộng dồn theo cây đơn vị.']
-  }[tab];
   return {
     nav: gvNav(tab === 'gd' ? 'gvunit' : 'gvrpt', role),
     who: role === 'gd' ? WHO6.gd : role === 'cv' ? WHO6.cvTam : WHO6.ld,
-    head: { eyebrow: HEAD[0], title: HEAD[1], sub: HEAD[2] },
-    roles: [['ld', 'Lãnh đạo'], ['cv', 'Chuyên viên'], ['gd', 'Giám đốc']].map(([id, label]) => ({ label, on: id === role, cls: id === role ? 'on' : '', pick: () => set({ role: id }) })),
-    tabs: TABS.filter(([id]) => id !== 'gd' || role === 'gd').map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => set({ tab: id }) })),
+    scope: role === 'gd' ? 'Các đơn vị trong nhánh Công ty Demo' : 'Phòng Tổng hợp',
+    roles: [['ld', 'Lãnh đạo'], ['cv', 'Chuyên viên'], ['gd', 'Giám đốc']].map(([id, label]) => ({ label, on: id === role, pick: () => set({ role: id }) })),
+    tabs: TABS.filter(([id]) => id !== 'gd' || role === 'gd').map(([id, label]) => ({ id, label, n: id === 'catalog' ? REPORTS.length : null, on: id === tab, pick: () => set({ tab: id }) })),
     toast: { show: !!s.toast, text: s.toast || '', close: () => set({ toast: '' }) },
     v: { catalog: tab === 'catalog', sample: tab === 'sample', result: tab === 'result', gd: tab === 'gd' },
     cat, sel, smp, res, gd
@@ -388,525 +420,528 @@ function useGvReports() {
 }
 
 export default function GvReports() {
-  const { nav, who, head, roles, tabs, toast, v, cat, sel, smp, res, gd } = useGvReports();
+  const { nav, who, scope, roles, tabs, toast, v, cat, sel, smp, res, gd } = useGvReports();
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="nav">
       <main className="content">
-        <div className="page max-w-none gap-4">
-          <header className="page-head">
-            <div className="flex-[1_1_560px] min-w-0"><p className="eyebrow">{head.eyebrow}</p><h1>{head.title}</h1><p className="sub">{head.sub}</p></div>
-            <span className="grow" />
-            <div className="flex flex-col gap-1 items-end">
-              <small className="text-xs text-muted">Xem trước với vai trò</small>
-              <div className="segmented w-90 max-w-90" role="radiogroup" aria-label="Xem trước với vai trò">
-                {(roles || []).map((r, i_r) => (
-                  <button key={i_r} className={r.cls} type="button" role="radio" aria-checked={r.on} onClick={r.pick}>{r.label}</button>
+        <div className="page max-w-none">
+          <PageHeader
+            crumbs={['Giao việc']}
+            title="Báo cáo"
+            meta={<span>Phạm vi <b>{scope}</b></span>}
+            help={HELP}
+            actions={<>
+              <span className="text-xs text-muted">Xem trước với</span>
+              <div className="segmented" role="radiogroup" aria-label="Xem trước với vai trò">
+                {(roles || []).map((r) => (
+                  <button key={r.label} className={r.on ? 'on' : ''} type="button" role="radio" aria-checked={r.on} onClick={r.pick}>{r.label}</button>
                 ))}
               </div>
-            </div>
-          </header>
-          <div className="tabs" role="tablist" aria-label="Màn báo cáo">
-            {(tabs || []).map((t, i_t) => (
-              <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
-            ))}
-          </div>
-          {toast.show ? (
-            <div className="callout info" role="status">
-              <span className="flex-1">{toast.text}</span>
-              <button className="link min-h-5 text-xs" type="button" onClick={toast.close}>Ẩn</button>
-            </div>
-          ) : null}
+            </>}
+            tabs={
+              <div className="tabs" role="tablist" aria-label="Báo cáo">
+                {(tabs || []).map((t) => (
+                  <button key={t.id} className={t.on ? 'on' : ''} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
+                    {t.label}{t.n != null ? <span className="tab-count">{t.n}</span> : null}
+                  </button>
+                ))}
+              </div>
+            }
+          />
+          {toast.show ? <Toast onDone={toast.close}>{toast.text}</Toast> : null}
           {v.catalog ? (
-            <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
+            <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
               <div className="flex flex-col gap-3 min-w-0">
-                <div className="flex gap-2.5 items-center">
-                  <label className="search flex-1">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-                    </svg>
-                    <input className="input" value={cat.q} onChange={cat.setQ} placeholder="Tìm theo tên, mã báo cáo hoặc nguồn dữ liệu" aria-label="Tìm báo cáo" />
-                  </label>
-                  <span className="small muted whitespace-nowrap">{cat.count}</span>
-                </div>
-                <div className={CHIPS}>
-                  <span className="small muted">Tìm nhanh:</span>
-                  {(cat.sugs || []).map((k, i_k) => (
-                    <button key={i_k} className={k.cls} type="button" onClick={k.pick}>{k.t}</button>
+                <Toolbar>
+                  <SearchInput value={cat.q} onChange={cat.setQ} placeholder="Tìm theo tên, mã hoặc nguồn dữ liệu" label="Tìm báo cáo" width={300} />
+                  <span className="text-xs text-muted ml-1">Tìm nhanh</span>
+                  {(cat.sugs || []).map((k) => (
+                    <button key={k.t} className={QCHIP + (k.on ? QCHIP_ON : QCHIP_OFF)} type="button" aria-pressed={k.on} onClick={k.pick}>{k.t}</button>
                   ))}
-                  {cat.hasQ ? (
-                    <button className="link min-h-6 text-xs" type="button" onClick={cat.clearQ}>Xóa tìm</button>
-                  ) : null}
-                </div>
-                <div className={CHIPS}>
-                  <span className="small muted">Nhóm:</span>
-                  {(cat.groups || []).map((g, i_g) => (
-                    <button key={i_g} className={g.cls} type="button" onClick={g.pick}>{g.label} <span className="muted">{g.n}</span></button>
-                  ))}
-                </div>
-                {cat.empty ? (
-                  <div className="card p-7 text-center text-muted text-sm">Không có báo cáo nào khớp “{cat.q}”.</div>
-                ) : null}
-                {(cat.sections || []).map((sec, i_sec) => (
-                  <div key={i_sec} className="flex flex-col gap-2">
-                    <div className="text-xs font-bold tracking-[.04em] uppercase text-muted">{sec.label} · {sec.n}</div>
-                    <div className="grid grid-cols-3 gap-2">
-                      {(sec.items || []).map((r, i_r) => (
-                        <button key={i_r} className={r.cls} type="button" onClick={r.pick} title={r.name}>
-                          <b className="text-sm text-strong font-semibold leading-[1.3] w-full whitespace-nowrap overflow-hidden text-ellipsis">{r.name}</b>
-                          <span className="flex gap-1 items-center flex-wrap"><span className={`${r.bChip} text-xs py-0 px-1.75`}>{r.bLabel}</span><span className={`${r.eChip} text-xs py-0 px-1.75`}>{r.eLabel}</span></span>
+                  {cat.hasQ ? <button className="link text-xs" type="button" onClick={cat.clearQ}>Xóa tìm</button> : null}
+                </Toolbar>
+                <section className={PANEL} aria-label="Danh sách báo cáo">
+                  <div className="flex items-center gap-3 px-3 py-2.5 border-b border-line flex-wrap">
+                    <div className={SEG_FIT} role="radiogroup" aria-label="Nhóm báo cáo">
+                      {(cat.groups || []).map((g) => (
+                        <button key={g.id} className={g.on ? 'on' : ''} type="button" role="radio" aria-checked={g.on} onClick={g.pick}>
+                          {g.label}<span className="ml-1.5 text-xs text-muted tabular-nums">{g.n}</span>
                         </button>
                       ))}
                     </div>
+                    <span className="ml-auto text-xs text-muted tabular-nums">{cat.count}</span>
                   </div>
-                ))}
+                  {cat.empty ? (
+                    <EmptyState compact icon={IC.search} title={`Không có báo cáo nào khớp “${cat.q}”.`} action={<button className="btn sm" type="button" onClick={cat.clearQ}>Xóa tìm</button>} />
+                  ) : (
+                    <table className="table">
+                      <thead>
+                        <tr><th>Báo cáo</th><th className="w-28">Loại</th><th className="w-28">Xuất</th><th className="w-60">Mã báo cáo</th></tr>
+                      </thead>
+                      <tbody>
+                        {(cat.sections || []).map((sec) => (
+                          <Fragment key={sec.label}>
+                            <tr>
+                              <td colSpan={4} className="bg-subtle-bg py-1.5 text-xs font-medium text-subtle">{sec.label}<span className="ml-1.5 text-muted tabular-nums">{sec.n}</span></td>
+                            </tr>
+                            {(sec.items || []).map((r) => (
+                              <tr key={r.id} className={`clickable${r.on ? ' [&>td]:bg-primary-50' : ''}`} onClick={r.pick}>
+                                <td className={r.on ? 'shadow-[inset_2px_0_0_var(--primary)]' : ''}>
+                                  <button className={`${ROW_BTN}${r.on ? ' text-primary' : ''}`} type="button" aria-pressed={r.on}>{r.name}</button>
+                                </td>
+                                <td><span className={r.bChip}>{r.bLabel}</span></td>
+                                <td className={r.ex ? 'text-fg' : 'text-muted'}>{r.eLabel}</td>
+                                <td className="font-mono text-xs text-muted">{r.code}</td>
+                              </tr>
+                            ))}
+                          </Fragment>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </section>
               </div>
-              <aside className="card flex flex-col gap-3 py-4 px-4.5 min-w-0" aria-label="Chi tiết báo cáo">
-                <div><span className="small muted">{sel.grp}</span><h3 className="mt-0.5 mb-0 mx-0">{sel.name}</h3></div>
-                <div className={CHIPS}><span className={sel.bChip}>{sel.bLabel}</span><span className={sel.eChip}>{sel.eLabel}</span></div>
-                <dl className="flex flex-col gap-2.25 m-0">
-                  {(sel.kv || []).map((x, i_x) => (
-                    <div key={i_x} className="flex flex-col gap-px"><dt className="text-xs text-muted">{x.k}</dt><dd className="m-0 text-sm leading-[1.5] text-fg">{x.v}</dd></div>
+              <aside className={`${PANEL} p-4 flex flex-col gap-3 sticky top-4`} aria-label="Chi tiết báo cáo">
+                <div className="flex flex-col gap-1">
+                  <span className="text-xs text-muted">{sel.grp}</span>
+                  <h2 className="m-0 text-base font-semibold text-strong">{sel.name}</h2>
+                  <div className="flex gap-1.5 flex-wrap mt-1"><span className={sel.bChip}>{sel.bLabel}</span><span className="chip chip-plain">{sel.eLabel}</span></div>
+                </div>
+                <dl className="m-0 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2 pt-3 border-t border-line">
+                  {(sel.kv || []).map((x) => (
+                    <Fragment key={x.k}>
+                      <dt className="text-xs text-muted leading-[18px]">{x.k}</dt>
+                      <dd className={`m-0 text-sm text-fg ${x.mono ? 'font-mono text-xs leading-[18px] break-all' : ''}`}>{x.v}</dd>
+                    </Fragment>
                   ))}
                 </dl>
-                {sel.hasNote ? (
-                  <div className="callout info"><span>{sel.note}</span></div>
-                ) : null}
-                {sel.isBtn ? (
-                  <button className="btn sm primary" type="button" onClick={sel.open}>{sel.openLabel}</button>
-                ) : null}
-                {" "}
-                {sel.isHref ? (
-                  <a className="btn sm primary" href={sel.href}>{sel.openLabel}</a>
-                ) : null}
-                {" "}
-                {sel.locked ? (
-                  <>
-                    <button className="btn sm primary opacity-50 cursor-not-allowed" type="button" title="Chỉ Giám đốc xem được báo cáo này">Mở báo cáo</button>
-                    <span className="small muted">Chỉ Giám đốc xem được báo cáo này.</span>
-                  </>
-                ) : null}
+                <div className="flex flex-col gap-1.5 pt-3 border-t border-line">
+                  {sel.isBtn ? <button className="btn primary self-start" type="button" onClick={sel.open}>{sel.openLabel}</button> : null}
+                  {sel.isHref ? <a className="btn primary self-start" href={sel.href}>{sel.openLabel}</a> : null}
+                  {sel.locked ? (
+                    <>
+                      <button className="btn primary self-start" type="button" disabled>Mở báo cáo</button>
+                      <span className="text-xs text-muted">Chỉ Giám đốc xem được báo cáo này.</span>
+                    </>
+                  ) : null}
+                </div>
               </aside>
             </div>
           ) : null}
           {v.sample ? (
             <>
-              <div className="card flex gap-3 items-center flex-wrap py-3 px-4">
-                <span className="flex gap-1.5 items-center text-sm"><span className="text-muted">Phòng ban</span><span className="h-8 border border-line-strong rounded-lg py-0 px-2.5 inline-flex items-center gap-1.5 bg-white text-sm">{smp.dept}</span></span>
-                {" "}
-                <span className="flex gap-1.5 items-center text-sm">
-                  <span className="text-muted">Kỳ</span>
-                  <span className="segmented two w-62.5 max-w-62.5" role="radiogroup" aria-label="Kỳ báo cáo">
-                    {(smp.periods || []).map((p, i_p) => (
-                      <button key={i_p} className={p.cls} type="button" role="radio" aria-checked={p.on} onClick={p.pick}>{p.label}</button>
-                    ))}
-                  </span>
-                </span>
-                {" "}
-                <span className="small muted">{smp.range}</span>
-                {" "}
+              <Toolbar>
+                <span className="text-sm text-muted">Phòng ban</span>
+                {smp.deptPick ? (
+                  <button className="btn sm" type="button" aria-haspopup="listbox" aria-label="Phòng ban: Phòng Tổng hợp">Phòng Tổng hợp<Icon d={IC.chevD} size={14} /></button>
+                ) : (
+                  <span className="text-sm font-medium text-strong">Phòng Tổng hợp</span>
+                )}
+                <span className="w-px h-5 bg-line mx-1" aria-hidden="true" />
+                <span className="text-sm text-muted">Kỳ</span>
+                <div className="segmented" role="radiogroup" aria-label="Kỳ báo cáo">
+                  {(smp.periods || []).map((p) => (
+                    <button key={p.label} className={p.on ? 'on' : ''} type="button" role="radio" aria-checked={p.on} onClick={p.pick}>{p.label}</button>
+                  ))}
+                </div>
+                <span className="text-xs text-muted tabular-nums">{smp.range}</span>
                 <span className="grow" />
-                {" "}
-                <button className="btn sm primary" type="button" onClick={smp.exp}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
-                  </svg>
-                  Xuất Excel
-                </button>
-              </div>
-              {smp.exported ? (
-                <div className="callout info">
-                  <span className="flex-1"><b>{smp.file}</b> · {smp.fileNote}</span>
-                  <button className="link min-h-5 text-xs" type="button">Tải về</button>
-                </div>
-              ) : null}
-              <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 items-start">
-                <div className="card flex flex-col gap-3 py-4 px-4.5 min-w-0">
-                  <div className="row-between">
-                    <h3 className="m-0 text-base">Cơ cấu công việc theo trạng thái</h3>
-                    <span className="small muted">Tổng <b className="text-strong">{smp.total}</b> việc</span>
+                {smp.exported ? (
+                  <>
+                    <Tip content={smp.fileNote}><span className="text-xs text-muted" tabIndex={0}>{smp.file}</span></Tip>
+                    <button className="btn sm ghost" type="button">Tải về</button>
+                  </>
+                ) : null}
+                <button className="btn sm" type="button" onClick={smp.exp}><Icon d={DL} />Xuất Excel</button>
+              </Toolbar>
+              <div className="grid grid-cols-2 gap-4 items-start">
+                <section className={`${PANEL} p-4 flex flex-col gap-3`} aria-label="Cơ cấu công việc theo trạng thái">
+                  <div className="flex items-center gap-2">
+                    <h2 className={HD}>Cơ cấu công việc theo trạng thái</h2>
+                    <span className="ml-auto text-xs text-muted">Tổng <b className="text-strong font-semibold tabular-nums">{smp.total}</b> việc</span>
                   </div>
-                  <div className={STACK + ' h-3.5'}>
-                    {(smp.stack || []).map((p, i_p) => (
-                      <span key={i_p} className={`${STACK_I} ${p.cls}`} title={p.t} style={css(p.st)} />
+                  <div className={STACK + ' h-2.5'}>
+                    {(smp.stack || []).map((p) => (
+                      <span key={p.t} className={`${STACK_I} ${p.cls}`} title={p.t} style={css(p.st)} />
                     ))}
                   </div>
                   <div>
-                    {(smp.status || []).map((x, i_x) => (
-                      <div key={i_x} className={LI + ' grid-cols-[170px_minmax(0,1fr)_44px_52px]'}>
+                    {(smp.status || []).map((x) => (
+                      <div key={x.l} className={LI + ' grid-cols-[168px_minmax(0,1fr)_40px_48px]'}>
                         <span><span className={x.chip}>{x.l}</span></span>
                         <span className={MINI}><span className={MINI_I} style={css(x.st)} /></span>
-                        <b className={LI_B}>{x.n}</b>
+                        <span className={LI_B}>{x.n}</span>
                         <span className={LI_P}>{x.p}</span>
                       </div>
                     ))}
                   </div>
-                </div>
-                <div className="card flex flex-col gap-3 py-4 px-4.5 min-w-0">
-                  <div className="row-between">
-                    <h3 className="m-0 text-base">Tình trạng thời hạn</h3>
-                    <span className="small muted">{smp.openN} việc chưa xong</span>
+                </section>
+                <section className={`${PANEL} p-4 flex flex-col gap-3`} aria-label="Tình trạng thời hạn">
+                  <div className="flex items-center gap-2">
+                    <h2 className={HD}>Tình trạng thời hạn</h2>
+                    <span className="ml-auto text-xs text-muted"><b className="text-strong font-semibold tabular-nums">{smp.openN}</b> việc chưa xong</span>
                   </div>
                   <div>
-                    {(smp.due || []).map((x, i_x) => (
-                      <div key={i_x} className={LI + ' grid-cols-[170px_minmax(0,1fr)_44px_52px]'}>
-                        <span><span className={x.chip}>{x.l}</span></span>
+                    {(smp.due || []).map((x) => (
+                      <div key={x.l} className={LI + ' grid-cols-[168px_minmax(0,1fr)_40px_48px]'}>
+                        <span className="flex items-center gap-1"><span className={x.chip}>{x.l}</span>{x.tip ? <HelpTip>{x.tip}</HelpTip> : null}</span>
                         <span className={MINI}><span className={MINI_I} style={css(x.st)} /></span>
-                        <b className={LI_B}>{x.n}</b>
+                        <span className={LI_B}>{x.n}</span>
                         <span className={LI_P}>{x.p}</span>
                       </div>
                     ))}
                   </div>
-                  <p className="small muted m-0">“Hoàn thành muộn” tính trên việc đã hoàn thành trong kỳ.</p>
-                </div>
+                </section>
               </div>
-              <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                  <span className="text-base text-strong font-semibold">Khối lượng công việc theo nhân sự</span>
-                  <span className="small muted">{smp.range}</span>
-                  <span className="grow" />
-                  <span className="flex gap-3 flex-wrap text-xs text-muted items-center"><span><i className={SW + ' bg-primary'} />Chủ trì</span></span>
+              <section className={PANEL} aria-label="Khối lượng công việc theo nhân sự">
+                <div className={PH_ROW}>
+                  <h2 className={HD}>Khối lượng công việc theo nhân sự</h2>
+                  <span className="text-xs text-muted tabular-nums">{smp.range}</span>
                 </div>
-                <div className={`${ROW_H} grid-cols-[minmax(0,1.3fr)_76px_76px_104px_94px_76px_120px_64px_minmax(0,1fr)]`}>
-                  <span className={TH}>Nhân sự</span>
-                  <span className={TH + N}>Chủ trì</span>
-                  <span className={TH + N}>Phối hợp</span>
-                  <span className={TH + N}>Đang thực hiện</span>
-                  <span className={TH + N}>Hoàn thành</span>
-                  <span className={TH + N}>Quá hạn</span>
-                  <span className={TH + N}>Sắp hết thời lượng</span>
-                  <span className={TH + N}>Khác</span>
-                  <span className={TH}>Tỷ trọng chủ trì</span>
+                <div className="overflow-x-auto">
+                  <table className="table">
+                    <thead>
+                      <tr>
+                        <th>Nhân sự</th>
+                        <th className={N}>Chủ trì</th>
+                        <th className={N}>Phối hợp</th>
+                        <th className={N}>Đang thực hiện</th>
+                        <th className={N}>Hoàn thành</th>
+                        <th className={N}>Quá hạn</th>
+                        <th className={N}>Sắp hết thời lượng</th>
+                        <th className={N}><span className="inline-flex items-center gap-1">Khác<HelpTip side="below" align="end">Chờ duyệt, Chờ duyệt hoàn thành, Nháp, Đã hủy.</HelpTip></span></th>
+                        <th className="w-56">Tỷ trọng chủ trì</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(smp.people || []).map((p) => (
+                        <tr key={p.name}>
+                          <td><span className="font-medium text-strong">{p.name}</span><span className="ml-2 text-xs text-muted">{p.role}</span></td>
+                          <td className={N}>{p.ct}</td>
+                          <td className={N}>{p.ph}</td>
+                          <td className={N}>{p.dth}</td>
+                          <td className={N}>{p.ht}</td>
+                          <td className={p.qhCls}>{p.qh}</td>
+                          <td className={N}>{p.sh}</td>
+                          <td className={N}>{p.khac}</td>
+                          <td>
+                            <span className="flex gap-2 items-center">
+                              <span className={MINI + ' flex-1'}><span className={MINI_I} style={css(p.st)} /></span>
+                              <span className="w-12 text-right text-xs text-muted tabular-nums">{p.share}</span>
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr className={TF}>
+                        <td>Phòng Tổng hợp</td>
+                        <td className={N}>{smp.sum.ct}</td>
+                        <td className={N}>{smp.sum.ph}</td>
+                        <td className={N}>{smp.sum.dth}</td>
+                        <td className={N}>{smp.sum.ht}</td>
+                        <td className={N}>{smp.sum.qh}</td>
+                        <td className={N}>{smp.sum.sh}</td>
+                        <td className={N}>{smp.sum.khac}</td>
+                        <td />
+                      </tr>
+                    </tfoot>
+                  </table>
                 </div>
-                {(smp.people || []).map((p, i_p) => (
-                  <div key={i_p} className={`${ROW} grid-cols-[minmax(0,1.3fr)_76px_76px_104px_94px_76px_120px_64px_minmax(0,1fr)]`}>
-                    <span className={TD}><b className="text-strong">{p.name}</b> <span className="small muted">{p.role}</span></span>
-                    <span className={TD + N}>{p.ct}</span>
-                    <span className={TD + N}>{p.ph}</span>
-                    <span className={TD + N}>{p.dth}</span>
-                    <span className={TD + N}>{p.ht}</span>
-                    <span className={p.qhCls}>{p.qh}</span>
-                    <span className={TD + N}>{p.sh}</span>
-                    <span className={TD + N}>{p.khac}</span>
-                    <span className={`${TD} flex gap-2 items-center`}>
-                      <span className={MINI + ' flex-1'}><span className={MINI_I} style={css(p.st)} /></span>
-                      <span className="small">{p.share}</span>
-                    </span>
-                  </div>
-                ))}
-                <div className={`${ROW_F} grid-cols-[minmax(0,1.3fr)_76px_76px_104px_94px_76px_120px_64px_minmax(0,1fr)]`}>
-                  <span className={TF}>Phòng Tổng hợp</span>
-                  <span className={TF + N}>{smp.sum.ct}</span>
-                  <span className={TF + N}>{smp.sum.ph}</span>
-                  <span className={TF + N}>{smp.sum.dth}</span>
-                  <span className={TF + N}>{smp.sum.ht}</span>
-                  <span className={TF + N}>{smp.sum.qh}</span>
-                  <span className={TF + N}>{smp.sum.sh}</span>
-                  <span className={TF + N}>{smp.sum.khac}</span>
-                  <span className={`${TD} small muted`}>“Khác”: Chờ duyệt, Chờ duyệt hoàn thành, Nháp, Đã hủy</span>
-                </div>
-              </div>
+              </section>
             </>
           ) : null}
           {v.result ? (
             <>
-              <div className="card flex gap-3 items-center flex-wrap py-3 px-4">
-                <div className="segmented w-112.5 max-w-112.5" role="radiogroup" aria-label="Chế độ xem kết quả">
-                  {(res.modes || []).map((m, i_m) => (
-                    <button key={i_m} className={m.cls} type="button" role="radio" aria-checked={m.on} onClick={m.pick}>{m.label}</button>
+              <Toolbar>
+                <div className={SEG_FIT} role="radiogroup" aria-label="Chế độ xem kết quả">
+                  {(res.modes || []).map((m) => (
+                    <button key={m.label} className={m.on ? 'on' : ''} type="button" role="radio" aria-checked={m.on} onClick={m.pick}>{m.label}</button>
                   ))}
                 </div>
                 <span className="grow" />
-                {" "}
-                <span className="h-8 border border-line-strong rounded-lg py-0 px-2.5 inline-flex items-center gap-1.5 bg-white text-sm" title="Phòng">Phòng Tổng hợp</span>
-                {" "}
-                <span className={CHIPS}>
-                  {(res.kys || []).map((k, i_k) => (
-                    <button key={i_k} className={k.cls} type="button" title={k.tip}>{k.label}</button>
+                <span className="text-sm font-medium text-strong">Phòng Tổng hợp</span>
+                <span className="w-px h-5 bg-line mx-1" aria-hidden="true" />
+                <div className={SEG_FIT} role="radiogroup" aria-label="Kỳ">
+                  {(res.kys || []).map((k) => (
+                    <button key={k.label} className={k.on ? 'on' : ''} type="button" role="radio" aria-checked={k.on} title={k.tip}>{k.label}</button>
                   ))}
-                </span>
-                {" "}
-                <span className="small muted">01/07 – 31/12/2026</span>
-              </div>
+                </div>
+                <span className="text-xs text-muted tabular-nums">01/07 – 31/12/2026</span>
+              </Toolbar>
               {res.isPhong ? (
                 <>
-                  <div className="grid grid-cols-4 gap-3">
-                    {(res.phong.kpis || []).map((k, i_k) => (
-                      <div key={i_k} className={KPI}><small className={KPI_S}>{k.l}</small><b className={KPI_B + ' text-xl'}>{k.v}</b><small className={KPI_S}>{k.s}</small></div>
+                  <div className={KPIS + ' grid-cols-4'}>
+                    {(res.phong.kpis || []).map((k) => (
+                      <div key={k.l} className={KPI}><span className={KPI_L}>{k.l}</span><span className={KPI_N}>{k.v}</span><span className={KPI_L}>{k.s}</span></div>
                     ))}
                   </div>
-                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 items-start">
-                    <div className="card flex flex-col gap-3 py-4 px-4.5 min-w-0">
-                      <div className="row-between">
-                        <h3 className="m-0 text-base">Tình hình thực hiện các KNL</h3>
-                        <span className="flex gap-3 flex-wrap text-xs text-muted items-center">
-                          <span><i className={SW + ' bg-[#c9d6f0]'} />Được giao</span>
+                  <div className="grid grid-cols-2 gap-4 items-start">
+                    <section className={`${PANEL} p-4 flex flex-col gap-2`} aria-label="Tình hình thực hiện các KNL">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h2 className={HD}>Tình hình thực hiện các KNL</h2>
+                        <span className="ml-auto flex gap-3 text-xs text-muted">
+                          <span><i className={SW + ' bg-primary-200'} />Được giao</span>
                           <span><i className={SW + ' bg-primary'} />Đã hoàn thành</span>
                         </span>
                       </div>
-                      {(res.phong.levels || []).map((l, i_l) => (
-                        <div key={i_l} className="grid grid-cols-[40px_minmax(0,1fr)_84px] gap-2.5 items-center text-xs">
-                          <b className="text-strong">{l.lvl}</b>
-                          <span className="relative h-3.5 rounded-md bg-sunken overflow-hidden"><span className={LVBAR_I + ' bg-[#c9d6f0]'} style={css(l.gSt)} /><span className={LVBAR_I + ' bg-primary'} style={css(l.xSt)} /></span>
-                          <span className="small muted text-right">{l.txt}</span>
+                      {(res.phong.levels || []).map((l) => (
+                        <div key={l.lvl} className="grid grid-cols-[36px_minmax(0,1fr)_84px] gap-3 items-center text-xs">
+                          <span className="font-medium text-strong">{l.lvl}</span>
+                          <span className="relative h-2.5 rounded-sm bg-sunken overflow-hidden"><span className={LVBAR_I + ' bg-primary-200'} style={css(l.gSt)} /><span className={LVBAR_I + ' bg-primary'} style={css(l.xSt)} /></span>
+                          <span className="text-right text-muted tabular-nums">{l.txt}</span>
                         </div>
                       ))}
-                    </div>
-                    <div className="card flex flex-col gap-3 py-4 px-4.5 min-w-0">
-                      <h3 className="m-0 text-base">Cơ cấu thực hiện KNL (thực tế giao)</h3>
-                      <div className={STACK + ' h-4.5'}>
-                        {(res.phong.mix || []).map((p, i_p) => (
-                          <span key={i_p} className={`${STACK_I} ${p.cls}`} title={p.lvl} style={css(p.st)} />
+                    </section>
+                    <section className={`${PANEL} p-4 flex flex-col gap-3`} aria-label="Cơ cấu thực hiện KNL">
+                      <div className="flex items-center gap-1">
+                        <h2 className={HD}>Cơ cấu thực hiện KNL (thực tế giao)</h2>
+                        <HelpTip>Khối lượng công việc = tỷ trọng KNL × tỷ lệ tham gia; dự án chưa nghiệm thu tính theo tiến độ việc chi tiết đã duyệt.</HelpTip>
+                      </div>
+                      <div className={STACK + ' h-2.5'}>
+                        {(res.phong.mix || []).map((p) => (
+                          <span key={p.lvl} className={`${STACK_I} ${p.cls}`} title={p.lvl} style={css(p.st)} />
                         ))}
                       </div>
                       <div>
-                        {(res.phong.mix || []).map((p, i_p) => (
-                          <div key={i_p} className={LI + ' grid-cols-[60px_minmax(0,1fr)_54px_60px]'}>
-                            <span><i className={p.sw} /><b className="text-left text-strong tabular-nums">{p.lvl}</b></span>
+                        {(res.phong.mix || []).map((p) => (
+                          <div key={p.lvl} className={LI + ' grid-cols-[60px_minmax(0,1fr)_48px_52px]'}>
+                            <span className="font-medium text-strong tabular-nums"><i className={p.sw} />{p.lvl}</span>
                             <span className={MINI}><span className={MINI_I} style={css(p.st)} /></span>
-                            <b className={LI_B}>{p.kl}</b>
+                            <span className={LI_B}>{p.kl}</span>
                             <span className={LI_P}>{p.pct}</span>
                           </div>
                         ))}
                       </div>
-                      <p className="small muted m-0">
-                        Khối lượng công việc = tỷ trọng KNL × tỷ lệ tham gia; dự án chưa nghiệm thu tính theo tiến độ việc chi tiết đã duyệt.
-                      </p>
-                    </div>
+                    </section>
                   </div>
-                  <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                    <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                      <span className="text-base text-strong font-semibold">Mức thực hiện các KNL và mức đóng góp của từng CBCNV</span>
-                      <span className="grow" />
-                      <span className="small muted">Ô = % khối lượng được giao so với cả phòng</span>
+                  <section className={PANEL} aria-label="Mức thực hiện các KNL của từng CBCNV">
+                    <div className={PH_ROW}>
+                      <h2 className={HD}>Mức thực hiện các KNL và mức đóng góp của từng CBCNV</h2>
+                      <HelpTip>Ô mức KNL = % khối lượng được giao so với cả phòng. Bấm một người để xem thống kê cá nhân.</HelpTip>
                     </div>
-                    <div className={`${ROW_H} grid-cols-[150px_54px_56px_74px_72px_60px_64px_repeat(9,minmax(0,1fr))]`}>
-                      <span className={TH}>Họ và tên</span>
-                      <span className={TH + CC}>KNL</span>
-                      <span className={TH + N}>Pi</span>
-                      <span className={TH + N}>Tổng KL</span>
-                      <span className={TH + N}>% hoàn thành</span>
-                      <span className={TH + N}>Chủ trì</span>
-                      <span className={TH + N}>Phối hợp</span>
-                      {(res.lvls || []).map((l, i_l) => (
-                        <span key={i_l} className={TH + CC}>{l}</span>
-                      ))}
+                    <div className="overflow-x-auto">
+                      <table className="table small">
+                        <thead>
+                          <tr>
+                            <th>Họ và tên</th>
+                            <th className={CC}>KNL</th>
+                            <th className={N}>Pi</th>
+                            <th className={N}>Tổng KL</th>
+                            <th className={N}>% hoàn thành</th>
+                            <th className={N}>Chủ trì</th>
+                            <th className={N}>Phối hợp</th>
+                            {(res.lvls || []).map((l, i_l) => (
+                              <th key={l} className={CC + (i_l === 0 ? GL : '')}>{l}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {(res.phong.matrix || []).map((m) => (
+                            <tr key={m.name} className="clickable" onClick={m.open}>
+                              <td className="whitespace-nowrap"><button className={ROW_BTN} type="button">{m.name}</button><span className="block text-xs text-muted">{m.role}</span></td>
+                              <td className={CC}>{m.knl}</td>
+                              <td className={N}>{m.pi}</td>
+                              <td className={N}>{m.kl}</td>
+                              <td className={N}>{m.pct}</td>
+                              <td className={N}>{m.ct}</td>
+                              <td className={N}>{m.ph}</td>
+                              {(m.cells || []).map((c, i_c) => (
+                                <td key={i_c} className={c.cls + (i_c === 0 ? GL : '')}>{c.v}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
-                    {(res.phong.matrix || []).map((m, i_m) => (
-                      <div key={i_m} className={`${ROW}${ROW_CLICK} grid-cols-[150px_54px_56px_74px_72px_60px_64px_repeat(9,minmax(0,1fr))]`} onClick={m.open}>
-                        <span className={TD}><b className="text-strong">{m.name}</b><span className="block text-xs text-muted">{m.role}</span></span>
-                        <span className={TD + CC}>{m.knl}</span>
-                        <span className={TD + N}>{m.pi}</span>
-                        <span className={TD + N}>{m.kl}</span>
-                        <span className={TD + N}>{m.pct}</span>
-                        <span className={TD + N}>{m.ct}</span>
-                        <span className={TD + N}>{m.ph}</span>
-                        {(m.cells || []).map((c, i_c) => (
-                          <span key={i_c} className={c.cls}>{c.v}</span>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
+                  </section>
                 </>
               ) : null}
               {res.isCaNhan ? (
-                <div className="grid-cols-[260px_minmax(0,1fr)] grid gap-4 items-start">
-                  <aside className="card flex flex-col gap-3 py-4 px-4.5 min-w-0" aria-label="Danh sách CBCNV">
-                    <div className="row-between"><span className="text-base text-strong font-semibold">Danh sách CBCNV</span><span className="small muted">{res.listN}</span></div>
-                    <ul className="mlist m-0">
-                      {(res.list || []).map((p, i_p) => (
-                        <li key={i_p}>
-                          <button className={`${p.cls} py-2 px-2.5 items-center`} type="button" onClick={p.pick}>
-                            <span className="avatar w-7.5 h-7.5 text-xs">{p.ini}</span>
-                            <span className="ml-body"><b>{p.name}</b><small>{p.role}</small></span>
-                            <span className="ml-auto text-right text-xs"><b>{p.knl}</b><br /><span className="muted">Pi {p.pi}</span></span>
+                <div className="grid grid-cols-[260px_minmax(0,1fr)] gap-4 items-start">
+                  <aside className={PANEL} aria-label="Danh sách CBCNV">
+                    <div className={PH_ROW}>
+                      <h2 className={HD}>Danh sách CBCNV</h2>
+                      <HelpTip align="start">KNL và Pi theo giai đoạn hiệu lực tại ngày cuối kỳ.</HelpTip>
+                      <span className="ml-auto text-xs text-muted">{res.listN}</span>
+                    </div>
+                    <ul className="m-0 p-1.5 list-none flex flex-col gap-px">
+                      {(res.list || []).map((p) => (
+                        <li key={p.name}>
+                          <button className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md border-0 text-left cursor-pointer ${p.on ? 'bg-primary-50' : 'bg-transparent hover:bg-hover'}`} type="button" aria-pressed={p.on} onClick={p.pick}>
+                            <span className="avatar">{p.ini}</span>
+                            <span className="flex-1 min-w-0"><span className={`block text-sm font-medium truncate ${p.on ? 'text-primary' : 'text-strong'}`}>{p.name}</span><span className="block text-xs text-muted">{p.role}</span></span>
+                            <span className="text-right text-xs"><span className="block font-medium text-strong">{p.knl}</span><span className="text-muted tabular-nums">Pi {p.pi}</span></span>
                           </button>
                         </li>
                       ))}
                     </ul>
-                    <p className="small muted m-0">KNL và Pi theo giai đoạn hiệu lực tại ngày cuối kỳ.</p>
                   </aside>
-                  <div className="flex flex-col gap-3 min-w-0">
-                    <div className="grid grid-cols-4 gap-3">
-                      <div className={`who ${KPI_WHO}`}><span className="w-10.5 h-10.5 rounded-[50%] bg-primary text-white inline-flex items-center justify-center font-semibold text-base flex-none">{res.p.ini}</span><div><b className={KPI_B + ' text-base'}>{res.p.name}</b><br /><small className={KPI_S}>{res.p.role}</small></div></div>
-                      {(res.p.kpis || []).map((k, i_k) => (
-                        <div key={i_k} className={KPI}><small className={KPI_S}>{k.l}</small><b className={KPI_B + ' text-xl'}>{k.v}</b><small className={KPI_S}>{k.s}</small></div>
+                  <div className="flex flex-col gap-4 min-w-0">
+                    <div className={KPIS + ' grid-cols-4'}>
+                      <div className="flex items-center gap-3 p-3 min-w-0">
+                        <span className="avatar w-9 h-9 text-sm flex-none">{res.p.ini}</span>
+                        <span className="min-w-0"><span className="block text-sm font-semibold text-strong truncate">{res.p.name}</span><span className="block text-xs text-muted">{res.p.role}</span></span>
+                      </div>
+                      {(res.p.kpis || []).map((k) => (
+                        <div key={k.l} className={KPI}><span className={KPI_L}>{k.l}</span><span className={KPI_N}>{k.v}</span><span className={KPI_L}>{k.s}</span></div>
                       ))}
                     </div>
-                    <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                      <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                        <span className="text-base text-strong font-semibold">Chi tiết thực hiện theo KNL</span>
-                        <span className="grow" />
-                        <span className="small muted">Chỉ hiện mức có khối lượng</span>
+                    <section className={PANEL} aria-label="Chi tiết thực hiện theo KNL">
+                      <div className={PH_ROW}>
+                        <h2 className={HD}>Chi tiết thực hiện theo KNL</h2>
+                        <HelpTip>Chỉ hiện mức KNL có khối lượng trong kỳ.</HelpTip>
                       </div>
-                      <div className={`${ROW_H} grid-cols-[80px_repeat(5,minmax(0,1fr))]`}>
-                        <span className={TH}>Mức KNL</span>
-                        <span className={TH + N}>Được giao</span>
-                        <span className={TH + N}>Đã hoàn thành</span>
-                        <span className={TH + N}>% hoàn thành</span>
-                        <span className={TH + N}>Đóng góp giao so với phòng</span>
-                        <span className={TH + N}>Đóng góp hoàn thành so với phòng</span>
-                      </div>
-                      {(res.p.rows || []).map((r, i_r) => (
-                        <div key={i_r} className={`${ROW} grid-cols-[80px_repeat(5,minmax(0,1fr))]`}>
-                          <span className={TD}><span className="chip chip-plain">{r.lvl}</span></span>
-                          <span className={TD + N}>{r.g}</span>
-                          <span className={TD + N}>{r.x}</span>
-                          <span className={TD + N}>{r.pct}</span>
-                          <span className={TD + N}>{r.cg}</span>
-                          <span className={TD + N}>{r.cx}</span>
-                        </div>
-                      ))}
-                      <div className={`${ROW_F} grid-cols-[80px_repeat(5,minmax(0,1fr))]`}>
-                        <span className={TF}>Tổng</span>
-                        <span className={TF + N}>{res.p.tg}</span>
-                        <span className={TF + N}>{res.p.tx}</span>
-                        <span className={TF + N}>{res.p.tpct}</span>
-                        <span className={TF + N}>{res.p.tcg}</span>
-                        <span className={TF + N}>{res.p.tcx}</span>
-                      </div>
-                    </div>
+                      <table className="table">
+                        <thead>
+                          <tr>
+                            <th>Mức KNL</th>
+                            <th className={N}>Được giao</th>
+                            <th className={N}>Đã hoàn thành</th>
+                            <th className={N}>% hoàn thành</th>
+                            <th className={N}>Đóng góp giao so với phòng</th>
+                            <th className={N}>Đóng góp hoàn thành so với phòng</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {(res.p.rows || []).map((r) => (
+                            <tr key={r.lvl}>
+                              <td><span className="chip chip-plain">{r.lvl}</span></td>
+                              <td className={N}>{r.g}</td>
+                              <td className={N}>{r.x}</td>
+                              <td className={N}>{r.pct}</td>
+                              <td className={N}>{r.cg}</td>
+                              <td className={N}>{r.cx}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                        <tfoot>
+                          <tr className={TF}>
+                            <td>Tổng</td>
+                            <td className={N}>{res.p.tg}</td>
+                            <td className={N}>{res.p.tx}</td>
+                            <td className={N}>{res.p.tpct}</td>
+                            <td className={N}>{res.p.tcg}</td>
+                            <td className={N}>{res.p.tcx}</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </section>
                   </div>
                 </div>
               ) : null}
               {res.isHieuQua ? (
-                <>
-                  <div className="card flex flex-col gap-3 py-4 px-4.5 min-w-0">
-                    <div className="text-lg font-bold text-strong">Điểm hiệu quả = 60% × C + 20% × Q + 20% × T</div>
-                    <div className="grid grid-cols-3 gap-3">
-                      <div className={PART}>
-                        <b className="block text-strong text-sm mb-0.75">C · Đóng góp (60%)</b>
-                        C = Σ [% khối lượng hoàn thành so với phòng tại từng mức KNL × hệ số mức]. Hệ số: {res.heSo}.
-                      </div>
-                      <div className={PART}>
-                        <b className="block text-strong text-sm mb-0.75">Q · Chất lượng (20%)</b>
-                        Q = Sao TB ÷ 5 × 100. Sao TB = tổng số sao lãnh đạo chấm khi duyệt hoàn thành ÷ số việc đã hoàn thành.
-                      </div>
-                      <div className={PART}>
-                        <b className="block text-strong text-sm mb-0.75">T · Tiến độ (20%)</b>
-                        T = (1 − Tỷ lệ trễ hạn) × 100. Tỷ lệ trễ hạn = số việc hoàn thành trễ ÷ số việc đã hoàn thành; dự án không tính trễ.
-                      </div>
-                    </div>
+                <section className={PANEL} aria-label="Bảng tính và xếp hạng">
+                  <div className={PH_ROW}>
+                    <h2 className={HD}>Bảng tính và xếp hạng</h2>
+                    <span className="text-xs text-muted">Điểm hiệu quả = 60% × C + 20% × Q + 20% × T · không gồm Lãnh đạo phòng</span>
+                    <button className="btn sm ml-auto" type="button" onClick={res.exp}><Icon d={DL} />{res.expLabel}</button>
                   </div>
-                  <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                    <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                      <span className="text-base text-strong font-semibold">Bảng tính và xếp hạng · Phòng Tổng hợp · 01/07 – 31/12/2026</span>
-                      <span className="grow" />
-                      <span className="small muted">Không gồm Lãnh đạo phòng</span>
-                      <button className="btn sm" type="button" onClick={res.exp}>{res.expLabel}</button>
-                    </div>
-                    <div className={`${ROW_H} grid-cols-[52px_minmax(0,1.3fr)_repeat(11,minmax(0,1fr))]`}>
-                      <span className={TH + CC}>Hạng</span>
-                      <span className={TH}>Cá nhân</span>
-                      <span className={`${TH}${N} border-l border-l-line`}>C</span>
-                      <span className={`${TH}${N} border-l border-l-line`}>Sao TB</span>
-                      <span className={TH + N}>Q</span>
-                      <span className={`${TH}${N} border-l border-l-line`}>Việc đã xong</span>
-                      <span className={TH + N}>Việc trễ hạn</span>
-                      <span className={TH + N}>Tỷ lệ trễ</span>
-                      <span className={TH + N}>T</span>
-                      <span className={`${TH}${N} border-l border-l-line`}>60% × C</span>
-                      <span className={TH + N}>20% × Q</span>
-                      <span className={TH + N}>20% × T</span>
-                      <span className={`${TH}${N} border-l border-l-line`}>Điểm hiệu quả</span>
-                    </div>
-                    {(res.rank || []).map((r, i_r) => (
-                      <div key={i_r} className={`${ROW}${ROW_CLICK} grid-cols-[52px_minmax(0,1.3fr)_repeat(11,minmax(0,1fr))]`} onClick={r.open}>
-                        <span className={TD + CC}><span className={r.rankCls}>{r.rank}</span></span>
-                        <span className={TD}><b className="text-strong">{r.name}</b></span>
-                        <span className={`${TD}${N} border-l border-l-line`}>{r.c}</span>
-                        <span className={`${TD}${N} border-l border-l-line`}>{r.sao}</span>
-                        <span className={TD + N}>{r.q}</span>
-                        <span className={`${TD}${N} border-l border-l-line`}>{r.xong}</span>
-                        <span className={TD + N}>{r.tre}</span>
-                        <span className={TD + N}>{r.tyle}</span>
-                        <span className={TD + N}>{r.t}</span>
-                        <span className={`${TD}${N} border-l border-l-line`}>{r.c6}</span>
-                        <span className={TD + N}>{r.q2}</span>
-                        <span className={TD + N}>{r.t2}</span>
-                        <span className={`${TD}${N} border-l border-l-line`}><span className="font-bold text-primary">{r.score}</span></span>
-                      </div>
-                    ))}
-                    <div className="flex flex-col gap-0.75 text-xs text-muted py-2.5 px-3.5">
-                      <span>
-                        * “% khối lượng hoàn thành so với phòng”: công việc tính khi lãnh đạo đã duyệt hoàn thành; dự án chưa nghiệm thu tính theo tiến độ.
-                      </span>
-                      <span>* Trễ hạn: ngày gửi yêu cầu hoàn thành được duyệt muộn hơn hạn (hạn đã gồm gia hạn được duyệt).</span>
-                      <span>* “Không xếp hạng” khi chưa có việc hoàn thành được chấm sao, không có nghĩa là 0 điểm.</span>
-                    </div>
+                  <div className="overflow-x-auto">
+                    <table className="table">
+                      <thead>
+                        <tr>
+                          <th className={CC}>Hạng</th>
+                          <th>Cá nhân</th>
+                          <th className={N + GL}><span className="inline-flex items-center gap-1">C<HelpTip side="below">Đóng góp (60%): Σ % khối lượng hoàn thành so với phòng tại từng mức KNL × hệ số mức. Hệ số: {res.heSo}.</HelpTip></span></th>
+                          <th className={N + GL}>Sao TB</th>
+                          <th className={N}><span className="inline-flex items-center gap-1">Q<HelpTip side="below">Chất lượng (20%): Sao TB ÷ 5 × 100. Sao TB = tổng số sao lãnh đạo chấm khi duyệt hoàn thành ÷ số việc đã hoàn thành.</HelpTip></span></th>
+                          <th className={N + GL}>Việc đã xong</th>
+                          <th className={N}>Việc trễ hạn</th>
+                          <th className={N}>Tỷ lệ trễ</th>
+                          <th className={N}><span className="inline-flex items-center gap-1">T<HelpTip side="below">Tiến độ (20%): (1 − Tỷ lệ trễ hạn) × 100. Tỷ lệ trễ hạn = số việc hoàn thành trễ ÷ số việc đã hoàn thành; dự án không tính trễ.</HelpTip></span></th>
+                          <th className={N + GL}>60% × C</th>
+                          <th className={N}>20% × Q</th>
+                          <th className={N}>20% × T</th>
+                          <th className={N + GL}>Điểm hiệu quả</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(res.rank || []).map((r) => (
+                          <tr key={r.id} className="clickable" onClick={r.open}>
+                            <td className={CC}><span className={r.rankCls}>{r.rank}</span></td>
+                            <td className="whitespace-nowrap"><button className={ROW_BTN} type="button">{r.name}</button></td>
+                            <td className={N + GL}>{r.c}</td>
+                            <td className={N + GL}>{r.sao}</td>
+                            <td className={N}>{r.q}</td>
+                            <td className={N + GL}>{r.xong}</td>
+                            <td className={N}>{r.tre}</td>
+                            <td className={N}>{r.tyle}</td>
+                            <td className={N}>{r.t}</td>
+                            <td className={N + GL}>{r.c6}</td>
+                            <td className={N}>{r.q2}</td>
+                            <td className={N}>{r.t2}</td>
+                            <td className={N + GL + ' font-semibold text-strong'}>{r.score}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
-                </>
+                </section>
               ) : null}
             </>
           ) : null}
           {v.gd ? (
             <>
-              <div className="card flex gap-3 items-center flex-wrap py-3 px-4">
-                <label className="search flex-[0_1_320px]">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-                  </svg>
-                  <input className="input" value={gd.q} onChange={gd.setQ} placeholder="Tìm đơn vị" aria-label="Tìm đơn vị" />
-                </label>
-                {" "}
-                <span className={CHIPS}>
-                  {(gd.sugs || []).map((k, i_k) => (
-                    <button key={i_k} className={k.cls} type="button" onClick={k.pick}>{k.t}</button>
-                  ))}
-                </span>
-                {" "}
-                <span className="small muted">Đang hiện {gd.shown} đơn vị</span>
-                {" "}
-                <span className="grow" />
-                {" "}
-                <span className="small muted">Kỳ 01/01/2026 — 31/12/2026</span>
-              </div>
-              <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                <div className={`${ROW_H} grid-cols-[minmax(0,1fr)_322px_322px]`}><span className={TH}>Đơn vị</span><span className={`${TH}${CC} border-l border-l-line`}>Công việc</span><span className={`${TH}${CC} border-l border-l-line`}>Dự án</span></div>
-                <div className={`${ROW_H} grid-cols-[minmax(0,1fr)_70px_76px_72px_104px_70px_76px_72px_104px]`}>
-                  <span className={TH} />
-                  <span className={`${TH}${N} border-l border-l-line`}>Tổng</span>
-                  <span className={TH + N}>Đang làm</span>
-                  <span className={TH + N}>Quá hạn</span>
-                  <span className={TH + N}>Hoàn thành</span>
-                  <span className={`${TH}${N} border-l border-l-line`}>Tổng</span>
-                  <span className={TH + N}>Đang làm</span>
-                  <span className={TH + N}>Quá hạn</span>
-                  <span className={TH + N}>Hoàn thành</span>
-                </div>
-                {(gd.rows || []).map((u, i_u) => (
-                  <div key={i_u} className={`${ROW} grid-cols-[minmax(0,1fr)_70px_76px_72px_104px_70px_76px_72px_104px]`}>
-                    <span className={TD} style={css(u.pad)}>
-                      {u.hasTog ? (
-                        <button className="w-5 h-5 border-0 bg-transparent cursor-pointer text-subtle p-0 text-base" type="button" onClick={u.tog} aria-label={u.togLabel}>{u.arrow}</button>
-                      ) : null}
-                      <span className={u.nameCls}>{u.name}</span>
-                      <span className="block text-xs text-muted">{u.meta}</span>
-                    </span>
-                    {" "}
-                    {(u.groups || []).map((gr, i_gr) => (
-                      <Fragment key={i_gr}>
-                        <span className={`${TD}${N} border-l border-l-line`}>
-                          {gr.isLink ? (
-                            <a href="#/GvData" title="Mở danh sách chi tiết của phòng"><b>{gr.total}</b></a>
-                          ) : null}
-                          {gr.isRoll ? (
-                            <span className="font-semibold text-strong" title="Cộng các phòng bên dưới, bấm vào từng phòng để xem chi tiết">{gr.total}</span>
-                          ) : null}
-                          {gr.isZero ? (
-                            <span className="text-muted">0</span>
-                          ) : null}
-                        </span>
-                        <span className={TD + N}>{gr.ip}</span>
-                        <span className={gr.odCls}>{gr.od}</span>
-                        <span className={TD + N}>{gr.rate}</span>
-                      </Fragment>
-                    ))}
-                  </div>
+              <Toolbar>
+                <SearchInput value={gd.q} onChange={gd.setQ} placeholder="Tìm đơn vị" label="Tìm đơn vị" width={260} />
+                {(gd.sugs || []).map((k) => (
+                  <button key={k.t} className={QCHIP + (k.on ? QCHIP_ON : QCHIP_OFF)} type="button" aria-pressed={k.on} onClick={k.pick}>{k.t}</button>
                 ))}
-                {gd.empty ? (
-                  <div className="p-7 text-center text-muted text-sm">Không có đơn vị nào khớp “{gd.q}”.</div>
-                ) : null}
-              </div>
+                <span className="text-xs text-muted ml-1">Đang hiện {gd.shown} đơn vị</span>
+                <span className="grow" />
+                <span className="text-xs text-muted tabular-nums">Kỳ 01/01 – 31/12/2026</span>
+              </Toolbar>
+              <section className={PANEL} aria-label="Tổng hợp đơn vị">
+                <table className="table small">
+                  <thead>
+                    <tr>
+                      <th rowSpan={2} className="align-bottom">Đơn vị</th>
+                      <th colSpan={4} className={CC + GL}>Công việc</th>
+                      <th colSpan={4} className={CC + GL}>Dự án</th>
+                    </tr>
+                    <tr>
+                      <th className={N + GL + ' w-18'}>Tổng</th>
+                      <th className={N + ' w-20'}>Đang làm</th>
+                      <th className={N + ' w-20'}>Quá hạn</th>
+                      <th className={N + ' w-28'}>Hoàn thành</th>
+                      <th className={N + GL + ' w-18'}>Tổng</th>
+                      <th className={N + ' w-20'}>Đang làm</th>
+                      <th className={N + ' w-20'}>Quá hạn</th>
+                      <th className={N + ' w-28'}>Hoàn thành</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(gd.rows || []).map((u) => (
+                      <tr key={u.id}>
+                        <td style={css(u.pad)}>
+                          <span className="flex items-center gap-1 min-w-0">
+                            {u.hasTog ? (
+                              <button className="icon-btn w-5 h-5 flex-none" type="button" onClick={u.tog} aria-label={u.togLabel} aria-expanded={u.isOpen}><Icon d={u.isOpen ? IC.chevD : IC.chevR} size={14} /></button>
+                            ) : null}
+                            <span className={u.nameCls}>{u.name}</span>
+                            <span className="ml-1 font-mono text-xs text-muted">{u.code}</span>
+                            {u.branch ? <span className="text-xs text-muted">· tổng nhánh</span> : null}
+                          </span>
+                        </td>
+                        {(u.groups || []).map((gr, i_gr) => (
+                          <Fragment key={i_gr}>
+                            <td className={N + GL}>
+                              {gr.isLink ? <a href="#/GvData" title="Mở danh sách chi tiết của phòng" className="font-medium">{gr.total}</a> : null}
+                              {gr.isRoll ? <span className="font-semibold text-strong" title="Cộng các phòng bên dưới, bấm vào từng phòng để xem chi tiết">{gr.total}</span> : null}
+                              {gr.isZero ? <span className="text-muted">0</span> : null}
+                            </td>
+                            <td className={N}>{gr.ip}</td>
+                            <td className={gr.odCls}>{gr.od}</td>
+                            <td className={N}>{gr.rate}</td>
+                          </Fragment>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {gd.empty ? <EmptyState compact icon={IC.search} title={`Không có đơn vị nào khớp “${gd.q}”.`} /> : null}
+              </section>
             </>
           ) : null}
         </div>

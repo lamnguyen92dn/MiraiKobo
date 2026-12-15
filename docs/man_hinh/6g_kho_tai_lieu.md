@@ -15,25 +15,25 @@ Giữ hồ sơ tài liệu của phòng theo cây thư mục và các ngăn chu�
 
 ## Bố cục
 - **Thanh bên:** menu Giao việc của Nguyễn Văn An · Trưởng phòng · Phòng Tổng hợp, mục "Kho tài liệu" đang chọn. Khi "Xem trước với vai trò" ở Báo cáo theo dõi hồ sơ là "Người phụ trách": người đăng nhập là Đỗ Văn Long · Chuyên viên, menu bỏ "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp.
-- **Đầu trang:** eyebrow "Giao việc › Kho tài liệu", tiêu đề theo tab; nút "Báo cáo theo dõi hồ sơ", "Tải file lên".
+- **Đầu trang:** đường dẫn Giao việc, tiêu đề "Kho tài liệu", phòng (ở Báo cáo theo dõi hồ sơ: "Kho dùng chung · Phòng Tổng hợp"); nút Hướng dẫn (quy tắc tải lên, người phụ trách, kỳ rà soát, chia sẻ, cách đếm, khung); nút "Báo cáo theo dõi hồ sơ" (ở tab báo cáo thay bằng "Xem trước với": Lãnh đạo / Người phụ trách), "Tải file lên".
 - **Tab:** Kho tài liệu · Chi tiết thư mục · Chia sẻ có hạn · Báo cáo theo dõi hồ sơ · Tài liệu của công việc · Khung thư mục.
 - **Kho tài liệu:**
   - trái: cây "Thư mục" (2 kho: "Kho dùng chung · Phòng Tổng hợp", "Kho riêng · Nguyễn Văn An"), số mục mỗi nút, ngăn trống ghi "trống";
-  - phải: đường dẫn thư mục; ô "Tìm trong thư mục này và thư mục con"; "Thêm thư mục", "Tải file lên";
-  - lọc nhanh "Cập nhật:" (Hôm nay, 7 ngày, 30 ngày, Năm 2026, Năm 2025) và "Loại tệp:" (PDF, Word, Excel, Ảnh); dải "Đang lọc:" với chip gỡ được, "Xóa hết";
-  - dòng kỳ rà soát "Rà soát hồ sơ 2026 · hạn xác nhận 15/12/2026";
-  - bảng: Tên thư mục / tệp (chip "Đang thiếu"), Kích thước, Cập nhật, Phụ trách (nhãn "thừa kế") hoặc Nằm trong (khi lọc), Rà soát, menu ⋮;
-  - vùng thả tệp, khung "Đang tải lên"; menu thao tác; hộp "Xác nhận rà soát".
-- **Chi tiết thư mục:** thẻ thông tin (Thư mục cha, Đường dẫn, Gắn với, Khung đã áp, Tổng số tệp, Đang thiếu, Cập nhật gần nhất, Kỳ rà soát); "Các ngăn" (Ngăn cấp 2, Tệp, Tình trạng); "Người phụ trách" với "Phân người quản lý…", "Gỡ"; "Kỳ rà soát"; "Lịch sử".
+  - phải: đường dẫn thư mục; "Thêm thư mục", "Tải file lên";
+  - băng kỳ rà soát khi người đăng nhập còn hồ sơ chưa xác nhận: "Rà soát hồ sơ 2026, hạn 15/12/2026: bạn còn 1 hồ sơ chưa xác nhận (Văn bản đến – đi 2026)", nút "Mở để xác nhận";
+  - đầu bảng: ô "Tìm trong thư mục này" (tìm cả thư mục con), chọn "Cập nhật" (Mọi lúc, Hôm nay, 7 ngày, 30 ngày, Năm 2026, Năm 2025) và "Loại tệp" (Tất cả, PDF, Word, Excel, Ảnh), số mục; dải "Đang lọc" với chip gỡ được, "Xóa hết";
+  - bảng: Tên thư mục / tệp (chip "Đang thiếu"), Kích thước, Cập nhật, Phụ trách (nhãn "thừa kế") hoặc Nằm trong (khi lọc), Rà soát, nút thao tác (⋯);
+  - vùng thả tệp, khung "Đang tải lên"; menu thao tác mở ngay dưới dòng; hộp "Xác nhận rà soát" mở dưới nút "Xác nhận…".
+- **Chi tiết thư mục:** thẻ thông tin (Thư mục cha, Đường dẫn, Gắn với, Khung đã áp, Tổng số tệp, Đang thiếu, Cập nhật gần nhất, Kỳ rà soát); "Các ngăn" (Ngăn cấp 2, Tệp, Tình trạng); "Người phụ trách" với "Phân người quản lý…", "Gỡ" (quy tắc quyền ở chú giải cạnh tiêu đề); "Kỳ rà soát"; "Lịch sử".
 - **Chia sẻ có hạn:** trái: chia sẻ với "Một người" / "Cả phòng" / "Đường dẫn", "Mức quyền", "Hạn dùng", nút "Chia sẻ", danh sách "Đang chia sẻ" ("Chép link", "Thu hồi"). Phải: "Xem trước như người nhận" (Còn hạn, Hết hạn, Đã thu hồi).
 - **Báo cáo theo dõi hồ sơ:**
-  - tab con Tổng quan / Chi tiết, thứ tự theo vai trò; "Xem trước với vai trò": Lãnh đạo / Người phụ trách;
-  - "Coi là chưa cập nhật sau:" 3 tháng / 6 tháng / 1 năm; "Xuất Excel"; "Đóng kỳ rà soát" / "Mở kỳ rà soát";
-  - 7 thẻ số: Tổng hồ sơ, Đang thiếu ngăn, Chưa dựng khung, Chưa cập nhật, Chưa xác nhận (chỉ khi kỳ mở), Chưa phân người phụ trách, Tệp;
-  - Tổng quan: tiến độ kỳ và "Còn những ai" (nút "Nhắc"), "Thiếu theo loại hồ sơ", bảng "Theo người phụ trách";
+  - chọn Tổng quan / Chi tiết, thứ tự theo vai trò; "Xem trước với" ở đầu trang: Lãnh đạo / Người phụ trách;
+  - "Coi là chưa cập nhật sau" 3 tháng / 6 tháng / 1 năm; "Xuất Excel"; "Đóng kỳ rà soát" (hỏi xác nhận trước khi chốt số liệu) / "Mở kỳ rà soát";
+  - dải 7 ô số bấm để lọc: Tổng hồ sơ, Đang thiếu ngăn, Chưa dựng khung, Chưa cập nhật, Chưa xác nhận (chỉ khi kỳ mở), Chưa phân người phụ trách, Tệp;
+  - Tổng quan: tiến độ kỳ và "Còn những ai" (nút "Nhắc"; giờ tự nhắc ở chú giải), "Thiếu theo loại hồ sơ", bảng "Theo người phụ trách";
   - Chi tiết: ô "Tìm mã, tên hồ sơ, người phụ trách, tên ngăn đang thiếu", chip lọc, bảng (STT, Hồ sơ, Người phụ trách, Đang thiếu, Tệp, Cập nhật gần nhất, Tình trạng, Kỳ rà soát).
-- **Tài liệu của công việc:** dòng tóm tắt GV-0144; tab của Chi tiết công việc với "Tài liệu · 4" đang chọn; "Hồ sơ của công việc" theo 4 ngăn; thẻ "Tệp đính kèm từ biểu mẫu".
-- **Khung thư mục:** danh sách khung ("Tạo khung mới", chip "Đang tắt"); trình soạn ngăn (↑ ↓ ← →, "+ Ngăn con", "Nhân bản"), "Sửa", "Áp cho phòng…".
+- **Tài liệu của công việc:** dòng tóm tắt GV-0144; tab của Chi tiết công việc với "Tài liệu 4" đang chọn; "Hồ sơ của công việc" theo 4 ngăn; thẻ "Tệp đính kèm từ biểu mẫu".
+- **Khung thư mục:** danh sách khung ("Tạo khung mới", chip "Đang tắt"); bảng ngăn có cột Thứ tự (1, 2, 2.1…), Ngăn, Cấp, thao tác (lên, xuống, ra ngoài, vào trong một cấp, "Ngăn con", "Nhân bản"); "Sửa", "Áp cho phòng…" mở hộp thoại xem trước số ngăn tạo mới và giữ nguyên; mục "Đã áp cho".
 
 ## Dữ liệu
 - Bảng **Thư mục**: tên, Thư mục cha (liên kết chính bảng), Người phụ trách (nhiều người, kế thừa từ thư mục cha), Khung, Công việc hoặc Dự án gắn với.
@@ -67,7 +67,7 @@ Giữ hồ sơ tài liệu của phòng theo cây thư mục và các ngăn chu�
 | Bấm thẻ số, loại hồ sơ, "Xem hồ sơ" | Lãnh đạo | Sang tab Chi tiết với bộ lọc sẵn |
 | "Nhắc" | Lãnh đạo | Gửi nhắc, chip "Đã gửi nhắc" |
 | "Mở kỳ rà soát" / "Đóng kỳ rà soát" | Lãnh đạo phòng | Mở kỳ, luồng "Nhắc kỳ rà soát" báo người phụ trách / chốt số liệu vào Ảnh chụp kỳ |
-| "Áp cho phòng…" | Quản trị | Tạo ngăn còn thiếu ở kho của phòng |
+| "Áp cho phòng…" → "Áp khung" | Quản trị | Tạo ngăn còn thiếu ở kho của phòng; thông báo nhanh, thêm dòng ở "Đã áp cho" |
 
 ## Quy tắc và thông báo
 - Tệp tối đa 50 MB: "Tệp quá 50 MB không tải lên được."; dòng tải lỗi ghi "Vượt 50 MB".
@@ -83,8 +83,8 @@ Giữ hồ sơ tài liệu của phòng theo cây thư mục và các ngăn chu�
   - "Chia sẻ tự hết hiệu lực khi đến hạn. Người chia sẻ được nhắc trước 1 ngày.";
   - người nhận: "Không mở được đường dẫn chia sẻ" kèm "Đường dẫn này đã hết hạn dùng từ 10/12/2026. Hãy nhờ người chia sẻ gửi lại đường dẫn mới." hoặc "Người chia sẻ đã thu hồi đường dẫn này."
 - Kỳ rà soát: "Tự động nhắc người chưa xác nhận lúc 08:00, 3 ngày trước hạn." Đóng kỳ: "Đóng lúc 04/12/2026 · đã chốt số liệu: n/m hồ sơ đã xác nhận · đã lưu ảnh chụp kỳ." và "Phòng chưa mở kỳ rà soát mới. Khi mở kỳ, mọi người phụ trách sẽ nhận thông báo."
-- Báo cáo: "“4. Biên bản nghiệm thu, bàn giao” đang thiếu ở 7/8 hồ sơ."; ngăn có tệp ở thư mục con không tính là trống.
-- Khung: "Nhân bản và xóa áp dụng cho cả ngăn con. Chỉ ngăn cấp 2 được tính khi theo dõi hồ sơ thiếu." Áp khung chỉ thêm ngăn thiếu: "Tạo mới 2 ngăn · 4 ngăn đã có được giữ nguyên, tài liệu đã có không bị ảnh hưởng."
+- Báo cáo: dòng "4. Biên bản nghiệm thu, bàn giao" ghi "7/8 thiếu"; ngăn có tệp ở thư mục con không tính là trống.
+- Khung (ngăn kéo Hướng dẫn, chú giải cột Cấp): "Nhân bản và xóa áp dụng cho cả ngăn con. Chỉ ngăn cấp 2 được tính khi theo dõi hồ sơ thiếu." Áp khung chỉ thêm ngăn thiếu; hộp thoại ghi "Tạo mới: 2 ngăn", "Giữ nguyên: 4 ngăn đã có; tài liệu đã có không bị ảnh hưởng."
 - Rỗng: "Thư mục trống. Kéo tệp từ máy thả vào đây, hoặc bấm “Tải file lên”."; lọc rỗng: "Không tìm thấy mục nào khớp bộ lọc hiện tại."; báo cáo: "Không có hồ sơ nào khớp bộ lọc."
 
 ## Trạng thái

@@ -89,11 +89,19 @@ export function Help({ title = "Hướng dẫn", children, label = "Hướng d�
 /* Chú giải khi rê hoặc focus. Bọc một phần tử bấm được. */
 export function Tip({ content, children, side, align, className = "" }) {
   const id = useId();
+  const [auto, setAuto] = useState("");
   if (!content) return children;
   const child = Children.only(children);
   const withRef = isValidElement(child) ? cloneElement(child, { "aria-describedby": id }) : child;
+  // Gần mép màn thì neo chú giải về phía trong để không tràn ra ngoài
+  const place = (e) => {
+    if (align) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setAuto(r.right > window.innerWidth - 150 ? "end" : r.left < 150 ? "start" : "");
+  };
+  const a = align || auto;
   return (
-    <span className={`ds-tip${side === "below" ? " below" : ""}${align ? ` ${align}` : ""} ${className}`}>
+    <span className={`ds-tip${side === "below" ? " below" : ""}${a ? ` ${a}` : ""} ${className}`} onMouseEnter={place} onFocus={place}>
       {withRef}
       <span role="tooltip" id={id} className="ds-tip-pop">{content}</span>
     </span>

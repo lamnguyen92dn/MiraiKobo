@@ -13,27 +13,27 @@
 Cho đơn vị thấy ai dùng Claude Code, dùng bao nhiêu, dùng skill nào, tốn bao nhiêu, gắn với công việc nào. Toàn bộ số liệu đọc từ cổng AI. MiraiKobo không lưu nội dung hội thoại. Số liệu chỉ phản ánh mức dùng công cụ, không dùng để đánh giá cán bộ.
 
 ## Bố cục
-- **Thanh bên:** menu Giao việc của Nguyễn Văn An · Trưởng phòng · Phòng Tổng hợp, mục "Mức độ dùng AI" đang chọn. Ở Báo cáo, "Xem trước với vai trò" Chuyên viên đổi người đăng nhập thành Lê Minh Tâm · Chuyên viên và menu Chuyên viên (bỏ "Hồ sơ chờ duyệt", nhóm Phòng Tổng hợp).
-- **Đầu trang:** eyebrow "Giao việc › Mức độ dùng AI", tiêu đề theo mục, chip "Đồng bộ lần cuối 04/12 08:30 · 30 phút/lần".
-- **Tab:** CPCIT Claude · AI hub · Phiên chưa gắn · n · Theo công việc · Nguồn & đồng bộ. Hai tab đầu có tab con.
+- **Thanh bên:** menu Giao việc của Nguyễn Văn An · Trưởng phòng · Phòng Tổng hợp, mục "Mức độ dùng AI" đang chọn. Ở Báo cáo, "Xem trước với" Chuyên viên (đầu trang) đổi người đăng nhập thành Lê Minh Tâm · Chuyên viên và menu Chuyên viên (bỏ "Hồ sơ chờ duyệt", nhóm Phòng Tổng hợp).
+- **Đầu trang:** đường dẫn "Giao việc / Mức độ dùng AI", tiêu đề theo mục, dòng phụ "Đồng bộ lần cuối 04/12 08:30 · 30 phút/lần", nút "Hướng dẫn" mở ngăn kéo giải thích mục đang xem (mô tả mục, cách tính, ghi chú số liệu). Nút chính theo mục: Tổng quan có "Gắn phiên vào việc · n phiên của tôi chưa gắn"; Báo cáo có "Xem trước với" Lãnh đạo phòng / Chuyên viên.
+- **Tab:** CPCIT Claude · AI hub · Phiên chưa gắn (kèm số phiên chưa gắn) · Theo công việc · Nguồn & đồng bộ. Hai tab đầu có tab con dạng nhóm nút; khoảng 7 / 30 / 90 ngày nằm cùng hàng tab con.
 - **CPCIT Claude:**
-  - Tổng quan: chọn 7 / 30 / 90 ngày; 4 thẻ số (Người dùng hoạt động hôm nay 2 / 5, Số phiên 129 trong 30 ngày, Chi phí ước tính 30 ngày 110 USD, Skill được dùng 8); "Số phiên theo ngày" của Phòng Tổng hợp (cột vàng là ngày có người chạm hạn mức); "Token theo model"; "Tỷ lệ phiên có dùng skill"; "Chỉ số sử dụng" (Độ phủ, Chiều sâu, Dùng skill chuẩn, Đều đặn); "Mức dùng theo người".
-  - Thành viên: "Thành viên · 5", chỉ người của Phòng Tổng hợp có tài khoản cổng (Nguyễn Văn An 22 phiên, Phạm Thu Hà 61, Vũ Thị Lan 0, Đỗ Văn Long 34, Lê Minh Tâm 12); bảng (Nhóm, Phiên, Chấp nhận, Dòng mã, Chi phí, Skill, Nhịp 30 ngày), biểu đồ theo ngày của người đang chọn, "Các phiên gần đây" (rỗng: "Chưa có phiên nào trong 30 ngày.").
-  - Phiên: 9 ô số liệu của phiên, "Dòng thời gian", thẻ "Nội dung phiên" với "Mở phiên này trên cổng AI".
+  - Tổng quan: chọn 7 / 30 / 90 ngày; dải 4 ô số (Người dùng hoạt động hôm nay 2 / 5, Số phiên 129 trong 30 ngày, Chi phí ước tính 30 ngày 110 USD, Skill được dùng 8); "Số phiên theo ngày" của Phòng Tổng hợp (cột vàng là ngày có người chạm hạn mức); "Token theo model"; "Tỷ lệ phiên có dùng skill" (chú giải cách tính); "Chỉ số sử dụng" (Độ phủ, Chiều sâu, Dùng skill chuẩn, Đều đặn); "Mức dùng theo người" (bảng Thành viên, Phiên, Nhịp 30 ngày).
+  - Thành viên: bảng "Thành viên" kèm số 5, hàng đang chọn tô nền, chỉ người của Phòng Tổng hợp có tài khoản cổng (Nguyễn Văn An 22 phiên, Phạm Thu Hà 61, Vũ Thị Lan 0, Đỗ Văn Long 34, Lê Minh Tâm 12); bảng (Nhóm, Phiên, Chấp nhận, Dòng mã, Chi phí có chú giải, Skill, Nhịp 30 ngày; chân bảng "5 thành viên · 30 ngày gần nhất"), biểu đồ theo ngày của người đang chọn, "Các phiên gần đây" (rỗng: "Chưa có phiên nào trong 30 ngày.").
+  - Phiên: khung "Phiên 03/12/2026 08:41 – 09:31" (dòng trên "Phạm Thu Hà · phiên P-24187", chip "Đã gắn GV-0141"), 9 ô số liệu, "Dòng thời gian"; khung "Nội dung phiên" với "Mở phiên này trên cổng AI".
   - Báo cáo: "Giờ hay chạm giới hạn" (lưới 7 ngày × 24 giờ, 7 lần trong 30 ngày, cao nhất T4 10 giờ), "Tổng hợp theo tháng" của phòng (Tháng, Người dùng, Phiên, Chi phí ước tính, Chạm hạn mức; 10/2026, 11/2026, 12/2026 đến 04/12), "Xuất Excel".
-  - Skill: "Thư viện skill" theo cây, "Chờ xuất bản · 2", "Skill lạ".
+  - Skill: bảng "Thư viện skill" có hàng nhóm (Trên web, Nhạy cảm, Mức dùng 30 ngày), "Chờ xuất bản" kèm số 2, bảng "Skill lạ" (lệnh hệ thống gạch ngang, "lệnh hệ thống, đã lọc"); hai khung sau có chú giải.
   - Công việc AI: bảng công việc khai trên cổng kèm mã Giao việc; chi tiết và "Phiên đã gắn".
-  - Thiết bị: "Thiết bị của tôi" ("Cấp token mới trên cổng AI"), "Bối cảnh tác nhân".
-  - Quản trị: 5 thẻ mở trên cổng AI, "Nhật ký đồng bộ và gán phiên", "Cấu hình cổng AI" chỉ đọc.
+  - Thiết bị: "Thiết bị của tôi" ("Cấp token mới trên cổng AI", chú giải về token), "Bối cảnh tác nhân" (Lệnh, Được gửi, Không gửi; chú giải).
+  - Quản trị: bảng "Quản trị cổng AI" 5 dòng (Mục, Nội dung, "Mở trên cổng AI"; chú giải ở tiêu đề), bảng "Nhật ký đồng bộ và gán phiên" (Lúc, Nội dung), "Cấu hình cổng AI" chỉ đọc.
 - **AI hub:**
-  - Dashboard: 4 thẻ số, "Skill có mức độ sử dụng cao", "Skill được đánh giá tích cực", "Người đóng góp skill".
-  - Skills: xem "Theo công việc" / "Tất cả skill", kèm mức an toàn thông tin.
-  - Danh mục công việc: cây 4 cấp Phạm vi → Nhóm việc → Phần việc → Skill, cột Mức ATTT và điều kiện.
-  - Giấy phép: 4 thẻ số (Tổng giấy phép, Đang hiệu lực, Sắp hết hạn (30 ngày), Cần gia hạn trong 90 ngày), lọc Tất cả / Sắp hết hạn / Chưa dùng, "Thêm giấy phép", bảng "Giấy phép AI" của Phòng Tổng hợp; chân bảng "Tự nhắc người được cấp và Lãnh đạo phòng 30 ngày trước khi hết hạn".
-- **Phiên chưa gắn:** bảng phiên của tôi (Bắt đầu, Thời lượng, Thư mục, Skill đã dùng, Gán vào công việc), nút chọn việc và "Gán", "Hoàn tác".
-- **Theo công việc:** chọn GV-0141 / GV-0144; thẻ "Mức độ dùng AI" như trong Chi tiết công việc (4 ô số, skill đã dùng, bảng theo người).
-- **Nguồn & đồng bộ:** thẻ nguồn "CPC Analytics" (máy chủ đã khai, xác thực, lịch, múi giờ, phạm vi "Cả công ty · Lãnh đạo phòng chỉ thấy thành viên phòng mình", nội dung hội thoại), "Lần đồng bộ gần đây" (08:30, 08:00, 07:30 có lỗi, 07:00), bảng "Bảng của gói" (Nguồn, Bảng, Trường).
-- Chân trang luôn hiện: "MiraiKobo chỉ đồng bộ số liệu phiên, không lưu nội dung hội thoại. Số liệu phản ánh mức sử dụng công cụ, không dùng để đánh giá cán bộ."
+  - Dashboard: dải 4 ô số, "Skill có mức độ sử dụng cao", "Skill được đánh giá tích cực", "Người đóng góp skill".
+  - Skills: bảng "Kho skill" (Skill, Phần việc, Mức ATTT, Điều kiện) có hàng nhóm; xem "Theo công việc" / "Tất cả skill" ở đầu khung.
+  - Danh mục công việc: bảng cây 4 cấp Phạm vi → Nhóm việc → Phần việc → Skill (thụt lề theo cấp, nhãn cấp chữ thường), cột Mức ATTT và điều kiện.
+  - Giấy phép: dải 4 ô số (Tổng giấy phép, Đang hiệu lực, Sắp hết hạn (30 ngày), Cần gia hạn trong 90 ngày), lọc Tất cả / Sắp hết hạn / Chưa dùng, "Thêm giấy phép", bảng "Giấy phép AI" của Phòng Tổng hợp; chú giải ở cột Hết hạn "Tự nhắc người được cấp và Lãnh đạo phòng 30 ngày trước khi hết hạn.", ở Chi phí/tháng và Dùng gần nhất.
+- **Phiên chưa gắn:** bảng "Phiên của tôi" (Bắt đầu, Thời lượng, Thư mục, Skill đã dùng, Gán vào công việc), chip "n chưa gắn · n vừa gắn", nút chọn việc và "Gán", "Hoàn tác"; chú giải ở tiêu đề và cột Gán vào công việc.
+- **Theo công việc:** chọn GV-0141 / GV-0144; dòng mã, tên, trạng thái, chủ trì, hạn, "Mở trang Chi tiết công việc"; khung "Mức độ dùng AI" như trong Chi tiết công việc (4 ô số, skill đã dùng, bảng theo người).
+- **Nguồn & đồng bộ:** khung nguồn "CPC Analytics" (máy chủ đã khai, xác thực, lịch, múi giờ, phạm vi "Cả công ty · Lãnh đạo phòng chỉ thấy thành viên phòng mình", nội dung hội thoại), "Lần đồng bộ gần đây" (08:30, 08:00, 07:30 có lỗi, 07:00), bảng "Bảng của gói" (Nguồn, Bảng, Trường).
+- Chân trang luôn hiện (chữ nhỏ, cũng nhắc lại trong Hướng dẫn): "MiraiKobo chỉ đồng bộ số liệu phiên, không lưu nội dung hội thoại. Số liệu phản ánh mức sử dụng công cụ, không dùng để đánh giá cán bộ."
 
 ## Dữ liệu
 - **Nguồn API "CPC Analytics"** (D4): qua máy chủ đã khai `cpc_analytics`, khóa dịch vụ chỉ đọc, 30 phút một lần, múi giờ Asia/Ho_Chi_Minh. Luồng đồng bộ bỏ lệnh hệ thống (clear, model, help…) trước khi ghi.
@@ -63,9 +63,10 @@ Cho đơn vị thấy ai dùng Claude Code, dùng bao nhiêu, dùng skill nào, 
 | Chọn việc → "Gán" | Chủ phiên | Tạo dòng Gắn phiên AI; số liệu vào thẻ của việc đó |
 | "Hoàn tác" | Chủ phiên | Xóa dòng gắn vừa tạo |
 | "Thêm giấy phép", lọc giấy phép | Lãnh đạo phòng | Thêm dòng Giấy phép AI; lọc theo trạng thái |
-| Thẻ Quản trị "Mở trên cổng AI", "Cấp token mới trên cổng AI" | Quản trị cổng AI; người dùng | Chuyển sang cổng AI; MiraiKobo không ghi gì |
+| Quản trị "Mở trên cổng AI", "Cấp token mới trên cổng AI" | Quản trị cổng AI; người dùng | Chuyển sang cổng AI; MiraiKobo không ghi gì |
 
 ## Quy tắc và thông báo
+- Câu giải thích dưới đây không hiện sẵn trên trang: nằm ở chú giải (biểu tượng ? cạnh tiêu đề khung hoặc cột) và trong "Hướng dẫn". Lỗi "Chọn một công việc trước khi gán." hiện ngay dưới dòng phiên.
 - MiraiKobo chỉ đọc nguồn. Mọi thao tác ghi (cấp vai trò, token, nhập CSV, cấu hình, xuất bản skill) làm trên cổng AI: "Cấp vai trò, cấp token, nhập CSV và đổi cấu hình thực hiện trên cổng AI. Vai trò ở cổng AI được cấp riêng với quyền quản trị Giao việc."
 - Không lưu nội dung: "MiraiKobo chỉ lưu số liệu phiên. Nội dung hội thoại chỉ xem được trên cổng AI." Nguồn ghi "Nội dung hội thoại: Không đồng bộ".
 - Lãnh đạo phòng chỉ thấy thành viên phòng mình: danh sách người, biểu đồ, thẻ số, báo cáo, giấy phép, công việc AI và người đóng góp skill đều chỉ gồm Phòng Tổng hợp.
@@ -87,8 +88,8 @@ Cho đơn vị thấy ai dùng Claude Code, dùng bao nhiêu, dùng skill nào, 
 ## Trạng thái
 - **Mặc định:** CPCIT Claude › Tổng quan, 30 ngày.
 - **Rỗng:** việc chưa có phiên (GV-0144); hết phiên chưa gắn ("0 chưa gắn"); thành viên chưa có phiên (Vũ Thị Lan).
-- **Đã gắn:** dòng phiên hiện "✓ Đã gắn GV-xxxx" và "Hoàn tác".
-- **Không có quyền:** Chuyên viên ở tab Báo cáo (xem trước với vai trò Chuyên viên: Lê Minh Tâm); Chuyên viên chỉ thấy dòng của mình ở Thành viên. Đơn vị thiếu `giao_viec` không có tab Phiên chưa gắn và thẻ trong Chi tiết công việc.
+- **Đã gắn:** dòng phiên hiện biểu tượng dấu tích, "Đã gắn GV-xxxx" và "Hoàn tác"; số ở tab Phiên chưa gắn giảm theo.
+- **Không có quyền:** Chuyên viên ở tab Báo cáo (xem trước với Chuyên viên: Lê Minh Tâm); Chuyên viên chỉ thấy dòng của mình ở Thành viên. Đơn vị thiếu `giao_viec` không có tab Phiên chưa gắn và thẻ trong Chi tiết công việc.
 - **Đồng bộ:** Thành công, Có lỗi; nguồn không phản hồi thì giữ số liệu cũ.
 - **Đang tải:** mockup không vẽ.
 
