@@ -53,8 +53,8 @@ export const ROWS = [
     ["MakerSubmit", "7d", "Kiểm tra và gửi lên kho", 1145],
     ["StoreReview", "7e", "Duyệt gói", 1077],
     ["StoreInstall", "7f", "Trang gói trong kho và hộp cài", 900],
-    ["PackHealth", "7g", "Sức khỏe gói", 1590],
-    ["PackRollout", "7h", "Triển khai phiên bản", 2216],
+    ["PackHealth", "7g", "Sức khỏe gói", 1420],
+    ["PackRollout", "7h", "Triển khai phiên bản", 1791],
   ] },
 ].map((r) => ({ ...r, screens: r.screens.map(([name, code, title, h]) => ({ name, code, title, h })) }));
 
