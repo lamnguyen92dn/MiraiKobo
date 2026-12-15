@@ -1,6 +1,7 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
 import { gvNav, WHO } from "../shared/nav.js";
+import { PageHeader, Stepper, Modal, HelpTip, EmptyState, SearchInput, Toast } from "../shared/ui.jsx";
 
 /* 7c · Đóng gói từ có sẵn: Phạm Thu Hà đóng gói các đối tượng Suất ăn của Phòng Tổng hợp thành gói nháp. */
 
@@ -136,15 +137,34 @@ const MAINT0 = [
 const PEOPLE = [WHO.long, WHO.ld];
 
 // Lớp dùng chung
-const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-card)]";
-const H3 = "m-0 text-base font-semibold text-strong";
-const ICB = "w-7.5 h-7.5 rounded-lg inline-flex items-center justify-center flex-none";
-const AV = "avatar w-8 h-8 text-xs";
-const COLS = "grid grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1.2fr)] gap-3.5 items-center";
-const BOX_CHK = "w-4.5 h-4.5 rounded-sm border-[1.5px] inline-flex items-center justify-center flex-none";
+const PANEL = "border border-line rounded-lg bg-white";
+const PANEL_H = "flex items-center gap-2 px-4 py-3 border-b border-line";
+const PANEL_F = "flex items-center gap-3 px-4 py-3 border-t border-line";
+const H2 = "m-0 text-sm font-semibold text-strong";
+const AV = "avatar w-7 h-7 text-xs";
+
+const HELP = (
+  <>
+    <h3>Ba bước</h3>
+    <ol>
+      <li>Chọn bảng, biểu mẫu, luồng và trang của Phòng Tổng hợp. Máy tự thêm đối tượng mà đối tượng đã chọn liên kết tới.</li>
+      <li>Máy dò những thứ gắn với đơn vị. Chọn cách xử lý cho từng mục.</li>
+      <li>Đặt tên, mô tả, người bảo trì. Thông tin này hiện ở kho và trang gói, sửa được ở xưởng trước khi gửi.</li>
+    </ol>
+    <h3>Quy tắc</h3>
+    <ul>
+      <li>Người cụ thể và giá trị riêng của đơn vị không nằm cứng trong gói: đổi thành tham số khi cài hoặc cài đặt theo đơn vị.</li>
+      <li>Máy chủ, kênh gửi, bí mật, bảng ngoài gói phải thành quyền gói xin. Bí mật chỉ mang tên, không mang giá trị.</li>
+      <li>Dữ liệu thật không đi theo gói. Dữ liệu mẫu sinh từ cấu trúc bảng, không chép tên người.</li>
+      <li>Bảng của gói khác: thêm gói đó vào Gói cần, hoặc bỏ trường dùng bảng đó.</li>
+    </ul>
+    <h3>Tạo gói nháp</h3>
+    <p>Các đối tượng được chép sang bảng thử trong kobo_dev rồi mở xưởng. Đối tượng gốc của Phòng Tổng hợp giữ nguyên và vẫn chạy như cũ.</p>
+  </>
+);
 
 function Code({ children }) {
-  return <code className="font-mono text-xs bg-bg border border-line rounded-sm px-1 py-px text-strong">{children}</code>;
+  return <code className="font-mono text-xs bg-sunken rounded-sm px-1 py-px text-strong">{children}</code>;
 }
 
 function slug(t) {
@@ -182,35 +202,36 @@ function Choice({ f, val, open, up, locked, onToggle, onPick }) {
   const cur = f.opts.find((o) => o.k === val);
   if (locked) {
     return (
-      <div className="sel-trigger h-auto min-h-[46px] py-1.5 bg-bg border-transparent cursor-default">
-        <span className="min-w-0 leading-[1.35]"><small className="text-xs">Không cần</small><span className="block text-sm text-muted">{locked}</span></span>
+      <div className="flex flex-col justify-center min-h-10 px-2.5 py-1 rounded-md bg-subtle-bg">
+        <small className="text-xs text-muted">Không cần</small>
+        <span className="text-sm text-muted">{locked}</span>
       </div>
     );
   }
   return (
     <div className="relative">
-      <button type="button" className={`sel-trigger h-auto min-h-[46px] py-1.5 ${cur ? "" : "border-warning-line bg-warning-bg"}`} aria-haspopup="listbox" aria-expanded={open} onClick={onToggle}>
+      <button type="button" className={`sel-trigger h-auto min-h-10 py-1 ${cur ? "" : "border-warning-line bg-warning-bg"}`} aria-haspopup="listbox" aria-expanded={open} aria-label={`Cách xử lý ${f.kind}`} onClick={onToggle}>
         {cur ? (
-          <span className="min-w-0 leading-[1.35]">
-            <small className="text-xs">{cur.t}</small>
+          <span className="min-w-0 text-left">
+            <small className="block text-xs text-muted">{cur.t}</small>
             <span className="block text-sm font-medium text-strong truncate">{cur.n}</span>
           </span>
         ) : <span className="text-sm text-warning font-medium">Chọn cách xử lý</span>}
         <Ic d={D.down} s={16} w={2} />
       </button>
       {open ? (
-        <ul className={`sel-pop list-none m-0 left-auto w-[316px] ${up ? "top-auto bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]"}`} role="listbox" aria-label={`Cách xử lý ${f.kind}`}>
+        <ul className={`sel-pop list-none m-0 left-auto right-0 w-80 z-40 ${up ? "top-auto bottom-[calc(100%+4px)]" : ""}`} role="listbox" aria-label={`Cách xử lý ${f.kind}`}>
           {f.opts.map((o) => {
             const sel = o.k === val;
             return (
               <li key={o.k} role="option" aria-selected={sel} aria-disabled={!!o.dis}>
                 <button type="button" disabled={o.dis} onClick={() => onPick(o.k)}
-                  className={`w-full flex gap-2.5 items-start text-left px-3 py-2 rounded-xl border-0 [font:inherit] ${o.dis ? "bg-transparent opacity-55 cursor-not-allowed" : sel ? "bg-primary-50 cursor-pointer" : "bg-transparent hover:bg-hover cursor-pointer"}`}>
-                  <span className={`w-4 mt-[15px] flex-none ${sel ? "text-primary" : "text-transparent"}`}>{o.dis ? <Ic d={D.lock} s={14} className="text-muted" /> : <Ic d={D.check} s={15} w={2.4} />}</span>
-                  <span className="min-w-0 leading-[1.35]">
-                    <small className="text-xs">{o.t}</small>
+                  className={`w-full flex gap-2.5 items-start text-left px-2.5 py-2 rounded-md border-0 ${o.dis ? "bg-transparent opacity-60 cursor-not-allowed" : sel ? "bg-primary-50 cursor-pointer" : "bg-transparent hover:bg-hover cursor-pointer"}`}>
+                  <span className={`w-4 mt-0.5 flex-none ${sel ? "text-primary" : "text-transparent"}`}>{o.dis ? <Ic d={D.lock} s={14} className="text-muted" /> : <Ic d={D.check} s={14} w={2.4} />}</span>
+                  <span className="min-w-0">
+                    <small className="block text-xs text-muted">{o.t}</small>
                     <span className="block text-sm font-medium text-strong">{o.n}</span>
-                    <small className="text-xs mt-0.5">{o.note}</small>
+                    <small className="block text-xs text-muted mt-0.5">{o.note}</small>
                   </span>
                 </button>
               </li>
@@ -222,25 +243,11 @@ function Choice({ f, val, open, up, locked, onToggle, onPick }) {
   );
 }
 
-function Dialog({ title, children, onClose }) {
-  return (
-    <div className="dlg-backdrop" onClick={onClose}>
-      <div className="dlg" role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-start gap-3">
-          <h3 className="flex-1">{title}</h3>
-          <button className="btn ghost sm px-1.5 -mr-1.5 -mt-1" type="button" aria-label="Đóng" onClick={onClose}><Ic d={D.x} s={16} /></button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-}
-
 function SumBlock({ title, n, ic, children }) {
   return (
-    <div className="flex flex-col gap-1.5 py-3 border-t border-t-line">
+    <div className="flex flex-col gap-1 px-4 py-3 border-t border-line">
       <div className="flex items-center gap-2">
-        <Ic d={ic} s={15} className="text-muted flex-none" />
+        <Ic d={ic} s={14} className="text-muted flex-none" />
         <span className="flex-1 text-sm font-medium text-strong">{title}</span>
         {n !== undefined ? <b className="text-sm font-semibold text-strong tabular-nums">{n}</b> : null}
       </div>
@@ -253,7 +260,7 @@ export default function MakerPackage() {
   const init = {
     step: 2, picked: PICK0, q: "", choice: CHOICE0, open: null, scan: "done", scanAt: "10:02",
     name: "Đăng ký suất ăn", desc: "Suất ăn trưa theo ngày: đăng ký, chốt danh sách và gửi bếp qua Zalo.", cat: "Hành chính", icon: "meal",
-    maint: MAINT0, dlg: null, pick: [],
+    maint: MAINT0, dlg: null, pick: [], toast: "",
   };
   const [s, set] = useMergeState(init);
 
@@ -278,7 +285,8 @@ export default function MakerPackage() {
     setTimeout(() => set({ scan: "done", scanAt: "10:05" }), 1300);
   };
   const togglePick = (name) => set((p) => ({ pick: p.pick.includes(name) ? p.pick.filter((x) => x !== name) : [...p.pick, name] }));
-  const addMaint = () => set((p) => ({ maint: [...p.maint, ...PEOPLE.filter((x) => p.pick.includes(x.name)).map((x) => ({ av: x.av, name: x.name, sub: "Người bảo trì" }))], dlg: null, pick: [] }));
+  const addMaint = () => set((p) => ({ maint: [...p.maint, ...PEOPLE.filter((x) => p.pick.includes(x.name)).map((x) => ({ av: x.av, name: x.name, sub: "Người bảo trì" }))], dlg: null, pick: [], toast: `Đã thêm ${p.pick.length} người bảo trì` }));
+  const close = () => set({ dlg: null });
 
   const steps = [
     { n: 1, t: "Chọn đối tượng", sub: `${picked.length} đối tượng${autoN ? ` · ${autoN} thêm tự động` : ""}` },
@@ -286,108 +294,88 @@ export default function MakerPackage() {
     { n: 3, t: "Thông tin gói", sub: "Tên, mô tả, người bảo trì" },
   ];
   const q = s.q.trim().toLowerCase();
+  const noMatch = OBJS.every((g) => !g.items.some((it) => !q || it.t.toLowerCase().includes(q)));
+  const nameErr = !s.name.trim();
 
   return (
     <Shell nav={gvNav("mine", "cv", { maker: true })} who={WHO.ha} badge="chip">
       <main className="content">
-        <div className="page gap-4.5 pb-20">
-          <header className="page-head items-start">
-            <div className="min-w-0">
-              <p className="eyebrow">Dựng gói › <a className="text-muted no-underline hover:underline" href="#/MakerPacks">Gói của tôi</a> › Đóng gói từ có sẵn</p>
-              <h1>Đóng gói từ có sẵn</h1>
-              <p className="sub mt-0.5">Từ bảng, biểu mẫu, luồng và trang của Phòng Tổng hợp. Đối tượng gốc giữ nguyên.</p>
-            </div>
-            <span className="grow" />
-            <div className="flex gap-2.5 items-center mt-4">
-              <span className="text-xs text-muted inline-flex gap-1 items-center mr-1"><Ic d={D.saved} s={14} w={2.2} className="text-success" />Đã lưu {s.scanAt}</span>
-              <a className="btn no-underline text-fg hover:text-fg" href="#/MakerPacks">Hủy</a>
-            </div>
-          </header>
+        <div className="page">
+          <PageHeader
+            crumbs={["Dựng gói", ["Gói của tôi", "#/MakerPacks"]]}
+            title="Đóng gói từ có sẵn"
+            meta={<span className="inline-flex gap-1 items-center"><Ic d={D.saved} s={14} w={2.2} className="text-success" />Đã lưu {s.scanAt}</span>}
+            help={HELP}
+            actions={<a className="btn no-underline text-fg hover:text-fg" href="#/MakerPacks">Hủy</a>}
+          />
 
-          {/* Các bước */}
-          <nav className={SEC + " flex items-stretch p-1.5 gap-1"} aria-label="Các bước đóng gói">
-            {steps.map((st, i) => {
-              const cur = s.step === st.n;
-              const done = st.n < s.step;
-              return (
-                <div key={st.n} className="flex-1 flex items-center gap-1 min-w-0">
-                  <button type="button" aria-current={cur ? "step" : undefined} onClick={() => set({ step: st.n, open: null })}
-                    className={`flex-1 min-w-0 flex gap-3 items-center px-3.5 py-2.5 rounded-xl border-0 text-left cursor-pointer [font:inherit] ${cur ? "bg-primary-50" : "bg-transparent hover:bg-subtle-bg"}`}>
-                    <span className={`w-7.5 h-7.5 rounded-full inline-flex items-center justify-center flex-none text-sm font-semibold ${done ? "bg-success text-white" : cur ? "bg-primary text-white" : "bg-white border-[1.5px] border-line-strong text-muted"}`}>
-                      {done ? <Ic d={D.check} s={15} w={2.6} /> : st.n}
-                    </span>
-                    <span className="min-w-0 leading-[1.35]">
-                      <b className={`block text-base font-semibold ${cur ? "text-primary" : "text-strong"}`}>{st.t}</b>
-                      <small className={`text-xs truncate ${st.n === 2 && left ? "text-warning" : ""}`}>{st.sub}</small>
-                    </span>
-                  </button>
-                  {i < steps.length - 1 ? <Ic d={D.right} s={16} w={2} className="text-[#c3c8d1] flex-none mx-1" /> : null}
-                </div>
-              );
-            })}
-          </nav>
+          <Stepper
+            label="Các bước đóng gói"
+            current={s.step - 1}
+            onPick={(i) => set({ step: i + 1, open: null })}
+            steps={steps.map((st) => ({ label: st.t, sub: <span className={st.n === 2 && left ? "text-warning" : ""}>{st.sub}</span> }))}
+            className="gap-3 [&_button]:text-left"
+          />
 
-          <div className="grid grid-cols-[minmax(0,1fr)_300px] gap-4 items-start">
+          <div className="grid grid-cols-[minmax(0,1fr)_288px] gap-4 items-start">
             {/* Nội dung bước */}
-            <section className={SEC + " p-5 flex flex-col gap-4 min-w-0"} aria-label={steps[s.step - 1].t}>
+            <section className={PANEL + " flex flex-col min-w-0"} aria-label={steps[s.step - 1].t}>
               {s.step === 1 ? (
                 <>
-                  <div className="flex items-start gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2"><h3 className={H3}>Đối tượng của Phòng Tổng hợp</h3><span className="text-xs text-muted tabular-nums">{ALL_OBJS.length}</span></div>
-                      <p className="small muted m-0 mt-1">Máy tự thêm đối tượng mà đối tượng đã chọn liên kết tới.</p>
-                    </div>
-                    <label className="relative w-60 flex-none">
-                      <Ic d={D.search} s={16} className="absolute left-3 top-2.5 text-muted" />
-                      <input className="input h-9 pl-9 text-sm" placeholder="Tìm đối tượng" aria-label="Tìm đối tượng" value={s.q} onChange={(e) => set({ q: e.target.value })} />
-                    </label>
+                  <div className={PANEL_H}>
+                    <h2 className={H2}>Đối tượng của Phòng Tổng hợp</h2>
+                    <span className="text-xs text-muted tabular-nums">{ALL_OBJS.length}</span>
+                    <HelpTip>Máy tự thêm đối tượng mà đối tượng đã chọn liên kết tới.</HelpTip>
+                    <span className="grow" />
+                    <SearchInput value={s.q} onChange={(v) => set({ q: v })} placeholder="Tìm đối tượng" width={240} />
                   </div>
 
-                  <div className="flex flex-col gap-3">
-                    {OBJS.map((g) => {
-                      const items = g.items.filter((it) => !q || it.t.toLowerCase().includes(q));
-                      if (!items.length) return null;
-                      return (
-                        <div key={g.g} className="flex flex-col gap-1.5">
-                          <div className="flex items-center gap-2 px-1 text-xs font-semibold text-muted">
-                            <Ic d={g.ic} s={14} w={2} />
-                            <span>{g.g}</span>
-                            <span className="font-medium tabular-nums">{g.items.filter((it) => picked.includes(it.id)).length}/{g.items.length}</span>
-                          </div>
-                          <ul className="list-none m-0 p-0 border border-line rounded-xl overflow-hidden">
+                  {noMatch ? (
+                    <EmptyState compact title={`Không có đối tượng nào khớp “${s.q}”`} action={<button className="btn sm" type="button" onClick={() => set({ q: "" })}>Xóa tìm kiếm</button>} />
+                  ) : (
+                    <table className="table">
+                      <thead>
+                        <tr><th className="w-10 pl-4"><span className="sr-only">Chọn</span></th><th>Đối tượng</th><th>Chi tiết</th><th className="pr-4"><span className="sr-only">Ghi chú</span></th></tr>
+                      </thead>
+                      {OBJS.map((g) => {
+                        const items = g.items.filter((it) => !q || it.t.toLowerCase().includes(q));
+                        if (!items.length) return null;
+                        return (
+                          <tbody key={g.g}>
+                            <tr>
+                              <td colSpan={4} className="pl-4 py-1.5 bg-subtle-bg text-xs font-medium text-muted">
+                                <span className="inline-flex items-center gap-2"><Ic d={g.ic} s={14} />{g.g}<span className="tabular-nums">{g.items.filter((it) => picked.includes(it.id)).length}/{g.items.length}</span></span>
+                              </td>
+                            </tr>
                             {items.map((it) => {
                               const auto = autoOn(it);
                               const on = picked.includes(it.id);
                               const dis = !!it.pack;
+                              const id = `obj-${it.id}`;
                               return (
-                                <li key={it.id} className="border-t border-t-line first:border-t-0">
-                                  <button type="button" onClick={() => toggleObj(it)} aria-pressed={on} disabled={dis}
-                                    title={auto ? "Suất ăn liên kết tới bảng này" : dis ? `Đã thuộc gói ${it.pack}` : undefined}
-                                    className={`w-full flex gap-3 items-center px-3.5 py-2.5 border-0 text-left [font:inherit] ${dis ? "bg-subtle-bg cursor-not-allowed" : auto ? "bg-primary-50 cursor-default" : on ? "bg-white hover:bg-subtle-bg cursor-pointer" : "bg-white hover:bg-subtle-bg cursor-pointer"}`}>
-                                    <span className={`${BOX_CHK} ${dis ? "bg-bg border-line-strong text-transparent" : on ? (auto ? "bg-[#8aa2d8] border-[#8aa2d8] text-white" : "bg-primary border-primary text-white") : "bg-white border-line-strong text-transparent"}`}>
-                                      {dis ? null : <Ic d={D.check} s={12} w={2.6} />}
-                                    </span>
-                                    <span className={`${ICB} ${dis ? "bg-bg text-faint" : "bg-primary-100 text-primary"}`}><Ic d={g.ic} s={15} /></span>
-                                    <span className="flex-1 min-w-0 leading-[1.4]">
-                                      <b className={`block text-sm font-medium ${dis ? "text-muted" : "text-strong"}`}>{g.g === "Luồng tự động" ? "Luồng" : g.g} {it.t}</b>
-                                      <small className="text-xs">{it.meta}</small>
-                                    </span>
-                                    {auto ? <span className="chip chip-info flex-none"><Ic d={D.link} s={12} w={2} />Thêm tự động vì Suất ăn liên kết tới</span> : null}
-                                    {dis ? <span className="chip chip-plain flex-none"><Ic d={D.box} s={12} w={2} />Thuộc gói {it.pack}</span> : null}
-                                  </button>
-                                </li>
+                                <tr key={it.id} className={dis ? "" : auto ? "" : "clickable cursor-pointer"} onClick={dis || auto ? undefined : () => toggleObj(it)}>
+                                  <td className="pl-4">
+                                    <input id={id} type="checkbox" className="cb" checked={on} disabled={dis || auto} onClick={(e) => e.stopPropagation()} onChange={() => toggleObj(it)}
+                                      title={auto ? "Suất ăn liên kết tới bảng này" : dis ? `Đã thuộc gói ${it.pack}` : undefined} />
+                                  </td>
+                                  <td>
+                                    <label htmlFor={id} className={`font-medium ${dis ? "text-muted" : "text-strong"} ${dis || auto ? "" : "cursor-pointer"}`} onClick={(e) => e.stopPropagation()}>{g.g === "Luồng tự động" ? "Luồng" : g.g} {it.t}</label>
+                                  </td>
+                                  <td className="text-muted tabular-nums">{it.meta}</td>
+                                  <td className="pr-4 text-right whitespace-nowrap">
+                                    {auto ? <span className="chip chip-info"><Ic d={D.link} s={12} w={2} />Thêm tự động vì Suất ăn liên kết tới</span> : null}
+                                    {dis ? <span className="chip chip-plain"><Ic d={D.box} s={12} w={2} />Thuộc gói {it.pack}</span> : null}
+                                  </td>
+                                </tr>
                               );
                             })}
-                          </ul>
-                        </div>
-                      );
-                    })}
-                    {OBJS.every((g) => !g.items.some((it) => !q || it.t.toLowerCase().includes(q))) ? (
-                      <p className="small muted m-0 px-1 py-6 text-center">Không có đối tượng nào khớp “{s.q}”.</p>
-                    ) : null}
-                  </div>
+                          </tbody>
+                        );
+                      })}
+                    </table>
+                  )}
 
-                  <div className="flex items-center gap-3 pt-4 border-t border-t-line">
+                  <div className={PANEL_F}>
                     <span className="text-sm text-muted"><b className="font-semibold text-strong tabular-nums">{picked.length}</b> đối tượng đã chọn{autoN ? `, ${autoN} thêm tự động` : ""}</span>
                     <span className="grow" />
                     <button className="btn primary" type="button" disabled={!picked.length} onClick={() => set({ step: 2 })}>Tiếp: Phụ thuộc và tham số<Ic d={D.arrowR} s={16} w={2} /></button>
@@ -397,47 +385,58 @@ export default function MakerPackage() {
 
               {s.step === 2 ? (
                 <>
-                  <div className="flex items-start gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2"><h3 className={H3}>Máy phát hiện</h3><span className="text-xs text-muted tabular-nums">{rows.length}</span></div>
-                      <p className="small muted m-0 mt-1">Những thứ gắn với Phòng Tổng hợp. Chọn cách xử lý cho từng mục.</p>
-                    </div>
-                    <span className="text-xs text-muted mt-1.5 whitespace-nowrap">{s.scan === "running" ? "Đang dò…" : `Dò lúc ${s.scanAt} · ${picked.length} đối tượng`}</span>
+                  <div className={PANEL_H}>
+                    <h2 className={H2}>Máy phát hiện</h2>
+                    <span className="text-xs text-muted tabular-nums">{rows.length}</span>
+                    <HelpTip>Những thứ gắn với Phòng Tổng hợp. Chọn cách xử lý cho từng mục.</HelpTip>
+                    <span className="grow" />
+                    <span className="text-xs text-muted whitespace-nowrap">{s.scan === "running" ? "Đang dò…" : `Dò lúc ${s.scanAt} · ${picked.length} đối tượng`}</span>
                     <button className="btn sm flex-none" type="button" disabled={s.scan === "running"} onClick={rescan}>
                       {s.scan === "running" ? <span className="spinner w-3.5 h-3.5" /> : <Ic d={D.refresh} s={14} />}Dò lại
                     </button>
                   </div>
 
                   {s.open ? <div className="fixed inset-0 z-30" onClick={() => set({ open: null })} /> : null}
-                  <div className={`border border-line rounded-xl ${s.scan === "running" ? "opacity-60" : ""}`} role="table" aria-label="Máy phát hiện">
-                    <div className={COLS + " px-3.5 py-2 rounded-t-xl bg-subtle-bg text-xs font-medium text-muted"} role="row">
-                      <span>Phát hiện</span><span>Ở đâu</span><span>Cách xử lý</span>
-                    </div>
-                    {rows.map((f, i) => (
-                      <div key={f.id} className={COLS + " px-3.5 py-2.5 border-t border-t-line"} role="row">
-                        <span className="flex gap-2.5 items-center min-w-0">
-                          <span className={ICB + " bg-primary-100 text-primary"}><Ic d={f.ic} s={15} /></span>
-                          <span className="min-w-0 leading-[1.4]">
-                            <small className="text-xs">{f.kind}</small>
-                            <span className="block text-sm font-medium text-strong truncate">{f.code ? <Code>{f.code}</Code> : f.v}</span>
-                          </span>
-                        </span>
-                        <span className="flex gap-2 items-start min-w-0 leading-[1.4]">
-                          <Ic d={f.atIc} s={14} className="text-muted flex-none mt-[3px]" />
-                          <span className="min-w-0"><span className="block text-sm text-fg">{f.at}</span><small className="text-xs">{f.at2}</small></span>
-                        </span>
-                        <Choice f={f} val={s.choice[f.id]} open={s.open === f.id} up={i >= rows.length - 3 && rows.length > 4} locked={lockedOf(f)}
-                          onToggle={() => set({ open: s.open === f.id ? null : f.id })} onPick={(k) => pickChoice(f.id, k)} />
-                      </div>
-                    ))}
-                    {!rows.length ? <p className="small muted m-0 px-3.5 py-6 text-center border-t border-t-line">Không phát hiện gì gắn với Phòng Tổng hợp.</p> : null}
-                  </div>
+                  {rows.length ? (
+                    <table className={`table ${s.scan === "running" ? "opacity-60" : ""}`} aria-label="Máy phát hiện">
+                      <thead>
+                        <tr><th className="pl-4 w-[32%]">Phát hiện</th><th className="w-[30%]">Ở đâu</th><th className="pr-4">Cách xử lý</th></tr>
+                      </thead>
+                      <tbody>
+                        {rows.map((f, i) => (
+                          <tr key={f.id}>
+                            <td className="pl-4">
+                              <span className="flex gap-2 items-start min-w-0">
+                                <Ic d={f.ic} s={14} className="text-muted flex-none mt-0.5" />
+                                <span className="min-w-0">
+                                  <small className="block text-xs text-muted">{f.kind}</small>
+                                  <span className="block font-medium text-strong truncate">{f.code ? <Code>{f.code}</Code> : f.v}</span>
+                                </span>
+                              </span>
+                            </td>
+                            <td>
+                              <span className="flex gap-2 items-start min-w-0">
+                                <Ic d={f.atIc} s={14} className="text-faint flex-none mt-0.5" />
+                                <span className="min-w-0"><span className="block text-fg">{f.at}</span><small className="block text-xs text-muted">{f.at2}</small></span>
+                              </span>
+                            </td>
+                            <td className="pr-4">
+                              <Choice f={f} val={s.choice[f.id]} open={s.open === f.id} up={i >= rows.length - 3 && rows.length > 4} locked={lockedOf(f)}
+                                onToggle={() => set({ open: s.open === f.id ? null : f.id })} onPick={(k) => pickChoice(f.id, k)} />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <EmptyState compact title="Không phát hiện gì gắn với Phòng Tổng hợp" />
+                  )}
 
-                  <div className="flex items-center gap-3 pt-4 border-t border-t-line">
+                  <div className={PANEL_F}>
                     {left ? (
-                      <span className="inline-flex gap-1.5 items-center text-sm font-medium text-warning"><Ic d={D.alert} s={15} />Còn {left} mục chưa xử lý.</span>
+                      <span className="inline-flex gap-1.5 items-center text-sm font-medium text-warning"><Ic d={D.alert} s={14} />Còn {left} mục chưa xử lý</span>
                     ) : (
-                      <span className="inline-flex gap-1.5 items-center text-sm font-medium text-success"><Ic d={D.check} s={15} w={2.4} />Còn 0 mục chưa xử lý.</span>
+                      <span className="inline-flex gap-1.5 items-center text-sm text-success"><Ic d={D.check} s={14} w={2.4} />Đã xử lý hết các mục</span>
                     )}
                     <span className="grow" />
                     <button className="btn" type="button" onClick={() => set({ step: 1, open: null })}><Ic d={D.left} s={16} />Quay lại</button>
@@ -448,68 +447,66 @@ export default function MakerPackage() {
 
               {s.step === 3 ? (
                 <>
-                  <div>
-                    <h3 className={H3}>Thông tin gói</h3>
-                    <p className="small muted m-0 mt-1">Hiện ở kho và trang gói. Sửa được ở xưởng trước khi gửi.</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+                  <div className={PANEL_H}><h2 className={H2}>Thông tin gói</h2></div>
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-4 p-4">
                     <label className="af">
                       <span className="af-label">Tên gói<span className="req-star"> *</span></span>
-                      <input className="input" aria-label="Tên gói" value={s.name} onChange={(e) => set({ name: e.target.value })} />
+                      <input className="input" value={s.name} aria-invalid={nameErr} onChange={(e) => set({ name: e.target.value })} />
+                      {nameErr ? <span className="af-err">Nhập tên gói.</span> : null}
                     </label>
                     <label className="af">
                       <span className="af-label">Mã gói</span>
-                      <input className="input font-mono text-sm" aria-label="Mã gói" readOnly value={slug(s.name) || "—"} />
+                      <input className="input font-mono" readOnly value={slug(s.name) || "–"} />
                       <span className="af-hint">Tự sinh từ tên. Không đổi được sau khi phát hành.</span>
                     </label>
-                    <label className="af af-wide">
+                    <label className="af col-span-2">
                       <span className="af-label">Mô tả</span>
-                      <textarea className="input" rows={2} aria-label="Mô tả" value={s.desc} onChange={(e) => set({ desc: e.target.value })} />
+                      <textarea className="input h-16" rows={2} value={s.desc} onChange={(e) => set({ desc: e.target.value })} />
                     </label>
                     <label className="af">
                       <span className="af-label">Danh mục</span>
-                      <select className="input" aria-label="Danh mục" value={s.cat} onChange={(e) => set({ cat: e.target.value })}>
+                      <select className="input" value={s.cat} onChange={(e) => set({ cat: e.target.value })}>
                         {CATS.map((c) => <option key={c}>{c}</option>)}
                       </select>
                     </label>
                     <label className="af">
                       <span className="af-label">Chủ gói</span>
-                      <input className="input" aria-label="Chủ gói" readOnly value="Phòng Tổng hợp" />
+                      <input className="input" readOnly value="Phòng Tổng hợp" />
                       <span className="af-hint">Đơn vị sở hữu các đối tượng gốc.</span>
                     </label>
-                    <div className="af af-wide">
-                      <span className="af-label">Biểu tượng</span>
-                      <div className="flex gap-2" role="radiogroup" aria-label="Biểu tượng">
+                    <div className="af col-span-2">
+                      <span className="af-label" id="icon-label">Biểu tượng</span>
+                      <div className="flex gap-2" role="radiogroup" aria-labelledby="icon-label">
                         {ICONS.map(([k, d]) => {
                           const on = s.icon === k;
                           return (
                             <button key={k} type="button" role="radio" aria-checked={on} aria-label={k} onClick={() => set({ icon: k })}
-                              className={`w-11 h-11 rounded-xl inline-flex items-center justify-center cursor-pointer border-[1.5px] ${on ? "border-primary bg-primary-100 text-primary" : "border-line bg-white text-muted hover:border-line-strong hover:text-fg"}`}>
-                              <Ic d={d} s={20} />
+                              className={`w-9 h-9 rounded-md inline-flex items-center justify-center cursor-pointer border ${on ? "border-primary bg-primary-50 text-primary ring-2 ring-primary-100" : "border-line bg-white text-muted hover:border-line-strong hover:text-fg"}`}>
+                              <Ic d={d} s={18} />
                             </button>
                           );
                         })}
                       </div>
                     </div>
-                    <div className="af af-wide">
-                      <span className="af-label-row"><span className="af-label">Người bảo trì</span><span className="grow" /><button className="btn sm" type="button" onClick={() => set({ dlg: "maint", pick: [] })}><Ic d={D.plus} s={14} />Thêm</button></span>
+                    <div className="af col-span-2">
+                      <span className="af-label-row"><span className="af-label">Người bảo trì</span><span className="grow" /><button className="btn ghost sm" type="button" onClick={() => set({ dlg: "maint", pick: [] })}><Ic d={D.plus} s={14} />Thêm</button></span>
                       <ul className="list-none m-0 p-0 grid grid-cols-2 gap-2">
                         {s.maint.map((m) => (
-                          <li key={m.name} className="flex gap-2.5 items-center px-3 py-2.5 rounded-xl border border-line">
+                          <li key={m.name} className="flex gap-2.5 items-center px-3 py-2 rounded-md bg-subtle-bg">
                             <span className={AV}>{m.av}</span>
-                            <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-strong">{m.name}</b><small className="text-xs">{m.sub}</small></span>
-                            {m.me ? null : <button className="btn ghost sm min-h-7 px-1.5" type="button" aria-label={`Bỏ ${m.name}`} onClick={() => set({ maint: s.maint.filter((x) => x.name !== m.name) })}><Ic d={D.x} s={14} /></button>}
+                            <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-strong">{m.name}</b><small className="block text-xs text-muted">{m.sub}</small></span>
+                            {m.me ? null : <button className="icon-btn" type="button" aria-label={`Bỏ ${m.name}`} onClick={() => set({ maint: s.maint.filter((x) => x.name !== m.name) })}><Ic d={D.x} s={14} /></button>}
                           </li>
                         ))}
                       </ul>
                       <span className="af-hint">Tầng Toàn công ty trở lên cần ít nhất 2 người bảo trì.</span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 pt-4 border-t border-t-line">
+                  <div className={PANEL_F}>
                     <button className="btn" type="button" onClick={() => set({ step: 2 })}><Ic d={D.left} s={16} />Quay lại</button>
                     <span className="grow" />
-                    {!s.name.trim() ? <span className="text-sm text-warning">Cần nhập tên gói.</span> : left ? <span className="inline-flex gap-1.5 items-center text-sm font-medium text-warning"><Ic d={D.alert} s={15} />Còn {left} mục chưa xử lý ở bước 2.</span> : (
-                      <span className="flex gap-4 text-xs text-success font-medium">
+                    {nameErr ? <span className="inline-flex gap-1.5 items-center text-sm text-error"><Ic d={D.alert} s={14} />Cần nhập tên gói</span> : left ? <span className="inline-flex gap-1.5 items-center text-sm font-medium text-warning"><Ic d={D.alert} s={14} />Còn {left} mục chưa xử lý ở bước 2</span> : (
+                      <span className="flex gap-4 text-sm text-success">
                         <span className="inline-flex gap-1.5 items-center"><Ic d={D.check} s={14} w={2.4} />Không chứa tên người thật</span>
                         <span className="inline-flex gap-1.5 items-center"><Ic d={D.check} s={14} w={2.4} />Không mang dữ liệu thật</span>
                       </span>
@@ -520,89 +517,85 @@ export default function MakerPackage() {
             </section>
 
             {/* Cột phải: Gói sẽ gồm */}
-            <aside className={SEC + " p-4.5 flex flex-col"} aria-label="Gói sẽ gồm">
-              <div className="flex items-center gap-2 pb-3">
-                <h3 className={H3 + " flex-1"}>Gói sẽ gồm</h3>
+            <aside className={PANEL + " flex flex-col"} aria-label="Gói sẽ gồm">
+              <div className="flex items-center gap-2 px-4 pt-3 pb-2">
+                <h2 className={H2 + " flex-1"}>Gói sẽ gồm</h2>
                 <span className="chip chip-plain">Nháp</span>
               </div>
-              <div className="flex gap-3 items-center pb-3.5">
-                <span className="w-10 h-10 rounded-xl bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={iconD} s={20} /></span>
-                <span className="min-w-0 leading-[1.35]">
-                  <b className="block text-base font-semibold text-strong truncate">{s.name.trim() || "Chưa đặt tên"}</b>
-                  <small className="text-xs">Phòng Tổng hợp · {s.cat}</small>
+              <div className="flex gap-2.5 items-center px-4 pb-3">
+                <span className="w-8 h-8 rounded-md bg-primary-50 text-primary inline-flex items-center justify-center flex-none"><Ic d={iconD} s={18} /></span>
+                <span className="min-w-0">
+                  <b className="block text-sm font-semibold text-strong truncate">{s.name.trim() || "Chưa đặt tên"}</b>
+                  <small className="block text-xs text-muted">Phòng Tổng hợp · {s.cat}</small>
                 </span>
               </div>
 
               <SumBlock title="Đối tượng" n={sum.objN} ic={D.grid}>
-                <span className="text-sm text-fg pl-[23px]">{sum.objText}</span>
+                <span className="text-sm text-fg pl-6">{sum.objText}</span>
               </SumBlock>
               <SumBlock title="Quyền gói xin" n={sum.perms.length} ic={D.key}>
                 {sum.perms.length ? (
-                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-sm">
-                    {sum.perms.map((p, i) => <li key={i} className="leading-[1.45]">{p.t}</li>)}
+                  <ul className="list-none m-0 p-0 pl-6 flex flex-col gap-1 text-sm">
+                    {sum.perms.map((p, i) => <li key={i}>{p.t}</li>)}
                   </ul>
-                ) : <span className="text-sm text-muted pl-[23px]">Không xin quyền nào</span>}
+                ) : <span className="text-sm text-muted pl-6">Không xin quyền nào</span>}
               </SumBlock>
               <SumBlock title="Tham số khi cài" n={sum.params.length} ic={D.sliders}>
                 {sum.params.length ? (
-                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-sm">
-                    {sum.params.map((p) => <li key={p.t} className="flex gap-2 items-baseline"><span className="flex-1 min-w-0">{p.t}</span><small className="text-xs flex-none">{p.kind}</small></li>)}
+                  <ul className="list-none m-0 p-0 pl-6 flex flex-col gap-1 text-sm">
+                    {sum.params.map((p) => <li key={p.t} className="flex gap-2 items-baseline"><span className="flex-1 min-w-0">{p.t}</span><small className="text-xs text-muted flex-none">{p.kind}</small></li>)}
                   </ul>
-                ) : <span className="text-sm text-muted pl-[23px]">Không có</span>}
+                ) : <span className="text-sm text-muted pl-6">Không có</span>}
               </SumBlock>
               <SumBlock title="Cài đặt theo đơn vị" n={sum.settings.length} ic={D.cog}>
                 {sum.settings.length ? (
-                  <ul className="list-none m-0 p-0 pl-[23px] flex flex-col gap-1 text-sm">
+                  <ul className="list-none m-0 p-0 pl-6 flex flex-col gap-1 text-sm">
                     {sum.settings.map((p) => <li key={p.t} className="flex gap-2 items-baseline"><span className="flex-1 min-w-0">{p.t}</span><span className={`flex-none tabular-nums ${p.v === "Chưa đặt" ? "text-muted text-xs" : "font-medium text-strong"}`}>{p.v}</span></li>)}
                   </ul>
-                ) : <span className="text-sm text-muted pl-[23px]">Không có</span>}
+                ) : <span className="text-sm text-muted pl-6">Không có</span>}
               </SumBlock>
               <SumBlock title="Gói cần" ic={D.box} n={sum.reqs.length ? sum.reqs.length : undefined}>
                 {sum.reqs.length
-                  ? sum.reqs.map((r) => <span key={r} className="text-sm text-fg pl-[23px]">{r}</span>)
-                  : <span className="text-sm text-muted pl-[23px]">Không, chỉ dùng phần lõi</span>}
+                  ? sum.reqs.map((r) => <span key={r} className="text-sm text-fg pl-6">{r}</span>)
+                  : <span className="text-sm text-muted pl-6">Không, chỉ dùng phần lõi</span>}
               </SumBlock>
-              <div className="flex items-center gap-2 py-3 border-t border-t-line">
-                <Ic d={D.db} s={15} className="text-muted flex-none" />
+              <div className="flex items-center gap-2 px-4 py-3 border-t border-line">
+                <Ic d={D.db} s={14} className="text-muted flex-none" />
                 <span className="flex-1 text-sm font-medium text-strong">Dữ liệu</span>
                 <span className={`text-sm ${sum.data === "Không có" ? "text-muted" : "font-semibold text-strong"}`}>{sum.data}</span>
               </div>
 
-              <div className="flex flex-col gap-2 pt-3.5 border-t border-t-line">
+              <div className="flex flex-col gap-1.5 px-4 py-3 border-t border-line">
                 {canCreate
                   ? <a className="btn primary no-underline text-white hover:text-white" href="#/MakerStudio"><Ic d={D.box} s={16} />Tạo gói nháp</a>
                   : <button className="btn primary" type="button" disabled title={s.step < 3 ? "Hoàn tất bước 3 để tạo" : undefined}><Ic d={D.box} s={16} />Tạo gói nháp</button>}
-                <small className="text-xs leading-[1.45] text-center">Chép sang bảng thử trong kobo_dev rồi mở xưởng. Đối tượng gốc của Phòng Tổng hợp không đổi.</small>
+                <small className="text-xs text-muted text-center">Chép sang bảng thử rồi mở xưởng. Đối tượng gốc không đổi.</small>
               </div>
             </aside>
           </div>
         </div>
       </main>
 
-      {s.dlg === "maint" ? (
-        <Dialog title="Thêm người bảo trì" onClose={() => set({ dlg: null })}>
-          <p>Người bảo trì nhận lỗi và phản hồi của gói, sửa và gửi được bản mới.</p>
-          <ul className="list-none m-0 p-0 border border-line rounded-xl overflow-hidden">
-            {PEOPLE.filter((x) => !s.maint.some((m) => m.name === x.name)).map((x) => {
-              const on = s.pick.includes(x.name);
-              return (
-                <li key={x.name} className="border-t border-t-line first:border-t-0">
-                  <button type="button" onClick={() => togglePick(x.name)} aria-pressed={on}
-                    className={`w-full flex gap-3 items-center px-3 py-2.5 border-0 text-left cursor-pointer [font:inherit] ${on ? "bg-primary-50" : "bg-white hover:bg-subtle-bg"}`}>
-                    <span className={`${BOX_CHK} ${on ? "bg-primary border-primary text-white" : "bg-white border-line-strong text-transparent"}`}><Ic d={D.check} s={12} w={2.6} /></span>
-                    <span className={AV}>{x.av}</span>
-                    <span className="min-w-0"><b className="block text-sm font-medium text-strong">{x.name}</b><small className="text-xs">{x.sub}</small></span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="dlg-actions">
-            <button className="btn" type="button" onClick={() => set({ dlg: null })}>Hủy</button>
-            <button className="btn primary" type="button" disabled={!s.pick.length} onClick={addMaint}>Thêm</button>
-          </div>
-        </Dialog>
-      ) : null}
+      <Modal open={s.dlg === "maint"} title="Thêm người bảo trì" onClose={close}
+        footer={<><button className="btn" type="button" onClick={close}>Hủy</button><button className="btn primary" type="button" disabled={!s.pick.length} onClick={addMaint}>Thêm</button></>}>
+        <p className="m-0 text-muted">Người bảo trì nhận lỗi và phản hồi của gói, sửa và gửi được bản mới.</p>
+        <ul className="list-none m-0 p-0 border border-line rounded-md overflow-hidden">
+          {PEOPLE.filter((x) => !s.maint.some((m) => m.name === x.name)).map((x) => {
+            const on = s.pick.includes(x.name);
+            return (
+              <li key={x.name} className="border-t border-line first:border-t-0">
+                <label className={`flex gap-3 items-center px-3 py-2 cursor-pointer ${on ? "bg-primary-50" : "bg-white hover:bg-subtle-bg"}`}>
+                  <input type="checkbox" className="cb" checked={on} onChange={() => togglePick(x.name)} />
+                  <span className={AV}>{x.av}</span>
+                  <span className="min-w-0"><b className="block text-sm font-medium text-strong">{x.name}</b><small className="block text-xs text-muted">{x.sub}</small></span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      </Modal>
+
+      {s.toast ? <Toast onDone={() => set({ toast: "" })}>{s.toast}</Toast> : null}
 
       <button className="chat-fab" type="button" aria-label="Mở trợ lý">
         <Ic d={D.chat} />

@@ -12,6 +12,7 @@ Trước khi một phiên bản đến tay đơn vị khác, máy kiểm toàn b
 - **Đầu trang:**
   - đường dẫn "Dựng gói › Gói của tôi › Đăng ký suất ăn › Kiểm tra và gửi" ("Gói của tôi" về 7a, "Đăng ký suất ăn" về 7b), tiêu đề "Kiểm tra và gửi lên kho";
   - chip "1.0.0 · bản lớn"; sau khi gửi thêm chip "Chờ duyệt kho";
+  - thanh bước "Kiểm tự động" · "Gửi duyệt" · "Duyệt kho" · "Phát hành" (tầng tự phát hành chỉ có "Kiểm tự động" · "Phát hành");
   - nút "Mở xưởng để sửa" (sang 7b) và nút "Chạy lại kiểm tra".
 - **Cột trái, "Phiếu kiểm tự động":**
   - tóm tắt "Chạy lúc 03/12 10:14 · 11 đạt · 1 cảnh báo · 0 lỗi", kèm thanh màu; chip "Không có lỗi" ở đầu thẻ;
@@ -57,8 +58,8 @@ Trước khi một phiên bản đến tay đơn vị khác, máy kiểm toàn b
     - Trong đơn vị, Chia sẻ có mời: "Không cần duyệt kho" kèm một câu giải thích;
   - **"Hạn duyệt":** "3 ngày làm việc, đến 08/12/2026". Ở tầng Trong đơn vị và Chia sẻ có mời, dòng này thành "Phát hành: Ngay khi bấm, phiếu kiểm đã đạt";
   - **nút chính** "Gửi duyệt"; ở tầng Trong đơn vị và Chia sẻ có mời là "Phát hành". Nút khóa khi nhật ký trống ("Cần ghi nhật ký thay đổi trước khi gửi.") hoặc đang kiểm.
-- **Sau khi gửi:** khung xanh "Đã gửi 03/12 10:20. Chờ duyệt kho, hạn 08/12. Bạn nhận thông báo khi có kết quả." Nút "Gửi duyệt" thành "Rút lại". Thẻ tầng và nhật ký khóa. Bấm "Rút lại" thì về như trước, kèm dòng "Đã rút lại lượt duyệt lúc 10:24."
-- **Sau khi phát hành** (tầng Trong đơn vị, Chia sẻ có mời): khung xanh "Đã phát hành 03/12 10:20 ở tầng …", nút "Về Gói của tôi".
+- **Sau khi gửi:** thông báo "Đã gửi duyệt bản 1.0.0"; chân cột phải ghi "Đã gửi 03/12 10:20. Chờ duyệt kho, hạn 08/12. Bạn nhận thông báo khi có kết quả." Nút "Gửi duyệt" thành "Rút lại". Thẻ tầng và nhật ký khóa. Bấm "Rút lại" thì về như trước, kèm dòng "Đã rút lại lượt duyệt lúc 10:24."
+- **Sau khi phát hành** (tầng Trong đơn vị, Chia sẻ có mời): bấm "Phát hành" mở hộp xác nhận "Phát hành 1.0.0 ở tầng …?"; xong thì chân cột phải ghi "Đã phát hành 03/12 10:20 ở tầng …", nút "Về Gói của tôi".
 
 ## Dữ liệu
 - `pack_check_runs`: luật, kết quả từng mục, kịch bản chạy thử, thời điểm.

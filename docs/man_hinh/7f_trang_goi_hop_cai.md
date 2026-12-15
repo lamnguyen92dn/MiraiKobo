@@ -20,16 +20,15 @@ Khi cài, quản trị thấy từng quyền gói xin và cấp từng quyền. 
 - **Đầu trang:**
   - đường dẫn "Quản trị › Kho tính năng › Gói đơn vị chia sẻ › Đăng ký xe công tác";
   - tiêu đề "Đăng ký xe công tác", chip "Toàn công ty", chip "1.1.0";
-  - dòng "Chủ gói: Văn phòng Công ty · 2 người bảo trì · duyệt lên kho 20/11/2026";
-  - nút chính "Cài gói".
+  - dòng "Chủ gói Văn phòng Công ty · 2 người bảo trì · Duyệt lên kho 20/11/2026";
+  - nút "Hướng dẫn" (cài gói, danh tính gói, cập nhật) và nút chính "Cài gói".
 - **Thẻ:** "Tổng quan" · "Quyền gói xin" · "Phiên bản" · "Hỏi đáp và báo lỗi 5".
   - **"Tổng quan":**
     - mô tả "Đăng ký xe, xếp lái xe, theo dõi lịch xe theo tuần.";
     - cây "Bên trong có": Bảng Xe, Lái xe, Lượt đặt xe; Biểu mẫu Đăng ký xe (đích: hồ sơ, Văn phòng Công ty duyệt); Trang Lịch xe tuần; Luồng Báo lái xe;
-    - "Đang dùng ở: Văn phòng Công ty";
     - xem trước trang "Lịch xe tuần" với dữ liệu mẫu, dòng "08/12 · Trụ sở → Khu công nghệ cao · 43A-123.45";
     - "Có gì mới ở 1.1.0" (luồng Báo lái xe, quyền xin thêm) và "Hỏi đáp gần đây" (2 mục mới nhất, liên kết "Xem cả 5").
-  - **Cột phải:** "Thông tin gói" (chủ gói, người bảo trì, tầng, phiên bản, gói cần, danh mục) và "Đụng tới ngoài gói" (Tài khoản, Lịch công tác, Kênh Zalo, Trợ lý).
+  - **Cột phải:** "Thông tin gói" (chủ gói, người bảo trì, tầng, phiên bản, gói cần, danh mục, "Đang dùng ở: Văn phòng Công ty · bản gốc, 18 người") và "Đụng tới ngoài gói" (Tài khoản, Lịch công tác, Kênh Zalo, Trợ lý).
   - **"Quyền gói xin":** bảng Quyền, Vì sao, Mới từ bản.
   - **"Phiên bản":**
     - "1.1.0 · 20/11 · Thêm luồng Báo lái xe qua Zalo";
@@ -54,7 +53,7 @@ Khi cài, quản trị thấy từng quyền gói xin và cấp từng quyền. 
   - **"Đi kèm":**
     - "Danh mục Loại xe (4 dòng, có đánh dấu đi kèm gói)";
     - "Dữ liệu mẫu chỉ dùng để xem trước, không cài";
-  - **chân:** chữ "Sau khi cài, gói chưa giao cho đơn vị nào. Giao ở Quản lý gói."; nút "Hủy" và nút chính "Cài và cấp 3/4 quyền". Bấm cài thì nút qua "Đang chụp ảnh…", "Đang cài…" rồi hộp đóng.
+  - **chân:** chữ "Sau khi cài, giao gói cho đơn vị ở Quản lý gói."; nút "Hủy" và nút chính "Cài và cấp 3/4 quyền". Bấm cài thì nút qua "Đang chụp ảnh…", "Đang cài…" rồi hộp đóng.
 
 ## Dữ liệu
 - `pack_permissions`: quyền gói xin của phiên bản.
@@ -78,7 +77,7 @@ Khi cài, quản trị thấy từng quyền gói xin và cấp từng quyền. 
 - Tham số bắt buộc chưa nhập thì nút cài khóa: "Còn tham số bắt buộc chưa nhập."
 
 ## Trạng thái
-- **Đã cài:** nút chính thành "Cập nhật lên x" khi có bản mới, hoặc "Đã cài 1.1.0". Dưới đầu trang có dải xanh "Đã cài 1.1.0 vào Công ty Demo lúc 05/12 10:12 · cấp n/4 quyền. Gói chưa giao cho đơn vị nào." kèm nút "Giao ở Quản lý gói" (sang 2d). Thẻ "Quyền gói xin" có thêm cột "Đã cấp" (chip "Đã cấp" kèm "Thu hồi", hoặc "Chưa cấp"). Chưa cấp quyền Zalo thì ở "Bên trong có", Luồng Báo lái xe có chip "Đang tắt".
+- **Đã cài:** nút chính thành "Cập nhật lên x" khi có bản mới, hoặc "Đã cài 1.1.0". Cài xong có thông báo "Đã cài Đăng ký xe công tác 1.1.0"; dưới đầu trang có dải "Đã cài 1.1.0 vào Công ty Demo lúc 05/12 10:12 · cấp n/4 quyền. Gói chưa giao cho đơn vị nào." kèm nút "Giao ở Quản lý gói" (sang 2d). Thẻ "Quyền gói xin" có thêm cột "Đã cấp" (chip "Đã cấp" kèm "Thu hồi", hoặc "Chưa cấp"). Bấm "Thu hồi" mở hộp xác nhận nêu phần sẽ tắt; thu hồi áp dụng ngay cho mọi đơn vị đang dùng gói. Chưa cấp quyền Zalo thì ở "Bên trong có", Luồng Báo lái xe có chip "Đang tắt".
 - **Gói đang tạm dừng:** khung vàng "Gói đang tạm dừng do quản trị hệ thống: <lý do>." Nút cài khóa.
 - **Gói ngừng phát triển:** "Gói không nhận cài mới. Đơn vị đang dùng chuyển trước <ngày>."
 

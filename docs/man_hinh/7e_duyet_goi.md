@@ -18,8 +18,8 @@ Xong thì người duyệt nhận xét theo từng đối tượng và Duyệt h
 ## Bố cục
 - **Đầu trang:**
   - đường dẫn "Quản trị › Duyệt gói", tiêu đề "Duyệt gói";
-  - câu "Gói đơn vị gửi lên tầng Toàn công ty hoặc Chính thức. Hạn duyệt 3 ngày làm việc.";
-  - nút lọc "Chờ tôi duyệt 2" · "Tất cả đang chờ 3" · "Đã xử lý".
+  - nút "Hướng dẫn" (gói gửi lên tầng Toàn công ty hoặc Chính thức, hạn duyệt 3 ngày làm việc, quy tắc duyệt);
+  - thẻ lọc "Chờ tôi duyệt 2" · "Tất cả đang chờ 3" · "Đã xử lý".
 - **Cột trái, hàng chờ** (cùng dữ liệu với 2d), mockup mở ở bộ lọc "Tất cả đang chờ":
   - nhóm "Đang chờ" (3):
     - "Đăng ký suất ăn · 1.0.0 · Phòng Tổng hợp · Chờ duyệt · 03/12", đang chọn;
@@ -51,7 +51,7 @@ Xong thì người duyệt nhận xét theo từng đối tượng và Duyệt h
     - chuỗi nhận xét gắn vào "Luồng Tổng hợp gửi bếp";
     - Nhóm an toàn thông tin: "Tin nhắn gửi bếp chỉ có số suất theo phòng, không có tên người. Đồng ý.";
     - ô chọn đối tượng gắn vào, ô "Thêm nhận xét…", nút "Gửi".
-  - **chân:** bên trái dòng trạng thái ("Mọi người duyệt khác đã đồng ý." hoặc "Còn chờ: <vai trò>."); nút "Trả lại kèm lý do" và nút chính "Duyệt, đưa lên kho". Duyệt xong, chân thành "Đã duyệt <lúc> · Trần Minh Quân" kèm nút "Xem ở Quản lý gói"; trả lại xong, chân hiện lý do và đối tượng liên quan.
+  - **chân:** bên trái dòng trạng thái ("Mọi người duyệt khác đã đồng ý." hoặc "Còn chờ: <vai trò>."); nút "Trả lại kèm lý do" và nút chính "Duyệt, đưa lên kho" (mở hộp xác nhận trước khi duyệt). Duyệt xong, chân thành "Đã duyệt <lúc> · Trần Minh Quân" kèm nút "Xem ở Quản lý gói"; trả lại xong, chân hiện lý do và đối tượng liên quan.
 - **Hộp "Trả lại kèm lý do":** ô lý do (bắt buộc), chọn đối tượng liên quan, nút "Hủy", "Trả lại".
 
 ## Dữ liệu

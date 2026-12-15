@@ -14,7 +14,7 @@ Một chỗ cho người dựng thấy mọi gói mình phụ trách: mỗi gói
 ## Bố cục
 - **Đầu trang:**
   - đường dẫn "Dựng gói › Gói của tôi", tiêu đề "Gói của tôi";
-  - câu mô tả "Gói bạn dựng hoặc bảo trì, tầng phát hành và tình trạng dùng.";
+  - nút "Hướng dẫn" mở ngăn giải thích tầng phát hành, người bảo trì, tạo gói, được mời thử và đề nghị loại mới;
   - nút "Đóng gói từ có sẵn" (sang 7c) và nút chính "Tạo gói" (menu: "Từ đầu", "Từ mẫu khởi đầu"). "Từ đầu" mở hộp nhập tên gói, chủ gói Phòng Tổng hợp; "Từ mẫu khởi đầu" mở hộp chọn một trong 6 mẫu.
 - **Hàng số liệu:**
   - "3 gói đang dựng hoặc bảo trì";

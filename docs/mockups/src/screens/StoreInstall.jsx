@@ -1,6 +1,7 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
 import { adminNav, WHO } from "../shared/nav.js";
+import { PageHeader, Badge, Modal, ConfirmDialog, Toast } from "../shared/ui.jsx";
 
 /* 7f · Trang gói trong kho và hộp cài có cấp quyền: Trần Minh Quân cài gói Đăng ký xe công tác 1.1.0 cho toàn hệ thống. */
 
@@ -39,7 +40,7 @@ function Ic({ d, s = 18, w = 1.8, className }) {
 }
 
 function Code({ children }) {
-  return <code className="font-mono text-xs bg-bg border border-line rounded-sm px-1 py-px text-strong">{children}</code>;
+  return <code className="font-mono text-xs bg-sunken rounded-sm px-1 py-px text-strong">{children}</code>;
 }
 
 const NOW = "05/12 10:12";
@@ -83,25 +84,29 @@ const FB0 = [
 ];
 
 // Lớp dùng chung
-const SEC = "border border-line rounded-2xl bg-white [box-shadow:var(--shadow-card)]";
-const H3 = "m-0 text-base font-semibold text-strong";
-const H4 = "m-0 text-sm font-semibold text-strong";
-const BOXL = "list-none m-0 p-0 border border-line rounded-xl overflow-hidden";
-const ICB = "w-7.5 h-7.5 rounded-lg inline-flex items-center justify-center flex-none";
-const ICB_SM = "w-7 h-7 rounded-lg inline-flex items-center justify-center flex-none";
-const TH = "text-left font-medium text-xs text-muted bg-subtle-bg px-3.5 py-2 whitespace-nowrap";
-const TD = "px-3.5 py-2.5 border-t border-t-line align-middle";
+const PANEL = "border border-line rounded-lg bg-white";
+const H2 = "m-0 text-sm font-semibold text-strong";
+const LINK = "link self-start text-sm";
 
-function Box({ on, dis }) {
-  return (
-    <span className={`w-4.5 h-4.5 rounded-sm border-[1.5px] inline-flex items-center justify-center flex-none ${on ? "bg-primary border-primary text-white" : "bg-white border-line-strong text-transparent"} ${dis ? "opacity-50" : ""}`}><Ic d={D.check} s={12} w={2.6} /></span>
-  );
-}
+const HELP = (
+  <>
+    <h3>Cài gói</h3>
+    <p>Gói cài vào Công ty Demo cho toàn hệ thống. Sau khi cài, gói chưa giao cho đơn vị nào; giao ở Quản lý gói.</p>
+    <h3>Quyền gói xin</h3>
+    <ul>
+      <li>Gói chạy bằng danh tính gói: chỉ ghi được bảng của gói, chỉ dùng quyền đã cấp. Người dựng nghỉ việc thì gói vẫn chạy.</li>
+      <li>Trang của gói vẫn chạy với quyền người xem.</li>
+      <li>Không cấp quyền nào thì phần dùng quyền đó tắt; phần còn lại vẫn dùng được.</li>
+    </ul>
+    <h3>Cập nhật</h3>
+    <p>Bản cập nhật xin thêm quyền phải qua duyệt kho, sau đó quản trị cấp lại mới dùng được phần mới. Trong lúc chờ, phần mới tắt.</p>
+  </>
+);
 
 export default function StoreInstall() {
   const [s, set] = useMergeState({
     tab: "overview", dlg: true, g: { acc: true, lct: true, zalo: false, bot: true }, secret: "", approver: APPROVERS[0], cars: CAR_LIST[0],
-    busy: false, done: null, fb: FB0, fbKind: "q", fbDraft: "",
+    busy: false, done: null, fb: FB0, fbKind: "q", fbDraft: "", rv: null, toast: "",
   });
 
   const n = PERMS.filter((p) => s.g[p.k]).length;
@@ -114,242 +119,216 @@ export default function StoreInstall() {
   const install = () => {
     set({ busy: 1 });
     setTimeout(() => set({ busy: 2 }), 700);
-    setTimeout(() => set((p) => ({ busy: false, dlg: false, done: { g: { ...p.g }, n: PERMS.filter((x) => p.g[x.k]).length, at: NOW, secret: p.secret } })), 1500);
+    setTimeout(() => set((p) => ({ busy: false, dlg: false, done: { g: { ...p.g }, n: PERMS.filter((x) => p.g[x.k]).length, at: NOW, secret: p.secret }, toast: "Đã cài Đăng ký xe công tác 1.1.0" })), 1500);
   };
-  const revoke = (k) => set((p) => ({ done: { ...p.done, g: { ...p.done.g, [k]: false }, n: p.done.n - 1 } }));
+  const revoke = (k) => set((p) => ({ done: { ...p.done, g: { ...p.done.g, [k]: false }, n: p.done.n - 1 }, rv: null, toast: "Đã thu hồi quyền" }));
   const sendFb = () => {
     if (!s.fbDraft.trim()) return;
     set((p) => ({ fb: [{ id: Date.now(), kind: p.fbKind, t: p.fbDraft.trim(), unit: "Phòng CNTT", at: NOW.slice(0, 5), st: ["Chưa trả lời", "chip chip-info"], n: 0, mine: true }, ...p.fb], fbDraft: "" }));
   };
+  const closeDlg = () => (s.busy ? null : set({ dlg: false }));
   const tabs = [["overview", "Tổng quan"], ["perm", "Quyền gói xin"], ["ver", "Phiên bản"], ["fb", "Hỏi đáp và báo lỗi"]];
+  const rvPerm = PERMS.find((p) => p.k === s.rv);
 
   return (
     <Shell nav={adminNav("store")} who={WHO.admin} badge="chip">
       <main className="content">
-        <div className="page gap-4.5 pb-20">
-          <header className="page-head items-start">
-            <div className="min-w-0 flex flex-col">
-              <p className="eyebrow">Quản trị › <a className="text-muted no-underline hover:underline" href="#/FeatureStore">Kho tính năng</a> › <a className="text-muted no-underline hover:underline" href="#/PackManage">Gói đơn vị chia sẻ</a> › Đăng ký xe công tác</p>
-              <div className="flex gap-3.5 items-center mt-2">
-                <span className="w-13 h-13 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.car} s={28} w={1.7} /></span>
-                <div className="min-w-0">
-                  <h1 className="flex gap-2.5 items-center flex-wrap">
-                    Đăng ký xe công tác
-                    <span className="chip chip-ok text-xs">Toàn công ty</span>
-                    <span className="chip chip-plain text-xs tabular-nums">1.1.0</span>
-                  </h1>
-                  <p className="sub mt-0.5">Chủ gói: Văn phòng Công ty · 2 người bảo trì · duyệt lên kho 20/11/2026</p>
-                </div>
-              </div>
-            </div>
-            <span className="grow" />
-            <div className="flex gap-2.5 items-center mt-9">
-              {installed
-                ? <button className="btn" type="button" disabled><Ic d={D.check} s={16} w={2.2} />Đã cài 1.1.0</button>
-                : <button className="btn primary" type="button" onClick={() => set({ dlg: true })}><Ic d={D.dl} s={16} />Cài gói</button>}
-            </div>
-          </header>
-
-          {installed ? (
-            <div className="flex gap-3 items-center px-4 py-3 rounded-xl bg-success-bg border border-[#bfe5d0]">
-              <Ic d={D.check} s={18} w={2.4} className="text-success flex-none" />
-              <span className="flex-1 min-w-0 text-sm text-fg leading-[1.5]">
-                <b className="font-semibold text-success">Đã cài 1.1.0 vào Công ty Demo lúc {s.done.at}</b> · cấp {s.done.n}/4 quyền. Gói chưa giao cho đơn vị nào.
-              </span>
-              <a className="btn sm no-underline text-fg hover:text-fg bg-white flex-none" href="#/PackManage">Giao ở Quản lý gói<Ic d={D.arrow} s={14} /></a>
-            </div>
-          ) : null}
-
-          <div className="grid grid-cols-[minmax(0,1fr)_272px] gap-4 items-start">
-            <section className={SEC + " flex flex-col min-w-0"} aria-label="Trang gói">
-              <div className="tabs mx-3 mt-1" role="tablist" aria-label="Phần của trang gói">
+        <div className="page">
+          <PageHeader
+            crumbs={["Quản trị", ["Kho tính năng", "#/FeatureStore"], ["Gói đơn vị chia sẻ", "#/PackManage"]]}
+            title="Đăng ký xe công tác"
+            status={<><Badge tone="info">Toàn công ty</Badge><Badge className="tabular-nums">1.1.0</Badge></>}
+            meta={<><span>Chủ gói <b>Văn phòng Công ty</b></span><span>2 người bảo trì</span><span>Duyệt lên kho 20/11/2026</span></>}
+            help={HELP}
+            actions={installed
+              ? <button className="btn" type="button" disabled><Ic d={D.check} s={16} w={2.2} />Đã cài 1.1.0</button>
+              : <button className="btn primary" type="button" onClick={() => set({ dlg: true })}><Ic d={D.dl} s={16} />Cài gói</button>}
+            tabs={
+              <div className="tabs" role="tablist" aria-label="Phần của trang gói">
                 {tabs.map(([k, label]) => (
                   <button key={k} className={s.tab === k ? "on" : ""} type="button" role="tab" aria-selected={s.tab === k} onClick={() => set({ tab: k })}>
                     {label}
-                    {k === "fb" ? <span className="ml-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-sunken text-xs font-semibold text-muted tabular-nums align-[1px]">{s.fb.length}</span> : null}
+                    {k === "fb" ? <span className="tab-count">{s.fb.length}</span> : null}
                   </button>
                 ))}
               </div>
+            }
+          />
 
-              <div className="p-5 flex flex-col gap-4">
-                {s.tab === "overview" ? (
-                  <>
-                    <p className="m-0 text-base text-fg leading-[1.55]">Đăng ký xe, xếp lái xe, theo dõi lịch xe theo tuần.</p>
-                    <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-4 items-start">
-                      <div className="flex flex-col gap-2 min-w-0">
-                        <h4 className={H4}>Bên trong có</h4>
-                        <ul className={BOXL}>
-                          {INSIDE.map((it) => {
-                            const offNow = it.zalo && installed && !grant.zalo;
-                            return (
-                              <li key={it.t} className="flex gap-3 items-start px-3.5 py-2.5 border-t border-t-line first:border-t-0">
-                                <span className={ICB + " bg-[#f2f4f7] text-muted"}><Ic d={it.ic} s={15} /></span>
-                                <span className="flex-1 min-w-0 leading-[1.45]">
-                                  <span className="block text-xs text-muted">{it.t}</span>
-                                  <span className={`block text-sm font-medium ${offNow ? "text-muted" : "text-strong"}`}>{it.v}</span>
-                                  {it.note ? <small className="text-xs">{it.note}</small> : null}
-                                </span>
-                                {it.zalo ? (offNow ? <span className="chip chip-warn flex-none mt-0.5">Đang tắt</span> : <span className="chip chip-info flex-none mt-0.5">Mới ở 1.1.0</span>) : null}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                      <div className="flex flex-col gap-2 min-w-0">
-                        <h4 className={H4}>Xem trước</h4>
-                        <div className="border border-line-strong rounded-lg bg-bg p-2.5 flex flex-col gap-2">
-                          <div className="flex items-center gap-2 px-1">
-                            <b className="text-sm text-strong">Lịch xe tuần</b>
-                            <span className="text-xs text-muted">08/12 – 14/12</span>
-                            <span className="grow" />
-                            <span className="chip chip-plain text-xs">Dữ liệu mẫu</span>
-                          </div>
-                          <div className="bg-white border border-line rounded-lg overflow-hidden">
-                            <table className="w-full border-collapse text-xs">
-                              <thead><tr><th className={TH + " w-[56px]"}>Ngày</th><th className={TH}>Lộ trình</th><th className={TH + " w-[108px]"}>Xe</th></tr></thead>
-                              <tbody>
-                                {PREVIEW.map(([d, r, x]) => (
-                                  <tr key={d + r}><td className={TD + " tabular-nums"}>{d}</td><td className={TD + " text-strong"}>{r}</td><td className={TD + " tabular-nums font-mono text-xs whitespace-nowrap"}>{x}</td></tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-line mt-1">
-                          <span className="w-8 h-8 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center text-xs font-bold flex-none">VP</span>
-                          <span className="flex-1 min-w-0 leading-[1.4]">
-                            <span className="block text-xs text-muted">Đang dùng ở</span>
-                            <b className="block text-sm font-medium text-strong">Văn phòng Công ty</b>
-                          </span>
-                          <span className="text-xs text-muted text-right leading-[1.4]">Bản gốc<br />18 người</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-4 items-start">
-                      <div className="flex flex-col gap-2 min-w-0">
-                        <h4 className={H4}>Có gì mới ở 1.1.0</h4>
-                        <div className="flex flex-col gap-1.5 px-3.5 py-3 rounded-xl border border-line leading-[1.5]">
-                          <span className="flex items-baseline gap-2"><b className="flex-1 text-sm font-medium text-strong">Thêm luồng Báo lái xe qua Zalo</b><span className="text-xs text-muted tabular-nums">20/11</span></span>
-                          <span className="inline-flex gap-1.5 items-start text-xs text-warning"><Ic d={D.key} s={13} className="flex-none mt-0.5" /><span>Xin thêm quyền Gửi qua kênh Zalo, tên bí mật zalo_xe_token</span></span>
-                          <button className="link self-start min-h-6 text-xs" type="button" onClick={() => set({ tab: "ver" })}>Các phiên bản</button>
-                        </div>
-                      </div>
-                      <div className="flex flex-col gap-2 min-w-0">
-                        <h4 className={H4}>Hỏi đáp gần đây</h4>
-                        <ul className={BOXL}>
-                          {s.fb.slice(0, 2).map((f) => (
-                            <li key={f.id} className="flex gap-2.5 items-start px-3.5 py-2.5 border-t border-t-line first:border-t-0">
-                              <span className={(f.kind === "bug" ? "text-error" : "text-primary") + " mt-0.5 flex-none"}><Ic d={f.kind === "bug" ? D.bug : D.q} s={15} /></span>
-                              <span className="flex-1 min-w-0 leading-[1.4]"><span className="block text-sm font-medium text-strong">{f.t}</span><small className="text-xs">{f.unit} · {f.at}</small></span>
-                              <span className={f.st[1] + " flex-none text-xs"}>{f.st[0]}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <button className="link self-start min-h-6 text-xs" type="button" onClick={() => set({ tab: "fb" })}>Xem cả {s.fb.length}</button>
-                      </div>
-                    </div>
-                  </>
-                ) : null}
+          {installed ? (
+            <div className="banner info items-center">
+              <Ic d={D.info} s={16} />
+              <span className="flex-1 min-w-0">Đã cài 1.1.0 vào Công ty Demo lúc {s.done.at} · cấp {s.done.n}/4 quyền. <b className="font-medium">Gói chưa giao cho đơn vị nào.</b></span>
+              <a className="btn sm no-underline text-fg hover:text-fg flex-none" href="#/PackManage">Giao ở Quản lý gói<Ic d={D.arrow} s={14} /></a>
+            </div>
+          ) : null}
 
-                {s.tab === "perm" ? (
-                  <>
-                    <div className="border border-line rounded-xl overflow-hidden">
-                      <table className="w-full border-collapse text-sm">
-                        <thead>
-                          <tr>
-                            <th className={TH}>Quyền</th>
-                            <th className={TH + " w-[212px]"}>Vì sao</th>
-                            <th className={TH + " w-[100px]"}>Mới từ bản</th>
-                            {installed ? <th className={TH + " w-[152px]"}>Đã cấp</th> : null}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {PERMS.map((p) => (
-                            <tr key={p.k} className={p.since === "1.1.0" ? "bg-[#fffdf5]" : ""}>
-                              <td className={TD}>
-                                <span className="flex gap-2.5 items-center">
-                                  <span className={ICB + " bg-primary-100 text-primary"}><Ic d={p.ic} s={15} /></span>
-                                  <span className="font-medium text-strong leading-[1.45]">{p.t}</span>
-                                </span>
-                              </td>
-                              <td className={TD + " text-fg text-sm"}>{p.why}</td>
-                              <td className={TD}>{p.since === "1.1.0" ? <span className="chip chip-warn">1.1.0</span> : <span className="text-muted tabular-nums text-sm">1.0.0</span>}</td>
-                              {installed ? (
-                                <td className={TD}>
-                                  {grant[p.k]
-                                    ? <span className="flex items-center gap-2.5"><span className="chip chip-ok"><Ic d={D.check} s={12} w={2.4} />Đã cấp</span><button className="link min-h-6 text-xs font-normal text-muted hover:text-error" type="button" onClick={() => revoke(p.k)}>Thu hồi</button></span>
-                                    : <span className="chip chip-plain">Chưa cấp</span>}
-                                </td>
-                              ) : null}
-                            </tr>
-                          ))}
-                          <tr>
-                            <td className={TD}>
-                              <span className="flex gap-2.5 items-center">
-                                <span className={ICB + " bg-primary-100 text-primary"}><Ic d={D.key} s={15} /></span>
-                                <span className="font-medium text-strong leading-[1.45]">Tên bí mật <Code>zalo_xe_token</Code></span>
+          <div className="grid grid-cols-[minmax(0,1fr)_264px] gap-4 items-start">
+            <section className={PANEL + " flex flex-col min-w-0"} aria-label="Trang gói">
+              {s.tab === "overview" ? (
+                <div className="p-4 flex flex-col gap-5">
+                  <p className="m-0 text-base text-fg">Đăng ký xe, xếp lái xe, theo dõi lịch xe theo tuần.</p>
+                  <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6 items-start">
+                    <div className="flex flex-col gap-2 min-w-0">
+                      <h2 className={H2}>Bên trong có</h2>
+                      <ul className="list-none m-0 p-0 flex flex-col">
+                        {INSIDE.map((it) => {
+                          const offNow = it.zalo && installed && !grant.zalo;
+                          return (
+                            <li key={it.t} className="flex gap-2.5 items-start py-2 border-t border-line first:border-t-0">
+                              <Ic d={it.ic} s={16} className="text-muted flex-none mt-0.5" />
+                              <span className="flex-1 min-w-0">
+                                <span className="block text-xs text-muted">{it.t}</span>
+                                <span className={`block text-sm font-medium ${offNow ? "text-muted" : "text-strong"}`}>{it.v}</span>
+                                {it.note ? <small className="block text-xs text-muted">{it.note}</small> : null}
                               </span>
-                            </td>
-                            <td className={TD + " text-fg text-sm"}>Người cài chọn bí mật</td>
-                            <td className={TD}><span className="chip chip-warn">1.1.0</span></td>
-                            {installed ? <td className={TD + " text-xs"}>{grant.zalo ? <Code>{s.done.secret}</Code> : <span className="text-muted">Chưa chọn</span>}</td> : null}
-                          </tr>
-                        </tbody>
-                      </table>
+                              {it.zalo ? (offNow ? <span className="chip chip-warn flex-none">Đang tắt</span> : <span className="chip chip-info flex-none">Mới ở 1.1.0</span>) : null}
+                            </li>
+                          );
+                        })}
+                      </ul>
                     </div>
-                    <p className="m-0 flex gap-1.5 items-start text-xs text-muted leading-[1.5]"><Ic d={D.shield} s={14} className="flex-none mt-0.5" /><span>Gói chạy bằng danh tính gói: chỉ ghi được bảng của gói, chỉ dùng quyền đã cấp. Người dựng nghỉ việc thì gói vẫn chạy. Trang của gói vẫn theo quyền người xem.</span></p>
-                  </>
-                ) : null}
+                    <div className="flex flex-col gap-2 min-w-0">
+                      <h2 className={H2}>Xem trước</h2>
+                      {/* Khung xem trước trang của gói */}
+                      <div className="border border-line rounded-md overflow-hidden" aria-label="Xem trước trang Lịch xe tuần">
+                        <div className="flex items-center gap-2 px-3 py-2 bg-subtle-bg border-b border-line">
+                          <b className="text-sm font-semibold text-strong">Lịch xe tuần</b>
+                          <span className="text-xs text-muted tabular-nums">08/12 – 14/12</span>
+                          <span className="grow" />
+                          <span className="chip chip-plain">Dữ liệu mẫu</span>
+                        </div>
+                        <table className="table">
+                          <thead><tr><th className="w-16">Ngày</th><th>Lộ trình</th><th className="w-28">Xe</th></tr></thead>
+                          <tbody>
+                            {PREVIEW.map(([d, r, x]) => (
+                              <tr key={d + r}><td className="tabular-nums">{d}</td><td className="text-strong">{r}</td><td className="tabular-nums font-mono text-xs whitespace-nowrap">{x}</td></tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6 items-start pt-4 border-t border-line">
+                    <div className="flex flex-col gap-1.5 min-w-0">
+                      <div className="flex items-baseline gap-2"><h2 className={H2 + " flex-1"}>Có gì mới ở 1.1.0</h2><span className="text-xs text-muted tabular-nums">20/11</span></div>
+                      <span className="text-sm text-fg">Thêm luồng Báo lái xe qua Zalo</span>
+                      <span className="inline-flex gap-1.5 items-start text-xs text-muted"><Ic d={D.key} s={13} className="flex-none mt-0.5 text-warning" /><span>Xin thêm quyền Gửi qua kênh Zalo, tên bí mật zalo_xe_token</span></span>
+                      <button className={LINK} type="button" onClick={() => set({ tab: "ver" })}>Các phiên bản</button>
+                    </div>
+                    <div className="flex flex-col gap-1.5 min-w-0">
+                      <h2 className={H2}>Hỏi đáp gần đây</h2>
+                      <ul className="list-none m-0 p-0 flex flex-col">
+                        {s.fb.slice(0, 2).map((f) => (
+                          <li key={f.id} className="flex gap-2.5 items-start py-2 border-t border-line first:border-t-0">
+                            <Ic d={f.kind === "bug" ? D.bug : D.q} s={15} className={`flex-none mt-0.5 ${f.kind === "bug" ? "text-error" : "text-muted"}`} />
+                            <span className="flex-1 min-w-0"><span className="block text-sm font-medium text-strong">{f.t}</span><small className="block text-xs text-muted">{f.unit} · {f.at}</small></span>
+                            <span className={f.st[1] + " flex-none"}>{f.st[0]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <button className={LINK} type="button" onClick={() => set({ tab: "fb" })}>Xem cả {s.fb.length}</button>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
 
-                {s.tab === "ver" ? (
-                  <ul className={BOXL}>
-                    {VERSIONS.map((v) => (
-                      <li key={v.v} className="flex gap-4 items-start px-4 py-3.5 border-t border-t-line first:border-t-0">
-                        <b className="text-lg leading-[1.2] font-bold text-strong tabular-nums w-[52px] flex-none">{v.v}</b>
-                        <span className="flex-1 min-w-0 flex flex-col gap-1 leading-[1.45]">
-                          <span className="flex items-center gap-2 flex-wrap"><span className="text-base font-medium text-strong">{v.note}</span>{v.latest ? <span className="chip chip-ok">Mới nhất</span> : null}</span>
-                          {v.perm ? <span className="text-xs text-warning">{v.perm}</span> : null}
-                          <small className="text-xs">{v.rv}</small>
+              {s.tab === "perm" ? (
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th className="pl-4">Quyền</th>
+                      <th className="w-52">Vì sao</th>
+                      <th className="w-24">Mới từ bản</th>
+                      {installed ? <th className="w-40 pr-4">Đã cấp</th> : null}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {PERMS.map((p) => (
+                      <tr key={p.k}>
+                        <td className="pl-4">
+                          <span className="flex gap-2 items-start">
+                            <Ic d={p.ic} s={14} className="text-muted flex-none mt-0.5" />
+                            <span className="font-medium text-strong">{p.t}</span>
+                          </span>
+                        </td>
+                        <td className="text-fg">{p.why}</td>
+                        <td>{p.since === "1.1.0" ? <span className="chip chip-info">1.1.0</span> : <span className="text-muted tabular-nums">1.0.0</span>}</td>
+                        {installed ? (
+                          <td className="pr-4">
+                            {grant[p.k]
+                              ? <span className="flex items-center gap-2.5"><span className="chip chip-ok">Đã cấp</span><button className="link text-xs font-normal text-muted hover:text-error" type="button" onClick={() => set({ rv: p.k })}>Thu hồi</button></span>
+                              : <span className="chip chip-plain">Chưa cấp</span>}
+                          </td>
+                        ) : null}
+                      </tr>
+                    ))}
+                    <tr>
+                      <td className="pl-4">
+                        <span className="flex gap-2 items-start">
+                          <Ic d={D.key} s={14} className="text-muted flex-none mt-0.5" />
+                          <span className="font-medium text-strong">Tên bí mật <Code>zalo_xe_token</Code></span>
                         </span>
-                        <span className="text-xs text-muted tabular-nums flex-none">{v.at}</span>
+                      </td>
+                      <td className="text-fg">Người cài chọn bí mật</td>
+                      <td><span className="chip chip-info">1.1.0</span></td>
+                      {installed ? <td className="pr-4 text-xs">{grant.zalo ? <Code>{s.done.secret}</Code> : <span className="text-muted">Chưa chọn</span>}</td> : null}
+                    </tr>
+                  </tbody>
+                </table>
+              ) : null}
+
+              {s.tab === "ver" ? (
+                <table className="table">
+                  <thead><tr><th className="pl-4 w-24">Phiên bản</th><th>Thay đổi</th><th className="pr-4 text-right w-28">Ngày</th></tr></thead>
+                  <tbody>
+                    {VERSIONS.map((v) => (
+                      <tr key={v.v}>
+                        <td className="pl-4 align-top font-semibold text-strong tabular-nums">{v.v}</td>
+                        <td>
+                          <span className="flex items-center gap-2 flex-wrap"><span className="font-medium text-strong">{v.note}</span>{v.latest ? <span className="chip chip-info">Mới nhất</span> : null}</span>
+                          {v.perm ? <span className="flex gap-1.5 items-start text-xs text-fg mt-0.5"><Ic d={D.key} s={12} className="flex-none mt-0.5 text-warning" /><span>{v.perm}</span></span> : null}
+                          <small className="block text-xs text-muted mt-0.5">{v.rv}</small>
+                        </td>
+                        <td className="pr-4 align-top text-right text-muted tabular-nums">{v.at}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+
+              {s.tab === "fb" ? (
+                <>
+                  <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
+                    <div className="segmented w-44 flex-none" role="radiogroup" aria-label="Loại phản hồi">
+                      {[["q", "Câu hỏi"], ["bug", "Báo lỗi"]].map(([k, label]) => (
+                        <button key={k} className={s.fbKind === k ? "on" : ""} type="button" role="radio" aria-checked={s.fbKind === k} onClick={() => set({ fbKind: k })}>{label}</button>
+                      ))}
+                    </div>
+                    <input className="input" aria-label="Nội dung" placeholder={s.fbKind === "q" ? "Hỏi người bảo trì gói…" : "Mô tả lỗi, ở trang hay luồng nào…"} value={s.fbDraft} onChange={(e) => set({ fbDraft: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") sendFb(); }} />
+                    <button className="btn flex-none" type="button" disabled={!s.fbDraft.trim()} onClick={sendFb}><Ic d={D.send} s={14} />Gửi</button>
+                  </div>
+                  <ul className="list-none m-0 p-0">
+                    {s.fb.map((f) => (
+                      <li key={f.id} className="flex gap-2.5 items-start px-4 py-3 border-t border-line first:border-t-0">
+                        <Ic d={f.kind === "bug" ? D.bug : D.q} s={16} className={`flex-none mt-0.5 ${f.kind === "bug" ? "text-error" : "text-muted"}`} />
+                        <span className="flex-1 min-w-0 flex flex-col gap-0.5">
+                          <span className="text-sm font-medium text-strong">{f.t}</span>
+                          <small className="text-xs text-muted">{f.kind === "bug" ? "Báo lỗi" : "Câu hỏi"} · {f.unit} · {f.at}{f.n ? ` · ${f.n} trả lời` : ""}</small>
+                          {f.reply ? <span className="mt-1 pl-2.5 border-l-2 border-line text-sm text-fg">{f.reply}</span> : null}
+                        </span>
+                        <span className={f.st[1] + " flex-none"}>{f.st[0]}</span>
                       </li>
                     ))}
                   </ul>
-                ) : null}
-
-                {s.tab === "fb" ? (
-                  <>
-                    <div className="flex items-center gap-2 p-2 rounded-xl border border-line-strong">
-                      <div className="segmented inline-grid grid-cols-none [grid-auto-flow:column] [grid-auto-columns:max-content] p-0.5 flex-none" role="radiogroup" aria-label="Loại phản hồi">
-                        {[["q", "Câu hỏi"], ["bug", "Báo lỗi"]].map(([k, label]) => (
-                          <button key={k} className={`${s.fbKind === k ? "on" : ""} px-3 min-h-8`} type="button" role="radio" aria-checked={s.fbKind === k} onClick={() => set({ fbKind: k })}>{label}</button>
-                        ))}
-                      </div>
-                      <input className="input h-9 border-transparent text-sm" aria-label="Nội dung" placeholder={s.fbKind === "q" ? "Hỏi người bảo trì gói…" : "Mô tả lỗi, ở trang hay luồng nào…"} value={s.fbDraft} onChange={(e) => set({ fbDraft: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") sendFb(); }} />
-                      <button className="btn sm min-h-9 flex-none" type="button" disabled={!s.fbDraft.trim()} onClick={sendFb}><Ic d={D.send} s={14} />Gửi</button>
-                    </div>
-                    <ul className={BOXL}>
-                      {s.fb.map((f) => (
-                        <li key={f.id} className="flex gap-3 items-start px-4 py-3 border-t border-t-line first:border-t-0">
-                          <span className={ICB + (f.kind === "bug" ? " bg-error-bg text-error" : " bg-primary-100 text-primary")}><Ic d={f.kind === "bug" ? D.bug : D.q} s={15} /></span>
-                          <span className="flex-1 min-w-0 flex flex-col gap-0.5 leading-[1.45]">
-                            <span className="text-sm font-medium text-strong">{f.t}</span>
-                            <small className="text-xs">{f.kind === "bug" ? "Báo lỗi" : "Câu hỏi"} · {f.unit} · {f.at}{f.n ? ` · ${f.n} trả lời` : ""}</small>
-                            {f.reply ? <span className="mt-1 pl-2.5 border-l-2 border-l-line text-sm text-fg">{f.reply}</span> : null}
-                          </span>
-                          <span className={f.st[1] + " flex-none"}>{f.st[0]}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-              </div>
+                </>
+              ) : null}
             </section>
 
             {/* Cột phải */}
-            <aside className="flex flex-col gap-4 min-w-0">
-              <section className={SEC + " p-4.5 flex flex-col gap-2.5"} aria-label="Thông tin gói">
-                <h3 className={H3}>Thông tin gói</h3>
+            <aside className={PANEL + " flex flex-col min-w-0"} aria-label="Thông tin gói">
+              <section className="flex flex-col gap-1.5 px-4 py-3.5">
+                <h2 className={H2}>Thông tin gói</h2>
                 <dl className="m-0 flex flex-col text-sm">
                   {[
                     ["Chủ gói", "Văn phòng Công ty"],
@@ -358,16 +337,17 @@ export default function StoreInstall() {
                     ["Phiên bản", "1.1.0 · 20/11/2026"],
                     ["Gói cần", "Không, chỉ phần lõi"],
                     ["Danh mục", "Hành chính"],
+                    ["Đang dùng ở", "Văn phòng Công ty · bản gốc, 18 người"],
                   ].map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-[96px_minmax(0,1fr)] gap-2 py-1.5 border-t border-t-line first:border-t-0">
+                    <div key={k} className="grid grid-cols-[92px_minmax(0,1fr)] gap-2 py-1">
                       <dt className="text-muted">{k}</dt>
-                      <dd className="m-0 text-fg font-medium">{v}</dd>
+                      <dd className="m-0 text-fg">{v}</dd>
                     </div>
                   ))}
                 </dl>
               </section>
-              <section className={SEC + " p-4.5 flex flex-col gap-2.5"} aria-label="Gói đụng tới ngoài gói">
-                <h3 className={H3}>Đụng tới ngoài gói</h3>
+              <section className="flex flex-col gap-2 px-4 py-3.5 border-t border-line" aria-label="Gói đụng tới ngoài gói">
+                <h2 className={H2}>Đụng tới ngoài gói</h2>
                 <ul className="list-none m-0 p-0 flex flex-col gap-2">
                   {[
                     [D.user, "Tài khoản", "đọc tên, đơn vị"],
@@ -375,119 +355,114 @@ export default function StoreInstall() {
                     [D.send, "Kênh Zalo", "gửi qua zalo_gateway"],
                     [D.bot, "Trợ lý", "công cụ chỉ đọc"],
                   ].map(([ic, t, d]) => (
-                    <li key={t} className="flex gap-2.5 items-center">
-                      <span className={ICB_SM + " bg-[#f2f4f7] text-muted"}><Ic d={ic} s={14} /></span>
-                      <span className="flex-1 min-w-0 leading-[1.35]"><b className="block text-sm font-medium text-strong">{t}</b><small className="text-xs">{d}</small></span>
+                    <li key={t} className="flex gap-2.5 items-start">
+                      <Ic d={ic} s={14} className="text-muted flex-none mt-0.5" />
+                      <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-strong">{t}</b><small className="block text-xs text-muted">{d}</small></span>
                     </li>
                   ))}
                 </ul>
-                <button className="link self-start text-sm min-h-7" type="button" onClick={() => set({ tab: "perm" })}>Xem quyền gói xin</button>
+                <button className={LINK} type="button" onClick={() => set({ tab: "perm" })}>Xem quyền gói xin</button>
               </section>
             </aside>
           </div>
         </div>
       </main>
 
-      {s.dlg ? (
-        <div className="dlg-backdrop" onClick={() => (s.busy ? null : set({ dlg: false }))}>
-          <div className="dlg w-[660px] max-w-full gap-3.5 p-6" role="dialog" aria-label="Cài Đăng ký xe công tác 1.1.0" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-start gap-3">
-              <span className="w-9 h-9 rounded-lg bg-primary-100 text-primary inline-flex items-center justify-center flex-none"><Ic d={D.car} s={19} /></span>
-              <div className="flex-1 min-w-0">
-                <h3 className="leading-[1.3]">Cài Đăng ký xe công tác 1.1.0</h3>
-                <p className="text-sm text-muted mt-0.5">Cài vào Công ty Demo (toàn hệ thống). Gói chạy bằng danh tính gói, chỉ với các quyền bạn cấp dưới đây.</p>
-              </div>
-              <button className="btn ghost sm px-1.5 -mr-2 -mt-1.5" type="button" aria-label="Đóng" disabled={s.busy} onClick={() => set({ dlg: false })}><Ic d={D.x} s={16} /></button>
-            </div>
+      <Modal open={s.dlg} title="Cài Đăng ký xe công tác 1.1.0" width={640} onClose={closeDlg}
+        footer={
+          <>
+            {missParam
+              ? <span className="flex-1 min-w-0 self-center text-sm text-error inline-flex gap-1.5 items-center"><Ic d={D.alert} s={14} className="flex-none" />Còn tham số bắt buộc chưa nhập.</span>
+              : missSecret
+                ? <span className="flex-1 min-w-0 self-center text-sm text-error inline-flex gap-1.5 items-center"><Ic d={D.alert} s={14} className="flex-none" />Chọn bí mật cho zalo_xe_token.</span>
+                : <span className="flex-1 min-w-0 self-center text-xs text-muted">Sau khi cài, giao gói cho đơn vị ở <a href="#/PackManage">Quản lý gói</a>.</span>}
+            <button className="btn" type="button" disabled={s.busy} onClick={() => set({ dlg: false })}>Hủy</button>
+            <button className="btn primary min-w-48" type="button" disabled={!canInstall} onClick={install}>
+              {s.busy ? <><span className="spinner w-4 h-4" />{s.busy === 1 ? "Đang chụp ảnh…" : "Đang cài…"}</> : <><Ic d={D.dl} s={16} />Cài và cấp {n}/4 quyền</>}
+            </button>
+          </>
+        }>
+        <p className="m-0 text-muted">Cài vào Công ty Demo, toàn hệ thống. Gói chạy bằng danh tính gói, chỉ với các quyền bạn cấp dưới đây.</p>
 
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
-                <h4 className={H4}>Quyền gói xin</h4>
-                <span className="grow" />
-                <span className="text-xs text-muted tabular-nums">Cấp {n}/4</span>
-              </div>
-              <ul className={BOXL}>
-                {PERMS.map((p) => {
-                  const on = s.g[p.k];
-                  return (
-                    <li key={p.k} className={`border-t border-t-line first:border-t-0 ${on ? "bg-white" : "bg-subtle-bg"}`}>
-                      <button type="button" role="checkbox" aria-checked={on} disabled={s.busy} onClick={() => toggle(p.k)}
-                        className="w-full flex gap-3 items-center px-3.5 py-2.5 border-0 bg-transparent text-left cursor-pointer [font:inherit] hover:bg-[#f5f7fc]">
-                        <Box on={on} />
-                        <span className={ICB + ` ${on ? "bg-primary-100 text-primary" : "bg-sunken text-muted"}`}><Ic d={p.ic} s={15} /></span>
-                        <span className="flex-1 min-w-0 leading-[1.45]">
-                          <span className={`block text-sm font-medium ${on ? "text-strong" : "text-fg"}`}>{p.t}</span>
-                          <small className="text-xs">{p.why}</small>
-                        </span>
-                        {p.since === "1.1.0" ? <span className="chip chip-warn flex-none text-xs">Mới ở 1.1.0</span> : null}
-                      </button>
-                      {p.k === "zalo" ? (
-                        <div className="flex items-center gap-3 pl-[74px] pr-3.5 pb-2.5">
-                          <span className={`inline-flex gap-1.5 items-center text-sm flex-none ${on ? "text-fg" : "text-muted"}`}><Ic d={D.key} s={14} />Tên bí mật <Code>zalo_xe_token</Code></span>
-                          <select className={`input h-8.5 text-sm ${on && !s.secret ? "border-[#9db3e6]" : ""}`} aria-label="Bí mật cho zalo_xe_token" disabled={!on || s.busy} value={s.secret} onChange={(e) => set({ secret: e.target.value })}>
-                            <option value="">Chọn bí mật của bạn…</option>
-                            {SECRETS.map((x) => <option key={x}>{x}</option>)}
-                          </select>
-                        </div>
-                      ) : null}
-                      {!on ? (
-                        <div className="flex gap-2 items-start mr-3.5 mb-2.5 ml-[74px] px-2.5 py-1.5 rounded-lg bg-warning-bg border border-warning-line text-xs text-warning leading-[1.45]">
-                          <Ic d={D.alert} s={14} className="flex-none mt-0.5" /><span>{p.off}</span>
-                        </div>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <h4 className={H4}>Tham số khi cài</h4>
-              <div className="grid grid-cols-2 gap-3">
-                <label className="af gap-1.5">
-                  <span className="af-label text-sm">Người duyệt lượt đặt xe<span className="req-star"> *</span></span>
-                  <select className={`input h-9.5 text-sm ${missParam ? "invalid" : ""}`} aria-label="Người duyệt lượt đặt xe" disabled={s.busy} value={s.approver} onChange={(e) => set({ approver: e.target.value })}>
-                    <option value="">Chọn người hoặc vai trò…</option>
-                    {APPROVERS.map((x) => <option key={x}>{x}</option>)}
-                  </select>
-                </label>
-                <label className="af gap-1.5">
-                  <span className="af-label text-sm">Danh mục xe ban đầu</span>
-                  <select className="input h-9.5 text-sm" aria-label="Danh mục xe ban đầu" disabled={s.busy} value={s.cars} onChange={(e) => set({ cars: e.target.value })}>
-                    {CAR_LIST.map((x) => <option key={x}>{x}</option>)}
-                  </select>
-                </label>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <h4 className={H4}>Đi kèm</h4>
-              <ul className="list-none m-0 p-0 grid grid-cols-2 gap-2">
-                <li className="flex gap-2.5 items-start px-3 py-2.5 rounded-xl border border-line">
-                  <span className={ICB_SM + " bg-success-bg text-success"}><Ic d={D.list} s={14} /></span>
-                  <span className="flex-1 min-w-0 leading-[1.4]"><b className="block text-sm font-medium text-strong">Danh mục Loại xe</b><small className="text-xs">4 dòng, có đánh dấu đi kèm gói</small></span>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2">
+            <h4 className="m-0 text-sm font-semibold text-strong flex-1">Quyền gói xin</h4>
+            <span className="text-xs text-muted tabular-nums">Cấp {n}/4</span>
+          </div>
+          <ul className="list-none m-0 p-0 border border-line rounded-md overflow-hidden">
+            {PERMS.map((p) => {
+              const on = s.g[p.k];
+              const id = `perm-${p.k}`;
+              return (
+                <li key={p.k} className="border-t border-line first:border-t-0">
+                  <label htmlFor={id} className="flex gap-3 items-start px-3 py-2 cursor-pointer hover:bg-subtle-bg">
+                    <input id={id} type="checkbox" className="cb mt-0.5" checked={on} disabled={!!s.busy} onChange={() => toggle(p.k)} />
+                    <Ic d={p.ic} s={14} className={`flex-none mt-0.5 ${on ? "text-muted" : "text-faint"}`} />
+                    <span className="flex-1 min-w-0">
+                      <span className={`block text-sm font-medium ${on ? "text-strong" : "text-fg"}`}>{p.t}</span>
+                      <small className="block text-xs text-muted">{p.why}</small>
+                    </span>
+                    {p.since === "1.1.0" ? <span className="chip chip-info flex-none">Mới ở 1.1.0</span> : null}
+                  </label>
+                  {p.k === "zalo" ? (
+                    <div className="flex flex-col gap-1 pl-[60px] pr-3 pb-2">
+                      <div className="flex items-center gap-3">
+                        <span className={`inline-flex gap-1.5 items-center text-sm flex-none ${on ? "text-fg" : "text-muted"}`}><Ic d={D.key} s={14} />Tên bí mật <Code>zalo_xe_token</Code></span>
+                        <select className="input sm" aria-label="Bí mật cho zalo_xe_token" aria-invalid={missSecret} disabled={!on || !!s.busy} value={s.secret} onChange={(e) => set({ secret: e.target.value })}>
+                          <option value="">Chọn bí mật của bạn…</option>
+                          {SECRETS.map((x) => <option key={x}>{x}</option>)}
+                        </select>
+                      </div>
+                      {missSecret ? <span className="af-err">Chọn bí mật cho zalo_xe_token.</span> : null}
+                    </div>
+                  ) : null}
+                  {!on ? (
+                    <p className="m-0 flex gap-1.5 items-start pl-[60px] pr-3 pb-2 text-xs text-warning">
+                      <Ic d={D.alert} s={13} className="flex-none mt-0.5" /><span>{p.off}</span>
+                    </p>
+                  ) : null}
                 </li>
-                <li className="flex gap-2.5 items-start px-3 py-2.5 rounded-xl border border-line bg-subtle-bg">
-                  <span className={ICB_SM + " bg-sunken text-muted"}><Ic d={D.eye} s={14} /></span>
-                  <span className="flex-1 min-w-0 leading-[1.4]"><b className="block text-sm font-medium text-fg">Dữ liệu mẫu</b><small className="text-xs">Chỉ dùng để xem trước, không cài</small></span>
-                </li>
-              </ul>
-            </div>
+              );
+            })}
+          </ul>
+        </div>
 
-            <div className="flex items-center gap-3 pt-3.5 mt-0.5 border-t border-t-line">
-              {missParam
-                ? <span className="flex-1 min-w-0 text-xs text-error inline-flex gap-1.5 items-center"><Ic d={D.alert} s={14} className="flex-none" />Còn tham số bắt buộc chưa nhập.</span>
-                : missSecret
-                  ? <span className="flex-1 min-w-0 text-xs text-error inline-flex gap-1.5 items-center"><Ic d={D.alert} s={14} className="flex-none" />Chọn bí mật cho zalo_xe_token.</span>
-                  : <span className="flex-1 min-w-0 text-xs text-muted leading-[1.5]">Sau khi cài, gói chưa giao cho đơn vị nào.<br />Giao ở <a href="#/PackManage">Quản lý gói</a>.</span>}
-              <button className="btn" type="button" disabled={s.busy} onClick={() => set({ dlg: false })}>Hủy</button>
-              <button className="btn primary min-w-[196px]" type="button" disabled={!canInstall} onClick={install}>
-                {s.busy ? <><span className="spinner w-4 h-4" />{s.busy === 1 ? "Đang chụp ảnh…" : "Đang cài…"}</> : <><Ic d={D.dl} s={16} />Cài và cấp {n}/4 quyền</>}
-              </button>
-            </div>
+        <div className="flex flex-col gap-2">
+          <h4 className="m-0 text-sm font-semibold text-strong">Tham số khi cài</h4>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="af">
+              <span className="af-label">Người duyệt lượt đặt xe<span className="req-star"> *</span></span>
+              <select className={`input ${missParam ? "invalid" : ""}`} aria-invalid={missParam} disabled={!!s.busy} value={s.approver} onChange={(e) => set({ approver: e.target.value })}>
+                <option value="">Chọn người hoặc vai trò…</option>
+                {APPROVERS.map((x) => <option key={x}>{x}</option>)}
+              </select>
+              {missParam ? <span className="af-err">Chọn người duyệt lượt đặt xe.</span> : null}
+            </label>
+            <label className="af">
+              <span className="af-label">Danh mục xe ban đầu</span>
+              <select className="input" disabled={!!s.busy} value={s.cars} onChange={(e) => set({ cars: e.target.value })}>
+                {CAR_LIST.map((x) => <option key={x}>{x}</option>)}
+              </select>
+            </label>
           </div>
         </div>
-      ) : null}
+
+        <div className="flex flex-col gap-1.5">
+          <h4 className="m-0 text-sm font-semibold text-strong">Đi kèm</h4>
+          <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-sm">
+            <li className="flex gap-2 items-center"><Ic d={D.list} s={14} className="text-muted flex-none" /><b className="font-medium text-strong">Danh mục Loại xe</b><span className="text-xs text-muted">4 dòng, có đánh dấu đi kèm gói</span></li>
+            <li className="flex gap-2 items-center"><Ic d={D.eye} s={14} className="text-faint flex-none" /><span className="text-fg">Dữ liệu mẫu</span><span className="text-xs text-muted">Chỉ dùng để xem trước, không cài</span></li>
+          </ul>
+        </div>
+      </Modal>
+
+      <ConfirmDialog open={!!s.rv} title="Thu hồi quyền của gói?" confirm="Thu hồi" danger onConfirm={() => revoke(s.rv)} onClose={() => set({ rv: null })}>
+        <p className="m-0 font-medium text-strong">{rvPerm ? rvPerm.t : ""}</p>
+        <p className="m-0">{rvPerm ? rvPerm.off : ""}</p>
+        <p className="m-0 text-muted">Áp dụng ngay cho mọi đơn vị đang dùng gói.</p>
+      </ConfirmDialog>
+
+      {s.toast ? <Toast onDone={() => set({ toast: "" })}>{s.toast}</Toast> : null}
 
       <button className="chat-fab" type="button" aria-label="Mở trợ lý">
         <Ic d={D.chat} />

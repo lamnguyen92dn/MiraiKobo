@@ -2,6 +2,8 @@
 //   node cong_cu/kiem_ds.mjs                 # báo lỗi và cảnh báo cho mọi màn
 //   node cong_cu/kiem_ds.mjs --fix           # tự đổi cỡ chữ, bo góc, mã màu lẻ sang token, rồi báo phần còn lại
 //   node cong_cu/kiem_ds.mjs Main GvPack     # chỉ vài màn (tên file trong src/screens)
+// Cảnh báo (banner, callout, ngăn kéo Hướng dẫn, HelpTip, af-hint…) là chỗ cần rà: chữ giải thích chỉ giữ khi có rủi ro,
+// điều kiện bắt buộc, lỗi, ảnh hưởng hệ thống đang chạy hoặc điều người dùng không tự suy ra được.
 // Thoát mã 1 nếu còn lỗi (cỡ chữ, bo góc, mã màu lẻ ngoài danh sách cho phép).
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -54,6 +56,10 @@ for (const f of files) {
     "tiêu đề phụ .sub": count(/className="[^"]*\bsub\b/g),
     "eyebrow": count(/\beyebrow\b/g),
     "card": count(/["'` ]card["'` ]/g),
+    "ngăn kéo Hướng dẫn": count(/\bhelp=\{|<Help[\s>]/g),
+    "HelpTip": count(/<HelpTip\b/g),
+    "Tip": count(/<Tip\b/g),
+    "chữ gợi ý af-hint": count(/\baf-hint\b/g),
   };
   const e = Object.entries(err).filter(([, n]) => n);
   errors += e.reduce((a, [, n]) => a + n, 0);

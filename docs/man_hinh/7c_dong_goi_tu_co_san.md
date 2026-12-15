@@ -61,7 +61,7 @@ Biến những gì đơn vị đã tự dựng (bảng, biểu mẫu, luồng, t
   - "Cài đặt theo đơn vị: 2";
   - "Gói cần: không";
   - "Dữ liệu: 40 dòng mẫu";
-  - nút "Tạo gói nháp" ở chân cột: khóa ở bước 1 và 2, mở ở bước 3, sang 7b. Dưới nút: "Chép sang bảng thử trong kobo_dev rồi mở xưởng. Đối tượng gốc của Phòng Tổng hợp không đổi."
+  - nút "Tạo gói nháp" ở chân cột: khóa ở bước 1 và 2, mở ở bước 3, sang 7b. Dưới nút: "Chép sang bảng thử rồi mở xưởng. Đối tượng gốc không đổi."
 
 ## Dữ liệu
 Đọc các đối tượng của đơn vị: bảng, trường, công thức, biểu mẫu, luồng, trang, ở G1–G8. Máy dò bằng cây cú pháp của công thức (D5) và cấu hình từng bước luồng. Kết quả ghi vào `pack_workspaces` và `pack_permissions` khi bấm "Tạo gói nháp".

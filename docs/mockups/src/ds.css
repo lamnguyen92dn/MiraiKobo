@@ -274,7 +274,7 @@ textarea.input { padding: 6px 10px; line-height: 1.5; }
 
 /* Các bước (Stepper) */
 .ds-stepper { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
-.ds-stepper li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ds-stepper li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; text-align: left; }
 .ds-stepper li + li::before { content: ""; width: 20px; height: 1px; background: var(--border-strong); margin-right: 2px; }
 .ds-step-n { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 600;
   border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
@@ -284,7 +284,7 @@ textarea.input { padding: 6px 10px; line-height: 1.5; }
 .ds-stepper li.current .ds-step-n { background: var(--primary); border-color: var(--primary); color: #fff; }
 .ds-stepper li.error { color: var(--error-text); }
 .ds-stepper li.error .ds-step-n { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
-.ds-stepper button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ds-stepper button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 
 /* Trạng thái rỗng */
 .ds-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 32px 16px; text-align: center; color: var(--muted); font-size: 13px; }
