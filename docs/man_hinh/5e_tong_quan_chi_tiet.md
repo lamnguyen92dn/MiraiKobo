@@ -18,25 +18,25 @@
 Mỗi người mở một trang và thấy đúng phần của mình: số liệu, việc sắp và quá hạn, hồ sơ cần xử lý. Trang chi tiết cho chủ trì báo cáo tuần, báo hoàn thành, xin gia hạn, và cho lãnh đạo xem hồ sơ của việc. Cả hai trang dựng bằng trình dựng trang, không viết mã.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn ("Giao việc › Tổng quan" hoặc "Giao việc › Công việc › GV-0136"), tiêu đề, mô tả; nhóm "Trang" (Tổng quan, Chi tiết công việc); nút "Sửa trang" (khi sửa: "Xong"); nhóm "Xem trước với vai trò" (Lãnh đạo, Chuyên viên, Giám đốc).
-- **Thanh sửa** (khi sửa trang): "+ Phần tử", "Nguồn dữ liệu · 6" (Chi tiết: 4), "Sự kiện", gợi ý "Chọn phần tử để chỉnh thuộc tính" hoặc "Tham số trang: Mã = GV-0136", chọn khổ máy tính hoặc điện thoại, "Xuất bản".
+- **Đầu trang:** đường dẫn ("Giao việc" hoặc "Giao việc › Công việc"), tiêu đề (Chi tiết: dòng thông tin "Mã GV-0136"; khi sửa: chip "Đang sửa bản nháp"); nút "Hướng dẫn" (mô tả hai trang, xem trước, sửa trang); nhóm "Xem trước với" (Lãnh đạo, Chuyên viên, Giám đốc); nút "Sửa trang" (khi sửa: "Xong"); hai thẻ trang "Tổng quan", "Chi tiết công việc".
+- **Thanh sửa** (khi sửa trang): "+ Phần tử", "Nguồn dữ liệu · 6" (Chi tiết: 4), "Sự kiện", gợi ý "Chọn phần tử để chỉnh thuộc tính" hoặc "Tham số trang: Mã = GV-0136", chọn khổ máy tính hoặc điện thoại, "Xuất bản". Phần tử đang chọn có nhãn tên kèm nút chuyển lên, chuyển xuống.
 - **Trang Tổng quan:**
   - lời chào "Chào buổi sáng, {tên}", phạm vi, chip khoảng ngày "01/01/2026 – 31/12/2026";
   - nút tạo: "+ Giao việc" (Lãnh đạo) hoặc "+ Đề xuất công việc" (Chuyên viên);
   - 6 thẻ số: Tổng công việc, Hoàn thành, Đang thực hiện, Sắp hết thời lượng, Quá hạn, Dự án đang triển khai;
   - "Tình hình công việc": vành khuyên theo 6 trạng thái, giữa là tỉ lệ hoàn thành;
   - "Việc sắp và quá hạn": Mã, Tên công việc, Chủ trì (Chuyên viên: Vai trò; Giám đốc: Phòng), Hạn, Tình trạng thời hạn, Tiến độ; nhãn "Gia hạn chờ duyệt"; liên kết "Xem trong Công việc", "Xem việc của tôi" hoặc "Xem tất cả 15";
-  - "Công việc lãnh đạo cần xử lý" (Giám đốc: "Hồ sơ đang chờ duyệt trong đơn vị"): 8 thẻ đếm theo loại hồ sơ, chip tổng "n hồ sơ";
+  - "Công việc lãnh đạo cần xử lý" (Giám đốc: "Hồ sơ đang chờ duyệt trong đơn vị"): lưới 8 ô đếm theo loại hồ sơ (ô số 0 mờ), tổng "n hồ sơ";
   - "Phần trăm theo khung năng lực": thanh ngang;
   - "Công việc theo nhân sự": Nhân sự, Đang thực hiện, Sắp hết thời lượng, Quá hạn, Hoàn thành, Tỉ lệ hoàn thành đúng hạn;
   - "Tổng hợp đơn vị" (Giám đốc): Phòng, Tổng, Hoàn thành, Đang thực hiện, Sắp hết thời lượng, Quá hạn, Hồ sơ chờ duyệt; 5 phòng (Phòng Tổng hợp, Phòng Kỹ thuật, Phòng Kinh doanh, Phòng Kế toán, Phòng An toàn) và dòng Tổng.
 - **Trang Chi tiết công việc** (mẫu GV-0136):
   - đầu trang công việc: mã, chip "Đang thực hiện", "Quá hạn 1 ngày", "Hồ sơ gia hạn tới 10/12 đang chờ"; tên; Chủ trì, Phối hợp, Người giao, Hạn; thanh tiến độ 80%;
   - dải nút theo vai trò, ghi chú "Vai trò của bạn: …": Người giao (Lãnh đạo) có "Hủy việc", "Xem hồ sơ gia hạn (1)"; Chủ trì có "Gửi báo cáo tuần", "Báo hoàn thành", "Xin gia hạn" (mờ), "Đề nghị điều chỉnh"; Giám đốc chỉ có chip "Chỉ xem";
-  - hộp xác nhận "Hủy việc": "Hủy công việc GV-0136? Hồ sơ gia hạn GH-0034 đang chờ duyệt sẽ tự đóng (“Đã đóng vì việc bị hủy”) và Phạm Thu Hà nhận thông báo. Chủ trì, Phối hợp được báo việc đã hủy.", ô "Lý do hủy (bắt buộc)", nút "Thôi", "Xác nhận hủy";
+  - hộp thoại "Hủy công việc GV-0136?": "Hồ sơ gia hạn GH-0034 đang chờ duyệt sẽ tự đóng (“Đã đóng vì việc bị hủy”) và Phạm Thu Hà nhận thông báo. Chủ trì, Phối hợp được báo việc đã hủy.", ô "Lý do hủy (bắt buộc)", nút "Thôi", "Xác nhận hủy";
   - cột trái: "Thông tin chung" (10 trường), "Trường bổ sung · Báo cáo định kỳ", "Phân bổ khung năng lực";
   - cột phải: thẻ "Báo cáo tiến độ", "Gửi báo cáo tuần", "Báo hoàn thành", "Hồ sơ (1)" hoặc "Hồ sơ của việc (1)". Biểu mẫu báo cáo tuần có đúng các trường như 5f: Nội dung báo cáo, Kết quả đạt được, Tiến độ cá nhân, Khó khăn / vướng mắc, Đề xuất / kiến nghị, Tệp đính kèm.
-- **Bảng bên khi sửa trang:** loại và tên phần tử; "Nguồn dữ liệu"; "Hiển thị" (chip 3 vai trò, công thức điều kiện, "Hiện/Ẩn với vai trò …"); "Điều kiện từng nút" (dải nút); "Sự kiện → hành động". Phần tử ẩn với vai trò đang xem hiện thành khung mờ "⊘ Ẩn với vai trò … · {tên phần tử}".
+- **Bảng bên khi sửa trang:** loại và tên phần tử; "Nguồn dữ liệu"; "Hiển thị" (chip 3 vai trò, công thức điều kiện, "Hiện/Ẩn với vai trò …"); "Điều kiện từng nút" (dải nút); "Sự kiện → hành động". Phần tử ẩn với vai trò đang xem hiện thành khung mờ có biểu tượng mắt gạch "Ẩn với vai trò … · {tên phần tử}".
 
 ## Dữ liệu
 - **Trang:** `pages`, `page_elements`, `page_data_sources`, `page_workflow_actions` (G7). Trang Chi tiết có tham số đường dẫn Mã. Xuất bản lưu ảnh chụp (`snapshots`).
@@ -59,7 +59,7 @@ Mỗi người mở một trang và thấy đúng phần của mình: số liệ
 | "Gửi báo cáo tuần" → "Lưu báo cáo tuần" | Chủ trì, Phối hợp | Thêm hoặc sửa dòng bảng Báo cáo tuần |
 | "Báo hoàn thành" → "Gửi hồ sơ" | Chủ trì | Tạo hồ sơ "Hoàn thành công việc"; "Lưu nháp" giữ bản nháp |
 | "Xin gia hạn" | Chủ trì | Mở biểu mẫu "Xin gia hạn"; khóa khi đã có hồ sơ chờ |
-| "Hủy việc" → "Xác nhận hủy" | Người giao | Bắt buộc lý do; Trạng thái = Đã hủy; lõi tự đóng hồ sơ đang chờ của việc ("Đã đóng vì việc bị hủy") và báo người gửi; hiện "Đã hủy GV-0136. GH-0034 đã đóng vì việc bị hủy; Phạm Thu Hà và Lê Minh Tâm nhận thông báo." |
+| "Hủy việc" → "Xác nhận hủy" | Người giao | Bắt buộc lý do; Trạng thái = Đã hủy; lõi tự đóng hồ sơ đang chờ của việc ("Đã đóng vì việc bị hủy") và báo người gửi; hiện thông báo nhanh "Đã hủy GV-0136. GH-0034 đã đóng vì việc bị hủy; Phạm Thu Hà và Lê Minh Tâm nhận thông báo."; chip trạng thái thành "Đã hủy" |
 | "Đề nghị điều chỉnh" | Chủ trì | Mở biểu mẫu "Điều chỉnh công việc", đích hồ sơ |
 | "Xem hồ sơ gia hạn (1)", "Duyệt", "Trả lại" | Lãnh đạo | Mở thẻ hồ sơ; Duyệt, Trả lại dẫn tới Hồ sơ chờ duyệt (6b) |
 | "Sửa trang", chọn phần tử, "Xuất bản" | Quản lý gói | Sửa bản nháp; xuất bản thành bản người dùng thấy |

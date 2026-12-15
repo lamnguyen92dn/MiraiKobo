@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Badge, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -92,39 +93,60 @@ const WHO6 = {
 };
 const who6 = (w) => ({ av: w.ini, name: w.name, sub: w.sub });
 const NAV = gvNav('auto');
-// Đặt lại phông của nút theo phần tử cha (không có preflight).
-const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
-// Thẻ luồng ở cột trái; on là luồng đang mở.
-const FL = `flex flex-col gap-0.5 w-full rounded-xl ${FONT_INH} text-inherit text-left cursor-pointer`;
-const FL_ON = ' py-[7.5px] px-[9.5px] border-2 border-primary bg-primary-50';
-const FL_OFF = ' py-2 px-2.5 border-[1.5px] border-line bg-white hover:border-primary-200';
-const FL_SMALL = 'text-xs text-muted leading-[1.35]';
 // Thẻ bước trên sơ đồ; sm là thẻ nhỏ ở hai nhánh, on là bước đang chọn.
-const CARD = `flex items-center rounded-xl bg-white ${FONT_INH} text-inherit text-left cursor-pointer`;
-const card = (sm, on) => CARD
-  + (sm ? ' w-51.5 gap-2' : ' w-75 gap-2.5')
-  + (on
-    ? (sm ? ' py-[8.5px] px-[9.5px]' : ' py-[9.5px] px-[11.5px]') + ' border-2 border-primary [box-shadow:0_0_0_4px_rgb(23_70_162_/_.08)]'
-    : (sm ? ' py-2.25 px-2.5' : ' py-2.5 px-3') + ' border-[1.5px] border-line-strong [box-shadow:0_1px_2px_rgb(16_24_40_/_.05)] hover:border-primary-200');
-// Ô biểu tượng của thẻ bước, màu theo loại bước.
-const IC_B = 'w-7.5 h-7.5 rounded-md inline-flex items-center justify-center flex-none';
-const IC = {
-  plain: IC_B + ' bg-primary-100 text-primary',
-  trig: IC_B + ' bg-warning-bg text-warning',
-  flow: IC_B + ' bg-sunken text-subtle',
-  zalo: IC_B + ' bg-success-bg text-success'
+const CARD_B = 'flex items-center gap-2.5 py-2 px-2.5 border rounded-lg bg-white [font-family:inherit] text-left cursor-pointer';
+const stepCls = (sm, on) => CARD_B + (sm ? ' w-52' : ' w-80') + (on ? ' border-primary ring-3 ring-primary-100' : ' border-line-strong hover:border-primary-200');
+// Ô biểu tượng của bước: hành động (plain, zalo), kích hoạt và điều khiển luồng (trig, flow).
+const TILE_B = 'w-7 h-7 rounded-md inline-flex items-center justify-center flex-none';
+const TILE = {
+  plain: TILE_B + ' bg-primary-50 text-primary',
+  trig: TILE_B + ' bg-sunken text-subtle',
+  flow: TILE_B + ' bg-sunken text-subtle',
+  zalo: TILE_B + ' bg-primary-50 text-primary'
 };
 // Vạch nối giữa hai bước và nút thêm bước (on: đang mở hộp Thêm bước).
-const LINE_B = 'w-0.5 bg-line-strong';
+const LINE_B = 'w-px bg-line-strong';
 const LINE = LINE_B + ' h-3';
-const PLUS_B = 'w-5.5 h-5.5 rounded-full border-[1.5px] inline-flex items-center justify-center cursor-pointer p-0 text-base leading-none';
-const PLUS = PLUS_B + ' border-line-strong bg-white text-muted';
+const PLUS_B = 'w-6 h-6 rounded-full border inline-flex items-center justify-center cursor-pointer p-0';
+const PLUS = PLUS_B + ' border-line-strong bg-white text-muted hover:border-primary-200 hover:text-primary';
 const PLUS_ON = PLUS_B + ' bg-primary border-primary text-white';
-// Nhãn trường dữ liệu; nhãn có dấu xích là trường tra cứu.
-const PILL = 'inline-flex items-center py-px px-2 rounded-full bg-primary-100 text-primary text-xs font-medium whitespace-nowrap';
-const PILL_LINK = 'link ' + PILL + " before:content-['⛓_'] before:text-xs";
+// Nhãn trường dữ liệu; PILL_LINK là dịch vụ dùng chung (có biểu tượng liên kết).
+const PILL = 'inline-flex items-center gap-1 py-px px-1.5 rounded-sm bg-primary-50 text-primary text-xs font-medium whitespace-nowrap';
 // Mục trong hộp Thêm bước; mục khóa mờ đi.
-const MI = 'flex gap-2 items-center py-1.25 px-2 rounded-lg text-xs';
+const MI = 'flex gap-2 items-center w-full py-1.5 px-2 border-0 rounded-md bg-transparent [font-family:inherit] text-sm text-left';
+// Ô hiển thị giá trị của trường trong bảng bên.
+const BOX = 'border border-line-strong rounded-md py-1.5 px-2.5 text-sm leading-[1.9] bg-white';
+const CODE = 'font-mono text-xs leading-[1.6] border border-line-strong rounded-md py-2 px-2.5 bg-white whitespace-pre-wrap';
+const H = 'm-0 text-sm font-semibold text-strong';
+const LINK_D = 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1';
+const GRIP_D = 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01';
+const PLAY_D = 'M7 4v16l13-8z';
+const HIST_D = 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2';
+// Chip dịch vụ dùng chung trên thẻ bước.
+const SvcPill = ({ children }) => <span className={PILL}><Icon d={LINK_D} size={11} stroke={2} />{children}</span>;
+// Một bước trên sơ đồ.
+function Step({ label, labelCls = 'text-muted', n, tile, d, title, sub, grab = true, iconSize = 15 }) {
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <span className={`text-xs font-medium text-center ${labelCls}`}>{label}</span>
+      <button className={n.cls} type="button" onClick={n.pick}>
+        {grab ? <Icon d={GRIP_D} size={14} stroke={2.6} className="text-faint flex-none -ml-1 cursor-grab" /> : null}
+        <span className={TILE[tile]}><Icon d={d} size={iconSize} /></span>
+        <span className="flex-1 min-w-0"><span className="block font-semibold text-sm text-strong">{title}</span><span className="block text-xs text-muted">{sub}</span></span>
+      </button>
+    </div>
+  );
+}
+// Cạnh nối có nút thêm bước.
+function Edge({ cls = PLUS, onClick, tail = true, label = 'Thêm bước' }) {
+  return (
+    <div className="flex flex-col items-center">
+      <span className={LINE} />
+      <button className={cls} type="button" onClick={onClick} aria-label={label}><Icon d={IC.plus} size={12} stroke={2.6} /></button>
+      {tail ? <span className={LINE} /> : null}
+    </div>
+  );
+}
 const T = (k, v) => ({ k, v, isText: true });
 const C = (k, v) => ({ k, v, isCode: true });
 const P = (k, parts) => ({ k, isPills: true, parts: parts.map((p) => typeof p === 'string' ? { t: p, cls: '' } : { t: p[0], cls: PILL }) });
@@ -338,7 +360,7 @@ const FLOW_TOTAL = PACKS.reduce((n, p) => n + p[2].length, 0);
 const STLBL = { draft: 'Nháp', live: 'Đang chạy', paused: 'Tạm dừng', sysoff: 'Bị hệ thống tắt' };
 const STCHIP = { draft: 'chip chip-plain', live: 'chip chip-ok', paused: 'chip chip-warn', sysoff: 'chip chip-err' };
 const RS = { 'Hoàn thành': 'chip chip-ok', 'Lỗi': 'chip chip-err', 'Thử lại': 'chip chip-warn', 'Bỏ qua': 'chip chip-plain' };
-const mi = (name) => ({ name, why: '', tip: '', off: false, cls: MI });
+const mi = (name) => ({ name, why: '', tip: '', off: false, cls: MI + ' text-fg cursor-pointer hover:bg-hover' });
 const lock = (name, why, tip) => ({ name, why, tip, off: true, cls: MI + ' text-muted cursor-not-allowed opacity-75' });
 const MENU = [
   { label: 'Dữ liệu', items: [mi('Tìm dòng'), mi('Tạo, sửa dòng'), mi('Gọi HTTP tới máy chủ đã khai'), lock('Gọi tới địa chỉ khác', 'Chưa khai', 'Chỉ gọi được máy chủ đã khai'), lock('Sửa dòng nguồn ngoài', 'Chỉ đọc', 'Nguồn dữ liệu ngoài chỉ đọc')] },
@@ -346,6 +368,26 @@ const MENU = [
   { label: 'Điều khiển', items: [mi('Rẽ nhánh'), mi('Lặp'), mi('Chờ')] },
   { label: 'Hồ sơ', items: [lock('Duyệt hồ sơ', 'Cần người duyệt', 'Luồng tự động không thể duyệt hồ sơ'), lock('Gửi hồ sơ thay người', 'Cần người gửi', 'Luồng tự động không thể gửi hồ sơ thay người')] }
 ];
+
+const STDOT = { draft: 'bg-faint', live: 'bg-success', paused: 'bg-warning-solid', sysoff: 'bg-error' };
+
+const HELP = (
+  <>
+    <h3>Luồng của Bộ Giao việc</h3>
+    <p>Mỗi gói khai các luồng của mình; đơn vị có quyền Quản lý gói xem, sửa, chạy thử và xuất bản bản của đơn vị. Bản đang sửa tách bản đang chạy.</p>
+    <p>Đồng bộ nhân sự eOffice là luồng của lõi, do quản trị hệ thống quản lý, nên không có trong danh sách.</p>
+    <h3>Luồng làm được gì</h3>
+    <ul>
+      <li>Nhắc, gửi thông báo, ghi bảng nội bộ, gọi máy chủ đã khai.</li>
+      <li>Không duyệt hay gửi hồ sơ thay người: các bước này luôn hiện mờ kèm lý do.</li>
+      <li>Các luồng "Áp kết quả…" chỉ chạy sau khi người duyệt bấm Duyệt.</li>
+    </ul>
+    <h3>Nhắc hạn theo giờ của đơn vị</h3>
+    <p>Luồng Nhắc hạn chạy mỗi 30 phút và chỉ tiếp tục khi đúng giờ nhắc trong cài đặt gói của đơn vị (Phòng Tổng hợp 07:00, Phòng Kỹ thuật đặt riêng 07:30).</p>
+    <h3>Lỗi và chạy thử</h3>
+    <p>Lỗi 5 lần chạy liên tiếp thì hệ thống tắt luồng (Bị hệ thống tắt) và báo người quản lý gói. Chạy thử không gửi thật: tin chỉ ghi vào nhật ký thử.</p>
+  </>
+);
 
 function useGvAutomation() {
   const [state, setState] = useMergeState(() => ({}));
@@ -365,365 +407,199 @@ function useGvAutomation() {
   const nd = {};
   ['trig', 'cond', 'find', 'loop', 'router', 'zalo1', 'zalo2', 'upd', 'duan', 'duanmsg'].forEach((k) => {
     const sm = k === 'zalo1' || k === 'zalo2';
-    nd[k] = { cls: card(sm, cur === 'nhac' && k === sel && panel === 'node'), pick: pickNode(k) };
+    nd[k] = { cls: stepCls(sm, cur === 'nhac' && k === sel && panel === 'node'), pick: pickNode(k) };
   });
   const simpleNodes = F.special ? [] : F.order.map((k, i) => {
     const n = F.nodes[k];
-    return { lab: n.lab, title: n.title, sub: n.sub, d: I[n.ic], icCls: n.trigIc ? IC.trig : n.flowIc ? IC.flow : IC.plain, cls: card(false, k === sel && panel === 'node'), tail: i < F.order.length - 1 ? LINE : '', pick: pickNode(k) };
+    return { key: k, lab: n.lab, title: n.title, sub: n.sub, d: I[n.ic], tile: n.trigIc ? 'trig' : n.flowIc ? 'flow' : 'plain', grab: !n.trigIc, n: { cls: stepCls(false, k === sel && panel === 'node'), pick: pickNode(k) }, last: i === F.order.length - 1 };
   });
   const node = F.nodes[sel] || F.nodes[F.def];
   const run = F.runs.find((r) => r.id === runId) || F.runs[0];
+  const edgeOf = (key) => ({ cls: s.menu === key ? PLUS_ON : PLUS, open: () => setState({ menu: key }) });
   return {
     nav: NAV,
     flow: { name: F.name, sub: F.sub, rate: F.rate, pack: F.pack },
     flowTotal: FLOW_TOTAL,
     packs: PACKS.map(([code, name, ids]) => {
       const open = !!openSet[code] || code === F.pack;
-      return { code, name, count: ids.length, open, car: open ? '▾' : '▸', toggle: () => setState({ open: { ...openSet, [code]: !open } }), flows: ids.map((id) => {
+      return { code, name, count: ids.length, open, toggle: () => setState({ open: { ...openSet, [code]: !open } }), flows: ids.map((id) => {
         const f = FLOWS[id];
         const st = wst[id] || f.st;
-        return { name: f.name, trig: f.trig, last: f.last, rate: f.rate, st: STLBL[st], chip: STCHIP[st], on: id === cur, cls: FL + (id === cur ? FL_ON : FL_OFF), pick: () => setState({ flow: id, panel: 'node', tab: 'cfg', menu: false }) };
+        return { id, name: f.name, trig: f.trig, last: f.last, rate: f.rate, st: STLBL[st], dot: STDOT[st], on: id === cur, pick: () => setState({ flow: id, panel: 'node', tab: 'cfg', menu: '' }) };
       }) };
     }),
-    states: ['draft', 'live', 'paused'].map((id) => ({ label: STLBL[id], on: id === flowState, cls: id === flowState ? 'on' : '', pick: () => setState({ wst: { ...wst, [cur]: id } }) })),
+    stOpen: !!s.stOpen, toggleSt: () => setState({ stOpen: !s.stOpen }),
+    stLabel: STLBL[flowState], stChip: STCHIP[flowState],
+    states: ['draft', 'live', 'paused'].map((id) => ({ label: STLBL[id], chip: STCHIP[id], on: id === flowState, pick: () => setState({ wst: { ...wst, [cur]: id }, stOpen: false }) })),
     isNhac: !!F.special, isSimple: !F.special,
-    nd, simpleNodes,
-    edge: { e1: s.menu ? PLUS_ON : PLUS },
-    menuOpen: !!s.menu, openMenu: () => setState({ menu: true }), closeMenu: () => setState({ menu: false }),
+    nd, simpleNodes, edgeOf,
+    menuOpen: !!s.menu, closeMenu: () => setState({ menu: '' }),
     menu: MENU,
     isNode: panel === 'node', isHistory: panel === 'history',
-    histBtnCls: 'btn' + (panel === 'history' ? ' primary' : ''),
-    toggleHistory: () => setState({ panel: panel === 'history' ? 'node' : 'history' }),
+    showNode: () => setState({ panel: 'node' }), showHistory: () => setState({ panel: 'history' }),
     node: { kind: node.kind, title: node.title, fields: node.fields, sample: node.sample },
-    tabs: [['cfg', 'Cấu hình'], ['err', 'Xử lý lỗi'], ['test', 'Chạy thử bước']].map(([id, label]) => ({ label, cls: id === tab ? 'on' : '', pick: () => setState({ tab: id }) })),
+    tabs: [['cfg', 'Cấu hình'], ['err', 'Xử lý lỗi'], ['test', 'Chạy thử bước']].map(([id, label]) => ({ label, on: id === tab, pick: () => setState({ tab: id }) })),
     tabCfg: tab === 'cfg', tabErr: tab === 'err', tabTest: tab === 'test',
-    runs: F.runs.map((r) => ({ at: r.at, note: r.note, st: r.st, chip: RS[r.st], cls: r.id === run.id ? 'on' : '', pick: () => setState({ runMap: { ...runMap, [cur]: r.id } }) })),
+    runs: F.runs.map((r) => ({ id: r.id, at: r.at, note: r.note, st: r.st, chip: RS[r.st], on: r.id === run.id, pick: () => setState({ runMap: { ...runMap, [cur]: r.id } }) })),
     run: { at: run.at, steps: run.steps.map(([n, st]) => ({ n, st, chip: RS[st] })) }
   };
 }
 
 export default function GvAutomation() {
-  const { nav, flowTotal, flow, states, toggleHistory, isHistory, histBtnCls, packs, isNhac, nd, openMenu, edge, isSimple, simpleNodes, menuOpen, closeMenu, menu, isNode, node, tabs, tabCfg, tabErr, tabTest, runs, run } = useGvAutomation();
+  const { nav, flowTotal, flow, stOpen, toggleSt, stLabel, stChip, states, showNode, showHistory, isHistory, packs, isNhac, nd, edgeOf, isSimple, simpleNodes, menuOpen, closeMenu, menu, isNode, node, tabs, tabCfg, tabErr, tabTest, runs, run } = useGvAutomation();
   return (
     <Shell nav={nav} who={{ av: "NA", name: "Nguyễn Văn An", sub: "Trưởng phòng · Phòng Tổng hợp" }} badge="nav">
       <main className="content">
-        <div className="page max-w-none">
-          <header className="page-head">
-            <div className="flex-1 min-w-0">
-              <p className="eyebrow">Phòng Tổng hợp › Tự động hóa · Bộ Giao việc · {flowTotal} luồng</p>
-              <h1>{flow.name}</h1>
-              <p className="sub"><span className="text-xs mr-1.5 font-mono text-muted bg-[#f1f2f5] rounded-md py-0 px-1.25 flex-none">{flow.pack}</span>{flow.sub}</p>
-            </div>
-            <div className="segmented w-67.5" role="radiogroup" aria-label="Trạng thái luồng">
-              {(states || []).map((s, i_s) => (
-                <button key={i_s} className={s.cls} type="button" role="radio" aria-checked={s.on} onClick={s.pick}>{s.label}</button>
-              ))}
-            </div>
-            <button className="btn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M7 4v16l13-8z" />
-              </svg>
-              Chạy thử
-            </button>
-            {" "}
-            <button className={histBtnCls} type="button" onClick={toggleHistory} aria-pressed={isHistory}>Lịch sử</button>
-            {" "}
-            <button className="btn primary" type="button">Xuất bản</button>
-          </header>
-          <div className="grid grid-cols-[250px_minmax(0,1fr)_340px] gap-3.5 items-start">
-            <aside className="flex flex-col gap-1" aria-label="Luồng của Bộ Giao việc">
-              <div className="row-between">
-                <b className="text-sm text-strong">Luồng của Bộ Giao việc</b>
-                <span className="chip chip-plain text-xs">{flowTotal}</span>
+        <div className="page">
+          <PageHeader
+            crumbs={["Phòng Tổng hợp", "Tự động hóa"]}
+            title={flow.name}
+            status={<>
+              <div className="relative">
+                <button className="inline-flex items-center gap-1 h-7 pl-1 pr-1.5 border border-line rounded-md bg-white [font-family:inherit] cursor-pointer hover:border-line-strong" type="button" aria-haspopup="listbox" aria-expanded={stOpen} aria-label={`Trạng thái luồng: ${stLabel}`} onClick={toggleSt}>
+                  <span className={`${stChip} dot`}>{stLabel}</span>
+                  <Icon d={IC.chevD} size={12} />
+                </button>
+                {stOpen ? (
+                  <div className="absolute left-0 top-[calc(100%+4px)] z-40 w-48 p-1 border border-line rounded-lg bg-white shadow-pop flex flex-col gap-px" role="listbox" aria-label="Trạng thái luồng">
+                    {(states || []).map((st) => (
+                      <button key={st.label} className={`flex items-center gap-2 w-full px-2 py-1.5 border-0 rounded-md [font-family:inherit] text-left cursor-pointer ${st.on ? 'bg-primary-50' : 'bg-transparent hover:bg-hover'}`} type="button" role="option" aria-selected={st.on} onClick={st.pick}>
+                        <span className="flex-1"><span className={`${st.chip} dot`}>{st.label}</span></span>
+                        {st.on ? <Icon d={IC.check} size={14} className="text-primary" /> : null}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
               </div>
-              {(packs || []).map((g, i_g) => (
-                <Fragment key={i_g}>
-                  {" "}
-                  <button className={`flex gap-1.5 items-center w-full pt-1.75 pb-0.75 px-1 border-0 bg-transparent ${FONT_INH} text-subtle cursor-pointer text-left`} type="button" onClick={g.toggle} aria-expanded={g.open}>
-                    <span className="w-3 text-muted text-xs flex-none">{g.car}</span>
-                    <b className="text-xs text-strong font-semibold whitespace-nowrap overflow-hidden text-ellipsis min-w-0">{g.name}</b>
-                    <span className="font-mono text-xs text-muted bg-[#f1f2f5] rounded-md py-0 px-1.25 flex-none">{g.code}</span>
-                    <small className="text-xs text-muted ml-auto flex-none">{g.count}</small>
+              <span className="chip chip-plain font-mono">{flow.pack}</span>
+            </>}
+            meta={<span>Chạy với quyền <b>Nguyễn Văn An</b></span>}
+            help={HELP}
+            actions={<>
+              <button className="btn" type="button"><Icon d={PLAY_D} />Chạy thử</button>
+              <button className="btn primary" type="button">Xuất bản</button>
+            </>}
+          />
+          <div className="grid grid-cols-[248px_minmax(0,1fr)_340px] gap-4 items-start">
+            <nav className="border border-line rounded-lg bg-white p-1.5 flex flex-col" aria-label="Luồng của Bộ Giao việc">
+              <div className="flex items-center gap-2 px-2 pt-1 pb-1.5">
+                <h2 className={H}>Luồng của Bộ Giao việc</h2>
+                <span className="ml-auto text-xs text-muted tabular-nums">{flowTotal}</span>
+              </div>
+              {(packs || []).map((g) => (
+                <div key={g.code} className="flex flex-col gap-px">
+                  <button className="flex gap-1.5 items-center w-full h-7 px-1.5 border-0 rounded-md bg-transparent [font-family:inherit] text-subtle cursor-pointer text-left hover:bg-hover" type="button" onClick={g.toggle} aria-expanded={g.open}>
+                    <Icon d={g.open ? IC.chevD : IC.chevR} size={12} className="text-muted flex-none" />
+                    <span className="text-xs text-strong font-semibold truncate min-w-0">{g.name}</span>
+                    <span className="font-mono text-xs text-muted flex-none">{g.code}</span>
+                    <span className="text-xs text-muted ml-auto flex-none tabular-nums">{g.count}</span>
                   </button>
-                  {" "}
-                  {g.open ? (
-                    <>
-                      {" "}
-                      {(g.flows || []).map((f, i_f) => (
-                        <Fragment key={i_f}>
-                          {" "}
-                          <button className={f.cls} type="button" onClick={f.pick} aria-current={f.on}>
-                            <span className="flex gap-1.5 items-center">
-                              <b className="flex-1 min-w-0 text-sm text-strong">{f.name}</b>
-                              <span className={`${f.chip} text-xs`}>{f.st}</span>
-                            </span>
-                            {" "}
-                            <small className={FL_SMALL}>{f.trig}</small>
-                            {" "}
-                            {f.on ? (
-                              <>
-                                <small className={FL_SMALL}>{f.last}</small>
-                                <small className="text-xs text-success leading-[1.35]">{f.rate}</small>
-                              </>
-                            ) : null}
-                          </button>
-                          {" "}
-                        </Fragment>
-                      ))}
-                      {" "}
-                    </>
-                  ) : null}
-                  {" "}
-                </Fragment>
+                  {g.open ? (g.flows || []).map((f) => (
+                    <button key={f.id} className={`flex flex-col gap-0.5 w-full py-1.5 pl-6 pr-2 border-0 rounded-md [font-family:inherit] text-left cursor-pointer ${f.on ? 'bg-primary-50' : 'bg-transparent hover:bg-hover'}`} type="button" onClick={f.pick} aria-current={f.on ? 'true' : undefined}>
+                      <span className="flex gap-2 items-center">
+                        <span className={`text-sm font-medium flex-1 min-w-0 ${f.on ? 'text-primary' : 'text-strong'}`}>{f.name}</span>
+                        <span className={`w-1.5 h-1.5 rounded-full flex-none ${f.dot}`} title={f.st}><span className="sr-only">{f.st}</span></span>
+                      </span>
+                      <span className="text-xs text-muted">{f.trig}</span>
+                      {f.on ? (
+                        <>
+                          <span className="text-xs text-muted">{f.last}</span>
+                          <span className="text-xs text-success">{f.rate}</span>
+                        </>
+                      ) : null}
+                    </button>
+                  )) : null}
+                </div>
               ))}
-              <p className="small muted mt-1.5 mb-0 mx-0.5">Đồng bộ nhân sự eOffice là luồng của lõi, do quản trị hệ thống quản lý.</p>
-            </aside>
-            <div className="relative border border-line rounded-2xl bg-subtle-bg [background-image:radial-gradient(#dfe3ea_1.2px,transparent_1.2px)] [background-size:16px_16px] pt-13 pb-15 px-3.5 flex flex-col items-center min-h-215 overflow-hidden" aria-label="Sơ đồ luồng">
-              <div className="absolute left-3.5 right-3.5 top-3 flex gap-1.5 items-center flex-wrap z-[1]"><span className="grow" /> <span className="chip chip-plain text-xs">Chạy với quyền: Nguyễn Văn An</span></div>
+            </nav>
+            <div className="relative border border-line rounded-lg bg-subtle-bg pt-3 pb-14 px-4 flex flex-col items-center min-h-215 overflow-hidden" role="region" aria-label="Sơ đồ luồng">
+              <p className="self-stretch m-0 mb-4 text-sm text-subtle">{flow.sub}</p>
               {isNhac ? (
                 <>
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-xs text-muted font-medium text-center">Bắt đầu khi</span>
-                    {" "}
-                    <button className={nd.trig.cls} type="button" onClick={nd.trig.pick}>
-                      <span className={IC.trig}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" />
-                        </svg>
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="font-semibold text-sm text-strong leading-[1.3] block">Theo lịch</span>
-                        <span className="text-xs text-muted leading-[1.3]">Mỗi 30 phút (phút 00 và 30) · giờ Việt Nam</span>
-                      </span>
-                    </button>
-                  </div>
-                  <div className="flex flex-col items-center">
-                    <span className={LINE} />
-                    <button className={edge.e1} type="button" onClick={openMenu} aria-label="Thêm bước">+</button>
-                    <span className={LINE} />
-                  </div>
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-xs text-muted font-medium text-center">Chỉ tiếp tục khi</span>
-                    {" "}
-                    <button className={nd.cond.cls} type="button" onClick={nd.cond.pick}>
-                      <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                      <span className={IC.flow}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M3 5h18l-7 8v6l-4-2v-4z" />
-                        </svg>
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="font-semibold text-sm text-strong leading-[1.3] block">Đúng giờ nhắc của đơn vị</span>
-                        <span className="text-xs text-muted leading-[1.3]">Cài đặt gói · Phòng Tổng hợp: 07:00</span>
-                      </span>
-                    </button>
-                  </div>
-                  <div className="flex flex-col items-center"><span className={LINE} /><span className={PLUS}>+</span><span className={LINE} /></div>
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-xs text-muted font-medium text-center">Sau đó</span>
-                    {" "}
-                    <button className={nd.find.cls} type="button" onClick={nd.find.pick}>
-                      <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                      <span className={IC.plain}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-                        </svg>
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="font-semibold text-sm text-strong leading-[1.3] block">Tìm dòng · <span className={PILL_LINK}>Việc cần nhắc</span></span>
-                        <span className="text-xs text-muted leading-[1.3]">Dịch vụ dùng chung · 4 việc ở lần thử</span>
-                      </span>
-                    </button>
-                  </div>
-                  <div className="flex flex-col items-center"><span className={LINE} /><span className={PLUS}>+</span><span className={LINE} /></div>
-                  <div className="border-[1.5px] border-dashed border-primary-200 rounded-lg bg-[rgb(23_70_162_/_.025)] pt-3 pb-3.5 px-3 flex flex-col items-center">
-                    <div className="flex flex-col items-center gap-1">
-                      <span className="text-xs text-muted font-medium text-center">Với mỗi mục</span>
-                      {" "}
-                      <button className={nd.loop.cls} type="button" onClick={nd.loop.pick}>
-                        <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                        <span className={IC.flow}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" />
-                          </svg>
-                        </span>
-                        <span className="flex-1 min-w-0">
-                          <span className="font-semibold text-sm text-strong leading-[1.3] block">Lặp qua từng việc</span>
-                          <span className="text-xs text-muted leading-[1.3]">GV-0138, GV-0136, GV-0141, GV-0139</span>
-                        </span>
-                      </button>
-                    </div>
-                    <div className="flex flex-col items-center"><span className={LINE} /><span className={PLUS}>+</span><span className={LINE} /></div>
-                    <div className="flex flex-col items-center gap-1">
-                      <span className="text-xs text-muted font-medium text-center">Sau đó</span>
-                      {" "}
-                      <button className={nd.router.cls} type="button" onClick={nd.router.pick}>
-                        <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                        <span className={IC.flow}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4" />
-                          </svg>
-                        </span>
-                        <span className="flex-1 min-w-0">
-                          <span className="font-semibold text-sm text-strong leading-[1.3] block">Rẽ theo Tình trạng thời hạn</span>
-                          <span className="text-xs text-muted leading-[1.3]">1 trong 2 nhánh</span>
-                        </span>
-                      </button>
-                    </div>
+                  <Step label="Bắt đầu khi" n={nd.trig} tile="trig" d={I.clock} title="Theo lịch" sub="Mỗi 30 phút (phút 00 và 30) · giờ Việt Nam" grab={false} />
+                  <Edge cls={edgeOf('e1').cls} onClick={edgeOf('e1').open} label="Thêm bước sau Theo lịch" />
+                  <Step label="Chỉ tiếp tục khi" n={nd.cond} tile="flow" d={I.filter} title="Đúng giờ nhắc của đơn vị" sub="Cài đặt gói · Phòng Tổng hợp: 07:00" />
+                  <Edge cls={edgeOf('e2').cls} onClick={edgeOf('e2').open} label="Thêm bước sau điều kiện" />
+                  <Step label="Sau đó" n={nd.find} tile="plain" d={I.search} title={<>Tìm dòng · <SvcPill>Việc cần nhắc</SvcPill></>} sub="Dịch vụ dùng chung · 4 việc ở lần thử" />
+                  <Edge cls={edgeOf('e3').cls} onClick={edgeOf('e3').open} label="Thêm bước sau Tìm dòng" />
+                  <div className="border border-dashed border-primary-200 rounded-lg bg-primary-50/40 pt-3 pb-4 px-4 flex flex-col items-center" role="group" aria-label="Vòng lặp">
+                    <Step label="Với mỗi mục" n={nd.loop} tile="flow" d={I.loop} title="Lặp qua từng việc" sub="GV-0138, GV-0136, GV-0141, GV-0139" />
+                    <Edge cls={edgeOf('e4').cls} onClick={edgeOf('e4').open} label="Thêm bước trong vòng lặp" />
+                    <Step label="Sau đó" n={nd.router} tile="flow" d="M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6M18 3v4M6 21v-4" title="Rẽ theo Tình trạng thời hạn" sub="1 trong 2 nhánh" />
                     <span className={LINE_B + ' h-4'} />
-                    <div className="relative flex gap-3.5 items-start">
-                      <span className="absolute top-0 left-[25%] right-[25%] h-0.5 bg-line-strong" />
+                    <div className="relative flex gap-4 items-start">
+                      <span className="absolute top-0 left-[25%] right-[25%] h-px bg-line-strong" />
                       <div className="flex flex-col items-center">
-                        <span className={LINE_B + ' h-3.5'} />
-                        <div className="flex flex-col items-center gap-1">
-                          <span className="text-error text-xs font-medium text-center">Nếu là Quá hạn</span>
-                          {" "}
-                          <button className={nd.zalo1.cls} type="button" onClick={nd.zalo1.pick}>
-                            <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                            <span className={IC.zalo}>
-                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M4 5h16v11H8l-4 4z" />
-                              </svg>
-                            </span>
-                            <span className="flex-1 min-w-0">
-                              <span className="font-semibold text-sm text-strong leading-[1.3] block">Gửi thông báo</span>
-                              <span className="text-xs text-muted leading-[1.3]">Ứng dụng + Zalo · “Quá hạn n ngày”</span>
-                            </span>
-                          </button>
-                        </div>
+                        <span className={LINE_B + ' h-4'} />
+                        <Step label="Nếu là Quá hạn" labelCls="text-error" n={nd.zalo1} tile="zalo" d={I.msg} title="Gửi thông báo" sub="Ứng dụng + Zalo · “Quá hạn n ngày”" />
                       </div>
                       <div className="flex flex-col items-center">
-                        <span className={LINE_B + ' h-3.5'} />
-                        <div className="flex flex-col items-center gap-1">
-                          <span className="text-warning text-xs font-medium text-center">Nếu không (Sắp hết thời lượng)</span>
-                          {" "}
-                          <button className={nd.zalo2.cls} type="button" onClick={nd.zalo2.pick}>
-                            <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                            <span className={IC.zalo}>
-                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M4 5h16v11H8l-4 4z" />
-                              </svg>
-                            </span>
-                            <span className="flex-1 min-w-0">
-                              <span className="font-semibold text-sm text-strong leading-[1.3] block">Gửi thông báo</span>
-                              <span className="text-xs text-muted leading-[1.3]">Ứng dụng + Zalo · “Còn n ngày”</span>
-                            </span>
-                          </button>
-                        </div>
+                        <span className={LINE_B + ' h-4'} />
+                        <Step label="Nếu không (Sắp hết thời lượng)" labelCls="text-warning" n={nd.zalo2} tile="zalo" d={I.msg} title="Gửi thông báo" sub="Ứng dụng + Zalo · “Còn n ngày”" />
                       </div>
                     </div>
                     <span className={LINE_B + ' h-4'} />
-                    <div className="flex flex-col items-center gap-1">
-                      <span className="text-xs text-muted font-medium text-center">Sau đó</span>
-                      {" "}
-                      <button className={nd.upd.cls} type="button" onClick={nd.upd.pick}>
-                        <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                        <span className={IC.plain}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4" />
-                          </svg>
-                        </span>
-                        <span className="flex-1 min-w-0"><span className="font-semibold text-sm text-strong leading-[1.3] block">Sửa dòng</span><span className="text-xs text-muted leading-[1.3]">Nhắc gần nhất = hôm nay</span></span>
-                      </button>
-                    </div>
+                    <Step label="Sau đó" n={nd.upd} tile="plain" d={I.edit} title="Sửa dòng" sub="Nhắc gần nhất = hôm nay" />
                   </div>
-                  <div className="flex flex-col items-center"><span className={LINE} /><span className={PLUS}>+</span><span className={LINE} /></div>
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-xs text-muted font-medium text-center">Nếu đơn vị dùng gói Dự án</span>
-                    {" "}
-                    <button className={nd.duan.cls} type="button" onClick={nd.duan.pick}>
-                      <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                      <span className={IC.plain}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-                        </svg>
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="font-semibold text-sm text-strong leading-[1.3] block">Tìm dòng · <span className={PILL_LINK}>Dự án cần nhắc</span></span>
-                        <span className="text-xs text-muted leading-[1.3]">Dịch vụ của gói Dự án · 1 việc chi tiết ở lần thử</span>
-                      </span>
-                    </button>
-                  </div>
-                  <div className="flex flex-col items-center"><span className={LINE} /><span className={PLUS}>+</span><span className={LINE} /></div>
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-xs text-muted font-medium text-center">Sau đó</span>
-                    {" "}
-                    <button className={nd.duanmsg.cls} type="button" onClick={nd.duanmsg.pick}>
-                      <span className="text-muted text-sm tracking-[-2px] flex-none cursor-grab">⋮⋮</span>
-                      <span className={IC.zalo}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M4 5h16v11H8l-4 4z" />
-                        </svg>
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="font-semibold text-sm text-strong leading-[1.3] block">Gửi thông báo</span>
-                        <span className="text-xs text-muted leading-[1.3]">Chủ trì dự án · Ứng dụng + Zalo</span>
-                      </span>
-                    </button>
-                  </div>
-                  <div className="flex flex-col items-center"><span className={LINE} /><span className={PLUS}>+</span></div>
+                  <Edge cls={edgeOf('e5').cls} onClick={edgeOf('e5').open} label="Thêm bước sau vòng lặp" />
+                  <Step label="Nếu đơn vị dùng gói Dự án" n={nd.duan} tile="plain" d={I.search} title={<>Tìm dòng · <SvcPill>Dự án cần nhắc</SvcPill></>} sub="Dịch vụ của gói Dự án · 1 việc chi tiết ở lần thử" />
+                  <Edge cls={edgeOf('e6').cls} onClick={edgeOf('e6').open} label="Thêm bước sau Tìm dòng dự án" />
+                  <Step label="Sau đó" n={nd.duanmsg} tile="zalo" d={I.msg} title="Gửi thông báo" sub="Chủ trì dự án · Ứng dụng + Zalo" />
+                  <Edge cls={edgeOf('e7').cls} onClick={edgeOf('e7').open} label="Thêm bước cuối" tail={false} />
                 </>
               ) : null}
               {isSimple ? (
                 <>
-                  {(simpleNodes || []).map((n, i_n) => (
-                    <Fragment key={i_n}>
-                      <div className="flex flex-col items-center gap-1">
-                        <span className="text-xs text-muted font-medium text-center">{n.lab}</span>
-                        {" "}
-                        <button className={n.cls} type="button" onClick={n.pick}>
-                          <span className={n.icCls}>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d={n.d} />
-                            </svg>
-                          </span>
-                          <span className="flex-1 min-w-0"><span className="font-semibold text-sm text-strong leading-[1.3] block">{n.title}</span><span className="text-xs text-muted leading-[1.3]">{n.sub}</span></span>
-                        </button>
-                      </div>
-                      <div className="flex flex-col items-center"><span className={LINE} /><span className={PLUS}>+</span><span className={n.tail} /></div>
+                  {(simpleNodes || []).map((n) => (
+                    <Fragment key={n.key}>
+                      <Step label={n.lab} n={n.n} tile={n.tile} d={n.d} title={n.title} sub={n.sub} grab={n.grab} />
+                      <Edge cls={edgeOf(n.key).cls} onClick={edgeOf(n.key).open} label={`Thêm bước sau ${n.title}`} tail={!n.last} />
                     </Fragment>
                   ))}
                 </>
               ) : null}
               {menuOpen ? (
-                <div className="absolute right-3.5 top-30 w-72.5 border border-line-strong rounded-lg bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.14)] p-3 flex flex-col gap-1 z-[3]" role="dialog" aria-label="Thêm bước">
-                  <div className="row-between">
-                    <b className="text-sm text-strong">Thêm bước</b>
-                    <button className="icon-btn w-6.5 h-6.5" type="button" aria-label="Đóng" onClick={closeMenu}>✕</button>
+                <div className="absolute right-4 top-24 w-76 border border-line rounded-lg bg-white shadow-pop p-2 flex flex-col gap-px z-[3]" role="dialog" aria-label="Thêm bước">
+                  <div className="flex items-center gap-2 pl-1 pb-1.5">
+                    <b className="flex-1 text-sm font-semibold text-strong">Thêm bước</b>
+                    <button className="icon-btn" type="button" aria-label="Đóng" onClick={closeMenu}><Icon d={IC.x} size={14} /></button>
                   </div>
-                  {(menu || []).map((mg, i_mg) => (
-                    <Fragment key={i_mg}>
-                      <div className="nav-label pt-1.5 pb-0 px-2">{mg.label}</div>
-                      {(mg.items || []).map((m, i_m) => (
-                        <div key={i_m} className={m.cls} title={m.tip} aria-disabled={m.off}><span>{m.name}</span><small className="ml-auto">{m.why}</small></div>
+                  {(menu || []).map((mg) => (
+                    <Fragment key={mg.label}>
+                      <div className="nav-label pt-2 pb-0.5 px-2">{mg.label}</div>
+                      {(mg.items || []).map((m) => (
+                        <button key={m.name} className={m.cls} type="button" aria-disabled={m.off || undefined} title={m.tip || undefined}>
+                          <span className="truncate">{m.name}</span>
+                          {m.why ? <span className="ml-auto text-xs whitespace-nowrap">{m.why}</span> : null}
+                        </button>
                       ))}
                     </Fragment>
                   ))}
                 </div>
               ) : null}
             </div>
-            <aside className="card flex flex-col gap-3" aria-label="Bảng bên">
+            <aside className="border border-line rounded-lg bg-white p-4 flex flex-col gap-3" aria-label="Bảng bên">
+              <div className="segmented" role="tablist" aria-label="Bảng bên">
+                <button className={isNode ? 'on' : ''} type="button" role="tab" aria-selected={isNode} onClick={showNode}>Bước đang chọn</button>
+                <button className={isHistory ? 'on' : ''} type="button" role="tab" aria-selected={isHistory} onClick={showHistory}><Icon d={HIST_D} size={14} />Lịch sử chạy</button>
+              </div>
               {isNode ? (
                 <>
-                  <div><small>{node.kind}</small><h3 className="mt-0.5 mb-0 mx-0">{node.title}</h3></div>
-                  <div className="tabs">
-                    {(tabs || []).map((t, i_t) => (
-                      <button key={i_t} className={t.cls} type="button" onClick={t.pick}>{t.label}</button>
+                  <div><span className="block text-xs text-muted">{node.kind}</span><h2 className={H}>{node.title}</h2></div>
+                  <div className="tabs" role="tablist" aria-label="Cài đặt bước">
+                    {(tabs || []).map((t) => (
+                      <button key={t.label} className={t.on ? 'on' : ''} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
                     ))}
                   </div>
                   {tabCfg ? (
                     <>
-                      {(node.fields || []).map((x, i_x) => (
-                        <div key={i_x} className="af m-0">
+                      {(node.fields || []).map((x) => (
+                        <div key={x.k} className="af m-0">
                           <span className="af-label">{x.k}</span>
-                          {x.isText ? (
-                            <div className="border border-line-strong rounded-lg py-1.75 px-2.5 text-xs leading-[2] bg-white">{x.v}</div>
-                          ) : null}
-                          {x.isCode ? (
-                            <div className="mono text-xs leading-[1.6] font-mono border border-line-strong rounded-lg py-1.75 px-2.5 bg-white">{x.v}</div>
-                          ) : null}
+                          {x.isText ? <div className={BOX}>{x.v}</div> : null}
+                          {x.isCode ? <div className={CODE}>{x.v}</div> : null}
                           {x.isPills ? (
-                            <div className="border border-line-strong rounded-lg py-1.75 px-2.5 text-xs leading-[2] bg-white">
+                            <div className={BOX}>
                               {(x.parts || []).map((p, i_p) => (
                                 <span key={i_p} className={p.cls}>{p.t}</span>
                               ))}
@@ -737,64 +613,64 @@ export default function GvAutomation() {
                     <>
                       <div className="af m-0">
                         <span className="af-label">Khi bước này lỗi</span>
-                        <div className="segmented two" role="radiogroup" aria-label="Khi lỗi">
+                        <div className="segmented" role="radiogroup" aria-label="Khi lỗi">
                           <button type="button" role="radio" aria-checked="false">Dừng luồng</button>
                           <button className="on" type="button" role="radio" aria-checked="true">Thử lại</button>
                         </div>
                       </div>
-                      <div className="af m-0">
+                      <label className="af m-0">
                         <span className="af-label">Số lần thử lại</span>
-                        <input className="input" defaultValue="3 lần, cách nhau 5 phút" aria-label="Số lần thử lại" readOnly />
-                      </div>
-                      <div className="af m-0">
+                        <input className="input" defaultValue="3 lần, cách nhau 5 phút" readOnly />
+                      </label>
+                      <label className="af m-0">
                         <span className="af-label">Một kênh lỗi</span>
-                        <input className="input" defaultValue="Vẫn gửi các kênh còn lại, ghi lỗi theo người nhận × kênh" aria-label="Một kênh lỗi" readOnly />
-                      </div>
-                      <p className="small muted m-0">Lỗi 5 lần chạy liên tiếp thì hệ thống tắt luồng (Bị hệ thống tắt) và báo người quản lý gói.</p>
+                        <input className="input" defaultValue="Vẫn gửi các kênh còn lại, ghi lỗi theo người nhận × kênh" readOnly />
+                      </label>
+                      <p className="text-xs text-muted m-0">Lỗi 5 lần chạy liên tiếp thì hệ thống tắt luồng (Bị hệ thống tắt) và báo người quản lý gói.</p>
                     </>
                   ) : null}
                   {tabTest ? (
                     <>
-                      {" "}
-                      <button className="btn" type="button">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M7 4v16l13-8z" />
-                        </svg>
-                        Chạy thử bước này
-                      </button>
-                      <div className="border border-line rounded-xl p-3">
-                        <div className="row-between"><b className="text-sm">Lần thử 04/12 10:15</b><span className="chip chip-ok">Thành công</span></div>
-                        <dl className="kv plain mt-2 mb-0 mx-0">
-                          {(node.sample || []).map((x, i_x) => (
-                            <div key={i_x}><dt>{x.k}</dt><dd>{x.v}</dd></div>
+                      <div className="flex flex-col gap-1.5 items-start">
+                        <button className="btn" type="button"><Icon d={PLAY_D} />Chạy thử bước này</button>
+                        <p className="text-xs text-muted m-0">Chạy thử không gửi thật: tin chỉ ghi vào nhật ký thử.</p>
+                      </div>
+                      <div className="border-t border-line pt-3">
+                        <div className="flex items-center justify-between gap-2"><b className="text-sm font-semibold text-strong tabular-nums">Lần thử 04/12 10:15</b><Badge tone="ok">Thành công</Badge></div>
+                        <dl className="kv plain mt-1 mb-0 mx-0">
+                          {(node.sample || []).map((x) => (
+                            <div key={x.k}><dt>{x.k}</dt><dd>{x.v}</dd></div>
                           ))}
                         </dl>
                       </div>
-                      <p className="small muted m-0">Chạy thử không gửi thật: tin chỉ ghi vào nhật ký thử.</p>
                     </>
                   ) : null}
                 </>
               ) : null}
               {isHistory ? (
                 <>
-                  <div className="row-between"><h3 className="m-0">Lịch sử chạy</h3><small>{flow.rate}</small></div>
-                  <ul className="mlist m-0">
-                    {(runs || []).map((r, i_r) => (
-                      <li key={i_r}>
-                        <button className={`${r.cls} p-2`} type="button" onClick={r.pick}>
-                          <span className="ml-body"><b>{r.at}</b><small>{r.note}</small></span>
+                  <div className="flex items-center justify-between gap-2"><h2 className={H}>Lịch sử chạy</h2><span className="text-xs text-muted">{flow.rate}</span></div>
+                  <ul className="m-0 p-0 list-none flex flex-col gap-px -mx-2">
+                    {(runs || []).map((r) => (
+                      <li key={r.id}>
+                        <button className={`flex items-start gap-3 w-full px-2 py-1.5 border-0 rounded-md [font-family:inherit] text-left cursor-pointer ${r.on ? 'bg-primary-50' : 'bg-transparent hover:bg-hover'}`} type="button" onClick={r.pick} aria-pressed={r.on}>
+                          <span className="flex-1 min-w-0"><span className="block text-sm font-medium text-strong tabular-nums">{r.at}</span><span className="block text-xs text-muted">{r.note}</span></span>
                           <span className={r.chip}>{r.st}</span>
                         </button>
                       </li>
                     ))}
                   </ul>
-                  <div className="border-t border-t-line pt-3">
-                    <h4 className="mt-0 mb-2 mx-0">Từng bước của lần {run.at}</h4>
-                    <ul className="bucket-list m-0">
-                      {(run.steps || []).map((s, i_s) => (
-                        <li key={i_s}><span className="text-sm">{s.n}</span><span className={s.chip}>{s.st}</span></li>
+                  <div className="border-t border-line pt-3">
+                    <h3 className={H + ' mb-1'}>Từng bước của lần {run.at}</h3>
+                    <ol className="m-0 p-0 list-none">
+                      {(run.steps || []).map((st, i) => (
+                        <li key={i} className="flex items-center gap-2.5 py-1.5 border-t border-line first:border-t-0">
+                          <span className="w-4 text-xs text-muted tabular-nums text-right">{i + 1}</span>
+                          <span className="flex-1 min-w-0 text-sm">{st.n}</span>
+                          <span className={st.chip}>{st.st}</span>
+                        </li>
                       ))}
-                    </ul>
+                    </ol>
                   </div>
                 </>
               ) : null}

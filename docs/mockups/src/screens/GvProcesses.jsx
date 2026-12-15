@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, SearchInput, Icon } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -69,20 +70,19 @@ const WHO6 = {
 };
 const who6 = (w) => ({ av: w.ini, name: w.name, sub: w.sub });
 const NAV = gvNav('proc');
-// Nhãn loại bước (Hồ sơ, Luồng, Quy tắc, Dòng).
-const TAG_B = 'inline-flex items-center py-0 px-1.75 h-4.75 rounded-full text-xs font-semibold whitespace-nowrap flex-none';
+// Nhãn loại bước (Hồ sơ, Luồng, Quy tắc, Dòng): chip trung tính kèm biểu tượng riêng.
 const TAG = {
-  hoso: { label: 'Hồ sơ', long: 'Hồ sơ · cần duyệt', cls: TAG_B + ' bg-primary-100 text-primary', color: '#1746a2', fl: 'Hồ sơ' },
-  luong: { label: 'Luồng', long: 'Luồng · tự động', cls: TAG_B + ' bg-warning-bg text-warning', color: '#b26b00', fl: 'Luồng tự động' },
-  quytac: { label: 'Quy tắc', long: 'Quy tắc · kiểm tra', cls: TAG_B + ' bg-success-bg text-success', color: '#0f6b4e', fl: 'Quy tắc' },
-  dong: { label: 'Dòng', long: 'Dòng · nhập trực tiếp', cls: TAG_B + ' bg-sunken text-subtle', color: '#7b8494', fl: 'Nhập dòng' }
+  hoso: { label: 'Hồ sơ', long: 'Hồ sơ · cần duyệt', cls: 'chip chip-info', fl: 'Hồ sơ', d: 'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4' },
+  luong: { label: 'Luồng', long: 'Luồng · tự động', cls: 'chip chip-plain', fl: 'Luồng tự động', d: 'M13 3 5 14h6l-1 7 8-11h-6z' },
+  quytac: { label: 'Quy tắc', long: 'Quy tắc · kiểm tra', cls: 'chip chip-plain', fl: 'Quy tắc', d: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4' },
+  dong: { label: 'Dòng', long: 'Dòng · nhập trực tiếp', cls: 'chip chip-plain', fl: 'Nhập dòng', d: 'M4 20h4L20 8l-4-4L4 16z' }
 };
 const N = (id, label, sub, x, y, tone, kind, badge) => ({ id, label, sub: sub || '', x: Math.round(72 + (x - 80) * 1.09), y, tone: tone || 'blue', kind: kind || 'state', badge: badge || '' });
 const E = (from, to, label, kind, step, curve, lo) => ({ from, to, label, kind, step, curve: curve || 0, lo: lo || [0, 0] });
 const S = (tag, t, who, via, route, rule, flow) => ({ tag, t, who, via, route: route || '—', rule: rule || '—', flow: flow || '—' });
-// Chấm trạng thái ở danh sách quy trình: xanh là đang áp dụng, xám là bản nháp.
-const DOT = 'w-1.75 h-1.75 rounded-full flex-none ml-auto';
-const ST = { live: ['Đang áp dụng', 'chip chip-ok', DOT + ' bg-[#22a06b]'], draft: ['Bản nháp', 'chip chip-plain', DOT + ' bg-[#c3c9d4]'] };
+// Chấm trạng thái ở danh sách quy trình: xanh lá là đang áp dụng, xám là bản nháp.
+const DOT = 'w-1.5 h-1.5 rounded-full flex-none';
+const ST = { live: ['Đang áp dụng', 'chip chip-ok', DOT + ' bg-success'], draft: ['Bản nháp', 'chip chip-plain', DOT + ' bg-faint'] };
 const P = [
   { id: 'giao', group: 'giao_viec', name: 'Giao việc', st: 'live',
     desc: 'Lãnh đạo lập việc và giao thẳng, không qua duyệt. Ghi một dòng vào bảng Công việc.',
@@ -286,39 +286,37 @@ const P = [
     ] }
 ];
 const GROUPS = [['giao_viec', 'Giao việc'], ['nhac_han', 'Nhắc hạn'], ['bao_cao_tuan', 'Báo cáo tuần'], ['du_an', 'Dự án'], ['diem_k', 'Điểm K tháng'], ['knl', 'Khung năng lực và đánh giá KNL'], ['hoi_to', 'Hồi tố'], ['tai_lieu', 'Kho tài liệu'], ['lõi', 'Lõi']];
-// Nút lọc bước theo loại; on là bộ lọc đang chọn.
-const FB = 'inline-flex gap-1.5 items-center h-7.5 py-0 px-2.75 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer whitespace-nowrap';
-const FB_ON = ' border-primary bg-primary-50 text-primary font-semibold';
-const FB_OFF = ' border-line-strong bg-white [font-weight:inherit] text-fg hover:border-primary-200';
-// Mục quy trình ở cột trái; on là quy trình đang mở.
-const LI = 'flex flex-col w-full py-1.25 px-2 border-0 rounded-md [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer text-fg';
-// Nhãn trên mũi tên: ô số màu theo loại bước; on là bước đang chọn, mờ đi khi bị lọc.
-const LAB = 'absolute -translate-1/2 inline-flex gap-1 items-center w-max max-w-24 py-0.5 pr-1.5 pl-0.75 rounded-lg bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-xs leading-[1.2] text-left cursor-pointer';
-const LAB_I = 'not-italic flex-none w-3.75 h-3.75 rounded-full inline-flex items-center justify-center text-xs font-bold text-white';
-const EC = { hoso: 'bg-primary', luong: 'bg-[#b26b00]', quytac: 'bg-success', dong: 'bg-muted', ret: 'bg-error' };
-// Ô trên sơ đồ. Ô trạng thái tô màu theo tone; điểm bắt đầu (start) và luồng tự động (flow) có viền đứt, màu riêng.
-const NODE = 'absolute flex items-center justify-center border-[1.5px] [box-shadow:0_1px_2px_rgb(16_24_40_/_.06)] text-center py-0.5 px-1.5';
+// Nét vẽ theo loại bước: Hồ sơ nét liền xanh, Luồng nét đứt xanh, Quy tắc nét liền xám đậm, Nhập dòng nét liền xám nhạt, Trả lại nét đứt đỏ.
+const EDGE = {
+  hoso: { cls: 'stroke-primary', w: 2, dash: undefined },
+  luong: { cls: 'stroke-primary', w: 1.6, dash: '5 4' },
+  quytac: { cls: 'stroke-subtle', w: 1.6, dash: undefined },
+  dong: { cls: 'stroke-faint', w: 1.6, dash: undefined },
+  ret: { cls: 'stroke-error', w: 1.6, dash: '4 4' }
+};
+// Mẫu nét ở chú giải và bộ lọc.
+const EM = 'inline-block w-5 h-0 border-0 border-t-2 flex-none';
+const EMK = { hoso: EM + ' border-t-primary', luong: EM + ' border-dashed border-t-primary', quytac: EM + ' border-t-subtle', dong: EM + ' border-t-faint', ret: EM + ' border-dashed border-t-error' };
+// Nhãn trên mũi tên: ô số theo loại bước; on là bước đang chọn, mờ đi khi bị lọc.
+const LAB = 'absolute -translate-1/2 inline-flex gap-1 items-center w-max max-w-24 py-0.5 pr-1.5 pl-0.5 rounded-md bg-white [font-family:inherit] text-xs leading-[1.2] text-left cursor-pointer';
+const LAB_I = 'not-italic flex-none w-4 h-4 rounded-full inline-flex items-center justify-center text-xs font-semibold tabular-nums';
+const EC = { hoso: 'bg-primary text-white', luong: 'bg-white text-primary ring-1 ring-inset ring-primary', quytac: 'bg-subtle text-white', dong: 'bg-faint text-white', ret: 'bg-error text-white' };
+// Ô trên sơ đồ. Ô trạng thái tô theo tình trạng; điểm bắt đầu (start) và luồng tự động (flow) có viền đứt.
+const NODE = 'absolute flex items-center justify-center border text-center py-0.5 px-1.5';
 const TONE = {
-  blue: ['border-[#9db2e0] bg-primary-50', 'text-primary'],
-  warn: ['border-[#e8c58a] bg-warning-bg', 'text-warning'],
-  ok: ['border-[#9fd5bd] bg-[#f3fbf7]', 'text-success'],
-  err: ['border-[#ecb0b0] bg-[#fff6f6]', 'text-error'],
-  draft: ['border-[#d5dae2] bg-white', 'text-subtle'],
-  muted: ['border-[#d5dae2] bg-bg', 'text-muted']
+  blue: ['border-primary-200 bg-primary-50', 'text-primary'],
+  warn: ['border-warning-line bg-warning-bg', 'text-warning'],
+  ok: ['border-success-line bg-success-bg', 'text-success'],
+  err: ['border-error-line bg-error-bg', 'text-error'],
+  draft: ['border-line-strong bg-white', 'text-subtle'],
+  muted: ['border-line bg-subtle-bg', 'text-muted']
 };
 const nodeCls = (tone, kind) => kind === 'start'
   ? { cls: NODE + ' flex-col gap-px rounded-full border-dashed border-line-strong bg-white', bCls: 'text-xs font-medium leading-[1.15] text-subtle' }
   : kind === 'flow'
-    ? { cls: NODE + ' gap-1.5 rounded-lg border-dashed border-[#e0b25c] bg-warning-bg', bCls: 'text-xs font-semibold leading-[1.15] text-warning text-left' }
-    : { cls: NODE + ' flex-col gap-px rounded-xl ' + TONE[tone][0], bCls: 'text-xs font-semibold leading-[1.15] ' + TONE[tone][1] };
-// Chú giải nét vẽ dưới sơ đồ.
-const LG = 'inline-flex gap-1.5 items-center';
-const EM = 'inline-block w-5.5 h-0 border-t-2';
-// Bảng bước: mỗi ô có vạch dưới và vạch phải (ô cuối không có vạch phải). TH là ô tiêu đề.
-const ROW = 'grid grid-cols-[188px_92px_minmax(0,1.25fr)_108px_minmax(0,1.2fr)_minmax(0,1.15fr)] text-xs leading-[1.45]';
-const CELL = 'px-2.25 border-b border-b-line border-r border-r-[#f1f2f5] last:border-r-0 min-w-0';
-const TH = CELL + ' py-1.75 bg-subtle-bg text-subtle font-medium text-xs';
-const DRAW = { hoso: 'hoso', luong: 'luong', quytac: 'quytac', dong: 'dong', ret: 'ret' };
+    ? { cls: NODE + ' gap-1.5 rounded-lg border-dashed border-primary-200 bg-white', bCls: 'text-xs font-semibold leading-[1.15] text-primary text-left' }
+    : { cls: NODE + ' flex-col gap-px rounded-lg ' + TONE[tone][0], bCls: 'text-xs font-semibold leading-[1.15] ' + TONE[tone][1] };
+const H = 'm-0 text-sm font-semibold text-strong';
 const sz = (n) => n.kind === 'start' ? [96, 36] : n.kind === 'flow' ? [140, 48] : [124, 54];
 const fx = (v) => (Math.round(v * 10) / 10).toString();
 function clip(cx, cy, w, h, tx, ty) {
@@ -347,6 +345,21 @@ function geom(a, b, curve) {
 }
 const countTags = (steps) => { const c = { hoso: 0, luong: 0, quytac: 0, dong: 0 }; steps.forEach((s) => { c[s.tag] += 1; }); return c; };
 
+const HELP = (
+  <>
+    <h3>Danh mục quy trình</h3>
+    <p>Sơ đồ trạng thái và các bước của từng quy trình trong Bộ Giao việc, xếp theo gói. Trang chỉ đọc: sửa sơ đồ, tuyến duyệt ở Quy trình công việc; biểu mẫu ở Biểu mẫu; luồng ở Tự động hóa.</p>
+    <h3>Loại bước</h3>
+    <ul>
+      <li><b>Hồ sơ</b>: người duyệt theo tuyến duyệt.</li>
+      <li><b>Luồng tự động</b>: máy làm; không duyệt, trả lại hay gửi hồ sơ thay người. Các luồng "Áp kết quả…" chỉ chạy khi hồ sơ Đã duyệt.</li>
+      <li><b>Quy tắc</b>: hệ thống kiểm trước khi gửi hoặc khi lưu.</li>
+      <li><b>Nhập dòng</b>: ghi thẳng vào bảng, không qua duyệt.</li>
+    </ul>
+    <p>Chọn một loại ở bộ lọc để làm mờ các bước khác loại. Bấm nhãn số trên mũi tên hoặc một dòng của bảng để xem bước đó.</p>
+  </>
+);
+
 function useGvProcesses() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -359,33 +372,34 @@ function useGvProcesses() {
   const paths = { hoso: '', luong: '', quytac: '', dong: '', ret: '' };
   const labels = p.edges.map((e) => {
     const g = geom(byId[e.from], byId[e.to], e.curve);
-    paths[DRAW[e.kind]] += g.d;
+    paths[e.kind] += g.d;
     const stp = p.steps[e.step - 1];
     const match = flt === 'all' || (stp && stp.tag === flt);
-    return { num: e.step, label: e.label, x: fx(g.mx + e.lo[0]), y: fx(g.my + e.lo[1]), cls: LAB + (e.kind === 'ret' ? ' text-error' : ' text-fg')
-      + (e.step === stepNo ? ' border-[1.5px] border-primary [box-shadow:0_0_0_3px_rgb(23_70_162_/_.12)] z-[2]' : ' border border-line-strong [box-shadow:0_1px_2px_rgb(16_24_40_/_.05)] hover:border-[#9db2e0]')
-      + (match ? '' : ' opacity-32'),
-    iCls: LAB_I + ' ' + EC[e.kind], pick: () => setState({ step: e.step }) };
+    const on = e.step === stepNo;
+    return { key: e.from + e.to + e.step, num: e.step, label: e.label, on, x: fx(g.mx + e.lo[0]), y: fx(g.my + e.lo[1]),
+      cls: LAB + (e.kind === 'ret' ? ' text-error' : ' text-fg')
+        + (on ? ' border border-primary ring-2 ring-primary-100 z-[2]' : ' border border-line-strong hover:border-primary-200')
+        + (match ? '' : ' opacity-35'),
+      iCls: LAB_I + ' ' + EC[e.kind], pick: () => setState({ step: e.step }) };
   });
   const nodes = p.nodes.map((n) => {
     const [w, h] = sz(n);
-    return { label: n.label, sub: n.sub, hasSub: !!n.sub, badge: n.badge, hasBadge: !!n.badge, isFlow: n.kind === 'flow', w, h, l: n.x - w / 2, t: n.y - h / 2, ...nodeCls(n.tone, n.kind) };
+    return { id: n.id, label: n.label, sub: n.sub, hasSub: !!n.sub, badge: n.badge, hasBadge: !!n.badge, isFlow: n.kind === 'flow', w, h, l: n.x - w / 2, t: n.y - h / 2, ...nodeCls(n.tone, n.kind) };
   });
-  const op = (t) => (flt === 'all' || flt === t ? '1' : '0.18');
+  const op = (t) => (flt === 'all' || flt === t ? 1 : 0.18);
   const c = countTags(p.steps);
   const st = p.steps[stepNo - 1];
-  const fltDefs = [['all', 'Tất cả bước', '#c3c9d4', all.hoso + all.luong + all.quytac + all.dong]].concat(['hoso', 'luong', 'quytac', 'dong'].map((k) => [k, TAG[k].fl, TAG[k].color, all[k]]));
+  const fltDefs = [['all', 'Tất cả bước', all.hoso + all.luong + all.quytac + all.dong]].concat(['hoso', 'luong', 'quytac', 'dong'].map((k) => [k, TAG[k].fl, all[k]]));
   const nLive = P.filter((x) => x.st === 'live').length, nDraft = P.filter((x) => x.st === 'draft').length;
   return {
     nav: NAV,
-    filters: fltDefs.map(([id, label, color, count]) => ({ label, color, count, on: id === flt, cls: FB + (id === flt ? FB_ON : FB_OFF), pick: () => setState({ tag: id }) })),
-    statusLine: P.length + ' quy trình · ' + nLive + ' đang áp dụng · ' + nDraft + ' bản nháp',
+    filters: fltDefs.map(([id, label, count]) => ({ id, label, count, on: id === flt, em: EMK[id], pick: () => setState({ tag: id }) })),
+    total: P.length, nLive, nDraft,
     groups: GROUPS.map(([code, gname]) => {
       const items = P.filter((x) => x.group === code);
-      return { label: code === 'lõi' ? 'Lõi · không thuộc gói' : gname + ' · ' + code, count: items.length, items: items.map((x) => {
+      return { code, name: code === 'lõi' ? 'Lõi' : gname, sub: code === 'lõi' ? 'không thuộc gói' : code, count: items.length, items: items.map((x) => {
         const cc = countTags(x.steps);
-        return { name: x.name, on: x.id === pid, status: ST[x.st][0], dot: ST[x.st][2], meta: x.steps.length + ' bước · ' + cc.hoso + ' hồ sơ · ' + cc.luong + ' luồng', cls: LI + (x.id === pid ? ' bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]' : ' bg-transparent hover:bg-bg'),
-          bCls: 'text-sm font-semibold flex gap-1.5 items-center leading-[1.3] ' + (x.id === pid ? 'text-primary' : 'text-strong'), pick: () => setState({ proc: x.id, step: 1 }) };
+        return { id: x.id, name: x.name, on: x.id === pid, status: ST[x.st][0], dot: ST[x.st][2], meta: x.steps.length + ' bước · ' + cc.hoso + ' hồ sơ · ' + cc.luong + ' luồng', pick: () => setState({ proc: x.id, step: 1 }) };
       }) };
     }),
     p: {
@@ -393,163 +407,151 @@ function useGvProcesses() {
       counts: p.steps.length + ' bước · ' + c.hoso + ' hồ sơ · ' + c.luong + ' luồng · ' + c.quytac + ' quy tắc · ' + c.dong + ' dòng'
     },
     nodes, labels,
-    dHoso: paths.hoso, dLuong: paths.luong, dQuytac: paths.quytac, dDong: paths.dong, dRet: paths.ret,
-    opHoso: op('hoso'), opLuong: op('luong'), opQuytac: op('quytac'), opDong: op('dong'), opRet: flt === 'all' || flt === 'hoso' || flt === 'quytac' ? '1' : '0.18',
-    st: { n: stepNo, t: st.t, who: st.who, via: st.via, route: st.route, rule: st.rule, flow: st.flow, tagCls: TAG[st.tag].cls, tagLong: TAG[st.tag].long },
-    steps: p.steps.map((x, i) => {
-      const on = i + 1 === stepNo;
-      // Ô của dòng: dòng đang chọn tô xanh nhạt, ô đầu có vạch xanh; dòng khác đổi nền khi rê chuột.
-      const c = CELL + ' py-2' + (on ? ' bg-primary-50' : ' group-hover:bg-subtle-bg');
-      return { ...x, n: i + 1, tagLabel: TAG[x.tag].label, tagCls: TAG[x.tag].cls, cls: ROW + ' group cursor-pointer' + (flt === 'all' || flt === x.tag ? '' : ' opacity-32'),
-        c, c1: c + ' flex gap-1.75 items-start' + (on ? ' [box-shadow:inset_3px_0_0_#1746a2]' : ''), pick: () => setState({ step: i + 1 }) };
-    })
+    edgePaths: ['dong', 'quytac', 'hoso', 'luong', 'ret'].map((k) => ({ k, d: paths[k], ...EDGE[k], op: k === 'ret' ? (flt === 'all' || flt === 'hoso' || flt === 'quytac' ? 1 : 0.18) : op(k) })),
+    st: { n: stepNo, t: st.t, who: st.who, via: st.via, route: st.route, rule: st.rule, flow: st.flow, tagCls: TAG[st.tag].cls, tagLong: TAG[st.tag].long, tagD: TAG[st.tag].d },
+    steps: p.steps.map((x, i) => ({ ...x, n: i + 1, on: i + 1 === stepNo, dim: !(flt === 'all' || flt === x.tag), tagLabel: TAG[x.tag].label, tagCls: TAG[x.tag].cls, tagD: TAG[x.tag].d, pick: () => setState({ step: i + 1 }) }))
   };
 }
 
 export default function GvProcesses() {
-  const { nav, filters, statusLine, groups, p, dDong, opDong, dQuytac, opQuytac, dHoso, opHoso, dLuong, opLuong, dRet, opRet, nodes, labels, st, steps } = useGvProcesses();
+  const { nav, filters, total, nLive, nDraft, groups, p, edgePaths, nodes, labels, st, steps } = useGvProcesses();
   return (
     <Shell nav={nav} who={{ av: "NA", name: "Nguyễn Văn An", sub: "Trưởng phòng · Phòng Tổng hợp" }} badge="chip">
       <main className="content">
-        <div className="page gap-3.5">
-          <header className="page-head">
-            <div>
-              <p className="eyebrow">Phòng Tổng hợp › Quy trình</p>
-              <h1>Quy trình</h1>
-              <p className="sub">Sơ đồ trạng thái và các bước của từng quy trình trong Bộ Giao việc, xếp theo gói.</p>
-            </div>
-            <span className="grow" />
-            {" "}
-            <label className="search flex-[0_1_240px]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-              </svg>
-              <input className="input" placeholder="Tìm quy trình, hồ sơ, luồng…" aria-label="Tìm quy trình" />
-            </label>
-            {" "}
-            <a className="btn" href="#/GvWorkflow">Sửa quy trình</a>
-          </header>
-          <div className="row-between flex-wrap gap-2.5">
-            <div className="flex gap-1.5 items-center flex-wrap" role="radiogroup" aria-label="Lọc bước theo loại">
-              {(filters || []).map((f, i_f) => (
-                <button key={i_f} className={f.cls} type="button" role="radio" aria-checked={f.on} onClick={f.pick}>
-                  <i className="w-2.5 h-2.5 rounded-sm flex-none" style={{ background: `${f.color}` }} />
-                  {f.label}{" "}
-                  <small className="text-muted font-medium">{f.count}</small>
-                </button>
-              ))}
-            </div>
-            <span className="small muted">{statusLine}</span>
+        <div className="page">
+          <PageHeader
+            crumbs={["Phòng Tổng hợp"]}
+            title="Quy trình"
+            meta={<span><b>{total}</b> quy trình · {nLive} đang áp dụng · {nDraft} bản nháp</span>}
+            help={HELP}
+            actions={<>
+              <SearchInput placeholder="Tìm quy trình, hồ sơ, luồng…" label="Tìm quy trình" width={240} />
+              <a className="btn" href="#/GvWorkflow"><Icon d={TAG.dong.d} />Sửa quy trình</a>
+            </>}
+          />
+          <div className="segmented self-start" role="radiogroup" aria-label="Lọc bước theo loại">
+            {(filters || []).map((f) => (
+              <button key={f.id} className={f.on ? 'on' : ''} type="button" role="radio" aria-checked={f.on} onClick={f.pick}>
+                {f.em ? <i className={f.em} aria-hidden="true" /> : null}
+                {f.label}
+                <span className="text-xs text-muted tabular-nums">{f.count}</span>
+              </button>
+            ))}
           </div>
-          <div className="grid grid-cols-[224px_minmax(0,1fr)] gap-3.5 items-start">
-            <nav className="border border-line rounded-lg bg-white p-2 flex flex-col gap-px" aria-label="Danh sách quy trình">
-              {(groups || []).map((g, i_g) => (
-                <Fragment key={i_g}>
-                  <div className="text-xs font-semibold text-muted pt-2.5 pb-1 px-2 flex justify-between gap-1.5"><span className="whitespace-nowrap overflow-hidden text-ellipsis min-w-0">{g.label}</span><span>{g.count}</span></div>
-                  {(g.items || []).map((it, i_it) => (
-                    <Fragment key={i_it}>
-                      {" "}
-                      <button className={it.cls} type="button" onClick={it.pick} aria-current={it.on}>
-                        <b className={it.bCls}>{it.name}<span className={it.dot} title={it.status} /></b>
-                        <small className="text-xs text-muted">{it.meta}</small>
-                      </button>
-                      {" "}
-                    </Fragment>
+          <div className="grid grid-cols-[216px_minmax(0,1fr)] gap-4 items-start">
+            <nav className="border border-line rounded-lg bg-white py-1.5 flex flex-col" aria-label="Danh sách quy trình">
+              {(groups || []).map((g) => (
+                <div key={g.code} className="flex flex-col">
+                  <div className="text-xs text-muted pt-2 pb-1 px-3 flex items-center gap-1.5">
+                    <span className="font-medium text-subtle truncate min-w-0">{g.name}</span>
+                    <span className="font-mono truncate min-w-0">{g.sub}</span>
+                    <span className="ml-auto tabular-nums">{g.count}</span>
+                  </div>
+                  {(g.items || []).map((it) => (
+                    <button key={it.id} className={`flex flex-col w-full py-1.5 px-3 border-0 [font-family:inherit] text-left cursor-pointer ${it.on ? 'bg-primary-50' : 'bg-transparent hover:bg-hover'}`} style={it.on ? { boxShadow: 'inset 3px 0 0 var(--primary)' } : undefined} type="button" onClick={it.pick} aria-current={it.on ? 'true' : undefined}>
+                      <span className="flex gap-1.5 items-center">
+                        <span className={`flex-1 min-w-0 text-sm font-medium ${it.on ? 'text-primary' : 'text-strong'}`}>{it.name}</span>
+                        <span className={it.dot} title={it.status}><span className="sr-only">{it.status}</span></span>
+                      </span>
+                      <span className="text-xs text-muted tabular-nums">{it.meta}</span>
+                    </button>
                   ))}
-                  {" "}
-                </Fragment>
+                </div>
               ))}
             </nav>
-            <div className="flex flex-col gap-3.5 min-w-0">
-              <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-3.5 items-stretch">
-                <section className="relative border border-line rounded-lg bg-subtle-bg [background-image:radial-gradient(#dfe3ea_1.2px,transparent_1.2px)] [background-size:16px_16px] flex flex-col min-w-0 overflow-hidden" aria-label="Sơ đồ trạng thái">
-                  <div className="flex gap-2.5 items-start pt-3 pb-1 px-3.5">
-                    <div className="flex-1 min-w-0"><b className="block text-base font-semibold text-strong">{p.name}</b><small className="block text-xs text-muted leading-[1.45] mt-0.5">{p.desc}</small></div>
-                    <span className="font-mono text-xs text-subtle bg-[#f1f2f5] rounded-md py-px px-1.5 whitespace-nowrap flex-none" title="Gói">{p.pack}</span>
-                    <span className={p.stChip}>{p.status}</span>
+            <div className="flex flex-col gap-4 min-w-0">
+              <div className="grid grid-cols-[minmax(0,1fr)_264px] gap-4 items-stretch">
+                <section className="border border-line rounded-lg bg-white flex flex-col min-w-0 overflow-hidden" aria-label="Sơ đồ trạng thái">
+                  <div className="flex gap-2 items-start px-4 py-3 border-b border-line">
+                    <div className="flex-1 min-w-0">
+                      <h2 className="m-0 text-base font-semibold text-strong">{p.name}</h2>
+                      <p className="mt-0.5 mb-0 text-xs text-muted leading-[1.45]">{p.desc}</p>
+                    </div>
+                    <span className="chip chip-plain font-mono flex-none" title="Gói">{p.pack}</span>
+                    <span className={`${p.stChip} flex-none`}>{p.status}</span>
                   </div>
-                  <div className="relative w-145 h-82.5 mt-1 mb-0 mx-auto">
-                    <svg className="absolute left-0 top-0 pointer-events-none" width="580" height="330" viewBox="0 0 580 330" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d={dDong} stroke="#7b8494" strokeWidth="1.8" style={{ opacity: `${opDong}` }} />
-                      <path d={dQuytac} stroke="#0f6b4e" strokeWidth="1.8" style={{ opacity: `${opQuytac}` }} />
-                      <path d={dHoso} stroke="#1746a2" strokeWidth="2" style={{ opacity: `${opHoso}` }} />
-                      <path d={dLuong} stroke="#b26b00" strokeWidth="1.8" strokeDasharray="5 4" style={{ opacity: `${opLuong}` }} />
-                      <path d={dRet} stroke="#a12a2a" strokeWidth="1.8" strokeDasharray="4 4" style={{ opacity: `${opRet}` }} />
-                    </svg>
-                    {(nodes || []).map((n, i_n) => (
-                      <div key={i_n} className={n.cls} style={{ left: `${n.l}px`, top: `${n.t}px`, width: `${n.w}px`, height: `${n.h}px` }}>
-                        {n.isFlow ? (
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b26b00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M13 3 5 14h6l-1 7 8-11h-6z" />
-                          </svg>
-                        ) : null}
-                        {" "}
-                        <b className={n.bCls}>{n.label}</b>
-                        {n.hasSub ? (
-                          <small className="text-xs text-muted leading-[1.15]">{n.sub}</small>
-                        ) : null}
-                        {" "}
-                        {n.hasBadge ? (
-                          <span className="absolute -right-2 -top-3.75 inline-flex items-center py-0 px-1.5 h-4.5 rounded-full bg-success-bg text-success text-xs font-semibold whitespace-nowrap border border-[#bfe5d3]">{n.badge}</span>
-                        ) : null}
-                      </div>
-                    ))}
-                    {(labels || []).map((e, i_e) => (
-                      <Fragment key={i_e}>
-                        {" "}
-                        <button className={e.cls} type="button" onClick={e.pick} title={`Bước ${e.num}`} style={{ left: `${e.x}px`, top: `${e.y}px` }}>
+                  <div className="flex-1 overflow-x-auto bg-subtle-bg bg-[radial-gradient(var(--border-strong)_1px,transparent_1px)] [background-size:16px_16px]">
+                    <div className="relative w-145 h-82.5 my-2 mx-auto">
+                      <svg className="absolute left-0 top-0 pointer-events-none" width="580" height="330" viewBox="0 0 580 330" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        {(edgePaths || []).map((e) => (
+                          <path key={e.k} d={e.d} className={e.cls} strokeWidth={e.w} strokeDasharray={e.dash} style={{ opacity: e.op }} />
+                        ))}
+                      </svg>
+                      {(nodes || []).map((n) => (
+                        <div key={n.id} className={n.cls} style={{ left: `${n.l}px`, top: `${n.t}px`, width: `${n.w}px`, height: `${n.h}px` }}>
+                          {n.isFlow ? <Icon d={TAG.luong.d} size={14} className="text-primary flex-none" /> : null}
+                          <b className={n.bCls}>{n.label}</b>
+                          {n.hasSub ? <small className="text-xs text-muted leading-[1.15]">{n.sub}</small> : null}
+                          {n.hasBadge ? (
+                            <span className="absolute -right-2 -top-3.5 inline-flex items-center px-1.5 h-4.5 rounded-full bg-white border border-line-strong text-subtle text-xs font-medium whitespace-nowrap">{n.badge}</span>
+                          ) : null}
+                        </div>
+                      ))}
+                      {(labels || []).map((e) => (
+                        <button key={e.key} className={e.cls} type="button" onClick={e.pick} aria-pressed={e.on} aria-label={`Bước ${e.num}: ${e.label}`} style={{ left: `${e.x}px`, top: `${e.y}px` }}>
                           <i className={e.iCls}>{e.num}</i>
                           <span>{e.label}</span>
                         </button>
-                        {" "}
-                      </Fragment>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex gap-3.5 flex-wrap items-center pt-1.5 pb-2.5 px-3.5 text-xs text-muted mt-auto">
-                    <span className={LG}><em className={EM + ' border-t-primary'} />Hồ sơ</span>
-                    {" "}
-                    <span className={LG}><em className={EM + ' [border-top-style:dashed] border-t-[#b26b00]'} />Luồng tự động</span>
-                    {" "}
-                    <span className={LG}><em className={EM + ' border-t-[#0f6b4e]'} />Quy tắc</span>
-                    {" "}
-                    <span className={LG}><em className={EM + ' border-t-[#7b8494]'} />Nhập dòng</span>
-                    {" "}
-                    <span className={LG}><em className={EM + ' [border-top-style:dashed] border-t-[#a12a2a]'} />Trả lại</span>
+                  <div className="flex gap-4 flex-wrap items-center px-4 py-2 border-t border-line text-xs text-muted">
+                    <span className="inline-flex gap-1.5 items-center"><i className={EMK.hoso} />Hồ sơ</span>
+                    <span className="inline-flex gap-1.5 items-center"><i className={EMK.luong} />Luồng tự động</span>
+                    <span className="inline-flex gap-1.5 items-center"><i className={EMK.quytac} />Quy tắc</span>
+                    <span className="inline-flex gap-1.5 items-center"><i className={EMK.dong} />Nhập dòng</span>
+                    <span className="inline-flex gap-1.5 items-center"><i className={EMK.ret} />Trả lại</span>
                   </div>
                 </section>
-                <aside className="card flex flex-col gap-2.5 py-3.5 px-4" aria-label="Bước đang chọn">
-                  <div className="row-between"><small className="muted">Bước {st.n} / {p.stepCount}</small><span className={st.tagCls}>{st.tagLong}</span></div>
-                  <h3 className="m-0 text-base">{st.t}</h3>
-                  <dl className="kv plain m-0 [&>div]:grid-cols-[1fr] [&>div]:gap-px [&>div]:py-1.25 [&>div]:border-b [&>div]:border-b-[#f1f2f5] [&_dt]:text-xs [&_dd]:text-xs [&_dd]:font-medium [&_dd]:leading-[1.45]">
-                    <div><dt>Vai trò</dt><dd>{st.who}</dd></div>
-                    <div><dt>Biểu mẫu / hồ sơ</dt><dd>{st.via}</dd></div>
-                    <div><dt>Tuyến duyệt</dt><dd>{st.route}</dd></div>
-                    <div><dt>Quy tắc</dt><dd>{st.rule}</dd></div>
-                    <div><dt>Luồng tự động</dt><dd>{st.flow}</dd></div>
+                <aside className="border border-line rounded-lg bg-white flex flex-col" aria-label="Bước đang chọn">
+                  <div className="px-4 py-3 border-b border-line flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-muted tabular-nums">Bước {st.n} / {p.stepCount}</span>
+                      <span className={`${st.tagCls} inline-flex items-center gap-1`}><Icon d={st.tagD} size={12} />{st.tagLong}</span>
+                    </div>
+                    <h3 className="m-0 text-base font-semibold text-strong">{st.t}</h3>
+                  </div>
+                  <dl className="m-0 px-4 py-1 flex flex-col">
+                    {[['Vai trò', st.who], ['Biểu mẫu / hồ sơ', st.via], ['Tuyến duyệt', st.route], ['Quy tắc', st.rule], ['Luồng tự động', st.flow]].map(([k, v]) => (
+                      <div key={k} className="py-2 border-t border-line first:border-t-0 flex flex-col gap-0.5">
+                        <dt className="text-xs text-muted">{k}</dt>
+                        <dd className="m-0 text-xs font-medium text-fg leading-[1.45]">{v}</dd>
+                      </div>
+                    ))}
                   </dl>
                 </aside>
               </div>
               <section className="border border-line rounded-lg bg-white overflow-hidden" aria-label="Bảng bước">
-                <div className="flex gap-2.5 items-center py-2.5 px-3 border-b border-b-line"><b className="text-sm text-strong font-semibold">Các bước: {p.name}</b><span className="grow" /><span className="small muted">{p.counts}</span></div>
-                <div className={ROW}>
-                  <span className={TH}>Bước</span>
-                  <span className={TH}>Vai trò</span>
-                  <span className={TH}>Biểu mẫu / hồ sơ</span>
-                  <span className={TH}>Tuyến duyệt</span>
-                  <span className={TH}>Quy tắc</span>
-                  <span className={TH}>Luồng tự động</span>
+                <div className="flex gap-2 items-center px-4 py-3 border-b border-line">
+                  <h3 className={H + ' flex-1'}>Các bước: {p.name}</h3>
+                  <span className="text-xs text-muted tabular-nums">{p.counts}</span>
                 </div>
-                {(steps || []).map((s, i_s) => (
-                  <div key={i_s} className={s.cls} onClick={s.pick}>
-                    <span className={s.c1}><i className="not-italic flex-none w-5 h-5 rounded-full bg-sunken text-subtle text-xs font-bold inline-flex items-center justify-center">{s.n}</i><span><span className={s.tagCls}>{s.tagLabel}</span><b className="block font-semibold text-strong mt-0.75">{s.t}</b></span></span>
-                    {" "}
-                    <span className={s.c}>{s.who}</span>
-                    <span className={s.c}>{s.via}</span>
-                    <span className={s.c}>{s.route}</span>
-                    <span className={s.c}>{s.rule}</span>
-                    <span className={s.c}>{s.flow}</span>
-                  </div>
-                ))}
+                <table className="table w-full table-fixed [&_td]:align-top [&_td]:text-xs [&_td]:leading-[1.45]">
+                  <colgroup><col className="w-56" /><col className="w-24" /><col /><col className="w-28" /><col /><col /></colgroup>
+                  <thead>
+                    <tr><th>Bước</th><th>Vai trò</th><th>Biểu mẫu / hồ sơ</th><th>Tuyến duyệt</th><th>Quy tắc</th><th>Luồng tự động</th></tr>
+                  </thead>
+                  <tbody>
+                    {(steps || []).map((x) => (
+                      <tr key={x.n} className={`clickable ${x.on ? 'bg-primary-50' : ''} ${x.dim ? 'opacity-40' : ''}`} style={x.on ? { boxShadow: 'inset 3px 0 0 var(--primary)' } : undefined} onClick={x.pick} aria-selected={x.on}>
+                        <td>
+                          <div className="flex gap-2 items-start">
+                            <span className="flex-none w-5 h-5 rounded-full bg-sunken text-subtle text-xs font-semibold inline-flex items-center justify-center tabular-nums">{x.n}</span>
+                            <span className="min-w-0">
+                              <span className={`${x.tagCls} inline-flex items-center gap-1`}><Icon d={x.tagD} size={11} />{x.tagLabel}</span>
+                              <b className="block mt-0.5 text-sm font-semibold text-strong leading-[1.35]">{x.t}</b>
+                            </span>
+                          </div>
+                        </td>
+                        <td>{x.who}</td>
+                        <td>{x.via}</td>
+                        <td>{x.route}</td>
+                        <td>{x.rule}</td>
+                        <td>{x.flow}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </section>
             </div>
           </div>

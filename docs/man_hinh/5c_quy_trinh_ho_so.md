@@ -14,7 +14,7 @@
 Người quản lý gói vẽ 6 trạng thái công việc và các mũi tên chuyển, mỗi mũi tên gắn một biểu mẫu hoặc loại hồ sơ có tuyến duyệt, và xem trước mỗi vai trò bấm được mũi tên nào. Lãnh đạo duyệt hoặc trả lại hồ sơ của 9 hàng chờ ngay trên cùng màn.
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Quy trình", tiêu đề "Quy trình công việc" kèm chip "Thuộc gói Giao việc"; nhóm nút "Xem trước với vai trò" (Lãnh đạo, Chuyên viên, Giám đốc); nút "Lưu quy trình".
+- **Đầu trang:** "Phòng Tổng hợp › Quy trình", tiêu đề "Quy trình công việc" kèm chip "Thuộc gói Giao việc"; nhóm nút "Xem trước với vai trò" (Lãnh đạo, Chuyên viên, Giám đốc); nút "Hướng dẫn", "Lưu quy trình"; ba thẻ "Sơ đồ trạng thái", "Loại hồ sơ và tuyến duyệt" (số 9), "Hồ sơ chờ duyệt" (số hồ sơ chờ; chỉ với Lãnh đạo).
 - **Xem trước với vai trò:**
   - mũi tên vai trò đó không bấm được hiện mờ: Lãnh đạo bấm Giao việc, Duyệt đề xuất, Trả lại (2), Duyệt hoàn thành, Hủy; Chuyên viên bấm Gửi đề xuất, Báo hoàn thành, "↻ Gia hạn · Điều chỉnh"; Giám đốc không bấm mũi tên nào;
   - bảng bên của mũi tên mờ có chip "Không có với {vai trò}";
@@ -27,17 +27,17 @@ Người quản lý gói vẽ 6 trạng thái công việc và các mũi tên ch
   - 9 nhãn mũi tên bấm được: Giao việc, Gửi đề xuất, Trả lại (2), Duyệt đề xuất, Báo hoàn thành, Duyệt hoàn thành, Hủy, "↻ Gia hạn · Điều chỉnh";
   - chú thích "Viền liền: qua hồ sơ có duyệt · Viền đứt: biểu mẫu, hộp thoại".
 - **Dải kiểm tra sơ đồ:** "✓ Trạng thái nào cũng đến được", "✓ 2 trạng thái kết thúc: Hoàn thành, Đã hủy", "✓ Mọi mũi tên của Chuyên viên đi qua hồ sơ có người duyệt", cảnh báo "Nháp chưa có đường Hủy".
-- **Bảng bên của mũi tên:** trạng thái đi → đến, tiêu đề; Ai bấm, Qua, Quy tắc, Tuyến duyệt, Sau khi chuyển, Luồng chạy sau; nút "Sửa biểu mẫu", "Sửa tuyến duyệt" (mũi tên không qua hồ sơ: "Không có tuyến duyệt").
-- **Mục "Loại hồ sơ và tuyến duyệt"** (dòng phụ "Kết quả áp vào bảng bằng luồng sau khi hồ sơ được duyệt xong"):
+- **Bảng bên của mũi tên:** trạng thái đi → đến, tiêu đề; Ai bấm, Qua, Quy tắc, Tuyến duyệt, Sau khi chuyển, Luồng chạy sau; nút "Sửa biểu mẫu", "Sửa tuyến duyệt" (chuyển sang thẻ "Loại hồ sơ và tuyến duyệt"; mũi tên không qua hồ sơ: "Không có tuyến duyệt").
+- **Thẻ "Loại hồ sơ và tuyến duyệt"** (câu "Kết quả áp vào bảng bằng luồng sau khi hồ sơ được duyệt xong" chuyển vào Hướng dẫn):
   - cột trái 9 loại hồ sơ, mỗi loại: tên, "biểu mẫu · n cấp";
   - bên phải: tên, mô tả, chip "Biểu mẫu: …", "Đích: hồ sơ", "Gói …" (tên gói);
-  - "Tuyến duyệt · n cấp": thẻ Người nộp → thẻ Cấp 1 (ai, cách lấy người duyệt, quyền sửa, "Trả lại: bắt buộc lý do · Hạn xử lý …") → "+ Thêm cấp";
+  - "Tuyến duyệt · n cấp": bảng có thứ tự, dòng Người nộp rồi Cấp 1 (cột Ai, Cách lấy người, Được làm, Trả lại, hạn xử lý); nút "Thêm cấp";
   - "Quy tắc khi nộp" và "Sau khi duyệt xong" (trường ← giá trị), kèm dòng nêu luồng "Áp kết quả…" chạy sau khi duyệt.
-- **Mục "Hồ sơ chờ duyệt":**
-  - 9 thẻ hàng chờ, cùng tên với 6b: Duyệt công việc, Điều chỉnh, Hoàn thành, Gia hạn, Phê duyệt dự án, Hoàn thành việc chi tiết, Xét duyệt phiếu KNL, Duyệt K, Hồi tố (tên, số, dòng phụ); thẻ số 0 mờ;
+- **Thẻ "Hồ sơ chờ duyệt":**
+  - cột trái 9 hàng chờ, cùng tên với 6b: Duyệt công việc, Điều chỉnh, Hoàn thành, Gia hạn, Phê duyệt dự án, Hoàn thành việc chi tiết, Xét duyệt phiếu KNL, Duyệt K, Hồi tố (tên, số, dòng phụ); hàng số 0 mờ;
   - danh sách hồ sơ của hàng đang chọn: mã, tiêu đề và dòng phụ, người nộp, chip trạng thái;
-  - hồ sơ đầu tiên mở chi tiết: các trường (trường sửa được có nhãn "✎ Sửa được"), tệp đính kèm, câu "Duyệt: …" nói trước kết quả;
-  - khung thao tác: chấm sao (hàng Hoàn thành), "Duyệt", "Trả lại"; khi trả lại có ô lý do, gợi ý nhanh, "Gửi trả lại", "Thôi". Sau quyết định chỉ còn hộp kết quả, không có nút hoàn tác.
+  - hồ sơ đầu tiên mở chi tiết: các trường (trường sửa được có chip "Sửa được" kèm biểu tượng bút), tệp đính kèm, câu "Duyệt: …" nói trước kết quả;
+  - khung thao tác: chấm sao (hàng Hoàn thành), "Duyệt", "Trả lại"; khi trả lại có ô lý do, gợi ý nhanh, "Gửi trả lại", "Thôi". Dưới nút ghi "Quyết định không hoàn tác được."; sau quyết định chỉ còn dòng kết quả, không có nút hoàn tác.
 
 ## Dữ liệu
 - **Sơ đồ trạng thái** của trường "Trạng thái" (bảng Công việc, 5b): danh sách trạng thái, vị trí, trạng thái kết thúc; mỗi mũi tên có trạng thái đi, đến, vai trò bấm, biểu mẫu hoặc loại hồ sơ, quy tắc, luồng chạy sau. Đây là máy trạng thái trên trường chọn một (§11.2, G3 + G5) gom trong đối tượng "Quy trình" (§11.2, G7).
@@ -54,12 +54,12 @@ Người quản lý gói vẽ 6 trạng thái công việc và các mũi tên ch
 | Kéo nút, "+ Trạng thái", "+ Mũi tên" | Quản lý gói | Sửa bản nháp của sơ đồ |
 | Bấm nhãn mũi tên | Người xem phần sơ đồ | Mở bảng bên của mũi tên |
 | "Sửa biểu mẫu" | Quản lý gói | Mở trình tạo biểu mẫu (3d) của mũi tên |
-| "Sửa tuyến duyệt" | Quản lý gói | Chọn loại hồ sơ của mũi tên ở mục tuyến duyệt |
+| "Sửa tuyến duyệt" | Quản lý gói | Mở thẻ "Loại hồ sơ và tuyến duyệt", chọn loại hồ sơ của mũi tên |
 | "+ Thêm cấp" | Quản lý gói | Thêm cấp duyệt, ví dụ cấp Giám đốc cho Đề nghị dự án |
 | "Lưu quy trình" | Quản lý gói | Kiểm sơ đồ, lưu, ghi `audit_events`; áp cho mọi đơn vị dùng gói |
 | "Xem trước với vai trò" | Quản lý gói | Mũi tên vai trò đó không bấm được hiện mờ; khối người dùng, thanh bên và mục hàng chờ đổi theo vai trò |
-| Chọn thẻ hàng chờ | Lãnh đạo | Lọc danh sách; thẻ số 0 không bấm được |
-| Sửa trường "✎ Sửa được" | Người duyệt cấp đang chờ | Sửa trước khi duyệt; lưu bản trước và sau |
+| Chọn hàng chờ | Lãnh đạo | Lọc danh sách; hàng số 0 không bấm được |
+| Sửa trường "Sửa được" | Người duyệt cấp đang chờ | Sửa trước khi duyệt; lưu bản trước và sau |
 | Chấm 1–5 sao | Người duyệt hồ sơ Hoàn thành | Ghi số sao vào hồ sơ |
 | "Duyệt" | Người duyệt | Hồ sơ Đã duyệt; luồng "Áp kết quả…" chạy; người nộp nhận thông báo |
 | "Trả lại" → "Gửi trả lại" | Người duyệt | Hồ sơ về người nộp kèm lý do; "Thôi" bỏ thao tác |
@@ -86,7 +86,7 @@ Người quản lý gói vẽ 6 trạng thái công việc và các mũi tên ch
 - Quyết định duyệt không hoàn tác được; màn không có nút "Hoàn tác".
 
 ## Trạng thái
-- Hàng chờ rỗng: thẻ mờ "Không có hồ sơ", không mở được.
+- Hàng chờ rỗng: hàng mờ "Không có hồ sơ", không mở được.
 - Sau khi bấm: chip "Đã duyệt" hoặc "Đã trả lại", số trên thẻ giảm 1, khung nút ẩn.
 - Xem trước vai trò Chuyên viên hoặc Giám đốc: mũi tên mờ theo vai trò, mục hàng chờ thay bằng "Không có hồ sơ chờ bạn duyệt."
 - Chỉ đọc: Lãnh đạo không có quyền Quản lý gói thấy sơ đồ và tuyến duyệt nhưng không có nút sửa, không có "Lưu quy trình".

@@ -17,16 +17,16 @@
 Một trang chỉ đọc gom mọi quy trình của Bộ Giao việc. Mỗi quy trình có sơ đồ trạng thái và bảng bước. Bảng ghi rõ bước nào là **hồ sơ** (người duyệt), **luồng** (máy làm), **quy tắc** (hệ thống kiểm) hay **nhập dòng** (ghi thẳng). Người đọc thấy ngay luồng không duyệt thay người (D3) và kết quả duyệt đi qua luồng "Áp kết quả…" (ADR 0004).
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Quy trình", tiêu đề "Quy trình", mô tả "Sơ đồ trạng thái và các bước của từng quy trình trong Bộ Giao việc, xếp theo gói."; ô tìm "Tìm quy trình, hồ sơ, luồng…"; nút "Sửa quy trình" (mở 5c).
-- **Dải lọc loại bước** (số đếm trên toàn danh mục): Tất cả bước 92, Hồ sơ 35, Luồng tự động 26, Quy tắc 12, Nhập dòng 19. Bên phải: "18 quy trình · 17 đang áp dụng · 1 bản nháp".
+- **Đầu trang:** "Phòng Tổng hợp › Quy trình", tiêu đề "Quy trình", dòng thông tin "18 quy trình · 17 đang áp dụng · 1 bản nháp"; nút "Hướng dẫn" (mô tả trang, nghĩa bốn loại bước); ô tìm "Tìm quy trình, hồ sơ, luồng…"; nút "Sửa quy trình" (mở 5c).
+- **Dải lọc loại bước** (nhóm nút, mỗi nút kèm mẫu nét; số đếm trên toàn danh mục): Tất cả bước 92, Hồ sơ 35, Luồng tự động 26, Quy tắc 12, Nhập dòng 19.
 - **Cột trái:** 9 nhóm theo gói, đầu nhóm "{tên gói} · {mã gói}" và số quy trình: Giao việc · giao_viec (8), Nhắc hạn · nhac_han (1), Báo cáo tuần · bao_cao_tuan (1), Dự án · du_an (3), Điểm K tháng · diem_k (1), Khung năng lực và đánh giá KNL · knl (1), Hồi tố · hoi_to (1), Kho tài liệu · tai_lieu (1), "Lõi · không thuộc gói" (1). Mỗi mục: tên, chấm trạng thái, "n bước · n hồ sơ · n luồng".
 - **Sơ đồ** (nền chấm):
   - đầu khung: tên, mô tả, mã gói (ví dụ `giao_viec`; quy trình của lõi ghi `lõi`), chip "Đang áp dụng" hoặc "Bản nháp";
-  - nút trạng thái tô theo loại (xanh, vàng, xanh lá, đỏ, nháp, mờ); nút luồng ghi "Luồng: …" với đúng tên luồng ở 5d; nút có huy hiệu ("1 hồ sơ chờ/việc", "5 quy tắc", "≤ điểm tối đa", "DA-11");
-  - mũi tên tô theo loại bước, nhãn có số bước;
+  - nút trạng thái tô theo tình trạng (xanh, vàng, xanh lá, đỏ, nháp, mờ); nút luồng viền đứt xanh, ghi "Luồng: …" với đúng tên luồng ở 5d; nút có huy hiệu ("1 hồ sơ chờ/việc", "5 quy tắc", "≤ điểm tối đa", "DA-11");
+  - mũi tên phân biệt theo loại bước bằng kiểu nét (Hồ sơ liền xanh, Luồng đứt xanh, Quy tắc liền xám đậm, Nhập dòng liền xám nhạt, Trả lại đứt đỏ), nhãn có số bước;
   - chú giải: Hồ sơ, Luồng tự động, Quy tắc, Nhập dòng, Trả lại.
-- **Thẻ bên:** "Bước n / N", nhãn loại ("Hồ sơ · cần duyệt", "Luồng · tự động", "Quy tắc · kiểm tra", "Dòng · nhập trực tiếp"), tên bước; Vai trò, Biểu mẫu / hồ sơ, Tuyến duyệt, Quy tắc, Luồng tự động.
-- **Bảng "Các bước: {tên}":** dòng đếm "n bước · n hồ sơ · n luồng · n quy tắc · n dòng"; cột Bước, Vai trò, Biểu mẫu / hồ sơ, Tuyến duyệt, Quy tắc, Luồng tự động.
+- **Thẻ bên:** "Bước n / N", nhãn loại có biểu tượng ("Hồ sơ · cần duyệt", "Luồng · tự động", "Quy tắc · kiểm tra", "Dòng · nhập trực tiếp"), tên bước; Vai trò, Biểu mẫu / hồ sơ, Tuyến duyệt, Quy tắc, Luồng tự động.
+- **Bảng "Các bước: {tên}"** (bảng có thứ tự, mỗi dòng một bước kèm số và nhãn loại): dòng đếm "n bước · n hồ sơ · n luồng · n quy tắc · n dòng"; cột Bước, Vai trò, Biểu mẫu / hồ sơ, Tuyến duyệt, Quy tắc, Luồng tự động.
 
 ## Dữ liệu
 - Trang chỉ đọc. Nội dung lấy từ đối tượng đã cài của từng gói: sơ đồ trạng thái và mũi tên (5c), biểu mẫu (`forms`, G5), loại hồ sơ và tuyến duyệt, quy tắc khi nộp, luồng (`automation_workflows`, G6), quyền theo trường.

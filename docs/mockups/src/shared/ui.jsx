@@ -87,13 +87,13 @@ export function Help({ title = "Hướng dẫn", children, label = "Hướng d�
 }
 
 /* Chú giải khi rê hoặc focus. Bọc một phần tử bấm được. */
-export function Tip({ content, children, side, align }) {
+export function Tip({ content, children, side, align, className = "" }) {
   const id = useId();
   if (!content) return children;
   const child = Children.only(children);
   const withRef = isValidElement(child) ? cloneElement(child, { "aria-describedby": id }) : child;
   return (
-    <span className={`ds-tip${side === "below" ? " below" : ""}${align ? ` ${align}` : ""}`}>
+    <span className={`ds-tip${side === "below" ? " below" : ""}${align ? ` ${align}` : ""} ${className}`}>
       {withRef}
       <span role="tooltip" id={id} className="ds-tip-pop">{content}</span>
     </span>
@@ -145,12 +145,12 @@ export function Badge({ tone = "plain", dot, children, className = "" }) {
   return <span className={`chip chip-${tone}${dot ? " dot" : ""} ${className}`}>{children}</span>;
 }
 
-/* Các bước của một luồng. steps: [{ label }] hoặc chuỗi; current: chỉ số bước đang làm. onPick(i) để bấm chuyển bước. */
+/* Các bước của một luồng. steps: [{ label, sub }] hoặc chuỗi; current: chỉ số bước đang làm. onPick(i) để bấm chuyển bước. */
 export function Stepper({ steps, current = 0, onPick, label = "Các bước", className = "" }) {
   return (
     <ol className={`ds-stepper ${className}`} aria-label={label}>
       {steps.map((st, i) => {
-        const text = typeof st === "string" ? st : st.label;
+        const text = typeof st === "string" ? st : st.sub ? <span className="flex flex-col leading-tight">{st.label}<small className="text-xs font-normal text-muted">{st.sub}</small></span> : st.label;
         const state = i < current ? "done" : i === current ? "current" : "";
         const inner = (<><span className="ds-step-n">{i < current ? <Icon d={IC.check} size={12} stroke={2.4} /> : i + 1}</span>{text}</>);
         return (
@@ -183,11 +183,11 @@ export function Modal({ open = true, title, onClose, children, footer, width = 4
 }
 
 /* Xác nhận thao tác không hoàn tác được. */
-export function ConfirmDialog({ open, title, children, confirm = "Xác nhận", danger, onConfirm, onClose }) {
+export function ConfirmDialog({ open, title, children, confirm = "Xác nhận", cancel = "Hủy", danger, disabled, onConfirm, onClose }) {
   return (
     <Modal open={open} title={title} onClose={onClose} width={420}
-      footer={<><button className="btn" type="button" onClick={onClose}>Hủy</button><button className={`btn ${danger ? "danger" : "primary"}`} type="button" onClick={onConfirm}>{confirm}</button></>}>
-      <div className="text-sm text-fg">{children}</div>
+      footer={<><button className="btn" type="button" onClick={onClose}>{cancel}</button><button className={`btn ${danger ? "danger" : "primary"}`} type="button" disabled={disabled} onClick={onConfirm}>{confirm}</button></>}>
+      <div className="flex flex-col gap-3 text-sm text-fg">{children}</div>
     </Modal>
   );
 }

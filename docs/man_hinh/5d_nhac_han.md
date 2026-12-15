@@ -13,9 +13,9 @@
 Người quản lý gói ở đơn vị xem và chỉnh các luồng tự động của Bộ Giao việc: nhắc hạn theo giờ nhắc của đơn vị, báo người được giao, đẩy việc sang eOffice, nhắc báo cáo tuần, các luồng "Áp kết quả…" chạy sau khi duyệt, nhắc hạn đề xuất K. Màn cho thấy rõ luồng chỉ nhắc, thông báo, ghi bảng nội bộ; không duyệt hay gửi hồ sơ thay người (D3).
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Tự động hóa · Bộ Giao việc · 25 luồng", tên luồng đang chọn, mã gói của luồng (ví dụ `nhac_han`) và mô tả; nhóm nút trạng thái "Nháp / Đang chạy / Tạm dừng"; nút "Chạy thử", "Lịch sử", "Xuất bản".
-- **Cột trái "Luồng của Bộ Giao việc"** (25): nhóm theo gói, đầu nhóm ghi tên gói, mã gói và số luồng, bấm để mở hoặc gập (mặc định mở `nhac_han`, `giao_viec` và nhóm của luồng đang chọn). Mỗi luồng: tên, chip trạng thái, kích hoạt; luồng đang chọn thêm lần gần nhất và tỉ lệ thành công. Dưới cùng: "Đồng bộ nhân sự eOffice là luồng của lõi, do quản trị hệ thống quản lý."
-- **Giữa, sơ đồ dọc** kèm chip "Chạy với quyền: Nguyễn Văn An". Luồng Nhắc hạn:
+- **Đầu trang:** "Phòng Tổng hợp › Tự động hóa", tên luồng đang chọn, nút trạng thái mở danh sách "Nháp / Đang chạy / Tạm dừng", chip mã gói của luồng (ví dụ `nhac_han`), dòng thông tin "Chạy với quyền Nguyễn Văn An"; nút "Hướng dẫn", "Chạy thử", "Xuất bản".
+- **Cột trái "Luồng của Bộ Giao việc"** (25): nhóm theo gói, đầu nhóm ghi tên gói, mã gói và số luồng, bấm để mở hoặc gập (mặc định mở `nhac_han`, `giao_viec` và nhóm của luồng đang chọn). Mỗi luồng: tên, chấm trạng thái (tên trạng thái khi rê chuột), kích hoạt; luồng đang chọn thêm lần gần nhất và tỉ lệ thành công. Câu "Đồng bộ nhân sự eOffice là luồng của lõi, do quản trị hệ thống quản lý." chuyển vào Hướng dẫn.
+- **Giữa, sơ đồ dọc**, đầu khung là mô tả của luồng. Luồng Nhắc hạn:
   1. "Bắt đầu khi" Theo lịch: "Mỗi 30 phút (phút 00 và 30) · giờ Việt Nam" (để chạy được giờ nhắc đặt riêng như 07:30 của Phòng Kỹ thuật);
   2. "Chỉ tiếp tục khi" Đúng giờ nhắc của đơn vị: "Cài đặt gói · Phòng Tổng hợp: 07:00", điều kiện `time(now()) = unit_setting('Giờ nhắc hạn')`;
   3. "Sau đó" Tìm dòng · "Việc cần nhắc": "Dịch vụ dùng chung · 4 việc ở lần thử";
@@ -23,15 +23,15 @@ Người quản lý gói ở đơn vị xem và chỉnh các luồng tự độn
   5. Rẽ theo Tình trạng thời hạn, 2 nhánh "Nếu là Quá hạn", "Nếu không (Sắp hết thời lượng)", mỗi nhánh một bước Gửi thông báo "Ứng dụng + Zalo";
   6. "Sau đó" Sửa dòng: "Nhắc gần nhất = hôm nay";
   7. "Nếu đơn vị dùng gói Dự án" Tìm dòng · "Dự án cần nhắc" (1 việc chi tiết của DA-07 ở lần thử), rồi Gửi thông báo cho Chủ trì dự án. Đơn vị không có `du_an` thì không có nhánh này.
-- **Luồng khác** vẽ dạng chuỗi bước đơn. Nút "+" trên cạnh mở menu "Thêm bước".
+- **Luồng khác** vẽ dạng chuỗi bước đơn. Nút "+" trên mọi cạnh mở menu "Thêm bước". Dịch vụ dùng chung trên thẻ bước có biểu tượng liên kết.
 - **Menu "Thêm bước":**
   - Dữ liệu: Tìm dòng, Tạo, sửa dòng, Gọi HTTP tới máy chủ đã khai, Gọi tới địa chỉ khác (mờ, "Chưa khai"), Sửa dòng nguồn ngoài (mờ, "Chỉ đọc");
   - Thông báo: Gửi thông báo (ứng dụng, eOffice, Zalo), Gửi email;
   - Điều khiển: Rẽ nhánh, Lặp, Chờ;
   - Hồ sơ: Duyệt hồ sơ (mờ, "Cần người duyệt"), Gửi hồ sơ thay người (mờ, "Cần người gửi"). Bước bị cấm luôn hiện mờ kèm lý do ngắn, không ẩn.
-- **Bảng bên phải:**
-  - khi chọn bước: loại bước, tên, thẻ "Cấu hình", "Xử lý lỗi", "Chạy thử bước";
-  - khi bấm "Lịch sử": "Lịch sử chạy" (lần chạy, ghi chú, chip kết quả) và "Từng bước của lần …".
+- **Bảng bên phải:** nhóm nút "Bước đang chọn" / "Lịch sử chạy";
+  - Bước đang chọn: loại bước, tên, thẻ "Cấu hình", "Xử lý lỗi", "Chạy thử bước";
+  - Lịch sử chạy: "Lịch sử chạy" (lần chạy, ghi chú, chip kết quả) và "Từng bước của lần …".
 
 ## Dữ liệu
 - **Luồng:** `automation_workflows`, `automation_nodes`, `automation_workflow_runs`, `automation_node_runs` (G6). Luồng khai trong manifest của gói, cài thành bản của từng đơn vị; bản đang sửa tách bản đang chạy.
@@ -75,7 +75,7 @@ Người quản lý gói ở đơn vị xem và chỉnh các luồng tự độn
 | Đổi "Nháp / Đang chạy / Tạm dừng" | Quản lý gói | Đổi trạng thái luồng của đơn vị |
 | "Chạy thử bước này", "Chạy thử" | Quản lý gói | Đọc dữ liệu thật; tin chỉ ghi vào nhật ký thử; kết quả làm dữ liệu mẫu cho bước sau |
 | "Xuất bản" | Quản lý gói | Bản đang sửa thành bản chạy; người xuất bản thành người chạy luồng |
-| "Lịch sử", chọn một lần chạy | Quản lý gói | Xem từng bước và kết quả của lần đó |
+| "Lịch sử chạy", chọn một lần chạy | Quản lý gói | Xem từng bước và kết quả của lần đó |
 
 ## Quy tắc và thông báo
 - **D3, kiểm lúc lưu và lúc chạy:** không có bước duyệt hồ sơ, gửi hồ sơ thay người, ghi vào nguồn ngoài, chạy mã. Mục khóa có chú thích "Luồng tự động không thể duyệt hồ sơ", "Luồng tự động không thể gửi hồ sơ thay người", "Nguồn dữ liệu ngoài chỉ đọc".

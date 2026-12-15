@@ -13,16 +13,17 @@
 Quản trị thấy cả Bộ Giao việc trên một màn: 10 gói, gói nào cần gói nào, gói nào mở rộng gói nào. Từ đây quản trị giao từng gói cho từng đơn vị; lỗi phụ thuộc hiện ngay trên ô. Màn cũng chuyển dữ liệu từ GIAOVIEC sang bảng của các gói. Màn thay trang bật/tắt 9 module theo đơn vị của GIAOVIEC.
 
 ## Bố cục
-- **Đầu trang:** "Quản trị › Kho tính năng › Bộ Giao việc"; tiêu đề "Bộ Giao việc" kèm chip "10/10 gói đã cài"; mô tả "Giao việc, báo cáo tuần, dự án, Điểm K tháng và nhắc hạn. Mỗi gói giao cho đơn vị và cập nhật riêng."; nút "Xuất bộ gói", "Giao cho đơn vị".
+- **Đầu trang:** "Quản trị › Kho tính năng › Bộ Giao việc"; tiêu đề "Bộ Giao việc" kèm chip "10/10 gói đã cài"; dòng thông tin "Phiên bản 1.0 · Cài ngày 20/11/2026"; nút "Xuất bộ gói", "Giao cho đơn vị", "Hướng dẫn" (mô tả bộ gói, chú giải phụ thuộc, các mức giao, quy tắc chuyển dữ liệu).
 - **Dải số:** gói đã cài (10/10), gói có bản cập nhật (2: Giao việc, Hồi tố), đơn vị dùng Giao việc (37/38), gói cần Giao việc (6), lỗi khi giao gói (số đỏ khi > 0).
-- **Thẻ:** "Các gói", "Giao theo đơn vị", "Chuyển dữ liệu".
+- **Thẻ:** "Các gói" (số 10), "Giao theo đơn vị" (số ô lỗi, màu đỏ), "Chuyển dữ liệu".
 - **Thẻ "Các gói":**
+  - dải 5 số trong một khung; số "Lỗi khi giao gói" bấm được, mở thẻ "Giao theo đơn vị";
   - "Phụ thuộc giữa các gói": sơ đồ, `giao_viec` ở giữa ("gói chính", "Có bản 1.1.0"); Hồi tố "v1.0.0 · có bản 1.1.0"; chú giải "Cần gói" (mũi tên liền), "Mở rộng khi có" (mũi tên đứt);
   - "Thông tin bộ gói": Phiên bản, Gói chính, Đã cài ("10/10 gói"), Vai trò của gói, Dùng chung ("Tài khoản, cây đơn vị, phân quyền, thông báo"); hộp cảnh báo "Hồi tố 1.1.0 cần Giao việc 1.1.0: cập nhật kèm Giao việc 1.0.2 → 1.1.0."; nút "Mở Quản lý gói". Kênh nhắn tin (Zalo, eOffice) thuộc lõi nên không liệt kê ở đây;
-  - 10 thẻ gói: biểu tượng, chip trạng thái ("Đã cài", "Có bản 1.1.0"), tên (mở màn của gói), "v{phiên bản} · n/38 đơn vị", mô tả, chip phụ thuộc ("Cần Giao việc 1.0", "Mở rộng: Dự án", "6 gói cần gói này", "Bản 1.1.0 cần Giao việc 1.1.0").
+  - bảng 10 gói, cột Gói (biểu tượng, tên mở màn của gói, mô tả), Phiên bản, Đơn vị dùng ("n/38"), Phụ thuộc, Trạng thái ("Đã cài", "Có bản 1.1.0"); chip phụ thuộc ("Cần Giao việc 1.0", "Mở rộng: Dự án", "6 gói cần gói này", "Bản 1.1.0 cần Giao việc 1.1.0").
 - **Thẻ "Giao theo đơn vị":**
-  - "Giao gói theo đơn vị", dòng phụ "Bấm ô để đổi mức. Quản lý: đơn vị tự chỉnh biểu mẫu, tuyến duyệt và cài đặt gói (ngưỡng cảnh báo, giờ nhắc, hạn nộp báo cáo tuần). 30 đơn vị khác kế thừa đơn vị cha.";
-  - chú giải Kế thừa, Sử dụng, Quản lý, Ẩn, "Thiếu gói cần có";
+  - "Giao gói theo đơn vị" kèm nút giải thích (bấm ô để đổi mức; Quản lý: đơn vị tự chỉnh biểu mẫu, tuyến duyệt và cài đặt gói), ghi chú "30 đơn vị khác kế thừa đơn vị cha";
+  - chú giải Kế thừa, Sử dụng, Quản lý, Ẩn, "Thiếu gói cần có" (Sử dụng, Quản lý cùng tông xanh, Quản lý đậm hơn; chỉ ô lỗi màu đỏ);
   - ma trận: dòng theo cây đơn vị, thụt lề theo cấp: Công ty Demo › Ban Giám đốc, Phòng Tổng hợp (› Tổ Văn thư – Lưu trữ, Tổ Lễ tân), Phòng Kế toán, Phòng Kỹ thuật, Phòng Kinh doanh (8 trong 38 đơn vị; đơn vị không hiện kế thừa đơn vị cha); cột là 10 gói, dưới tên ghi "Gói chính", "Cần Giao việc" hoặc "Tùy chọn"; ô Kế thừa ghi thêm mức thực nhận theo đơn vị cha gần nhất (ghi "Ẩn" khi Giao việc đang Ẩn ở đơn vị);
   - hộp lỗi dưới ma trận; dòng ghi chú lưu; nút "Hủy thay đổi", "Lưu thay đổi";
   - "Vai trò nghiệp vụ ở Phòng Tổng hợp": Người, Vai trò của gói, Được làm. Nguyễn Văn An và Vũ Thị Lan (khi được ủy quyền) là Lãnh đạo; Phạm Thu Hà, Đỗ Văn Long, Lê Minh Tâm là Chuyên viên; Trần Quốc Bảo là Giám đốc;

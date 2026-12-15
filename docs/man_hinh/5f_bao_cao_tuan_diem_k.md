@@ -18,17 +18,17 @@
 - Lãnh đạo duyệt hồ sơ K, có thể giảm điểm từng người, và theo dõi điểm ròng của phòng theo kỳ.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn ("Giao việc › Báo cáo tuần · Phòng Tổng hợp" hoặc "Giao việc › Điểm K tháng · Phòng Tổng hợp"), tiêu đề, mô tả; nhóm nút "Báo cáo tuần" / "Điểm K tháng".
+- **Đầu trang:** đường dẫn "Giao việc", tiêu đề kèm dòng thông tin "Phòng Tổng hợp"; nút "Hướng dẫn" (mô tả và quy tắc của phân hệ đang mở); nhóm nút "Báo cáo tuần" / "Điểm K tháng"; ở Điểm K tháng thêm nút "Đóng kỳ" (chỉ Lãnh đạo).
 - **Báo cáo tuần:**
-  - dải tuần "‹ Tuần 30/11 – 06/12/2026 ›", chip "Phòng Tổng hợp", ghi chú "Hạn nộp 17:00 thứ Sáu · tự động nhắc lúc 15:00 hôm nay";
-  - 4 thẻ số: Phải nộp 9, Đã nộp 6 (67%), Chờ rà soát 4, Chưa báo cáo 3;
-  - thẻ "Đã nộp (6)", "Chưa báo cáo (3)".
+  - dải tuần "Tuần 30/11 – 06/12/2026" có nút lùi, tới; ghi chú "Hạn nộp 17:00 thứ Sáu · tự động nhắc lúc 15:00 hôm nay";
+  - dải 4 số trong một khung: Phải nộp 9, Đã nộp 6 (67%), Chờ rà soát 4, Chưa báo cáo 3;
+  - thẻ "Đã nộp" (số 6), "Chưa báo cáo" (số 3).
   - **Thẻ Đã nộp:** ô "Chọn tất cả chờ rà soát", nút "Đánh dấu đã rà soát (n)"; hai nhóm "Chờ rà soát · n" và "Đã rà soát · n"; cột: ô chọn, Mã, Công việc (kèm chip tình trạng), Người báo cáo, Tiến độ, Gửi lúc. Bảng bên: mã · tuần, chip trạng thái, tên, người · giờ gửi, 6 trường ("Nội dung báo cáo", "Kết quả đạt được", "Tiến độ cá nhân", "Khó khăn / vướng mắc", "Đề xuất / kiến nghị", "Tệp đính kèm"; cùng nhãn với biểu mẫu ở 5e), ô "Ghi chú rà soát (tùy chọn)", nút "Đánh dấu đã rà soát".
   - **Thẻ Chưa báo cáo:** tiêu đề "Chưa báo cáo tuần 30/11 – 06/12", dòng phụ "3 việc đang thực hiện chưa có báo cáo tuần này"; cột Người, Mã, Công việc / dự án, Báo cáo gần nhất, nút "Nhắc ngay"; chú thích "Người chưa gửi sẽ được nhắc tự động lúc 15:00 hôm nay."
 - **Điểm K tháng:**
-  - dải kỳ "‹ Tháng 11/2026 ›", chip "Đang thực hiện", "Đóng kỳ 05/12 17:00", ghi chú "Nhắc hạn đề xuất K: 07:00 ngày 05/12, nhắc mọi chuyên viên", nút "Đóng kỳ" (chỉ Lãnh đạo);
+  - dải kỳ "Tháng 11/2026" có nút lùi, tới; chip "Đang thực hiện" (sau khi đóng: "Đã đóng"), "Đóng kỳ 05/12 17:00", ghi chú "Nhắc hạn đề xuất K: 07:00 ngày 05/12, nhắc mọi chuyên viên";
   - thẻ "Tổng quan kỳ", "Lập hồ sơ K", "Duyệt K (n)".
-  - **Tổng quan kỳ:** 4 thẻ số (Tổng thưởng +18,5; Tổng phạt −4,0; Điểm ròng của phòng +14,5, "tháng 10: +13,0"; Hồ sơ chờ duyệt 3); "Thưởng và phạt theo cá nhân · Tháng 11/2026" (thanh hai chiều phạt, thưởng, ròng); "Điểm theo tiêu chí tháng này" (mã và tên tiêu chí: K07, K05, K12, K18 thưởng; K21, K24 phạt); "Xu hướng Điểm K ròng của phòng · 6 tháng" (T6–T11), chú thích "Tháng 11 tạm tính, gồm 3 hồ sơ chờ duyệt theo điểm đề xuất."
+  - **Tổng quan kỳ:** dải 4 số (Tổng thưởng +18,5; Tổng phạt −4,0; Điểm ròng của phòng +14,5, "tháng 10: +13,0"; Hồ sơ chờ duyệt 3); "Thưởng và phạt theo cá nhân · Tháng 11/2026" (thanh hai chiều phạt, thưởng, ròng); "Điểm theo tiêu chí tháng này" (mã và tên tiêu chí: K07, K05, K12, K18 thưởng; K21, K24 phạt); "Xu hướng Điểm K ròng của phòng · 6 tháng" (T6–T11), chú thích "Tháng 11 tạm tính, gồm 3 hồ sơ chờ duyệt theo điểm đề xuất."
   - **Lập hồ sơ K:** chip "Người lập: Phạm Thu Hà"; Công việc, Thành viên của việc; mỗi tiêu chí một khối: chip Thưởng hoặc Phạt, tên, "tối đa n điểm trên một công việc", mỗi người một nút tăng giảm 0,5, dòng hạn mức; nút "+ Thêm tiêu chí (33 tiêu chí K01–K33)"; "Ghi chú chung của hồ sơ"; nút "Lưu nháp", "Gửi hồ sơ". Bảng bên: "Người duyệt" và "Quy định" (4 điều).
   - **Lập hồ sơ K, trạng thái mặc định:** GV-0134, "K07 Hoàn thành trước hạn" tối đa 3: Phạm Thu Hà 1,5, Đỗ Văn Long 0,5, Lê Minh Tâm 0,5 ("Đã phân bổ 2,5/3 điểm · chia thiếu vẫn hợp lệ"); "K05 Chất lượng báo cáo tốt" tối đa 2: Phạm Thu Hà 1,5. Trạng thái vượt trần vẽ riêng (Lê Minh Tâm 1,5 → 3,5/3, không gửi được).
   - **Duyệt K:** mỗi hồ sơ một khối: mã, công việc, người lập, chip trạng thái; cột Tiêu chí (mã + tên, kèm "· tối đa n"), Người, Đề xuất, Điểm duyệt (nút tăng giảm), "Ghi chú của lãnh đạo"; chân khối: dòng kiểm trần, "Tổng điểm duyệt", nút "Trả lại", "Duyệt hồ sơ". Bấm "Trả lại" mở ô "Lý do trả lại (bắt buộc)", chân khối đổi thành "Thôi", "Gửi trả lại".
@@ -59,7 +59,7 @@
 | Sửa Điểm duyệt, ghi chú | Lãnh đạo phòng | Đổi điểm từng người trong trần; lưu bản đề xuất và bản duyệt |
 | "Duyệt hồ sơ" | Lãnh đạo phòng | Hồ sơ "Đã duyệt 04/12"; luồng "Áp kết quả Duyệt K" ghi Điểm duyệt |
 | "Trả lại" → "Gửi trả lại" | Lãnh đạo phòng | "Trả lại" mở ô "Lý do trả lại (bắt buộc)"; "Gửi trả lại" khi trống hiện "Nhập lý do trả lại."; có lý do thì hồ sơ "Đã trả lại", dòng chân "Đã trả lại với lý do “…”. Người lập nhận thông báo."; "Thôi" đóng ô |
-| "Đóng kỳ" | Lãnh đạo phòng | Kỳ thành Đã đóng; không lập, không duyệt thêm |
+| "Đóng kỳ" | Lãnh đạo phòng | Hộp xác nhận "Đóng kỳ Tháng 11/2026?" (nêu số hồ sơ còn chờ); xác nhận thì kỳ thành Đã đóng; không lập, không duyệt thêm |
 
 ## Quy tắc và thông báo
 - **Báo cáo tuần:**
@@ -68,9 +68,9 @@
   - "Phải nộp" = việc Đang thực hiện có yêu cầu báo cáo tuần trong tuần đó; "Chưa báo cáo" = phải nộp mà chưa có dòng.
 - **Nhắc:** luồng Nhắc báo cáo tuần chạy thứ Sáu 15:00, một tin mỗi người (5d). "Nhắc ngay" là thao tác "Gửi thông báo" của trang, chạy với quyền người bấm (§4.7).
 - **Kiểm trần khi lập và khi duyệt K:**
-  - dòng hạn mức: "Đã phân bổ x/y điểm · chia thiếu vẫn hợp lệ", "Đã phân bổ x/y điểm · vừa đủ điểm tối đa", "Đã phân bổ x/y điểm — vượt quá y điểm tối đa của tiêu chí, phải giảm bớt";
+  - dòng hạn mức: "Đã phân bổ x/y điểm · chia thiếu vẫn hợp lệ", "Đã phân bổ x/y điểm · vừa đủ điểm tối đa", "Đã phân bổ x/y điểm: vượt quá y điểm tối đa của tiêu chí, phải giảm bớt";
   - gửi khi vượt: "Không gửi được. Tiêu chí “K07 Hoàn thành trước hạn” đang phân bổ 3,5 điểm, vượt quá điểm tối đa 3.";
-  - gửi được: "Đã gửi hồ sơ K-1111. Hồ sơ đang chờ Nguyễn Văn An duyệt. Theo dõi trong Hồ sơ của tôi.";
+  - gửi được (thông báo nhanh): "Đã gửi hồ sơ K-1111. Hồ sơ đang chờ Nguyễn Văn An duyệt. Theo dõi trong Hồ sơ của tôi.";
   - khi duyệt: "Trong trần điểm của mọi tiêu chí" hoặc "Điểm duyệt vượt trần ở “…”"; vượt trần thì nút "Duyệt hồ sơ" mờ, không bấm được.
 - **Quy định khi lập** (chép từ mockup):
   1. Tổng điểm một tiêu chí trên một công việc không vượt điểm tối đa; chia thiếu vẫn hợp lệ.

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Badge, EmptyState, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -70,27 +71,21 @@ const WHO6 = {
 const who6 = (w) => ({ av: w.ini, name: w.name, sub: w.sub });
 const ROLE6 = { 'Lãnh đạo': 'ld', 'Chuyên viên': 'cv', 'Giám đốc': 'gd' };
 const WHO = { 'Lãnh đạo': who6(WHO6.ld), 'Chuyên viên': who6(WHO6.cvTam), 'Giám đốc': who6(WHO6.gd) };
-const ST = { 'Nháp': ['#eef0f3', '#4b5563', '#9aa1ad'], 'Chờ duyệt': ['#e8edf8', '#1746a2', '#1746a2'], 'Đang thực hiện': ['#e8edf8', '#1746a2', '#1746a2'], 'Chờ duyệt hoàn thành': ['#fdf1dc', '#8a5300', '#e8a33d'], 'Hoàn thành': ['#e3f4ec', '#0f6b4e', '#2f9e6e'], 'Đã hủy': ['#eef0f3', '#9aa1ad', '#c3c8d0'], 'Dòng mới': ['#f5f6f8', '#4b5563', '#9aa1ad'] };
-// Tiêu đề phần, kèm vạch kẻ kéo dài.
-const SEC = 'flex gap-2.5 items-center mt-1.5';
-const SEC_B = 'text-base text-strong';
-const SEC_LN = 'flex-1 h-px bg-line-strong';
-// Nút trên hộp công cụ của sơ đồ.
-const TOOL = 'h-7 px-2.25 border-0 rounded-md bg-transparent [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs text-subtle cursor-pointer inline-flex gap-1.25 items-center hover:bg-bg hover:text-strong';
+// Trạng thái công việc: lớp chip và màu chấm trên sơ đồ (theo trạng thái nghiệp vụ).
+const ST = { 'Nháp': ['chip-plain', 'var(--ds-faint)'], 'Chờ duyệt': ['chip-info', 'var(--primary)'], 'Đang thực hiện': ['chip-info', 'var(--primary)'], 'Chờ duyệt hoàn thành': ['chip-warn', 'var(--ds-warning-solid)'], 'Hoàn thành': ['chip-ok', 'var(--success)'], 'Đã hủy': ['chip-plain text-muted', 'var(--border-strong)'], 'Dòng mới': ['chip-plain', 'var(--ds-faint)'] };
+const PANEL = 'border border-line rounded-lg bg-white min-w-0';
+const H2 = 'm-0 text-sm font-semibold text-strong';
 // Ô trạng thái trên sơ đồ; trạng thái kết thúc có viền đôi.
-const NODE = 'absolute h-15.5 whitespace-nowrap border-[1.5px] border-[#d7dce4] rounded-xl bg-white flex flex-col justify-center pr-3 pl-5.5 cursor-grab z-[2]';
+const NODE = 'absolute h-15.5 whitespace-nowrap border border-line-strong rounded-lg bg-white flex flex-col justify-center pr-6 pl-5.5 cursor-grab z-[2]';
 // Nhãn mũi tên: viền đứt là biểu mẫu, hộp thoại; mờ đi khi vai trò đang xem không bấm được.
-const LB = 'absolute -translate-1/2 h-5.5 px-2.25 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs font-medium cursor-pointer whitespace-nowrap inline-flex gap-1 items-center z-[4]';
+const LB = 'absolute -translate-1/2 h-6 px-2 border rounded-full [font-family:inherit] text-xs font-medium cursor-pointer whitespace-nowrap inline-flex gap-1 items-center z-[4]';
 // Danh sách khóa–giá trị: mỗi dòng hai cột, kẻ vạch giữa các dòng.
-const KV = 'flex flex-col text-xs [&>div]:grid [&>div]:grid-cols-[92px_minmax(0,1fr)] [&>div]:gap-2 [&>div]:py-1.75 [&>div+div]:border-t [&>div+div]:border-t-[#f0f1f4] [&_dt]:text-muted [&_dd]:m-0 [&_dd]:text-strong [&_dd]:leading-[1.45]';
-const TYPE = 'flex flex-col gap-px py-2 px-2.5 border-0 rounded-lg [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer';
-// Thẻ một cấp trong tuyến duyệt: người nộp (sub), cấp duyệt, nút thêm cấp (add).
-const LVC = 'flex-none border border-line-strong rounded-xl py-2.5 px-3 flex flex-col gap-1 text-xs';
-const LVC_K = 'text-xs font-semibold tracking-[.04em] uppercase text-muted';
-const LVC_B = 'text-sm text-strong';
-// Thẻ hàng chờ duyệt; zero là hàng chờ không có hồ sơ.
-const Q = 'border rounded-lg py-3 px-3.5 flex flex-col gap-0.5 [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left';
-const Q_SMALL = 'text-xs text-subtle font-medium';
+const KV = 'm-0 flex flex-col text-sm [&>div]:grid [&>div]:grid-cols-[104px_minmax(0,1fr)] [&>div]:gap-2 [&>div]:py-1.5 [&>div+div]:border-t [&>div+div]:border-line [&_dt]:text-muted [&_dd]:m-0 [&_dd]:text-strong';
+const TYPE = 'w-full flex flex-col gap-px py-2 px-2.5 border-0 rounded-md [font-family:inherit] text-left cursor-pointer';
+const GRIP = 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01';
+const STAR = 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z';
+const PEN = 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4';
+const FILE = 'M6 3h8l4 4v14H6zM14 3v4h4';
 const NODES = [
   { name: 'Nháp', x: 10, y: 40, sub: '0 việc · chờ gửi lại', w: 160 },
   { name: 'Chờ duyệt', x: 296, y: 40, sub: '1 việc · đề xuất', w: 160 },
@@ -202,50 +197,79 @@ const DONE_OK = {
   k: 'Đã duyệt K-1107; luồng "Áp kết quả Duyệt K" đã ghi điểm duyệt. Còn 2 hồ sơ K chờ.'
 };
 
+const TABS = [['diagram', 'Sơ đồ trạng thái'], ['routes', 'Loại hồ sơ và tuyến duyệt'], ['queue', 'Hồ sơ chờ duyệt']];
+const CHECKS = [
+  { ok: true, t: 'Trạng thái nào cũng đến được' },
+  { ok: true, t: '2 trạng thái kết thúc: Hoàn thành, Đã hủy' },
+  { ok: true, t: 'Mọi mũi tên của Chuyên viên đi qua hồ sơ có người duyệt' },
+  { ok: false, t: 'Nháp chưa có đường Hủy' }
+];
+
+const HELP = (
+  <>
+    <h3>Sơ đồ trạng thái</h3>
+    <p>Trạng thái công việc và các bước chuyển giữa chúng. Mỗi mũi tên gắn một biểu mẫu hoặc một loại hồ sơ có tuyến duyệt. Bấm nhãn mũi tên để xem ai bấm, quy tắc và luồng chạy sau.</p>
+    <dl>
+      <dt>Viền liền</dt><dd>Chuyển qua hồ sơ có người duyệt.</dd>
+      <dt>Viền đứt</dt><dd>Chuyển qua biểu mẫu hoặc hộp thoại, không cần duyệt.</dd>
+    </dl>
+    <p>Khi lưu, mọi trạng thái phải đến được từ Dòng mới và có ít nhất một trạng thái kết thúc; hai lỗi này chặn lưu. Cảnh báo (ví dụ Nháp chưa có đường Hủy) không chặn.</p>
+    <h3>Xem trước với vai trò</h3>
+    <p>Mũi tên vai trò đó không bấm được hiện mờ; thanh bên và mục Hồ sơ chờ duyệt đổi theo vai trò.</p>
+    <h3>Tuyến duyệt và kết quả</h3>
+    <p>Kết quả áp vào bảng bằng luồng "Áp kết quả…" sau khi hồ sơ được duyệt xong; không loại hồ sơ nào áp thẳng khi duyệt.</p>
+    <p>Duyệt và trả lại luôn do người bấm. Không luồng, trợ lý hay API nào tự duyệt. Quyết định duyệt không hoàn tác được.</p>
+  </>
+);
+
 function useGvWorkflow() {
-  const [viewState, setState] = useMergeState(() => ({ role: 'Lãnh đạo', edge: 'duyetht', type: 'giahan', q: 'hoanthanh', stars: 0, mode: '', reason: '', err: '', done: '' }));
+  const [viewState, setState] = useMergeState(() => ({ tab: 'diagram', role: 'Lãnh đạo', edge: 'duyetht', type: 'giahan', q: 'hoanthanh', stars: 0, mode: '', reason: '', err: '', done: '' }));
   function reset(extra) {
-  setState({ stars: 0, mode: '', reason: '', err: '', done: '', ...extra });
+    setState({ stars: 0, mode: '', reason: '', err: '', done: '', ...extra });
   }
   const s = viewState;
-  const nodes = NODES.map((n) => ({ ...n, dot: ST[n.name][2], cls: NODE + (n.end ? ' [box-shadow:0_0_0_3px_#fff,0_0_0_4.5px_#d7dce4]' : ' [box-shadow:0_2px_6px_rgb(16_24_40_/_.06)]') }));
+  const nodes = NODES.map((n) => ({ ...n, dot: ST[n.name][1], cls: NODE + (n.end ? ' outline outline-1 outline-offset-2 outline-line-strong' : '') }));
   const can = CAN[s.role] || [];
-  const edges = EDGES.map((e) => ({ ...e, cls: LB + (e.kind === 'form' ? ' border-dashed' : '') + (s.edge === e.id ? ' bg-primary border-primary text-white' : ' bg-white border-[#d7dce4] text-fg hover:border-primary hover:text-primary' + (can.indexOf(e.id) < 0 ? ' opacity-35' : '')), pick: () => setState({ edge: e.id, type: e.type || viewState.type }) }));
+  const edges = EDGES.map((e) => ({ ...e, on: s.edge === e.id, cls: LB + (e.kind === 'form' ? ' border-dashed' : '') + (s.edge === e.id ? ' bg-primary border-primary text-white' : ' bg-white border-line-strong text-fg hover:border-primary hover:text-primary' + (can.indexOf(e.id) < 0 ? ' opacity-35' : '')), pick: () => setState({ edge: e.id, type: e.type || viewState.type }) }));
   const e = EDGES.find((x) => x.id === s.edge) || EDGES[0];
   const selE = {
     ...e,
-    fromBg: ST[e.from][0], fromFg: ST[e.from][1], toBg: ST[e.to][0], toFg: ST[e.to][1],
+    fromCls: 'chip whitespace-nowrap ' + ST[e.from][0], toCls: 'chip whitespace-nowrap ' + ST[e.to][0],
     off: can.indexOf(e.id) < 0, offText: 'Không có với ' + s.role,
     routeBtn: e.type ? 'Sửa tuyến duyệt' : 'Không có tuyến duyệt',
-    goRoute: () => { if (e.type) setState({ type: e.type }); }
+    hasRoute: !!e.type,
+    goRoute: () => { if (e.type) setState({ type: e.type, tab: 'routes' }); }
   };
-  const types = TYPES.map((t) => ({ name: t.name, sub: t.form + ' · ' + t.levels.length + ' cấp', cls: TYPE + (s.type === t.id ? ' bg-primary-50' : ' bg-transparent hover:bg-bg'),
-    bcls: 'text-sm font-semibold flex gap-1.5 items-center ' + (s.type === t.id ? 'text-primary' : 'text-strong'), pick: () => setState({ type: t.id }) }));
+  const types = TYPES.map((t) => ({ id: t.id, name: t.name, sub: t.form + ' · ' + t.levels.length + ' cấp', on: s.type === t.id, cls: TYPE + (s.type === t.id ? ' bg-primary-50' : ' bg-transparent hover:bg-hover'),
+    bcls: 'text-sm font-medium ' + (s.type === t.id ? 'text-primary' : 'text-strong'), pick: () => setState({ type: t.id }) }));
   const t = TYPES.find((x) => x.id === s.type) || TYPES[0];
   const ty = { ...t, routeNote: t.routeNote || '', hasNote: !!t.routeNote, nLv: t.levels.length + ' cấp', rules: t.rules.map((r) => ({ t: r.t, s: r.s })) };
   const queues = QUEUES.map((q) => {
     const n = q.n - (s.done && s.q === q.id ? 1 : 0);
-    return { name: q.name, n: String(n), sub: q.sub, cls: Q + ' min-h-21' + (s.q === q.id ? ' border-primary [box-shadow:0_0_0_3px_#e8edf8]' : ' border-line-strong hover:border-primary-200') + (q.n === 0 ? ' opacity-50 bg-subtle-bg cursor-default' : ' bg-white cursor-pointer'), pick: () => { if (q.n > 0) reset({ q: q.id }); } };
+    return { id: q.id, name: q.name, n, sub: q.sub, on: s.q === q.id, zero: q.n === 0, pick: () => { if (q.n > 0) reset({ q: q.id }); } };
   });
+  const pending = queues.reduce((a, q) => a + q.n, 0);
   const list = ITEMS[s.q] || [];
   const items = list.map((it, i) => {
     const open = i === 0;
     let state = it.state, chip = 'chip chip-warn';
     if (open && s.done === 'ok') { state = 'Đã duyệt'; chip = 'chip chip-ok'; }
     if (open && s.done === 'ret') { state = 'Đã trả lại'; chip = 'chip chip-plain'; }
-    return { ...it, open, cls: 'grid grid-cols-[86px_minmax(0,1fr)_170px_120px] gap-3 items-center py-2.75 px-4 border-t border-t-line first:border-t-0 text-sm' + (open ? ' bg-primary-50' : ''), chip, state, kv: (it.kv || []).map((k) => ({ k: k.k, v: k.v, editable: !!k.editable })), hasFile: !!it.file, file: it.file || '' };
+    return { ...it, open, key: it.code + i, chip, state, kv: (it.kv || []).map((k) => ({ k: k.k, v: k.v, editable: !!k.editable })), hasFile: !!it.file, file: it.file || '' };
   });
   const needStars = s.q === 'hoanthanh' && !s.done && s.mode !== 'ret';
   const isRet = s.mode === 'ret' && !s.done;
   return {
     nav: gvNav('proc', ROLE6[s.role]), who: WHO[s.role],
+    tabs: TABS.map(([k, label]) => ({ k, label, on: s.tab === k, pick: () => setState({ tab: k }), n: k === 'routes' ? TYPES.length : k === 'queue' && s.role === 'Lãnh đạo' ? pending : null })),
+    isDiagram: s.tab === 'diagram', isRoutes: s.tab === 'routes', isQueue: s.tab === 'queue',
     hasQueue: s.role === 'Lãnh đạo', noQueue: s.role !== 'Lãnh đạo',
-    roles: ROLES.map((r) => ({ label: r, cls: s.role === r ? 'on' : '', pick: () => setState({ role: r }) })),
+    roles: ROLES.map((r) => ({ label: r, on: s.role === r, pick: () => setState({ role: r }) })),
     nodes, edges, selE,
     types, ty,
-    queues, items,
+    queues, items, qName: (QUEUES.find((q) => q.id === s.q) || QUEUES[0]).name,
     needStars,
-    stars: [1, 2, 3, 4, 5].map((n) => ({ cls: 'w-7.5 h-7.5 border-0 rounded-lg bg-transparent text-xl leading-none cursor-pointer hover:bg-bg ' + (n <= s.stars ? 'text-[#e8a33d]' : 'text-[#d0d4db]'), label: n + ' sao', pick: () => setState({ stars: n, err: '' }) })),
+    stars: [1, 2, 3, 4, 5].map((n) => ({ on: n <= s.stars, label: n + ' sao', checked: n === s.stars, pick: () => setState({ stars: n, err: '' }) })),
     starText: s.stars ? 'Bạn chấm ' + s.stars + ' sao · người báo tự chấm 4 sao' : 'Chưa chấm · người báo tự chấm 4 sao',
     isRet, notRet: !isRet,
     showBtns: !s.done,
@@ -266,302 +290,329 @@ function useGvWorkflow() {
       if (!st.reason.trim()) { setState({ err: 'Nhập lý do trả lại.' }); return; }
       setState({ done: 'ret', err: '' });
     },
-    hasDone: !!s.done,
-    doneCls: s.done === 'ok' ? 'callout info' : 'callout warn',
+    hasDone: !!s.done, doneOk: s.done === 'ok',
     doneText: s.done === 'ok' ? DONE_OK[s.q].replace('{s}', String(s.stars)) : s.done === 'ret' ? 'Đã trả lại với lý do "' + s.reason + '". Người nộp nhận thông báo; công việc giữ nguyên trạng thái trước khi nộp.' : ''
   };
 }
 
 export default function GvWorkflow() {
-  const { nav, who, roles, nodes, edges, selE, types, ty, noQueue, hasQueue, queues, items, needStars, stars, starText, isRet, setReason, quick, hasReason, reason, hasErr, err, showBtns, notRet, approve, approveLabel, startRet, sendRet, cancelRet, hasDone, doneCls, doneText } = useGvWorkflow();
+  const { nav, who, tabs, isDiagram, isRoutes, isQueue, roles, nodes, edges, selE, types, ty, noQueue, hasQueue, queues, qName, items, needStars, stars, starText, isRet, setReason, quick, hasReason, reason, hasErr, err, showBtns, notRet, approve, approveLabel, startRet, sendRet, cancelRet, hasDone, doneOk, doneText } = useGvWorkflow();
   return (
     <Shell nav={nav} who={who} badge="chip">
       <main className="content">
-        <div className="page gap-3.5">
-          <header className="page-head">
-            <div>
-              <p className="eyebrow">Phòng Tổng hợp › Quy trình</p>
-              <h1 className="flex gap-2.5 items-center">Quy trình công việc <span className="chip chip-info text-xs">Thuộc gói Giao việc</span></h1>
-              <p className="sub">Trạng thái công việc và các bước chuyển giữa chúng.</p>
-            </div>
-            <span className="grow" />
-            <div className="flex gap-2 items-center">
-              <span className="small muted whitespace-nowrap">Xem trước với vai trò</span>
-              <div className="segmented grid-cols-[repeat(3,auto)]">
-                {(roles || []).map((r, i_r) => (
-                  <button key={i_r} className={`${r.cls} py-0 px-3`} type="button" onClick={r.pick}>{r.label}</button>
+        <div className="page gap-4">
+          <PageHeader
+            crumbs={["Phòng Tổng hợp", ["Quy trình", "#/GvProcesses"]]}
+            title="Quy trình công việc"
+            status={<Badge>Thuộc gói Giao việc</Badge>}
+            help={HELP}
+            actions={
+              <>
+                <div className="flex gap-2 items-center">
+                  <span className="text-sm text-muted whitespace-nowrap">Xem trước với vai trò</span>
+                  <div className="segmented" role="radiogroup" aria-label="Xem trước với vai trò">
+                    {(roles || []).map((r) => (
+                      <button key={r.label} className={r.on ? 'on' : ''} type="button" role="radio" aria-checked={r.on} onClick={r.pick}>{r.label}</button>
+                    ))}
+                  </div>
+                </div>
+                <button className="btn primary" type="button">Lưu quy trình</button>
+              </>
+            }
+            tabs={
+              <div className="tabs" role="tablist" aria-label="Phần của quy trình">
+                {(tabs || []).map((t) => (
+                  <button key={t.k} className={t.on ? 'on' : ''} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
+                    {t.label}{t.n ? <span className="tab-count">{t.n}</span> : null}
+                  </button>
                 ))}
               </div>
-            </div>
-            <button className="btn primary" type="button">Lưu quy trình</button>
-          </header>
-          <div className="grid grid-cols-[minmax(0,1fr)_336px] gap-3.5 items-start">
-            <div>
-              <div className="relative h-120 border border-line-strong rounded-lg bg-subtle-bg bg-[radial-gradient(#d5dae2_1px,transparent_1px)] bg-size-[18px_18px] overflow-hidden" aria-label="Sơ đồ trạng thái công việc">
-                <svg className="absolute inset-0 pointer-events-none" width="766" height="480" viewBox="0 0 766 480" aria-hidden="true">
-                  <defs>
-                    <marker id="gwa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                      <path d="M0,0 L10,5 L0,10 z" fill="#8f97a3" />
-                    </marker>
-                  </defs>
-                  <g fill="none" stroke="#8f97a3" strokeWidth="1.6" markerEnd="url(#gwa)">
-                    <path d="M170,62 L292,62" />
-                    <path d="M296,90 L174,90" />
-                    <path d="M376,102 L376,196" />
-                    <path d="M150,231 L292,231" />
-                    <path d="M456,218 L580,218" />
-                    <path d="M584,246 L460,246" />
-                    <path d="M673,262 L673,366" />
-                    <path d="M376,262 L376,366" />
-                    <path d="M424,200 C424,150 500,150 500,192 C500,206 482,210 460,210" />
-                  </g>
-                </svg>
-                <div className="absolute top-2.5 right-2.5 flex gap-1 bg-white border border-line-strong rounded-lg p-0.75 [box-shadow:0_2px_8px_rgb(16_24_40_/_.06)] z-[3]">
-                  <button className={TOOL} type="button">+ Trạng thái</button>
-                  <button className={TOOL} type="button">+ Mũi tên</button>
-                  <button className={TOOL} type="button">100%</button>
-                </div>
-                <div className="absolute left-2.5 top-54 w-35 h-7.5 border-[1.5px] border-dashed border-line-strong rounded-full bg-white flex items-center justify-center gap-1.5 text-xs text-subtle z-[2]">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 4h14v16H5zM8 9h8M8 13h8" />
+            }
+          />
+          {isDiagram ? (
+            <div className="grid grid-cols-[minmax(0,1fr)_312px] gap-4 items-start">
+              <div className="flex flex-col gap-2 min-w-0">
+                <div className="relative h-120 border border-line rounded-lg bg-subtle-bg bg-[radial-gradient(var(--border-strong)_1px,transparent_1px)] bg-size-[18px_18px] overflow-auto" aria-label="Sơ đồ trạng thái công việc">
+                  <svg className="absolute inset-0 pointer-events-none" width="766" height="480" viewBox="0 0 766 480" aria-hidden="true">
+                    <defs>
+                      <marker id="gwa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                        <path d="M0,0 L10,5 L0,10 z" className="fill-faint" />
+                      </marker>
+                    </defs>
+                    <g fill="none" strokeWidth="1.6" markerEnd="url(#gwa)" className="stroke-faint">
+                      <path d="M170,62 L292,62" />
+                      <path d="M296,90 L174,90" />
+                      <path d="M376,102 L376,196" />
+                      <path d="M150,231 L292,231" />
+                      <path d="M456,218 L580,218" />
+                      <path d="M584,246 L460,246" />
+                      <path d="M673,262 L673,366" />
+                      <path d="M376,262 L376,366" />
+                      <path d="M424,200 C424,150 500,150 500,192 C500,206 482,210 460,210" />
+                    </g>
                   </svg>
-                  Dòng mới
-                </div>
-                {(nodes || []).map((n, i_n) => (
-                  <div key={i_n} className={n.cls} title="Kéo để di chuyển" style={{ left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px` }}>
-                    <i className="absolute left-2.25 top-1/2 w-2 h-2 -mt-1 rounded-full" style={{ background: `${n.dot}` }} />
-                    <span className="absolute right-2 top-2 text-[#c3c8d0] text-xs tracking-[-1px] leading-none">⋮⋮</span>
-                    <b className="text-sm font-semibold text-strong leading-[1.25]">{n.name}</b>
-                    <small className="text-xs text-muted overflow-hidden text-ellipsis">{n.sub}</small>
-                    <span className="absolute -right-1.25 top-1/2 -mt-1 w-2 h-2 rounded-full bg-white border-[1.5px] border-line-strong" />
+                  <div className="absolute top-2.5 right-2.5 flex gap-0.5 bg-white border border-line rounded-md p-0.5 shadow-pop z-[3]" role="toolbar" aria-label="Công cụ sơ đồ">
+                    <button className="btn ghost sm" type="button"><Icon d={IC.plus} size={14} />Trạng thái</button>
+                    <button className="btn ghost sm" type="button"><Icon d={IC.plus} size={14} />Mũi tên</button>
+                    <button className="btn ghost sm tabular-nums" type="button" aria-label="Thu phóng 100%">100%</button>
                   </div>
-                ))}
-                {(edges || []).map((e, i_e) => (
-                  <Fragment key={i_e}>
-                    {" "}
-                    <button className={e.cls} type="button" onClick={e.pick} style={{ left: `${e.x}px`, top: `${e.y}px` }}>{e.label}</button>
-                    {" "}
-                  </Fragment>
-                ))}
-                <div className="absolute left-3 bottom-2.5 text-xs text-muted bg-[rgb(255_255_255_/_.9)] rounded-lg py-0.75 px-2 z-[3]">Viền liền: qua hồ sơ có duyệt · Viền đứt: biểu mẫu, hộp thoại</div>
-              </div>
-              <div className="flex gap-1.5 flex-wrap mt-2">
-                <span className="chip chip-ok">✓ Trạng thái nào cũng đến được</span>
-                {" "}
-                <span className="chip chip-ok">✓ 2 trạng thái kết thúc: Hoàn thành, Đã hủy</span>
-                {" "}
-                <span className="chip chip-ok">✓ Mọi mũi tên của Chuyên viên đi qua hồ sơ có người duyệt</span>
-                {" "}
-                <span className="chip chip-warn">Nháp chưa có đường Hủy</span>
-              </div>
-            </div>
-            <div className="border border-line-strong rounded-lg bg-white [box-shadow:0_10px_28px_rgb(16_24_40_/_.08)] p-3.5 flex flex-col gap-2.5">
-              <div className="flex gap-1.5 items-center flex-wrap text-xs">
-                {selE.off ? (
-                  <span className="chip chip-plain text-xs mr-1">{selE.offText}</span>
-                ) : null}
-                <span className="inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap" style={{ background: `${selE.fromBg}`, color: `${selE.fromFg}` }}>{selE.from}</span>
-                <span className="muted">→</span>
-                <span className="inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap" style={{ background: `${selE.toBg}`, color: `${selE.toFg}` }}>{selE.to}</span>
-              </div>
-              <h3 className="m-0 text-base font-semibold text-strong">{selE.title}</h3>
-              <dl className={KV}>
-                <div><dt>Ai bấm</dt><dd>{selE.who}</dd></div>
-                <div><dt>Qua</dt><dd>{selE.via}</dd></div>
-                <div><dt>Quy tắc</dt><dd>{selE.rule}</dd></div>
-                <div><dt>Tuyến duyệt</dt><dd>{selE.route}</dd></div>
-                <div><dt>Sau khi chuyển</dt><dd>{selE.after}</dd></div>
-                <div><dt>Luồng chạy sau</dt><dd>{selE.flow}</dd></div>
-              </dl>
-              <div className="flex gap-2 flex-wrap">
-                <button className="btn sm" type="button">Sửa biểu mẫu</button>
-                <button className="btn sm" type="button" onClick={selE.goRoute}>{selE.routeBtn}</button>
-              </div>
-            </div>
-          </div>
-          <div className={SEC} id="gw-route">
-            <b className={SEC_B}>Loại hồ sơ và tuyến duyệt</b>
-            <span className={SEC_LN} />
-            <span className="small muted">Kết quả áp vào bảng bằng luồng sau khi hồ sơ được duyệt xong</span>
-          </div>
-          <div className="grid grid-cols-[250px_minmax(0,1fr)] gap-3.5 items-start">
-            <div className="border border-line rounded-lg bg-white p-1.5 flex flex-col gap-0.5">
-              {(types || []).map((t, i_t) => (
-                <button key={i_t} className={t.cls} type="button" onClick={t.pick}><b className={t.bcls}>{t.name}</b><small className="text-xs text-muted">{t.sub}</small></button>
-              ))}
-            </div>
-            <div className="border border-line rounded-lg bg-white p-4 flex flex-col gap-3.5">
-              <div className="row-between">
-                <div><h3 className="m-0 text-lg text-strong">{ty.name}</h3><div className="small muted">{ty.desc}</div></div>
-                <div className="flex gap-1.5 flex-wrap">
-                  <span className="chip chip-plain">Biểu mẫu: {ty.form}</span>
-                  <span className="chip chip-info">Đích: hồ sơ</span>
-                  <span className="chip chip-plain">Gói {ty.mod}</span>
-                </div>
-              </div>
-              <div>
-                <p className="text-xs font-semibold tracking-[.04em] uppercase text-muted mt-0 mb-1.5 mx-0">Tuyến duyệt · {ty.nLv}</p>
-                <div className="flex gap-0 items-stretch flex-nowrap overflow-x-auto">
-                  <div className={LVC + ' w-47.5 bg-subtle-bg border-dashed text-subtle'}><span className={LVC_K}>Người nộp</span><b className={LVC_B}>{ty.submitter}</b><span>{ty.submitNote}</span></div>
-                  {(ty.levels || []).map((l, i_l) => (
-                    <Fragment key={i_l}>
-                      <div className="w-7 flex-none flex items-center justify-center text-muted">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M5 12h14M13 6l6 6-6 6" />
-                        </svg>
-                      </div>
-                      <div className={LVC + ' w-47.5 bg-white text-subtle'}>
-                        <span className={LVC_K}>{l.k}</span>
-                        <b className={LVC_B}>{l.who}</b>
-                        <span>{l.how}</span>
-                        <span>{l.edit}</span>
-                        <span>Trả lại: bắt buộc lý do · Hạn xử lý {l.sla}</span>
-                      </div>
-                    </Fragment>
-                  ))}
-                  <div className="w-7 flex-none flex items-center justify-center text-muted" />
-                  <div className={LVC + ' w-25 bg-white border-dashed items-center justify-center text-primary cursor-pointer font-medium'}>+ Thêm cấp</div>
-                </div>
-                {ty.hasNote ? (
-                  <div className="small muted mt-1.5">{ty.routeNote}</div>
-                ) : null}
-              </div>
-              <div className="grid grid-cols-2 gap-3.5">
-                <div>
-                  <p className="text-xs font-semibold tracking-[.04em] uppercase text-muted mt-0 mb-1.5 mx-0">Quy tắc khi nộp</p>
-                  <ul className="chk-list compact">
-                    {(ty.rules || []).map((r, i_r) => (
-                      <li key={i_r} className="chk chk-ok">
-                        <span className="chk-icon">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M5 12l5 5 9-10" />
-                          </svg>
-                        </span>
-                        <span><b className="text-sm">{r.t}</b><small className="muted">{r.s}</small></span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold tracking-[.04em] uppercase text-muted mt-0 mb-1.5 mx-0">Sau khi duyệt xong</p>
-                  <div className="border border-line rounded-lg overflow-hidden">
-                    {(ty.after || []).map((a, i_a) => (
-                      <div key={i_a} className="grid grid-cols-[minmax(0,1fr)_20px_minmax(0,1.1fr)] gap-2 items-center py-1.75 px-2.5 border-t border-t-line first:border-t-0 text-xs"><span className="text-strong font-medium">{a.f}</span><span className="muted">←</span><span className="text-subtle">{a.v}</span></div>
-                    ))}
+                  <div className="absolute left-2.5 top-54 w-35 h-7.5 border border-dashed border-line-strong rounded-full bg-white flex items-center justify-center gap-1.5 text-xs text-subtle z-[2]">
+                    <Icon d="M5 4h14v16H5zM8 9h8M8 13h8" size={13} />
+                    Dòng mới
                   </div>
-                  <div className="small muted mt-1.5">{ty.afterNote}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className={SEC}><b className={SEC_B}>Hồ sơ chờ duyệt</b><span className={SEC_LN} /></div>
-          {noQueue ? (
-            <div className="border border-line-strong rounded-lg py-3 px-3.5 flex flex-col gap-0.5 min-h-0 opacity-50 bg-subtle-bg cursor-default hover:border-primary-200"><small className={Q_SMALL}>Không có hồ sơ chờ bạn duyệt.</small></div>
-          ) : null}
-          {hasQueue ? (
-            <>
-              <div className="grid grid-cols-5 gap-2.5">
-                {(queues || []).map((q, i_q) => (
-                  <button key={i_q} className={q.cls} type="button" onClick={q.pick}><small className={Q_SMALL}>{q.name}</small><b className="text-2xl font-bold text-strong leading-[1.15] tabular-nums">{q.n}</b><span className="text-xs text-muted truncate">{q.sub}</span></button>
-                ))}
-              </div>
-              <div className="border border-line rounded-lg bg-white overflow-hidden">
-                {(items || []).map((it, i_it) => (
-                  <Fragment key={i_it}>
-                    <div className={it.cls}>
-                      <span className="font-semibold text-strong">{it.code}</span>
-                      <span><b className="font-medium text-strong">{it.title}</b><br /><small className="muted">{it.meta}</small></span>
-                      <span className="small">{it.who}</span>
-                      <span><span className={it.chip}>{it.state}</span></span>
+                  {(nodes || []).map((n) => (
+                    <div key={n.name} className={n.cls} title="Kéo để di chuyển" style={{ left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px` }}>
+                      <i className="absolute left-2.25 top-1/2 w-2 h-2 -mt-1 rounded-full" style={{ background: n.dot }} />
+                      <Icon d={GRIP} size={14} stroke={2.6} className="absolute right-1.5 top-1.5 text-faint" />
+                      <b className="text-sm font-semibold text-strong leading-[1.25]">{n.name}</b>
+                      <small className="text-xs text-muted overflow-hidden text-ellipsis">{n.sub}</small>
+                      <span className="absolute -right-1.25 top-1/2 -mt-1 w-2 h-2 rounded-full bg-white border border-line-strong" />
                     </div>
-                    {it.open ? (
-                      <div className="grid grid-cols-[minmax(0,1fr)_360px] gap-4 pt-3.5 pb-4 px-4 border-t border-t-line-strong bg-[#fbfcfe]">
-                        <div className="flex flex-col gap-2.5">
-                          <dl className={KV}>
-                            {(it.kv || []).map((k, i_k) => (
-                              <div key={i_k}>
-                                <dt>{k.k}</dt>
-                                <dd>
-                                  {k.v}
-                                  {k.editable ? (
-                                    <span className="inline-flex gap-1 items-center text-xs text-primary bg-primary-100 rounded-md py-0 px-1.5 ml-1.5">✎ Sửa được</span>
-                                  ) : null}
-                                </dd>
-                              </div>
-                            ))}
-                          </dl>
-                          {it.hasFile ? (
-                            <div className="flex gap-2 items-center border border-line rounded-lg py-1.75 px-2.5 text-xs bg-white">
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
-                              </svg>
-                              <span>{it.file}</span>
-                            </div>
-                          ) : null}
-                          <div className="small muted">{it.afterText}</div>
-                        </div>
-                        <div className="border border-line-strong rounded-xl bg-white p-3 flex flex-col gap-2.5">
-                          {needStars ? (
-                            <div>
-                              <div className="small font-semibold text-strong mb-1">Chấm hoàn thành (bắt buộc)</div>
-                              <div className="flex gap-0.5" role="radiogroup" aria-label="Số sao">
-                                {(stars || []).map((st, i_st) => (
-                                  <button key={i_st} className={st.cls} type="button" onClick={st.pick} aria-label={st.label}>★</button>
-                                ))}
-                              </div>
-                              <div className="small muted">{starText}</div>
-                            </div>
-                          ) : null}
-                          {isRet ? (
-                            <div className="flex flex-col gap-1.5">
-                              <label className="small font-semibold text-strong" htmlFor="gw-reason">Lý do trả lại (bắt buộc)</label>
-                              {" "}
-                              <textarea className="input" id="gw-reason" rows="2" placeholder="Ghi rõ cần bổ sung gì" onInput={setReason} onChange={setReason} />
-                              <div className="flex gap-1.5 flex-wrap">
-                                {(quick || []).map((r, i_r) => (
-                                  <button key={i_r} className="border border-line-strong rounded-full bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs py-0.75 px-2.5 cursor-pointer text-subtle hover:border-primary hover:text-primary" type="button" onClick={r.pick}>{r.t}</button>
-                                ))}
-                              </div>
-                              {hasReason ? (
-                                <div className="small muted">Sẽ gửi: "{reason}"</div>
-                              ) : null}
-                            </div>
-                          ) : null}
-                          {hasErr ? (
-                            <div className="flex gap-1.5 items-center text-xs text-error bg-error-bg rounded-lg py-1.5 px-2.25" role="alert">
-                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d="M12 3 2 20h20zM12 10v4M12 17h.01" />
-                              </svg>
-                              {err}
-                            </div>
-                          ) : null}
-                          {showBtns ? (
-                            <div className="flex gap-2 flex-wrap">
-                              {notRet ? (
-                                <>
-                                  <button className="btn sm primary" type="button" onClick={approve}>{approveLabel}</button>
-                                  <button className="btn sm" type="button" onClick={startRet}>Trả lại</button>
-                                </>
-                              ) : null}
-                              {" "}
-                              {isRet ? (
-                                <>
-                                  <button className="btn sm primary" type="button" onClick={sendRet}>Gửi trả lại</button>
-                                  <button className="btn sm ghost" type="button" onClick={cancelRet}>Thôi</button>
-                                </>
-                              ) : null}
-                            </div>
-                          ) : null}
-                          {hasDone ? (
-                            <div className={doneCls}><span>{doneText}</span></div>
-                          ) : null}
-                        </div>
-                      </div>
-                    ) : null}
-                  </Fragment>
-                ))}
+                  ))}
+                  {(edges || []).map((e) => (
+                    <button key={e.id} className={e.cls} type="button" aria-pressed={e.on} onClick={e.pick} style={{ left: `${e.x}px`, top: `${e.y}px` }}>{e.label}</button>
+                  ))}
+                  <div className="absolute left-3 bottom-2.5 text-xs text-muted bg-white/90 rounded-md py-0.5 px-2 z-[3]">Viền liền: qua hồ sơ có duyệt · Viền đứt: biểu mẫu, hộp thoại</div>
+                </div>
+                <ul className="list-none m-0 p-0 flex gap-x-4 gap-y-1 flex-wrap text-xs" aria-label="Kiểm tra sơ đồ">
+                  {CHECKS.map((c) => (
+                    <li key={c.t} className={`inline-flex items-center gap-1.5 ${c.ok ? 'text-success' : 'text-warning'}`}>
+                      <Icon d={c.ok ? IC.check : IC.alert} size={14} stroke={2} />{c.t}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </>
+              <aside className={PANEL + ' p-4 flex flex-col gap-3'} aria-label="Mũi tên đang chọn">
+                <div className="flex gap-1.5 items-center flex-wrap text-xs">
+                  <span className={selE.fromCls}>{selE.from}</span>
+                  <Icon d="M5 12h14M13 6l6 6-6 6" size={14} className="text-muted" />
+                  <span className={selE.toCls}>{selE.to}</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <h2 className="m-0 text-base font-semibold text-strong flex-1">{selE.title}</h2>
+                  {selE.off ? <span className="chip chip-plain flex-none">{selE.offText}</span> : null}
+                </div>
+                <dl className={KV}>
+                  <div><dt>Ai bấm</dt><dd>{selE.who}</dd></div>
+                  <div><dt>Qua</dt><dd>{selE.via}</dd></div>
+                  <div><dt>Quy tắc</dt><dd>{selE.rule}</dd></div>
+                  <div><dt>Tuyến duyệt</dt><dd>{selE.route}</dd></div>
+                  <div><dt>Sau khi chuyển</dt><dd>{selE.after}</dd></div>
+                  <div><dt>Luồng chạy sau</dt><dd>{selE.flow}</dd></div>
+                </dl>
+                <div className="flex gap-2 flex-wrap pt-3 border-t border-line">
+                  <button className="btn sm" type="button">Sửa biểu mẫu</button>
+                  <button className="btn sm" type="button" onClick={selE.goRoute} disabled={!selE.hasRoute}>{selE.routeBtn}</button>
+                </div>
+              </aside>
+            </div>
+          ) : null}
+          {isRoutes ? (
+            <div className="grid grid-cols-[248px_minmax(0,1fr)] gap-4 items-start">
+              <nav className={PANEL + ' p-1.5'} aria-label="Loại hồ sơ">
+                <ul className="list-none m-0 p-0 flex flex-col gap-0.5">
+                  {(types || []).map((t) => (
+                    <li key={t.id}><button className={t.cls} type="button" aria-current={t.on ? 'true' : undefined} onClick={t.pick}><span className={t.bcls}>{t.name}</span><small className="text-xs text-muted">{t.sub}</small></button></li>
+                  ))}
+                </ul>
+              </nav>
+              <section className={PANEL}>
+                <div className="flex gap-3 items-start flex-wrap px-4 py-3 border-b border-line">
+                  <div className="min-w-0 flex-1">
+                    <h2 className="m-0 text-base font-semibold text-strong">{ty.name}</h2>
+                    <p className="m-0 text-sm text-muted">{ty.desc}</p>
+                  </div>
+                  <div className="flex gap-1.5 flex-wrap">
+                    <span className="chip chip-plain">Biểu mẫu: {ty.form}</span>
+                    <span className="chip chip-info">Đích: hồ sơ</span>
+                    <span className="chip chip-plain">Gói {ty.mod}</span>
+                  </div>
+                </div>
+                <div className="px-4 pt-3 pb-1 flex items-center gap-2">
+                  <h3 className={H2}>Tuyến duyệt</h3><span className="text-xs text-muted">{ty.nLv}</span>
+                  <button className="btn ghost sm ml-auto" type="button"><Icon d={IC.plus} size={14} />Thêm cấp</button>
+                </div>
+                <table className="table small w-full">
+                  <thead>
+                    <tr>
+                      <th className="text-left w-16 pl-4">Thứ tự</th>
+                      <th className="text-left w-52">Ai</th>
+                      <th className="text-left">Cách lấy người</th>
+                      <th className="text-left">Được làm</th>
+                      <th className="text-left w-44">Trả lại, hạn xử lý</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="pl-4"><span className="chip chip-plain">Người nộp</span></td>
+                      <td className="font-medium text-strong">{ty.submitter}</td>
+                      <td className="text-muted">Người gửi hồ sơ</td>
+                      <td className="text-subtle">{ty.submitNote}</td>
+                      <td className="text-muted">Không có</td>
+                    </tr>
+                    {(ty.levels || []).map((l) => (
+                      <tr key={l.k}>
+                        <td className="pl-4"><span className="chip chip-info">{l.k}</span></td>
+                        <td className="font-medium text-strong">{l.who}</td>
+                        <td className="text-subtle">{l.how}</td>
+                        <td className="text-subtle">{l.edit}</td>
+                        <td className="text-subtle">Bắt buộc lý do · {l.sla}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {ty.hasNote ? <p className="m-0 px-4 py-2 text-sm text-muted border-t border-line">{ty.routeNote}</p> : null}
+                <div className="grid grid-cols-2 border-t border-line">
+                  <div className="p-4 flex flex-col gap-2">
+                    <h3 className={H2}>Quy tắc khi nộp</h3>
+                    <ul className="list-none m-0 p-0 flex flex-col gap-2">
+                      {(ty.rules || []).map((r) => (
+                        <li key={r.t} className="flex gap-2 items-start text-sm">
+                          <Icon d={IC.check} size={16} stroke={2} className="text-success flex-none mt-px" />
+                          <span className="min-w-0"><span className="block text-strong">{r.t}</span>{r.s ? <span className="block text-xs text-muted">{r.s}</span> : null}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="p-4 flex flex-col gap-2 border-l border-line">
+                    <h3 className={H2}>Sau khi duyệt xong</h3>
+                    <dl className="m-0 flex flex-col text-sm">
+                      {(ty.after || []).map((a) => (
+                        <div key={a.f} className="grid grid-cols-[minmax(0,1fr)_16px_minmax(0,1.2fr)] gap-2 items-baseline py-1.5 border-t border-line first:border-t-0">
+                          <dt className="text-strong font-medium">{a.f}</dt><span className="text-muted" aria-hidden="true">←</span><dd className="m-0 text-subtle">{a.v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="m-0 text-xs text-muted">{ty.afterNote}</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          ) : null}
+          {isQueue && noQueue ? (
+            <div className={PANEL}><EmptyState title="Không có hồ sơ chờ bạn duyệt." /></div>
+          ) : null}
+          {isQueue && hasQueue ? (
+            <div className="grid grid-cols-[248px_minmax(0,1fr)] gap-4 items-start">
+              <nav className={PANEL + ' p-1.5'} aria-label="Hàng chờ">
+                <ul className="list-none m-0 p-0 flex flex-col gap-0.5">
+                  {(queues || []).map((q) => (
+                    <li key={q.id}>
+                      <button className={`w-full flex items-start gap-2 py-2 px-2.5 border-0 rounded-md [font-family:inherit] text-left ${q.on ? 'bg-primary-50' : 'bg-transparent'} ${q.zero ? 'cursor-default' : 'cursor-pointer hover:bg-hover'}`} type="button" aria-current={q.on ? 'true' : undefined} disabled={q.zero} onClick={q.pick}>
+                        <span className="min-w-0 flex-1">
+                          <span className={`block text-sm font-medium ${q.zero ? 'text-muted' : q.on ? 'text-primary' : 'text-strong'}`}>{q.name}</span>
+                          <span className="block text-xs text-muted truncate">{q.sub}</span>
+                        </span>
+                        <span className={`text-sm tabular-nums ${q.zero ? 'text-faint' : 'font-semibold text-strong'}`}>{q.n}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <section className={PANEL}>
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-line"><h2 className={H2}>{qName}</h2><span className="text-xs text-muted tabular-nums">{items.length}</span></div>
+                <table className="table w-full">
+                  <thead>
+                    <tr>
+                      <th className="text-left w-24">Mã</th>
+                      <th className="text-left">Hồ sơ</th>
+                      <th className="text-left w-40">Người nộp</th>
+                      <th className="text-left w-32">Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(items || []).map((it) => (
+                      <Fragment key={it.key}>
+                        <tr className={it.open ? 'bg-primary-50' : ''}>
+                          <td className="font-medium text-strong tabular-nums">{it.code}</td>
+                          <td><span className="block font-medium text-strong">{it.title}</span><span className="block text-xs text-muted">{it.meta}</span></td>
+                          <td>{it.who}</td>
+                          <td><span className={it.chip}>{it.state}</span></td>
+                        </tr>
+                        {it.open ? (
+                          <tr>
+                            <td colSpan={4} className="p-0">
+                              <div className="grid grid-cols-[minmax(0,1fr)_340px]">
+                                <div className="p-4 flex flex-col gap-3 min-w-0">
+                                  <dl className={KV}>
+                                    {(it.kv || []).map((k) => (
+                                      <div key={k.k}>
+                                        <dt>{k.k}</dt>
+                                        <dd className="flex items-start gap-2 flex-wrap">
+                                          <span>{k.v}</span>
+                                          {k.editable ? <span className="chip chip-info"><Icon d={PEN} size={12} />Sửa được</span> : null}
+                                        </dd>
+                                      </div>
+                                    ))}
+                                  </dl>
+                                  {it.hasFile ? (
+                                    <a className="inline-flex gap-1.5 items-center text-sm self-start" href="#"><Icon d={FILE} size={16} className="text-muted" />{it.file}</a>
+                                  ) : null}
+                                  {it.afterText ? <p className="m-0 text-sm text-muted">{it.afterText}</p> : null}
+                                </div>
+                                <div className="p-4 flex flex-col gap-3 border-l border-line bg-subtle-bg">
+                                  {needStars ? (
+                                    <div className="flex flex-col gap-1">
+                                      <span className="text-sm font-medium text-strong">Chấm hoàn thành (bắt buộc)</span>
+                                      <div className="flex gap-0.5" role="radiogroup" aria-label="Số sao">
+                                        {(stars || []).map((st) => (
+                                          <button key={st.label} className={`w-8 h-8 p-0 inline-flex items-center justify-center border-0 rounded-md bg-transparent cursor-pointer hover:bg-hover ${st.on ? 'text-warning-solid' : 'text-line-strong'}`} type="button" role="radio" aria-checked={st.checked} onClick={st.pick} aria-label={st.label}>
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={STAR} /></svg>
+                                          </button>
+                                        ))}
+                                      </div>
+                                      <span className="text-xs text-muted">{starText}</span>
+                                    </div>
+                                  ) : null}
+                                  {isRet ? (
+                                    <div className="flex flex-col gap-1.5">
+                                      <label className="text-sm font-medium text-strong" htmlFor="gw-reason">Lý do trả lại (bắt buộc)</label>
+                                      <textarea className="input bg-white" id="gw-reason" rows="2" placeholder="Ghi rõ cần bổ sung gì" value={reason} onInput={setReason} onChange={setReason} aria-invalid={hasErr} />
+                                      <div className="flex gap-1.5 flex-wrap">
+                                        {(quick || []).map((r) => (
+                                          <button key={r.t} className="btn sm" type="button" onClick={r.pick}>{r.t}</button>
+                                        ))}
+                                      </div>
+                                      {hasReason ? <span className="text-xs text-muted">Sẽ gửi: "{reason}"</span> : null}
+                                    </div>
+                                  ) : null}
+                                  {hasErr ? (
+                                    <p className="af-err flex gap-1.5 items-center text-error" role="alert"><Icon d={IC.alert} size={14} />{err}</p>
+                                  ) : null}
+                                  {showBtns ? (
+                                    <div className="flex gap-2 flex-wrap">
+                                      {notRet ? (
+                                        <>
+                                          <button className="btn sm primary" type="button" onClick={approve}>{approveLabel}</button>
+                                          <button className="btn sm" type="button" onClick={startRet}>Trả lại</button>
+                                        </>
+                                      ) : null}
+                                      {isRet ? (
+                                        <>
+                                          <button className="btn sm primary" type="button" onClick={sendRet}>Gửi trả lại</button>
+                                          <button className="btn sm ghost" type="button" onClick={cancelRet}>Thôi</button>
+                                        </>
+                                      ) : null}
+                                    </div>
+                                  ) : null}
+                                  {showBtns ? <span className="text-xs text-muted">Quyết định không hoàn tác được.</span> : null}
+                                  {hasDone ? (
+                                    <p className="m-0 flex gap-2 items-start text-sm text-fg" role="status">
+                                      <Icon d={doneOk ? IC.check : IC.info} size={16} stroke={2} className={`flex-none mt-px ${doneOk ? 'text-success' : 'text-muted'}`} />
+                                      <span>{doneText}</span>
+                                    </p>
+                                  ) : null}
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        ) : null}
+                      </Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            </div>
           ) : null}
         </div>
       </main>

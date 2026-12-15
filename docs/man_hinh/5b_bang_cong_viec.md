@@ -14,7 +14,7 @@
 Lãnh đạo và chuyên viên xem, lọc công việc ở bốn kiểu xem, nhận ra ngay việc sắp và quá hạn. Người quản lý gói đọc và sửa công thức "Tình trạng thời hạn", đổi ngưỡng cảnh báo và xem trước dòng nào đổi trước khi lưu.
 
 ## Bố cục
-- **Đầu trang:** "Giao việc › Công việc" (mục đang chọn trên thanh bên: Giao việc › Công việc), tiêu đề "Công việc" kèm chip "Thuộc gói Giao việc", nút "Quyền", "Giao việc".
+- **Đầu trang:** "Giao việc › Công việc" (mục đang chọn trên thanh bên: Giao việc › Công việc), tiêu đề "Công việc" kèm chip "Thuộc gói Giao việc", nút "Hướng dẫn" (cách đọc bảng, công thức 5 nhánh, ngưỡng cảnh báo), "Quyền", "Giao việc".
 - **Dải tab bảng:** chỉ các bảng của gói `giao_viec`: Công việc (21 trường), Loại việc (4), Phiên bản công việc (8). Bảng của gói khác (Dự án, Báo cáo tuần, Hồ sơ K…) mở ở màn của gói đó hoặc ở "Bảng dữ liệu" của đơn vị.
 - **Thanh công cụ:** kiểu xem "Danh sách", "Của tôi", "Theo trạng thái", "Dòng thời gian"; nút "Lọc n", "Sắp xếp 1", "Tô màu: Tình trạng thời hạn", "Ẩn 4 trường".
 - **Dải chip lọc:** mỗi điều kiện một chip có nút × ("Đơn vị là Phòng Tổng hợp", "Hạn từ 01/10/2026"), nút "+ Thêm bộ lọc". Ở "Của tôi" thêm chip "Chủ trì hoặc Phối hợp là Người đang xem" và nhóm nút "Xem trước với" (3 chuyên viên).
@@ -23,9 +23,9 @@ Lãnh đạo và chuyên viên xem, lọc công việc ở bốn kiểu xem, nh�
   - Của tôi (thẻ): mã, chip tình trạng, tên, hạn và thời gian còn lại, tiến độ, chip trạng thái, ghi chú, nút thao tác.
   - Theo trạng thái (kanban): 6 cột theo Trạng thái, thẻ có mã, tên, chủ trì, chip tình trạng.
   - Dòng thời gian: tháng 10–12, thanh Bắt đầu → Hạn tô theo tình trạng, đoạn đỏ cho phần trễ, đoạn "→ 10/12" cho hồ sơ gia hạn đang chờ, vạch "Hôm nay 04/12".
-- **Trình soạn công thức** (mở, đóng khi bấm tiêu đề cột ƒ Tình trạng thời hạn): công thức 6 dòng tô màu cú pháp, "Kết quả: văn bản · Tô màu theo giá trị", chú giải 5 giá trị, khối "Trường công thức được dùng" (% thời gian còn lại, Ngưỡng cảnh báo, Số ngày trễ), nút "Hủy", "Lưu".
-- **Ô "Ngưỡng cảnh báo · Phòng Tổng hợp":** dòng phụ "Cài đặt gói theo đơn vị, đang kế thừa 25% của Công ty Demo. Xem trước các dòng đổi tình trạng trước khi lưu."; chọn 20% / 25% / 40% / 60% (nhãn phụ "đang dùng", "xem trước"), danh sách dòng đổi tình trạng, nút "Đặt riêng cho phòng" (chỉ hiện khi chọn giá trị khác).
-- **"Bảng liên kết với Công việc":** 8 thẻ quan hệ (Phiên bản công việc, Loại việc, Dự án, Báo cáo tuần, Hồ sơ của gói, Hồ sơ K, Tài khoản, Việc chi tiết). Gói không có bảng phòng ban: đơn vị lấy từ cây đơn vị của lõi.
+- **Trình soạn công thức** (mở, đóng khi bấm tiêu đề cột ƒ Tình trạng thời hạn): công thức 6 dòng tô màu cú pháp, "Kết quả: văn bản · Tô màu theo giá trị", chú giải 5 giá trị, khối "Trường công thức được dùng" (% thời gian còn lại, Ngưỡng cảnh báo, Số ngày trễ), nút "Hủy" (đóng trình soạn), "Lưu".
+- **Ô "Ngưỡng cảnh báo · Phòng Tổng hợp":** nút giải thích (cài đặt gói theo đơn vị; xem trước các dòng đổi tình trạng trước khi lưu), ghi chú "Kế thừa 25% của Công ty Demo"; chọn 20% / 25% / 40% / 60% (nhãn phụ "đang dùng", "xem trước"), danh sách dòng đổi tình trạng, nút "Đặt riêng cho phòng" (chỉ hiện khi chọn giá trị khác).
+- **"Bảng liên kết với Công việc":** bảng 8 quan hệ, cột Bảng, Quan hệ, Nội dung, Tác động (Phiên bản công việc, Loại việc, Dự án, Báo cáo tuần, Hồ sơ của gói, Hồ sơ K, Tài khoản, Việc chi tiết). Gói không có bảng phòng ban: đơn vị lấy từ cây đơn vị của lõi.
 
 ## Dữ liệu
 - **Bảng nội bộ "Công việc"** (`datasets`, bảng thật `kobo_data.t_<id>`, G1, ADR 0002): Mã (số tự tăng GV-xxxx), Tên, Loại việc (liên kết), Đơn vị (đơn vị lõi), Ưu tiên, Chủ trì (người), Phối hợp (nhiều người), Người giao, Bắt đầu, Hạn, Trạng thái (chọn một, 6 giá trị), Tiến độ %, Hoàn thành lúc, Nhắc gần nhất, Số lần gia hạn.
