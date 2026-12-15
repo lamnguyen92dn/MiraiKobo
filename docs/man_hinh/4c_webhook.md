@@ -7,38 +7,38 @@
 - **Đường vào:**
   - nút "Webhook N" trên thanh công cụ của bảng;
   - menu ⋮ của kiểu xem › "Webhook" (3c).
-  - Đường dẫn trên mockup: "Phòng Tổng hợp › Bảng dữ liệu › Yêu cầu sửa chữa"; thanh bên sáng mục "Bảng dữ liệu".
+  - Đường dẫn trên mockup: "Phòng Tổng hợp / Bảng dữ liệu / Yêu cầu sửa chữa"; thanh bên sáng mục "Bảng dữ liệu".
 
 ## Mục đích
 Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của một bảng thay đổi. Chỉ gửi tới máy chủ đã khai. Mỗi lần gửi đều được ký và ghi nhật ký.
 
 ## Bố cục
-- **Đầu trang:** "Webhook của bảng Yêu cầu sửa chữa", mô tả, nút "Tạo webhook".
-- **Thanh công cụ bảng:** "Lưới · Tất cả phiếu ▾", Lọc, Sắp xếp, Gom nhóm, Ẩn trường, Chia sẻ kiểu xem, "Webhook 3" (đang chọn).
-- **Danh sách "3 webhook":** "Báo hệ thống quản lý tài sản" (`tai_san`), "Đẩy tin sang Teams kênh Hành chính" (`teams_hanh_chinh`), "Báo sang kho vật tư" (POST tới `kho_vat_tu`, đã tự tắt). Mỗi webhook gồm:
-  - tên; dòng "phương thức · mã máy chủ › đường dẫn";
-  - "Gửi mọi sự kiện" hoặc "Gửi khi có N sự kiện";
-  - "Lần gọi cuối: <lúc> <mã kết quả>"; chip "Đã tự tắt" nếu có.
-- **Chi tiết webhook:** "Đang mở <tên>", chip trạng thái, thẻ "Sửa" / "Nhật ký gọi".
+- **Đầu trang:** tiêu đề "Webhook", "3 / 10 webhook của bảng", nút "Hướng dẫn" (ngăn kéo: mục đích, "Giới hạn an toàn", gọi thử), nút "Tạo webhook".
+- **Thanh công cụ bảng:** "Lưới · Tất cả phiếu", Lọc, Sắp xếp, Gom nhóm, Ẩn trường, Chia sẻ kiểu xem, "Webhook 3" (đang chọn).
+- **Danh sách webhook** (bảng, bấm một dòng để mở): "Báo hệ thống quản lý tài sản" (`tai_san`), "Đẩy tin sang Teams kênh Hành chính" (`teams_hanh_chinh`), "Báo sang kho vật tư" (POST tới `kho_vat_tu`, đã tự tắt). Cột:
+  - Tên; Đích "phương thức · mã máy chủ › đường dẫn";
+  - Sự kiện: "Gửi mọi sự kiện" hoặc "Gửi khi có N sự kiện";
+  - Lần gọi cuối: lúc và mã kết quả;
+  - Trạng thái: "Đang bật", "Đang tắt" hoặc "Đã tự tắt".
+- **Chi tiết webhook:** tên, chip trạng thái, thẻ "Sửa" / "Nhật ký gọi" (kèm số lần gọi).
 - **Thẻ Sửa:**
-  - khi tự tắt: ô cảnh báo "Webhook đã bị tắt" và nút "Bật lại";
-  - ô Tên, Phương thức, "Máy chủ đã khai" (chỉ hiện mã, chọn trong danh sách), Đường dẫn;
-  - "Tên trường trong dữ liệu gửi": công tắc "Dùng tên trường thay cho mã";
-  - "Sự kiện nào gửi webhook?": "Gửi mọi sự kiện" / "Tự chọn từng sự kiện";
-  - danh sách 10 sự kiện có ô chọn: `rows.created`, `rows.updated` (lọc "Chỉ khi các trường này đổi…", ví dụ "Khi đổi: Trạng thái, Phụ trách"), `rows.deleted`, `field.created`, `field.updated`, `field.deleted`, `view.created`, `view.updated`, `view.deleted`, `view.rows_entered` ("Chọn kiểu xem…");
-  - "Tiêu đề bổ sung": các cặp tên và giá trị, nút xóa, hàng trống để thêm;
+  - khi tự tắt: ô cảnh báo "Webhook đã tự tắt" (có liên kết mở nhật ký gọi) và nút "Bật lại";
+  - ô Tên, công tắc "Đang bật"; Phương thức, "Máy chủ đã khai" (chỉ hiện mã, chọn trong danh sách), Đường dẫn trên một hàng;
+  - công tắc "Dùng tên trường thay cho mã trong dữ liệu gửi" (gợi ý (?) có ví dụ);
+  - "Sự kiện nào gửi webhook?": nút chọn "Gửi mọi sự kiện" / "Tự chọn từng sự kiện". Chế độ mọi sự kiện ghi "Gửi mọi sự kiện của dòng, trường và kiểu xem trong bảng. Trường nhạy cảm vẫn không được gửi.";
+  - 10 sự kiện có ô chọn, xếp ba cột Dòng, Trường, Kiểu xem: `rows.created`, `rows.updated` (lọc "Chỉ khi các trường này đổi…", ví dụ "Khi đổi: Trạng thái, Phụ trách"), `rows.deleted`, `field.created`, `field.updated`, `field.deleted`, `view.created`, `view.updated`, `view.deleted`, `view.rows_entered` ("Chọn kiểu xem…");
+  - "Tiêu đề bổ sung" (gợi ý (?) về mã hóa): các cặp tên và giá trị, nút xóa, hàng trống để thêm;
   - "Ký và gửi lại": Khóa ký `whsec_••••••••3f2a` · trong kho bí mật · "Xoay khóa"; Tiêu đề ký `webhook-id · webhook-timestamp · webhook-signature`; Gửi lại khi lỗi; Tự tắt;
-  - công tắc "Đang bật";
-  - nút "Gọi thử", liên kết "Xóa webhook", nút "Lưu".
+  - chân khối: nút "Gọi thử", "Xóa webhook" (hộp xác nhận "Xóa webhook?" / "Webhook “<tên>” sẽ bị xóa và ngừng gửi sự kiện. Không hoàn tác được."), nút "Lưu".
 - **Thẻ Nhật ký gọi:**
   - "N lần gọi gần nhất · M thành công", "Giữ nhật ký 30 ngày";
-  - mỗi lần gọi gồm: loại sự kiện, "mã máy chủ › đường dẫn", lúc · lần thử ("lần n/5"), mã kết quả. Lần lỗi ghi lúc gửi lại kế tiếp ("Sẽ gửi lại sau 15 phút."); lần cuối của sự kiện thứ 5 lỗi liên tiếp ghi "Đã gửi đủ 5 lần. 5 sự kiện liên tiếp đều lỗi: webhook tự tắt.";
+  - bảng lần gọi, cột Sự kiện, Đích, Lúc, Lần thử, Kết quả. Mỗi lần gọi gồm: loại sự kiện, "mã máy chủ › đường dẫn", lúc · lần thử ("lần n/5"), mã kết quả. Lần lỗi ghi lúc gửi lại kế tiếp ("Sẽ gửi lại sau 15 phút."); lần cuối của sự kiện thứ 5 lỗi liên tiếp ghi "Đã gửi đủ 5 lần. 5 sự kiện liên tiếp đều lỗi: webhook tự tắt.";
   - webhook đã tự tắt thì dòng tóm tắt thêm "· 5 sự kiện lỗi liên tiếp";
   - mở ra thì thấy Yêu cầu (có tiêu đề ký; giá trị `Authorization` hiện "••••••") và Phản hồi.
 - **Cột phải:**
-  - "Gọi thử": kết quả, yêu cầu, phản hồi;
-  - "Mẫu dữ liệu gửi": JSON `rows.updated` theo tên trường hoặc mã trường: `table_id`, `group_id` (nhóm bảng), `unit_id` (đơn vị), `webhook_id`, `event_id`, `event_type`, `items` (Mã, Nội dung, Trạng thái, Mức độ, Phụ trách, Hạn của YC-0393) và `old_items`;
-  - "Giới hạn an toàn": 4 dòng.
+  - "Gọi thử": kết quả, yêu cầu, phản hồi; chưa gọi thì ghi "Chưa gọi thử." kèm câu hướng dẫn;
+  - "Mẫu dữ liệu gửi": JSON `rows.updated` theo tên trường hoặc mã trường: `table_id`, `group_id` (nhóm bảng), `unit_id` (đơn vị), `webhook_id`, `event_id`, `event_type`, `items` (Mã, Nội dung, Trạng thái, Mức độ, Phụ trách, Hạn của YC-0393) và `old_items`.
+- **"Giới hạn an toàn"** (4 dòng) nằm trong ngăn kéo Hướng dẫn.
 
 ## Dữ liệu
 - `webhook_subscriptions`: bảng nguồn, sự kiện, điều kiện (trường cần đổi, kiểu xem), mã máy chủ, đường dẫn, phương thức, cách đặt tên trường, khóa ký, số lần gửi lại, trạng thái, người tạo.
@@ -64,7 +64,7 @@ Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của một b
 | "Gọi thử" | Người quản lý bảng | Gửi một dòng mẫu, hiện yêu cầu và phản hồi |
 | "Bật lại" rồi "Lưu" | Người quản lý bảng | Webhook đang tự tắt được bật lại |
 | Công tắc "Đang bật" rồi "Lưu" | Người quản lý bảng | Bật hoặc tắt webhook |
-| "Xóa webhook" | Người quản lý bảng | Xóa webhook |
+| "Xóa webhook" | Người quản lý bảng | Hộp xác nhận, rồi xóa webhook |
 | Mở một lần gọi trong nhật ký | Người quản lý bảng | Xem yêu cầu và phản hồi |
 
 ## Quy tắc và thông báo
@@ -74,11 +74,11 @@ Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của một b
 - Tiêu đề bổ sung: "Giá trị tiêu đề lưu mã hóa và không đi theo khi xuất gói. Muốn dùng mã bí mật thì chọn từ kho bí mật."
 - Gửi lại khi lỗi: "Mỗi sự kiện gửi tối đa 5 lần: lần đầu và 4 lần gửi lại sau 1, 5, 15, 60 phút".
 - Tự tắt: "Khi 5 sự kiện liên tiếp đều lỗi, báo người tạo webhook".
-- Cảnh báo khi tự tắt: "Hệ thống đã tự tắt webhook này vì 5 sự kiện liên tiếp đều gửi lỗi. Xem nhật ký gọi để tìm nguyên nhân, rồi bấm Bật lại. Nhớ bấm Lưu sau khi bật."
-- Công tắc bật: "Tắt thì sự kiện mới không được gửi; sự kiện đã xếp hàng vẫn ghi vào nhật ký là Bỏ qua."
+- Cảnh báo khi tự tắt: "Webhook đã tự tắt vì 5 sự kiện liên tiếp đều gửi lỗi. Xem nhật ký gọi để tìm nguyên nhân, rồi bấm Bật lại. Nhớ bấm Lưu sau khi bật."
+- Công tắc bật (gợi ý (?)): "Tắt thì sự kiện mới không được gửi; sự kiện đã xếp hàng vẫn ghi vào nhật ký là Bỏ qua."
 - Gọi thử: "Bấm “Gọi thử” để gửi một dữ liệu mẫu tới máy chủ đã khai và xem phản hồi. Lần gọi thử không ghi vào nhật ký chính thức."
 - Gọi thử vẫn lỗi: "Máy chủ <mã> vẫn trả lỗi. Chưa nên bật lại."
-- "Giới hạn an toàn":
+- "Giới hạn an toàn" (ngăn kéo Hướng dẫn):
   - "Chỉ gửi tới máy chủ đã khai trong cấu hình hệ thống.";
   - "Không gửi trường nhạy cảm (như Lương), kể cả khi chọn “Gửi mọi sự kiện”.";
   - "Tối đa 10 webhook mỗi bảng, 200 sự kiện mỗi lần gửi; dữ liệu lớn hơn được chia lô.";

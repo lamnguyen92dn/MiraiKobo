@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, ConfirmDialog, EmptyState, HelpTip, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -15,7 +16,10 @@ const I = {
   field: "M4 6h16M4 12h10M4 18h6",
   view: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
   gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
-  back: "M15 18l-6-6 6-6"
+  back: "M15 18l-6-6 6-6",
+  bell: "M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0",
+  refresh: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5",
+  up: "M12 19V5M5 12l7-7 7 7"
 };
 const ACTIVE = '';
 const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
@@ -76,36 +80,37 @@ const RECENT = [
 ];
 
 // Lớp Tailwind dùng chung của màn.
-const FONT_INHERIT = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
-const ntItemCls = (unread) => `grid grid-cols-[36px_minmax(0,1fr)_10px] gap-2.5 items-start w-full py-2.5 px-4 border-0 ${FONT_INHERIT} text-inherit text-left cursor-pointer `
-  + (unread ? 'bg-primary-50 hover:bg-[#eef2fb]' : 'bg-transparent hover:bg-subtle-bg');
-const NT_IC = { person: 'bg-primary-100 text-primary', sys: 'bg-sunken text-subtle', bad: 'bg-error-bg text-error', wait: 'bg-warning-bg text-warning' };
-const sxRowCls = (on) => `grid grid-cols-[30px_minmax(0,1fr)_auto] gap-2.5 items-center w-full py-2 px-4 border-0 ${FONT_INHERIT} text-inherit text-left cursor-pointer `
-  + (on ? 'bg-primary-50' : 'bg-transparent hover:bg-subtle-bg');
-const sxIcCls = (on) => 'size-7.5 rounded-lg inline-flex items-center justify-center ' + (on ? 'bg-primary text-white' : 'bg-sunken text-subtle');
-const MX_HEAD = 'text-xs text-muted font-semibold text-center';
-const MX_CELL = 'flex justify-center';
+const ntItemCls = (unread) => 'grid grid-cols-[28px_minmax(0,1fr)_8px] gap-2.5 items-start w-full py-2.5 px-4 border-0 [font-family:inherit] text-left cursor-pointer '
+  + (unread ? 'bg-primary-50/60 hover:bg-primary-50' : 'bg-transparent hover:bg-hover');
+// Ảnh đại diện người (tròn) và biểu tượng hệ thống (vuông bo).
+const NT_IC = { person: 'rounded-full bg-primary-100 text-primary', sys: 'rounded-md bg-sunken text-subtle', bad: 'rounded-md bg-error-bg text-error', wait: 'rounded-full bg-warning-bg text-warning' };
+const NT_SVG = { bad: IC.alert, sys: I.up };
+const sxRowCls = (on) => 'grid grid-cols-[28px_minmax(0,1fr)_auto] gap-2.5 items-center w-full py-1.5 px-4 border-0 [font-family:inherit] text-left cursor-pointer '
+  + (on ? 'bg-primary-50' : 'bg-transparent hover:bg-hover');
+const sxIcCls = (on) => 'w-7 h-7 rounded-md inline-flex items-center justify-center ' + (on ? 'bg-primary-100 text-primary' : 'bg-sunken text-subtle');
+const GROUP_LBL = 'pt-2 pb-1 px-4 text-xs font-medium text-muted';
+const H = 'm-0 text-sm font-semibold text-strong';
 
 function useNotifications() {
   const [state, setState] = useMergeState(() => ({}));
-  
   const s = state || {};
   const tab = s.tab || 'all';
   const read = s.read || {};
   const settings = !!s.settings;
   const freq = s.freq || 'daily';
+  const cleared = !!s.cleared;
   const qk = s.q === undefined ? 'late' : s.q;
   const pickRow = s.row === undefined ? 0 : s.row;
   const set = (patch) => setState(patch);
   const isUnread = (n) => n.unread && !read[n.id];
-  const list = ORDER.map((id) => NOTES.find((n) => n.id === id)).filter((n) => tab === 'all' || isUnread(n));
+  const list = cleared ? [] : ORDER.map((id) => NOTES.find((n) => n.id === id)).filter((n) => tab === 'all' || isUnread(n));
   const days = [];
   list.forEach((n) => { let g = days.find((d) => d.label === n.day); if (!g) { g = { label: n.day, items: [] }; days.push(g); } g.items.push(n); });
-  const unreadCount = NOTES.filter(isUnread).length;
+  const unreadNotes = cleared ? [] : NOTES.filter(isUnread);
+  const unreadCount = unreadNotes.length;
   const res = RESULTS[qk];
   let k = 0;
-  const results = res.groups.map((g) => ({ label: g.label, count: g.items.length, items: g.items.map((r) => { const i = k++; return { ...r, cls: sxRowCls(i === pickRow), icCls: sxIcCls(i === pickRow), pick: () => set({ row: i }) }; }) }));
-  const unreadNotes = NOTES.filter(isUnread);
+  const results = res.groups.map((g) => ({ label: g.label, count: g.items.length, items: g.items.map((r) => { const i = k++; return { ...r, on: i === pickRow, cls: sxRowCls(i === pickRow), icCls: sxIcCls(i === pickRow), pick: () => set({ row: i }) }; }) }));
   const digestLines = unreadNotes.map((n) => n.pre + n.strong + n.post);
   const digest = {
     instant: { badge: 'Gửi ngay', show: true, subject: '[MiraiKobo] Lê Minh Tâm nhắc tên bạn ở YC-0393', lead: 'có một thông báo mới:', lines: digestLines.slice(0, 1) },
@@ -123,12 +128,13 @@ function useNotifications() {
     hasUnread: unreadCount > 0, unreadCount,
     ntabs: [['all', 'Tất cả'], ['unread', 'Chưa đọc']].map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => set({ tab: id }) })),
     markAll: () => { const r = {}; NOTES.forEach((n) => { r[n.id] = true; }); set({ read: r }); },
-    groups: days.map((g) => ({ label: g.label, items: g.items.map((n) => ({ ...n, unread: isUnread(n), hasQuote: !!n.quote, icCls: 'size-9 rounded-full inline-flex items-center justify-center text-xs font-bold flex-none ' + NT_IC[n.icCls], cls: ntItemCls(isUnread(n)), pick: () => set({ read: { ...read, [n.id]: true } }) })) })),
-    noItems: list.length === 0,
+    groups: days.map((g) => ({ label: g.label, items: g.items.map((n) => ({ ...n, unread: isUnread(n), hasQuote: !!n.quote, svg: NT_SVG[n.icCls], icCls: 'w-7 h-7 inline-flex items-center justify-center text-xs font-semibold flex-none ' + NT_IC[n.icCls], cls: ntItemCls(isUnread(n)), pick: () => set({ read: { ...read, [n.id]: true } }) })) })),
+    noItems: list.length === 0, cleared,
+    clearOpen: !!s.clearDlg, askClear: () => set({ clearDlg: true }), closeClear: () => set({ clearDlg: false }), doClear: () => set({ clearDlg: false, cleared: true }),
     matrix: MATRIX.map((m) => ({ ...m, lock: !!m.lock, free: !m.lock, aApp: 'Trong ứng dụng: ' + m.label, aMail: 'Email: ' + m.label, aTeams: 'Teams: ' + m.label })),
     freqs: FREQ.map(([id, label]) => ({ label, on: id === freq, cls: id === freq ? 'on' : '', pick: () => set({ freq: id }) })),
     freqNote: FREQ_NOTE[freq],
-    queries: [['room', 'phòng họp'], ['yc', 'YC-0393'], ['late', 'quá hạn'], ['salary', 'lương']].map(([id, label]) => ({ label, cls: 'btn sm' + (id === qk ? ' primary' : ''), pick: () => set({ q: id, row: 0 }) })),
+    queries: [['room', 'phòng họp'], ['yc', 'YC-0393'], ['late', 'quá hạn'], ['salary', 'lương']].map(([id, label]) => ({ label, on: id === qk, pick: () => set({ q: id, row: 0 }) })),
     query: res.q, hasQuery: !!res.q, noQuery: !res.q,
     clearQuery: () => set({ q: 'none', row: 0 }),
     showWelcome: qk === 'none', showResults: res.groups.length > 0, showEmpty: !!res.q && res.groups.length === 0,
@@ -139,266 +145,232 @@ function useNotifications() {
   };
 }
 
+const HELP = (
+  <>
+    <p>Màn này gộp hai phần mở từ thanh trên cùng: bảng thông báo (biểu tượng chuông) và hộp tìm kiếm chung (Ctrl K).</p>
+    <h3>Thông báo</h3>
+    <ul>
+      <li>Mỗi người chỉ thấy thông báo của mình. Bấm một thông báo để đánh dấu đã đọc và mở đối tượng.</li>
+      <li>Chọn kênh cho từng loại thông báo trong Cài đặt thông báo. Thông báo trong ứng dụng về hồ sơ không tắt được.</li>
+      <li>Email gom thông báo chưa đọc theo nhịp đã chọn, gửi từ MiraiKobo (thư tự động).</li>
+    </ul>
+    <h3>Tìm kiếm</h3>
+    <p>Tìm mục menu, trang, bảng, dòng, hồ sơ, người. Kết quả chỉ gồm những gì bạn có quyền xem; trường ẩn hoặc nhạy cảm không tìm được.</p>
+  </>
+);
+const KBD = 'inline-flex items-center justify-center min-w-5 h-5 px-1 border border-line-strong rounded-sm bg-white text-xs text-subtle font-mono';
+const Kbd = ({ children, label }) => <kbd className={KBD} aria-label={label}>{children}</kbd>;
+
 export default function Notifications() {
-  const { nav, panelTitle, hasUnread, unreadCount, gearLabel, toggleSettings, settingsOpen, gearIcon, listMode, ntabs, markAll, groups, noItems, matrix, freqs, freqNote, queries, hasQuery, query, clearQuery, noQuery, showWelcome, recent, showResults, results, showEmpty, footNote, digest } = useNotifications();
+  const { nav, panelTitle, hasUnread, unreadCount, gearLabel, toggleSettings, settingsOpen, gearIcon, listMode, ntabs, markAll, groups, noItems, cleared, clearOpen, askClear, closeClear, doClear, matrix, freqs, freqNote, queries, hasQuery, query, clearQuery, noQuery, showWelcome, recent, showResults, results, showEmpty, footNote, digest } = useNotifications();
   return (
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
         <div className="page">
-          <header className="page-head mb-0"><div><h1>Thông báo và tìm kiếm</h1></div></header>
-          <div className="grid grid-cols-[430px_minmax(0,1fr)] gap-4.5 items-start">
-            <section className="border border-line-strong rounded-2xl bg-white [box-shadow:0_12px_32px_rgb(16_24_40_/_.10)] flex flex-col overflow-hidden" aria-label="Thông báo">
-              <div className="flex items-center gap-2 pt-3.5 px-4 pb-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0" />
-                </svg>
-                <h3 className="m-0 text-lg">{panelTitle}</h3>
-                {hasUnread ? (
-                  <span className="inline-flex items-center justify-center min-w-5 h-5 py-0 px-1.5 rounded-full bg-primary text-white text-xs font-bold">{unreadCount}</span>
+          <PageHeader title="Thông báo và tìm kiếm" help={HELP} />
+          <div className="grid grid-cols-[400px_minmax(0,1fr)] gap-6 items-start">
+            <section className="border border-line rounded-lg bg-white shadow-pop flex flex-col overflow-hidden" aria-label="Thông báo">
+              <div className="flex items-center gap-2 h-12 px-4 border-b border-line">
+                {settingsOpen ? (
+                  <button className="icon-btn -ml-1" type="button" aria-label={gearLabel} onClick={toggleSettings}><Icon d={gearIcon} size={16} /></button>
+                ) : (
+                  <Icon d={I.bell} size={16} className="text-subtle" />
+                )}
+                <h2 className="m-0 text-base font-semibold text-strong">{panelTitle}</h2>
+                {hasUnread && listMode ? (
+                  <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-white text-xs font-semibold tabular-nums" aria-label={`${unreadCount} chưa đọc`}>{unreadCount}</span>
                 ) : null}
                 <span className="grow" />
-                {" "}
-                <button className="icon-btn w-8 h-8" type="button" aria-label={gearLabel} onClick={toggleSettings} aria-pressed={settingsOpen}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={gearIcon} />
-                  </svg>
-                </button>
+                {listMode ? (
+                  <button className="icon-btn" type="button" aria-label={gearLabel} onClick={toggleSettings} aria-pressed={settingsOpen}><Icon d={gearIcon} size={16} /></button>
+                ) : null}
               </div>
               {listMode ? (
                 <>
-                  <div className="flex gap-2 items-center pt-0 pb-2 px-4">
-                    <div className="segmented two max-w-55" role="radiogroup" aria-label="Lọc thông báo">
-                      {(ntabs || []).map((t, i_t) => (
-                        <button key={i_t} className={t.cls} type="button" role="radio" aria-checked={t.on} onClick={t.pick}>{t.label}</button>
+                  <div className="flex gap-2 items-center px-4 py-2.5">
+                    <div className="segmented w-44" role="radiogroup" aria-label="Lọc thông báo">
+                      {(ntabs || []).map((t) => (
+                        <button key={t.label} className={t.cls} type="button" role="radio" aria-checked={t.on} onClick={t.pick}>{t.label}</button>
                       ))}
                     </div>
                     <span className="grow" />
-                    {" "}
-                    <button className="link text-sm min-h-0" type="button" onClick={markAll}>Đánh dấu đã đọc hết</button>
+                    <button className="btn ghost sm" type="button" onClick={markAll} disabled={!hasUnread}>Đánh dấu đã đọc hết</button>
                   </div>
-                  <div className="mt-0 mb-2 mx-4 py-1.75 px-2.5 rounded-lg bg-primary-50 text-primary text-xs flex items-center gap-2">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
-                    </svg>
-                    <span>Có thông báo mới</span>
-                    <span className="grow" />
+                  <div className="flex items-center gap-2 mx-4 mb-1 px-2.5 h-8 rounded-md bg-primary-50 text-primary text-xs" role="status">
+                    <Icon d={I.refresh} size={14} />
+                    <span className="grow">Có thông báo mới</span>
                     <button className="link text-xs min-h-0" type="button">Làm mới</button>
                   </div>
-                  {(groups || []).map((gr, i_gr) => (
-                    <Fragment key={i_gr}>
-                      <div className="pt-2 pb-1 px-4 text-xs tracking-[.08em] font-bold text-muted uppercase">{gr.label}</div>
-                      {(gr.items || []).map((n, i_n) => (
-                        <Fragment key={i_n}>
-                          {" "}
-                          <button className={n.cls} type="button" onClick={n.pick}>
-                            <span className={n.icCls}>{n.ic}</span>
-                            {" "}
-                            <span className="text-sm leading-[1.5] text-fg">
-                              <span>{n.pre}</span>
-                              <b className="font-semibold text-strong">{n.strong}</b>
-                              <span>{n.post}</span>
-                              {" "}
-                              {n.hasQuote ? (
-                                <span className="block mt-1 py-1.5 px-2.5 border-l-3 border-l-[#c9d3ea] bg-white rounded-[0_8px_8px_0] text-xs text-subtle">{n.quote}</span>
-                              ) : null}
-                              {" "}
-                              <span className="block mt-0.75 text-xs text-muted">{n.time} · {n.where}</span>
-                            </span>
-                            {" "}
-                            {n.unread ? (
-                              <span className="w-2 h-2 rounded-full bg-primary mt-1.5" aria-label="Chưa đọc" />
+                  {(groups || []).map((gr) => (
+                    <Fragment key={gr.label}>
+                      <div className={GROUP_LBL}>{gr.label}</div>
+                      {(gr.items || []).map((n) => (
+                        <button key={n.id} className={n.cls} type="button" onClick={n.pick}>
+                          <span className={n.icCls} aria-hidden="true">{n.svg ? <Icon d={n.svg} size={15} stroke={2} /> : n.ic}</span>
+                          <span className="min-w-0 text-sm leading-normal text-fg">
+                            <span>{n.pre}</span><b className="font-semibold text-strong">{n.strong}</b><span>{n.post}</span>
+                            {n.hasQuote ? (
+                              <span className="block mt-1 pl-2.5 border-l-2 border-primary-200 text-xs text-subtle">{n.quote}</span>
                             ) : null}
-                          </button>
-                          {" "}
-                        </Fragment>
+                            <span className="block mt-0.5 text-xs text-muted">{n.time} · {n.where}</span>
+                          </span>
+                          {n.unread ? <span className="w-2 h-2 rounded-full bg-primary mt-1.5" aria-label="Chưa đọc" /> : <span />}
+                        </button>
                       ))}
-                      {" "}
                     </Fragment>
                   ))}
                   {noItems ? (
-                    <div className="empty py-6 px-4">
-                      <div>
-                        <b>Không còn thông báo chưa đọc</b>
-                        <small>Chúng tôi sẽ báo khi có người nhắc tên bạn, hồ sơ chờ duyệt hoặc luồng tự động gặp lỗi.</small>
-                      </div>
-                    </div>
+                    <EmptyState icon={I.bell} title={cleared ? "Không có thông báo nào" : "Không còn thông báo chưa đọc"} compact>
+                      Chúng tôi sẽ báo khi có người nhắc tên bạn, hồ sơ chờ duyệt hoặc luồng tự động gặp lỗi.
+                    </EmptyState>
                   ) : null}
-                  <div className="flex gap-2 items-center py-2.5 px-4 border-t border-t-line">
-                    <button className="link text-sm min-h-0 text-muted" type="button">Xóa hết</button>
+                  <div className="flex gap-2 items-center px-4 py-2 mt-1 border-t border-line">
+                    <button className="btn ghost sm text-muted" type="button" onClick={askClear} disabled={cleared}>Xóa hết</button>
                     <span className="grow" />
-                    <button className="link text-sm min-h-0" type="button" onClick={toggleSettings}>Cài đặt thông báo</button>
+                    <button className="btn ghost sm" type="button" onClick={toggleSettings}>Cài đặt thông báo</button>
                   </div>
                 </>
               ) : null}
               {settingsOpen ? (
-                <div className="pt-1 pb-4 px-4 flex flex-col gap-3.5">
-                  <p className="small muted m-0">Chọn kênh cho từng loại thông báo. Thông báo trong ứng dụng về hồ sơ không tắt được.</p>
-                  <div className="grid grid-cols-[minmax(0,1fr)_74px_54px_54px] gap-y-1.5 gap-x-2 items-center text-sm">
-                    <span />
-                    <span className={MX_HEAD}>Trong ứng dụng</span>
-                    <span className={MX_HEAD}>Email</span>
-                    <span className={MX_HEAD}>Teams</span>
-                    {" "}
-                    {(matrix || []).map((m, i_m) => (
-                      <Fragment key={i_m}>
-                        {" "}
-                        <span>{m.label}</span>
-                        {" "}
-                        <span className={MX_CELL}>
-                          {m.lock ? (
-                            <small className="muted">Luôn bật</small>
-                          ) : null}
-                          {m.free ? (
-                            <input type="checkbox" readOnly checked={m.app} aria-label={m.aApp} />
-                          ) : null}
-                        </span>
-                        {" "}
-                        <span className={MX_CELL}><input type="checkbox" readOnly checked={m.mail} aria-label={m.aMail} /></span>
-                        {" "}
-                        <span className={MX_CELL}><input type="checkbox" readOnly checked={m.teams} aria-label={m.aTeams} /></span>
-                        {" "}
-                      </Fragment>
-                    ))}
-                  </div>
-                  <div className="af m-0">
+                <>
+                  <table className="table w-full table-card">
+                    <thead>
+                      <tr>
+                        <th className="text-left">Loại thông báo</th>
+                        <th className="text-center w-21">Trong ứng dụng</th>
+                        <th className="text-center w-14">Email</th>
+                        <th className="text-center w-14">Teams</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(matrix || []).map((m) => (
+                        <tr key={m.label}>
+                          <td>{m.label}</td>
+                          <td className="text-center">
+                            {m.lock ? (
+                              <span className="inline-flex items-center gap-1 text-xs text-muted">Luôn bật<HelpTip>Thông báo trong ứng dụng về hồ sơ không tắt được.</HelpTip></span>
+                            ) : (
+                              <input className="cb align-middle" type="checkbox" readOnly checked={m.app} aria-label={m.aApp} />
+                            )}
+                          </td>
+                          <td className="text-center"><input className="cb align-middle" type="checkbox" readOnly checked={m.mail} aria-label={m.aMail} /></td>
+                          <td className="text-center"><input className="cb align-middle" type="checkbox" readOnly checked={m.teams} aria-label={m.aTeams} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="af m-0 px-4 py-3 border-t border-line">
                     <span className="af-label">Gửi email</span>
-                    <div className="segmented grid-cols-[repeat(4,1fr)]" role="radiogroup" aria-label="Nhịp gửi email">
-                      {(freqs || []).map((f, i_f) => (
-                        <button key={i_f} className={f.cls} type="button" role="radio" aria-checked={f.on} onClick={f.pick}>{f.label}</button>
+                    <div className="segmented" role="radiogroup" aria-label="Nhịp gửi email">
+                      {(freqs || []).map((f) => (
+                        <button key={f.label} className={f.cls} type="button" role="radio" aria-checked={f.on} onClick={f.pick}>{f.label}</button>
                       ))}
                     </div>
-                    <small className="muted">{freqNote}</small>
+                    <span className="af-hint">{freqNote}</span>
                   </div>
-                  <div className="actions-bar m-0">
+                  <div className="flex items-center gap-2 px-4 py-3 border-t border-line">
                     <button className="btn" type="button" onClick={toggleSettings}>Quay lại</button>
                     <span className="grow" />
                     <button className="btn primary" type="button">Lưu cài đặt</button>
                   </div>
-                </div>
+                </>
               ) : null}
             </section>
-            <div className="flex flex-col gap-4">
-              <section aria-label="Tìm kiếm">
-                <div className="row-between mb-2">
-                  <h3 className="m-0">Tìm kiếm <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">Ctrl</span> <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">K</span></h3>
+            <div className="flex flex-col gap-4 min-w-0">
+              <section className="flex flex-col gap-3" aria-label="Tìm kiếm">
+                <div className="flex items-center gap-3 flex-wrap">
+                  <h2 className={H + " inline-flex items-center gap-1.5"}>Tìm kiếm <Kbd>Ctrl</Kbd><Kbd>K</Kbd></h2>
+                  <span className="grow" />
+                  <span className="text-xs text-muted">Tìm gần đây</span>
                   <div className="flex gap-1.5 items-center flex-wrap">
-                    <small className="muted">Tìm gần đây:</small>
-                    {(queries || []).map((q, i_q) => (
-                      <button key={i_q} className={q.cls} type="button" onClick={q.pick}>{q.label}</button>
+                    {(queries || []).map((q) => (
+                      <button key={q.label} className={`btn sm${q.on ? " bg-primary-50 text-primary border-primary-200" : ""}`} type="button" onClick={q.pick} aria-pressed={q.on}>{q.label}</button>
                     ))}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[rgb(15_23_42_/_.22)] p-6.5 flex justify-center">
-                  <div className="w-full max-w-160 rounded-2xl bg-white [box-shadow:0_24px_48px_rgb(16_24_40_/_.22)] overflow-hidden flex flex-col" role="dialog" aria-label="Tìm kiếm">
-                    <div className="flex gap-2.5 items-center py-3.5 px-4 border-b border-b-line text-base">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" />
-                      </svg>
-                      {" "}
-                      {hasQuery ? (
-                        <>
-                          <span className="flex-1 text-strong">{query}</span>
-                          <button className="icon-btn w-7 h-7" type="button" aria-label="Xóa nội dung tìm" onClick={clearQuery}>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                              <path d="M6 6l12 12M18 6 6 18" />
-                            </svg>
+                <div className="w-full max-w-160 mx-auto border border-line rounded-lg bg-white shadow-pop overflow-hidden flex flex-col" role="dialog" aria-label="Tìm kiếm">
+                  <div className="flex gap-2.5 items-center h-12 px-4 border-b border-line text-base">
+                    <Icon d={IC.search} size={17} className="text-muted" />
+                    {hasQuery ? (
+                      <>
+                        <span className="flex-1 text-strong">{query}</span>
+                        <button className="icon-btn" type="button" aria-label="Xóa nội dung tìm" onClick={clearQuery}><Icon d={IC.x} size={14} stroke={2} /></button>
+                      </>
+                    ) : null}
+                    {noQuery ? <span className="flex-1 text-muted">Tìm mọi thứ…</span> : null}
+                    <Kbd>Esc</Kbd>
+                  </div>
+                  <div className="py-1.5 max-h-130 overflow-auto">
+                    {showWelcome ? (
+                      <>
+                        <div className={GROUP_LBL}>Xem gần đây</div>
+                        {(recent || []).map((r) => (
+                          <button key={r.t} className={r.cls} type="button" onClick={r.pick}>
+                            <span className={r.icCls}><Icon d={r.d} size={15} /></span>
+                            <span className="min-w-0"><span className="block text-sm text-strong truncate">{r.t}</span><span className="block text-xs text-muted truncate">{r.s}</span></span>
+                            <span className="text-xs text-muted">{r.when}</span>
                           </button>
-                        </>
-                      ) : null}
-                      {" "}
-                      {noQuery ? (
-                        <span className="flex-1 text-muted">Tìm mọi thứ…</span>
-                      ) : null}
-                      {" "}
-                      <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">Esc</span>
-                    </div>
-                    <div className="py-2 px-0 max-h-130 overflow-auto">
-                      {showWelcome ? (
-                        <>
-                          <div className="pt-2 pb-1 px-4 text-xs tracking-[.08em] font-bold text-muted uppercase">Xem gần đây</div>
-                          {(recent || []).map((r, i_r) => (
-                            <Fragment key={i_r}>
-                              {" "}
-                              <button className={r.cls} type="button" onClick={r.pick}>
-                                <span className={r.icCls}>
-                                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                    <path d={r.d} />
-                                  </svg>
-                                </span>
-                                <span><span className="text-sm text-strong">{r.t}</span><span className="block text-xs text-muted">{r.s}</span></span>
-                                <small className="muted">{r.when}</small>
+                        ))}
+                      </>
+                    ) : null}
+                    {showResults ? (
+                      <>
+                        {(results || []).map((g) => (
+                          <Fragment key={g.label}>
+                            <div className={GROUP_LBL}>{g.label} · {g.count}</div>
+                            {(g.items || []).map((r, i_r) => (
+                              <button key={i_r} className={r.cls} type="button" onClick={r.pick} aria-current={r.on || undefined}>
+                                <span className={r.icCls}><Icon d={r.d} size={15} /></span>
+                                <span className="min-w-0"><span className="block text-sm text-strong truncate">{r.a}<mark className="bg-primary-100 text-strong rounded-sm px-px">{r.hit}</mark>{r.b}</span><span className="block text-xs text-muted truncate">{r.s}</span></span>
+                                <span className="text-xs text-muted">{r.kind}</span>
                               </button>
-                              {" "}
-                            </Fragment>
-                          ))}
-                          {" "}
-                        </>
-                      ) : null}
-                      {showResults ? (
-                        <>
-                          {(results || []).map((g, i_g) => (
-                            <Fragment key={i_g}>
-                              <div className="pt-2 pb-1 px-4 text-xs tracking-[.08em] font-bold text-muted uppercase">{g.label} · {g.count}</div>
-                              {(g.items || []).map((r, i_r) => (
-                                <Fragment key={i_r}>
-                                  {" "}
-                                  <button className={r.cls} type="button" onClick={r.pick}>
-                                    <span className={r.icCls}>
-                                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                        <path d={r.d} />
-                                      </svg>
-                                    </span>
-                                    <span><span className="text-sm text-strong">{r.a}<mark className="bg-warning-bg text-strong rounded-sm py-0 px-px">{r.hit}</mark>{r.b}</span><span className="block text-xs text-muted">{r.s}</span></span>
-                                    <small className="muted">{r.kind}</small>
-                                  </button>
-                                  {" "}
-                                </Fragment>
-                              ))}
-                              {" "}
-                            </Fragment>
-                          ))}
-                          {" "}
-                        </>
-                      ) : null}
-                      {showEmpty ? (
-                        <div className="py-7 px-5 text-center flex flex-col gap-1.5 items-center">
-                          <b className="text-strong">Không tìm thấy kết quả cho “{query}”</b>
-                          <small className="muted">Kết quả chỉ gồm những gì bạn có quyền xem.</small>
-                        </div>
-                      ) : null}
-                    </div>
-                    <div className="flex gap-3.5 items-center py-2.5 px-4 border-t border-t-line text-xs text-muted bg-subtle-bg">
-                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">↑</span> <span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">↓</span> Di chuyển</span>
-                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">↵</span> Mở</span>
-                      <span><span className="inline-flex items-center justify-center min-w-5.5 h-5 py-0 px-1.25 border border-line-strong [border-bottom-width:2px] rounded-md bg-white text-xs text-subtle font-mono">Esc</span> Đóng</span>
-                      <span className="grow" />
-                      <span>{footNote}</span>
-                    </div>
+                            ))}
+                          </Fragment>
+                        ))}
+                      </>
+                    ) : null}
+                    {showEmpty ? (
+                      <EmptyState icon={IC.search} title={`Không tìm thấy kết quả cho “${query}”`} compact>Kết quả chỉ gồm những gì bạn có quyền xem.</EmptyState>
+                    ) : null}
+                  </div>
+                  <div className="flex gap-4 items-center h-10 px-4 border-t border-line text-xs text-muted bg-subtle-bg">
+                    <span className="inline-flex items-center gap-1"><Kbd label="Mũi tên lên">↑</Kbd><Kbd label="Mũi tên xuống">↓</Kbd> Di chuyển</span>
+                    <span className="inline-flex items-center gap-1"><Kbd label="Enter">↵</Kbd> Mở</span>
+                    <span className="inline-flex items-center gap-1"><Kbd>Esc</Kbd> Đóng</span>
+                    <span className="grow" />
+                    <span>{footNote}</span>
                   </div>
                 </div>
               </section>
-              <section className="card flex flex-col gap-2.5" aria-label="Bản tin email">
-                <div className="row-between"><h3 className="m-0">Bản tin qua email</h3><span className="chip chip-info">{digest.badge}</span></div>
+              <section className="border border-line rounded-lg bg-white overflow-hidden" aria-label="Bản tin email">
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
+                  <h2 className={H + " flex-1"}>Bản tin qua email</h2>
+                  <span className="chip chip-info">{digest.badge}</span>
+                </div>
                 {digest.show ? (
-                  <div className="border border-line-strong rounded-xl overflow-hidden bg-white">
-                    <div className="py-2.5 px-3.5 bg-subtle-bg border-b border-b-line text-xs text-subtle leading-[1.6]"><b>Từ:</b> MiraiKobo (thư tự động)<br /><b>Tiêu đề:</b> {digest.subject}</div>
-                    <div className="py-3 px-3.5 text-sm leading-[1.6]">
-                      Chào chị Thu Hà, {digest.lead}{" "}
-                      <ul className="mt-1.5 mx-0 mb-0 pl-4.5">
-                        {(digest.lines || []).map((l, i_l) => (
-                          <li key={i_l}>{l}</li>
+                  <>
+                    <dl className="m-0 px-4 py-2 grid grid-cols-[64px_minmax(0,1fr)] gap-x-2 gap-y-0.5 bg-subtle-bg border-b border-line text-xs">
+                      <dt className="text-muted">Từ</dt><dd className="m-0 text-fg">MiraiKobo (thư tự động)</dd>
+                      <dt className="text-muted">Tiêu đề</dt><dd className="m-0 text-fg font-medium">{digest.subject}</dd>
+                    </dl>
+                    <div className="px-4 py-3 text-sm leading-relaxed text-fg">
+                      Chào chị Thu Hà, {digest.lead}
+                      <ul className="mt-1.5 mb-0 pl-4.5">
+                        {(digest.lines || []).map((l) => (
+                          <li key={l}>{l}</li>
                         ))}
                       </ul>
-                      <p className="mt-2 mb-0 mx-0"><a href="#">Mở trung tâm thông báo</a> · <a href="#">Đổi nhịp gửi</a></p>
+                      <p className="mt-2 mb-0"><a className="link" href="#">Mở trung tâm thông báo</a> · <a className="link" href="#">Đổi nhịp gửi</a></p>
                     </div>
-                  </div>
+                  </>
                 ) : null}
-                {digest.hide ? (
-                  <p className="small muted m-0">{digest.lead}</p>
-                ) : null}
+                {digest.hide ? <p className="m-0 px-4 py-3 text-sm text-muted">{digest.lead}</p> : null}
               </section>
             </div>
           </div>
+          <ConfirmDialog open={clearOpen} title="Xóa hết thông báo?" confirm="Xóa hết" danger onConfirm={doClear} onClose={closeClear}>
+            <p className="m-0">Mọi thông báo của bạn sẽ bị xóa. Không hoàn tác được.</p>
+          </ConfirmDialog>
         </div>
       </main>
       <button className="chat-fab" type="button" aria-label="Mở trợ lý">

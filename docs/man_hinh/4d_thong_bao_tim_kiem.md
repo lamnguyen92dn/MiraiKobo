@@ -14,19 +14,19 @@
 Gom mọi tin cần người dùng chú ý vào một chỗ: nhắc tên, được giao, hồ sơ chờ duyệt, luồng lỗi. Mỗi người tự chọn kênh và nhịp nhận. Tìm nhanh mọi bảng, dòng, trang, biểu mẫu, luồng mà người đó được xem.
 
 ## Bố cục
+- **Đầu trang:** tiêu đề "Thông báo và tìm kiếm", nút "Hướng dẫn" (ngăn kéo: hai phần của màn, quy tắc kênh, phạm vi tìm kiếm).
 - **Bảng "Thông báo"** (trái):
   - đầu bảng: tiêu đề, huy hiệu số chưa đọc, nút bánh răng "Cài đặt thông báo";
-  - lọc "Tất cả" / "Chưa đọc", liên kết "Đánh dấu đã đọc hết";
+  - lọc "Tất cả" / "Chưa đọc", nút "Đánh dấu đã đọc hết" (mờ khi không còn chưa đọc);
   - băng "Có thông báo mới" kèm "Làm mới";
-  - danh sách theo ngày ("Hôm nay", "Hôm qua"). Mỗi mục có: biểu tượng hoặc chữ viết tắt; câu có phần in đậm; trích dẫn nếu có; "giờ · nơi"; chấm chưa đọc;
-  - chân: "Xóa hết", "Cài đặt thông báo".
-- **Cài đặt thông báo** (thay danh sách khi bấm bánh răng):
-  - dòng giải thích;
-  - ma trận 7 loại thông báo × "Trong ứng dụng" / "Email" / "Teams". Loại hồ sơ ghi "Hồ sơ: chờ duyệt, kết quả duyệt";
+  - danh sách theo ngày ("Hôm nay", "Hôm qua"). Mỗi mục có: chữ viết tắt của người, hoặc biểu tượng (cảnh báo cho luồng lỗi, webhook tắt; mũi tên lên cho gói có bản cập nhật); câu có phần in đậm; trích dẫn nếu có; "giờ · nơi"; chấm chưa đọc;
+  - chân: "Xóa hết" (hộp xác nhận "Xóa hết thông báo?" / "Mọi thông báo của bạn sẽ bị xóa. Không hoàn tác được."), "Cài đặt thông báo".
+- **Cài đặt thông báo** (thay danh sách khi bấm bánh răng; nút quay lại ở đầu bảng):
+  - bảng 7 loại thông báo × "Trong ứng dụng" / "Email" / "Teams". Loại hồ sơ ghi "Hồ sơ: chờ duyệt, kết quả duyệt", ô trong ứng dụng ghi "Luôn bật" kèm gợi ý (?);
   - "Gửi email": Ngay / Hằng ngày / Hằng tuần / Không gửi, kèm ghi chú theo lựa chọn;
   - nút "Quay lại", "Lưu cài đặt".
 - **Tìm kiếm** (phải trên):
-  - tiêu đề "Tìm kiếm Ctrl K"; "Tìm gần đây:" các nút từ khóa;
+  - tiêu đề "Tìm kiếm Ctrl K"; "Tìm gần đây" và các nút từ khóa;
   - hộp tìm: ô "Tìm mọi thứ…", phím Esc;
   - chưa gõ: nhóm "Xem gần đây";
   - có kết quả: nhóm theo loại kèm số, phần khớp được tô. Từ khóa mẫu:
@@ -36,6 +36,7 @@ Gom mọi tin cần người dùng chú ý vào một chỗ: nhắc tên, đư�
     - "lương": không có kết quả;
   - chân: "↑ ↓ Di chuyển", "↵ Mở", "Esc Đóng" và một dòng ghi chú.
 - **"Bản tin qua email"** (phải dưới): nhãn nhịp gửi, mẫu email (Từ, Tiêu đề, lời chào, danh sách tin, liên kết "Mở trung tâm thông báo" · "Đổi nhịp gửi").
+- Danh sách rỗng và tìm không thấy dùng khối trống có biểu tượng.
 
 ## Dữ liệu
 - `notifications` (người nhận, loại, liên kết, đã đọc) và `notification_prefs` (kênh, nhịp) (§5 G0).
@@ -61,7 +62,7 @@ Gom mọi tin cần người dùng chú ý vào một chỗ: nhắc tên, đư�
 | Tất cả / Chưa đọc | Người nhận | Lọc danh sách |
 | "Đánh dấu đã đọc hết" | Người nhận | Mọi thông báo thành đã đọc, huy hiệu về 0 |
 | "Làm mới" | Người nhận | Nạp thông báo mới vào danh sách |
-| "Xóa hết" | Người nhận | Xóa thông báo của chính mình |
+| "Xóa hết" | Người nhận | Hộp xác nhận, rồi xóa thông báo của chính mình |
 | Bánh răng, "Cài đặt thông báo" | Người nhận | Mở cài đặt |
 | Tick kênh, chọn nhịp, "Lưu cài đặt" | Người nhận | Lưu `notification_prefs` |
 | Ctrl K, gõ từ khóa | Mọi người | Hiện kết quả theo nhóm |
@@ -69,14 +70,14 @@ Gom mọi tin cần người dùng chú ý vào một chỗ: nhắc tên, đư�
 | Bấm nút "Tìm gần đây" | Mọi người | Chạy lại từ khóa đó |
 
 ## Quy tắc và thông báo
-- Cài đặt: "Chọn kênh cho từng loại thông báo. Thông báo trong ứng dụng về hồ sơ không tắt được." Ô đó ghi "Luôn bật".
+- Cài đặt: ô trong ứng dụng của loại hồ sơ ghi "Luôn bật", gợi ý "Thông báo trong ứng dụng về hồ sơ không tắt được." Câu "Chọn kênh cho từng loại thông báo…" nằm trong ngăn kéo Hướng dẫn.
 - Ghi chú nhịp email:
   - Ngay: "Mỗi thông báo gửi một email ngay khi có.";
   - Hằng ngày: "Gom các thông báo chưa đọc, gửi một email lúc 17:00 các ngày làm việc.";
   - Hằng tuần: "Gom các thông báo chưa đọc, gửi một email lúc 17:00 thứ Sáu.";
   - Không gửi: "Không gửi email. Thông báo chỉ hiện trong ứng dụng và Teams nếu đã chọn."
 - Email đã tắt: "Bạn đã tắt email. Thông báo vẫn hiện trong ứng dụng; thông báo về hồ sơ luôn hiện trong ứng dụng."
-- Danh sách rỗng: "Không còn thông báo chưa đọc" / "Chúng tôi sẽ báo khi có người nhắc tên bạn, hồ sơ chờ duyệt hoặc luồng tự động gặp lỗi."
+- Danh sách rỗng: "Không còn thông báo chưa đọc" (sau "Xóa hết": "Không có thông báo nào") / "Chúng tôi sẽ báo khi có người nhắc tên bạn, hồ sơ chờ duyệt hoặc luồng tự động gặp lỗi."
 - Tìm không thấy: "Không tìm thấy kết quả cho “<từ khóa>”" / "Kết quả chỉ gồm những gì bạn có quyền xem."
 - Ghi chú chân hộp tìm: "Gõ để tìm mục menu, trang, bảng, dòng, hồ sơ, người"; "N kết quả bạn được xem"; "Đã lọc theo quyền của bạn".
 - Email gửi từ "MiraiKobo (thư tự động)" qua máy chủ thư đã khai; không hiện địa chỉ hay tên miền.

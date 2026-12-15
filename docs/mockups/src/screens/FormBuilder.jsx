@@ -1,6 +1,6 @@
-import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Badge, Tip, HelpTip, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -11,7 +11,18 @@ const I = {
   form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
   bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
   grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
-  text: "M5 6h14M12 6v13M9 19h6"
+  text: "M5 6h14M12 6v13M9 19h6",
+  hash: "M5 9h14M5 15h14M10 4 8 20M16 4l-2 16",
+  braces: "M8 4c-2 0-3 1-3 3v2c0 1-1 2-2 2 1 0 2 1 2 2v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1 1 2 2 2-1 0-2 1-2 2v2c0 2-1 3-3 3",
+  lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+  up: "M12 19V5M6 11l6-6 6 6",
+  down: "M12 5v14M6 13l6 6 6-6",
+  rows: "M4 6h16M4 12h16M4 18h10",
+  image: "M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5",
+  eye: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  share: "M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13",
+  link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  upload: "M12 16V4M7 9l5-5 5 5M5 20h14"
 };
 const ACTIVE = 'forms';
 const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
@@ -32,31 +43,29 @@ const EXTRA = [
   { id: 'budget', name: 'Mã ngân sách', req: false, kind: 'short', desc: '' },
   { id: 'note', name: 'Ghi chú cấp phát', req: false, kind: 'short', desc: '' }
 ];
-// Nút trên thanh biểu mẫu. view: nút tên biểu mẫu, chữ đậm hơn.
-const HB_B = 'inline-flex gap-1.5 items-center py-1.75 px-2.5 border-0 rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer whitespace-nowrap';
-const HB = (on, view) => HB_B + (on ? ' bg-primary-50' : ' bg-transparent hover:bg-bg') + (view ? ' font-semibold text-strong' : on ? ' font-semibold text-primary' : ' [font-weight:inherit] text-fg');
-// Trường ở cột trái; SF_OFF là trường không đưa vào biểu mẫu được.
-const SF_B = 'flex gap-2 items-center w-full py-1.75 px-2.5 border-0 rounded-lg bg-transparent [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm text-left';
-const SF = SF_B + ' text-fg cursor-pointer hover:bg-bg';
-const SF_OFF = SF_B + ' text-muted cursor-default';
-const LOGO = 'px-3 h-8 gap-1.5 border-[1.5px] border-dashed border-line-strong rounded-lg flex items-center justify-center text-muted text-xs';
+// Không đưa vào biểu mẫu được (chỉ đọc) và tự điền khi gửi.
+const READONLY = [{ name: 'Số phiếu', kind: 'tự tăng', d: I.hash }, { name: 'Còn trong định mức', kind: 'công thức', d: I.braces }];
+const AUTOFILL = ['Người đề nghị', 'Đơn vị', 'Ngày gửi'];
+// Dòng trường ở cột trái: bấm được (SF) hoặc chỉ để xem (SF_OFF).
+const SF_B = 'flex gap-2 items-center w-full h-8 px-2 border-0 rounded-md bg-transparent [font-family:inherit] text-sm text-left';
+const SF = SF_B + ' text-fg cursor-pointer hover:bg-hover';
+const SF_OFF = SF_B + ' text-muted';
 // Tiêu đề, mô tả sửa tại chỗ: hiện viền nét đứt khi rê chuột.
-const EDT = 'border-[1.5px] border-dashed border-transparent rounded-lg py-0.5 px-1.5 hover:border-primary-200';
-// Trường trên biểu mẫu (trường đang chọn viền xanh) và nút thao tác góc phải của nó.
-const FF = 'relative flex flex-col gap-1.5 py-3 px-3.5 rounded-xl border-[1.5px]';
-const FTOOL_BTN = 'w-6.5 h-6.5 border border-line-strong rounded-lg bg-white text-muted cursor-pointer [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs';
-// Lựa chọn đích của biểu mẫu, kèm chấm tròn.
-const DEST = 'flex gap-2.5 items-start text-left [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-inherit w-full p-3 border-[1.5px] rounded-xl cursor-pointer';
-const DOT = 'w-4 h-4 rounded-full flex-none mt-0.5';
-const STEP_I = 'not-italic w-5.5 h-5.5 rounded-full bg-primary-100 text-primary text-xs font-bold inline-flex items-center justify-center flex-none';
+const EDT = 'border border-dashed border-transparent rounded-md py-0.5 px-1.5 hover:border-primary-200';
+// Trường trên biểu mẫu; trường đang chọn viền xanh.
+const FF = 'relative flex flex-col gap-1.5 py-3 px-3 rounded-lg border';
 const DESTS = [
   { id: 'row', title: 'Lưu thành dòng', desc: 'Ghi vào bảng nội bộ. Không qua phê duyệt.' },
   { id: 'request', title: 'Tạo hồ sơ thủ tục', desc: 'Kiểm tra quy tắc, xác nhận gửi, phê duyệt nhiều cấp, có lịch sử hồ sơ.' }
 ];
+const RULES = ['Vượt định mức tháng của đơn vị', 'Cần gấp nhưng Ngày cần quá 3 ngày làm việc'];
+const ROUTE = [
+  { who: 'Trưởng đơn vị của người đề nghị', sub: 'Với bạn: Nguyễn Văn An' },
+  { who: 'Phó phòng Tổng hợp (cấp phát)', sub: 'Vũ Thị Lan' }
+];
 
 function useFormBuilder() {
   const [state, setState] = useMergeState(() => ({}));
-  
   const s = state || {};
   const dest = s.dest || 'request';
   const fsel = s.fsel || 'need';
@@ -70,7 +79,7 @@ function useFormBuilder() {
     const selected = !preview && f.id === fsel;
     return {
       ...f, selected,
-      cls: FF + (selected ? ' border-primary bg-[#fbfcff] cursor-default' : ' border-transparent cursor-pointer hover:border-line-strong'),
+      cls: FF + (selected ? ' border-primary bg-primary-50' : preview ? ' border-transparent' : ' border-transparent cursor-pointer hover:border-line-strong'),
       pick: () => { if (!preview) setState({ fsel: f.id }); },
       hasDesc: !!f.desc && !selected, hasCond: !!f.cond, showCondChip: !!f.cond && !preview,
       isSelect: f.kind === 'select', isNumber: f.kind === 'number', isText: f.kind === 'text', isBool: f.kind === 'bool', isDate: f.kind === 'date', isFile: f.kind === 'file', isShort: f.kind === 'short'
@@ -80,10 +89,9 @@ function useFormBuilder() {
   return {
     nav: NAV,
     isPreview: preview, isEdit: !preview,
-    previewBtnCls: HB(preview),
-    previewLabel: preview ? 'Thôi xem trước' : 'Xem trước',
-    togglePreview: () => setState({ preview: !preview }),
-    gridTpl: preview ? 'minmax(0, 1fr)' : '250px minmax(0, 1fr) 340px',
+    showEdit: () => setState({ preview: false }),
+    showPreview: () => setState({ preview: true }),
+    gridTpl: preview ? 'minmax(0, 1fr)' : '252px minmax(0, 1fr) 320px',
     sideFields, allAdded: sideFields.length === 0,
     addAll: () => setState({ added: EXTRA.map((x) => x.id) }),
     removeExtra: () => setState({ added: [], fsel: added.includes(fsel) ? 'need' : fsel }),
@@ -94,8 +102,9 @@ function useFormBuilder() {
     setUrgent: () => setState({ urgent: true }),
     setNotUrgent: () => setState({ urgent: false }),
     dests: DESTS.map((d) => ({ ...d, on: d.id === dest,
-      cls: DEST + (d.id === dest ? ' border-primary bg-[#f8faff]' : ' border-line bg-white'),
-      dotCls: DOT + (d.id === dest ? ' border-5 border-primary' : ' border-2 border-[#c3c9d4]'), pick: () => setState({ dest: d.id }) })),
+      cls: 'flex gap-2.5 items-start w-full p-2 border-0 rounded-md [font-family:inherit] text-left cursor-pointer ' + (d.id === dest ? 'bg-primary-50' : 'bg-transparent hover:bg-hover'),
+      dotCls: 'w-4 h-4 rounded-full flex-none mt-0.5 bg-white ' + (d.id === dest ? 'border-5 border-primary' : 'border-2 border-line-strong'),
+      pick: () => setState({ dest: d.id }) })),
     isRow: dest === 'row',
     isRequest: dest === 'request',
     submitLabel: dest === 'request' ? 'Kiểm tra và gửi đề nghị' : 'Gửi',
@@ -105,185 +114,153 @@ function useFormBuilder() {
   };
 }
 
+const HELP = (
+  <>
+    <h3>Dữ liệu gửi đi đâu</h3>
+    <dl>
+      <dt>Lưu thành dòng</dt><dd>Mỗi lần gửi thành một dòng mới trong bảng. Luồng tự động có thể chạy khi có dòng mới.</dd>
+      <dt>Tạo hồ sơ thủ tục</dt><dd>Chạy quy tắc kiểm tra, người điền xác nhận gửi, hồ sơ đi qua tuyến phê duyệt và có lịch sử.</dd>
+    </dl>
+    <h3>Xuất bản</h3>
+    <p>Người điền luôn dùng bản đã xuất bản. Thay đổi ở đây chỉ đến người điền sau khi bấm Xuất bản.</p>
+    <h3>Trường tự điền và trường chỉ đọc</h3>
+    <p>Người đề nghị, Đơn vị, Ngày gửi lấy từ tài khoản đang đăng nhập; người điền và đường dẫn điền sẵn không đổi được. Trường chỉ đọc (số tự tăng, công thức) không đưa vào biểu mẫu được.</p>
+    <h3>Trường hiện theo điều kiện</h3>
+    <p>Trường chỉ hiện khi thỏa điều kiện, và chỉ bắt buộc khi đang hiện.</p>
+    <h3>Điền sẵn hoặc ẩn trường bằng đường dẫn</h3>
+    <p>Thêm tham số vào đường dẫn chia sẻ, ví dụ:</p>
+    <p className="font-mono text-xs break-all bg-subtle-bg rounded-md px-2 py-1.5">?prefill_Loại+vật+phẩm=Giấy+A4&amp;prefill_Số+lượng=5&amp;hide_Đính+kèm</p>
+    <h3>Ai mở được biểu mẫu</h3>
+    <p>Chỉ người đã đăng nhập và có quyền. Không có liên kết công khai.</p>
+  </>
+);
+const ChevD = ({ size = 14 }) => <Icon d={IC.chevD} size={size} stroke={2} />;
+// Ô chọn tĩnh của mockup.
+const Sel = ({ v, label, sm }) => (
+  <div className={`sel min-w-0${sm ? " sel-sm" : ""}`}>
+    <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label={label ? `${label}: ${v}` : undefined}><span className="sel-val">{v}</span><ChevD /></button>
+  </div>
+);
+const H3 = "m-0 text-sm font-semibold text-strong";
+
 export default function FormBuilder() {
-  const { nav, togglePreview, isPreview, previewBtnCls, previewLabel, gridTpl, isEdit, addAll, removeExtra, sideFields, allAdded, notify, toggleNotify, fields, notUrgent, setNotUrgent, urgNoCls, urgent, setUrgent, urgYesCls, noop, submitLabel, submitHint, doneMsg, dests, isRow, isRequest } = useFormBuilder();
+  const { nav, isPreview, isEdit, showEdit, showPreview, gridTpl, addAll, removeExtra, sideFields, allAdded, notify, toggleNotify, fields, notUrgent, setNotUrgent, urgNoCls, urgent, setUrgent, urgYesCls, noop, submitLabel, submitHint, doneMsg, dests, isRow, isRequest } = useFormBuilder();
   return (
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
         <div className="page">
-          <header className="page-head mb-0">
-            <div><p className="eyebrow">Phòng Tổng hợp › Biểu mẫu › Văn phòng phẩm</p><h1>Đề nghị cấp văn phòng phẩm</h1></div>
-          </header>
-          <div className="flex gap-0.5 items-center p-1.5 border border-line rounded-lg bg-white flex-wrap" role="toolbar" aria-label="Thanh công cụ biểu mẫu">
-            <button className={HB(false, true)} type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h4" />
-              </svg>
-              Đề nghị cấp văn phòng phẩm
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </button>
-            {" "}
-            <button className={HB()} type="button" aria-label="Tùy chọn biểu mẫu">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 5h.01M12 12h.01M12 19h.01" />
-              </svg>
-            </button>
-            {" "}
-            <span className="chip chip-warn text-xs my-0 mx-1" title="Người điền đang dùng bản xuất bản 28/11/2026">Có thay đổi chưa xuất bản</span>
-            {" "}
-            <span className="w-px h-5.5 bg-line my-0 mx-1" />
-            {" "}
-            <button className={HB()} type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h10" />
-              </svg>
-              Chế độ: Biểu mẫu
-            </button>
-            {" "}
-            <button className={previewBtnCls} type="button" onClick={togglePreview} aria-pressed={isPreview}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
-              </svg>
-              {previewLabel}
-            </button>
-            {" "}
-            <button className={HB()} type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
-              </svg>
-              Chia sẻ biểu mẫu
-            </button>
-            {" "}
-            <span className="grow" />
-            {" "}
-            <button className="btn sm primary" type="button">Xuất bản</button>
-          </div>
-          {isPreview ? (
-            <div className="banner info">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5" />
-              </svg>
-              <span>Đang xem trước như người điền. Dữ liệu nhập ở đây không được lưu.</span>
-            </div>
-          ) : null}
-          <div className="grid gap-4 items-start" style={{ gridTemplateColumns: `${gridTpl}` }}>
+          <PageHeader
+            crumbs={["Phòng Tổng hợp", "Biểu mẫu", "Văn phòng phẩm"]}
+            title="Đề nghị cấp văn phòng phẩm"
+            status={<>
+              <button className="icon-btn -ml-1" type="button" aria-haspopup="listbox" aria-label="Chọn biểu mẫu khác"><ChevD size={16} /></button>
+              <Badge tone="warn">Có thay đổi chưa xuất bản</Badge>
+            </>}
+            meta={<Tip content="Người điền đang dùng bản xuất bản 28/11/2026" side="below"><span tabIndex={0}>Đã xuất bản <b>28/11/2026</b></span></Tip>}
+            helpTitle="Hướng dẫn: Biểu mẫu"
+            help={HELP}
+            actions={<>
+              <button className="btn" type="button"><Icon d={I.share} />Chia sẻ</button>
+              <button className="btn w-8 px-0 justify-center" type="button" aria-haspopup="menu" aria-label="Tùy chọn biểu mẫu"><Icon d={IC.more} /></button>
+              <button className="btn primary" type="button">Xuất bản</button>
+            </>}
+            tabs={
+              <div className="tabs" role="tablist" aria-label="Chế độ">
+                <button className={isEdit ? "on" : ""} type="button" role="tab" aria-selected={isEdit} onClick={showEdit}>Thiết kế</button>
+                <button className={isPreview ? "on" : ""} type="button" role="tab" aria-selected={isPreview} onClick={showPreview}>Xem trước</button>
+              </div>
+            }
+          />
+          <div className="grid gap-4 items-start" style={{ gridTemplateColumns: gridTpl }}>
             {isEdit ? (
-              <section className="card p-3 flex flex-col gap-1" aria-label="Trường của bảng">
-                <div className="row-between py-0 px-1">
-                  <h3 className="m-0">Trường</h3>
-                  <span className="flex gap-2.5">
-                    <button className="link text-xs min-h-6" type="button" onClick={addAll}>Thêm tất cả</button>
-                    <button className="link text-xs min-h-6 text-muted" type="button" onClick={removeExtra}>Bỏ tất cả</button>
-                  </span>
+              <aside className="border border-line rounded-lg bg-white p-2 flex flex-col gap-px" aria-label="Trường của bảng">
+                <div className="flex items-center gap-3 h-8 pl-2 pr-1">
+                  <h2 className={H3 + " flex-1"}>Trường</h2>
+                  <button className="link text-xs min-h-6" type="button" onClick={addAll}>Thêm tất cả</button>
+                  <button className="link text-xs min-h-6 text-muted" type="button" onClick={removeExtra}>Bỏ tất cả</button>
                 </div>
                 {(sideFields || []).map((f, i_f) => (
-                  <button key={i_f} className={SF} type="button" onClick={f.add}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d={f.d} />
-                    </svg>
-                    <span>{f.name}</span>
-                    <span className="ml-auto text-muted text-base">+</span>
+                  <button key={i_f} className={SF} type="button" onClick={f.add} aria-label={`Thêm trường ${f.name}`}>
+                    <Icon d={f.d} size={15} className="text-muted flex-none" />
+                    <span className="truncate">{f.name}</span>
+                    <Icon d={IC.plus} size={14} className="ml-auto text-faint flex-none" />
                   </button>
                 ))}
                 {allAdded ? (
-                  <p className="small muted my-1 mx-2.5">Mọi trường nhập được đã có trong biểu mẫu.</p>
+                  <p className="text-xs text-muted m-0 px-2 py-1.5">Mọi trường nhập được đã có trong biểu mẫu.</p>
                 ) : null}
-                <div className="nav-label pt-2.5 pb-0.5 px-2.5">Không đưa vào được</div>
-                <div className={SF_OFF} title="Trường chỉ đọc không hiện trong biểu mẫu">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16" />
-                  </svg>
-                  <span>Số phiếu</span>
-                  <small className="ml-auto">tự tăng</small>
-                </div>
-                <div className={SF_OFF} title="Trường chỉ đọc không hiện trong biểu mẫu">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M8 4c-2 0-3 1-3 3v2c0 1-1 2-2 2 1 0 2 1 2 2v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1 1 2 2 2-1 0-2 1-2 2v2c0 2-1 3-3 3" />
-                  </svg>
-                  <span>Còn trong định mức</span>
-                  <small className="ml-auto">công thức</small>
-                </div>
-                <div className="border-t border-t-line mt-2 pt-2.5 pb-0 px-1.5 flex flex-col gap-1.5">
-                  <b className="text-sm text-strong">Tự điền khi gửi</b>
-                  <p className="small muted m-0">Người đề nghị, Đơn vị, Ngày gửi lấy từ tài khoản đang đăng nhập; người điền không sửa được.</p>
-                </div>
-                <div className="border-t border-t-line mt-2 pt-2.5 pb-0 px-1.5 flex flex-col gap-1.5">
-                  <button className="link text-sm min-h-6 self-start" type="button">Điền sẵn hoặc ẩn trường bằng đường dẫn</button>
-                  <div className="mono small bg-bg rounded-lg py-1.75 px-2.25 break-all leading-[1.5] font-mono">
-                    ?prefill_Loại+vật+phẩm=Giấy+A4&prefill_Số+lượng=5&hide_Đính+kèm
+                <div className="nav-label flex items-center gap-1">Không đưa vào được<HelpTip label="Vì sao không đưa vào được">Trường chỉ đọc không hiện trong biểu mẫu.</HelpTip></div>
+                {READONLY.map((f) => (
+                  <div key={f.name} className={SF_OFF}>
+                    <Icon d={f.d} size={15} className="text-faint flex-none" />
+                    <span className="truncate">{f.name}</span>
+                    <span className="ml-auto text-xs whitespace-nowrap">{f.kind}</span>
                   </div>
-                  <label className="setting-row py-1 px-0">
-                    <span><b>Nhận thông báo khi có người gửi</b></span>
-                    <input className="switch" type="checkbox" checked={notify} onChange={toggleNotify} />
-                  </label>
+                ))}
+                <div className="nav-label flex items-center gap-1">Tự điền khi gửi<HelpTip label="Giải thích Tự điền khi gửi">Lấy từ tài khoản đang đăng nhập. Người điền không sửa được.</HelpTip></div>
+                {AUTOFILL.map((n) => (
+                  <div key={n} className={SF_OFF}>
+                    <Icon d={I.lock} size={15} className="text-faint flex-none" />
+                    <span className="truncate">{n}</span>
+                  </div>
+                ))}
+                <div className="border-t border-line mt-2 pt-1.5 px-2">
+                  <button className="link text-sm min-h-7 inline-flex items-start gap-1.5 text-left whitespace-normal py-1" type="button"><Icon d={I.link} size={14} className="flex-none mt-0.5" />Điền sẵn hoặc ẩn trường bằng đường dẫn</button>
                 </div>
-              </section>
+              </aside>
             ) : null}
-            <div className="bg-bg rounded-2xl p-4.5 flex justify-center">
-              <div className="w-full max-w-155 bg-white rounded-lg [box-shadow:0_1px_3px_rgb(16_24_40_/_.08)] overflow-hidden">
-                <div className="pt-5 pb-1.5 px-5.5 flex flex-col gap-2">
-                  {isEdit ? (
-                    <div className="flex gap-2">
-                      <span className={LOGO}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5" />
-                        </svg>
-                        Thêm ảnh bìa
-                      </span>
-                      <span className={LOGO}>Thêm logo</span>
-                    </div>
-                  ) : null}
-                  <h2 className={EDT + ' text-xl m-0'}>Đề nghị cấp văn phòng phẩm</h2>
-                  <p className={EDT + ' small m-0 text-muted'}>
+            <div className={isPreview ? "w-full max-w-170 mx-auto flex flex-col gap-3" : "min-w-0"}>
+              {isPreview ? (
+                <div className="banner info">
+                  <Icon d={IC.info} />
+                  <span>Đang xem trước như người điền. Dữ liệu nhập ở đây không được lưu.</span>
+                </div>
+              ) : null}
+              <section className="border border-line rounded-lg bg-white min-w-0" aria-label="Biểu mẫu">
+                {isEdit ? (
+                  <div className="flex items-center gap-1 px-2 py-1.5 border-b border-line">
+                    <button className="btn ghost sm" type="button" aria-haspopup="listbox"><Icon d={I.rows} />Chế độ: Biểu mẫu<ChevD size={12} /></button>
+                    <span className="grow" />
+                    <button className="btn ghost sm" type="button"><Icon d={I.image} />Thêm ảnh bìa</button>
+                    <button className="btn ghost sm" type="button"><Icon d={IC.plus} />Thêm logo</button>
+                  </div>
+                ) : null}
+                <div className="pt-5 pb-2 px-4.5 flex flex-col gap-1">
+                  <h2 className={EDT + " text-xl m-0 text-strong"}>Đề nghị cấp văn phòng phẩm</h2>
+                  <p className={EDT + " text-sm m-0 text-muted"}>
                     Văn phòng phẩm cấp theo định mức tháng của đơn vị. Đề nghị vượt định mức vẫn gửi được, người duyệt sẽ thấy lưu ý.
                   </p>
                 </div>
-                <div className="py-1.5 px-2 flex flex-col gap-0.5">
+                <div className="py-1 px-3 flex flex-col gap-0.5">
                   {(fields || []).map((f, i_f) => (
                     <div key={i_f} className={f.cls} onClick={f.pick}>
                       {f.selected ? (
-                        <div className="absolute right-2.5 top-2.5 flex gap-0.5">
-                          <button className={FTOOL_BTN} type="button" aria-label="Chuyển lên">↑</button>
-                          <button className={FTOOL_BTN} type="button" aria-label="Chuyển xuống">↓</button>
-                          <button className={FTOOL_BTN} type="button" aria-label="Bỏ khỏi biểu mẫu">✕</button>
+                        <div className="absolute right-2 top-2 flex gap-0.5">
+                          <button className="icon-btn" type="button" aria-label="Chuyển lên"><Icon d={I.up} size={15} /></button>
+                          <button className="icon-btn" type="button" aria-label="Chuyển xuống"><Icon d={I.down} size={15} /></button>
+                          <button className="icon-btn" type="button" aria-label="Bỏ khỏi biểu mẫu"><Icon d={IC.x} size={15} /></button>
                         </div>
                       ) : null}
-                      <span className="text-sm font-semibold text-strong flex gap-2 items-center">
-                        {f.name}
-                        {f.req ? (
-                          <span className="text-[#d14343]">*</span>
-                        ) : null}
-                        {f.showCondChip ? (
-                          <span className="chip chip-info text-xs font-medium">Hiện khi {f.cond}</span>
-                        ) : null}
+                      <span className="text-sm font-semibold text-strong flex gap-1.5 items-center min-h-5">
+                        {isEdit ? (
+                          <button className="p-0 border-0 bg-transparent [font:inherit] text-inherit cursor-pointer" type="button" onClick={f.pick} aria-pressed={f.selected}>{f.name}</button>
+                        ) : f.name}
+                        {f.req ? <span className="text-error" title="Bắt buộc">*</span> : null}
+                        {f.showCondChip ? <span className="chip chip-info ml-1">Hiện khi {f.cond}</span> : null}
                       </span>
-                      {" "}
-                      {f.hasDesc ? (
-                        <small className="-mt-0.5">{f.desc}</small>
-                      ) : null}
-                      {f.isSelect ? (
-                        <div className="sel">
-                          <button className="sel-trigger" type="button" aria-haspopup="listbox">
-                            <span className="sel-val">Giấy A4</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M6 9l6 6 6-6" />
-                            </svg>
-                          </button>
-                        </div>
-                      ) : null}
+                      {f.hasDesc ? <span className="text-xs text-muted -mt-1">{f.desc}</span> : null}
+                      {f.isSelect ? <Sel v="Giấy A4" label="Loại vật phẩm" /> : null}
                       {f.isNumber ? (
                         <div className="flex gap-2 items-center">
                           <input className="input max-w-30" defaultValue="5" aria-label="Số lượng" readOnly />
-                          <small>ram · định mức còn 3 ram trong tháng</small>
+                          <span className="text-xs text-muted">ram · định mức còn 3 ram trong tháng</span>
                         </div>
                       ) : null}
                       {f.isText ? (
-                        <textarea className="input" aria-label="Lý do" rows="2" readOnly defaultValue={"In tài liệu đào tạo HRM cho 40 học viên"} />
+                        <textarea className="input h-auto" aria-label="Lý do" rows="2" readOnly defaultValue={"In tài liệu đào tạo HRM cho 40 học viên"} />
                       ) : null}
                       {f.isBool ? (
-                        <div className="segmented two max-w-50" role="radiogroup" aria-label="Cần gấp">
+                        <div className="segmented max-w-50" role="radiogroup" aria-label="Cần gấp">
                           <button className={urgNoCls} type="button" role="radio" aria-checked={notUrgent} onClick={setNotUrgent}>Không</button>
                           <button className={urgYesCls} type="button" role="radio" aria-checked={urgent} onClick={setUrgent}>Có</button>
                         </div>
@@ -292,152 +269,129 @@ export default function FormBuilder() {
                         <input className="input max-w-45" defaultValue="08/12/2026" aria-label="Ngày cần" readOnly />
                       ) : null}
                       {f.isFile ? (
-                        <div className="border-[1.5px] border-dashed border-line-strong rounded-xl p-3 text-center">
-                          <small>Kéo tệp vào đây hoặc bấm để chọn · tối đa 10 MB</small>
-                        </div>
+                        <button className="flex items-center justify-center gap-2 h-14 border border-dashed border-line-strong rounded-md bg-white [font-family:inherit] text-xs text-muted cursor-pointer hover:border-primary-200" type="button">
+                          <Icon d={I.upload} size={15} />Kéo tệp vào đây hoặc bấm để chọn · tối đa 10 MB
+                        </button>
                       ) : null}
                       {f.isShort ? (
                         <input className="input" defaultValue="" placeholder={f.name} aria-label={f.name} readOnly />
                       ) : null}
                       {f.selected ? (
-                        <div className="border-t border-t-line mt-1.5 pt-2.5 flex flex-col gap-2">
-                          <input className="input text-sm" defaultValue={f.desc} placeholder="Mô tả" aria-label="Mô tả trường" readOnly />
+                        <div className="border-t border-primary-200 mt-1.5 pt-3 flex flex-col gap-2.5">
+                          <label className="flex flex-col gap-1">
+                            <span className="text-xs text-muted">Mô tả</span>
+                            <input className="input" defaultValue={f.desc} placeholder="Mô tả" readOnly />
+                          </label>
                           {f.isSelect ? (
                             <>
                               <div className="flex gap-2.5 items-center text-sm">
-                                <span className="small muted w-22.5">Hiện dạng</span>
-                                <div className="segmented two max-w-65" role="radiogroup" aria-label="Hiện dạng">
+                                <span className="text-xs text-muted w-20 flex-none">Hiện dạng</span>
+                                <div className="segmented max-w-65 flex-1" role="radiogroup" aria-label="Hiện dạng">
                                   <button className="on" type="button" role="radio" aria-checked="true">Danh sách thả</button>
                                   <button type="button" role="radio" aria-checked="false">Nút chọn</button>
                                 </div>
                               </div>
                               <div className="flex gap-2.5 items-center text-sm">
-                                <span className="small muted w-22.5">Lựa chọn</span>
-                                <span className="small">Gồm mọi lựa chọn (Giấy A4, Bút bi, Sổ, Mực in, Kẹp tài liệu)</span>
+                                <span className="text-xs text-muted w-20 flex-none">Lựa chọn</span>
+                                <span>Gồm mọi lựa chọn (Giấy A4, Bút bi, Sổ, Mực in, Kẹp tài liệu)</span>
                               </div>
                             </>
                           ) : null}
-                          <label className="flex gap-2.5 items-center text-sm"><input className="switch" type="checkbox" checked={f.req} onChange={noop} /><span>Bắt buộc</span></label>
-                          {" "}
-                          <label className="flex gap-2.5 items-center text-sm">
-                            <input className="switch" type="checkbox" checked={f.hasCond} onChange={noop} />
-                            <span>Hiện khi thỏa điều kiện</span>
-                          </label>
+                          <div className="flex gap-5 items-center">
+                            <label className="flex gap-2 items-center text-sm"><input className="switch" type="checkbox" checked={f.req} onChange={noop} /><span>Bắt buộc</span></label>
+                            <label className="flex gap-2 items-center text-sm"><input className="switch" type="checkbox" checked={f.hasCond} onChange={noop} /><span>Hiện khi thỏa điều kiện</span></label>
+                          </div>
                           {f.hasCond ? (
-                            <>
-                              <div className="grid grid-cols-[52px_minmax(0,1fr)_70px_minmax(0,1fr)_24px] gap-1.5 items-center">
-                                <span className="small muted">Khi</span>
-                                <span className="border border-line-strong rounded-lg py-1.25 px-2.25 text-xs bg-white whitespace-nowrap overflow-hidden text-ellipsis">Cần gấp?</span>
-                                <span className="border border-line-strong rounded-lg py-1.25 px-2.25 text-xs bg-white whitespace-nowrap overflow-hidden text-ellipsis">là</span>
-                                <span className="border border-line-strong rounded-lg py-1.25 px-2.25 text-xs bg-white whitespace-nowrap overflow-hidden text-ellipsis">Có</span>
-                                <button className="icon-btn w-6 h-6" type="button" aria-label="Xóa điều kiện">✕</button>
+                            <div className="flex flex-col gap-1">
+                              <div className="grid grid-cols-[36px_minmax(0,1fr)_72px_minmax(0,1fr)_28px] gap-1.5 items-center">
+                                <span className="text-sm text-muted">Khi</span>
+                                <Sel v="Cần gấp?" label="Trường" sm />
+                                <Sel v="là" label="Phép so sánh" sm />
+                                <Sel v="Có" label="Giá trị" sm />
+                                <button className="icon-btn" type="button" aria-label="Xóa điều kiện"><Icon d={IC.x} size={14} /></button>
                               </div>
-                              <div className="flex gap-3.5">
-                                <button className="link text-xs min-h-5.5" type="button">+ Thêm điều kiện</button>
-                                <button className="link text-xs min-h-5.5" type="button">+ Thêm nhóm điều kiện</button>
+                              <div className="flex gap-1 -ml-2.5">
+                                <button className="btn ghost sm" type="button"><Icon d={IC.plus} />Thêm điều kiện</button>
+                                <button className="btn ghost sm" type="button"><Icon d={IC.plus} />Thêm nhóm điều kiện</button>
                               </div>
-                            </>
+                            </div>
                           ) : null}
                         </div>
                       ) : null}
                     </div>
                   ))}
                 </div>
-                <div className="pt-2.5 pb-4.5 px-5.5 flex gap-2.5 items-center">
+                <div className="pt-3 pb-5 px-6 flex gap-3 items-center">
                   <button className="btn primary" type="button">{submitLabel}</button>
-                  <small>{submitHint}</small>
+                  {submitHint ? <span className="text-xs text-muted">{submitHint}</span> : null}
                 </div>
-                {isEdit ? (
-                  <div className="border-t border-t-line pt-3.5 pb-4.5 px-5.5 flex flex-col gap-2 bg-subtle-bg">
-                    <b className="text-sm text-strong">Khi biểu mẫu được gửi</b>
-                    <div className="segmented two max-w-80" role="radiogroup" aria-label="Khi biểu mẫu được gửi">
-                      <button className="on" type="button" role="radio" aria-checked="true">Hiện thông báo</button>
-                      <button type="button" role="radio" aria-checked="false">Chuyển tới đường dẫn</button>
-                    </div>
-                    <textarea className="input" rows="2" aria-label="Nội dung thông báo" readOnly defaultValue={doneMsg} />
-                  </div>
-                ) : null}
-              </div>
+              </section>
             </div>
             {isEdit ? (
-              <section className="card flex flex-col gap-3.5" aria-label="Đích của biểu mẫu">
-                <h3 className="m-0">Dữ liệu gửi đi đâu?</h3>
-                <div className="flex flex-col gap-2">
-                  {(dests || []).map((d, i_d) => (
-                    <Fragment key={i_d}>
-                      {" "}
-                      <button className={d.cls} type="button" onClick={d.pick} aria-pressed={d.on}>
+              <aside className="border border-line rounded-lg bg-white" aria-label="Cài đặt gửi">
+                <div className="p-4 flex flex-col gap-3">
+                  <h2 className={H3}>Dữ liệu gửi đi đâu?</h2>
+                  <div className="flex flex-col gap-0.5 -mx-2 -mt-1" role="radiogroup" aria-label="Đích của biểu mẫu">
+                    {(dests || []).map((d) => (
+                      <button key={d.id} className={d.cls} type="button" role="radio" aria-checked={d.on} onClick={d.pick}>
                         <span className={d.dotCls} />
-                        <span><b className="block font-semibold text-base text-strong">{d.title}</b><small>{d.desc}</small></span>
+                        <span className="min-w-0"><b className="block text-sm font-semibold text-strong">{d.title}</b><span className="block text-xs text-muted">{d.desc}</span></span>
                       </button>
-                      {" "}
-                    </Fragment>
-                  ))}
-                </div>
-                {isRow ? (
-                  <>
+                    ))}
+                  </div>
+                  {isRow ? (
                     <div className="af m-0">
-                      <span className="af-label">Ghi vào bảng</span>
-                      <div className="sel">
-                        <button className="sel-trigger" type="button">
-                          <span className="sel-val">Hành chính › Văn phòng phẩm</span>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M6 9l6 6 6-6" />
-                          </svg>
-                        </button>
-                      </div>
+                      <span className="af-label inline-flex items-center gap-1">Ghi vào bảng<HelpTip>Mỗi lần gửi thành một dòng mới trong bảng. Luồng tự động có thể chạy khi có dòng mới.</HelpTip></span>
+                      <Sel v="Hành chính › Văn phòng phẩm" label="Ghi vào bảng" />
                     </div>
-                    <p className="small muted m-0">Mỗi lần gửi thành một dòng mới trong bảng. Luồng tự động có thể chạy khi có dòng mới.</p>
-                  </>
-                ) : null}
-                {isRequest ? (
-                  <>
+                  ) : null}
+                  {isRequest ? (
                     <div className="af m-0">
                       <span className="af-label">Thủ tục</span>
-                      <div className="sel">
-                        <button className="sel-trigger" type="button">
-                          <span className="sel-val">Cấp văn phòng phẩm</span>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M6 9l6 6 6-6" />
-                          </svg>
-                        </button>
-                      </div>
+                      <Sel v="Cấp văn phòng phẩm" label="Thủ tục" />
                     </div>
-                    <div>
-                      <h4 className="mt-0 mb-1.5 mx-0">Quy tắc kiểm tra trước khi gửi</h4>
-                      <ul className="chk-list compact">
-                        <li className="chk chk-wait">
-                          <span className="chk-icon">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M12 7.5v5.5M12 16.5v.5" />
-                            </svg>
-                          </span>
-                          <div><b>Vượt định mức tháng của đơn vị</b><small>Lưu ý người duyệt · không chặn</small></div>
-                        </li>
-                        <li className="chk chk-wait">
-                          <span className="chk-icon">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M12 7.5v5.5M12 16.5v.5" />
-                            </svg>
-                          </span>
-                          <div><b>Cần gấp nhưng Ngày cần quá 3 ngày làm việc</b><small>Lưu ý người duyệt · không chặn</small></div>
-                        </li>
+                  ) : null}
+                </div>
+                {isRequest ? (
+                  <>
+                    <div className="border-t border-line px-4 py-3 flex flex-col gap-2">
+                      <h3 className={H3}>Quy tắc kiểm tra trước khi gửi</h3>
+                      <ul className="m-0 p-0 list-none flex flex-col gap-2">
+                        {RULES.map((r) => (
+                          <li key={r} className="flex gap-2 items-start">
+                            <Icon d={IC.alert} size={15} className="text-warning flex-none mt-px" />
+                            <span className="min-w-0"><span className="block text-sm text-fg">{r}</span><span className="block text-xs text-muted">Lưu ý người duyệt · không chặn</span></span>
+                          </li>
+                        ))}
                       </ul>
-                      <button className="link text-sm min-h-6.5" type="button">+ Thêm quy tắc</button>
+                      <button className="btn ghost sm self-start -ml-2.5" type="button"><Icon d={IC.plus} />Thêm quy tắc</button>
                     </div>
-                    <div>
-                      <h4 className="mt-0 mb-2 mx-0">Tuyến phê duyệt</h4>
-                      <div className="flex flex-col gap-2">
-                        <div className="flex gap-2.5 items-start text-sm">
-                          <i className={STEP_I}>1</i>
-                          <span>Trưởng đơn vị của người đề nghị<small className="block">Với bạn: Nguyễn Văn An</small></span>
-                        </div>
-                        <div className="flex gap-2.5 items-start text-sm"><i className={STEP_I}>2</i><span>Phó phòng Tổng hợp (cấp phát)<small className="block">Vũ Thị Lan</small></span></div>
-                      </div>
+                    <div className="border-t border-line px-4 py-3 flex flex-col gap-2">
+                      <h3 className={H3}>Tuyến phê duyệt</h3>
+                      <ol className="m-0 p-0 list-none flex flex-col gap-2">
+                        {ROUTE.map((r, i) => (
+                          <li key={r.who} className="flex gap-2.5 items-start">
+                            <span className="w-5 h-5 rounded-full bg-sunken text-subtle text-xs font-semibold inline-flex items-center justify-center flex-none tabular-nums">{i + 1}</span>
+                            <span className="min-w-0"><span className="block text-sm text-fg">{r.who}</span><span className="block text-xs text-muted">{r.sub}</span></span>
+                          </li>
+                        ))}
+                      </ol>
                     </div>
                   </>
                 ) : null}
-              </section>
+                <div className="border-t border-line px-4 py-3 flex flex-col gap-2">
+                  <h3 className={H3}>Khi biểu mẫu được gửi</h3>
+                  <div className="segmented" role="radiogroup" aria-label="Khi biểu mẫu được gửi">
+                    <button className="on" type="button" role="radio" aria-checked="true">Hiện thông báo</button>
+                    <button type="button" role="radio" aria-checked="false">Chuyển tới đường dẫn</button>
+                  </div>
+                  <textarea key={doneMsg} className="input h-auto" rows="3" aria-label="Nội dung thông báo" readOnly defaultValue={doneMsg} />
+                  <label className="flex gap-2 items-center text-sm pt-1">
+                    <input className="switch" type="checkbox" checked={notify} onChange={toggleNotify} />
+                    <span>Nhận thông báo khi có người gửi</span>
+                  </label>
+                </div>
+              </aside>
             ) : null}
           </div>
         </div>

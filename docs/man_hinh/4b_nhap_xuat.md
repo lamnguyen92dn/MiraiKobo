@@ -8,7 +8,7 @@
   - Nhập thành bảng mới: người quản lý trong nhóm bảng của đơn vị.
   - Xuất: người có quyền xem bảng hoặc kiểu xem. Chỉ xuất phần người đó được thấy.
 - **Đường vào:**
-  - Bảng dữ liệu (đường dẫn trên mockup: "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tức nhóm bảng Hành chính);
+  - Bảng dữ liệu (đường dẫn trên mockup: "Phòng Tổng hợp / Bảng dữ liệu / Hành chính", tức nhóm bảng Hành chính);
   - menu ⋮ của kiểu xem › "Xuất kiểu xem (CSV, Excel)" (3c);
   - hộp "Tạo bảng mới" › nhập CSV/Excel (1a).
 
@@ -16,35 +16,35 @@
 Đưa dữ liệu từ tệp hoặc bảng tính vào bảng nội bộ, có xem trước, ánh xạ cột và hoàn tác. Xuất một bảng hoặc một kiểu xem ra tệp, chỉ gồm phần người xuất được thấy.
 
 ## Bố cục
-- **Đầu trang:** tiêu đề "Nhập và xuất dữ liệu", mô tả "Nhập từ tệp vào bảng nội bộ, hoặc xuất một bảng, một kiểu xem ra tệp. Nguồn ngoài chỉ đọc nên không nhập vào được."
+- **Đầu trang:** tiêu đề "Nhập và xuất dữ liệu", nút "Hướng dẫn" (ngăn kéo: giới hạn tệp, dữ liệu chỉ ghi khi bấm Nhập, ảnh chụp và hoàn tác, nguồn chỉ đọc, quy tắc xuất).
 - **Thẻ:** "Nhập dữ liệu" / "Xuất dữ liệu".
-- **Nhập, thanh 5 bước:** Định dạng và đích; Tải tệp; Xem trước; Ánh xạ cột; Kết quả. Chân thẻ có nút "Quay lại" và nút chính "Tiếp tục". Ở bước 4 nút chính là "Nhập 126 dòng", ở bước 5 là "Đã xong".
+- **Nhập, thanh 5 bước** (bấm được): Định dạng và đích; Tải tệp; Xem trước; Ánh xạ cột; Kết quả. Chân khối có nút "Quay lại" và nút chính "Tiếp tục". Ở bước 4 nút chính là "Nhập 126 dòng", ở bước 5 là "Đã xong".
 - **Bước 1:**
   - "Nhập từ định dạng nào?": CSV, Excel (.xlsx .xls .ods), JSON, "Dán từ bảng tính" (Ctrl + V), mỗi loại có mô tả ngắn;
   - "Nhập vào đâu?": Bảng có sẵn / Bảng mới;
-  - danh sách bảng kèm số dòng, số trường: Yêu cầu sửa chữa (41 dòng · 9 trường), Danh mục phòng họp (7 dòng · 10 trường), Lịch đặt phòng (128 dòng · 7 trường). Bảng "Nhân viên (đồng bộ từ CSDL nhân sự)" bị tắt, ghi "chỉ đọc";
-  - nếu chọn bảng mới: ô "Tên bảng mới trong nhóm bảng Hành chính".
+  - danh sách bảng kèm số dòng, số trường: Yêu cầu sửa chữa (41 dòng · 9 trường), Danh mục phòng họp (7 dòng · 10 trường), Lịch đặt phòng (128 dòng · 7 trường). Bảng "Nhân viên (đồng bộ từ CSDL nhân sự)" bị tắt, có biểu tượng khóa, ghi "chỉ đọc";
+  - nếu chọn bảng mới: ô "Tên bảng mới trong nhóm bảng Hành chính", chữ gợi ý dưới ô về kiểu trường được đoán.
 - **Bước 2:**
-  - tên, cỡ, số dòng của tệp, nút "Chọn tệp <định dạng> khác"; hoặc ô dán dữ liệu;
+  - tên, cỡ, số dòng của tệp, nút "Chọn tệp <định dạng> khác", dòng giới hạn "Tệp tối đa 15 MB, mỗi lần tối đa 5.000 dòng."; hoặc ô dán dữ liệu;
   - tùy chọn theo định dạng: dấu phân cách, mã hóa, trang tính, định dạng ngày, kiểu dữ liệu JSON;
-  - công tắc "Dòng đầu là tiêu đề";
-  - chip tiến trình Đọc tệp, Giải mã, Phân tích, Chuẩn bị dữ liệu.
-- **Bước 3:** "Xem trước" ("Xem trước 5 trên 126 dòng"), bảng 5 dòng đầu. Tệp mẫu là sổ yêu cầu sửa chữa tháng 11 ghi bằng Excel trước khi có bảng: mã YC-0245 đến YC-0370.
-- **Bước 4, bảng có sẵn:** "Ánh xạ cột vào bảng <tên>". Mỗi hàng gồm Cột trong tệp → Trường trong bảng (ô chọn, ghi kiểu và "Bắt buộc" nếu trường có cờ bắt buộc, ví dụ "Phụ trách · Người · Bắt buộc") → Kết quả: "Khớp", "“Rất gấp” không có trong lựa chọn: để trống", "Đọc theo dd/mm/yyyy", "Khớp theo tên; “Ng. V. A” không có trong danh bạ", "Bỏ qua".
-- **Bước 4, bảng mới:** "Kiểu trường cho bảng mới", kiểu đoán được và lý do (ví dụ "có dòng trên 80 ký tự").
-- **Bước 4, chung:** dòng cố định "Tự chụp ảnh trước khi nhập" ("Hệ thống chụp nhóm bảng Hành chính thành ảnh “Trước khi nhập <tệp>” để quay lại nếu nhập sai. Ảnh giữ 30 ngày.", chip "Luôn bật") và công tắc "Chạy luồng “Khi dòng được thêm” cho các dòng nhập" (mặc định tắt).
+  - công tắc "Dòng đầu là tiêu đề" (gợi ý (?) khi tắt);
+  - dòng tiến trình "Đã xử lý": Đọc tệp, Giải mã, Phân tích, Chuẩn bị dữ liệu, mỗi mục có dấu kiểm.
+- **Bước 3:** "Xem trước" (gợi ý (?) "Ô nào không đọc được sẽ hiện ở bước Kết quả. Dữ liệu chưa được ghi cho tới khi bấm Nhập."; "Xem trước 5 trên 126 dòng"), bảng 5 dòng đầu. Tệp mẫu là sổ yêu cầu sửa chữa tháng 11 ghi bằng Excel trước khi có bảng: mã YC-0245 đến YC-0370.
+- **Bước 4, bảng có sẵn:** "Ánh xạ cột vào bảng <tên>" (gợi ý (?) về cách tự ghép), bảng có cột Cột trong tệp, Trường trong bảng, Kết quả. Mỗi hàng gồm Cột trong tệp → Trường trong bảng (ô chọn, ghi kiểu và "Bắt buộc" nếu trường có cờ bắt buộc, ví dụ "Phụ trách · Người · Bắt buộc") → Kết quả: "Khớp", "“Rất gấp” không có trong lựa chọn: để trống", "Đọc theo dd/mm/yyyy", "Khớp theo tên; “Ng. V. A” không có trong danh bạ", "Bỏ qua".
+- **Bước 4, bảng mới:** "Kiểu trường cho bảng mới" (gợi ý "Đoán từ 126 dòng. Cột đầu tiên thành trường chính."), bảng Cột trong tệp, Kiểu trường, Căn cứ (ví dụ "có dòng trên 80 ký tự").
+- **Bước 4, chung:** dòng cố định "Tự chụp ảnh “Trước khi nhập <tệp>” trước khi nhập" (gợi ý "Hệ thống chụp nhóm bảng Hành chính để quay lại nếu nhập sai. Ảnh giữ 30 ngày.", chip "Luôn bật") và công tắc "Chạy luồng “Khi dòng được thêm” cho các dòng nhập" (mặc định tắt).
 - **Bước 5:**
   - "Đã nhập 123 / 126 dòng vào …", chip "3 dòng lỗi", dòng "Xong lúc 09:07 · 4,2 giây" và ghi chú lịch sử dòng;
-  - "Các dòng không nhập được" kèm lý do;
-  - nút "Tải báo cáo lỗi (CSV)", "Mở bảng", "Hoàn tác lần nhập".
-- **Cột phải khi nhập:** "Tóm tắt" (Định dạng, Tệp, Nhập vào, Dòng đầu, Ánh xạ), ô "Bạn có thể đóng trang trong khi nhập. Xong sẽ có thông báo.", chú thích về bảng đồng bộ.
+  - "Các dòng không nhập được": bảng Dòng, Lý do;
+  - nút "Tải báo cáo lỗi (CSV)", "Mở bảng", "Hoàn tác lần nhập" (gợi ý "Đưa cả 123 dòng vào thùng rác thành một mục, khôi phục được trong 72 giờ."). "Hoàn tác lần nhập" mở hộp xác nhận "Hoàn tác lần nhập?" / "Cả 123 dòng vừa nhập vào <bảng> sẽ vào thùng rác thành một mục, khôi phục được trong 72 giờ." / nút "Hoàn tác". Xong thì chip "Đã hoàn tác", thông báo nhanh "Đã đưa 123 dòng vào thùng rác." kèm liên kết "Mở thùng rác".
+- **Cột phải khi nhập:** "Tóm tắt" (Định dạng, Tệp, Nhập vào, Dòng đầu, Ánh xạ), dòng "Bạn có thể đóng trang trong khi nhập. Xong sẽ có thông báo." Chú thích về bảng đồng bộ nằm trong ngăn kéo Hướng dẫn.
 - **Xuất:**
-  - "Xuất Yêu cầu sửa chữa", mô tả;
+  - "Xuất Yêu cầu sửa chữa", gợi ý (?) "Chọn kiểu xem để xuất. Bộ lọc, sắp xếp, trường ẩn của kiểu xem được giữ nguyên.";
   - danh sách nguồn xuất: Xuất cả bảng, Lưới · Tất cả phiếu, Kanban · Theo trạng thái, Lịch · Hạn xử lý, Riêng tôi · Việc tôi phụ trách, mỗi mục kèm số dòng;
   - "Xuất ra định dạng nào?": CSV, Excel, JSON, ICS, tùy chọn theo định dạng. ICS có Trường ngày và Tiêu đề sự kiện viết bằng công thức;
-  - công tắc "Kèm tên trường làm dòng tiêu đề" (CSV, Excel), "Kèm mã dòng";
-  - ô cảnh báo quyền; dòng "Tới 5.000 dòng thì tải ngay. Nhiều hơn thì xuất chạy nền, xong sẽ gửi tệp vào Thông báo."; nút "Xuất". Xuất xong hiện "Đã xuất xong <n> dòng" (n theo kiểu xem đã chọn), nút "Tải về <tệp>", chữ "Tệp được giữ 7 ngày trong Lịch sử xuất."
-- **Cột phải khi xuất:** "Lịch sử xuất": tên tệp, người · lúc · số dòng, chip "Giữ tới dd/mm" (lúc xuất + 7 ngày) hoặc "Hết hạn".
+  - công tắc "Kèm tên trường làm dòng tiêu đề" (CSV, Excel), "Kèm mã dòng" (gợi ý "Thêm cột mã dòng nội bộ, tiện khi nhập ngược lại.");
+  - ô thông tin về phạm vi quyền; chân khối có dòng "Tới 5.000 dòng thì tải ngay. Nhiều hơn thì xuất chạy nền, xong sẽ gửi tệp vào Thông báo."; nút "Xuất". Xuất xong hiện "Đã xuất xong <n> dòng" (n theo kiểu xem đã chọn), nút "Tải về <tệp>", chữ "Tệp được giữ 7 ngày trong Lịch sử xuất."
+- **Cột phải khi xuất:** "Lịch sử xuất": tên tệp, nút "Tải về" (tệp còn hạn), người · lúc · số dòng, chip "Giữ tới dd/mm" (lúc xuất + 7 ngày) hoặc "Hết hạn".
 
 ## Dữ liệu
 - Đích: `datasets` loại `internal`, `dataset_fields`, bảng `kobo_data.t_<id>`. Bảng mới thì tạo trường theo kiểu đoán được.
@@ -65,7 +65,7 @@
 | Đổi trường đích ở bước 4 | Người nhập | Cập nhật cột Kết quả |
 | "Nhập 126 dòng" | Người nhập | Chạy nền. Đóng trang được, xong thì có thông báo |
 | "Tải báo cáo lỗi (CSV)" | Người nhập | Tải danh sách dòng lỗi kèm lý do |
-| "Hoàn tác lần nhập" | Người nhập | Đưa các dòng vừa nhập vào thùng rác thành một mục (4a) |
+| "Hoàn tác lần nhập" | Người nhập | Hộp xác nhận, rồi đưa các dòng vừa nhập vào thùng rác thành một mục (4a) |
 | Chọn nguồn xuất và định dạng, bấm "Xuất" | Người xem | Tới 5.000 dòng: tạo tệp ngay, hiện "Tải về". Trên 5.000 dòng: chạy nền, tệp gửi vào Thông báo (4d) |
 | Tải lại tệp trong "Lịch sử xuất" | Người đã xuất | Tải được trong 7 ngày |
 

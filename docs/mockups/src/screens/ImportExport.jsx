@@ -1,5 +1,6 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Stepper, ConfirmDialog, HelpTip, Tip, Toast, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -12,7 +13,11 @@ const I = {
   grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   sync: "M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5",
   kanban: "M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z",
-  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  upload: "M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14l3-3 3 3",
+  arrow: "M5 12h14M13 6l6 6-6 6",
+  download: "M12 4v12M7 11l5 5 5-5M5 20h14",
+  lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"
 };
 const ACTIVE = 'tables';
 const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
@@ -33,7 +38,7 @@ const TABLES = [
   { id: 'book', name: 'Lịch đặt phòng', ic: 'table', note: '128 dòng · 7 trường' },
   { id: 'nv', name: 'Nhân viên (đồng bộ từ CSDL nhân sự)', ic: 'sync', note: 'chỉ đọc', off: true, why: 'Nguồn chỉ đọc, không nhập vào được' }
 ];
-const STEPS = [['Định dạng và đích', 'CSV, Excel, JSON, dán'], ['Tải tệp', 'tùy chọn đọc tệp'], ['Xem trước', '5 dòng đầu'], ['Ánh xạ cột', 'cột tệp → trường'], ['Kết quả', 'dòng lỗi, hoàn tác']];
+const STEPS = ['Định dạng và đích', 'Tải tệp', 'Xem trước', 'Ánh xạ cột', 'Kết quả'];
 const HEAD = ['Mã', 'Nội dung', 'Vị trí', 'Mức độ', 'Hạn', 'Người phụ trách'];
 const ROWS = [
   ['YC-0245', 'Sửa bản lề cửa phòng 2C', 'Tầng 2', 'Thường', '05/11/2026', 'Đỗ Văn Long'],
@@ -82,24 +87,16 @@ const RECENT = [
   { name: 'Yêu cầu sửa chữa.xlsx', meta: 'Đỗ Văn Long · 03/12 17:15 · 41 dòng', st: 'Giữ tới 10/12', chip: 'chip chip-ok' },
   { name: 'Lịch · Hạn xử lý.ics', meta: 'Phạm Thu Hà · 03/12 16:02 · 38 dòng', st: 'Giữ tới 10/12', chip: 'chip chip-ok' },
   { name: 'Danh mục phòng họp.csv', meta: 'Phạm Thu Hà · 28/11 10:40 · 7 dòng', st: 'Giữ tới 05/12', chip: 'chip chip-ok' },
-  { name: 'Văn phòng phẩm.xlsx', meta: 'Lê Minh Tâm · 25/11 14:22 · 64 dòng', st: 'Hết hạn', chip: 'chip chip-plain' }
+  { name: 'Văn phòng phẩm.xlsx', meta: 'Lê Minh Tâm · 25/11 14:22 · 64 dòng', st: 'Hết hạn', chip: 'chip chip-plain', expired: true }
 ];
 
-// Lớp Tailwind dùng chung của màn.
-const fmtCls = (on) => 'flex flex-col gap-1 items-start rounded-xl [font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-left cursor-pointer min-h-23 disabled:opacity-50 disabled:cursor-not-allowed '
-  + (on ? 'border-2 border-primary p-[11.5px] bg-primary-50' : 'p-3 border-[1.5px] border-line-strong hover:border-primary-200 bg-white');
-// Hàng chọn bảng (tb) và kiểu xem (vw): không đặt màu chữ, giữ màu mặc định của nút như trước.
-const pickRowCls = (on) => 'flex gap-2.25 items-center py-2 px-2.5 border rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-sm text-left cursor-pointer '
-  + (on ? 'border-primary bg-primary-50 text-primary font-semibold' : 'border-line bg-white [font-weight:inherit]');
-const PR_CELL = 'py-1.75 px-2 border-r border-r-[#f1f2f5] border-b border-b-line whitespace-nowrap overflow-hidden text-ellipsis';
-const PR_HEAD = PR_CELL + ' bg-subtle-bg font-semibold';
-const PR_NUM = 'text-muted text-center';
-const PR_ROW = 'grid grid-cols-[44px_92px_minmax(0,1.6fr)_minmax(0,1fr)_84px_96px_minmax(0,1fr)] text-sm';
-const MAP = 'grid grid-cols-[minmax(0,1fr)_22px_minmax(0,1.2fr)_minmax(0,1.3fr)] gap-2 items-center py-1.5 px-0 border-b';
-const MAP_ROW = MAP + ' text-sm border-b-[#f1f2f5]';
-const ROW_NOTE = 'ml-auto text-xs font-normal text-muted';
-const BAR = 'h-2 rounded-full bg-sunken overflow-hidden';
-const BAR_FILL = 'block h-full rounded-full bg-primary';
+// Ô chọn định dạng (thẻ) và dòng chọn trong danh sách (bảng đích, nguồn xuất).
+const fmtCls = (on) => 'flex flex-col gap-1 items-start p-2.5 border rounded-lg [font-family:inherit] text-left cursor-pointer '
+  + (on ? 'border-primary bg-primary-50 ring-1 ring-primary' : 'border-line-strong bg-white hover:border-primary-200');
+const pickRowCls = (on, off) => 'flex gap-2 items-center w-full h-9 px-2.5 border-0 rounded-md [font-family:inherit] text-sm text-left '
+  + (off ? 'bg-transparent text-muted cursor-not-allowed' : on ? 'bg-primary-50 text-primary font-medium cursor-pointer' : 'bg-transparent text-fg cursor-pointer hover:bg-hover');
+const ROW_NOTE = 'ml-auto text-xs font-normal text-muted whitespace-nowrap';
+const H = 'm-0 text-sm font-semibold text-strong';
 
 function useImportExport() {
   const [state, setState] = useMergeState(() => ({}));
@@ -123,14 +120,14 @@ function useImportExport() {
   const flag = (k, d) => (s[k] === undefined ? d : s[k]);
   return {
     nav: NAV,
-    tabs: [['imp', 'Nhập dữ liệu'], ['exp', 'Xuất dữ liệu']].map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => setState({ tab: id }) })),
+    tabs: [['imp', 'Nhập dữ liệu'], ['exp', 'Xuất dữ liệu']].map(([id, label]) => ({ label, on: id === tab, pick: () => setState({ tab: id }) })),
     isImp: tab === 'imp', isExp: tab === 'exp',
-    steps: STEPS.map(([label, hint], i) => ({ label, hint, cur: i + 1 === step ? 'step' : 'false', cls: i + 1 < step ? 'done' : i + 1 === step ? 'current' : '', pick: () => setState({ step: i + 1 }) })),
+    stepIdx: step - 1, pickStep: (i) => setState({ step: i + 1 }),
     s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5,
-    fmts: FMTS.map((x) => ({ ...x, cls: fmtCls(x.id === fmt), pick: () => setState({ fmt: x.id }) })),
+    fmts: FMTS.map((x) => ({ ...x, on: x.id === fmt, cls: fmtCls(x.id === fmt), pick: () => setState({ fmt: x.id }) })),
     dests: [['existing', 'Bảng có sẵn'], ['new', 'Bảng mới']].map(([id, label]) => ({ label, on: id === dest, cls: id === dest ? 'on' : '', pick: () => setState({ dest: id }) })),
     toExisting, toNew: !toExisting,
-    tables: TABLES.map((x) => ({ ...x, d: I[x.ic], off: !!x.off, why: x.why || x.name, cls: pickRowCls(x.id === tbl) + ' disabled:text-muted disabled:cursor-not-allowed disabled:bg-[#fafafb]', pick: () => setState({ tbl: x.id }) })),
+    tables: TABLES.map((x) => ({ ...x, d: I[x.ic], off: !!x.off, on: x.id === tbl, why: x.why, cls: pickRowCls(x.id === tbl, !!x.off), pick: () => setState({ tbl: x.id }) })),
     tableName: T.name,
     isPaste: fmt === 'paste', notPaste: fmt !== 'paste',
     file: { name: F.file.split(' · ')[0], meta: F.file.split(' · ').slice(1).join(' · '), btn: 'Chọn tệp ' + F.name + ' khác' },
@@ -147,6 +144,9 @@ function useImportExport() {
     nextLabel: step === 4 ? 'Nhập 126 dòng' : step === 5 ? 'Đã xong' : 'Tiếp tục',
     back: () => setState({ step: Math.max(1, step - 1) }),
     next: () => setState({ step: Math.min(5, step + 1) }),
+    undone: !!s.undone, askUndo: () => setState({ undoDlg: true }), undoOpen: !!s.undoDlg, closeUndo: () => setState({ undoDlg: false }),
+    doUndo: () => setState({ undoDlg: false, undone: true, toast: true }),
+    toast: !!s.toast, hideToast: () => setState({ toast: false }),
     summary: [
       { k: 'Định dạng', v: F.name },
       { k: 'Tệp', v: fmt === 'paste' ? 'Dán 2 dòng' : F.file.split(' · ')[0] },
@@ -154,8 +154,8 @@ function useImportExport() {
       { k: 'Dòng đầu', v: header ? 'Là tiêu đề' : 'Là dữ liệu' },
       { k: 'Ánh xạ', v: toExisting ? '6 cột khớp, 1 cột bỏ qua, 2 cảnh báo' : '6 trường mới' }
     ],
-    views: VIEWS.map((x) => ({ ...x, d: I[x.ic], cls: 'w-full ' + pickRowCls(x.id === view), pick: () => setState({ view: x.id, exp: 'idle' }) })),
-    efmts: EFMTS.map((x) => ({ ...x, cls: fmtCls(x.id === efmt), pick: () => setState({ efmt: x.id, exp: 'idle' }) })),
+    views: VIEWS.map((x) => ({ ...x, d: I[x.ic], on: x.id === view, cls: pickRowCls(x.id === view), pick: () => setState({ view: x.id, exp: 'idle' }) })),
+    efmts: EFMTS.map((x) => ({ ...x, on: x.id === efmt, cls: fmtCls(x.id === efmt), pick: () => setState({ efmt: x.id, exp: 'idle' }) })),
     eopts: EF.opts.map(([k, v]) => ({ k, v })),
     showHeaderOpt: EF.header,
     incHeader: flag('incHeader', true), toggleIncHeader: () => setState({ incHeader: !flag('incHeader', true) }),
@@ -167,361 +167,361 @@ function useImportExport() {
   };
 }
 
+const HELP = (
+  <>
+    <h3>Nhập dữ liệu</h3>
+    <p>Nhập từ CSV, Excel, JSON hoặc dán từ bảng tính vào một bảng nội bộ có sẵn hoặc một bảng mới trong nhóm bảng Hành chính.</p>
+    <ul>
+      <li>Tệp tối đa 15 MB, mỗi lần tối đa 5.000 dòng.</li>
+      <li>Dữ liệu chưa được ghi cho tới khi bấm Nhập. Ô nào không đọc được sẽ hiện ở bước Kết quả.</li>
+      <li>Giá trị không có trong lựa chọn thì để trống, không tự thêm lựa chọn mới.</li>
+      <li>Trước khi nhập, hệ thống luôn chụp ảnh nhóm bảng (giữ 30 ngày). Hoàn tác đưa các dòng vừa nhập vào thùng rác thành một mục, khôi phục được trong 72 giờ.</li>
+      <li>Bảng đồng bộ từ nguồn ngoài (Nhân viên, Phòng ban) chỉ đọc nên không nhập vào được.</li>
+    </ul>
+    <h3>Xuất dữ liệu</h3>
+    <p>Xuất cả bảng hoặc một kiểu xem; bộ lọc, sắp xếp, trường ẩn của kiểu xem được giữ nguyên.</p>
+    <ul>
+      <li>Tới 5.000 dòng thì tải ngay. Nhiều hơn thì xuất chạy nền, xong sẽ gửi tệp vào Thông báo.</li>
+      <li>Tệp xuất giữ 7 ngày trong Lịch sử xuất.</li>
+    </ul>
+  </>
+);
+const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
+// Ô chọn tĩnh của mockup.
+const Sel = ({ v, label, sm }) => (
+  <div className={`sel min-w-0${sm ? " sel-sm" : ""}`}>
+    <button className="sel-trigger" type="button" aria-haspopup="listbox" aria-label={label ? `${label}: ${v}` : undefined}><span className="sel-val">{v}</span><ChevD /></button>
+  </div>
+);
+// Ô chọn định dạng (dùng cho nhập và xuất).
+function FmtGrid({ items, label }) {
+  return (
+    <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label={label}>
+      {(items || []).map((f) => (
+        <button key={f.id} className={f.cls} type="button" role="radio" aria-checked={f.on} onClick={f.pick}>
+          <span className="flex items-center gap-2 w-full"><b className="text-sm font-semibold text-strong">{f.name}</b><span className="ml-auto font-mono text-xs text-muted">{f.ext}</span></span>
+          <span className="text-xs text-muted">{f.desc}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+function Opts({ items }) {
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      {(items || []).map((o) => (
+        <div key={o.k} className="af m-0">
+          <span className="af-label">{o.k}</span>
+          <Sel v={o.v} label={o.k} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function ImportExport() {
-  const { nav, tabs, isImp, steps, s1, fmts, dests, toExisting, tables, toNew, s2, notPaste, file, isPaste, opts, header, toggleHeader, s3, pvNote, pvHead, pvRows, s4, tableName, maps, guess, srcName, runFlows, toggleFlows, s5, destName, errs, back, atFirst, next, atLast, nextLabel, summary, isExp, views, efmts, eopts, showHeaderOpt, incHeader, toggleIncHeader, incId, toggleIncId, expIdle, startExp, expDone, expN, expFile, recent } = useImportExport();
+  const { nav, tabs, isImp, stepIdx, pickStep, s1, fmts, dests, toExisting, tables, toNew, s2, notPaste, file, isPaste, opts, header, toggleHeader, s3, pvNote, pvHead, pvRows, s4, tableName, maps, guess, srcName, runFlows, toggleFlows, s5, destName, errs, back, atFirst, next, atLast, nextLabel, undone, askUndo, undoOpen, closeUndo, doUndo, toast, hideToast, summary, isExp, views, efmts, eopts, showHeaderOpt, incHeader, toggleIncHeader, incId, toggleIncId, expIdle, startExp, expDone, expN, expFile, recent } = useImportExport();
   return (
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
         <div className="page">
-          <header className="page-head">
-            <div>
-              <p className="eyebrow">Phòng Tổng hợp › Bảng dữ liệu › Hành chính</p>
-              <h1>Nhập và xuất dữ liệu</h1>
-              <p className="sub">Nhập từ tệp vào bảng nội bộ, hoặc xuất một bảng, một kiểu xem ra tệp. Nguồn ngoài chỉ đọc nên không nhập vào được.</p>
-            </div>
-          </header>
-          <div className="tabs mb-4" role="tablist">
-            {(tabs || []).map((t, i_t) => (
-              <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
-            ))}
-          </div>
+          <PageHeader
+            crumbs={["Phòng Tổng hợp", ["Bảng dữ liệu", "#/Tables"], "Hành chính"]}
+            title="Nhập và xuất dữ liệu"
+            help={HELP}
+            tabs={
+              <div className="tabs" role="tablist" aria-label="Nhập và xuất">
+                {(tabs || []).map((t) => (
+                  <button key={t.label} className={t.on ? "on" : ""} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
+                ))}
+              </div>
+            }
+          />
           {isImp ? (
-            <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
-              <section className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Nhập dữ liệu">
-                <ol className="steps">
-                  {(steps || []).map((st, i_st) => (
-                    <li key={i_st} className={`${st.cls} cursor-pointer`} onClick={st.pick} role="button" aria-current={st.cur}>
-                      <span />
-                      <b className="text-sm">{st.label}</b>
-                      <small className="text-xs">{st.hint}</small>
-                    </li>
-                  ))}
-                </ol>
-                <div className="border-t border-t-[#f1f2f5]" />
-                {s1 ? (
-                  <>
-                    <div>
-                      <h3 className="mt-0 mb-2 mx-0">Nhập từ định dạng nào?</h3>
-                      <div className="grid grid-cols-4 gap-2">
-                        {(fmts || []).map((f, i_f) => (
-                          <button key={i_f} className={f.cls} type="button" onClick={f.pick}>
-                            <b className="text-sm text-strong">{f.name}</b>
-                            <span className="font-mono text-xs text-primary bg-primary-100 rounded-md py-px px-1.5">{f.ext}</span>
-                            <small className="text-xs text-muted leading-[1.4]">{f.desc}</small>
-                          </button>
-                        ))}
+            <div className="grid grid-cols-[minmax(0,1fr)_300px] gap-4 items-start">
+              <section className="border border-line rounded-lg bg-white min-w-0" aria-label="Nhập dữ liệu">
+                <div className="px-4 py-3 border-b border-line">
+                  <Stepper steps={STEPS} current={stepIdx} onPick={pickStep} label="Các bước nhập" />
+                </div>
+                <div className="p-4 flex flex-col gap-4">
+                  {s1 ? (
+                    <>
+                      <div className="flex flex-col gap-2">
+                        <h2 className={H}>Nhập từ định dạng nào?</h2>
+                        <FmtGrid items={fmts} label="Định dạng nhập" />
                       </div>
-                    </div>
-                    <div>
-                      <h3 className="mt-0 mb-2 mx-0">Nhập vào đâu?</h3>
-                      <div className="segmented two max-w-90 mb-2.5" role="radiogroup" aria-label="Đích nhập">
-                        {(dests || []).map((d, i_d) => (
-                          <button key={i_d} className={d.cls} type="button" role="radio" aria-checked={d.on} onClick={d.pick}>{d.label}</button>
-                        ))}
-                      </div>
-                      {toExisting ? (
-                        <div className="flex flex-col gap-1">
-                          {(tables || []).map((tb, i_tb) => (
-                            <button key={i_tb} className={tb.cls} type="button" onClick={tb.pick} disabled={tb.off} title={tb.why}>
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <path d={tb.d} />
-                              </svg>
-                              <span>{tb.name}</span>
-                              <span className={ROW_NOTE}>{tb.note}</span>
-                            </button>
-                          ))}
+                      <div className="flex flex-col gap-2 border-t border-line pt-4">
+                        <div className="flex items-center gap-3">
+                          <h2 className={H + " flex-1"}>Nhập vào đâu?</h2>
+                          <div className="segmented w-60" role="radiogroup" aria-label="Đích nhập">
+                            {(dests || []).map((d) => (
+                              <button key={d.label} className={d.cls} type="button" role="radio" aria-checked={d.on} onClick={d.pick}>{d.label}</button>
+                            ))}
+                          </div>
                         </div>
+                        {toExisting ? (
+                          <div className="flex flex-col gap-px -mx-2.5" role="radiogroup" aria-label="Bảng đích">
+                            {(tables || []).map((tb) => (
+                              <button key={tb.id} className={tb.cls} type="button" role="radio" aria-checked={tb.on} onClick={tb.off ? undefined : tb.pick} aria-disabled={tb.off || undefined} title={tb.why}>
+                                <Icon d={tb.d} size={15} className="flex-none" />
+                                <span className="truncate">{tb.name}</span>
+                                {tb.off ? <Icon d={I.lock} size={13} className="flex-none text-faint" /> : null}
+                                <span className={ROW_NOTE}>{tb.note}</span>
+                              </button>
+                            ))}
+                          </div>
+                        ) : null}
+                        {toNew ? (
+                          <label className="af m-0 max-w-105">
+                            <span className="af-label">Tên bảng mới trong nhóm bảng Hành chính</span>
+                            <input className="input" defaultValue="Yêu cầu sửa chữa T11" readOnly />
+                            <span className="af-hint">Kiểu trường được đoán từ dữ liệu (văn bản, số, ngày, chọn một…). Đổi được sau khi nhập.</span>
+                          </label>
+                        ) : null}
+                      </div>
+                    </>
+                  ) : null}
+                  {s2 ? (
+                    <>
+                      {notPaste ? (
+                        <div className="flex flex-col gap-1.5">
+                          <div className="flex gap-3 items-center p-3 border border-line rounded-md">
+                            <span className="w-8 h-8 rounded-md bg-sunken text-subtle inline-flex items-center justify-center flex-none"><Icon d={I.upload} size={16} /></span>
+                            <div className="flex-1 min-w-0"><b className="block text-sm font-semibold text-strong truncate">{file.name}</b><span className="text-xs text-muted">{file.meta}</span></div>
+                            <button className="btn sm" type="button">{file.btn}</button>
+                          </div>
+                          <span className="text-xs text-muted">Tệp tối đa 15 MB, mỗi lần tối đa 5.000 dòng.</span>
+                        </div>
+                      ) : null}
+                      {isPaste ? (
+                        <div className="af m-0">
+                          <span className="af-label">Dán dữ liệu từ bảng tính</span>
+                          <div className="w-full min-h-24 border border-line-strong rounded-md py-2 px-2.5 font-mono text-xs leading-[1.6] text-fg bg-white box-border whitespace-pre overflow-x-auto" role="textbox" aria-label="Dữ liệu dán" aria-readonly="true">
+                            {"Mã\tNội dung\tVị trí\tMức độ\tHạn\tNgười phụ trách\nYC-0369\tThay ổ cắm phòng họp 2B\tTầng 2\tThường\t28/11/2026\tĐỗ Văn Long\nYC-0370\tSửa tay nắm cửa phòng khách tầng 1\tTầng 1\tKhẩn\t27/11/2026\tĐỗ Văn Long"}
+                          </div>
+                          <span className="af-hint">Chép các ô trong bảng tính rồi dán vào đây. Mỗi lần tối đa 5.000 dòng.</span>
+                        </div>
+                      ) : null}
+                      <Opts items={opts} />
+                      <label className="flex items-center gap-2 text-sm">
+                        <input className="switch" type="checkbox" checked={header} onChange={toggleHeader} />
+                        <span>Dòng đầu là tiêu đề</span>
+                        <HelpTip>Tắt thì dòng đầu được nhập như dữ liệu, cột đặt tên Trường 1, Trường 2…</HelpTip>
+                      </label>
+                      <div className="flex gap-3 flex-wrap items-center text-xs text-muted border-t border-line pt-3">
+                        <span>Đã xử lý</span>
+                        {['Đọc tệp', 'Giải mã', 'Phân tích', 'Chuẩn bị dữ liệu'].map((x) => (
+                          <span key={x} className="inline-flex items-center gap-1 text-fg"><Icon d={IC.check} size={13} stroke={2.2} className="text-success" />{x}</span>
+                        ))}
+                      </div>
+                    </>
+                  ) : null}
+                  {s3 ? (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <h2 className={H + " inline-flex items-center gap-1"}>Xem trước<HelpTip>Ô nào không đọc được sẽ hiện ở bước Kết quả. Dữ liệu chưa được ghi cho tới khi bấm Nhập.</HelpTip></h2>
+                        <span className="ml-auto text-xs text-muted">{pvNote}</span>
+                      </div>
+                      <div className="border border-line rounded-md overflow-hidden">
+                        <table className="table w-full table-fixed">
+                          <colgroup><col className="w-10" /><col className="w-24" /><col /><col className="w-24" /><col className="w-22" /><col className="w-26" /><col className="w-36" /></colgroup>
+                          <thead>
+                            <tr><th className="text-right">#</th>{(pvHead || []).map((c) => <th key={c} className="text-left">{c}</th>)}</tr>
+                          </thead>
+                          <tbody>
+                            {(pvRows || []).map((r) => (
+                              <tr key={r.n}>
+                                <td className="text-right text-muted tabular-nums">{r.n}</td>
+                                {(r.cells || []).map((c, i_c) => <td key={i_c} className="truncate">{c}</td>)}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
+                  ) : null}
+                  {s4 ? (
+                    <>
+                      {toExisting ? (
+                        <>
+                          <h2 className={H + " inline-flex items-center gap-1"}>Ánh xạ cột vào bảng {tableName}<HelpTip>Đã tự ghép cột trong tệp với trường trong bảng theo tên. Đổi được ở dưới. Ô không hợp kiểu sẽ để trống.</HelpTip></h2>
+                          <div className="border border-line rounded-md overflow-hidden">
+                            <table className="table w-full table-fixed">
+                              <colgroup><col className="w-36" /><col className="w-8" /><col /><col className="w-[38%]" /></colgroup>
+                              <thead><tr><th className="text-left">Cột trong tệp</th><th><span className="sr-only">ghép với</span></th><th className="text-left">Trường trong bảng</th><th className="text-left">Kết quả</th></tr></thead>
+                              <tbody>
+                                {(maps || []).map((m) => (
+                                  <tr key={m.col}>
+                                    <td className="font-medium text-strong">{m.col}</td>
+                                    <td className="text-faint px-0 align-middle"><span className="inline-flex"><Icon d={I.arrow} size={14} /></span></td>
+                                    <td className="py-1"><Sel v={m.field} label={`Trường cho cột ${m.col}`} sm /></td>
+                                    <td><span className={`${m.chip} whitespace-normal`}>{m.note}</span></td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                          <p className="text-xs text-muted m-0">Trường tính toán không nhận dữ liệu nhập: <b className="font-medium text-fg">Số ngày quá hạn</b>, <b className="font-medium text-fg">Tình trạng</b> tự tính lại sau khi nhập.</p>
+                        </>
                       ) : null}
                       {toNew ? (
                         <>
-                          <div className="af m-0 max-w-105">
-                            <span className="af-label">Tên bảng mới trong nhóm bảng Hành chính</span>
-                            <input className="input" defaultValue="Yêu cầu sửa chữa T11" aria-label="Tên bảng mới" readOnly />
+                          <h2 className={H + " inline-flex items-center gap-1"}>Kiểu trường cho bảng mới<HelpTip>Đoán từ 126 dòng. Cột đầu tiên thành trường chính.</HelpTip></h2>
+                          <div className="border border-line rounded-md overflow-hidden">
+                            <table className="table w-full table-fixed">
+                              <colgroup><col className="w-36" /><col className="w-8" /><col /><col className="w-[38%]" /></colgroup>
+                              <thead><tr><th className="text-left">Cột trong tệp</th><th><span className="sr-only">thành</span></th><th className="text-left">Kiểu trường</th><th className="text-left">Căn cứ</th></tr></thead>
+                              <tbody>
+                                {(guess || []).map((m) => (
+                                  <tr key={m.col}>
+                                    <td className="font-medium text-strong">{m.col}</td>
+                                    <td className="text-faint px-0 align-middle"><span className="inline-flex"><Icon d={I.arrow} size={14} /></span></td>
+                                    <td className="py-1"><Sel v={m.field} label={`Kiểu trường cho cột ${m.col}`} sm /></td>
+                                    <td className="text-muted">{m.note}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
                           </div>
-                          <p className="small muted mt-1.5 mb-0 mx-0">Kiểu trường được đoán từ dữ liệu (văn bản, số, ngày, chọn một…). Đổi được sau khi nhập.</p>
                         </>
                       ) : null}
-                    </div>
-                  </>
-                ) : null}
-                {s2 ? (
-                  <>
-                    {notPaste ? (
-                      <div className="border-[1.5px] border-dashed border-primary-200 rounded-xl bg-primary-50 p-4 flex gap-3 items-center">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1746a2" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14l3-3 3 3" />
-                        </svg>
-                        <div className="flex-1 min-w-0"><b className="text-strong">{file.name}</b><div className="small muted">{file.meta}</div></div>
-                        <button className="btn sm" type="button">{file.btn}</button>
+                      <div className="flex flex-col gap-3 border-t border-line pt-3">
+                        <div className="flex items-center gap-2 text-sm">
+                          <span className="flex-1 inline-flex items-center gap-1">Tự chụp ảnh “Trước khi nhập {srcName}” trước khi nhập<HelpTip>Hệ thống chụp nhóm bảng Hành chính để quay lại nếu nhập sai. Ảnh giữ 30 ngày.</HelpTip></span>
+                          <span className="chip chip-plain">Luôn bật</span>
+                        </div>
+                        <label className="flex items-start gap-2 text-sm">
+                          <input className="switch mt-px" type="checkbox" checked={runFlows} onChange={toggleFlows} />
+                          <span className="flex flex-col"><span>Chạy luồng “Khi dòng được thêm” cho các dòng nhập</span><span className="text-xs text-muted">Mặc định tắt để 126 dòng nhập không kích hoạt luồng 126 lần.</span></span>
+                        </label>
                       </div>
-                    ) : null}
-                    {isPaste ? (
-                      <div className="af m-0">
-                        <span className="af-label">Dán dữ liệu từ bảng tính (chép các ô rồi dán vào đây)</span>
-                        <div className="w-full min-h-24 border border-line-strong rounded-lg py-2 px-2.5 font-mono text-xs leading-[1.6] text-fg bg-white box-border whitespace-pre">
-                          {"Mã\tNội dung\tVị trí\tMức độ\tHạn\tNgười phụ trách\nYC-0369\tThay ổ cắm phòng họp 2B\tTầng 2\tThường\t28/11/2026\tĐỗ Văn Long\nYC-0370\tSửa tay nắm cửa phòng khách tầng 1\tTầng 1\tKhẩn\t27/11/2026\tĐỗ Văn Long"}
+                    </>
+                  ) : null}
+                  {s5 ? (
+                    <>
+                      <div className="flex items-start gap-3">
+                        <div className="flex-1 min-w-0">
+                          <b className="block text-base font-semibold text-strong">Đã nhập 123 / 126 dòng vào {destName}</b>
+                          <span className="text-xs text-muted">Xong lúc 09:07 · 4,2 giây · lịch sử dòng ghi “nhập từ {srcName} bởi Phạm Thu Hà”</span>
+                        </div>
+                        {undone ? <span className="chip chip-plain">Đã hoàn tác</span> : <span className="chip chip-warn">3 dòng lỗi</span>}
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <h2 className={H}>Các dòng không nhập được</h2>
+                        <div className="border border-line rounded-md overflow-hidden">
+                          <table className="table w-full">
+                            <thead><tr><th className="text-right w-20">Dòng</th><th className="text-left">Lý do</th></tr></thead>
+                            <tbody>
+                              {(errs || []).map((e) => (
+                                <tr key={e.n}><td className="text-right font-medium tabular-nums">{e.n}</td><td>{e.why}</td></tr>
+                              ))}
+                            </tbody>
+                          </table>
                         </div>
                       </div>
-                    ) : null}
-                    <div className="grid grid-cols-2 gap-2.5">
-                      {(opts || []).map((o, i_o) => (
-                        <div key={i_o} className="af m-0">
-                          <span className="af-label">{o.k}</span>
-                          <div className="h-9.5 border border-line-strong rounded-lg py-0 px-2.5 flex items-center justify-between bg-white text-sm">
-                            <span>{o.v}</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M6 9l6 6 6-6" />
-                            </svg>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <label className="setting-row py-1.5 px-0">
-                      <span><b>Dòng đầu là tiêu đề</b><small>Tắt thì dòng đầu được nhập như dữ liệu, cột đặt tên Trường 1, Trường 2…</small></span>
-                      <input className="switch" type="checkbox" checked={header} onChange={toggleHeader} />
-                    </label>
-                    <div className="flex gap-1.5 flex-wrap items-center">
-                      <span className="small muted">Đã xử lý:</span>
-                      <span className="chip chip-ok">Đọc tệp</span>
-                      <span className="chip chip-ok">Giải mã</span>
-                      <span className="chip chip-ok">Phân tích</span>
-                      <span className="chip chip-ok">Chuẩn bị dữ liệu</span>
-                    </div>
-                    <p className="small muted m-0">Tệp tối đa 15 MB, mỗi lần tối đa 5.000 dòng.</p>
-                  </>
-                ) : null}
-                {s3 ? (
-                  <>
-                    <div className="row-between"><h3 className="m-0">Xem trước</h3><small className="muted">{pvNote}</small></div>
-                    <div className="border border-line rounded-xl overflow-hidden">
-                      <div className={PR_ROW}>
-                        <span className={`${PR_HEAD} ${PR_NUM}`}>#</span>
-                        {(pvHead || []).map((c, i_c) => (
-                          <span key={i_c} className={PR_HEAD + " text-strong"}>{c}</span>
-                        ))}
+                      <div className="flex gap-2 flex-wrap">
+                        <button className="btn sm" type="button"><Icon d={I.download} />Tải báo cáo lỗi (CSV)</button>
+                        <a className="btn sm" href="#/Tables">Mở bảng</a>
+                        <Tip content="Đưa cả 123 dòng vào thùng rác thành một mục, khôi phục được trong 72 giờ.">
+                          <button className="btn sm danger-outline" type="button" onClick={askUndo} disabled={undone}>Hoàn tác lần nhập</button>
+                        </Tip>
                       </div>
-                      {(pvRows || []).map((r, i_r) => (
-                        <div key={i_r} className={PR_ROW}>
-                          <span className={`${PR_CELL} ${PR_NUM}`}>{r.n}</span>
-                          {(r.cells || []).map((c, i_c) => (
-                            <span key={i_c} className={PR_CELL}>{c}</span>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                    <p className="small muted m-0">Ô nào không đọc được sẽ hiện ở bước Kết quả. Dữ liệu chưa được ghi cho tới khi bấm Nhập.</p>
-                  </>
-                ) : null}
-                {s4 ? (
-                  <>
-                    {toExisting ? (
-                      <>
-                        <div>
-                          <h3 className="mt-0 mb-1 mx-0">Ánh xạ cột vào bảng {tableName}</h3>
-                          <p className="small muted m-0">Đã tự ghép cột trong tệp với trường trong bảng theo tên. Đổi được ở dưới. Ô không hợp kiểu sẽ để trống.</p>
-                        </div>
-                        <div>
-                          <div className={MAP + " text-xs font-bold text-muted tracking-[.04em] uppercase border-b-line"}><span>Cột trong tệp</span><span /><span>Trường trong bảng</span><span>Kết quả</span></div>
-                          {(maps || []).map((m, i_m) => (
-                            <div key={i_m} className={MAP_ROW}>
-                              <span className="font-medium">{m.col}</span>
-                              <span className="muted">→</span>
-                              <div className="h-8 text-sm border border-line-strong rounded-lg py-0 px-2.5 flex items-center justify-between bg-white">
-                                <span>{m.field}</span>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                  <path d="M6 9l6 6 6-6" />
-                                </svg>
-                              </div>
-                              <span className={`${m.chip} justify-self-start whitespace-normal`}>{m.note}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <p className="small muted m-0">
-                          {"Trường tính toán không nhận dữ liệu nhập: "}
-                          <b>Số ngày quá hạn</b>
-                          {", "}
-                          <b>Tình trạng</b>
-                          {" tự tính lại sau khi nhập."}
-                        </p>
-                      </>
-                    ) : null}
-                    {toNew ? (
-                      <>
-                        <div>
-                          <h3 className="mt-0 mb-1 mx-0">Kiểu trường cho bảng mới</h3>
-                          <p className="small muted m-0">Đoán từ 126 dòng. Cột đầu tiên thành trường chính.</p>
-                        </div>
-                        <div>
-                          {(guess || []).map((m, i_m) => (
-                            <div key={i_m} className={MAP_ROW}>
-                              <span className="font-medium">{m.col}</span>
-                              <span className="muted">→</span>
-                              <div className="h-8 text-sm border border-line-strong rounded-lg py-0 px-2.5 flex items-center justify-between bg-white"><span>{m.field}</span></div>
-                              <span className="small muted">{m.note}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </>
-                    ) : null}
-                    <div className="border-t border-t-[#f1f2f5] pt-1">
-                      <div className="setting-row py-1.5 px-0 cursor-default">
-                        <span>
-                          <b>Tự chụp ảnh trước khi nhập</b>
-                          <small>Hệ thống chụp nhóm bảng Hành chính thành ảnh “Trước khi nhập {srcName}” để quay lại nếu nhập sai. Ảnh giữ 30 ngày.</small>
-                        </span>
-                        <span className="chip chip-plain flex-none">Luôn bật</span>
-                      </div>
-                      <label className="setting-row py-1.5 px-0">
-                        <span>
-                          <b>Chạy luồng “Khi dòng được thêm” cho các dòng nhập</b>
-                          <small>Mặc định tắt để 126 dòng nhập không kích hoạt luồng 126 lần.</small>
-                        </span>
-                        <input className="switch" type="checkbox" checked={runFlows} onChange={toggleFlows} />
-                      </label>
-                    </div>
-                  </>
-                ) : null}
-                {s5 ? (
-                  <>
-                    <div className="flex flex-col gap-1.5">
-                      <div className="row-between">
-                        <b className="text-strong">Đã nhập 123 / 126 dòng vào {destName}</b>
-                        <span className="chip chip-warn">3 dòng lỗi</span>
-                      </div>
-                      <div className={BAR}><span className={BAR_FILL + " w-full"} /></div>
-                      <small className="muted">Xong lúc 09:07 · 4,2 giây · lịch sử dòng ghi “nhập từ {srcName} bởi Phạm Thu Hà”</small>
-                    </div>
-                    <div>
-                      <h3 className="mt-0 mb-1 mx-0">Các dòng không nhập được</h3>
-                      {(errs || []).map((e, i_e) => (
-                        <div key={i_e} className="grid grid-cols-[76px_minmax(0,1fr)] gap-2 text-sm py-1.75 px-0 border-b border-b-[#f1f2f5]"><b>Dòng {e.n}</b><span>{e.why}</span></div>
-                      ))}
-                    </div>
-                    <div className="actions-bar justify-start flex-wrap">
-                      <button className="btn sm" type="button">Tải báo cáo lỗi (CSV)</button>
-                      <a className="btn sm primary" href="#/Tables">Mở bảng</a>
-                      <a className="btn sm danger-outline" href="#/Trash">Hoàn tác lần nhập</a>
-                    </div>
-                    <p className="small muted m-0">Hoàn tác đưa cả 123 dòng vào thùng rác thành một mục, khôi phục được trong 72 giờ.</p>
-                  </>
-                ) : null}
-                <div className="actions-bar justify-between border-t border-t-[#f1f2f5] pt-3">
+                    </>
+                  ) : null}
+                </div>
+                <div className="flex items-center justify-between gap-2 px-4 py-3 border-t border-line">
                   <button className="btn" type="button" onClick={back} disabled={atFirst}>Quay lại</button>
-                  {" "}
                   <button className="btn primary" type="button" onClick={next} disabled={atLast}>{nextLabel}</button>
                 </div>
               </section>
-              <aside className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Tóm tắt lần nhập">
-                <h3 className="m-0">Tóm tắt</h3>
-                <dl className="kv plain m-0">
-                  {(summary || []).map((x, i_x) => (
-                    <div key={i_x}><dt>{x.k}</dt><dd>{x.v}</dd></div>
+              <aside className="border border-line rounded-lg bg-white p-4 flex flex-col gap-2" aria-label="Tóm tắt lần nhập">
+                <h2 className={H}>Tóm tắt</h2>
+                <dl className="m-0 grid grid-cols-[68px_minmax(0,1fr)] gap-x-2.5 gap-y-2 text-sm">
+                  {(summary || []).map((x) => (
+                    <div key={x.k} className="contents"><dt className="text-muted">{x.k}</dt><dd className="m-0 text-fg font-medium [overflow-wrap:anywhere]">{x.v}</dd></div>
                   ))}
                 </dl>
-                <div className="callout info">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5" />
-                  </svg>
-                  <span>Bạn có thể đóng trang trong khi nhập. Xong sẽ có thông báo.</span>
-                </div>
-                <p className="small muted m-0">Bảng đồng bộ từ nguồn ngoài (Nhân viên, Phòng ban) chỉ đọc nên không nhập vào được.</p>
+                <p className="text-xs text-muted m-0 border-t border-line pt-3">Bạn có thể đóng trang trong khi nhập. Xong sẽ có thông báo.</p>
               </aside>
             </div>
           ) : null}
           {isExp ? (
-            <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
-              <section className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Xuất dữ liệu">
-                <div>
-                  <h2 className="m-0 text-lg">Xuất Yêu cầu sửa chữa</h2>
-                  <p className="small muted mt-1 mb-0 mx-0">Chọn kiểu xem để xuất. Bộ lọc, sắp xếp, trường ẩn của kiểu xem được giữ nguyên.</p>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  {(views || []).map((v, i_v) => (
-                    <button key={i_v} className={v.cls} type="button" onClick={v.pick}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d={v.d} />
-                      </svg>
-                      <span>{v.name}</span>
-                      <span className={ROW_NOTE}>{v.note}</span>
-                    </button>
-                  ))}
-                </div>
-                <div>
-                  <h3 className="mt-0 mb-2 mx-0">Xuất ra định dạng nào?</h3>
-                  <div className="grid grid-cols-4 gap-2">
-                    {(efmts || []).map((f, i_f) => (
-                      <button key={i_f} className={f.cls} type="button" onClick={f.pick}>
-                        <b className="text-sm text-strong">{f.name}</b>
-                        <span className="font-mono text-xs text-primary bg-primary-100 rounded-md py-px px-1.5">{f.ext}</span>
-                        <small className="text-xs text-muted leading-[1.4]">{f.desc}</small>
+            <div className="grid grid-cols-[minmax(0,1fr)_300px] gap-4 items-start">
+              <section className="border border-line rounded-lg bg-white min-w-0" aria-label="Xuất dữ liệu">
+                <div className="p-4 flex flex-col gap-2">
+                  <h2 className="m-0 text-base font-semibold text-strong inline-flex items-center gap-1">Xuất Yêu cầu sửa chữa<HelpTip>Chọn kiểu xem để xuất. Bộ lọc, sắp xếp, trường ẩn của kiểu xem được giữ nguyên.</HelpTip></h2>
+                  <div className="flex flex-col gap-px -mx-2.5" role="radiogroup" aria-label="Nguồn xuất">
+                    {(views || []).map((v) => (
+                      <button key={v.id} className={v.cls} type="button" role="radio" aria-checked={v.on} onClick={v.pick}>
+                        <Icon d={v.d} size={15} className="flex-none" />
+                        <span className="truncate">{v.name}</span>
+                        <span className={ROW_NOTE}>{v.note}</span>
                       </button>
                     ))}
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {(eopts || []).map((o, i_o) => (
-                    <div key={i_o} className="af m-0">
-                      <span className="af-label">{o.k}</span>
-                      <div className="h-9.5 border border-line-strong rounded-lg py-0 px-2.5 flex items-center justify-between bg-white text-sm">
-                        <span>{o.v}</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M6 9l6 6 6-6" />
-                        </svg>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div>
-                  {showHeaderOpt ? (
-                    <label className="setting-row py-1.5 px-0">
-                      <span><b>Kèm tên trường làm dòng tiêu đề</b></span>
-                      <input className="switch" type="checkbox" checked={incHeader} onChange={toggleIncHeader} />
+                <div className="p-4 flex flex-col gap-3 border-t border-line">
+                  <h2 className={H}>Xuất ra định dạng nào?</h2>
+                  <FmtGrid items={efmts} label="Định dạng xuất" />
+                  <Opts items={eopts} />
+                  <div className="flex gap-5 flex-wrap">
+                    {showHeaderOpt ? (
+                      <label className="flex items-center gap-2 text-sm">
+                        <input className="switch" type="checkbox" checked={incHeader} onChange={toggleIncHeader} />
+                        <span>Kèm tên trường làm dòng tiêu đề</span>
+                      </label>
+                    ) : null}
+                    <label className="flex items-center gap-2 text-sm">
+                      <input className="switch" type="checkbox" checked={incId} onChange={toggleIncId} />
+                      <span>Kèm mã dòng</span>
+                      <HelpTip>Thêm cột mã dòng nội bộ, tiện khi nhập ngược lại.</HelpTip>
                     </label>
-                  ) : null}
-                  {" "}
-                  <label className="setting-row py-1.5 px-0">
-                    <span><b>Kèm mã dòng</b><small>Thêm cột mã dòng nội bộ, tiện khi nhập ngược lại.</small></span>
-                    <input className="switch" type="checkbox" checked={incId} onChange={toggleIncId} />
-                  </label>
-                </div>
-                <div className="callout warn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
-                  </svg>
-                  <span>
-                    Chỉ xuất dòng và trường bạn được thấy: bộ lọc của kiểu xem, phạm vi dòng của đơn vị, trường nhạy cảm bị bỏ nếu bạn không có quyền. Mỗi lần xuất được ghi nhật ký.
-                  </span>
-                </div>
-                <p className="small muted m-0">Tới 5.000 dòng thì tải ngay. Nhiều hơn thì xuất chạy nền, xong sẽ gửi tệp vào Thông báo.</p>
-                {expIdle ? (
-                  <div className="actions-bar justify-end"><button className="btn primary" type="button" onClick={startExp}>Xuất</button></div>
-                ) : null}
-                {expDone ? (
-                  <div className="flex flex-col gap-1.5">
-                    <div className="row-between">
-                      <b className="text-sm text-strong">Đã xuất xong {expN} dòng</b>
-                      <span className="chip chip-ok">Xong</span>
-                    </div>
-                    <div className={BAR}><span className={BAR_FILL + " w-full"} /></div>
-                    <div className="actions-bar justify-between">
-                      <small className="muted">Tệp được giữ 7 ngày trong Lịch sử xuất.</small>
-                      <button className="btn sm primary" type="button">Tải về {expFile}</button>
-                    </div>
                   </div>
-                ) : null}
+                  <div className="callout info">
+                    <Icon d={IC.info} />
+                    <span>Chỉ xuất dòng và trường bạn được thấy: bộ lọc của kiểu xem, phạm vi dòng của đơn vị, trường nhạy cảm bị bỏ nếu bạn không có quyền. Mỗi lần xuất được ghi nhật ký.</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 px-4 py-3 border-t border-line">
+                  {expIdle ? (
+                    <>
+                      <span className="flex-1 text-xs text-muted">Tới 5.000 dòng thì tải ngay. Nhiều hơn thì xuất chạy nền, xong sẽ gửi tệp vào Thông báo.</span>
+                      <button className="btn primary" type="button" onClick={startExp}><Icon d={I.download} />Xuất</button>
+                    </>
+                  ) : null}
+                  {expDone ? (
+                    <>
+                      <span className="chip chip-ok">Xong</span>
+                      <span className="flex-1 min-w-0 flex flex-col">
+                        <b className="text-sm font-semibold text-strong">Đã xuất xong {expN} dòng</b>
+                        <span className="text-xs text-muted">Tệp được giữ 7 ngày trong Lịch sử xuất.</span>
+                      </span>
+                      <button className="btn primary" type="button"><Icon d={I.download} />Tải về {expFile}</button>
+                    </>
+                  ) : null}
+                </div>
               </section>
-              <aside className="border border-line rounded-lg bg-white py-4.5 px-5 flex flex-col gap-3.5" aria-label="Lịch sử xuất">
-                <h3 className="m-0">Lịch sử xuất</h3>
-                <ul className="mlist m-0">
-                  {(recent || []).map((r, i_r) => (
-                    <li key={i_r} className="py-2 px-0">
-                      <span className="ml-body"><b>{r.name}</b><small>{r.meta}</small></span>
-                      <span className={r.chip}>{r.st}</span>
+              <aside className="border border-line rounded-lg bg-white p-4 flex flex-col gap-1" aria-label="Lịch sử xuất">
+                <h2 className={H + " mb-1"}>Lịch sử xuất</h2>
+                <ul className="m-0 p-0 list-none">
+                  {(recent || []).map((r) => (
+                    <li key={r.name} className="flex flex-col gap-0.5 py-2 border-t border-line first:border-t-0">
+                      <span className="flex items-center gap-2 min-h-7">
+                        <span className={`flex-1 min-w-0 text-sm font-medium truncate ${r.expired ? "text-muted" : "text-strong"}`}>{r.name}</span>
+                        {r.expired ? null : <button className="icon-btn -mr-1" type="button" aria-label={`Tải về ${r.name}`}><Icon d={I.download} size={15} /></button>}
+                      </span>
+                      <span className="flex items-center gap-2"><span className="flex-1 min-w-0 text-xs text-muted">{r.meta}</span><span className={r.chip}>{r.st}</span></span>
                     </li>
                   ))}
                 </ul>
               </aside>
             </div>
+          ) : null}
+          <ConfirmDialog open={undoOpen} title="Hoàn tác lần nhập?" confirm="Hoàn tác" danger onConfirm={doUndo} onClose={closeUndo}>
+            <p className="m-0">Cả 123 dòng vừa nhập vào {destName} sẽ vào thùng rác thành một mục, khôi phục được trong 72 giờ.</p>
+          </ConfirmDialog>
+          {toast ? (
+            <Toast onDone={hideToast} action={<a className="link" href="#/Trash">Mở thùng rác</a>}>Đã đưa 123 dòng vào thùng rác.</Toast>
           ) : null}
         </div>
       </main>
