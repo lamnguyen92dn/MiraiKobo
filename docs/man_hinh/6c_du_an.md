@@ -14,28 +14,28 @@
 Theo dõi dự án của phòng: tiến độ, dự án cần chú ý, việc chi tiết, thành viên, báo cáo tuần và tài liệu của từng dự án; từ đây Chủ trì lập hồ sơ Gia hạn dự án và Nghiệm thu dự án.
 
 ## Bố cục
-- **Thanh bên:** menu của Nguyễn Văn An (ADR 0009), mục "Dự án" đang chọn, khớp eyebrow. Khi xem trước vai trò Chủ trì dự án: người đăng nhập là Phạm Thu Hà · Chuyên viên · Phòng Tổng hợp, menu bỏ "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp.
-- **Đầu trang:** eyebrow "Giao việc › Dự án · Phòng Tổng hợp", tiêu đề theo tab, nút "Danh sách dự án", nút chính "Giao dự án" (Lãnh đạo) hoặc "Đề nghị dự án" (Chủ trì, Chuyên viên), cùng mở 6d.
-- **Tab:** Tổng quan dự án · Danh sách dự án · Chi tiết dự án DA-07.
+- **Thanh bên:** menu của Nguyễn Văn An (ADR 0009), mục "Dự án" đang chọn, khớp đường dẫn. Khi xem trước vai trò Chủ trì dự án: người đăng nhập là Phạm Thu Hà · Chuyên viên · Phòng Tổng hợp, menu bỏ "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp.
+- **Đầu trang:** đường dẫn "Giao việc", tiêu đề theo tab, dòng phụ "Phòng Tổng hợp · năm 2026" (Danh sách thêm số dự án), nút "Hướng dẫn" (cách tính tiến độ, tình trạng tiến độ, đi sâu, việc chi tiết bị khóa, vai trò), nút chính "Giao dự án" (Lãnh đạo) hoặc "Đề nghị dự án" (Chủ trì, Chuyên viên), cùng mở 6d. Về Danh sách dự án qua thẻ hoặc đường dẫn.
+- **Tab:** Tổng quan dự án · Danh sách dự án · Chi tiết dự án DA-07. Trang Chi tiết thay hàng tab này bằng đường dẫn "Giao việc / Tổng quan dự án / Danh sách dự án / DA-07".
 - **Tổng quan dự án:**
-  - 4 thẻ số: Dự án đang triển khai, Tiến độ trung bình, Dự án cần chú ý, Việc chi tiết hoàn thành;
+  - dải 4 số: Dự án đang triển khai, Tiến độ trung bình, Dự án cần chú ý, Việc chi tiết hoàn thành;
   - "Danh mục dự án trọng điểm": mỗi dự án đang triển khai có mã, chip tình trạng (rê chuột xem lý do), tên, Chủ trì, Hạn, số việc chi tiết, thanh tiến độ, nút "Chi tiết"; liên kết "Xem tất cả";
   - "Cơ cấu việc chi tiết": phần trăm đã hoàn thành, thanh, Hoàn thành / Chưa hoàn thành;
-  - "Đi sâu vào dự án": chọn DA-07 / DA-09 / Cả hai (gộp); 4 thẻ số bấm được (Tiến độ thực tế, Việc chi tiết hoàn thành, Quá hạn, Sắp hết thời lượng) mở danh sách lọc sẵn 6 cột, hạn gần lên trước, nút "Đóng"; "Tiến độ theo khung năng lực (KNL)"; "Tiến độ theo thành viên"; "Xu hướng tiến độ theo tuần" (10 tuần, chữ nhỏ "Bảng Tiến độ dự án theo tuần · chụp 07:00 thứ Hai · Tuần 30/11 – 06/12: 67%").
+  - "Đi sâu vào dự án" (một khung, các phần tách bằng đường kẻ): chọn DA-07 / DA-09 / Cả hai (gộp); 4 ô số bấm được (Tiến độ thực tế, Việc chi tiết hoàn thành, Quá hạn, Sắp hết thời lượng) mở bảng lọc sẵn 6 cột, hạn gần lên trước, nút "Đóng"; "Tiến độ theo khung năng lực (KNL)"; "Tiến độ theo thành viên"; "Xu hướng tiến độ theo tuần" (10 tuần, "Tuần 30/11 – 06/12: 67%"; dấu hỏi "Nguồn số liệu": Bảng Tiến độ dự án theo tuần, chụp 07:00 thứ Hai).
 - **Danh sách dự án:**
   - thanh lọc: ô tìm "Tìm mã, tên dự án, Chủ trì…", lọc trạng thái (Tất cả, Đang thực hiện, Chờ duyệt, Hoàn thành), "Đặt lại", chọn kiểu xem Thẻ / Dòng thời gian;
   - Thẻ: mã, tên, chip tình trạng, Chủ trì dự án, Đơn vị, Thời hạn kèm tình trạng thời hạn, việc chi tiết hoàn thành, chip trạng thái, tiến độ, nút "Chi tiết", "Báo cáo tiến độ";
-  - Dòng thời gian: tháng 01/26 đến 10/27, tháng hiện tại tô xanh; thanh đi từ Bắt đầu tới Hạn, màu theo tình trạng, phần đậm là tiến độ.
+  - Dòng thời gian: hàng năm (2026, 2027) và hàng tháng 01/26 đến 10/27, tháng hiện tại tô xanh; thanh đi từ Bắt đầu tới Hạn, màu theo tình trạng, phần đậm là tiến độ.
 - **Chi tiết dự án DA-07:**
-  - "‹ Danh sách dự án"; "Xem trước với vai trò" (Lãnh đạo phòng / Chủ trì dự án);
-  - tiêu đề, chip trạng thái; dải 5 ô: Chủ trì dự án, Thời gian, Tiến độ thực tế, Việc chi tiết, Tình trạng tiến độ;
-  - nút theo vai trò. Chủ trì: "Báo cáo tiến độ chi tiết" (mở 6d), "Báo cáo tuần", "Xin gia hạn dự án", "Nghiệm thu dự án". Lãnh đạo: "Hàng chờ hoàn thành việc chi tiết (2)" (mở 6d), "Xuất Excel tiến độ";
-  - khung "Xin gia hạn dự án DA-07" (biểu mẫu hồ sơ "Gia hạn dự án"): Hạn hiện tại 31/12/2026 (khóa), Hạn đề nghị, Số lần đã gia hạn (khóa), Lý do; chữ quy tắc; nút "Gửi duyệt"; nút "Đóng";
-  - khung "Nghiệm thu dự án DA-07" (biểu mẫu hồ sơ "Nghiệm thu dự án"): Sản phẩm bàn giao, Biên bản nghiệm thu; bảng kiểm 3 mục; nút "Gửi đề nghị nghiệm thu" bị khóa kèm lý do;
+  - đầu trang: đường dẫn về Tổng quan dự án, Danh sách dự án; tiêu đề, chip trạng thái; "Xem trước với" vai trò (Lãnh đạo phòng / Chủ trì dự án) cạnh nút chính;
+  - dải 5 ô: Chủ trì dự án, Thời gian, Tiến độ thực tế, Việc chi tiết, Tình trạng tiến độ (chip kèm lý do);
+  - nút theo vai trò, bên phải hàng thẻ. Chủ trì: "Báo cáo tuần", "Xin gia hạn dự án", "Nghiệm thu dự án", "Báo cáo tiến độ chi tiết" (mở 6d). Lãnh đạo: "Xuất Excel tiến độ", "Hàng chờ hoàn thành việc chi tiết (2)" (mở 6d);
+  - hộp thoại "Xin gia hạn dự án DA-07" (biểu mẫu hồ sơ "Gia hạn dự án"): Hạn hiện tại 31/12/2026 (khóa), Hạn đề nghị, Số lần đã gia hạn (khóa), Lý do; chữ quy tắc ở chân hộp thoại; nút "Gửi duyệt"; nút "Đóng";
+  - hộp thoại "Nghiệm thu dự án DA-07" (biểu mẫu hồ sơ "Nghiệm thu dự án"): Sản phẩm bàn giao, Biên bản nghiệm thu; bảng kiểm 3 mục; nút "Gửi đề nghị nghiệm thu" bị khóa kèm lý do;
   - 5 thẻ:
     - Tổng quan: Thông tin chung, Mục tiêu và phạm vi, Khung năng lực của dự án (4 KNL);
-    - Việc chi tiết: callout (Lãnh đạo có nút "Mở lại để điều chỉnh"), lưới 10 cột (STT, Nội dung công việc, Phòng chủ trì, Phòng phối hợp, Từ ngày, Đến ngày, Số ngày, Nhân sự thực hiện, Tiến độ, Trạng thái), dòng nhóm thu gọn được;
-    - Thành viên – KNL: bảng thành viên, thẻ "Kiểm tra phân bổ";
+    - Việc chi tiết: đầu khung có chip "Đã khóa" kèm dấu hỏi giải thích (Lãnh đạo có nút "Mở lại để điều chỉnh"), bảng 10 cột (STT, Nội dung công việc, Phòng chủ trì, Phòng phối hợp, Từ ngày, Đến ngày, Số ngày, Nhân sự thực hiện, Tiến độ, Trạng thái), dòng nhóm thu gọn được;
+    - Thành viên – KNL: bảng thành viên, khung "Kiểm tra phân bổ";
     - Báo cáo tuần: biểu mẫu "Gửi báo cáo tuần" (Chủ trì), danh sách báo cáo có nút "Rà soát" (Lãnh đạo);
     - Tài liệu: "Tài liệu dự án", 7 tệp, cột Ngăn, nút "Mở kho tài liệu".
 
@@ -73,7 +73,7 @@ Theo dõi dự án của phòng: tiến độ, dự án cần chú ý, việc ch
 | "Rà soát" | Lãnh đạo | Báo cáo thành "Đã rà soát" |
 | "Mở lại để điều chỉnh" | Lãnh đạo | Đặt cờ mở lại trên dòng Dự án; Chủ trì nhận thông báo kèm biểu mẫu Đề nghị dự án điền sẵn (6d), sửa rồi gửi duyệt lại |
 | "Xuất Excel tiến độ" | Lãnh đạo | Tải tệp theo kiểu xem |
-| "Xin gia hạn dự án" → "Gửi duyệt" | Chủ trì | Tạo hồ sơ Gia hạn dự án chờ Lãnh đạo phòng; nút thành "Đã gửi" |
+| "Xin gia hạn dự án" → "Gửi duyệt" | Chủ trì | Tạo hồ sơ Gia hạn dự án chờ Lãnh đạo phòng; đóng hộp thoại, thông báo nhanh; mở lại thì nút thành "Đã gửi" |
 | "Nghiệm thu dự án" → "Gửi đề nghị nghiệm thu" | Chủ trì | Tạo hồ sơ Nghiệm thu dự án khi đủ điều kiện; DA-07 hiện bị chặn |
 | "Mở kho tài liệu" | Người xem | Mở 6g |
 
@@ -83,9 +83,9 @@ Theo dõi dự án của phòng: tiến độ, dự án cần chú ý, việc ch
 - Số trên thẻ và số dòng của danh sách lọc sẵn đếm cùng một điều kiện của dịch vụ.
 - Tooltip tình trạng, ví dụ DA-07: "Còn 27/304 ngày (8,88%), dưới ngưỡng 25% thời lượng".
 - Nút "Báo cáo tiến độ" trên thẻ chỉ hiện với dự án Đang thực hiện.
-- Việc chi tiết của dự án đã duyệt: "Dự án đã được duyệt nên việc chi tiết bị khóa. Muốn thêm, sửa hoặc xóa việc, Lãnh đạo phòng mở lại hồ sơ Đề nghị dự án để Chủ trì điều chỉnh và gửi duyệt lại." Ngày quá hạn tô đỏ, tiến độ ghi "· quá hạn".
-- Phân bổ: "Mỗi KNL phải có tổng tỷ lệ bằng 100%. Đổi phân bổ qua hồ sơ Đề nghị dự án được mở lại để điều chỉnh." Nhãn tổng "✓" hoặc "≠ 100%".
-- Gia hạn dự án: "Hạn đề nghị phải sau hạn hiện tại. Mỗi dự án chỉ có một hồ sơ gia hạn đang chờ." Sau khi gửi: "Đã gửi hồ sơ HS-2026-0415 “Gia hạn dự án” · DA-07, đề nghị hạn 31/01/2027. Đang chờ Lãnh đạo phòng Nguyễn Văn An duyệt." và "Dự án đã có hồ sơ gia hạn đang chờ duyệt."
+- Việc chi tiết của dự án đã duyệt (dấu hỏi cạnh chip "Đã khóa"): "Dự án đã được duyệt nên việc chi tiết bị khóa. Muốn thêm, sửa hoặc xóa việc, Lãnh đạo phòng mở lại hồ sơ Đề nghị dự án để Chủ trì điều chỉnh và gửi duyệt lại." Ngày quá hạn tô đỏ, tiến độ ghi "· quá hạn".
+- Phân bổ (dấu hỏi cạnh "Kiểm tra phân bổ"): "Mỗi KNL phải có tổng tỷ lệ bằng 100%. Đổi phân bổ qua hồ sơ Đề nghị dự án được mở lại để điều chỉnh." Nhãn tổng có dấu kiểm khi đủ 100%, sai thì ghi "≠ 100%".
+- Gia hạn dự án: "Hạn đề nghị phải sau hạn hiện tại. Mỗi dự án chỉ có một hồ sơ gia hạn đang chờ." Sau khi gửi, thông báo nhanh: "Đã gửi hồ sơ HS-2026-0415 “Gia hạn dự án” · DA-07, đề nghị hạn 31/01/2027. Đang chờ Lãnh đạo phòng Nguyễn Văn An duyệt."; hộp thoại mở lại ghi "Dự án đã có hồ sơ gia hạn đang chờ duyệt."
 - Nghiệm thu dự án, bảng kiểm: "Mọi việc chi tiết đã Hoàn thành" (DA-07: "Còn 6 việc: 2.4, 2.5, 2.6, 2.7, 3.5, 4.3"), "Không còn hồ sơ Hoàn thành việc chi tiết đang chờ" ("2 hồ sơ chờ duyệt"), "Có biên bản nghiệm thu" ("Chưa có tệp"). Nút khóa với lý do "Còn 6 việc chi tiết chưa hoàn thành."
 - Báo cáo tuần: "Hạn nộp 17:00 thứ Sáu 04/12"; Nội dung báo cáo và Khó khăn, vướng mắc bắt buộc.
 - Chỉ Chủ trì dự án báo cáo tiến độ, xin gia hạn, đề nghị nghiệm thu. Nút hiện theo vai trò (G7) chỉ để gọn giao diện; quyền thật kiểm ở máy chủ (§4.5).
@@ -96,7 +96,7 @@ Theo dõi dự án của phòng: tiến độ, dự án cần chú ý, việc ch
 - **Mặc định:** tab Tổng quan, đi sâu DA-07, người đăng nhập Nguyễn Văn An.
 - **Danh sách lọc sẵn:** đóng / mở.
 - **Danh sách:** thẻ, dòng thời gian, rỗng.
-- **Chi tiết:** vai trò Lãnh đạo hoặc Chủ trì; khung Xin gia hạn dự án (chưa gửi / đã gửi); khung Nghiệm thu dự án (bị chặn); nhóm việc thu gọn ▸ / mở ▾; báo cáo tuần đã gửi hoặc chưa; Chưa rà soát / Đã rà soát.
+- **Chi tiết:** vai trò Lãnh đạo hoặc Chủ trì; hộp thoại Xin gia hạn dự án (chưa gửi / đã gửi); hộp thoại Nghiệm thu dự án (bị chặn); nhóm việc thu gọn / mở (mũi tên ở cột STT); báo cáo tuần đã gửi hoặc chưa; Chưa rà soát / Đã rà soát.
 - **Thiếu gói tùy chọn:** không có `bao_cao_tuan` thì không có thẻ Báo cáo tuần; không có `tai_lieu` thì không có thẻ Tài liệu; không có `knl` thì không có biểu đồ KNL và phần KNL. Phần mở rộng chỉ chạy khi cả hai gói được cài và giao cho đơn vị (G7).
 - **Không có quyền:** gói Ẩn thì không có mục Dự án. Dữ liệu theo phạm vi dòng: đơn vị của người xem; Giám đốc theo cây đơn vị.
 - **Đang tải, lỗi tải:** mockup không vẽ. Nguồn dữ liệu lỗi quyền thì phần tử báo lỗi, không hiện số.

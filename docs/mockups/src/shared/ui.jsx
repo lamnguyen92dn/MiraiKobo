@@ -145,14 +145,14 @@ export function Badge({ tone = "plain", dot, children, className = "" }) {
   return <span className={`chip chip-${tone}${dot ? " dot" : ""} ${className}`}>{children}</span>;
 }
 
-/* Các bước của một luồng. steps: [{ label, sub }] hoặc chuỗi; current: chỉ số bước đang làm. onPick(i) để bấm chuyển bước. */
+/* Các bước của một luồng. steps: [{ label, sub, state }] hoặc chuỗi; state ("done" | "current" | "error") đặt riêng từng bước, current: chỉ số bước đang làm. onPick(i) để bấm chuyển bước. */
 export function Stepper({ steps, current = 0, onPick, label = "Các bước", className = "" }) {
   return (
     <ol className={`ds-stepper ${className}`} aria-label={label}>
       {steps.map((st, i) => {
         const text = typeof st === "string" ? st : st.sub ? <span className="flex flex-col leading-tight">{st.label}<small className="text-xs font-normal text-muted">{st.sub}</small></span> : st.label;
-        const state = i < current ? "done" : i === current ? "current" : "";
-        const inner = (<><span className="ds-step-n">{i < current ? <Icon d={IC.check} size={12} stroke={2.4} /> : i + 1}</span>{text}</>);
+        const state = (typeof st === "object" && st.state) || (i < current ? "done" : i === current ? "current" : "");
+        const inner = (<><span className="ds-step-n">{state === "done" ? <Icon d={IC.check} size={12} stroke={2.4} /> : state === "error" ? "!" : i + 1}</span>{text}</>);
         return (
           <li key={i} className={state} aria-current={i === current ? "step" : undefined}>
             {onPick ? <button type="button" onClick={() => onPick(i)}>{inner}</button> : inner}
@@ -235,11 +235,12 @@ export function SearchInput({ value, onChange, placeholder = "Tìm", label, clas
 
 /* Thông báo nhanh sau thao tác; tự ẩn. */
 export function Toast({ children, action, onDone, ms = 4000 }) {
+  const done = useRef(onDone);
+  done.current = onDone;
   useEffect(() => {
-    if (!onDone) return undefined;
-    const t = setTimeout(onDone, ms);
+    const t = setTimeout(() => done.current?.(), ms);
     return () => clearTimeout(t);
-  }, [onDone, ms]);
+  }, [ms]);
   return <div className="ds-toast" role="status">{children}{action}</div>;
 }
 

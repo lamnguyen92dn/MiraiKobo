@@ -63,6 +63,8 @@
 /* Chỉnh chung cho mọi màn mockup. */
 @layer base {
   body { margin: 0; }
+  /* nút, ô nhập không lớp vẫn dùng font của app (trình duyệt mặc định Arial) */
+  :where(button, input, select, textarea) { font-family: inherit; }
   .shell { height: auto; min-height: 100vh; }
   .content { overflow: visible; }
   @media (min-width: 721px) { .mobilebar { display: none; } }

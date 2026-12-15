@@ -1,6 +1,6 @@
-import { Fragment } from "react";
-import { useMergeState, css } from "../shared/dc.js";
+import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Badge, HelpTip, Stepper, ConfirmDialog, EmptyState, Toast, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -70,71 +70,43 @@ const WHO6 = {
 /* ---------- Lớp Tailwind dùng chung trong màn ---------- */
 // Chip trạng thái theo màu.
 const CHIP = {
-  blue: 'chip bg-primary-100 text-primary',
-  amber: 'chip bg-warning-bg text-warning',
-  red: 'chip bg-error-bg text-error',
-  green: 'chip bg-success-bg text-success',
-  gray: 'chip bg-sunken text-subtle'
+  blue: 'chip chip-info',
+  amber: 'chip chip-warn',
+  red: 'chip chip-err',
+  green: 'chip chip-ok',
+  gray: 'chip chip-plain'
 };
-// Đặt lại phông của nút theo phần tử cha (không có preflight).
-const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
-// Nút của 6 bước; ST_NUM là số thứ tự trong nút.
-const ST = `flex gap-2 items-center rounded-xl ${FONT_INH} text-inherit text-left cursor-pointer min-w-0`;
-const ST_OFF = ' py-2 px-2.5 border-[1.5px] border-line bg-white hover:border-primary-200';
-const ST_ON = ' py-[7.5px] px-[9.5px] border-2 border-primary bg-primary-50';
-const ST_NUM = 'w-6 h-6 rounded-full flex-none inline-flex items-center justify-center text-xs font-bold';
-// Ô hiển thị giá trị của biểu mẫu: thường, chỉ đọc, lỗi, đang sửa được.
-const FLD_B = 'border rounded-lg py-2 px-2.5 text-sm min-h-5 leading-[1.5]';
-const FLD = {
-  def: FLD_B + ' border-line-strong bg-white text-fg',
-  ro: FLD_B + ' border-line-strong bg-bg text-muted',
-  bad: FLD_B + ' border-[#e8a3a3] bg-white text-fg [box-shadow:0_0_0_2px_rgb(161_42_42_/_.08)]',
-  edit: FLD_B + ' border-[#9fb3df] bg-[#fbfcff] text-fg'
+// Khung, đầu khung, tiêu đề khối; phần tiếp theo trong khung tách bằng đường kẻ.
+const PANEL = 'border border-line rounded-lg bg-white min-w-0';
+const PH = 'flex items-center gap-2 px-4 py-3 border-b border-line';
+const HD = 'm-0 text-sm font-semibold text-strong';
+const SEC = 'flex flex-col gap-3 px-4 py-4 border-t border-line';
+// Bảng trong khung: cột đầu và cột cuối thẳng lề 16px với nội dung khung.
+const TBL = 'table small w-full table-fixed [&_th:first-child]:pl-4 [&_td:first-child]:pl-4 [&_th:last-child]:pr-4 [&_td:last-child]:pr-4';
+// Trường của biểu mẫu: nhãn trên, giá trị dưới.
+const FLD = 'flex flex-col gap-1 min-w-0';
+const LBL = 'text-sm font-medium text-fg flex gap-1.5 items-center flex-wrap';
+// Ô hiển thị giá trị: thường, chỉ đọc, lỗi, đang sửa được.
+const VAL_B = 'input h-auto min-h-8 py-1.5 leading-[1.5] whitespace-normal';
+const VAL = {
+  def: VAL_B,
+  ro: VAL_B + ' bg-subtle-bg text-muted',
+  bad: VAL_B + ' border-error',
+  edit: VAL_B + ' border-primary-200 bg-primary-50'
 };
-// Chip chọn nhanh (giá trị, lý do, tiến độ); RCHIP_ON là đang chọn.
-const RCHIP = 'inline-flex items-center py-1.25 px-2.5 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer text-left';
-const RCHIP_OFF = ' border-line-strong bg-white text-fg [font-weight:inherit] hover:border-primary hover:text-primary';
-const RCHIP_ON = ' border-primary bg-primary-50 text-primary font-medium';
+// Nút chọn nhanh (giá trị, lý do, tiến độ); on là đang chọn.
+const PICK = (on) => 'inline-flex items-center min-h-7 py-1 px-2.5 rounded-md border [font-family:inherit] text-xs text-left cursor-pointer '
+  + (on ? 'border-primary bg-primary-50 text-primary font-medium' : 'border-line-strong bg-white text-fg hover:border-primary hover:text-primary');
 // Nút −10 / +10.
-const PM = 'min-w-7 h-6.5 py-0 px-1.5 border border-line-strong rounded-lg bg-white text-fg [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer tabular-nums hover:border-primary hover:text-primary';
-// Ô của ma trận thành viên × KNL: tiêu đề, tên thành viên, giá trị, dòng tổng.
-const MX = 'flex gap-1.5 py-2 px-2.5 min-h-7.5 min-w-0';
-const MX_H = ' justify-center flex-col bg-subtle-bg text-xs text-subtle text-center border-b border-b-[#f1f2f5]';
-const MX_TH0 = MX + MX_H + ' items-start border-l-0';
-const MX_TH = MX + MX_H + ' items-center border-l border-l-[#f1f2f5]';
-const MX_NAME = MX + ' justify-start flex-col items-start text-sm border-b border-b-[#f1f2f5] border-l-0';
-const MX_TD = MX + ' items-center justify-center border-b border-b-[#f1f2f5] border-l border-l-[#f1f2f5]';
-const MX_FOOT0 = MX + ' justify-start flex-col items-start text-sm border-l-0 border-b-0';
-const MX_FOOT = MX + ' items-center justify-center border-l border-l-[#f1f2f5] border-b-0';
-const TOT = 'inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full font-semibold text-xs';
-// Hàng của các bảng dạng lưới; hàng tiêu đề thêm TH.
-const TH = ' bg-subtle-bg text-subtle font-medium text-xs';
-const WI = 'grid grid-cols-[56px_minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1.1fr)_104px_104px_minmax(0,1fr)] gap-y-0 gap-x-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] leading-[1.35]';
-const PG = 'grid grid-cols-[48px_minmax(0,2fr)_minmax(0,1fr)_88px_150px_236px_178px] gap-y-0 gap-x-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] leading-[1.35]';
-const DR = 'grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_72px] gap-2.5 items-center py-2 px-3 border-b border-b-[#f1f2f5] last:border-b-0';
-// Dòng kiểm tra hồ sơ ở Bước 6 và dấu tròn đầu dòng.
-const CHK = 'grid grid-cols-[22px_minmax(0,1fr)_minmax(0,1.2fr)_auto] gap-2.5 items-center py-2 px-2.5 border-b border-b-[#f1f2f5] text-sm';
-const CHK_I = 'not-italic w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-bold';
-// Nút của tuyến duyệt: xong, đang chờ, trả lại, chưa tới.
-const RN_B = 'flex-1 min-w-0 rounded-xl flex flex-col gap-0.5';
-const RN_1 = RN_B + ' border-[1.5px] py-2.25 px-3';
-const RN = {
-  done: RN_1 + ' border-[#b7dcc9] bg-[#f6fbf8]',
-  wait: RN_B + ' border-2 border-primary py-[8.5px] px-[11.5px] bg-primary-50',
-  ret: RN_1 + ' border-[#e8b4b4] bg-error-bg',
-  idle: RN_1 + ' border-line-strong border-dashed bg-white text-muted'
-};
-// Mục trong hàng chờ bên trái; Q_ON là đang mở.
-const Q = `flex flex-col gap-1 w-full py-3 px-3.5 border-0 border-b border-b-[#f1f2f5] ${FONT_INH} text-inherit text-left cursor-pointer`;
-const Q_OFF = ' bg-white hover:bg-subtle-bg';
-const Q_ON = ' bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]';
-// Ô ghi nhận xét / lý do.
-const RBOX = 'border rounded-lg py-2 px-2.5 min-h-10 text-sm bg-white leading-[1.5]';
-// Thanh báo kết quả (căn dọc đặt riêng từng chỗ).
-const OKBAR = 'flex gap-2 py-2.5 px-3 rounded-xl bg-success-bg text-success text-sm border border-[#b7dcc9]';
-// Nút chưa bấm được; nút trả lại.
-const DIM = 'opacity-45 cursor-not-allowed';
-const DANGER = 'text-error border-[#e8b4b4]';
+const PM = 'btn sm px-1.5 tabular-nums';
+// Mục trong hàng chờ bên trái; on là đang mở.
+const QI = (on) => 'flex flex-col gap-0.5 w-full py-2.5 px-4 [font-family:inherit] border-0 border-t border-line first:border-t-0 text-left cursor-pointer text-fg '
+  + (on ? 'bg-primary-50 [box-shadow:inset_3px_0_0_var(--primary)]' : 'bg-transparent hover:bg-hover');
+// Ô số của thanh bước: đang làm, có lỗi, đã đủ.
+const STEP_N = { on: 'bg-primary border-primary text-white', er: 'bg-error-bg border-error-line text-error', ok: 'bg-success-bg border-success-line text-success', idle: '' };
+const ICON_FILE = 'M6 3h8l4 4v14H6zM14 3v4h4';
+const ICON_LOCK = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3';
+const ICON_CHEV_L = 'M15 6l-6 6 6 6';
 const WST = { 'Chưa bắt đầu': CHIP.gray, 'Đang làm': CHIP.blue, 'Chờ duyệt hoàn thành': CHIP.amber, 'Hoàn thành': CHIP.green, 'Ngừng': CHIP.gray };
 const TODAY = Date.UTC(2026, 11, 4);
 const PD = (s) => { const [d, m, y] = s.split('/').map(Number); return Date.UTC(y || 2026, m - 1, d); };
@@ -232,8 +204,27 @@ const REQ = {
   '2.5': { rid: 'YC-0032', by: 'Phạm Thu Hà', at: '04/12/2026 08:45', result: 'Đã lập chỉ mục 388 hồ sơ năm 2020 theo mã hồ sơ, năm, phòng; tra cứu thử trên ứng dụng web cho kết quả đúng.', files: ['Bảng chỉ mục hồ sơ 2020.xlsx'] }
 };
 const WA_REASONS = ['Thiếu biên bản kiểm tra chất lượng ảnh quét', 'Chưa đối chiếu số hồ sơ với danh mục', 'Minh chứng chưa đủ, bổ sung danh sách hồ sơ đã xử lý'];
-const route = (nodes) => nodes.map((n, i) => ({ ...n, arrow: i > 0, sep: n.watch ? '·' : '→' }));
-const GD_NODE = { k: 'Người theo dõi', who: 'Giám đốc Trần Quốc Bảo', st: 'Chỉ xem', cls: RN.idle, watch: true };
+const GD_WATCH = 'Người theo dõi: Giám đốc Trần Quốc Bảo (chỉ xem)';
+
+const HELP = (
+  <>
+    <h3>Đề nghị dự án</h3>
+    <p>Lập dự án qua 6 bước. Chuyển bước tự do; lỗi không chặn chuyển bước và Lưu nháp, chỉ chặn Gửi duyệt hoặc Giao dự án. Quy tắc chạy lại lúc gửi.</p>
+    <dl>
+      <dt>Bước 2</dt><dd>Chủ trì báo cáo tiến độ và báo hoàn thành dự án.</dd>
+      <dt>Bước 3</dt><dd>4 KNL cố định theo loại dự án. Tổng mỗi cột phải bằng 100%; Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL.</dd>
+      <dt>Bước 4</dt><dd>Ngày của nhóm việc tính tự động từ các việc con.</dd>
+      <dt>Bước 5</dt><dd>Tệp lưu vào ngăn "Hồ sơ ban đầu" trong Tài liệu của dự án.</dd>
+    </dl>
+    <h3>Phê duyệt dự án</h3>
+    <p>Duyệt sẽ chuyển dự án sang Đang thực hiện. Trả lại sẽ đưa hồ sơ về Nháp; người đề nghị sửa và gửi lại. Quyết định không hoàn tác.</p>
+    <p>Được sửa trước khi duyệt: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ thành viên theo KNL (Bước 3). Thay đổi lưu vào lịch sử hồ sơ cùng quyết định duyệt. Trả lại không giữ thay đổi của người duyệt.</p>
+    <h3>Báo cáo tiến độ chi tiết</h3>
+    <p>Việc đạt 100% cần gửi duyệt hoàn thành để Lãnh đạo phòng xác nhận. Việc đã hoàn thành không sửa được tiến độ.</p>
+    <h3>Duyệt hoàn thành việc chi tiết</h3>
+    <p>Duyệt: việc chuyển Hoàn thành, tiến độ dự án tự tính lại. Trả lại: việc về Đang làm với tiến độ mới 0–99% và lý do.</p>
+  </>
+);
 
 function buildWizard(d, o) {
   // d: dữ liệu đã áp chỉnh sửa; o: { mode, step, ed, setStep }
@@ -270,16 +261,14 @@ function buildWizard(d, o) {
   const fld = (k, v, opt) => {
     const x = opt || {};
     const opts = o.edF && x.opts ? x.opts : null;
-    return { k, v: v || 'Chưa nhập', req: !!x.req, bad: !!x.bad, err: x.err || '', hasFix: !!x.fix && o.ed, fix: x.fix || noop, fixLabel: x.fixLabel || '', st: x.wide ? 'grid-column: span 2;' : '', cls: FLD[opts ? 'edit' : x.bad ? 'bad' : x.ro ? 'ro' : 'def'], chg: !!x.was && x.was !== v, was: x.was || '', hasOpts: !!opts, opts: (opts || []).map((t) => ({ t, cls: RCHIP + (t === v ? RCHIP_ON : RCHIP_OFF), pick: () => x.set(t) })) };
+    return { k, v: v || 'Chưa nhập', empty: !v, req: !!x.req, bad: !!x.bad, err: x.err || '', hasFix: !!x.fix && o.ed, fix: x.fix || noop, fixLabel: x.fixLabel || '', wide: !!x.wide, cls: VAL[opts ? 'edit' : x.bad ? 'bad' : x.ro ? 'ro' : 'def'], chg: !!x.was && x.was !== v, was: x.was || '', hasOpts: !!opts, opts: (opts || []).map((t) => ({ t, on: t === v, pick: () => x.set(t) })) };
   };
   return {
     valid: bad === 0, bad,
     steps: STEPS.map((label, i) => {
       const n = i + 1; const on = n === step; const er = errs[i].length > 0 || (n === 6 && bad > 0);
       const ch = (n === 1 && chg1) || (n === 3 && chg3);
-      return { n, sm: ch ? 'Đã sửa' : 'Bước ' + n, label: n === 6 && o.mode === 'review' ? 'Kiểm tra & quyết định' : label, on, mark: er ? '!' : n < 6 ? '✓' : '6', cls: ST + (on ? ST_ON : ST_OFF),
-        numCls: ST_NUM + (on ? ' bg-primary text-white' : er ? ' bg-error-bg text-error' : ' bg-success-bg text-success'),
-        smCls: 'block text-xs' + (ch ? ' text-warning font-semibold' : ' text-muted'), pick: () => o.setStep(n) };
+      return { n, sm: ch ? 'Đã sửa' : 'Bước ' + n, label: n === 6 && o.mode === 'review' ? 'Kiểm tra & quyết định' : label, on, er, ch, nCls: STEP_N[on ? 'on' : er ? 'er' : n < 6 ? 'ok' : 'idle'], pick: () => o.setStep(n) };
     }),
     hasErr: stepErr.length > 0, errTitle: 'Bước này còn ' + stepErr.length + ' lỗi:', errs: stepErr,
     isS1: step === 1, isS2: step === 2, isS3: step === 3, isS4: step === 4, isS5: step === 5, isS6: step === 6,
@@ -308,23 +297,23 @@ function buildWizard(d, o) {
     },
     s3: {
       cols: KK.map((k) => KNL[k]),
-      rows: people.map((p) => ({ name: p.name, role: p.role, cells: KK.map((k) => ({ v: av(k, p.name), ed: o.ed || !!o.edAlloc, cls: MX_TD + (o.base && chgOf(k, p.name) ? ' bg-primary-50 [box-shadow:inset_0_-2px_0_#1746a2]' : ''), dec: () => o.setAlloc(k, p.name, Math.max(0, av(k, p.name) - 10)), inc: () => o.setAlloc(k, p.name, Math.min(100, av(k, p.name) + 10)) })) })),
-      tots: tots.map((t) => ({ v: t + '% ' + (t === 100 ? '✓' : '≠ 100%'), cls: TOT + (t === 100 ? ' bg-success-bg text-success' : ' bg-error-bg text-error') }))
+      rows: people.map((p) => ({ name: p.name, role: p.role, cells: KK.map((k) => ({ k, v: av(k, p.name), ed: o.ed || !!o.edAlloc, chg: !!o.base && chgOf(k, p.name), dec: () => o.setAlloc(k, p.name, Math.max(0, av(k, p.name) - 10)), inc: () => o.setAlloc(k, p.name, Math.min(100, av(k, p.name) + 10)) })) })),
+      tots: tots.map((t, i) => ({ k: KK[i], ok: t === 100, label: t === 100 ? t + '%' : t + '% · ' + (t < 100 ? 'thiếu ' + (100 - t) : 'thừa ' + (t - 100)) + '%' }))
     },
     s4: {
       range: d.s + ' → ' + d.e, end: d.e,
       rows: (() => {
-        const rows = []; let gi = -1;
+        const rows = [];
         d.items.forEach((w, idx) => {
           if (w.group) {
             const kids = []; for (let j = idx + 1; j < d.items.length && !d.items[j].group; j++) kids.push(d.items[j]);
             const a = kids.reduce((m, k) => (PD(k.s) < PD(m) ? k.s : m), kids[0].s);
             const b = kids.reduce((m, k) => (PD(k.e) > PD(m) ? k.e : m), kids[0].e);
-            rows.push({ cls: WI + ' text-xs bg-bg font-semibold text-strong [box-shadow:inset_3px_0_0_#1746a2]', seq: w.seq, ind: '0px', name: w.name, lead: PTH, sup: '—', s: a, e: b + ' (tự tính)', eC: 'inherit', eW: '600', who: '— nhóm việc —' });
-            gi = idx; return;
+            rows.push({ group: true, seq: w.seq, name: w.name, lead: PTH, sup: '', s: a, e: b + ' (tự tính)', who: 'Nhóm việc' });
+            return;
           }
           const isOut = PD(w.s) < PD(d.s) || PD(w.e) > PD(d.e);
-          rows.push({ cls: WI + ' text-xs' + (w.isNew ? ' bg-primary-50' : isOut ? ' bg-error-bg' : ''), seq: w.seq, ind: '14px', name: w.name, lead: w.lead, sup: w.sup, s: w.s, e: w.e, eC: isOut ? '#a12a2a' : 'inherit', eW: isOut ? '600' : '400', who: w.who });
+          rows.push({ group: false, isNew: !!w.isNew, isOut, seq: w.seq, name: w.name, lead: w.lead, sup: w.sup, s: w.s, e: w.e, who: w.who });
         });
         return rows;
       })(),
@@ -332,7 +321,7 @@ function buildWizard(d, o) {
       outMsg: 'Có ' + out.length + ' việc chi tiết nằm ngoài thời hạn dự án (' + d.s + ' → ' + d.e + '): ' + out.map((w) => w.seq + ' ' + w.name).join('; ') + '. Sửa ngày hoặc mở rộng thời hạn ở Bước 1.',
       fix: o.fixOut || noop,
       add: o.addItem || noop,
-      addCls: 'btn sm primary' + (o.itemAdded ? ' ' + DIM : '')
+      added: !!o.itemAdded
     },
     s5: { files, add: o.addFile || noop },
     s6: {
@@ -340,12 +329,12 @@ function buildWizard(d, o) {
         { k: 'Tên dự án', v: d.name }, { k: 'Thời hạn', v: d.s + ' → ' + d.e }, { k: 'Thành viên', v: people.length + ' người (Chủ trì ' + d.lead + ')' },
         { k: 'Việc chi tiết', v: leaf.length + ' việc trong ' + d.items.filter((w) => w.group).length + ' nhóm' }, { k: 'Kinh phí dự kiến', v: d.budget }, { k: 'Hồ sơ ban đầu', v: d.files.length + ' tệp' }
       ],
-      checks: checks.map((c) => ({ ...c, mark: c.ok ? '✓' : '!', bad: !c.ok, cls: CHK + (c.ok ? '' : ' bg-[#fffafa]'), iCls: CHK_I + (c.ok ? ' bg-success-bg text-success' : ' bg-error-bg text-error'), go: () => o.setStep(c.n) })),
+      checks: checks.map((c) => ({ ...c, bad: !c.ok, go: () => o.setStep(c.n) })),
       left: bad ? 'Còn ' + bad + ' mục chưa hợp lệ' : 'Hợp lệ, gửi được',
       leftCls: bad ? CHIP.red : CHIP.green
     },
-    prevCls: 'btn' + (step === 1 ? ' ' + DIM : ''),
-    nextCls: 'btn primary' + (step === 6 ? ' ' + DIM : ''),
+    canPrev: step > 1,
+    canNext: step < 6,
     prev: step > 1 ? () => o.setStep(step - 1) : noop,
     next: step < 6 ? () => o.setStep(step + 1) : noop,
     navNote: 'Bước ' + step + '/6 · ' + (bad ? 'còn ' + bad + ' mục chưa hợp lệ trong hồ sơ' : 'hồ sơ hợp lệ')
@@ -357,7 +346,7 @@ function useGvProjectFlow() {
   const s = state || {};
   const tab = s.tab || 'cr';
   const set = (p) => setState(p);
-  
+
   // ---------- Đề nghị dự án (tạo)
   const cRole = s.cRole || 'cv';
   const removed = s.removed || [];
@@ -391,30 +380,31 @@ function useGvProjectFlow() {
   const cr = {
     routeTitle: isLdCreate ? 'Sau khi giao dự án' : 'Tuyến duyệt',
     route: isLdCreate
-      ? route([{ k: 'Tạo dự án', who: 'DA-12', st: 'Đang thực hiện', cls: submitted ? RN.done : RN.idle }, { k: 'Thông báo', who: 'Chủ trì, Phối hợp', st: submitted ? 'Đã gửi' : 'Tự động', cls: submitted ? RN.done : RN.idle }])
-      : route([
-        { k: 'Người gửi', who: 'Lê Minh Tâm', st: submitted ? 'Đã gửi 04/12 10:15' : 'Chưa gửi', cls: submitted ? RN.done : RN.idle },
-        { k: 'Người duyệt · Lãnh đạo phòng', who: 'Nguyễn Văn An', st: submitted ? 'Đang chờ duyệt' : 'Chưa tới', cls: submitted ? RN.wait : RN.idle },
-        GD_NODE
-      ]),
+      ? [{ label: 'Tạo dự án', sub: 'DA-12 · Đang thực hiện' }, { label: 'Thông báo', sub: 'Chủ trì, Phối hợp · ' + (submitted ? 'Đã gửi' : 'Tự động') }]
+      : [{ label: 'Người gửi', sub: 'Lê Minh Tâm · ' + (submitted ? 'Đã gửi 04/12 10:15' : 'Chưa gửi') }, { label: 'Người duyệt · Lãnh đạo phòng', sub: 'Nguyễn Văn An · ' + (submitted ? 'Đang chờ duyệt' : 'Chưa tới') }],
+    routeCur: isLdCreate ? (submitted ? 2 : 0) : (submitted ? 1 : 0),
+    hasWatch: !isLdCreate,
     done: !!submitted,
     doneMsg: submitted === 'ld'
       ? 'Đã giao dự án DA-12, Trạng thái Đang thực hiện. Đã thông báo cho Lê Minh Tâm, Phạm Thu Hà, Đỗ Văn Long.'
       : 'Đã gửi hồ sơ HS-2026-0412 “Đề nghị dự án” · DA-12. Đang chờ Lãnh đạo phòng Nguyễn Văn An duyệt. Theo dõi trong “Hồ sơ của tôi”.',
+    toast: !!s.crToast && !!submitted,
+    hideToast: () => set({ crToast: false }),
     canOpen: submitted === 'cv',
-    open: () => set({ tab: 'rv', rSel: 'DA-12', rRole: 'ld', rStep: 6, rEdit: false }),
+    open: () => set({ tab: 'rv', rSel: 'DA-12', rRole: 'ld', rStep: 6, rEdit: false, crToast: false }),
     confirming: crConfirm,
+    confirmTitle: isLdCreate ? 'Giao dự án DA-12?' : 'Gửi hồ sơ đề nghị dự án DA-12?',
     confirmMsg: isLdCreate ? 'Giao dự án “' + draft.name + '”? Dự án chạy ngay, không qua duyệt.' : 'Gửi hồ sơ “' + draft.name + '” cho Lãnh đạo phòng Nguyễn Văn An duyệt? Sau khi gửi, biểu mẫu khóa cho tới khi được trả lại.',
     cancel: () => set({ crConfirm: false }),
-    confirm: () => set({ submitted: cRole, crConfirm: false }),
+    confirm: () => set({ submitted: cRole, crConfirm: false, crToast: true }),
     submitLabel: isLdCreate ? 'Giao dự án' : 'Gửi duyệt',
-    submitCls: 'btn primary' + (wzCreate.valid && !submitted ? '' : ' ' + DIM),
+    canSubmit: wzCreate.valid && !submitted,
     submit: wzCreate.valid && !submitted ? () => set({ crConfirm: true }) : noop,
     draftLabel: s.draftSaved ? 'Đã lưu nháp 10:12' : 'Lưu nháp',
     saveDraft: () => set({ draftSaved: true }),
     btnNote: submitted ? 'Hồ sơ đã gửi: biểu mẫu chỉ còn xem.' : wzCreate.valid ? 'Hồ sơ hợp lệ.' : 'Sửa các mục chưa hợp lệ để gửi.'
   };
-  
+
   // ---------- Duyệt dự án
   const rRole = s.rRole || 'ld';
   const pst = s.pst || {};
@@ -447,19 +437,20 @@ function useGvProjectFlow() {
   const queueChip = (p) => { const x = stOf(p); return x.final === 'approved' ? ['Đã duyệt', CHIP.green] : x.final === 'returned' ? ['Đã trả lại', CHIP.red] : ['Chờ Lãnh đạo phòng duyệt', CHIP.amber]; };
   const rv = {
     qNote: props.filter((p) => !stOf(p).final).length + ' hồ sơ chờ duyệt',
-    queue: props.map((p) => { const [chip, chipCls] = queueChip(p); return { code: p.code, name: p.name, by: p.by, at: p.at, chip, chipCls, cls: Q + (p.code === rSel ? Q_ON : Q_OFF), pick: () => set({ rSel: p.code, rStep: 1, rConfirm: '', rErr: '', rEdit: false }) }; }),
+    queue: props.map((p) => { const [chip, chipCls] = queueChip(p); return { code: p.code, name: p.name, by: p.by, at: p.at, chip, chipCls, on: p.code === rSel, pick: () => set({ rSel: p.code, rStep: 1, rConfirm: '', rErr: '', rEdit: false }) }; }),
     p: { code: pCur.code, name: pCur.name, by: pCur.by, at: pCur.at, scale: (pCur.data.others.length + 1) + ' thành viên · ' + pCur.data.items.filter((w) => !w.group).length + ' việc chi tiết · ' + pCur.data.s + ' → ' + pCur.data.e },
     state: fin === 'approved' ? 'Đã duyệt · Đang thực hiện' : fin === 'returned' ? 'Đã trả lại · về Nháp' : 'Chờ Lãnh đạo phòng duyệt',
     stateCls: fin === 'approved' ? CHIP.green : fin === 'returned' ? CHIP.red : CHIP.amber,
-    route: route([
-      { k: 'Người gửi', who: pCur.by, st: 'Đã gửi ' + pCur.at, cls: RN.done },
-      { k: 'Người duyệt · Lãnh đạo phòng', who: 'Nguyễn Văn An', st: fin === 'approved' ? 'Đã duyệt 04/12/2026 10:30' + (diff.length ? ' · ' + diff.length + ' thay đổi' : '') : fin === 'returned' ? 'Đã trả lại 04/12/2026 10:30' : 'Đang chờ duyệt', cls: fin === 'approved' ? RN.done : fin === 'returned' ? RN.ret : RN.wait },
-      GD_NODE
-    ]),
-    isWatch: isGd, showWarn: !isGd,
+    route: [
+      { label: 'Người gửi', sub: pCur.by + ' · Đã gửi ' + pCur.at },
+      { label: fin === 'returned' ? 'Lãnh đạo phòng trả lại' : 'Người duyệt · Lãnh đạo phòng', sub: 'Nguyễn Văn An · ' + (fin === 'approved' ? 'Đã duyệt 04/12/2026 10:30' + (diff.length ? ' · ' + diff.length + ' thay đổi' : '') : fin === 'returned' ? 'Đã trả lại 04/12/2026 10:30' : 'Đang chờ duyệt') },
+      fin === 'returned' ? { label: 'Sửa và gửi lại', sub: pCur.by + ' · hồ sơ về Nháp' } : { label: 'Áp kết quả', sub: fin === 'approved' ? 'Dự án Đang thực hiện' : 'Dự án chuyển Đang thực hiện' }
+    ],
+    routeCur: fin === 'approved' ? 3 : fin === 'returned' ? 2 : 1,
+    isWatch: isGd,
     warn: 'Duyệt sẽ chuyển dự án sang Đang thực hiện. Trả lại sẽ đưa hồ sơ về Nháp; người đề nghị sửa và gửi lại.',
-    hasResult: !!fin,
-    resultCls: fin === 'returned' ? 'callout warn' : OKBAR + ' items-start',
+    toast: !!s.rToast && !!fin,
+    hideToast: () => set({ rToast: false }),
     result: fin === 'approved' ? 'Đã duyệt' + (diff.length ? ' với ' + diff.length + ' thay đổi' : '') + ': dự án ' + pCur.code + ' chuyển sang Đang thực hiện. Đã thông báo cho Chủ trì, Phối hợp và Giám đốc Trần Quốc Bảo.'
       : 'Đã trả lại: hồ sơ về Nháp, ' + pCur.by + ' nhận thông báo kèm lý do “' + (ps.reason || '') + '”.',
     hasDiff: diff.length > 0,
@@ -470,26 +461,28 @@ function useGvProjectFlow() {
   };
   const rvd = {
     showReason: canAct,
-    reasonT: reason || 'Chưa nhập',
-    boxCls: RBOX + (rErr ? ' border-[#e8a3a3]' : ' border-line-strong'),
-    chips: RV_REASONS.map((t) => ({ t, cls: RCHIP + (reason === t ? RCHIP_ON : RCHIP_OFF), pick: () => set({ reasons: { ...reasons, [rSel]: t }, rErr: '' }) })),
+    reason,
+    setReason: (t) => set({ reasons: { ...reasons, [rSel]: t }, rErr: '' }),
+    bad: !!rErr,
+    chips: RV_REASONS.map((t) => ({ t, on: reason === t, pick: () => set({ reasons: { ...reasons, [rSel]: t }, rErr: '' }) })),
     clear: () => set({ reasons: { ...reasons, [rSel]: '' } }),
     hasErr: !!rErr, err: rErr,
-    canAct: canAct && !rConfirm,
+    canAct,
     approveLabel: diff.length ? 'Duyệt với ' + diff.length + ' thay đổi' : 'Duyệt',
-    approveCls: 'btn primary' + (wzReview.valid ? '' : ' ' + DIM),
+    approveOk: wzReview.valid,
     approve: () => (wzReview.valid ? set({ rConfirm: 'approve', rErr: '' }) : set({ rErr: 'Hồ sơ còn mục chưa hợp lệ sau khi sửa. Sửa ở Bước 3 trước khi duyệt.', rStep: 6, rConfirm: '' })),
     ret: () => (reason ? set({ rConfirm: 'return', rErr: '' }) : set({ rErr: 'Vui lòng nhập lý do trả lại ở Bước 6.', rStep: 6, rConfirm: '' })),
     confirming: canAct && !!rConfirm,
+    confirmTitle: (rConfirm === 'approve' ? 'Duyệt dự án ' : 'Trả lại dự án ') + pCur.code + '?',
     confirmMsg: rConfirm === 'approve' ? 'Duyệt dự án “' + pCur.name + '”' + (diff.length ? ' với ' + diff.length + ' thay đổi của bạn' : '') + '? Dự án sẽ chuyển sang Đang thực hiện.' : 'Trả lại dự án “' + pCur.name + '”? Người đề nghị phải sửa và gửi lại.' + (diff.length ? ' Thay đổi của bạn không được giữ.' : ''),
     okLabel: rConfirm === 'approve' ? 'Duyệt' : 'Trả lại',
-    okCls: rConfirm === 'approve' ? 'btn sm primary' : 'btn sm ' + DANGER,
+    danger: rConfirm !== 'approve',
     cancel: () => set({ rConfirm: '' }),
-    confirm: rConfirm === 'approve' ? () => set({ pst: { ...pst, [rSel]: { final: 'approved' } }, rConfirm: '', rErr: '', rEdit: false }) : () => set({ pst: { ...pst, [rSel]: { final: 'returned', reason } }, redits: { ...redits, [rSel]: {} }, rConfirm: '', rEdit: false }),
+    confirm: rConfirm === 'approve' ? () => set({ pst: { ...pst, [rSel]: { final: 'approved' } }, rConfirm: '', rErr: '', rEdit: false, rToast: true }) : () => set({ pst: { ...pst, [rSel]: { final: 'returned', reason } }, redits: { ...redits, [rSel]: {} }, rConfirm: '', rEdit: false, rToast: true }),
     watch: !canAct,
     watchMsg: isGd ? 'Chỉ người duyệt mới Duyệt hoặc Trả lại được' + (fin ? ' · hồ sơ đã được xử lý.' : '.') : 'Hồ sơ đã xử lý xong.'
   };
-  
+
   // ---------- Báo cáo tiến độ + duyệt hoàn thành (dùng chung trạng thái)
   const prSel = s.prSel || {};
   const prSaved = s.prSaved || {};
@@ -508,36 +501,36 @@ function useGvProjectFlow() {
     proj: nf(doneN / 18 * 100) + '%',
     projNote: doneN + '/18 việc Hoàn thành',
     hasMsg: !!prMsg, msg: prMsg,
+    hideMsg: () => set({ prMsg: '' }),
     rows: rowsBase.map((w) => {
       const ed = w.st !== 'Hoàn thành' && w.st !== 'Ngừng';
       const chg = w.sel !== w.saved;
       const over = w.st !== 'Hoàn thành' && TODAY > PD(w.e);
       const canReq = ed && w.saved >= 100 && w.st !== 'Chờ duyệt hoàn thành';
-      let note = '—', noteC = '#9aa1ad';
-      if (w.st === 'Chờ duyệt hoàn thành') { note = 'Đang chờ Lãnh đạo duyệt'; noteC = '#8a5300'; }
-      else if (w.st === 'Hoàn thành') { note = 'Đã hoàn thành'; noteC = '#0f6b4e'; }
-      else if (chg && w.sel >= 100) { note = 'Lưu báo cáo trước, rồi gửi duyệt'; noteC = '#6b7280'; }
+      let note = '', noteCls = 'text-faint';
+      if (w.st === 'Chờ duyệt hoàn thành') { note = 'Đang chờ Lãnh đạo duyệt'; noteCls = 'text-warning'; }
+      else if (w.st === 'Hoàn thành') { note = 'Đã hoàn thành'; noteCls = 'text-success'; }
+      else if (chg && w.sel >= 100) { note = 'Lưu báo cáo trước, rồi gửi duyệt'; noteCls = 'text-muted'; }
       return {
-        seq: w.seq, name: w.name, who: w.who, e: FD(w.e), eC: over ? '#a12a2a' : 'inherit', st: w.st, stCls: WST[w.st],
-        cls: PG + ' text-xs' + (ed ? '' : ' text-muted') + (chg ? ' bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]' : ''), ed, w: w.sel + '%', barC: w.sel >= 100 ? '#0f6b4e' : '#1746a2',
+        seq: w.seq, name: w.name, who: w.who, e: FD(w.e), over, st: w.st, stCls: WST[w.st],
+        chg, ed, w: w.sel + '%', barC: w.sel >= 100 ? 'bg-success' : 'bg-primary',
         vT: chg ? w.saved + '→' + w.sel + '%' : w.sel + '%',
         dec: () => set({ prSel: { ...prSel, [w.seq]: Math.max(0, w.sel - 10) }, prMsg: '' }),
         inc: () => set({ prSel: { ...prSel, [w.seq]: Math.min(100, w.sel + 10) }, prMsg: '' }),
-        canReq, hasNote: !canReq, note, noteC,
+        canReq, hasNote: !canReq && !!note, note, noteCls,
         req: () => set({ wst: { ...wst, [w.seq]: 'Chờ duyệt hoàn thành' }, reqAt: { ...reqAt, [w.seq]: '04/12/2026 ' + (10 + Object.keys(reqAt).length) + ':05' }, prMsg: 'Đã gửi yêu cầu hoàn thành việc “' + w.name + '”: đang chờ Lãnh đạo phòng duyệt.' })
       };
     }),
     hasChanges: changed.length > 0,
     footNote: changed.length ? changed.length + ' việc thay đổi tiến độ chưa lưu.' : 'Việc đã hoàn thành không sửa được tiến độ.',
     undo: () => set({ prSel: {} }),
-    saveCls: 'btn sm primary' + (changed.length ? '' : ' ' + DIM),
     save: changed.length ? () => {
       const nSaved = { ...prSaved }; const nW = { ...wst }; const started = [];
       changed.forEach((w) => { nSaved[w.seq] = w.sel; if (w.st === 'Chưa bắt đầu' && w.sel > 0) { nW[w.seq] = 'Đang làm'; started.push(w.seq); } });
       set({ prSaved: nSaved, wst: nW, prSel: {}, prMsg: 'Đã lưu tiến độ ' + changed.length + ' việc.' + (started.length ? ' Việc ' + started.join(', ') + ' chuyển sang Đang làm.' : '') });
     } : noop
   };
-  
+
   const queueRows = rowsBase.filter((w) => w.st === 'Chờ duyệt hoàn thành');
   const waSel = queueRows.find((w) => w.seq === s.waSel) ? s.waSel : (queueRows[0] ? queueRows[0].seq : '');
   const waMode = s.waMode || '';
@@ -552,11 +545,12 @@ function useGvProjectFlow() {
   const retOk = waProg !== null && !!waReason;
   const wa = {
     qNote: queueRows.length + ' việc chi tiết',
-    queue: queueRows.map((w) => { const d = REQ[w.seq]; return { seq: w.seq, name: w.name, by: 'Phạm Thu Hà', at: d ? d.at : (reqAt[w.seq] || 'vừa gửi'), isNew: !d, cls: Q + (w.seq === waSel ? Q_ON : Q_OFF), pick: () => set({ waSel: w.seq, waMode: '', waProg: null, waReason: '', waTry: false }) }; }),
+    queue: queueRows.map((w) => { const d = REQ[w.seq]; return { seq: w.seq, name: w.name, by: 'Phạm Thu Hà', at: d ? d.at : (reqAt[w.seq] || 'vừa gửi'), isNew: !d, on: w.seq === waSel, pick: () => set({ waSel: w.seq, waMode: '', waProg: null, waReason: '', waTry: false }) }; }),
     empty: queueRows.length === 0,
     hasDone: waDone.length > 0,
     done: waDone.map((d) => ({ ...d, cls: d.t === 'Đã duyệt' ? CHIP.green : CHIP.red })),
     hasMsg: !!s.waMsg, msg: s.waMsg || '',
+    hideMsg: () => set({ waMsg: '' }),
     hasSel: queueRows.length > 0,
     sel: { name: selRow.name, seq: selRow.seq, rid: det.rid, by: det.by, at: det.at, pr: selRow.saved, result: det.result, files: det.files, noFiles: !det.files.length },
     impact: 'Nếu duyệt: việc ' + selRow.seq + ' chuyển Hoàn thành; tiến độ DA-07 tăng từ ' + nf(doneN / 18 * 100) + '% lên ' + nextPct + '% (' + (doneN + 1) + '/18). Nếu trả lại: việc về Đang làm với tiến độ mới bạn nhập.',
@@ -564,28 +558,31 @@ function useGvProjectFlow() {
     approve: () => set({ waMode: 'approve' }),
     ret: () => set({ waMode: 'return', waTry: false }),
     cancel: () => set({ waMode: '', waProg: null, waReason: '', waNote: '', waTry: false }),
-    noteT: waNote || 'Không bắt buộc',
+    note: waNote,
+    setNote: (t) => set({ waNote: t }),
     noteOk: () => set({ waNote: 'Đạt yêu cầu, đúng phạm vi' }),
+    noteOn: waNote === 'Đạt yêu cầu, đúng phạm vi',
     confirmApprove: () => set({ wst: { ...wst, [selRow.seq]: 'Hoàn thành' }, prSaved: { ...prSaved, [selRow.seq]: 100 }, waDone: waDone.concat([{ seq: selRow.seq, name: selRow.name, t: 'Đã duyệt' }]), waMode: '', waNote: '', waSel: '', waMsg: 'Đã duyệt: việc ' + selRow.seq + ' “' + selRow.name + '” → Hoàn thành. Tiến độ DA-07: ' + nf(doneN / 18 * 100) + '% → ' + nextPct + '%. Đã thông báo Phạm Thu Hà.' }),
-    quick: [50, 80, 90].map((v) => ({ t: v + '%', cls: RCHIP + (waProg === v ? RCHIP_ON : RCHIP_OFF), pick: () => set({ waProg: v }) })),
+    quick: [50, 80, 90].map((v) => ({ t: v + '%', on: waProg === v, pick: () => set({ waProg: v }) })),
     pDec: () => set({ waProg: Math.max(0, (waProg === null ? 100 : waProg) - 10) }),
     pInc: () => set({ waProg: waProg === null ? 90 : Math.min(99, waProg + 10) }),
     progT: waProg === null ? 'Chưa nhập' : waProg + '%',
-    reasonT: waReason || 'Chưa nhập',
-    boxCls: RBOX + (waTry && !waReason ? ' border-[#e8a3a3]' : ' border-line-strong'),
-    chips: WA_REASONS.map((t) => ({ t, cls: RCHIP + (waReason === t ? RCHIP_ON : RCHIP_OFF), pick: () => set({ waReason: t }) })),
+    progBad: waTry && waProg === null,
+    reason: waReason,
+    setReason: (t) => set({ waReason: t }),
+    reasonBad: waTry && !waReason,
+    chips: WA_REASONS.map((t) => ({ t, on: waReason === t, pick: () => set({ waReason: t }) })),
     hasErr: waTry && !retOk,
     err: waProg === null ? 'Vui lòng nhập tiến độ mới (0–99%).' : 'Vui lòng nhập lý do trả lại.',
-    retCls: 'btn ' + DANGER + (retOk ? '' : ' ' + DIM),
     confirmReturn: retOk ? () => set({ wst: { ...wst, [selRow.seq]: 'Đang làm' }, prSaved: { ...prSaved, [selRow.seq]: waProg }, waDone: waDone.concat([{ seq: selRow.seq, name: selRow.name, t: 'Đã trả lại' }]), waMode: '', waProg: null, waReason: '', waSel: '', waTry: false, waMsg: 'Đã trả lại: việc ' + selRow.seq + ' về Đang làm, tiến độ ' + waProg + '%. Phạm Thu Hà nhận thông báo kèm lý do “' + waReason + '”.' }) : () => set({ waTry: true })
   };
-  
+
   // ---------- khung chung
   const HEAD = {
-    cr: { title: submitted ? 'Đề nghị dự án · đã gửi' : 'Đề nghị dự án', sub: 'Lập dự án mới của phòng qua 6 bước.' },
-    rv: { title: 'Phê duyệt dự án — ' + rSel, sub: isGd ? 'Theo dõi hồ sơ Đề nghị dự án của Phòng Tổng hợp.' : 'Xem hồ sơ Đề nghị dự án, sửa trường được phép nếu cần, rồi duyệt hoặc trả lại.' },
-    pr: { title: 'Báo cáo tiến độ chi tiết', sub: 'Cập nhật tiến độ các việc chi tiết của dự án.' },
-    wa: { title: 'Duyệt hoàn thành việc chi tiết', sub: queueRows.length + ' yêu cầu chờ duyệt · Nguyễn Văn An (Lãnh đạo phòng)' }
+    cr: { title: submitted ? 'Đề nghị dự án · đã gửi' : 'Đề nghị dự án' },
+    rv: { title: 'Phê duyệt dự án ' + rSel },
+    pr: { title: 'Báo cáo tiến độ chi tiết' },
+    wa: { title: 'Duyệt hoàn thành việc chi tiết' }
   };
   const isRv = tab === 'rv';
   const wz = isRv ? wzReview : wzCreate;
@@ -594,25 +591,25 @@ function useGvProjectFlow() {
   return {
     nav: gvNav(inQueue ? 'gvinbox' : 'gvproj', navRole),
     who: navRole === 'gd' ? WHO6.gd : navRole === 'cv' ? (tab === 'pr' ? WHO6.cvHa : WHO6.cvTam) : WHO6.ld,
-    eyebrow: tab === 'rv' && !isGd ? 'Giao việc › Hồ sơ chờ duyệt › Phê duyệt dự án' : tab === 'wa' ? 'Giao việc › Hồ sơ chờ duyệt › Hoàn thành việc chi tiết' : 'Giao việc › Dự án · Phòng Tổng hợp',
+    crumbs: inQueue ? ['Giao việc', ['Hồ sơ chờ duyệt', '#/GvApprovals']] : tab === 'pr' ? ['Giao việc', ['Dự án', '#/GvProjects'], ['DA-07', '#/GvProjects']] : ['Giao việc', ['Dự án', '#/GvProjects']],
     head: HEAD[tab],
-    tabs: [['cr', 'Đề nghị dự án'], ['rv', 'Phê duyệt dự án'], ['pr', 'Báo cáo tiến độ chi tiết'], ['wa', 'Duyệt hoàn thành việc chi tiết (' + queueRows.length + ')']].map(([id, label]) => ({ label, on: id === tab, cls: id === tab ? 'on' : '', pick: () => set({ tab: id }) })),
+    tab,
+    queueN: queueRows.length,
+    tabs: [['cr', 'Đề nghị dự án'], ['rv', 'Phê duyệt dự án'], ['pr', 'Báo cáo tiến độ chi tiết'], ['wa', 'Duyệt hoàn thành việc chi tiết', queueRows.length]].map(([id, label, n]) => ({ id, label, n, on: id === tab, pick: () => set({ tab: id }) })),
     isWz: tab === 'cr' || tab === 'rv', isCr: tab === 'cr', isRv, isPr: tab === 'pr', isWa: tab === 'wa',
-    wzCols: isRv ? '290px minmax(0, 1fr)' : 'minmax(0, 1fr)',
     roleOpts: (isRv ? [['ld', 'Lãnh đạo phòng'], ['gd', 'Giám đốc']] : [['cv', 'Chuyên viên'], ['ld', 'Lãnh đạo phòng']]).map(([id, label]) => {
       const on = isRv ? id === rRole : id === cRole;
-      return { label, on, cls: on ? 'on' : '', pick: () => set(isRv ? { rRole: id, rConfirm: '', rErr: '', rEdit: false } : { cRole: id, crConfirm: false }) };
+      return { label, on, pick: () => set(isRv ? { rRole: id, rConfirm: '', rErr: '', rEdit: false } : { cRole: id, crConfirm: false }) };
     }),
     wz: {
       ...wz,
       title: isRv ? 'Hồ sơ ' + rSel : (isLdCreate ? 'Giao dự án' : 'Đề nghị dự án') + ' ' + draft.code,
-      sub: isRv ? 'Xem lại 6 bước của hồ sơ trước khi quyết định.' : (isLdCreate ? 'Người lập: Nguyễn Văn An · Phòng Tổng hợp' : 'Người lập: Lê Minh Tâm · Phòng Tổng hợp'),
+      sub: isRv ? '' : (isLdCreate ? 'Người lập: Nguyễn Văn An · Phòng Tổng hợp' : 'Người lập: Lê Minh Tâm · Phòng Tổng hợp'),
       badge: isRv ? (editing ? 'Đang sửa' : isGd ? 'Chỉ xem' : 'Chế độ duyệt') : submitted ? 'Đã gửi · chỉ xem' : 'Nháp',
       badgeCls: isRv ? (editing ? CHIP.amber : CHIP.blue) : submitted ? CHIP.green : CHIP.gray,
       hasEditBtn: isRv && canAct,
       editing: isRv && editing,
       editLabel: editing ? 'Đóng chế độ sửa' : 'Sửa trước khi duyệt',
-      editCls: 'btn sm' + (editing ? '' : ' primary'),
       editToggle: () => set({ rEdit: !editing, rConfirm: '' }),
       isCreate: !isRv, isReview: isRv
     },
@@ -620,639 +617,567 @@ function useGvProjectFlow() {
   };
 }
 
+// Thanh 6 bước của hồ sơ: ô số theo tình trạng bước (đang làm, có lỗi, đã đủ).
+function WizSteps({ steps }) {
+  return (
+    <div className="grid grid-cols-6 border-b border-line" role="tablist" aria-label="Các bước của hồ sơ">
+      {(steps || []).map((s) => (
+        <button key={s.n} type="button" role="tab" aria-selected={s.on} onClick={s.pick}
+          className={`flex gap-2 items-start px-3 py-2.5 border-0 [font-family:inherit] text-left cursor-pointer min-w-0 ${s.on ? 'bg-white [box-shadow:inset_0_-2px_0_var(--primary)]' : 'bg-transparent hover:bg-subtle-bg'}`}>
+          <span className={`ds-step-n mt-px ${s.nCls}`}>
+            {s.on ? s.n : s.er ? <Icon d={IC.alert} size={12} stroke={2.2} /> : s.n < 6 ? <Icon d={IC.check} size={12} stroke={2.4} /> : s.n}
+          </span>
+          <span className="flex flex-col min-w-0 leading-tight gap-0.5">
+            <small className={`text-xs ${s.ch ? 'text-warning font-medium' : s.er ? 'text-error' : 'text-muted'}`}>{s.sm}</small>
+            <span className={`text-sm ${s.on ? 'font-semibold text-strong' : 'text-fg'}`}>{s.label}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// Nút chọn nhanh một giá trị.
+function Picks({ items, label }) {
+  return (
+    <div className="flex gap-1.5 flex-wrap items-center" role="group" aria-label={label}>
+      {(items || []).map((c) => (
+        <button key={c.t} className={PICK(c.on)} type="button" aria-pressed={c.on} onClick={c.pick}>{c.t}</button>
+      ))}
+    </div>
+  );
+}
+
 export default function GvProjectFlow() {
-  const { nav, who, eyebrow, head, tabs, isWz, wzCols, isRv, rv, roleOpts, wz, cr, rvd, isPr, pr, isWa, wa } = useGvProjectFlow();
+  const { nav, who, crumbs, head, tabs, isWz, isCr, isRv, rv, roleOpts, wz, cr, rvd, isPr, pr, isWa, wa } = useGvProjectFlow();
+  const tabBar = (
+    <div className="tabs" role="tablist" aria-label="Luồng dự án">
+      {(tabs || []).map((t) => (
+        <button key={t.id} className={t.on ? 'on' : ''} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}{t.n != null ? <span className="tab-count">{t.n}</span> : null}</button>
+      ))}
+    </div>
+  );
+  const meta = isPr ? (
+    <>
+      <span>DA-07 · Số hóa hồ sơ lưu trữ 2026</span>
+      <span>Chủ trì <b>Phạm Thu Hà</b></span>
+    </>
+  ) : isWa ? (
+    <span>{wa.queue.length} yêu cầu chờ duyệt · Nguyễn Văn An (Lãnh đạo phòng)</span>
+  ) : isRv ? (
+    <span>{rv.qNote}</span>
+  ) : (
+    <span>{wz.sub}</span>
+  );
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="nav">
       <main className="content">
         <div className="page max-w-none">
-          <header className="page-head">
-            <div><p className="eyebrow">{eyebrow}</p><h1>{head.title}</h1><p className="sub">{head.sub}</p></div>
-            <span className="grow" />
-            {" "}
-            <a className="btn" href="#/GvProjects">Về Danh sách dự án</a>
-          </header>
-          <div className="tabs" role="tablist" aria-label="Luồng dự án">
-            {(tabs || []).map((t, i_t) => (
-              <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
-            ))}
-          </div>
-          {isWz ? (
-            <div className="grid gap-4 items-start" style={{ gridTemplateColumns: `${wzCols}` }}>
-              {isRv ? (
-                <aside className="card p-0 overflow-hidden">
-                  <div className="pt-3.5 pb-2.5 px-3.5 border-b border-b-line">
-                    <b className="text-base text-strong">Phê duyệt dự án</b>
-                    <small className="muted block">{rv.qNote}</small>
+          <PageHeader
+            crumbs={crumbs}
+            title={head.title}
+            meta={meta}
+            help={HELP}
+            helpTitle="Hướng dẫn: Dự án"
+            actions={<>
+              {isWz ? (
+                <>
+                  <span className="text-xs text-muted">Xem trước với</span>
+                  <div className="segmented" role="radiogroup" aria-label="Xem trước với vai trò">
+                    {(roleOpts || []).map((o) => (
+                      <button key={o.label} className={o.on ? 'on' : ''} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
+                    ))}
                   </div>
-                  {(rv.queue || []).map((q, i_q) => (
-                    <Fragment key={i_q}>
-                      {" "}
-                      <button className={q.cls} type="button" onClick={q.pick}>
-                        <span className="flex gap-1.5 items-center">
-                          <span className="mono text-xs text-primary font-semibold font-mono">{q.code}</span>
+                </>
+              ) : null}
+              <a className="btn" href="#/GvProjects">Về Danh sách dự án</a>
+            </>}
+            tabs={tabBar}
+          />
+          {isWz ? (
+            <div className={`grid gap-4 items-start ${isRv ? 'grid-cols-[260px_minmax(0,1fr)]' : 'grid-cols-1'}`}>
+              {isRv ? (
+                <aside className={PANEL} aria-label="Hàng chờ Phê duyệt dự án">
+                  <div className={PH}>
+                    <h2 className={HD}>Phê duyệt dự án</h2>
+                    <span className="tab-count">{rv.queue.length}</span>
+                  </div>
+                  <div className="flex flex-col">
+                    {(rv.queue || []).map((q) => (
+                      <button key={q.code} className={QI(q.on)} type="button" onClick={q.pick} aria-current={q.on ? 'true' : undefined}>
+                        <span className="flex gap-1.5 items-center flex-wrap">
+                          <span className="font-mono text-xs text-muted">{q.code}</span>
                           <span className={q.chipCls}>{q.chip}</span>
                         </span>
-                        <b className="text-sm font-semibold text-strong leading-[1.35]">{q.name}</b>
+                        <span className="text-sm font-medium text-strong leading-[1.35]">{q.name}</span>
                         <small className="text-xs text-muted">{q.by} · gửi {q.at}</small>
                       </button>
-                      {" "}
-                    </Fragment>
-                  ))}
+                    ))}
+                  </div>
                 </aside>
               ) : null}
-              <div className="flex flex-col gap-3.5 min-w-0">
-                <div className="flex justify-end gap-2 items-center">
-                  <small className="muted">Xem trước với vai trò</small>
-                  <div className="segmented two max-w-none w-70" role="radiogroup" aria-label="Xem trước với vai trò">
-                    {(roleOpts || []).map((o, i_o) => (
-                      <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
-                    ))}
-                  </div>
-                </div>
+              <div className="flex flex-col gap-4 min-w-0">
                 {isRv ? (
-                  <>
-                    <section className="card flex flex-col gap-3">
-                      <div className="row-between items-start">
-                        <div>
-                          <span className="mono text-xs text-primary font-semibold font-mono">{rv.p.code}</span>
-                          <h3 className="mt-0.5 mb-0 mx-0">{rv.p.name}</h3>
-                          <small className="muted">Người đề nghị {rv.p.by} · gửi {rv.p.at} · {rv.p.scale}</small>
-                        </div>
-                        <span className={rv.stateCls}>{rv.state}</span>
+                  <section className={PANEL} aria-label="Hồ sơ đề nghị dự án">
+                    <div className="flex items-start gap-3 px-4 py-3">
+                      <div className="min-w-0 flex flex-col gap-0.5">
+                        <span className="flex gap-2 items-center"><span className="font-mono text-xs text-muted">{rv.p.code}</span><span className={rv.stateCls}>{rv.state}</span></span>
+                        <h2 className="m-0 text-base font-semibold text-strong">{rv.p.name}</h2>
+                        <small className="text-xs text-muted">Người đề nghị {rv.p.by} · gửi {rv.p.at} · {rv.p.scale}</small>
                       </div>
-                      <div className="flex items-stretch gap-0">
-                        {(rv.route || []).map((n, i_n) => (
-                          <Fragment key={i_n}>
-                            {n.arrow ? (
-                              <span className="flex-none w-7 flex items-center justify-center text-muted text-lg">{n.sep}</span>
-                            ) : null}
-                            <div className={n.cls}><small className="text-xs text-muted">{n.k}</small><b className="text-sm font-semibold text-strong">{n.who}</b><small className="text-xs text-muted">{n.st}</small></div>
-                          </Fragment>
-                        ))}
-                      </div>
-                    </section>
+                    </div>
+                    <div className="flex items-center gap-4 flex-wrap px-4 py-3 border-t border-line bg-subtle-bg">
+                      <Stepper steps={rv.route} current={rv.routeCur} label="Tuyến duyệt" />
+                      <span className="ml-auto text-xs text-muted">{GD_WATCH}</span>
+                    </div>
                     {rv.isWatch ? (
-                      <div className="callout info"><span>Bạn đang theo dõi hồ sơ này ở chế độ chỉ xem. Người duyệt: Lãnh đạo phòng Nguyễn Văn An.</span></div>
+                      <div className="flex items-center gap-2 px-4 py-2.5 border-t border-line text-sm text-muted">
+                        <Icon d={ICON_LOCK} size={14} />
+                        <span>Bạn đang theo dõi hồ sơ này ở chế độ chỉ xem. Người duyệt: Lãnh đạo phòng Nguyễn Văn An.</span>
+                      </div>
                     ) : null}
-                    {rv.showWarn ? (
-                      <div className="callout info">{rv.warn}</div>
+                  </section>
+                ) : null}
+                {isRv && rv.hasDiff ? (
+                  <section className={PANEL} aria-label="Thay đổi của người duyệt">
+                    <div className={PH}>
+                      <h2 className={HD}>Thay đổi của người duyệt</h2>
+                      <span className="text-xs text-muted">{rv.diffNote}</span>
+                      {rv.canDiscard ? <button className="btn sm ml-auto" type="button" onClick={rv.discard}>Bỏ thay đổi</button> : null}
+                    </div>
+                    <table className={TBL}>
+                      <colgroup><col /><col className="w-40" /><col className="w-40" /><col className="w-24" /></colgroup>
+                      <thead><tr><th>Trường</th><th>Trước khi sửa</th><th>Sau khi sửa</th><th /></tr></thead>
+                      <tbody>
+                        {(rv.diff || []).map((d) => (
+                          <tr key={d.k}>
+                            <td>{d.k}</td>
+                            <td className="text-muted line-through tabular-nums">{d.from}</td>
+                            <td className="font-medium text-primary tabular-nums">{d.to}</td>
+                            <td className="text-right"><button className="link" type="button" onClick={d.go}>Bước {d.step}</button></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </section>
+                ) : null}
+                <section className={PANEL} aria-label={wz.title}>
+                  <div className={PH}>
+                    <h2 className={HD}>{wz.title}</h2>
+                    <span className={wz.badgeCls}>{wz.badge}</span>
+                    {wz.hasEditBtn ? (
+                      <span className="ml-auto flex items-center gap-1.5">
+                        <HelpTip label="Trường được sửa trước khi duyệt" align="end">Được sửa trước khi duyệt: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ thành viên theo KNL (Bước 3). Thay đổi lưu vào lịch sử hồ sơ cùng quyết định duyệt.</HelpTip>
+                        <button className="btn sm" type="button" aria-pressed={wz.editing} onClick={wz.editToggle}>{wz.editLabel}</button>
+                      </span>
                     ) : null}
-                    {rv.hasResult ? (
-                      <div className={rv.resultCls}>{rv.result}</div>
-                    ) : null}
-                    {rv.hasDiff ? (
-                      <section className="card flex flex-col gap-2.5">
-                        <div className="row-between">
-                          <div><h3 className="m-0">Thay đổi của người duyệt</h3><small className="muted">{rv.diffNote}</small></div>
-                          {rv.canDiscard ? (
-                            <button className="btn sm" type="button" onClick={rv.discard}>Bỏ thay đổi</button>
-                          ) : null}
+                  </div>
+                  <WizSteps steps={wz.steps} />
+                  <div className="flex flex-col gap-4 p-4">
+                    {wz.hasErr ? (
+                      <div className="banner err items-start" role="alert">
+                        <Icon d={IC.alert} />
+                        <div className="flex flex-col gap-0.5">
+                          <b className="font-semibold">{wz.errTitle}</b>
+                          <ul className="m-0 pl-4 list-disc">
+                            {(wz.errs || []).map((e) => <li key={e}>{e}</li>)}
+                          </ul>
                         </div>
-                        <div className="border border-line rounded-xl overflow-hidden">
-                          <div className={DR + TH}><span>Trường</span><span>Trước khi sửa</span><span>Sau khi sửa</span><span /></div>
-                          {(rv.diff || []).map((d, i_d) => (
-                            <div key={i_d} className={DR + ' text-sm'}>
-                              <span>{d.k}</span>
-                              <span className="text-muted line-through">{d.from}</span>
-                              <b className="font-semibold text-primary">{d.to}</b>
-                              <button className="link" type="button" onClick={d.go}>Bước {d.step}</button>
+                      </div>
+                    ) : null}
+                    {wz.isS1 ? (
+                      <>
+                        <div className="grid grid-cols-2 gap-y-3 gap-x-4">
+                          {(wz.s1.fields || []).map((f) => (
+                            <div key={f.k} className={`${FLD} ${f.wide ? 'col-span-2' : ''}`}>
+                              <span className={LBL}>
+                                {f.k}{f.req ? <span className="req-star">*</span> : null}
+                                {f.chg ? <Badge tone="info">Đã sửa</Badge> : null}
+                              </span>
+                              <div className={`${f.cls} ${f.empty ? 'text-faint' : ''}`}>{f.v}</div>
+                              {f.chg ? <small className="text-xs text-muted">Trước khi sửa: {f.was}</small> : null}
+                              {f.hasOpts ? <Picks items={f.opts} label={`Chọn ${f.k}`} /> : null}
+                              {f.bad ? (
+                                <span className="flex gap-2 items-center">
+                                  <span className="text-xs text-error">{f.err}</span>
+                                  {f.hasFix ? <button className="btn sm" type="button" onClick={f.fix}>{f.fixLabel}</button> : null}
+                                </span>
+                              ) : null}
                             </div>
                           ))}
                         </div>
-                      </section>
+                        <div className="flex flex-col gap-3 pt-4 border-t border-line">
+                          <h3 className={HD}>Thông tin bổ sung theo loại dự án</h3>
+                          <div className="grid grid-cols-3 gap-y-3 gap-x-4">
+                            {(wz.s1.extra || []).map((f) => (
+                              <div key={f.k} className={FLD}><span className={LBL}>{f.k}</span><div className={VAL.def}>{f.v}</div></div>
+                            ))}
+                          </div>
+                        </div>
+                      </>
                     ) : null}
-                  </>
-                ) : null}
-                <section className="card flex flex-col gap-3.5">
-                  <div className="row-between">
-                    <div><h3 className="m-0">{wz.title}</h3><small className="muted">{wz.sub}</small></div>
-                    <span className="flex gap-2 items-center">
-                      {wz.hasEditBtn ? (
-                        <button className={wz.editCls} type="button" onClick={wz.editToggle}>{wz.editLabel}</button>
-                      ) : null}
-                      <span className={wz.badgeCls}>{wz.badge}</span>
-                    </span>
-                  </div>
-                  {wz.editing ? (
-                    <div className="callout info">
-                      Được sửa trước khi duyệt: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ thành viên theo KNL (Bước 3). Thay đổi lưu vào lịch sử hồ sơ cùng quyết định duyệt.
-                    </div>
-                  ) : null}
-                  <div className="grid grid-cols-6 gap-1.5 pb-3 border-b border-b-line" role="tablist" aria-label="Các bước">
-                    {(wz.steps || []).map((s, i_s) => (
-                      <button key={i_s} className={s.cls} type="button" role="tab" aria-selected={s.on} onClick={s.pick}>
-                        <span className={s.numCls}>{s.mark}</span>
-                        <span className="min-w-0"><small className={s.smCls}>{s.sm}</small><b className="block text-xs font-semibold text-strong leading-[1.3]">{s.label}</b></span>
-                      </button>
-                    ))}
-                  </div>
-                  {wz.hasErr ? (
-                    <div className="callout warn flex-col gap-0.5">
-                      <b>{wz.errTitle}</b>
-                      {(wz.errs || []).map((e, i_e) => (
-                        <span key={i_e}>• {e}</span>
-                      ))}
-                    </div>
-                  ) : null}
-                  {wz.isS1 ? (
-                    <>
-                      <div className="grid grid-cols-2 gap-y-3 gap-x-4">
-                        {(wz.s1.fields || []).map((f, i_f) => (
-                          <div key={i_f} className="af" style={css(f.st)}>
-                            <span className="af-label">
-                              {f.k}
-                              {f.req ? (
-                                <>
-                                  {" "}
-                                  <span className="text-error">*</span>
-                                </>
-                              ) : null}
-                              {f.chg ? (
-                                <>
-                                  {" "}
-                                  <span className={CHIP.blue + ' text-xs ml-1'}>Đã sửa</span>
-                                </>
-                              ) : null}
-                            </span>
-                            <div className={f.cls}>{f.v}</div>
-                            {f.chg ? (
-                              <small className="muted">Trước khi sửa: {f.was}</small>
-                            ) : null}
-                            {f.hasOpts ? (
-                              <div className="flex gap-2 flex-wrap items-center">
-                                {(f.opts || []).map((o, i_o) => (
-                                  <button key={i_o} className={o.cls} type="button" onClick={o.pick}>{o.t}</button>
+                    {wz.isS2 ? (
+                      <>
+                        <div className="grid grid-cols-2 gap-y-3 gap-x-4">
+                          <div className={FLD}>
+                            <span className={LBL}>Chủ trì <span className="req-star">*</span><HelpTip label="Vai trò Chủ trì">Chủ trì báo cáo tiến độ và báo hoàn thành dự án.</HelpTip></span>
+                            <div className={VAL.def}>{wz.s2.lead}</div>
+                          </div>
+                          <div className={FLD}>
+                            <span className={LBL}>Thêm Phối hợp</span>
+                            <div className="flex gap-2 flex-wrap items-center min-h-8">
+                              {(wz.s2.avail || []).map((a) => (
+                                <button key={a.name} className="btn sm" type="button" onClick={a.add}><Icon d={IC.plus} size={14} />{a.name}</button>
+                              ))}
+                              {wz.s2.noAvail ? <small className="text-xs text-muted">Đã thêm hết chuyên viên của phòng.</small> : null}
+                            </div>
+                          </div>
+                        </div>
+                        <table className={`${TBL} border border-line rounded-md`}>
+                          <colgroup><col /><col className="w-40" /><col className="w-16" /></colgroup>
+                          <thead><tr><th>Thành viên</th><th>Vai trò</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+                          <tbody>
+                            {(wz.s2.people || []).map((p) => (
+                              <tr key={p.name}>
+                                <td className="font-medium text-strong">{p.name}</td>
+                                <td>{p.role === 'Chủ trì' ? <Badge tone="info">Chủ trì</Badge> : p.role}</td>
+                                <td className="text-right">{p.rm ? <button className="icon-btn" type="button" aria-label={`Bỏ ${p.name} khỏi dự án`} onClick={p.remove}><Icon d={IC.x} size={14} /></button> : null}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                        {wz.s2.hasWarn ? <p className="m-0 text-xs text-error">{wz.s2.warn}</p> : null}
+                      </>
+                    ) : null}
+                    {wz.isS3 ? (
+                      <>
+                        <div className="flex items-center gap-1.5">
+                          <h3 className={HD}>Ma trận tỷ lệ thành viên theo KNL</h3>
+                          <HelpTip label="Quy tắc phân bổ">4 KNL cố định theo loại dự án. Tổng mỗi cột phải bằng 100%; Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL.</HelpTip>
+                          <span className="text-xs text-muted">mỗi cột phải bằng 100%</span>
+                        </div>
+                        <table className={`${TBL} border border-line`}>
+                          <colgroup><col className="w-52" /><col /><col /><col /><col /></colgroup>
+                          <thead>
+                            <tr>
+                              <th>Thành viên</th>
+                              {(wz.s3.cols || []).map((c) => (
+                                <th key={c.code} className="text-center whitespace-normal"><span className="block font-mono text-fg">{c.code}</span><span className="block font-normal">{c.name}</span></th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {(wz.s3.rows || []).map((r) => (
+                              <tr key={r.name}>
+                                <td><span className="block font-medium text-strong">{r.name}</span><small className="text-xs text-muted">{r.role}</small></td>
+                                {(r.cells || []).map((x) => (
+                                  <td key={x.k} className={`text-center ${x.chg ? 'bg-primary-50 [box-shadow:inset_0_-2px_0_var(--primary)]' : ''}`}>
+                                    <span className="inline-flex items-center gap-1.5">
+                                      {x.ed ? <button className={PM} type="button" aria-label={`Giảm 10 · ${r.name} · ${x.k}`} onClick={x.dec}>−10</button> : null}
+                                      <span className="min-w-10 text-center font-semibold tabular-nums">{x.v}%</span>
+                                      {x.ed ? <button className={PM} type="button" aria-label={`Tăng 10 · ${r.name} · ${x.k}`} onClick={x.inc}>+10</button> : null}
+                                    </span>
+                                  </td>
                                 ))}
-                              </div>
-                            ) : null}
-                            {f.bad ? (
-                              <span className="flex gap-2 items-center">
-                                <span className="text-xs text-error">{f.err}</span>
-                                {f.hasFix ? (
-                                  <button className="btn sm" type="button" onClick={f.fix}>{f.fixLabel}</button>
-                                ) : null}
-                              </span>
-                            ) : null}
-                          </div>
-                        ))}
-                      </div>
-                      <p className="text-xs font-semibold text-subtle tracking-[.02em] uppercase mt-1 mb-0 mx-0">Thông tin bổ sung theo loại dự án</p>
-                      <div className="grid-cols-3 grid gap-y-3 gap-x-4">
-                        {(wz.s1.extra || []).map((f, i_f) => (
-                          <div key={i_f} className="af"><span className="af-label">{f.k}</span><div className={FLD.def}>{f.v}</div></div>
-                        ))}
-                      </div>
-                    </>
-                  ) : null}
-                  {wz.isS2 ? (
-                    <>
-                      <div className="grid grid-cols-2 gap-y-3 gap-x-4">
-                        <div className="af">
-                          <span className="af-label">Chủ trì <span className="text-error">*</span></span>
-                          <div className={FLD.def}>{wz.s2.lead}</div>
-                          <small className="muted">Chủ trì báo cáo tiến độ và báo hoàn thành dự án.</small>
-                        </div>
-                        <div className="af">
-                          <span className="af-label">Thêm Phối hợp</span>
-                          <div className="flex gap-2 flex-wrap items-center">
-                            {(wz.s2.avail || []).map((a, i_a) => (
-                              <button key={i_a} className="inline-flex items-center gap-1.5 py-1.5 px-3 border border-dashed border-primary-200 rounded-full bg-primary-50 text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer" type="button" onClick={a.add}>+ {a.name}</button>
+                              </tr>
                             ))}
-                            {wz.s2.noAvail ? (
-                              <small className="muted">Đã thêm hết chuyên viên của phòng.</small>
-                            ) : null}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex gap-2 flex-wrap items-center">
-                        {(wz.s2.people || []).map((p, i_p) => (
-                          <span key={i_p} className="inline-flex gap-2 items-center py-1.5 pr-2 pl-3 border border-line-strong rounded-full bg-white text-sm">
-                            <b className="font-semibold">{p.name}</b>
-                            <small className="text-muted">{p.role}</small>
-                            {p.rm ? (
-                              <button className="w-5.5 h-5.5 border-0 rounded-full bg-sunken text-subtle cursor-pointer [font-family:inherit] [font-weight:inherit] [font-style:inherit] text-sm leading-none p-0 hover:bg-error-bg hover:text-error" type="button" aria-label="Bỏ thành viên" onClick={p.remove}>×</button>
-                            ) : null}
-                          </span>
-                        ))}
-                      </div>
-                      {wz.s2.hasWarn ? (
-                        <div className="text-xs text-error">{wz.s2.warn}</div>
-                      ) : null}
-                    </>
-                  ) : null}
-                  {wz.isS3 ? (
-                    <>
-                      <div className="row-between">
-                        <div className="flex gap-1.5 flex-wrap">
-                          {(wz.s3.cols || []).map((c, i_c) => (
-                            <span key={i_c} className={CHIP.blue}>{c.code} · {c.name}</span>
-                          ))}
-                        </div>
-                        <small className="muted">4 KNL cố định theo loại dự án</small>
-                      </div>
-                      <b className="text-sm text-strong">Ma trận tỷ lệ thành viên theo KNL (mỗi cột phải bằng 100%)</b>
-                      <div className="grid border border-line rounded-xl overflow-hidden bg-white grid-cols-[220px_repeat(4,minmax(0,1fr))]">
-                        <span className={MX_TH0}>Thành viên</span>
-                        {" "}
-                        {(wz.s3.cols || []).map((c, i_c) => (
-                          <span key={i_c} className={MX_TH}><b className="mono font-mono">{c.code}</b><small className="text-xs text-muted leading-[1.3]">{c.name}</small></span>
-                        ))}
-                        {" "}
-                        {(wz.s3.rows || []).map((r, i_r) => (
-                          <Fragment key={i_r}>
-                            {" "}
-                            <span className={MX_NAME}><b>{r.name}</b><small className="text-xs text-muted">{r.role}</small></span>
-                            {" "}
-                            {(r.cells || []).map((x, i_x) => (
-                              <span key={i_x} className={x.cls}>
-                                {x.ed ? (
-                                  <button className={PM} type="button" aria-label="Giảm 10" onClick={x.dec}>−10</button>
-                                ) : null}
-                                <span className="min-w-10 text-center font-semibold tabular-nums">{x.v}%</span>
-                                {x.ed ? (
-                                  <button className={PM} type="button" aria-label="Tăng 10" onClick={x.inc}>+10</button>
-                                ) : null}
-                              </span>
-                            ))}
-                            {" "}
-                          </Fragment>
-                        ))}
-                        {" "}
-                        <span className={MX_FOOT0}><b>Tổng theo KNL</b></span>
-                        {" "}
-                        {(wz.s3.tots || []).map((t, i_t) => (
-                          <span key={i_t} className={MX_FOOT}><span className={t.cls}>{t.v}</span></span>
-                        ))}
-                      </div>
-                      <small className="muted">Tổng mỗi cột phải bằng 100%; Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL.</small>
-                      {" "}
-                    </>
-                  ) : null}
-                  {wz.isS4 ? (
-                    <>
-                      <div className="row-between">
-                        <small className="muted">Thời hạn dự án {wz.s4.range} · ngày của nhóm việc tính tự động</small>
-                        {wz.ed ? (
-                          <span className="flex gap-2">
-                            <button className="btn sm" type="button">+ Thêm nhóm việc</button>
-                            <button className={wz.s4.addCls} type="button" onClick={wz.s4.add}>+ Thêm việc chi tiết</button>
-                          </span>
-                        ) : null}
-                      </div>
-                      <div className="border border-line rounded-xl overflow-hidden">
-                        <div className={WI + TH}>
-                          <span>STT</span>
-                          <span>Nội dung công việc</span>
-                          <span>Phòng chủ trì</span>
-                          <span>Phòng phối hợp</span>
-                          <span>Từ ngày</span>
-                          <span>Đến ngày</span>
-                          <span>Nhân sự thực hiện</span>
-                        </div>
-                        {(wz.s4.rows || []).map((w, i_w) => (
-                          <div key={i_w} className={w.cls}>
-                            <span>{w.seq}</span>
-                            <span style={{ paddingLeft: `${w.ind}` }}>{w.name}</span>
-                            <span>{w.lead}</span>
-                            <span>{w.sup}</span>
-                            <span>{w.s}</span>
-                            <span style={{ color: `${w.eC}`, fontWeight: `${w.eW}` }}>{w.e}</span>
-                            <span>{w.who}</span>
-                          </div>
-                        ))}
-                      </div>
-                      {wz.s4.hasOut ? (
-                        <div className="callout warn items-center">
-                          <span className="flex-1">{wz.s4.outMsg}</span>
+                          </tbody>
+                          <tfoot>
+                            <tr className="bg-subtle-bg">
+                              <td className="font-medium text-strong">Tổng theo KNL</td>
+                              {(wz.s3.tots || []).map((t) => (
+                                <td key={t.k} className="text-center">
+                                  <span className={`${t.ok ? CHIP.green : CHIP.red} tabular-nums`}>{t.ok ? <Icon d={IC.check} size={12} stroke={2.4} /> : null}{t.label}</span>
+                                </td>
+                              ))}
+                            </tr>
+                          </tfoot>
+                        </table>
+                      </>
+                    ) : null}
+                    {wz.isS4 ? (
+                      <>
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm text-muted">Thời hạn dự án <span className="tabular-nums text-fg">{wz.s4.range}</span></span>
+                          <HelpTip label="Ngày của nhóm việc">Ngày của nhóm việc tính tự động.</HelpTip>
                           {wz.ed ? (
-                            <button className="btn sm" type="button" onClick={wz.s4.fix}>Sửa Đến ngày thành {wz.s4.end}</button>
+                            <span className="ml-auto flex gap-2">
+                              <button className="btn sm" type="button"><Icon d={IC.plus} size={14} />Thêm nhóm việc</button>
+                              <button className="btn sm" type="button" onClick={wz.s4.add} disabled={wz.s4.added}><Icon d={IC.plus} size={14} />Thêm việc chi tiết</button>
+                            </span>
                           ) : null}
                         </div>
-                      ) : null}
-                    </>
-                  ) : null}
-                  {wz.isS5 ? (
-                    <div className="af">
-                      <span className="af-label">Tệp đính kèm</span>
-                      <div className="flex gap-2 flex-wrap items-center">
-                        {(wz.s5.files || []).map((f, i_f) => (
-                          <span key={i_f} className="inline-flex gap-2 items-center py-1.5 px-2.5 border border-line-strong rounded-lg bg-white text-sm">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M6 3h8l4 4v14H6zM14 3v4h4" />
-                            </svg>
-                            {f.name}
-                            <small className="muted">{f.size}</small>
-                          </span>
-                        ))}
-                        {wz.ed ? (
-                          <button className="inline-flex items-center gap-1.5 py-1.5 px-3 border border-dashed border-primary-200 rounded-full bg-primary-50 text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-sm cursor-pointer" type="button" onClick={wz.s5.add}>+ Đính kèm</button>
+                        <table className={`${TBL} border border-line`}>
+                          <colgroup><col className="w-14" /><col /><col className="w-[14%]" /><col className="w-[14%]" /><col className="w-24" /><col className="w-44" /><col className="w-[13%]" /></colgroup>
+                          <thead><tr><th>STT</th><th>Nội dung công việc</th><th>Phòng chủ trì</th><th>Phòng phối hợp</th><th>Từ ngày</th><th>Đến ngày</th><th>Nhân sự thực hiện</th></tr></thead>
+                          <tbody>
+                            {(wz.s4.rows || []).map((w) => (w.group ? (
+                              <tr key={w.seq} className="bg-subtle-bg font-semibold text-strong">
+                                <td>{w.seq}</td><td>{w.name}</td><td>{w.lead}</td><td />
+                                <td className="tabular-nums">{w.s}</td><td className="tabular-nums">{w.e}</td><td className="font-normal text-muted">{w.who}</td>
+                              </tr>
+                            ) : (
+                              <tr key={w.seq} className={w.isNew ? 'bg-primary-50' : w.isOut ? 'bg-error-bg' : ''}>
+                                <td className="text-muted tabular-nums pl-6!">{w.seq}</td><td>{w.name}</td><td>{w.lead}</td><td>{w.sup}</td>
+                                <td className="tabular-nums">{w.s}</td><td className={`tabular-nums ${w.isOut ? 'text-error font-semibold' : ''}`}>{w.e}</td><td>{w.who}</td>
+                              </tr>
+                            )))}
+                          </tbody>
+                        </table>
+                        {wz.s4.hasOut ? (
+                          <div className="flex items-center gap-2 text-sm text-error">
+                            <Icon d={IC.alert} size={14} className="flex-none" />
+                            <span className="flex-1">{wz.s4.outMsg}</span>
+                            {wz.ed ? <button className="btn sm" type="button" onClick={wz.s4.fix}>Sửa Đến ngày thành {wz.s4.end}</button> : null}
+                          </div>
                         ) : null}
+                      </>
+                    ) : null}
+                    {wz.isS5 ? (
+                      <div className={FLD}>
+                        <span className={LBL}>Tệp đính kèm<HelpTip label="Nơi lưu tệp">Tệp lưu vào ngăn “Hồ sơ ban đầu” trong Tài liệu của dự án.</HelpTip></span>
+                        <ul className="list-none m-0 p-0 border border-line rounded-md">
+                          {(wz.s5.files || []).map((f) => (
+                            <li key={f.name} className="flex items-center gap-2 px-3 py-2 border-t border-line first:border-t-0 text-sm">
+                              <Icon d={ICON_FILE} className="text-muted flex-none" />
+                              <span className="flex-1 min-w-0 truncate">{f.name}</span>
+                              <small className="text-xs text-muted tabular-nums">{f.size}</small>
+                            </li>
+                          ))}
+                        </ul>
+                        {wz.ed ? <button className="btn sm self-start" type="button" onClick={wz.s5.add}><Icon d={IC.plus} size={14} />Đính kèm</button> : null}
                       </div>
-                      <small className="muted">Tệp lưu vào ngăn “Hồ sơ ban đầu” trong Tài liệu của dự án.</small>
-                    </div>
-                  ) : null}
-                  {wz.isS6 ? (
-                    <>
-                      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-4">
+                    ) : null}
+                    {wz.isS6 ? (
+                      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-6">
                         <dl className="kv plain m-0 [align-content:start]">
-                          {(wz.s6.sum || []).map((x, i_x) => (
-                            <div key={i_x}><dt>{x.k}</dt><dd>{x.v}</dd></div>
+                          {(wz.s6.sum || []).map((x) => (
+                            <div key={x.k}><dt>{x.k}</dt><dd>{x.v}</dd></div>
                           ))}
                         </dl>
-                        <div className="border border-line rounded-xl overflow-hidden">
-                          <div className="row-between py-2 px-2.5 bg-subtle-bg border-b border-b-line">
-                            <b className="text-sm">Kiểm tra hồ sơ</b>
-                            <span className={wz.s6.leftCls}>{wz.s6.left}</span>
+                        <div className="flex flex-col min-w-0">
+                          <div className="flex items-center gap-2 pb-2">
+                            <h3 className={HD}>Kiểm tra hồ sơ</h3>
+                            <span className={`${wz.s6.leftCls} ml-auto`}>{wz.s6.left}</span>
                           </div>
-                          {(wz.s6.checks || []).map((c, i_c) => (
-                            <div key={i_c} className={c.cls}>
-                              <i className={c.iCls}>{c.mark}</i>
-                              <span>{c.k}</span>
-                              <small className="muted">{c.v}</small>
-                              {c.bad ? (
-                                <button className="link" type="button" onClick={c.go}>Sửa ở Bước {c.n}</button>
-                              ) : null}
-                            </div>
-                          ))}
+                          <ul className="list-none m-0 p-0 border-t border-line">
+                            {(wz.s6.checks || []).map((c) => (
+                              <li key={c.k} className={`grid grid-cols-[18px_minmax(0,1fr)_minmax(0,1fr)_auto] gap-2.5 items-center py-2 border-b border-line text-sm ${c.bad ? 'bg-error-bg -mx-2 px-2' : ''}`}>
+                                <Icon d={c.ok ? IC.check : IC.alert} size={16} stroke={2} className={c.ok ? 'text-success' : 'text-error'} />
+                                <span className="text-fg">{c.k}</span>
+                                <small className={`text-xs ${c.bad ? 'text-error' : 'text-muted'}`}>{c.v}</small>
+                                {c.bad ? <button className="link text-xs" type="button" onClick={c.go}>Sửa ở Bước {c.n}</button> : <span />}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
-                      {wz.isCreate ? (
-                        <>
-                          <div className="af">
-                            <span className="af-label">{cr.routeTitle}</span>
-                            <div className="flex items-stretch gap-0">
-                              {(cr.route || []).map((n, i_n) => (
-                                <Fragment key={i_n}>
-                                  {n.arrow ? (
-                                    <span className="flex-none w-7 flex items-center justify-center text-muted text-lg">{n.sep}</span>
-                                  ) : null}
-                                  <div className={n.cls}><small className="text-xs text-muted">{n.k}</small><b className="text-sm font-semibold text-strong">{n.who}</b><small className="text-xs text-muted">{n.st}</small></div>
-                                </Fragment>
-                              ))}
-                            </div>
-                          </div>
-                          {cr.done ? (
-                            <div className={OKBAR + ' items-center'}>
-                              <span className="flex-1">{cr.doneMsg}</span>
-                              {cr.canOpen ? (
-                                <button className="btn sm" type="button" onClick={cr.open}>Mở ở Phê duyệt dự án</button>
-                              ) : null}
-                            </div>
-                          ) : null}
-                          {cr.confirming ? (
-                            <div className="flex gap-2.5 items-center py-2.5 px-3 border border-primary-200 rounded-xl bg-primary-50 text-sm">
-                              <span className="flex-1">{cr.confirmMsg}</span>
-                              <button className="btn sm" type="button" onClick={cr.cancel}>Hủy</button>
-                              <button className="btn sm primary" type="button" onClick={cr.confirm}>{cr.submitLabel}</button>
-                            </div>
-                          ) : null}
-                          <div className="flex justify-end gap-2 items-center">
-                            <small className="muted">{cr.btnNote}</small>
-                            <button className="btn" type="button" onClick={cr.saveDraft}>{cr.draftLabel}</button>
-                            <button className={cr.submitCls} type="button" onClick={cr.submit}>{cr.submitLabel}</button>
-                          </div>
-                        </>
-                      ) : null}
-                      {wz.isReview ? (
-                        <>
-                          {rvd.showReason ? (
-                            <div className="af">
-                              <span className="af-label">Nhận xét / Lý do trả lại <small className="muted font-normal">(bắt buộc khi Trả lại)</small></span>
-                              <div className={rvd.boxCls}>{rvd.reasonT}</div>
-                              <div className="flex gap-2 flex-wrap items-center">
-                                <small className="muted">Chọn nhanh:</small>
-                                {(rvd.chips || []).map((c, i_c) => (
-                                  <button key={i_c} className={c.cls} type="button" onClick={c.pick}>{c.t}</button>
-                                ))}
-                                <button className="link" type="button" onClick={rvd.clear}>Xóa</button>
-                              </div>
-                              {rvd.hasErr ? (
-                                <span className="text-xs text-error">{rvd.err}</span>
-                              ) : null}
-                            </div>
-                          ) : null}
-                          {rvd.confirming ? (
-                            <div className="flex gap-2.5 items-center py-2.5 px-3 border border-primary-200 rounded-xl bg-primary-50 text-sm">
-                              <span className="flex-1">{rvd.confirmMsg}</span>
-                              <button className="btn sm" type="button" onClick={rvd.cancel}>Hủy</button>
-                              <button className={rvd.okCls} type="button" onClick={rvd.confirm}>{rvd.okLabel}</button>
-                            </div>
-                          ) : null}
-                          {rvd.canAct ? (
-                            <div className="flex justify-end gap-2">
-                              <button className={'btn ' + DANGER} type="button" onClick={rvd.ret}>Trả lại</button>
-                              <button className={rvd.approveCls} type="button" onClick={rvd.approve}>{rvd.approveLabel}</button>
-                            </div>
-                          ) : null}
-                          {rvd.watch ? (
-                            <p className="small muted m-0 text-right">{rvd.watchMsg}</p>
-                          ) : null}
-                        </>
-                      ) : null}
-                    </>
+                    ) : null}
+                  </div>
+                  {wz.isS6 && wz.isCreate ? (
+                    <div className="flex items-center gap-4 flex-wrap px-4 py-3 border-t border-line bg-subtle-bg">
+                      <span className="text-xs font-medium text-muted">{cr.routeTitle}</span>
+                      <Stepper steps={cr.route} current={cr.routeCur} label={cr.routeTitle} />
+                      {cr.hasWatch ? <span className="ml-auto text-xs text-muted">{GD_WATCH}</span> : null}
+                    </div>
                   ) : null}
-                  <div className="row-between border-t border-t-line pt-3">
-                    <button className={wz.prevCls} type="button" onClick={wz.prev}>‹ Quay lại</button>
-                    {" "}
-                    <small className="muted">{wz.navNote}</small>
-                    {" "}
-                    <button className={wz.nextCls} type="button" onClick={wz.next}>Tiếp ›</button>
+                  {wz.isS6 && wz.isReview && rvd.showReason ? (
+                    <div className={SEC}>
+                      <label className={FLD}>
+                        <span className={LBL}>Nhận xét / Lý do trả lại <small className="text-xs font-normal text-muted">(bắt buộc khi Trả lại)</small></span>
+                        <textarea className={`input h-auto resize-none ${rvd.bad ? 'border-error' : ''}`} rows="2" placeholder="Chưa nhập" value={rvd.reason} onChange={(e) => rvd.setReason(e.target.value)} aria-invalid={rvd.bad || undefined} />
+                      </label>
+                      <div className="flex gap-2 flex-wrap items-center">
+                        <small className="text-xs text-muted">Chọn nhanh:</small>
+                        <Picks items={rvd.chips} label="Lý do chọn nhanh" />
+                        <button className="link text-xs" type="button" onClick={rvd.clear}>Xóa</button>
+                      </div>
+                    </div>
+                  ) : null}
+                  <div className="flex items-center gap-2 flex-wrap px-4 py-3 border-t border-line">
+                    <button className="btn" type="button" onClick={wz.prev} disabled={!wz.canPrev}><Icon d={ICON_CHEV_L} size={14} />Quay lại</button>
+                    <button className="btn" type="button" onClick={wz.next} disabled={!wz.canNext}>Tiếp<Icon d={IC.chevR} size={14} /></button>
+                    <small className="text-xs text-muted">{wz.navNote}</small>
+                    <span className="ml-auto flex items-center gap-2 flex-wrap justify-end">
+                      {wz.isCreate && wz.isS6 ? (
+                        <>
+                          <small className={`text-xs ${cr.canSubmit || cr.done ? 'text-muted' : 'text-error'}`}>{cr.btnNote}</small>
+                          {cr.canOpen ? <button className="btn" type="button" onClick={cr.open}>Mở ở Phê duyệt dự án</button> : null}
+                          <button className="btn" type="button" onClick={cr.saveDraft}>{cr.draftLabel}</button>
+                          <button className="btn primary" type="button" onClick={cr.submit} disabled={!cr.canSubmit}>{cr.submitLabel}</button>
+                        </>
+                      ) : null}
+                      {wz.isReview && wz.isS6 && rvd.canAct ? (
+                        <>
+                          {rvd.hasErr ? <span className="text-xs text-error" role="alert">{rvd.err}</span> : null}
+                          <HelpTip label="Hệ quả của quyết định" align="end">{rv.warn}</HelpTip>
+                          <button className="btn text-error" type="button" onClick={rvd.ret}>Trả lại</button>
+                          <button className={`btn primary ${rvd.approveOk ? '' : 'opacity-50'}`} type="button" onClick={rvd.approve}>{rvd.approveLabel}</button>
+                        </>
+                      ) : null}
+                      {wz.isReview && wz.isS6 && rvd.watch ? <small className="text-xs text-muted">{rvd.watchMsg}</small> : null}
+                    </span>
                   </div>
                 </section>
               </div>
             </div>
           ) : null}
           {isPr ? (
-            <>
-              <div className="row-between items-start">
-                <div>
-                  <a className="link" href="#/GvProjects">‹ Chi tiết dự án</a>
-                  <h2 className="mt-1.5 mb-0 mx-0 text-xl text-strong">DA-07 — Số hóa hồ sơ lưu trữ 2026</h2>
-                  <small className="muted">Chủ trì: Phạm Thu Hà · 18 việc chi tiết</small>
-                </div>
-                <div className="text-right">
-                  <small className="muted">Tiến độ dự án hiện tại</small>
-                  <div className="text-2xl font-bold text-strong tabular-nums">{pr.proj}</div>
-                  <small className="muted">{pr.projNote}</small>
-                </div>
+            <section className={PANEL} aria-label="Tiến độ việc chi tiết DA-07">
+              <div className={PH}>
+                <h2 className={HD}>Việc chi tiết</h2><span className="tab-count">18</span>
+                <span className="ml-auto text-sm text-muted">Tiến độ dự án hiện tại <b className="font-semibold text-strong tabular-nums">{pr.proj}</b> · {pr.projNote}</span>
               </div>
-              <div className="callout info">Việc đạt 100% cần gửi duyệt hoàn thành để Lãnh đạo phòng xác nhận.</div>
-              {pr.hasMsg ? (
-                <div className={OKBAR + ' items-start'}>{pr.msg}</div>
-              ) : null}
-              <div className="card p-0 overflow-hidden">
-                <div className={PG + TH}>
-                  <span>STT</span>
-                  <span>Nội dung công việc</span>
-                  <span>Nhân sự thực hiện</span>
-                  <span>Đến ngày</span>
-                  <span>Trạng thái</span>
-                  <span>Tiến độ</span>
-                  <span>Hoàn thành</span>
-                </div>
-                {(pr.rows || []).map((r, i_r) => (
-                  <div key={i_r} className={r.cls}>
-                    <span>{r.seq}</span>
-                    <span>{r.name}</span>
-                    <span>{r.who}</span>
-                    <span style={{ color: `${r.eC}` }}>{r.e}</span>
-                    <span><span className={r.stCls}>{r.st}</span></span>
-                    {" "}
-                    <span className="flex gap-1.5 items-center">
-                      {r.ed ? (
-                        <button className={PM} type="button" aria-label="Giảm 10" onClick={r.dec}>−10</button>
-                      ) : null}
-                      <span className="flex-1 h-2 rounded-full bg-sunken overflow-hidden min-w-12.5" title={r.vT}><i className="block h-full rounded-full bg-primary" style={{ width: `${r.w}`, background: `${r.barC}` }} /></span>
-                      {r.ed ? (
-                        <button className={PM} type="button" aria-label="Tăng 10" onClick={r.inc}>+10</button>
-                      ) : null}
-                      <b className="min-w-10 text-center font-semibold tabular-nums">{r.vT}</b>
-                    </span>
-                    {" "}
-                    <span>
-                      {r.canReq ? (
-                        <button className="btn sm" type="button" onClick={r.req}>Gửi duyệt hoàn thành</button>
-                      ) : null}
-                      {r.hasNote ? (
-                        <small style={{ color: `${r.noteC}` }}>{r.note}</small>
-                      ) : null}
-                    </span>
-                  </div>
-                ))}
-                <div className="row-between py-3 px-3.5 bg-subtle-bg">
-                  <small className="muted">{pr.footNote}</small>
-                  <span className="flex gap-2">
-                    {pr.hasChanges ? (
-                      <button className="btn sm" type="button" onClick={pr.undo}>Bỏ thay đổi</button>
-                    ) : null}
-                    <button className={pr.saveCls} type="button" onClick={pr.save}>Lưu báo cáo</button>
-                  </span>
-                </div>
+              <table className={TBL}>
+                <colgroup><col className="w-14" /><col /><col className="w-32" /><col className="w-24" /><col className="w-44" /><col className="w-72" /><col className="w-52" /></colgroup>
+                <thead>
+                  <tr>
+                    <th>STT</th><th>Nội dung công việc</th><th>Nhân sự thực hiện</th><th>Đến ngày</th><th>Trạng thái</th><th>Tiến độ</th>
+                    <th><span className="inline-flex items-center gap-1">Hoàn thành<HelpTip label="Gửi duyệt hoàn thành" align="end">Việc đạt 100% cần gửi duyệt hoàn thành để Lãnh đạo phòng xác nhận.</HelpTip></span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(pr.rows || []).map((r) => (
+                    <tr key={r.seq} className={`${r.ed ? '' : 'text-muted'} ${r.chg ? 'bg-primary-50 [box-shadow:inset_3px_0_0_var(--primary)]' : ''}`}>
+                      <td className="tabular-nums">{r.seq}</td>
+                      <td className={r.ed ? 'text-fg' : ''}>{r.name}</td>
+                      <td>{r.who}</td>
+                      <td className={`tabular-nums ${r.over ? 'text-error font-medium' : ''}`}>{r.e}</td>
+                      <td><span className={r.stCls}>{r.st}</span></td>
+                      <td>
+                        <span className="flex gap-1.5 items-center">
+                          {r.ed ? <button className={PM} type="button" aria-label={`Giảm 10 · việc ${r.seq}`} onClick={r.dec}>−10</button> : null}
+                          <span className="flex-1 h-1.5 rounded-full bg-sunken overflow-hidden min-w-12" title={r.vT}><i className={`block h-full rounded-full ${r.barC}`} style={{ width: r.w }} /></span>
+                          {r.ed ? <button className={PM} type="button" aria-label={`Tăng 10 · việc ${r.seq}`} onClick={r.inc}>+10</button> : null}
+                          <b className="min-w-16 text-right font-semibold tabular-nums text-strong">{r.vT}</b>
+                        </span>
+                      </td>
+                      <td>
+                        {r.canReq ? <button className="btn sm" type="button" onClick={r.req}>Gửi duyệt hoàn thành</button> : null}
+                        {r.hasNote ? <small className={`text-xs ${r.noteCls}`}>{r.note}</small> : null}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="flex items-center gap-2 px-4 py-3 border-t border-line">
+                <small className="text-xs text-muted">{pr.footNote}</small>
+                <span className="ml-auto flex gap-2">
+                  {pr.hasChanges ? <button className="btn" type="button" onClick={pr.undo}>Bỏ thay đổi</button> : null}
+                  <button className="btn primary" type="button" onClick={pr.save} disabled={!pr.hasChanges}>Lưu báo cáo</button>
+                </span>
               </div>
-            </>
+            </section>
           ) : null}
           {isWa ? (
-            <div className="grid grid-cols-[300px_minmax(0,1fr)] gap-4 items-start">
-              <aside className="card p-0 overflow-hidden">
-                <div className="pt-3.5 pb-2.5 px-3.5 border-b border-b-line">
-                  <b className="text-base text-strong">Chờ duyệt</b>
-                  <small className="muted block">{wa.qNote}</small>
+            <div className="grid grid-cols-[280px_minmax(0,1fr)] gap-4 items-start">
+              <aside className={PANEL} aria-label="Yêu cầu hoàn thành chờ duyệt">
+                <div className={PH}>
+                  <h2 className={HD}>Chờ duyệt</h2>
+                  <span className="tab-count">{wa.queue.length}</span>
                 </div>
-                {(wa.queue || []).map((q, i_q) => (
-                  <button key={i_q} className={q.cls} type="button" onClick={q.pick}>
-                    <span className="flex gap-1.5 items-center">
-                      <span className={CHIP.gray}>DA-07 · {q.seq}</span>
-                      {q.isNew ? (
-                        <span className={CHIP.blue}>mới</span>
-                      ) : null}
-                    </span>
-                    <b className="text-sm font-semibold text-strong leading-[1.35]">{q.name}</b>
-                    <small className="text-xs text-muted">{q.by} · {q.at}</small>
-                  </button>
-                ))}
-                {wa.empty ? (
-                  <p className="small muted m-0 p-3.5">Không còn yêu cầu hoàn thành việc chi tiết nào chờ duyệt.</p>
-                ) : null}
+                <div className="flex flex-col">
+                  {(wa.queue || []).map((q) => (
+                    <button key={q.seq} className={QI(q.on)} type="button" onClick={q.pick} aria-current={q.on ? 'true' : undefined}>
+                      <span className="flex gap-1.5 items-center">
+                        <span className="font-mono text-xs text-muted">DA-07 · {q.seq}</span>
+                        {q.isNew ? <span className={CHIP.blue}>mới</span> : null}
+                      </span>
+                      <span className="text-sm font-medium text-strong leading-[1.35]">{q.name}</span>
+                      <small className="text-xs text-muted">{q.by} · {q.at}</small>
+                    </button>
+                  ))}
+                  {wa.empty ? <EmptyState compact title="Không còn yêu cầu hoàn thành việc chi tiết nào chờ duyệt." /> : null}
+                </div>
                 {wa.hasDone ? (
-                  <div className="py-2.5 px-3.5 border-t border-t-line">
-                    <small className="muted">Đã xử lý hôm nay</small>
-                    {(wa.done || []).map((d, i_d) => (
-                      <div key={i_d} className="row-between small py-1 px-0"><span>{d.seq} · {d.name}</span><span className={d.cls}>{d.t}</span></div>
+                  <div className="flex flex-col gap-1 px-4 py-3 border-t border-line">
+                    <small className="text-xs font-medium text-muted">Đã xử lý hôm nay</small>
+                    {(wa.done || []).map((d) => (
+                      <div key={d.seq} className="flex items-center justify-between gap-2 text-sm"><span className="min-w-0 truncate">{d.seq} · {d.name}</span><span className={d.cls}>{d.t}</span></div>
                     ))}
                   </div>
                 ) : null}
               </aside>
-              <div className="flex flex-col gap-3.5 min-w-0">
-                {wa.hasMsg ? (
-                  <div className={OKBAR + ' items-start'}>{wa.msg}</div>
-                ) : null}
-                {wa.hasSel ? (
-                  <section className="card flex flex-col gap-3">
-                    <div className="row-between items-start">
-                      <div>
-                        <h3 className="m-0">{wa.sel.name}</h3>
-                        <small className="muted">Yêu cầu {wa.sel.rid} · việc chi tiết {wa.sel.seq} · DA-07 Số hóa hồ sơ lưu trữ 2026</small>
-                      </div>
-                      <a className="btn sm" href="#/GvProjects">Xem chi tiết dự án</a>
+              {wa.hasSel ? (
+                <section className={PANEL} aria-label={`Yêu cầu ${wa.sel.rid}`}>
+                  <div className="flex items-start gap-3 px-4 py-3">
+                    <div className="min-w-0 flex flex-col gap-0.5">
+                      <h2 className="m-0 text-base font-semibold text-strong">{wa.sel.name}</h2>
+                      <small className="text-xs text-muted">Yêu cầu {wa.sel.rid} · việc chi tiết {wa.sel.seq} · DA-07 Số hóa hồ sơ lưu trữ 2026</small>
                     </div>
-                    <dl className="kv grid-cols-[1fr] m-0">
+                    <a className="btn sm ml-auto" href="#/GvProjects">Xem chi tiết dự án</a>
+                  </div>
+                  <div className="px-4 py-3 border-t border-line bg-subtle-bg">
+                    <Stepper steps={[{ label: 'Chủ trì gửi yêu cầu', sub: wa.sel.by + ' · ' + wa.sel.at }, { label: 'Lãnh đạo phòng duyệt', sub: 'Nguyễn Văn An · Đang chờ duyệt' }, { label: 'Áp kết quả', sub: 'Việc chuyển Hoàn thành' }]} current={1} label="Tuyến duyệt" />
+                  </div>
+                  <div className="px-4 py-2 border-t border-line">
+                    <dl className="kv plain m-0">
                       <div><dt>Người gửi</dt><dd>{wa.sel.by} (Chủ trì dự án)</dd></div>
-                      <div><dt>Thời điểm gửi</dt><dd>{wa.sel.at}</dd></div>
-                      <div><dt>Tiến độ hiện tại</dt><dd>{wa.sel.pr}%</dd></div>
-                      <div><dt>Kết quả thực hiện</dt><dd className="font-normal">{wa.sel.result}</dd></div>
+                      <div><dt>Thời điểm gửi</dt><dd className="tabular-nums">{wa.sel.at}</dd></div>
+                      <div><dt>Tiến độ hiện tại</dt><dd className="tabular-nums">{wa.sel.pr}%</dd></div>
+                      <div><dt>Kết quả thực hiện</dt><dd>{wa.sel.result}</dd></div>
                       <div>
                         <dt>Minh chứng</dt>
                         <dd>
-                          <span className="flex gap-2 flex-wrap items-center">
-                            {(wa.sel.files || []).map((f, i_f) => (
-                              <a key={i_f} className="inline-flex gap-2 items-center py-1.5 px-2.5 border border-line-strong rounded-lg bg-white text-sm" href="#">{f}</a>
+                          <span className="flex flex-col gap-1">
+                            {(wa.sel.files || []).map((f) => (
+                              <a key={f} className="inline-flex gap-1.5 items-center text-sm" href="#"><Icon d={ICON_FILE} size={14} className="text-muted flex-none" />{f}</a>
                             ))}
-                            {wa.sel.noFiles ? (
-                              <small className="muted">Không có tệp đính kèm</small>
-                            ) : null}
+                            {wa.sel.noFiles ? <small className="text-xs text-muted">Không có tệp đính kèm</small> : null}
                           </span>
                         </dd>
                       </div>
                     </dl>
-                    <div className="border border-dashed border-primary-200 rounded-xl py-2.5 px-3 text-sm bg-[#fbfcfe] leading-[1.55]">{wa.impact}</div>
-                    {wa.modeNone ? (
-                      <div className="flex justify-end gap-2 items-center">
-                        <button className={'btn ' + DANGER} type="button" onClick={wa.ret}>Trả lại</button>
-                        <button className="btn primary" type="button" onClick={wa.approve}>Duyệt</button>
-                      </div>
-                    ) : null}
-                    {wa.modeApprove ? (
-                      <div className="border-t border-t-line pt-3 flex flex-col gap-2.5">
-                        <div className="af">
-                          <span className="af-label">Nhận xét (tùy chọn)</span>
-                          <div className={RBOX + ' border-line-strong'}>{wa.noteT}</div>
-                          <div className="flex gap-2 flex-wrap items-center"><button className={RCHIP + RCHIP_OFF} type="button" onClick={wa.noteOk}>Đạt yêu cầu, đúng phạm vi</button></div>
-                        </div>
-                        <div className="flex justify-end gap-2">
-                          <button className="btn" type="button" onClick={wa.cancel}>Hủy</button>
-                          <button className="btn primary" type="button" onClick={wa.confirmApprove}>Xác nhận duyệt</button>
-                        </div>
-                      </div>
-                    ) : null}
-                    {wa.modeReturn ? (
-                      <div className="border-t border-t-line pt-3 flex flex-col gap-2.5">
-                        <div className="af">
-                          <span className="af-label">Tiến độ mới (0–99%) <span className="text-error">*</span></span>
-                          <div className="max-w-115 flex gap-1.5 items-center">
-                            {(wa.quick || []).map((o, i_o) => (
-                              <button key={i_o} className={o.cls} type="button" onClick={o.pick}>{o.t}</button>
-                            ))}
-                            <button className={PM} type="button" onClick={wa.pDec}>−10</button>
-                            <b className="min-w-19 text-center font-semibold tabular-nums">{wa.progT}</b>
-                            <button className={PM} type="button" onClick={wa.pInc}>+10</button>
-                          </div>
-                        </div>
-                        <div className="af">
-                          <span className="af-label">Lý do trả lại <span className="text-error">*</span></span>
-                          <div className={wa.boxCls}>{wa.reasonT}</div>
-                          <div className="flex gap-2 flex-wrap items-center">
-                            {(wa.chips || []).map((c, i_c) => (
-                              <button key={i_c} className={c.cls} type="button" onClick={c.pick}>{c.t}</button>
-                            ))}
-                          </div>
-                        </div>
-                        {wa.hasErr ? (
-                          <span className="text-right text-xs text-error">{wa.err}</span>
-                        ) : null}
-                        <div className="flex justify-end gap-2">
-                          <button className="btn" type="button" onClick={wa.cancel}>Hủy</button>
-                          <button className={wa.retCls} type="button" onClick={wa.confirmReturn}>Xác nhận trả lại</button>
-                        </div>
-                      </div>
-                    ) : null}
-                  </section>
-                ) : null}
-              </div>
+                  </div>
+                  <div className="px-4 py-3 border-t border-line bg-subtle-bg text-sm text-fg leading-[1.55]">{wa.impact}</div>
+                  <div className="flex justify-end gap-2 items-center px-4 py-3 border-t border-line">
+                    <button className="btn text-error" type="button" onClick={wa.ret}>Trả lại</button>
+                    <button className="btn primary" type="button" onClick={wa.approve}>Duyệt</button>
+                  </div>
+                </section>
+              ) : null}
             </div>
           ) : null}
         </div>
       </main>
+      <ConfirmDialog open={cr.confirming} title={cr.confirmTitle} confirm={cr.submitLabel} onConfirm={cr.confirm} onClose={cr.cancel}>
+        <p className="m-0">{cr.confirmMsg}</p>
+      </ConfirmDialog>
+      <ConfirmDialog open={rvd.confirming} title={rvd.confirmTitle} confirm={rvd.okLabel} danger={rvd.danger} onConfirm={rvd.confirm} onClose={rvd.cancel}>
+        <p className="m-0">{rvd.confirmMsg}</p>
+        {rvd.danger ? <p className="m-0 text-muted">Lý do: {rvd.reason}</p> : null}
+        <p className="m-0 text-xs text-muted">Quyết định không hoàn tác.</p>
+      </ConfirmDialog>
+      <ConfirmDialog open={isWa && wa.hasSel && wa.modeApprove} title={`Duyệt hoàn thành việc ${wa.sel.seq}?`} confirm="Xác nhận duyệt" onConfirm={wa.confirmApprove} onClose={wa.cancel}>
+        <p className="m-0">{wa.impact.split(' Nếu trả lại')[0]}</p>
+        <label className={FLD}>
+          <span className={LBL}>Nhận xét (tùy chọn)</span>
+          <textarea className="input h-auto resize-none" rows="2" placeholder="Không bắt buộc" value={wa.note} onChange={(e) => wa.setNote(e.target.value)} />
+        </label>
+        <Picks items={[{ t: 'Đạt yêu cầu, đúng phạm vi', on: wa.noteOn, pick: wa.noteOk }]} label="Nhận xét chọn nhanh" />
+        <p className="m-0 text-xs text-muted">Quyết định không hoàn tác.</p>
+      </ConfirmDialog>
+      <ConfirmDialog open={isWa && wa.hasSel && wa.modeReturn} title={`Trả lại việc ${wa.sel.seq}?`} confirm="Xác nhận trả lại" danger onConfirm={wa.confirmReturn} onClose={wa.cancel}>
+        <div className={FLD}>
+          <span className={LBL}>Tiến độ mới (0–99%) <span className="req-star">*</span></span>
+          <div className="flex gap-1.5 items-center flex-wrap">
+            <Picks items={wa.quick} label="Tiến độ chọn nhanh" />
+            <button className={PM} type="button" aria-label="Giảm 10" onClick={wa.pDec}>−10</button>
+            <b className={`min-w-19 text-center font-semibold tabular-nums ${wa.progBad ? 'text-error' : 'text-strong'}`}>{wa.progT}</b>
+            <button className={PM} type="button" aria-label="Tăng 10" onClick={wa.pInc}>+10</button>
+          </div>
+        </div>
+        <label className={FLD}>
+          <span className={LBL}>Lý do trả lại <span className="req-star">*</span></span>
+          <textarea className={`input h-auto resize-none ${wa.reasonBad ? 'border-error' : ''}`} rows="2" placeholder="Chưa nhập" value={wa.reason} onChange={(e) => wa.setReason(e.target.value)} aria-invalid={wa.reasonBad || undefined} />
+        </label>
+        <Picks items={wa.chips} label="Lý do chọn nhanh" />
+        {wa.hasErr ? <p className="m-0 text-xs text-error" role="alert">{wa.err}</p> : null}
+      </ConfirmDialog>
+      {isCr && cr.toast ? <Toast onDone={cr.hideToast} ms={6000}>{cr.doneMsg}</Toast> : null}
+      {isRv && rv.toast ? <Toast onDone={rv.hideToast} ms={6000}>{rv.result}</Toast> : null}
+      {isPr && pr.hasMsg ? <Toast onDone={pr.hideMsg} ms={5000}>{pr.msg}</Toast> : null}
+      {isWa && wa.hasMsg ? <Toast onDone={wa.hideMsg} ms={6000}>{wa.msg}</Toast> : null}
       <button className="chat-fab" type="button" aria-label="Mở trợ lý">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 5h16v11H8l-4 4z" />

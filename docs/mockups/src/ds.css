@@ -150,6 +150,8 @@ textarea.input { padding: 6px 10px; line-height: 1.5; }
 .ph-crumbs li + li::before { content: "/"; color: var(--ds-faint); }
 .ph-crumbs a { color: var(--muted); text-decoration: none; }
 .ph-crumbs a:hover { color: var(--strong); text-decoration: underline; text-underline-offset: 2px; }
+.ph-crumbs .link { color: var(--muted); font-weight: 400; font-size: 12px; }
+.ph-crumbs .link:hover { color: var(--strong); }
 .ph-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 32px; }
 .ph-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .ph-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 13px; color: var(--muted); }
@@ -280,6 +282,8 @@ textarea.input { padding: 6px 10px; line-height: 1.5; }
 .ds-stepper li.done .ds-step-n { background: var(--success-bg); border-color: var(--ds-success-line); color: var(--success); }
 .ds-stepper li.current { color: var(--strong); font-weight: 600; }
 .ds-stepper li.current .ds-step-n { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ds-stepper li.error { color: var(--error-text); }
+.ds-stepper li.error .ds-step-n { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
 .ds-stepper button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 
 /* Trạng thái rỗng */

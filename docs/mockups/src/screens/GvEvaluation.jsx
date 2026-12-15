@@ -1,5 +1,7 @@
-import { useMergeState, css } from "../shared/dc.js";
+import { useCallback } from "react";
+import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Tip, HelpTip, Stepper, Modal, ConfirmDialog, EmptyState, Toast, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -71,62 +73,68 @@ const f1 = (n) => (n === null || n === undefined) ? '—' : n.toFixed(1).replace
 const val = (e) => (e && e.target && typeof e.target.value === 'string') ? e.target.value : '';
 const ME = 'Nguyễn Văn An';
 
-/* ---------- Điểm K: kỳ ---------- */
 /* ---------- Lớp Tailwind dùng chung trong màn ---------- */
-// Thẻ chỉ số: nhãn, giá trị, ghi chú.
-const KPI = 'border border-line rounded-lg bg-white py-3 px-4 flex flex-col gap-px';
-const KPI_B = 'text-xl text-strong font-semibold tabular-nums leading-[1.3]';
-const KPI_S = 'text-muted text-xs';
-// Hàng của các bảng dạng lưới (cột đặt riêng từng bảng); ROW_ON là hàng đang chọn.
-const ROW = 'grid items-center text-sm border-b border-b-[#f1f2f5] min-w-0';
-const ROW_H = ROW + ' bg-subtle-bg';
-const ROW_F = 'grid items-center text-sm border-b-0 min-w-0 bg-subtle-bg';
-const ROW_ON = ' cursor-pointer bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]';
-const ROW_CLICK = ' cursor-pointer hover:bg-subtle-bg';
-const GM = 'grid-cols-[128px_160px_76px_124px_minmax(0,1fr)_96px]';
-const GP = 'grid-cols-[32px_minmax(0,1fr)_156px_96px_112px_96px]';
-const GS = 'grid-cols-[minmax(0,1.25fr)_78px_150px_70px_210px_minmax(0,1fr)]';
-// Ô của hàng: TH tiêu đề, TD dữ liệu, TF dòng tổng; N là số căn phải.
-const TD = 'py-2.25 px-2.5 min-w-0 overflow-hidden';
-const TH = 'py-2 px-2.5 min-w-0 overflow-hidden text-subtle font-medium text-xs';
-const TF = TD + ' text-subtle text-xs';
-const N = ' text-right tabular-nums';
-// Nút lọc dạng viên thuốc; FB_ON là đang chọn.
-const FB = 'inline-flex gap-1 items-center h-7 py-0 px-2.5 border rounded-full [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer';
-const FB_OFF = ' bg-white border-line-strong text-fg [font-weight:inherit]';
-const FB_ON = ' bg-primary-100 border-primary-200 text-primary font-semibold';
-// Danh sách điều kiện: dòng và dấu tròn theo kết quả (ok, wn, bad).
-const CHECKS = 'list-none m-0 p-0 flex flex-col gap-1.25';
-const CK_LI = 'flex gap-2 items-start text-xs leading-[1.45]';
-const CHECK_LI = { ok: CK_LI, wn: CK_LI, bad: CK_LI + ' text-error' };
-const CK = 'w-4.5 h-4.5 rounded-full inline-flex items-center justify-center text-xs font-bold flex-none';
-const CHECK_MARK = { ok: CK + ' bg-success-bg text-success', wn: CK + ' bg-warning-bg text-warning', bad: CK + ' bg-error-bg text-error' };
+// Khung, đầu khung, tiêu đề khối; phần tiếp theo trong khung tách bằng đường kẻ.
+const PANEL = 'border border-line rounded-lg bg-white min-w-0';
+const PH = 'flex items-center gap-2 flex-wrap px-4 py-3 border-b border-line';
+const TTL = 'm-0 text-sm font-semibold text-strong';
+const SEC = 'flex flex-col gap-2 px-4 py-3 border-t border-line';
+// Dải chỉ số: một khung, các ô chia bằng đường kẻ dọc.
+const KPIS = 'grid border border-line rounded-lg bg-white divide-x divide-line';
+const KPI = 'flex flex-col gap-0.5 p-3 min-w-0';
+const KPI_N = 'text-xl font-semibold tabular-nums leading-tight text-strong';
+// Bảng trong khung: cột đầu và cột cuối thẳng lề 16px với nội dung khung.
+const TBL = 'table small w-full table-fixed [&_th:first-child]:pl-4 [&_td:first-child]:pl-4 [&_th:last-child]:pr-4 [&_td:last-child]:pr-4';
+const NUM = 'text-right tabular-nums';
+// Hàng đang chọn (vạch xanh bên trái) và dòng tổng cuối bảng.
+const ROW_SEL = '[&>td]:bg-primary-50 [&>td:first-child]:[box-shadow:inset_3px_0_0_var(--primary)]';
+const ROW_TOT = '[&>td]:bg-subtle-bg [&>td]:text-subtle';
+// Tên trong hàng bảng: nút bấm được bằng bàn phím, không trang trí.
+const NAME_BTN = 'p-0 border-0 bg-transparent text-left [font-family:inherit] text-sm font-semibold text-strong cursor-pointer hover:text-primary';
+// Dòng nhãn và giá trị của khối thông tin.
+const KV_ROW = 'grid grid-cols-[96px_minmax(0,1fr)] gap-3 py-1.5 text-sm';
+const KV_COL = 'flex flex-col gap-0.5 py-1.5 min-w-0';
+// Trường của biểu mẫu: nhãn trên, giá trị dưới.
+const FLD = 'flex flex-col gap-1 min-w-0';
+const LBL = 'text-sm font-medium text-fg flex gap-1.5 items-center';
+// Nút chèn nhanh; on là nội dung đang có trong ô.
+const PICK = (on) => 'inline-flex items-center min-h-7 py-1 px-2.5 rounded-md border [font-family:inherit] text-xs text-left cursor-pointer '
+  + (on ? 'border-primary bg-primary-50 text-primary font-medium' : 'border-line-strong bg-white text-fg hover:border-primary hover:text-primary');
+// Mục trong danh sách bên trái; on là đang mở.
+const QI = (on) => 'flex items-start gap-2 w-full py-2.5 px-4 [font-family:inherit] border-0 border-t border-line first:border-t-0 text-left cursor-pointer text-fg '
+  + (on ? 'bg-primary-50 [box-shadow:inset_3px_0_0_var(--primary)]' : 'bg-transparent hover:bg-hover');
+// Danh sách điều kiện: biểu tượng và màu theo kết quả (ok, wn, bad).
+const CHECKS = 'list-none m-0 p-0 flex flex-col gap-1.5';
+const CK_B = 'w-4.5 h-4.5 rounded-full inline-flex items-center justify-center flex-none';
+const CK = {
+  ok: [IC.check, CK_B + ' bg-success-bg text-success', ''],
+  wn: [IC.alert, CK_B + ' bg-warning-bg text-warning', ''],
+  bad: [IC.x, CK_B + ' bg-error-bg text-error', ' text-error']
+};
 // Dòng thời gian: mục có vạch nối xuống mục sau; DOT là chấm tròn theo loại sự kiện.
 const TL = 'list-none m-0 p-0 flex flex-col';
-const TL_LI = "relative pb-2.75 pl-5 text-xs leading-[1.45] last:pb-0 before:content-[''] before:absolute before:left-1.25 before:top-2 before:-bottom-0.75 before:w-0.5 before:bg-line-strong last:before:hidden";
-const DOT_B = 'absolute left-0 top-0.75 w-3 h-3 rounded-[50%] border-2 box-border';
+const TL_LI = "relative pb-2.5 pl-5 text-xs leading-[1.45] last:pb-0 before:content-[''] before:absolute before:left-1.25 before:top-2 before:-bottom-0.75 before:w-0.5 before:bg-line last:before:hidden";
+const DOT_B = 'absolute left-0 top-0.75 w-3 h-3 rounded-full border-2 box-border';
 const DOT = {
-  'd-ok': DOT_B + ' border-[#0f6b4e] bg-success-bg',
-  'd-warn': DOT_B + ' border-[#8a5300] bg-warning-bg',
+  'd-ok': DOT_B + ' border-success bg-success-bg',
+  'd-warn': DOT_B + ' border-warning bg-warning-bg',
   'd-info': DOT_B + ' border-primary bg-primary-100'
 };
-// Nút gợi ý chèn nhanh.
-const SUG = 'inline-flex items-center min-h-6.5 py-0.5 px-2.25 border border-dashed border-primary-200 rounded-lg bg-primary-50 text-primary [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer text-left hover:bg-[#eef2fb]';
-// Nút chưa bấm được.
-const DIM = 'opacity-50 cursor-not-allowed';
-// Đoạn của thanh điểm đã dùng.
-const SEG_B = 'flex items-center py-0 px-1.75 text-xs font-semibold whitespace-nowrap overflow-hidden';
-const SEG = { s1: SEG_B + ' text-white bg-primary', s2: SEG_B + ' text-white bg-[#5b7fc4]', s3: SEG_B + ' bg-[#9db3e0] text-strong' };
+// Đoạn của thanh điểm đã dùng, mỗi người một sắc xanh.
+const SEG_B = 'flex items-center px-1.5 text-xs font-medium whitespace-nowrap overflow-hidden';
+const SEG = { s1: SEG_B + ' text-white bg-primary', s2: SEG_B + ' text-white bg-primary/70', s3: SEG_B + ' bg-primary-200 text-strong' };
 // Thanh tỷ lệ.
 const BAR = 'flex-1 h-2 rounded-full bg-sunken overflow-hidden min-w-10';
 const BAR_I = 'block h-full rounded-full bg-primary';
-// Nút mức 0–5 và nút − / +; LV_ON là mức đang chọn.
-const LV = 'w-7 h-7 border rounded-lg [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs p-0 inline-flex items-center justify-center';
-const LV_OFF = ' bg-white border-line-strong text-subtle [font-weight:inherit] hover:border-primary-200';
-const LV_ON = ' bg-primary border-primary text-white font-semibold';
-// Thẻ một kỳ ở Lịch sử KNL và dòng mức của từng KNL.
-const HCARD = 'border rounded-lg py-3.5 px-4 flex flex-col gap-2';
-const HB = 'grid grid-cols-[172px_minmax(0,1fr)_22px] gap-2 items-center text-xs';
+// Nút mức 0 đến 5: on là mức đang chọn, can là phiếu còn sửa được.
+const LV = (on, can) => 'w-7 h-7 p-0 rounded-md border [font-family:inherit] text-xs inline-flex items-center justify-center tabular-nums '
+  + (on ? 'bg-primary border-primary text-white font-semibold' : 'bg-white border-line-strong text-subtle')
+  + (can ? ' cursor-pointer' + (on ? '' : ' hover:border-primary hover:text-primary') : ' cursor-default' + (on ? ' opacity-85' : ' opacity-55'));
+// Nút − / + của mức duyệt.
+const PM = 'btn sm w-7 px-0 justify-center';
+const ICON_DL = 'M12 4v11M7 10l5 5 5-5M5 20h14';
+const ICON_LOCK = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3';
+const ICON_MINUS = 'M5 12h14';
 const MST = { run: ['Đang thực hiện', 'chip chip-info'], adj: ['Đang điều chỉnh', 'chip chip-warn'], closed: ['Đã đóng', 'chip chip-plain'] };
 const PST = { run: ['Đang mở', 'chip chip-info'], adj: ['Đang điều chỉnh', 'chip chip-warn'], closed: ['Đã đóng', 'chip chip-plain'] };
 const HACT = { open: ['Mở kỳ', DOT['d-info']], close: ['Đóng kỳ', DOT['d-ok']], reopen: ['Mở lại', DOT['d-warn']], reclose: ['Chốt lại', DOT['d-ok']] };
@@ -259,16 +267,44 @@ const avg = (a) => f1(a.reduce((x, y) => x + y, 0) / a.length);
 const KTABS = [['months', 'Mở kỳ'], ['dept', 'K phòng'], ['detail', 'Chi tiết hồ sơ K']];
 const NTABS = [['periods', 'Kỳ đánh giá'], ['self', 'Phiếu tự đánh giá'], ['approve', 'Xét duyệt phiếu'], ['hist', 'Lịch sử KNL']];
 
+const HELP_K = (
+  <>
+    <h3>Kỳ Điểm K</h3>
+    <p>Mỗi phòng có một kỳ cho mỗi tháng. Kỳ mới mở ở trạng thái Đang thực hiện. Hạn đề xuất là 17:00 ngày 5 tháng sau; hệ thống nhắc mọi chuyên viên lúc 07:00 ngày 5.</p>
+    <dl>
+      <dt>Đóng kỳ</dt><dd>Chỉ đóng khi không còn hồ sơ chờ duyệt. Sau khi đóng, không ai lập hay sửa hồ sơ K của tháng; điểm đã ghi nhận được chốt để tổng hợp toàn Công ty.</dd>
+      <dt>Mở lại</dt><dd>Kỳ chuyển sang Đang điều chỉnh: người lập sửa được hồ sơ, lãnh đạo duyệt lại.</dd>
+      <dt>Chốt lại</dt><dd>Kết thúc điều chỉnh, kỳ về Đã đóng.</dd>
+    </dl>
+    <p>Chỉ Lãnh đạo phòng đổi trạng thái kỳ. Mỗi lần đổi cần lý do; lý do được ghi vào Lịch sử kỳ.</p>
+    <h3>Trần điểm</h3>
+    <p>Tổng điểm của một tiêu chí trên một công việc trong kỳ, cộng mọi hồ sơ, không vượt điểm tối đa của tiêu chí. Hồ sơ đã duyệt tính điểm duyệt, hồ sơ đang chờ tính điểm đề xuất.</p>
+    <h3>Tổng của hồ sơ</h3>
+    <p>Tổng bằng thưởng trừ phạt. Dòng phạt mang dấu "−".</p>
+  </>
+);
+const HELP_KNL = (
+  <>
+    <h3>Kỳ đánh giá KNL</h3>
+    <p>Mỗi kỳ dài 6 tháng; mỗi phòng chỉ có một kỳ mở. Chỉ Lãnh đạo phòng được mở, đóng và mở lại kỳ; mỗi lần đổi cần lý do. Đóng kỳ khi còn phiếu chưa hoàn tất thì phiếu chưa gửi bị khóa.</p>
+    <h3>Phiếu tự đánh giá</h3>
+    <p>Chuyên viên chọn mức 0 đến 5 cho từng KNL được giao trong kỳ và viết Nhận xét chung, rồi gửi Lãnh đạo phòng duyệt. Tỷ trọng trong kỳ tính từ phân bổ KNL của các việc trong kỳ.</p>
+    <h3>Xét duyệt phiếu</h3>
+    <p>Lãnh đạo sửa mức duyệt bằng nút − / +. Hoàn tất ghi mức duyệt vào Lịch sử KNL; người gửi thấy các mức đã sửa. Trả lại cần lý do; phiếu mở lại để người gửi sửa.</p>
+  </>
+);
+
 function useGvEvaluation() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
   const set = (p) => setState(p);
+  const hideToast = useCallback(() => setState({ toast: '' }), [setState]);
   const sec = s.sec || 'k';
   const kTab = s.kTab || 'months';
   const nTab = s.nTab || 'periods';
   const isK = sec === 'k';
   const tab = isK ? kTab : nTab;
-  
+
   /* ---- trạng thái kỳ (K và KNL) ---- */
   const mst = s.mst || {};
   const mhist = s.mhist || {};
@@ -282,13 +318,13 @@ function useGvEvaluation() {
   const doneN = selfState === 'done' ? 1 : 0;
   const p1Counts = '4 / ' + sentN + ' / ' + doneN;
   const pendKnl = selfState === 'sent' ? 1 : 0;
-  
-  /* ---- hộp thoại ---- */
+
+  /* ---- hộp thoại đổi trạng thái kỳ ---- */
   const dlgS = s.dlg || null;
   const reason = s.reason || '';
   const openDlg = (kind, id, action) => () => set({ dlg: { kind, id, action }, reason: '', dlgErr: '' });
   const closeDlg = () => set({ dlg: null, reason: '', dlgErr: '' });
-  let dlg = { open: false, title: '', desc: '', checks: [], reason: '', inputCls: 'input', setReason: noop, sugs: [], clear: noop, err: false, errText: '', okCls: 'btn sm primary', ok: noop, okLabel: '', close: closeDlg };
+  let dlg = { open: false, title: '', desc: '', checks: [], reason: '', invalid: false, setReason: noop, sugs: [], clear: noop, err: false, errText: '', blocked: false, ok: noop, okLabel: '', close: closeDlg };
   if (dlgS) {
     const conf = DLG[dlgS.kind][dlgS.action];
     const isKk = dlgS.kind === 'k';
@@ -297,17 +333,17 @@ function useGvEvaluation() {
     let blocked = false;
     if (dlgS.action === 'close') {
       if (isKk) {
-        checks.push({ cls: 'ok', mark: '✓', t: 'Kỳ đang thực hiện' });
-        if (target.pend > 0) { blocked = true; checks.push({ cls: 'bad', mark: '✕', t: 'Còn ' + target.pend + ' hồ sơ chờ duyệt. Duyệt hết hồ sơ trước khi đóng kỳ.' }); }
-        else checks.push({ cls: 'ok', mark: '✓', t: 'Không còn hồ sơ chờ duyệt' });
+        checks.push({ cls: 'ok', t: 'Kỳ đang thực hiện' });
+        if (target.pend > 0) { blocked = true; checks.push({ cls: 'bad', t: 'Còn ' + target.pend + ' hồ sơ chờ duyệt. Duyệt hết hồ sơ trước khi đóng kỳ.' }); }
+        else checks.push({ cls: 'ok', t: 'Không còn hồ sơ chờ duyệt' });
       } else {
-        checks.push({ cls: 'ok', mark: '✓', t: 'Kỳ đang mở' });
+        checks.push({ cls: 'ok', t: 'Kỳ đang mở' });
         const left = 4 - doneN;
-        checks.push({ cls: 'wn', mark: '!', t: 'Còn ' + left + ' phiếu chưa hoàn tất. Phiếu chưa gửi sẽ bị khóa khi đóng kỳ.' });
+        checks.push({ cls: 'wn', t: 'Còn ' + left + ' phiếu chưa hoàn tất. Phiếu chưa gửi sẽ bị khóa khi đóng kỳ.' });
       }
     } else {
-      checks.push({ cls: 'ok', mark: '✓', t: dlgS.action === 'reopen' ? 'Kỳ đang ở trạng thái Đã đóng' : 'Kỳ đang ở trạng thái Đang điều chỉnh' });
-      checks.push({ cls: 'ok', mark: '✓', t: 'Người thao tác là Lãnh đạo của Phòng Tổng hợp' });
+      checks.push({ cls: 'ok', t: dlgS.action === 'reopen' ? 'Kỳ đang ở trạng thái Đã đóng' : 'Kỳ đang ở trạng thái Đang điều chỉnh' });
+      checks.push({ cls: 'ok', t: 'Người thao tác là Lãnh đạo của Phòng Tổng hợp' });
     }
     const errText = s.dlgErr || '';
     const apply = () => {
@@ -321,45 +357,51 @@ function useGvEvaluation() {
     };
     dlg = {
       open: true, title: conf.verb + ' ' + (isKk ? target.name : '“' + target.name + '”'), desc: conf.desc, checks,
-      reason, inputCls: 'input' + (errText && !blocked ? ' invalid' : ''), setReason: (e) => set({ reason: val(e), dlgErr: '' }),
-      sugs: conf.sugs.map((t) => ({ t, pick: () => set({ reason: t, dlgErr: '' }) })), clear: () => set({ reason: '' }),
-      err: !!errText, errText, okCls: 'btn sm primary' + (blocked ? ' ' + DIM : ''), ok: apply, okLabel: conf.okLabel, close: closeDlg
+      reason, invalid: !!errText && !blocked, setReason: (e) => set({ reason: val(e), dlgErr: '' }),
+      sugs: conf.sugs.map((t) => ({ t, on: reason === t, pick: () => set({ reason: t, dlgErr: '' }) })), clear: () => set({ reason: '' }),
+      err: !!errText, errText, blocked, ok: apply, okLabel: conf.okLabel, close: closeDlg
     };
   }
-  
+
   /* ---- Mở kỳ K ---- */
   const selMonthId = s.selMonth || 'm11';
   const selM = monthsAll.find((m) => m.id === selMonthId) || monthsAll[0];
   const runCount = monthsAll.filter((m) => m.st === 'run').length;
   const pendAll = monthsAll.reduce((x, m) => x + m.pend, 0);
+  const m11 = monthsAll.find((m) => m.id === 'm11');
   const histView = (h) => ({ a: HACT[h.a][0], dot: HACT[h.a][1], at: h.at, who: h.who, why: h.why, hasWhy: !!h.why });
   const lastOf = (m) => { const h = m.hist[m.hist.length - 1]; return HACT[h.a][0] + ' ' + h.at.slice(0, 5) + (h.why ? ' · ' + h.why : ' · ' + h.who); };
   const km = {
-    kpis: [{ l: 'Tháng đã quản lý', v: String(monthsAll.length), s: 'từ 06/2026' }, { l: 'Đang thực hiện', v: String(runCount), s: 'Tháng 11/2026, chốt 05/12' }, { l: 'Hồ sơ đang chờ', v: String(pendAll), s: 'chờ Duyệt K' }],
+    kpis: [
+      { l: 'Tháng đã quản lý', v: String(monthsAll.length), s: 'từ 06/2026' },
+      { l: 'Đang thực hiện', v: String(runCount), s: 'Tháng 11/2026, chốt 05/12' },
+      { l: 'Hồ sơ đang chờ', v: String(pendAll), s: 'chờ Duyệt K' },
+      { l: 'Điểm ròng ' + m11.name, v: m11.net, s: 'thưởng ' + m11.reward + ' · phạt ' + m11.penalty }
+    ],
     showCreate: !!s.showCreate,
     toggleCreate: () => set({ showCreate: !s.showCreate }),
-    createCls: 'btn sm primary' + (s.created12 ? ' ' + DIM : ''),
+    created: !!s.created12,
     create: s.created12 ? noop : () => set({ created12: true, showCreate: false, selMonth: 'm12', toast: 'Đã mở Tháng 12/2026 · trạng thái Đang thực hiện · ghi “Mở kỳ” vào Lịch sử kỳ.' }),
-    createNote: s.created12 ? 'Phòng đã có kỳ Tháng 12/2026.' : 'Mỗi phòng có một kỳ cho mỗi tháng. Kỳ mới mở ở trạng thái Đang thực hiện.',
+    createRule: 'Mỗi phòng có một kỳ cho mỗi tháng. Kỳ mới mở ở trạng thái Đang thực hiện.',
+    createNote: 'Phòng đã có kỳ Tháng 12/2026.',
     rows: monthsAll.map((m) => {
       const [act, actLabel] = actOf(m.st);
-      return { name: m.name, range: m.range, counts: m.total + ' / ' + m.pend, st: MST[m.st][0], chip: MST[m.st][1], last: lastOf(m), on: m.id === selM.id,
-        cls: ROW + ' ' + GM + (m.id === selM.id ? ROW_ON : ROW_CLICK), pick: () => set({ selMonth: m.id }),
-        hasAct: true, actLabel, act: openDlg('k', m.id, act) };
+      return { id: m.id, name: m.name, range: m.range, counts: m.total + ' / ' + m.pend, st: MST[m.st][0], chip: MST[m.st][1], last: lastOf(m), on: m.id === selM.id,
+        pick: () => set({ selMonth: m.id }), actLabel, act: openDlg('k', m.id, act) };
     }),
     sel: {
       name: selM.name, st: MST[selM.st][0], chip: MST[selM.st][1],
       kv: [{ k: 'Kỳ hạn', v: selM.range }, { k: 'Hạn đề xuất', v: selM.due + ' trước 17:00' }, { k: 'Nhắc hạn', v: '07:00 ngày 5, gửi mọi chuyên viên' }, { k: 'Hồ sơ', v: selM.total + ' hồ sơ · ' + selM.pend + ' chờ duyệt' }, { k: 'Thưởng / phạt', v: selM.reward + ' / ' + selM.penalty }, { k: 'Điểm ròng', v: selM.net }],
       checks: selM.st === 'run'
-        ? [{ cls: 'ok', mark: '✓', t: 'Kỳ đang thực hiện' }, selM.pend > 0 ? { cls: 'bad', mark: '✕', t: 'Còn ' + selM.pend + ' hồ sơ chờ duyệt' } : { cls: 'ok', mark: '✓', t: 'Không còn hồ sơ chờ duyệt' }, { cls: 'ok', mark: '✓', t: 'Người đóng là Lãnh đạo của phòng' }]
+        ? [{ cls: 'ok', t: 'Kỳ đang thực hiện' }, selM.pend > 0 ? { cls: 'bad', t: 'Còn ' + selM.pend + ' hồ sơ chờ duyệt' } : { cls: 'ok', t: 'Không còn hồ sơ chờ duyệt' }, { cls: 'ok', t: 'Người đóng là Lãnh đạo của phòng' }]
         : selM.st === 'adj'
-          ? [{ cls: 'wn', mark: '!', t: 'Kỳ đang điều chỉnh: dùng Chốt lại' }, { cls: 'ok', mark: '✓', t: 'Không còn hồ sơ chờ duyệt' }]
-          : [{ cls: 'ok', mark: '✓', t: 'Kỳ đã đóng · Mở lại cần lý do' }],
+          ? [{ cls: 'wn', t: 'Kỳ đang điều chỉnh: dùng Chốt lại' }, { cls: 'ok', t: 'Không còn hồ sơ chờ duyệt' }]
+          : [{ cls: 'ok', t: 'Kỳ đã đóng · Mở lại cần lý do' }],
       hist: selM.hist.slice().reverse().map(histView),
       hasPend: selM.pend > 0, pend: selM.pend
     }
   };
-  
+
   /* ---- K phòng ---- */
   const author = s.author || 'all';
   const deptProps = PROPS.filter((p) => p.dept);
@@ -370,7 +412,7 @@ function useGvEvaluation() {
     sub: deptProps.length + ' hồ sơ · 3 người lập · ' + deptProps.filter((p) => p.items[0].cty === null).length + ' chờ điểm công ty',
     exp: () => set({ expDept: true, toast: 'Đã xuất k_phong_thang_11_2026.xlsx (4 dòng).' }),
     expLabel: exportedDept ? 'Đã xuất · tải lại' : 'Xuất Excel bảng K phòng',
-    authors: AUTH.map(([id, label]) => ({ label, n: id === 'all' ? deptProps.length : deptProps.filter((p) => p.by === id).length, cls: FB + (id === author ? FB_ON : FB_OFF), pick: () => set({ author: id }) })),
+    authors: AUTH.map(([id, label]) => ({ id, label, n: id === 'all' ? deptProps.length : deptProps.filter((p) => p.by === id).length, on: id === author, pick: () => set({ author: id }) })),
     rows: shown.map((p) => {
       const i = p.items[0];
       const c = CRIT[i.c];
@@ -382,14 +424,14 @@ function useGvEvaluation() {
     sumCty: f1(shown.reduce((x, p) => x + (p.items[0].cty || 0), 0)),
     caps: [
       { title: 'K10 × GV-0133 · K phòng · tối đa 5,0', sum: '4,5 / 5,0 · còn 0,5', chip: 'chip chip-ok',
-        parts: [{ t: 'Đỗ Văn Long 3,0', cls: SEG.s1, st: 'width: 60%' }, { t: 'Phạm Thu Hà 1,5', cls: SEG.s2, st: 'width: 30%' }],
+        parts: [{ t: 'Đỗ Văn Long 3,0', cls: SEG.s1, w: '60%' }, { t: 'Phạm Thu Hà 1,5', cls: SEG.s2, w: '30%' }],
         note: 'K-1105, K-1106 · hồ sơ mới trên tiêu chí này tối đa 0,5 điểm' },
       { title: 'K07 × GV-0133 · K cá nhân · tối đa 3,0', sum: '2,5 / 3,0 · còn 0,5', chip: 'chip chip-ok',
-        parts: [{ t: 'Long 1,0', cls: SEG.s1, st: 'width: 33.3%' }, { t: 'Tâm 1,5', cls: SEG.s3, st: 'width: 50%' }],
+        parts: [{ t: 'Long 1,0', cls: SEG.s1, w: '33.3%' }, { t: 'Tâm 1,5', cls: SEG.s3, w: '50%' }],
         note: 'K-1103, K-1108 · trần tính trên tổng mọi hồ sơ trong kỳ' }
-    ],
+    ]
   };
-  
+
   /* ---- Chi tiết hồ sơ K ---- */
   const propId = s.prop || 'K-1107';
   const P = PROPS.find((p) => p.id === propId) || PROPS[0];
@@ -397,7 +439,7 @@ function useGvEvaluation() {
   const sumOk = P.items.some((i) => i.ok === null) ? '—' : f1(P.items.reduce((x, i) => x + (CRIT[i.c].type === 'Phạt' ? -i.ok : i.ok), 0));
   const sumProp = f1(P.items.reduce((x, i) => x + (CRIT[i.c].type === 'Phạt' ? -i.prop : i.prop), 0));
   const kp = {
-    list: PROPS.map((p) => ({ id: p.id, who: p.by, kind: p.kind, sum: p.items.length + ' tiêu chí', st: p.st, chip: PST2[p.st], cls: p.id === P.id ? 'on' : '', pick: () => set({ prop: p.id }) })),
+    list: PROPS.map((p) => ({ id: p.id, who: p.by, kind: p.kind, sum: p.items.length + ' tiêu chí', st: p.st, chip: PST2[p.st], on: p.id === P.id, pick: () => set({ prop: p.id }) })),
     kind: P.kind, title: P.id + ' · ' + (P.dept ? 'Phòng Tổng hợp' : P.by), st: P.st, chip: PST2[P.st],
     canEdit: ['Nháp', 'Đã trả lại', 'Chờ duyệt'].indexOf(P.st) >= 0,
     exp: () => set({ expProp: { ...(s.expProp || {}), [P.id]: true }, toast: 'Đã xuất ho_so_' + P.id + '.xlsx.' }),
@@ -406,18 +448,18 @@ function useGvEvaluation() {
     items: P.items.map((i, n) => {
       const c = CRIT[i.c];
       const neg = c.type === 'Phạt';
-      return { n: n + 1, code: c.code, crit: c.name, type: c.type, typeChip: neg ? 'chip chip-err' : 'chip chip-ok', max: f1(c.max), task: i.task, who: i.who, why: i.why, prop: (neg ? '−' : '+') + f1(i.prop), ok: i.ok === null ? '—' : (neg ? '−' : '+') + f1(i.ok) };
+      return { n: n + 1, code: c.code, crit: c.name, type: c.type, typeChip: 'chip chip-plain', max: f1(c.max), task: i.task, who: i.who, why: i.why, prop: (neg ? '−' : '+') + f1(i.prop), ok: i.ok === null ? '—' : (neg ? '−' : '+') + f1(i.ok) };
     }),
     sumProp, sumOk,
     hist: P.hist.map((h) => ({ a: h.a, at: h.at, who: h.who, why: h.why, hasWhy: !!h.why, dot: h.dot })),
     rules: [
-      { cls: 'ok', mark: '✓', t: 'Kỳ Tháng 11/2026 đang thực hiện' },
-      { cls: 'ok', mark: '✓', t: P.dept ? 'Tiêu chí áp dụng cho K phòng' : 'Tiêu chí áp dụng cho cá nhân' },
-      { cls: 'ok', mark: '✓', t: P.cap },
-      { cls: 'ok', mark: '✓', t: 'Không trùng Người lập + Công việc + Tiêu chí' }
+      { cls: 'ok', t: 'Kỳ Tháng 11/2026 đang thực hiện' },
+      { cls: 'ok', t: P.dept ? 'Tiêu chí áp dụng cho K phòng' : 'Tiêu chí áp dụng cho cá nhân' },
+      { cls: 'ok', t: P.cap },
+      { cls: 'ok', t: 'Không trùng Người lập + Công việc + Tiêu chí' }
     ]
   };
-  
+
   /* ---- KNL: kỳ ---- */
   const selPerId = s.selPer || 'p1';
   const selP = perAll.find((p) => p.id === selPerId) || p1;
@@ -425,7 +467,7 @@ function useGvEvaluation() {
     kpis: [{ l: 'Kỳ đã quản lý', v: String(perAll.length), s: 'mỗi kỳ 6 tháng' }, { l: 'Kỳ đang mở', v: String(perAll.filter((p) => p.st !== 'closed').length), s: perAll.filter((p) => p.st === 'adj').length ? 'gồm kỳ đang điều chỉnh' : '6 tháng cuối năm 2026' }, { l: 'Phiếu chờ duyệt', v: String(pendKnl), s: 'hàng chờ Xét duyệt phiếu KNL' }],
     rows: perAll.map((p, i) => {
       const [act, actLabel] = actOf(p.st);
-      return { n: i + 1, name: p.name, range: p.range, counts: p.counts || p1Counts, st: PST[p.st][0], chip: PST[p.st][1], on: p.id === selP.id, cls: ROW + ' ' + GP + (p.id === selP.id ? ROW_ON : ROW_CLICK), pick: () => set({ selPer: p.id }), actLabel, act: openDlg('knl', p.id, act) };
+      return { id: p.id, n: i + 1, name: p.name, range: p.range, counts: p.counts || p1Counts, st: PST[p.st][0], chip: PST[p.st][1], on: p.id === selP.id, pick: () => set({ selPer: p.id }), actLabel, act: openDlg('knl', p.id, act) };
     }),
     sel: {
       name: selP.name, st: PST[selP.st][0], chip: PST[selP.st][1],
@@ -433,7 +475,7 @@ function useGvEvaluation() {
       hist: selP.hist.slice().reverse().map(histView)
     }
   };
-  
+
   /* ---- KNL: phiếu tự đánh giá ---- */
   const ratings = s.ratings || SELF0;
   const cmts = s.cmts || CMT0;
@@ -457,21 +499,20 @@ function useGvEvaluation() {
       const has = r !== undefined;
       const c = cmts[k.id];
       return {
-        name: k.name, code: k.code, lvl: k.lvl, w: k.w + '%', wSt: 'width: ' + k.w + '%', req: k.req,
-        cls: ROW + ' ' + GS + (showErr && !has ? ' bg-[#fffaf2]' : ''),
-        levels: [0, 1, 2, 3, 4, 5].map((n) => ({ n, on: r === n, aria: k.name + ': mức ' + n, cls: LV + (r === n ? LV_ON : LV_OFF) + (canEdit ? ' cursor-pointer' : ' cursor-default' + (r === n ? ' opacity-85' : ' opacity-55')), pick: canEdit ? () => set({ ratings: { ...ratings, [k.id]: n } }) : noop })),
+        id: k.id, name: k.name, code: k.code, lvl: k.lvl, w: k.w + '%', req: k.req, bad: showErr && !has,
+        levels: [0, 1, 2, 3, 4, 5].map((n) => ({ n, on: r === n, aria: k.name + ': mức ' + n, pick: canEdit ? () => set({ ratings: { ...ratings, [k.id]: n } }) : noop })),
         hasCmt: !!c, cmt: c || '', canAddCmt: !c && canEdit, addCmt: () => set({ cmts: { ...cmts, [k.id]: k.sug } })
       };
     }),
-    overall, ovCls: 'input' + (showErr && !overall.trim() ? ' invalid' : ''),
+    overall, ovBad: showErr && !overall.trim(),
     setOverall: canEdit ? (e) => set({ overall: val(e) }) : noop,
-    canEdit, sugOverall: () => set({ overall: OVERALL_SUG }),
+    canEdit, sugOverall: () => set({ overall: OVERALL_SUG }), sugOn: overall === OVERALL_SUG,
     hasErr: showErr, errN: errs.length, errs,
     progress: (KNL.length - missing.length) + '/' + KNL.length + ' KNL đã tự đánh giá · tỷ trọng tính từ 13 việc trong kỳ',
-    sendCls: 'btn sm primary' + (canEdit ? '' : ' ' + DIM), send: canEdit ? doSend : noop,
+    send: canEdit ? doSend : noop,
     sendLabel: selfState === 'returned' ? 'Gửi lại phiếu' : 'Gửi phiếu tự đánh giá'
   };
-  
+
   /* ---- KNL: xét duyệt ---- */
   const apr = s.apr || ratings;
   const dec = s.dec || null;
@@ -494,27 +535,28 @@ function useGvEvaluation() {
     overall: overall || OVERALL_SUG,
     done: doneList,
     goSelf: () => set({ nTab: 'self' }),
+    route: [{ label: 'Tự đánh giá', sub: 'Phạm Thu Hà · gửi ' + (s.sentAt || '') }, { label: 'Lãnh đạo phòng duyệt', sub: ME }, { label: 'Ghi vào Lịch sử KNL', sub: 'khi Hoàn tất' }],
     rows: KNL.map((k) => {
       const self = ratings[k.id];
       const ok = apr[k.id] !== undefined ? apr[k.id] : self;
       const d = ok - self;
       return {
-        name: k.name, lvl: k.lvl, req: k.req, self: self === undefined ? '—' : self, prev: PREV[k.id], ok,
+        id: k.id, name: k.name, lvl: k.lvl, req: k.req, self: self === undefined ? '—' : self, prev: PREV[k.id], ok,
         dec: () => set({ apr: { ...apr, [k.id]: Math.max(0, ok - 1) } }), inc: () => set({ apr: { ...apr, [k.id]: Math.min(5, ok + 1) } }),
-        diff: d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '', diffCls: d > 0 ? 'small text-success font-semibold' : d < 0 ? 'small text-error font-semibold' : 'small',
+        diff: d > 0 ? '+' + d : d < 0 ? '−' + (-d) : '', diffCls: d > 0 ? 'text-xs font-semibold text-success' : d < 0 ? 'text-xs font-semibold text-error' : 'text-xs',
+        changed: d !== 0,
         cmt: d !== 0 ? (d < 0 ? 'Hạ mức so với tự đánh giá' : 'Nâng mức so với tự đánh giá') : (cmts[k.id] || '—')
       };
     }),
-    changed: changedN ? changedN + ' mức duyệt khác tự đánh giá' : 'Mức duyệt đang bằng tự đánh giá. Dùng − / + để sửa.',
-    isRet: dec === 'return', isOk: dec === 'complete', hasDec: !!dec,
-    retCls: 'btn sm' + (dec === 'return' ? ' danger' : ''), okCls: 'btn sm' + (dec === 'complete' ? ' primary' : ''),
+    changed: changedN ? changedN + ' mức duyệt khác tự đánh giá' : 'Mức duyệt đang bằng tự đánh giá',
+    isRet: dec === 'return', isOk: dec === 'complete',
     pickRet: () => set({ dec: 'return', apErr: false }), pickOk: () => set({ dec: 'complete', apErr: false }),
-    ret, setRet: (e) => set({ ret: val(e), apErr: false }), retInputCls: 'input' + (s.apErr ? ' invalid' : ''),
-    retSugs: RET_SUGS.map((t) => ({ t, pick: () => set({ ret: t, apErr: false }) })),
+    ret, setRet: (e) => set({ ret: val(e), apErr: false }),
+    retSugs: RET_SUGS.map((t) => ({ t, on: ret === t, pick: () => set({ ret: t, apErr: false }) })),
     err: !!s.apErr, cancel: () => set({ dec: null, ret: '', apErr: false }),
-    confirm, confirmCls: dec === 'return' ? 'btn sm danger' : 'btn sm primary', confirmLabel: dec === 'return' ? 'Xác nhận trả lại' : 'Xác nhận hoàn tất'
+    confirm
   };
-  
+
   /* ---- KNL: lịch sử ---- */
   const person = s.person || 'ha';
   const hp = HIST[person];
@@ -527,15 +569,16 @@ function useGvEvaluation() {
   const prevV = periods[1] ? periods[1].v : null;
   const dAvg = prevV ? (latest.reduce((x, y) => x + y, 0) - prevV.reduce((x, y) => x + y, 0)) / latest.length : 0;
   const kh = {
-    people: Object.keys(HIST).map((id) => ({ label: HIST[id].label, cls: FB + (id === person ? FB_ON : FB_OFF), pick: () => set({ person: id }) })),
+    label: hp.label,
+    people: Object.keys(HIST).map((id) => ({ id, label: HIST[id].label, on: id === person, pick: () => set({ person: id }) })),
     kpis: [{ l: 'Kỳ có kết quả', v: String(periods.length), s: hp.label }, { l: 'Mức trung bình gần nhất', v: avg(latest), s: periods[0].name }, { l: 'So với kỳ trước', v: (dAvg >= 0 ? '+' : '−') + f1(Math.abs(dAvg)), s: prevV ? 'trung bình 5 KNL' : 'chưa có kỳ trước' }],
     periods: periods.map((p) => ({
-      name: p.name, range: p.range, cls: HCARD + (p.isNew ? ' border-primary-200 bg-primary-50' : ' border-line bg-white'),
-      bars: KNL.map((k, i) => ({ name: k.name, v: p.v[i], st: 'width: ' + (p.v[i] * 20) + '%' })),
+      name: p.name, range: p.range, isNew: p.isNew,
       foot: p.isNew ? 'Mới hoàn tất hôm nay · kỳ chưa đóng' : 'Trung bình ' + avg(p.v) + ' · kỳ đã đóng'
-    }))
+    })),
+    rows: KNL.map((k, i) => ({ id: k.id, name: k.name, cells: periods.map((p) => ({ v: p.v[i], w: (p.v[i] * 20) + '%', isNew: p.isNew })) }))
   };
-  
+
   /* ---- khung chung ---- */
   const vflags = { kMonths: isK && kTab === 'months', kDept: isK && kTab === 'dept', kDetail: isK && kTab === 'detail', knlPeriods: !isK && nTab === 'periods', knlSelf: !isK && nTab === 'self', knlApprove: !isK && nTab === 'approve', knlHist: !isK && nTab === 'hist' };
   const tabs = isK ? KTABS : NTABS;
@@ -543,653 +586,574 @@ function useGvEvaluation() {
   return {
     nav: gvNav(isK ? 'gvk' : 'gvknl', asCv ? 'cv' : 'ld'),
     who: asCv ? WHO6.cvHa : WHO6.ld,
+    isK,
     head: isK
-      ? { eyebrow: 'Giao việc › Điểm K tháng', title: 'Điểm K tháng', sub: 'Phòng Tổng hợp · kỳ đang thực hiện Tháng 11/2026, hạn chốt 05/12 · thưởng +18,5, phạt −4,0, ròng +14,5 · 3 hồ sơ chờ duyệt.' }
-      : { eyebrow: 'Giao việc › Đánh giá KNL', title: 'Đánh giá KNL 6 tháng', sub: 'Kỳ 6 tháng cuối năm 2026 (01/07 – 31/12) ' + PST[p1.st][0].toLowerCase() + ' · thang 0 đến 5 theo từng Khung năng lực của phòng · tự đánh giá rồi Lãnh đạo phòng duyệt.' },
-    secs: [['k', 'Điểm K'], ['knl', 'Đánh giá KNL 6 tháng']].map(([id, label]) => ({ label, on: id === sec, cls: id === sec ? 'on' : '', pick: () => set({ sec: id }) })),
+      ? { title: 'Điểm K tháng', meta: ['Phòng Tổng hợp', 'Kỳ đang thực hiện Tháng 11/2026, hạn chốt 05/12'] }
+      : { title: 'Đánh giá KNL 6 tháng', meta: ['Phòng Tổng hợp', 'Kỳ 6 tháng cuối năm 2026 ' + PST[p1.st][0].toLowerCase()] },
+    secs: [['k', 'Điểm K'], ['knl', 'Đánh giá KNL 6 tháng']].map(([id, label]) => ({ id, label, on: id === sec, pick: () => set({ sec: id }) })),
     subtabs: tabs.map(([id, label]) => {
-      const badge = id === 'approve' && pendKnl ? String(pendKnl) : id === 'months' && pendAll ? String(pendAll) + ' chờ' : '';
-      return { label, on: id === tab, cls: id === tab ? 'on' : '', hasBadge: !!badge, badge, pick: () => set(isK ? { kTab: id } : { nTab: id }) };
+      const n = id === 'approve' ? pendKnl : id === 'months' ? pendAll : 0;
+      return { id, label, on: id === tab, n, nTitle: id === 'months' ? n + ' hồ sơ chờ duyệt' : n + ' phiếu chờ duyệt', pick: () => set(isK ? { kTab: id } : { nTab: id }) };
     }),
-    toast: { show: !!s.toast, text: s.toast || '', close: () => set({ toast: '' }) },
+    toast: { show: !!s.toast, text: s.toast || '', close: hideToast },
     v: vflags,
     km, kd, kp, kn, sr, ap, kh, dlg
   };
 }
 
 export default function GvEvaluation() {
-  const { nav, who, head, secs, subtabs, toast, v, km, kd, kp, kn, sr, ap, kh, dlg } = useGvEvaluation();
+  const { nav, who, isK, head, secs, subtabs, toast, v, km, kd, kp, kn, sr, ap, kh, dlg } = useGvEvaluation();
+  const tabBar = (
+    <div className="tabs" role="tablist" aria-label="Màn trong phân hệ">
+      {(subtabs || []).map((t) => (
+        <button key={t.id} className={t.on ? 'on' : ''} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
+          {t.label}{t.n ? <span className="tab-count" title={t.nTitle}>{t.n}</span> : null}
+        </button>
+      ))}
+    </div>
+  );
+  const checkList = (list) => (
+    <ul className={CHECKS}>
+      {(list || []).map((c) => (
+        <li key={c.t} className={'flex gap-2 items-start text-xs leading-[1.45]' + CK[c.cls][2]}>
+          <span className={CK[c.cls][1]}><Icon d={CK[c.cls][0]} size={11} stroke={2.4} /></span>
+          <span>{c.t}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  const timeline = (list, whyLabel) => (
+    <ul className={TL}>
+      {(list || []).map((h, i) => (
+        <li key={i} className={TL_LI}>
+          <span className={h.dot} />
+          <b className="font-semibold text-strong">{h.a}</b>
+          {" · "}{h.at} · {h.who}
+          {h.hasWhy ? <><br /><span className="text-muted">{whyLabel}{h.why}</span></> : null}
+        </li>
+      ))}
+    </ul>
+  );
+  const kpiStrip = (list) => (
+    <div className={`${KPIS} ${list.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`}>
+      {list.map((k) => (
+        <div key={k.l} className={KPI}>
+          <span className="text-xs text-muted truncate">{k.l}</span>
+          <span className={KPI_N}>{k.v}</span>
+          <span className="text-xs text-muted truncate">{k.s}</span>
+        </div>
+      ))}
+    </div>
+  );
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="nav">
       <main className="content">
-        <div className="page max-w-none gap-4">
-          <header className="page-head">
-            <div className="flex-[1_1_560px] min-w-0"><p className="eyebrow">{head.eyebrow}</p><h1>{head.title}</h1><p className="sub">{head.sub}</p></div>
-            <span className="grow" />
-            <div className="segmented two w-100 max-w-100" role="radiogroup" aria-label="Phân hệ đánh giá">
-              {(secs || []).map((s, i_s) => (
-                <button key={i_s} className={s.cls} type="button" role="radio" aria-checked={s.on} onClick={s.pick}>{s.label}</button>
-              ))}
-            </div>
-          </header>
-          <div className="tabs" role="tablist" aria-label="Màn trong phân hệ">
-            {(subtabs || []).map((t, i_t) => (
-              <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
-                {t.label}
-                {t.hasBadge ? (
-                  <>
-                    {" "}
-                    <span className="chip chip-info text-xs py-0 px-1.75">{t.badge}</span>
-                  </>
-                ) : null}
-              </button>
-            ))}
-          </div>
-          <div className="relative flex flex-col gap-3.5 min-h-160">
-            {toast.show ? (
-              <div className="callout info" role="status">
-                <span className="flex-1">{toast.text}</span>
-                <button className="link min-h-5 text-xs" type="button" onClick={toast.close}>Ẩn</button>
+        <div className="page max-w-none">
+          <PageHeader
+            crumbs={['Giao việc']}
+            title={head.title}
+            meta={<>{head.meta.map((m) => <span key={m}>{m}</span>)}</>}
+            help={isK ? HELP_K : HELP_KNL}
+            helpTitle={'Hướng dẫn: ' + head.title}
+            actions={
+              <div className="segmented w-80" role="radiogroup" aria-label="Phân hệ đánh giá">
+                {(secs || []).map((o) => (
+                  <button key={o.id} className={o.on ? 'on' : ''} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
+                ))}
               </div>
-            ) : null}
-            {v.kMonths ? (
-              <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
-                <div className="flex flex-col gap-3.5 min-w-0">
-                  <div className="grid grid-cols-3 gap-3">
-                    {(km.kpis || []).map((k, i_k) => (
-                      <div key={i_k} className={KPI}><small className={KPI_S}>{k.l}</small><b className={KPI_B}>{k.v}</b><small className={KPI_S}>{k.s}</small></div>
-                    ))}
+            }
+            tabs={tabBar}
+          />
+
+          {v.kMonths ? (
+            <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-4 items-start">
+              <div className="flex flex-col gap-4 min-w-0">
+                {kpiStrip(km.kpis)}
+                <section className={PANEL} aria-label="Tháng K của Phòng Tổng hợp">
+                  <div className={PH}>
+                    <h2 className={TTL}>Tháng K của Phòng Tổng hợp</h2>
+                    <button className={'btn sm ml-auto' + (km.showCreate ? '' : ' primary')} type="button" aria-expanded={km.showCreate} onClick={km.toggleCreate}>
+                      <Icon d={IC.plus} size={14} />Mở tháng K mới
+                    </button>
                   </div>
-                  <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                    <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                      <span className="text-base text-strong font-semibold">Tháng K của Phòng Tổng hợp</span>
-                      <span className="grow" />
-                      <button className="btn sm primary" type="button" onClick={km.toggleCreate}>+ Mở tháng K mới</button>
-                    </div>
-                    {km.showCreate ? (
-                      <div className="grid grid-cols-[110px_110px_minmax(0,1fr)_auto] gap-2.5 items-end py-3 px-3.5 bg-subtle-bg border-b border-b-line">
-                        <div className="af"><span className="af-label">Năm</span><input className="input" defaultValue="2026" readOnly aria-label="Năm" /></div>
-                        <div className="af"><span className="af-label">Tháng</span><input className="input" defaultValue="12" readOnly aria-label="Tháng" /></div>
-                        <div className="af">
-                          <span className="af-label">Tên kỳ (tùy chọn)</span>
-                          <input className="input" defaultValue="Tháng 12/2026" readOnly aria-label="Tên kỳ" />
-                        </div>
-                        <div className="flex gap-1.5">
-                          <button className="btn sm" type="button" onClick={km.toggleCreate}>Hủy</button>
-                          <button className={km.createCls} type="button" onClick={km.create}>Tạo kỳ</button>
-                        </div>
-                        <p className="small muted col-span-full m-0">{km.createNote}</p>
+                  {km.showCreate ? (
+                    <div className="grid grid-cols-[96px_96px_minmax(0,1fr)_auto] gap-3 items-end px-4 py-3 bg-subtle-bg border-b border-line">
+                      <label className={FLD}><span className={LBL}>Năm</span><input className="input" defaultValue="2026" readOnly /></label>
+                      <div className={FLD}>
+                        <span className={LBL}>Tháng<HelpTip label="Quy tắc mở kỳ">{km.createRule}</HelpTip></span>
+                        <input className="input" defaultValue="12" readOnly aria-label="Tháng" />
                       </div>
-                    ) : null}
-                    <div className={ROW_H + ' ' + GM}>
-                      <span className={TH}>Tháng K</span>
-                      <span className={TH}>Kỳ hạn</span>
-                      <span className={TH + N}>Hồ sơ / chờ</span>
-                      <span className={TH}>Trạng thái</span>
-                      <span className={TH}>Lần đổi gần nhất</span>
-                      <span className={TH} />
-                    </div>
-                    {(km.rows || []).map((m, i_m) => (
-                      <div key={i_m} className={m.cls} onClick={m.pick} aria-selected={m.on}>
-                        <span className={TD}><b className="text-strong">{m.name}</b></span>
-                        <span className={TD}>{m.range}</span>
-                        <span className={TD + N}>{m.counts}</span>
-                        <span className={TD}><span className={m.chip}>{m.st}</span></span>
-                        <span className={`${TD} small muted whitespace-nowrap text-ellipsis`} title={m.last}>{m.last}</span>
-                        <span className={`${TD} text-right`}>
-                          {m.hasAct ? (
-                            <button className="btn sm" type="button" onClick={m.act}>{m.actLabel}</button>
-                          ) : null}
-                        </span>
+                      <label className={FLD}><span className={LBL}>Tên kỳ (tùy chọn)</span><input className="input" defaultValue="Tháng 12/2026" readOnly /></label>
+                      <div className="flex gap-2">
+                        <button className="btn sm" type="button" onClick={km.toggleCreate}>Hủy</button>
+                        <button className="btn sm primary" type="button" disabled={km.created} onClick={km.create}>Tạo kỳ</button>
                       </div>
+                      {km.created ? <p className="col-span-full m-0 text-xs text-error">{km.createNote}</p> : null}
+                    </div>
+                  ) : null}
+                  <table className={TBL}>
+                    <colgroup><col className="w-36" /><col className="w-40" /><col className="w-22" /><col className="w-32" /><col /><col className="w-26" /></colgroup>
+                    <thead>
+                      <tr><th>Tháng K</th><th>Kỳ hạn</th><th className={NUM}>Hồ sơ / chờ</th><th>Trạng thái</th><th>Lần đổi gần nhất</th><th><span className="sr-only">Đổi trạng thái</span></th></tr>
+                    </thead>
+                    <tbody>
+                      {(km.rows || []).map((m) => (
+                        <tr key={m.id} className={'clickable' + (m.on ? ' ' + ROW_SEL : '')} onClick={m.pick}>
+                          <td className="whitespace-nowrap"><button className={NAME_BTN} type="button" aria-current={m.on ? 'true' : undefined}>{m.name}</button></td>
+                          <td className="tabular-nums whitespace-nowrap">{m.range}</td>
+                          <td className={NUM}>{m.counts}</td>
+                          <td><span className={m.chip}>{m.st}</span></td>
+                          <td className="text-xs text-muted" title={m.last}><div className="line-clamp-2">{m.last}</div></td>
+                          <td className="text-right"><button className="btn sm" type="button" onClick={m.act}>{m.actLabel}</button></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+              <aside className={PANEL} aria-label="Chi tiết kỳ đang chọn">
+                <div className={PH}><h2 className={TTL}>{km.sel.name}</h2><span className={km.sel.chip + ' ml-auto'}>{km.sel.st}</span></div>
+                <dl className="m-0 px-4 py-1.5 flex flex-col">
+                  {(km.sel.kv || []).map((x) => (
+                    <div key={x.k} className={KV_ROW}><dt className="text-muted">{x.k}</dt><dd className="m-0 text-fg tabular-nums">{x.v}</dd></div>
+                  ))}
+                </dl>
+                <div className={SEC}><h3 className={TTL}>Điều kiện để đóng kỳ</h3>{checkList(km.sel.checks)}</div>
+                <div className={SEC}><h3 className={TTL}>Lịch sử kỳ</h3>{timeline(km.sel.hist, 'Lý do: ')}</div>
+                {km.sel.hasPend ? (
+                  <div className={SEC}><a className="btn sm self-start" href="#/GvReportK">Mở Duyệt K · {km.sel.pend} hồ sơ chờ</a></div>
+                ) : null}
+              </aside>
+            </div>
+          ) : null}
+
+          {v.kDept ? (
+            <>
+              <section className={PANEL} aria-label="Điểm K phòng">
+                <div className={PH}>
+                  <h2 className={TTL}>Điểm K phòng · Tháng 11/2026</h2>
+                  <span className="chip chip-info">Đang thực hiện</span>
+                  <span className="text-xs text-muted">{kd.sub}</span>
+                  <span className="ml-auto flex gap-2">
+                    <a className="btn sm" href="#/GvReportK"><Icon d={IC.plus} size={14} />Lập hồ sơ K phòng</a>
+                    <button className="btn sm" type="button" onClick={kd.exp}><Icon d={ICON_DL} size={14} />{kd.expLabel}</button>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 px-4 py-2 border-b border-line">
+                  <span className="text-xs text-muted">Người lập</span>
+                  <div className="segmented" role="radiogroup" aria-label="Lọc theo người lập">
+                    {(kd.authors || []).map((a) => (
+                      <button key={a.id} className={a.on ? 'on' : ''} type="button" role="radio" aria-checked={a.on} onClick={a.pick}>{a.label}<span className="text-muted tabular-nums">{a.n}</span></button>
                     ))}
                   </div>
                 </div>
-                <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Chi tiết kỳ đang chọn">
-                  <div className="row-between"><h3 className="m-0">{km.sel.name}</h3><span className={km.sel.chip}>{km.sel.st}</span></div>
-                  <dl className="kv plain m-0">
-                    {(km.sel.kv || []).map((x, i_x) => (
-                      <div key={i_x}><dt>{x.k}</dt><dd>{x.v}</dd></div>
+                <table className={TBL}>
+                  <colgroup><col className="w-20" /><col className="w-52" /><col className="w-36" /><col /><col className="w-16" /><col className="w-16" /><col className="w-20" /><col className="w-26" /><col className="w-28" /></colgroup>
+                  <thead>
+                    <tr><th>Hồ sơ</th><th>Tiêu chí</th><th>Công việc</th><th>Diễn giải</th><th className={NUM}>Đề xuất</th><th className={NUM}>Điểm HĐ</th><th className={`${NUM} whitespace-normal`}>Công ty duyệt</th><th>Người lập</th><th>Trạng thái</th></tr>
+                  </thead>
+                  <tbody>
+                    {(kd.rows || []).map((r) => (
+                      <tr key={r.id} className="clickable [&>td]:align-top" onClick={r.open} title={`Mở chi tiết hồ sơ ${r.id}`}>
+                        <td><button className="link font-mono text-xs" type="button">{r.id}</button></td>
+                        <td><span className="font-mono text-xs font-semibold">{r.code}</span> {r.crit}<div className="text-xs text-muted">{r.critMeta}</div></td>
+                        <td className="text-xs">{r.task}</td>
+                        <td className="text-xs">{r.why}</td>
+                        <td className={NUM}>{r.prop}</td>
+                        <td className={NUM}>{r.hd}</td>
+                        <td className={NUM}>{r.cty}</td>
+                        <td>{r.by}</td>
+                        <td><span className={r.chip}>{r.st}</span></td>
+                      </tr>
                     ))}
-                  </dl>
-                  <div>
-                    <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Điều kiện để đóng kỳ</h4>
-                    <ul className={CHECKS}>
-                      {(km.sel.checks || []).map((c, i_c) => (
-                        <li key={i_c} className={CHECK_LI[c.cls]}><span className={CHECK_MARK[c.cls]}>{c.mark}</span><span>{c.t}</span></li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Lịch sử kỳ</h4>
-                    <ul className={TL}>
-                      {(km.sel.hist || []).map((h, i_h) => (
-                        <li key={i_h} className={TL_LI}>
-                          <span className={h.dot} />
-                          <b>{h.a}</b>
-                          {" · "}{h.at} · {h.who}
-                          {h.hasWhy ? (
-                            <>
-                              <br />
-                              <span className="muted">Lý do: {h.why}</span>
-                            </>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  {km.sel.hasPend ? (
-                    <a className="btn sm" href="#/GvReportK">Mở Duyệt K · {km.sel.pend} hồ sơ chờ</a>
-                  ) : null}
-                </aside>
-              </div>
-            ) : null}
-            {v.kDept ? (
-              <>
-                <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                  <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                    <span className="text-base text-strong font-semibold">Điểm K phòng · Tháng 11/2026</span>
-                    <span className="chip chip-info">Đang thực hiện</span>
-                    <span className="small muted">{kd.sub}</span>
-                    <span className="grow" />
-                    <a className="btn sm" href="#/GvReportK">+ Lập hồ sơ K phòng</a>
-                    <button className="btn sm" type="button" onClick={kd.exp}>{kd.expLabel}</button>
-                  </div>
-                  <div className="flex gap-1.5 items-center flex-wrap py-2.25 px-3.5 border-b border-b-line">
-                    <span className="small muted">Người lập:</span>
-                    {(kd.authors || []).map((a, i_a) => (
-                      <button key={i_a} className={a.cls} type="button" onClick={a.pick}>{a.label} <span className="muted">{a.n}</span></button>
-                    ))}
-                  </div>
-                  <div className={`${ROW_H} grid-cols-[76px_176px_146px_minmax(0,1fr)_60px_60px_72px_108px_118px]`}>
-                    <span className={TH}>Hồ sơ</span>
-                    <span className={TH}>Tiêu chí</span>
-                    <span className={TH}>Công việc</span>
-                    <span className={TH}>Diễn giải</span>
-                    <span className={TH + N}>Đề xuất</span>
-                    <span className={TH + N}>Điểm HĐ</span>
-                    <span className={TH + N}>Công ty duyệt</span>
-                    <span className={TH}>Người lập</span>
-                    <span className={TH}>Trạng thái</span>
-                  </div>
-                  {(kd.rows || []).map((r, i_r) => (
-                    <div key={i_r} className={`${ROW}${ROW_CLICK} grid-cols-[76px_176px_146px_minmax(0,1fr)_60px_60px_72px_108px_118px]`} onClick={r.open} title={`Mở chi tiết hồ sơ ${r.id}`}>
-                      <span className={`${TD} mono text-xs`}>{r.id}</span>
-                      <span className={`${TD} whitespace-normal leading-[1.45]`}>
-                        <b className="mono text-xs">{r.code}</b>
-                        {" "}{r.crit}
-                        <br />
-                        <span className="small muted">{r.critMeta}</span>
-                      </span>
-                      <span className={`${TD} small whitespace-normal leading-[1.45]`}>{r.task}</span>
-                      <span className={`${TD} small whitespace-normal leading-[1.45]`}>{r.why}</span>
-                      <span className={TD + N}>{r.prop}</span>
-                      <span className={TD + N}>{r.hd}</span>
-                      <span className={TD + N}>{r.cty}</span>
-                      <span className={TD}>{r.by}</span>
-                      <span className={TD}><span className={r.chip}>{r.st}</span></span>
+                  </tbody>
+                  <tfoot>
+                    <tr className={ROW_TOT}>
+                      <td /><td className="text-xs" colSpan={3}>{kd.footN}</td>
+                      <td className={`${NUM} font-semibold text-strong`}>{kd.sumProp}</td>
+                      <td className={`${NUM} font-semibold text-strong`}>{kd.sumHd}</td>
+                      <td className={`${NUM} font-semibold text-strong`}>{kd.sumCty}</td>
+                      <td /><td />
+                    </tr>
+                  </tfoot>
+                </table>
+              </section>
+              <section className={PANEL} aria-label="Điểm đã dùng theo tiêu chí và công việc">
+                <div className={PH}>
+                  <h2 className={TTL}>Điểm đã dùng theo tiêu chí và công việc</h2>
+                  <HelpTip label="Cách tính điểm đã dùng">Cộng mọi hồ sơ trong kỳ: điểm duyệt với hồ sơ đã duyệt, điểm đề xuất với hồ sơ đang chờ. Tổng không vượt điểm tối đa của tiêu chí.</HelpTip>
+                </div>
+                <div className="grid grid-cols-2 divide-x divide-line">
+                  {(kd.caps || []).map((c) => (
+                    <div key={c.title} className="flex flex-col gap-2 p-4 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap"><b className="text-sm font-semibold text-strong">{c.title}</b><span className={c.chip + ' ml-auto'}>{c.sum}</span></div>
+                      <div className="flex h-5.5 rounded-md bg-sunken overflow-hidden">
+                        {(c.parts || []).map((p) => (
+                          <span key={p.t} className={p.cls} title={p.t} style={{ width: p.w }}>{p.t}</span>
+                        ))}
+                      </div>
+                      <small className="text-xs text-muted">{c.note}</small>
                     </div>
                   ))}
-                  <div className={`${ROW_F} grid-cols-[76px_176px_146px_minmax(0,1fr)_60px_60px_72px_108px_118px]`}>
-                    <span className={TF} />
-                    <span className={TF}>{kd.footN}</span>
-                    <span className={TF} />
-                    <span className={TF} />
-                    <span className={TF + N}><b>{kd.sumProp}</b></span>
-                    <span className={TF + N}><b>{kd.sumHd}</b></span>
-                    <span className={TF + N}><b>{kd.sumCty}</b></span>
-                    <span className={TF} />
-                    <span className={TF} />
-                  </div>
                 </div>
-                <div className="card flex flex-col gap-3 py-4 px-4.5">
-                  <h4 className="m-0 text-sm text-strong font-semibold">Điểm đã dùng theo tiêu chí và công việc</h4>
-                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
-                    {(kd.caps || []).map((c, i_c) => (
-                      <div key={i_c} className="border border-line rounded-xl py-2.5 px-3 flex flex-col gap-1.5 text-xs">
-                        <div className="row-between"><b className="text-strong">{c.title}</b><span className={c.chip}>{c.sum}</span></div>
-                        <div className="flex h-5.5 rounded-md bg-sunken overflow-hidden">
-                          {(c.parts || []).map((p, i_p) => (
-                            <span key={i_p} className={p.cls} title={p.t} style={css(p.st)}>{p.t}</span>
+              </section>
+            </>
+          ) : null}
+
+          {v.kDetail ? (
+            <div className="grid grid-cols-[280px_minmax(0,1fr)] gap-4 items-start">
+              <aside className={PANEL} aria-label="Hồ sơ K trong tháng">
+                <div className={PH}><h2 className={TTL}>Hồ sơ K · Tháng 11/2026</h2><span className="tab-count ml-auto">{kp.list.length}</span></div>
+                <div className="flex flex-col">
+                  {(kp.list || []).map((p) => (
+                    <button key={p.id} className={QI(p.on)} type="button" onClick={p.pick} aria-current={p.on ? 'true' : undefined}>
+                      <span className="flex flex-col gap-0.5 flex-1 min-w-0">
+                        <span className="text-sm font-medium text-strong">{p.id} · {p.who}</span>
+                        <small className="text-xs text-muted">{p.kind} · {p.sum}</small>
+                      </span>
+                      <span className={p.chip + ' flex-none'}>{p.st}</span>
+                    </button>
+                  ))}
+                </div>
+              </aside>
+              <section className={PANEL} aria-label={'Hồ sơ ' + kp.title}>
+                <div className={PH}>
+                  <span className="chip chip-plain">{kp.kind}</span>
+                  <h2 className="m-0 text-base font-semibold text-strong">{kp.title}</h2>
+                  <span className={kp.chip}>{kp.st}</span>
+                  <span className="ml-auto flex gap-2">
+                    {kp.canEdit ? (
+                      <Tip content="Sửa được khi hồ sơ ở trạng thái Nháp, Đã trả lại hoặc Chờ duyệt"><button className="btn sm" type="button">Sửa hồ sơ</button></Tip>
+                    ) : null}
+                    <button className="btn sm" type="button" onClick={kp.exp}><Icon d={ICON_DL} size={14} />{kp.expLabel}</button>
+                  </span>
+                </div>
+                <dl className="m-0 grid grid-cols-3 gap-x-6 px-4 py-1.5">
+                  {(kp.kv || []).map((x) => (
+                    <div key={x.k} className={KV_COL}><dt className="text-xs text-muted">{x.k}</dt><dd className="m-0 text-sm text-fg">{x.v}</dd></div>
+                  ))}
+                </dl>
+                <table className={`${TBL} border-t border-line`}>
+                  <colgroup><col className="w-10" /><col className="w-48" /><col className="w-16" /><col className="w-36" /><col /><col className="w-18" /><col className="w-20" /></colgroup>
+                  <thead>
+                    <tr><th>#</th><th>Tiêu chí</th><th className={NUM}>Tối đa</th><th>Công việc</th><th>Lý do</th><th className={NUM}>Đề xuất</th><th className={NUM}>Đã duyệt</th></tr>
+                  </thead>
+                  <tbody>
+                    {(kp.items || []).map((i) => (
+                      <tr key={i.n} className="[&>td]:align-top">
+                        <td className="text-muted tabular-nums">{i.n}</td>
+                        <td><span className="font-mono text-xs font-semibold">{i.code}</span> {i.crit}<div className="mt-1"><span className={i.typeChip}>{i.type}</span></div></td>
+                        <td className={NUM}>{i.max}</td>
+                        <td className="text-xs">{i.task}</td>
+                        <td className="text-xs">{i.why}</td>
+                        <td className={NUM}>{i.prop}</td>
+                        <td className={`${NUM} font-semibold text-strong`}>{i.ok}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr className={ROW_TOT}>
+                      <td /><td className="text-xs" colSpan={4}>Tổng (thưởng trừ phạt)</td>
+                      <td className={`${NUM} font-semibold text-strong`}>{kp.sumProp}</td>
+                      <td className={`${NUM} font-semibold text-strong`}>{kp.sumOk}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+                <div className="grid grid-cols-2 divide-x divide-line border-t border-line">
+                  <div className="flex flex-col gap-2 px-4 py-3 min-w-0"><h3 className={TTL}>Lịch sử hồ sơ</h3>{timeline(kp.hist, '')}</div>
+                  <div className="flex flex-col gap-2 px-4 py-3 min-w-0"><h3 className={TTL}>Kiểm tra khi gửi</h3>{checkList(kp.rules)}</div>
+                </div>
+              </section>
+            </div>
+          ) : null}
+
+          {v.knlPeriods ? (
+            <div className="grid grid-cols-[minmax(0,1fr)_300px] gap-4 items-start">
+              <div className="flex flex-col gap-4 min-w-0">
+                {kpiStrip(kn.kpis)}
+                <section className={PANEL} aria-label="Kỳ đánh giá KNL của Phòng Tổng hợp">
+                  <div className={PH}>
+                    <h2 className={TTL}>Kỳ đánh giá KNL của Phòng Tổng hợp</h2>
+                    <Tip content="Phòng đang có kỳ đánh giá mở. Đóng kỳ hiện tại trước khi mở kỳ mới." className="ml-auto" align="end">
+                      <button className="btn sm primary opacity-50 cursor-not-allowed" type="button" aria-disabled="true"><Icon d={IC.plus} size={14} />Mở kỳ đánh giá mới</button>
+                    </Tip>
+                  </div>
+                  <table className={TBL}>
+                    <colgroup><col className="w-12" /><col /><col className="w-38" /><col className="w-32" /><col className="w-32" /><col className="w-26" /></colgroup>
+                    <thead>
+                      <tr><th>#</th><th>Kỳ đánh giá</th><th>Thời hạn</th><th className={`${NUM} whitespace-normal`}>Phiếu / Đã nộp / Hoàn tất</th><th>Trạng thái</th><th><span className="sr-only">Đổi trạng thái</span></th></tr>
+                    </thead>
+                    <tbody>
+                      {(kn.rows || []).map((p) => (
+                        <tr key={p.id} className={'clickable' + (p.on ? ' ' + ROW_SEL : '')} onClick={p.pick}>
+                          <td className="text-muted tabular-nums">{p.n}</td>
+                          <td><button className={NAME_BTN} type="button" aria-current={p.on ? 'true' : undefined}>{p.name}</button></td>
+                          <td className="tabular-nums whitespace-nowrap">{p.range}</td>
+                          <td className={NUM}>{p.counts}</td>
+                          <td><span className={p.chip}>{p.st}</span></td>
+                          <td className="text-right"><button className="btn sm" type="button" onClick={p.act}>{p.actLabel}</button></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+              <aside className={PANEL} aria-label="Chi tiết kỳ đánh giá">
+                <div className={PH}><h2 className={`${TTL} flex-1 min-w-0`}>{kn.sel.name}</h2><span className={kn.sel.chip}>{kn.sel.st}</span></div>
+                <dl className="m-0 px-4 py-1.5 flex flex-col">
+                  {(kn.sel.kv || []).map((x) => (
+                    <div key={x.k} className={KV_ROW}><dt className="text-muted">{x.k}</dt><dd className="m-0 text-fg tabular-nums">{x.v}</dd></div>
+                  ))}
+                </dl>
+                <div className={SEC}><h3 className={TTL}>Lịch sử kỳ</h3>{timeline(kn.sel.hist, 'Lý do: ')}</div>
+              </aside>
+            </div>
+          ) : null}
+
+          {v.knlSelf ? (
+            <section className={PANEL} aria-label="Phiếu tự đánh giá KNL">
+              <div className={PH}><h2 className={TTL}>Phiếu tự đánh giá KNL</h2><span className={sr.chip}>{sr.st}</span></div>
+              <dl className="m-0 grid grid-cols-2 gap-x-6 px-4 py-1.5">
+                <div className={KV_COL}><dt className="text-xs text-muted">Kỳ đánh giá</dt><dd className="m-0 text-sm text-fg">Đánh giá KNL 6 tháng cuối năm 2026 (01/07 – 31/12/2026)</dd></div>
+                <div className={KV_COL}><dt className="text-xs text-muted">Người được đánh giá</dt><dd className="m-0 text-sm text-fg">Phạm Thu Hà · Chuyên viên · Phòng Tổng hợp</dd></div>
+              </dl>
+              {sr.returned ? (
+                <div className="banner warn rounded-none border-x-0 border-b-0" role="status"><span><b>Lãnh đạo đã trả lại phiếu:</b> {sr.retReason}. Sửa rồi gửi lại.</span></div>
+              ) : null}
+              {sr.locked ? (
+                <div className="flex items-center gap-2 px-4 py-2 border-t border-line bg-subtle-bg text-xs text-subtle"><Icon d={ICON_LOCK} size={14} />{sr.lockText}</div>
+              ) : null}
+              <table className={`${TBL} border-t border-line`}>
+                <colgroup><col /><col className="w-22" /><col className="w-40" /><col className="w-20" /><col className="w-54" /><col /></colgroup>
+                <thead>
+                  <tr><th>Khung năng lực</th><th>Mức KNL</th><th>Tỷ trọng trong kỳ</th><th className={NUM}>Yêu cầu</th><th>Tự đánh giá</th><th>Nhận xét</th></tr>
+                </thead>
+                <tbody>
+                  {(sr.rows || []).map((r) => (
+                    <tr key={r.id} className={r.bad ? '[&>td]:bg-error-bg' : ''}>
+                      <td><div className="font-medium text-strong">{r.name}</div><div className="text-xs text-muted font-mono">{r.code}</div></td>
+                      <td><span className="chip chip-plain">{r.lvl}</span></td>
+                      <td><div className="flex items-center gap-2"><span className={BAR}><span className={BAR_I} style={{ width: r.w }} /></span><span className="text-xs tabular-nums w-8 text-right">{r.w}</span></div></td>
+                      <td className={NUM}>{r.req}</td>
+                      <td>
+                        <div className="flex gap-1" role="group" aria-label={'Tự đánh giá ' + r.name}>
+                          {(r.levels || []).map((l) => (
+                            <button key={l.n} className={LV(l.on, sr.canEdit)} type="button" onClick={l.pick} aria-pressed={l.on} aria-disabled={!sr.canEdit || undefined} aria-label={l.aria}>{l.n}</button>
                           ))}
                         </div>
-                        <small className="muted">{c.note}</small>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </>
-            ) : null}
-            {v.kDetail ? (
-              <div className="grid grid-cols-[320px_minmax(0,1fr)] gap-4 items-start">
-                <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Hồ sơ K trong tháng">
-                  <span className="text-base text-strong font-semibold">Hồ sơ K · Tháng 11/2026</span>
-                  <ul className="mlist m-0">
-                    {(kp.list || []).map((p, i_p) => (
-                      <li key={i_p}>
-                        <button className={`${p.cls} py-2.25 px-2.5`} type="button" onClick={p.pick}>
-                          <span className="ml-body"><b>{p.id} · {p.who}</b><small>{p.kind} · {p.sum}</small></span>
-                          <span className={p.chip}>{p.st}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </aside>
-                <div className="card flex flex-col gap-3 py-4 px-4.5">
-                  <div className="flex gap-2 items-center flex-wrap">
-                    <div><span className="chip chip-plain">{kp.kind}</span><h2 className="mt-1.5 mb-0 mx-0 text-xl text-strong">{kp.title}</h2></div>
-                    <span className="grow" />
-                    {kp.canEdit ? (
-                      <button className="btn sm" type="button" title="Sửa được khi hồ sơ ở trạng thái Nháp, Đã trả lại hoặc Chờ duyệt">Sửa hồ sơ</button>
-                    ) : null}
-                    <button className="btn sm" type="button" onClick={kp.exp}>{kp.expLabel}</button>
-                    <span className={kp.chip}>{kp.st}</span>
-                  </div>
-                  <dl className="kv m-0">
-                    {(kp.kv || []).map((x, i_x) => (
-                      <div key={i_x}><dt>{x.k}</dt><dd>{x.v}</dd></div>
-                    ))}
-                  </dl>
-                  <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                    <div className={`${ROW_H} grid-cols-[32px_200px_52px_150px_minmax(0,1fr)_66px_66px]`}>
-                      <span className={TH}>#</span>
-                      <span className={TH}>Tiêu chí</span>
-                      <span className={TH + N}>Tối đa</span>
-                      <span className={TH}>Công việc</span>
-                      <span className={TH}>Lý do</span>
-                      <span className={TH + N}>Đề xuất</span>
-                      <span className={TH + N}>Đã duyệt</span>
-                    </div>
-                    {(kp.items || []).map((i, i_i) => (
-                      <div key={i_i} className={`${ROW} grid-cols-[32px_200px_52px_150px_minmax(0,1fr)_66px_66px]`}>
-                        <span className={`${TD} muted`}>{i.n}</span>
-                        <span className={`${TD} whitespace-normal leading-[1.45]`}>
-                          <b className="mono text-xs">{i.code}</b>
-                          {" "}{i.crit}
-                          <br />
-                          <span className={`${i.typeChip} text-xs`}>{i.type}</span>
-                        </span>
-                        <span className={TD + N}>{i.max}</span>
-                        <span className={`${TD} small whitespace-normal leading-[1.45]`}>{i.task}</span>
-                        <span className={`${TD} small whitespace-normal leading-[1.45]`}>{i.why}</span>
-                        <span className={TD + N}>{i.prop}</span>
-                        <span className={TD + N}><b>{i.ok}</b></span>
-                      </div>
-                    ))}
-                    <div className={`${ROW_F} grid-cols-[32px_200px_52px_150px_minmax(0,1fr)_66px_66px]`}>
-                      <span className={TF} />
-                      <span className={TF}>Tổng (thưởng trừ phạt)</span>
-                      <span className={TF} />
-                      <span className={TF} />
-                      <span className={TF} />
-                      <span className={TF + N}><b>{kp.sumProp}</b></span>
-                      <span className={TF + N}><b>{kp.sumOk}</b></span>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
-                    <div>
-                      <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Lịch sử hồ sơ</h4>
-                      <ul className={TL}>
-                        {(kp.hist || []).map((h, i_h) => (
-                          <li key={i_h} className={TL_LI}>
-                            <span className={h.dot} />
-                            <b>{h.a}</b>
-                            {" · "}{h.at} · {h.who}
-                            {h.hasWhy ? (
-                              <>
-                                <br />
-                                <span className="muted">{h.why}</span>
-                              </>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Kiểm tra khi gửi</h4>
-                      <ul className={CHECKS}>
-                        {(kp.rules || []).map((c, i_c) => (
-                          <li key={i_c} className={CHECK_LI[c.cls]}><span className={CHECK_MARK[c.cls]}>{c.mark}</span><span>{c.t}</span></li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : null}
-            {v.knlPeriods ? (
-              <div className="grid grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
-                <div className="flex flex-col gap-3.5 min-w-0">
-                  <div className="grid grid-cols-3 gap-3">
-                    {(kn.kpis || []).map((k, i_k) => (
-                      <div key={i_k} className={KPI}><small className={KPI_S}>{k.l}</small><b className={KPI_B}>{k.v}</b><small className={KPI_S}>{k.s}</small></div>
-                    ))}
-                  </div>
-                  <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                    <div className="flex items-center gap-2 py-2.75 px-3.5 border-b border-b-line flex-wrap">
-                      <span className="text-base text-strong font-semibold">Kỳ đánh giá KNL của Phòng Tổng hợp</span>
-                      <span className="grow" />
-                      <button className={'btn sm primary ' + DIM} type="button" title="Phòng đang có kỳ đánh giá mở. Đóng kỳ hiện tại trước khi mở kỳ mới.">
-                        + Mở kỳ đánh giá mới
-                      </button>
-                    </div>
-                    <div className={ROW_H + ' ' + GP}>
-                      <span className={TH}>#</span>
-                      <span className={TH}>Kỳ đánh giá</span>
-                      <span className={TH}>Thời hạn</span>
-                      <span className={TH + N}>Phiếu / Đã nộp / Hoàn tất</span>
-                      <span className={TH}>Trạng thái</span>
-                      <span className={TH} />
-                    </div>
-                    {(kn.rows || []).map((p, i_p) => (
-                      <div key={i_p} className={p.cls} onClick={p.pick} aria-selected={p.on}>
-                        <span className={`${TD} muted`}>{p.n}</span>
-                        <span className={TD}><b className="text-strong">{p.name}</b></span>
-                        <span className={TD}>{p.range}</span>
-                        <span className={TD + N}>{p.counts}</span>
-                        <span className={TD}><span className={p.chip}>{p.st}</span></span>
-                        <span className={`${TD} text-right`}><button className="btn sm" type="button" onClick={p.act}>{p.actLabel}</button></span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Chi tiết kỳ đánh giá">
-                  <div className="row-between"><h3 className="m-0 text-lg">{kn.sel.name}</h3><span className={kn.sel.chip}>{kn.sel.st}</span></div>
-                  <dl className="kv plain m-0">
-                    {(kn.sel.kv || []).map((x, i_x) => (
-                      <div key={i_x}><dt>{x.k}</dt><dd>{x.v}</dd></div>
-                    ))}
-                  </dl>
-                  <div>
-                    <h4 className="mt-0 mb-1.5 mx-0 text-sm text-strong font-semibold">Lịch sử kỳ</h4>
-                    <ul className={TL}>
-                      {(kn.sel.hist || []).map((h, i_h) => (
-                        <li key={i_h} className={TL_LI}>
-                          <span className={h.dot} />
-                          <b>{h.a}</b>
-                          {" · "}{h.at} · {h.who}
-                          {h.hasWhy ? (
-                            <>
-                              <br />
-                              <span className="muted">Lý do: {h.why}</span>
-                            </>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <p className="small muted m-0">Chỉ Lãnh đạo phòng được mở, đóng và mở lại kỳ.</p>
-                </aside>
-              </div>
-            ) : null}
-            {v.knlSelf ? (
-              <div className="card flex flex-col gap-3 py-4 px-4.5">
-                <div className="flex gap-2 items-center flex-wrap">
-                  <div>
-                    <h3 className="m-0">Phiếu tự đánh giá KNL</h3>
-                    <p className="small muted mt-0.5 mb-0 mx-0">Tự đánh giá mức năng lực theo từng KNL được giao trong kỳ, thang 0 đến 5.</p>
-                  </div>
-                  <span className="grow" />
-                  <span className={sr.chip}>{sr.st}</span>
-                </div>
-                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
-                  <div className="af">
-                    <span className="af-label">Kỳ đánh giá</span>
-                    <input className="input" defaultValue="Đánh giá KNL 6 tháng cuối năm 2026 (01/07 – 31/12/2026)" readOnly aria-label="Kỳ đánh giá" />
-                  </div>
-                  <div className="af">
-                    <span className="af-label">Người được đánh giá</span>
-                    <input className="input" defaultValue="Phạm Thu Hà · Chuyên viên · Phòng Tổng hợp" readOnly aria-label="Người được đánh giá" />
-                  </div>
-                </div>
-                {sr.returned ? (
-                  <div className="callout warn"><span><b>Lãnh đạo đã trả lại phiếu:</b> {sr.retReason}. Sửa rồi gửi lại.</span></div>
-                ) : null}
-                {sr.locked ? (
-                  <div className="callout info"><span>{sr.lockText}</span></div>
-                ) : null}
-                <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                  <div className={ROW_H + ' ' + GS}>
-                    <span className={TH}>Khung năng lực</span>
-                    <span className={TH}>Mức KNL</span>
-                    <span className={TH}>Tỷ trọng trong kỳ</span>
-                    <span className={TH + N}>Yêu cầu</span>
-                    <span className={TH}>Tự đánh giá</span>
-                    <span className={TH}>Nhận xét</span>
-                  </div>
-                  {(sr.rows || []).map((r, i_r) => (
-                    <div key={i_r} className={r.cls}>
-                      <span className={TD}><b className="text-strong">{r.name}</b><br /><span className="small muted mono">{r.code}</span></span>
-                      <span className={TD}><span className="chip chip-plain">{r.lvl}</span></span>
-                      <span className={`${TD} flex gap-2 items-center`}><span className={BAR}><span className={BAR_I} style={css(r.wSt)} /></span><span className="small">{r.w}</span></span>
-                      <span className={TD + N}>{r.req}</span>
-                      <span className={`${TD} flex gap-1`}>
-                        {(r.levels || []).map((l, i_l) => (
-                          <button key={i_l} className={l.cls} type="button" onClick={l.pick} aria-pressed={l.on} aria-label={l.aria}>{l.n}</button>
-                        ))}
-                      </span>
-                      <span className={`${TD} small whitespace-normal leading-[1.45]`}>
-                        {r.hasCmt ? (
-                          <>
-                            {r.cmt}
-                          </>
-                        ) : null}
+                        {r.bad ? <span className="af-err text-xs">Chưa chọn mức</span> : null}
+                      </td>
+                      <td className="text-xs">
+                        {r.hasCmt ? r.cmt : null}
                         {r.canAddCmt ? (
-                          <button className={SUG} type="button" onClick={r.addCmt}>+ Chèn nhận xét gợi ý</button>
+                          <button className="link text-xs inline-flex items-center gap-1" type="button" onClick={r.addCmt}><Icon d={IC.plus} size={12} />Chèn nhận xét gợi ý</button>
                         ) : null}
-                      </span>
-                    </div>
+                      </td>
+                    </tr>
                   ))}
-                </div>
-                <div className="af">
-                  <span className="af-label">Nhận xét chung <span className="text-error">*</span></span>
-                  <input className={sr.ovCls} value={sr.overall} onChange={sr.setOverall} placeholder="Tự nhận xét chung về 6 tháng" aria-label="Nhận xét chung" />
-                  {sr.canEdit ? (
-                    <div className="flex gap-1.5 flex-wrap items-center">
-                      <span className="small muted">Chèn nhanh:</span>
-                      <button className={SUG} type="button" onClick={sr.sugOverall}>Hoàn thành tốt nhiệm vụ 6 tháng cuối năm…</button>
-                    </div>
-                  ) : null}
-                </div>
-                {sr.hasErr ? (
-                  <div className="border border-[#f3c7c7] bg-[#fff5f5] text-error rounded-lg py-2 px-3 text-xs flex gap-2.5 flex-wrap">
-                    <b>Còn {sr.errN} mục chưa hợp lệ:</b>
-                    {(sr.errs || []).map((e, i_e) => (
-                      <span key={i_e}>{e}</span>
-                    ))}
+                </tbody>
+              </table>
+              <div className="flex flex-col gap-2 px-4 py-3 border-t border-line">
+                <label className={FLD}>
+                  <span className={LBL}>Nhận xét chung <span className="text-error">*</span></span>
+                  <input className={'input' + (sr.ovBad ? ' invalid' : '')} value={sr.overall} onChange={sr.setOverall} readOnly={!sr.canEdit} placeholder="Tự nhận xét chung về 6 tháng" />
+                </label>
+                {sr.ovBad ? <span className="af-err text-xs">Chưa có Nhận xét chung</span> : null}
+                {sr.canEdit ? (
+                  <div className="flex gap-1.5 flex-wrap items-center">
+                    <span className="text-xs text-muted">Chèn nhanh</span>
+                    <button className={PICK(sr.sugOn)} type="button" onClick={sr.sugOverall}>Hoàn thành tốt nhiệm vụ 6 tháng cuối năm…</button>
                   </div>
                 ) : null}
-                <div className="actions-bar">
-                  <span className="small muted mr-auto">{sr.progress}</span>
-                  <button className="btn sm" type="button">Lưu nháp</button>
-                  <button className={sr.sendCls} type="button" onClick={sr.send}>{sr.sendLabel}</button>
-                </div>
               </div>
-            ) : null}
-            {v.knlApprove ? (
-              <div className="grid grid-cols-[320px_minmax(0,1fr)] gap-4 items-start">
-                <aside className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Danh sách phiếu">
-                  <div className="row-between"><span className="text-base text-strong font-semibold">Phiếu chờ duyệt</span><span className="chip chip-plain">{ap.n}</span></div>
-                  {ap.has ? (
-                    <ul className="mlist m-0">
-                      <li>
-                        <button className="on py-2.25 px-2.5" type="button">
-                          <span className="ml-body"><b>Phạm Thu Hà</b><small>5 KNL · gửi {ap.sentAt}</small></span>
-                          <span className="chip chip-info">Chờ duyệt</span>
-                        </button>
-                      </li>
-                    </ul>
+              <div className="flex items-start gap-2 px-4 py-3 border-t border-line bg-subtle-bg rounded-b-lg">
+                <div className="flex flex-col gap-1 min-w-0 mr-auto">
+                  <span className="text-xs text-muted">{sr.progress}</span>
+                  {sr.hasErr ? (
+                    <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs text-error" role="alert">
+                      <b className="font-semibold">Còn {sr.errN} mục chưa hợp lệ:</b>
+                      {(sr.errs || []).map((e) => <span key={e}>{e}</span>)}
+                    </div>
                   ) : null}
-                  {ap.none ? (
-                    <p className="small muted m-0">Không có phiếu nào chờ duyệt.</p>
-                  ) : null}
-                  <h4 className="mt-1 mb-0 mx-0 text-sm text-strong font-semibold">Đã xử lý</h4>
+                </div>
+                <button className="btn sm" type="button">Lưu nháp</button>
+                <button className="btn sm primary" type="button" disabled={!sr.canEdit} onClick={sr.send}>{sr.sendLabel}</button>
+              </div>
+            </section>
+          ) : null}
+
+          {v.knlApprove ? (
+            <div className="grid grid-cols-[280px_minmax(0,1fr)] gap-4 items-start">
+              <aside className={PANEL} aria-label="Danh sách phiếu">
+                <div className={PH}><h2 className={TTL}>Phiếu chờ duyệt</h2><span className="tab-count ml-auto">{ap.n}</span></div>
+                {ap.has ? (
+                  <button className={QI(true)} type="button" aria-current="true">
+                    <span className="flex flex-col gap-0.5 flex-1 min-w-0">
+                      <span className="text-sm font-medium text-strong">Phạm Thu Hà</span>
+                      <small className="text-xs text-muted">5 KNL · gửi {ap.sentAt}</small>
+                    </span>
+                    <span className="chip chip-info flex-none">Chờ duyệt</span>
+                  </button>
+                ) : null}
+                {ap.none ? <p className="m-0 px-4 py-3 text-xs text-muted">Không có phiếu nào chờ duyệt.</p> : null}
+                <div className={SEC}>
+                  <h3 className={TTL}>Đã xử lý</h3>
                   <ul className={TL}>
-                    {(ap.done || []).map((d, i_d) => (
-                      <li key={i_d} className={TL_LI}><span className={d.dot} /><b>{d.who}</b> · {d.what}<br /><span className="muted">{d.at}</span></li>
+                    {(ap.done || []).map((d, i) => (
+                      <li key={i} className={TL_LI}><span className={d.dot} /><b className="font-semibold text-strong">{d.who}</b> · {d.what}<br /><span className="text-muted">{d.at}</span></li>
                     ))}
                   </ul>
-                </aside>
-                <div className="card flex flex-col gap-3 py-4 px-4.5">
-                  {ap.none ? (
-                    <div className="flex flex-col items-center text-center gap-2.5 py-9 px-5">
-                      <span className="w-12 h-12 rounded-lg bg-primary-50 text-primary inline-flex items-center justify-center">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M4 13h4l2 3h4l2-3h4M4 13l2-8h12l2 8v6H4z" />
-                        </svg>
-                      </span>
-                      {" "}
-                      <b className="text-base text-strong">Chưa có phiếu KNL nào chờ duyệt</b>
-                      <p className="small muted m-0 max-w-115">Phiếu xuất hiện ở đây khi chuyên viên trong phòng gửi phiếu tự đánh giá.</p>
-                      <div className="actions-bar justify-center"><button className="btn sm" type="button" onClick={ap.goSelf}>Mở phiếu tự đánh giá</button></div>
+                </div>
+              </aside>
+              <section className={PANEL} aria-label="Phiếu đang xét">
+                {ap.none ? (
+                  <div className="p-6">
+                    <EmptyState title="Chưa có phiếu KNL nào chờ duyệt" action={<button className="btn sm" type="button" onClick={ap.goSelf}>Mở phiếu tự đánh giá</button>}>
+                      Phiếu xuất hiện ở đây khi chuyên viên trong phòng gửi phiếu tự đánh giá.
+                    </EmptyState>
+                  </div>
+                ) : null}
+                {ap.has ? (
+                  <>
+                    <div className={PH}>
+                      <h2 className="m-0 text-base font-semibold text-strong">Phạm Thu Hà</h2>
+                      <span className="chip chip-info">Chờ duyệt</span>
+                      <span className="text-xs text-muted">Đánh giá KNL 6 tháng cuối năm 2026</span>
                     </div>
-                  ) : null}
-                  {ap.has ? (
-                    <>
-                      <div className="flex gap-2 items-center flex-wrap">
-                        <div>
-                          <h3 className="m-0">Phạm Thu Hà</h3>
-                          <p className="small muted mt-0.5 mb-0 mx-0">Gửi {ap.sentAt} · Đánh giá KNL 6 tháng cuối năm 2026</p>
-                        </div>
-                        <span className="grow" />
-                        <span className="chip chip-info">Chờ duyệt</span>
-                      </div>
-                      <p className="small m-0"><b>Tự nhận xét:</b> {ap.overall}</p>
-                      <div className="border border-line rounded-lg bg-white overflow-hidden min-w-0">
-                        <div className={`${ROW_H} grid-cols-[minmax(0,1.15fr)_58px_64px_76px_68px_150px_minmax(0,1.25fr)]`}>
-                          <span className={TH}>Khung năng lực</span>
-                          <span className={TH}>Mức</span>
-                          <span className={TH + N}>Yêu cầu</span>
-                          <span className={TH + N}>Tự đánh giá</span>
-                          <span className={TH + N}>Kỳ trước</span>
-                          <span className={TH}>Mức duyệt</span>
-                          <span className={TH}>Nhận xét của lãnh đạo</span>
-                        </div>
-                        {(ap.rows || []).map((r, i_r) => (
-                          <div key={i_r} className={`${ROW} grid-cols-[minmax(0,1.15fr)_58px_64px_76px_68px_150px_minmax(0,1.25fr)]`}>
-                            <span className={TD}><b className="text-strong">{r.name}</b></span>
-                            <span className={TD}><span className="chip chip-plain">{r.lvl}</span></span>
-                            <span className={TD + N}>{r.req}</span>
-                            <span className={TD + N}>{r.self}</span>
-                            <span className={TD + N}>{r.prev}</span>
-                            <span className={`${TD} inline-flex gap-1.5 items-center`}>
-                              <button className={LV + LV_OFF + ' cursor-pointer'} type="button" onClick={r.dec} aria-label="Giảm mức">−</button>
-                              <b className="min-w-4.5 text-center text-base text-strong">{r.ok}</b>
-                              <button className={LV + LV_OFF + ' cursor-pointer'} type="button" onClick={r.inc} aria-label="Tăng mức">+</button>
-                              <span className={r.diffCls}>{r.diff}</span>
-                            </span>
-                            <span className={`${TD} small muted whitespace-normal leading-[1.45]`}>{r.cmt}</span>
-                          </div>
+                    <div className="px-4 py-3 bg-subtle-bg border-b border-line">
+                      <Stepper steps={ap.route} current={1} label="Tuyến duyệt phiếu" />
+                    </div>
+                    <p className="m-0 px-4 py-3 text-sm"><span className="text-muted">Tự nhận xét:</span> {ap.overall}</p>
+                    <table className={`${TBL} border-t border-line`}>
+                      <colgroup><col /><col className="w-18" /><col className="w-18" /><col className="w-22" /><col className="w-20" /><col className="w-36" /><col /></colgroup>
+                      <thead>
+                        <tr><th>Khung năng lực</th><th>Mức</th><th className={NUM}>Yêu cầu</th><th className={NUM}>Tự đánh giá</th><th className={NUM}>Kỳ trước</th><th>Mức duyệt</th><th>Nhận xét của lãnh đạo</th></tr>
+                      </thead>
+                      <tbody>
+                        {(ap.rows || []).map((r) => (
+                          <tr key={r.id} className={r.changed ? '[&>td]:bg-primary-50' : ''}>
+                            <td className="font-medium text-strong">{r.name}</td>
+                            <td><span className="chip chip-plain">{r.lvl}</span></td>
+                            <td className={NUM}>{r.req}</td>
+                            <td className={NUM}>{r.self}</td>
+                            <td className={NUM}>{r.prev}</td>
+                            <td>
+                              <div className="flex items-center gap-1.5">
+                                <button className={PM} type="button" onClick={r.dec} aria-label={'Giảm mức ' + r.name}><Icon d={ICON_MINUS} size={14} /></button>
+                                <b className="min-w-4.5 text-center text-base font-semibold text-strong tabular-nums">{r.ok}</b>
+                                <button className={PM} type="button" onClick={r.inc} aria-label={'Tăng mức ' + r.name}><Icon d={IC.plus} size={14} /></button>
+                                <span className={r.diffCls}>{r.diff}</span>
+                              </div>
+                            </td>
+                            <td className="text-xs text-muted">{r.cmt}</td>
+                          </tr>
                         ))}
-                      </div>
-                      <div className="flex flex-col gap-2.5 border-t border-t-line pt-3">
-                        <div className="row-between">
-                          <span className="small muted">{ap.changed}</span>
-                          <span className="flex gap-2">
-                            <button className={ap.retCls} type="button" onClick={ap.pickRet}>Trả lại</button>
-                            <button className={ap.okCls} type="button" onClick={ap.pickOk}>Hoàn tất</button>
-                          </span>
-                        </div>
-                        {ap.isRet ? (
-                          <div className="af">
-                            <span className="af-label">Lý do trả lại <span className="text-error">*</span></span>
-                            <input className={ap.retInputCls} value={ap.ret} onChange={ap.setRet} placeholder="Người gửi thấy lý do này trên phiếu của mình" aria-label="Lý do trả lại" />
-                            <div className="flex gap-1.5 flex-wrap items-center">
-                              <span className="small muted">Chèn nhanh:</span>
-                              {(ap.retSugs || []).map((s, i_s) => (
-                                <button key={i_s} className={SUG} type="button" onClick={s.pick}>{s.t}</button>
-                              ))}
+                      </tbody>
+                    </table>
+                    <div className="flex items-center gap-2 px-4 py-3 border-t border-line bg-subtle-bg rounded-b-lg">
+                      <span className="text-xs text-muted mr-auto">{ap.changed}</span>
+                      <button className="btn sm" type="button" onClick={ap.pickRet}>Trả lại</button>
+                      <button className="btn sm primary" type="button" onClick={ap.pickOk}>Hoàn tất</button>
+                    </div>
+                  </>
+                ) : null}
+              </section>
+            </div>
+          ) : null}
+
+          {v.knlHist ? (
+            <>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs text-muted">Người</span>
+                <div className="segmented" role="radiogroup" aria-label="Chọn người">
+                  {(kh.people || []).map((p) => (
+                    <button key={p.id} className={p.on ? 'on' : ''} type="button" role="radio" aria-checked={p.on} onClick={p.pick}>{p.label}</button>
+                  ))}
+                </div>
+                <button className="btn sm ml-auto" type="button"><Icon d={ICON_DL} size={14} />Xuất Excel</button>
+              </div>
+              {kpiStrip(kh.kpis)}
+              <section className={PANEL} aria-label="Mức KNL theo kỳ">
+                <div className={PH}><h2 className={TTL}>Mức KNL theo kỳ · {kh.label}</h2></div>
+                <table className={TBL}>
+                  <colgroup><col className="w-56" />{(kh.periods || []).map((p) => <col key={p.name} />)}</colgroup>
+                  <thead>
+                    <tr>
+                      <th>Khung năng lực</th>
+                      {(kh.periods || []).map((p) => (
+                        <th key={p.name} className={p.isNew ? 'bg-primary-50' : ''}>
+                          <span className="block font-semibold text-strong">{p.name}</span>
+                          <span className="block font-normal tabular-nums">{p.range}</span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(kh.rows || []).map((r) => (
+                      <tr key={r.id}>
+                        <td className="font-medium text-strong">{r.name}</td>
+                        {r.cells.map((c, i) => (
+                          <td key={i} className={c.isNew ? 'bg-primary-50' : ''}>
+                            <div className="flex items-center gap-2">
+                              <span className={BAR}><span className={BAR_I} style={{ width: c.w }} /></span>
+                              <b className="w-4 text-right font-semibold text-strong tabular-nums">{c.v}</b>
                             </div>
-                            {ap.err ? (
-                              <span className="af-err">Nhập lý do trả lại trước khi xác nhận.</span>
-                            ) : null}
-                          </div>
-                        ) : null}
-                        {ap.isOk ? (
-                          <p className="small m-0">Mức duyệt sẽ được ghi vào Lịch sử KNL. Người gửi thấy các mức đã được sửa so với tự đánh giá.</p>
-                        ) : null}
-                        {ap.hasDec ? (
-                          <div className="actions-bar">
-                            <button className="btn sm" type="button" onClick={ap.cancel}>Hủy</button>
-                            <button className={ap.confirmCls} type="button" onClick={ap.confirm}>{ap.confirmLabel}</button>
-                          </div>
-                        ) : null}
-                      </div>
-                    </>
-                  ) : null}
-                </div>
-              </div>
-            ) : null}
-            {v.knlHist ? (
-              <>
-                <div className="p-0 border-0 flex gap-1.5 items-center flex-wrap border-b-line">
-                  <span className="small muted">Người:</span>
-                  {(kh.people || []).map((p, i_p) => (
-                    <button key={i_p} className={p.cls} type="button" onClick={p.pick}>{p.label}</button>
-                  ))}
-                  <span className="grow" />
-                  <button className="btn sm" type="button">Xuất Excel</button>
-                </div>
-                <div className="grid grid-cols-3 gap-3">
-                  {(kh.kpis || []).map((k, i_k) => (
-                    <div key={i_k} className={KPI}><small className={KPI_S}>{k.l}</small><b className={KPI_B}>{k.v}</b><small className={KPI_S}>{k.s}</small></div>
-                  ))}
-                </div>
-                <div className="grid grid-cols-3 gap-3.5">
-                  {(kh.periods || []).map((p, i_p) => (
-                    <div key={i_p} className={p.cls}>
-                      <div className="row-between"><b className="text-strong text-sm">{p.name}</b><small className="muted">{p.range}</small></div>
-                      {(p.bars || []).map((b, i_b) => (
-                        <div key={i_b} className={HB}>
-                          <span className="overflow-hidden whitespace-nowrap text-ellipsis" title={b.name}>{b.name}</span>
-                          <span className={BAR}><span className={BAR_I} style={css(b.st)} /></span>
-                          <b>{b.v}</b>
-                        </div>
-                      ))}
-                      <small className="muted">{p.foot}</small>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : null}
-            {dlg.open ? (
-              <div className="absolute -inset-2 z-[9] bg-[rgb(20_24_32_/_.26)] rounded-2xl flex justify-center items-start py-11.5 px-5">
-                <div className="w-135 max-w-full bg-white rounded-2xl [box-shadow:0_24px_60px_rgb(16_24_40_/_.25)] py-4.5 px-5 flex flex-col gap-3" role="dialog" aria-label={dlg.title}>
-                  <div className="row-between">
-                    <h3 className="m-0">{dlg.title}</h3>
-                    <button className="icon-btn w-7 h-7" type="button" aria-label="Đóng hộp thoại" onClick={dlg.close}>✕</button>
-                  </div>
-                  <p className="small m-0">{dlg.desc}</p>
-                  <ul className={CHECKS}>
-                    {(dlg.checks || []).map((c, i_c) => (
-                      <li key={i_c} className={CHECK_LI[c.cls]}><span className={CHECK_MARK[c.cls]}>{c.mark}</span><span>{c.t}</span></li>
+                          </td>
+                        ))}
+                      </tr>
                     ))}
-                  </ul>
-                  <div className="af">
-                    <span className="af-label">Lý do <span className="text-error">*</span></span>
-                    {" "}
-                    <input className={dlg.inputCls} value={dlg.reason} onChange={dlg.setReason} placeholder="Nhập lý do, ghi vào Lịch sử kỳ" aria-label="Lý do" />
-                    <div className="flex gap-1.5 flex-wrap items-center">
-                      <span className="small muted">Chèn nhanh:</span>
-                      {(dlg.sugs || []).map((s, i_s) => (
-                        <button key={i_s} className={SUG} type="button" onClick={s.pick}>{s.t}</button>
-                      ))}
-                      <button className={SUG} type="button" onClick={dlg.clear}>Xóa lý do</button>
-                    </div>
-                    {dlg.err ? (
-                      <span className="af-err">{dlg.errText}</span>
-                    ) : null}
-                  </div>
-                  <div className="actions-bar">
-                    <button className="btn sm" type="button" onClick={dlg.close}>Hủy</button>
-                    <button className={dlg.okCls} type="button" onClick={dlg.ok}>{dlg.okLabel}</button>
-                  </div>
-                </div>
-              </div>
-            ) : null}
-          </div>
+                  </tbody>
+                  <tfoot>
+                    <tr className={ROW_TOT}>
+                      <td className="text-xs">Kết quả kỳ</td>
+                      {(kh.periods || []).map((p) => <td key={p.name} className="text-xs">{p.foot}</td>)}
+                    </tr>
+                  </tfoot>
+                </table>
+              </section>
+            </>
+          ) : null}
         </div>
       </main>
+      <Modal open={dlg.open} title={dlg.title} onClose={dlg.close} width={520}
+        footer={<>
+          <button className="btn" type="button" onClick={dlg.close}>Hủy</button>
+          <button className={'btn primary' + (dlg.blocked ? ' opacity-50 cursor-not-allowed' : '')} type="button" aria-disabled={dlg.blocked || undefined} onClick={dlg.ok}>{dlg.okLabel}</button>
+        </>}>
+        <div className="flex flex-col gap-3 text-sm text-fg">
+          <p className="m-0">{dlg.desc}</p>
+          {checkList(dlg.checks)}
+          <div className={FLD}>
+            <label className={LBL} htmlFor="gv-eval-reason">Lý do <span className="text-error">*</span></label>
+            <input id="gv-eval-reason" className={'input' + (dlg.invalid ? ' invalid' : '')} value={dlg.reason} onChange={dlg.setReason} placeholder="Nhập lý do, ghi vào Lịch sử kỳ" />
+            {dlg.err ? <span className="af-err text-xs">{dlg.errText}</span> : null}
+          </div>
+          <div className="flex gap-1.5 flex-wrap items-center">
+            <span className="text-xs text-muted">Chèn nhanh</span>
+            {(dlg.sugs || []).map((o) => (
+              <button key={o.t} className={PICK(o.on)} type="button" onClick={o.pick}>{o.t}</button>
+            ))}
+            <button className="btn sm ghost" type="button" onClick={dlg.clear}>Xóa lý do</button>
+          </div>
+        </div>
+      </Modal>
+      <ConfirmDialog open={v.knlApprove && ap.isRet} title="Trả lại phiếu của Phạm Thu Hà?" confirm="Xác nhận trả lại" danger onConfirm={ap.confirm} onClose={ap.cancel}>
+        <div className={FLD}>
+          <label className={LBL} htmlFor="gv-eval-ret">Lý do trả lại <span className="text-error">*</span></label>
+          <input id="gv-eval-ret" className={'input' + (ap.err ? ' invalid' : '')} value={ap.ret} onChange={ap.setRet} placeholder="Người gửi thấy lý do này trên phiếu của mình" />
+          {ap.err ? <span className="af-err text-xs">Nhập lý do trả lại trước khi xác nhận.</span> : null}
+        </div>
+        <div className="flex gap-1.5 flex-wrap">
+          {(ap.retSugs || []).map((o) => (
+            <button key={o.t} className={PICK(o.on)} type="button" onClick={o.pick}>{o.t}</button>
+          ))}
+        </div>
+      </ConfirmDialog>
+      <ConfirmDialog open={v.knlApprove && ap.isOk} title="Hoàn tất phiếu của Phạm Thu Hà?" confirm="Xác nhận hoàn tất" onConfirm={ap.confirm} onClose={ap.cancel}>
+        <p className="m-0">Mức duyệt sẽ được ghi vào Lịch sử KNL. Người gửi thấy các mức đã được sửa so với tự đánh giá.</p>
+        <p className="m-0 text-muted">{ap.changed}.</p>
+      </ConfirmDialog>
+      {toast.show ? <Toast key={toast.text} onDone={toast.close} ms={5000}>{toast.text}</Toast> : null}
       <button className="chat-fab" type="button" aria-label="Mở trợ lý">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 5h16v11H8l-4 4z" />

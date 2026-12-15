@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
+import { PageHeader, Badge, HelpTip, Stepper, ConfirmDialog, EmptyState, Toast, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -132,61 +133,74 @@ const AFTER = {
 const PRIOS = ['Thấp', 'Trung bình', 'Cao', 'Khẩn'];
 const GHD = [{ d: '08/12/2026', label: '08/12', day: 38 }, { d: '10/12/2026', label: '10/12 · đề xuất', day: 40 }, { d: '12/12/2026', label: '12/12', day: 42 }];
 /* ---------- Lớp Tailwind dùng chung trong màn ---------- */
-// Đặt lại phông của nút theo phần tử cha (không có preflight).
-const FONT_INH = '[font-family:inherit] [font-size:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit]';
-// Thẻ loại hồ sơ ở đầu trang; on là thẻ đang mở, zero là loại không còn hồ sơ chờ.
-const qc = (on, zero) => `flex flex-col gap-0.75 py-2.75 px-3.25 border-[1.5px] rounded-lg ${FONT_INH} text-left cursor-pointer text-fg`
-  + (on ? ' border-primary bg-primary-50 [box-shadow:0_0_0_3px_rgb(23_70_162_/_.08)]' : ' border-line-strong bg-white hover:border-primary-200' + (zero ? ' opacity-62' : ''));
-const CNT = 'ml-auto min-w-6 h-5.5 px-1.75 rounded-full text-xs font-bold inline-flex items-center justify-center';
+// Khung, đầu khung, tiêu đề khối.
+const PANEL = 'border border-line rounded-lg bg-white min-w-0';
+const PH = 'flex items-center gap-2 px-4 py-3 border-b border-line';
+const HD = 'm-0 text-sm font-semibold text-strong';
+// Bảng trong khung: cột đầu và cột cuối thẳng lề 16px với nội dung khung.
+const TBL = 'table small w-full table-fixed [&_th:first-child]:pl-4 [&_td:first-child]:pl-4 [&_th:last-child]:pr-4 [&_td:last-child]:pr-4';
 // Mục trong danh sách hồ sơ; on là hồ sơ đang xem.
-const it = (on) => `flex flex-col gap-0.5 w-full py-2 px-2.5 border-0 rounded-lg ${FONT_INH} text-left cursor-pointer text-fg `
-  + (on ? 'bg-primary-50 [box-shadow:inset_3px_0_0_#1746a2]' : 'bg-transparent hover:bg-bg');
-// Trường của biểu mẫu: ô trường và nhãn.
-const FLD = 'flex flex-col gap-1.25 min-w-0';
+const it = (on) => 'flex flex-col gap-0.5 w-full py-2 px-3 [font-family:inherit] border-0 rounded-md text-left cursor-pointer text-fg '
+  + (on ? 'bg-primary-50 [box-shadow:inset_3px_0_0_var(--primary)]' : 'bg-transparent hover:bg-hover');
+// Trường chỉ đọc và trường của biểu mẫu: nhãn, giá trị.
+const FLD = 'flex flex-col gap-1 min-w-0';
 const LBL = 'text-sm font-medium text-fg flex gap-1.5 items-center flex-wrap';
-// Nút của nhóm lựa chọn; on là đang chọn.
-const seg = (on) => 'h-8 py-0 px-2.75 border rounded-md [font-family:inherit] [font-style:inherit] leading-[inherit] text-xs cursor-pointer'
-  + (on ? ' border-primary bg-primary-50 text-primary font-semibold' : ' border-line-strong bg-white text-fg [font-weight:inherit]');
-const SEG = 'flex gap-1 flex-wrap';
-// Ma trận tỷ lệ thành viên theo KNL (Đề xuất). Ô hàng tiêu đề và hàng tổng có nền xám; hàng tổng không có viền dưới.
-const MR = 'grid grid-cols-[150px_repeat(2,minmax(0,1fr))] text-xs';
-const MC0 = 'py-1.75 px-2.25 border-r border-r-[#f1f2f5] last:border-r-0 flex flex-col justify-center min-w-0';
-const MC = MC0 + ' border-b border-b-line';
-const MC_H = MC + ' bg-subtle-bg text-subtle font-medium text-xs';
-const MC_F = MC0 + ' bg-subtle-bg';
-// Bảng so sánh của hồ sơ Điều chỉnh: cột nội dung, cột trước (đỏ nhạt), cột sau (xanh nhạt).
-const DR = 'grid grid-cols-[118px_minmax(0,1fr)_minmax(0,1fr)] text-xs leading-[1.5]';
-const DC = 'py-2 px-2.5 border-b border-b-line border-r border-r-[#f1f2f5] last:border-r-0 min-w-0';
-const DC_H = DC + ' bg-subtle-bg text-subtle font-medium text-xs';
-// Sao chấm điểm; ro là sao chỉ đọc (tự đánh giá), on là sao được tô.
-const star = (ro, on) => 'h-7.5 border-0 bg-transparent leading-none p-0'
-  + (ro ? ' w-5.5 text-lg cursor-default' : ' w-7.5 text-xl cursor-pointer') + (on ? ' text-[#e0a100]' : ' text-[#d5dae2]');
-// Khung chấm sao; bad là duyệt khi chưa chấm.
-const rate = (bad) => 'flex flex-col gap-1 border rounded-xl py-2.5 px-3' + (bad ? ' border-[#f0b3b3] bg-[#fff8f8]' : ' border-line');
-// Dòng tệp đính kèm, ô đuôi tệp tô màu theo loại.
-const FILE = 'flex gap-2.5 items-center py-1.75 px-2.5 border border-line rounded-lg text-xs';
-const EXT_B = 'w-7.5 h-7.5 rounded-lg inline-flex items-center justify-center text-xs font-bold flex-none min-w-0';
-const EXT = { x: EXT_B + ' bg-success-bg text-success', p: EXT_B + ' bg-error-bg text-error', w: EXT_B + ' bg-primary-100 text-primary' };
-// Ô ngày (Gia hạn): hạn cũ và hạn đề xuất.
-const DBOX = 'border rounded-xl py-2.5 px-3 flex flex-col gap-0.75';
-const DBOX_SMALL = 'text-xs text-muted';
-const DBOX_B = 'text-xl font-bold tabular-nums';
-// Khung xem trước kết quả sau khi duyệt.
-const PREV = 'border border-dashed border-[#e0b25c] rounded-xl bg-warning-bg py-2.25 px-3 text-xs leading-[1.5] text-warning flex gap-2 items-start';
-// Cột phải: thẻ Quyết định, thẻ Lịch sử.
-const SIDE = 'card flex flex-col gap-3 p-4';
-const SIDE_H3 = 'm-0 text-base';
-// Dòng lịch sử: chấm tròn bên trái tô màu theo loại, vạch nối xuống dòng sau (trừ dòng cuối).
-const TL_LI = "relative pb-3 pl-5.5 text-xs leading-[1.45] before:content-[''] before:absolute before:left-1.5 before:top-3.5 before:bottom-0 before:w-0.5 before:bg-line-strong last:before:hidden";
-const TL_I = 'absolute left-0 top-0.75 rounded-full [box-shadow:0_0_0_3px_#fff]';
+const VAL = 'm-0 text-sm text-fg leading-[1.5]';
+// Phần tiếp theo trong khung chi tiết, tách bằng đường kẻ.
+const SEC = 'flex flex-col gap-3 px-4 py-4 border-t border-line';
+// Giá trị trước (gạch, đỏ) và sau (xanh) trong bảng so sánh.
+const DIFF_A = 'bg-error-bg text-error line-through rounded-sm py-0 px-1';
+const DIFF_B = 'bg-success-bg text-success rounded-sm py-0 px-1';
+// Tệp đính kèm: ô đuôi tệp trung tính.
+const EXT = 'w-7 h-7 rounded-md inline-flex items-center justify-center text-xs font-semibold flex-none bg-sunken text-subtle';
+// Dòng lịch sử: chấm tròn bên trái theo loại, vạch nối xuống dòng sau (trừ dòng cuối).
+const TL_LI = "relative pb-3 pl-5.5 text-sm leading-[1.45] text-fg before:content-[''] before:absolute before:left-[5.5px] before:top-4 before:bottom-0 before:w-px before:bg-line-strong last:before:hidden last:pb-0";
+const TL_I = 'absolute left-0 top-1 rounded-full w-3 h-3';
 const TL_DOT = {
-  ok: TL_I + ' w-3.5 h-3.5 bg-[#22a06b]',
-  cur: TL_I + ' w-3.5 h-3.5 bg-primary',
-  err: TL_I + ' w-3.5 h-3.5 bg-[#d14343]',
-  flow: TL_I + ' w-3.5 h-3.5 bg-[#e0a100]',
-  wait: TL_I + ' w-2.5 h-2.5 bg-white border-2 border-dashed border-line-strong'
+  ok: TL_I + ' bg-success',
+  cur: TL_I + ' bg-primary',
+  err: TL_I + ' bg-error',
+  flow: TL_I + ' bg-white border-2 border-faint',
+  wait: TL_I + ' bg-white border-2 border-dashed border-line-strong'
 };
+const STAR_D = 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z';
+const ICON_LOCK = 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3';
+const ICON_ARROW = 'M5 12h14M13 6l6 6-6 6';
+const OTHER = [['Phê duyệt dự án', 1, '#/GvProjectFlow'], ['Hoàn thành việc chi tiết', 2, '#/GvProjectFlow'], ['Xét duyệt phiếu KNL', 0, '#/GvEvaluation'], ['Duyệt K', 3, '#/GvReportK'], ['Hồi tố', 0, '#/GvTaskForm']];
 const readVal = (e) => (typeof e === 'string' ? e : (e && e.target && typeof e.target.value === 'string' ? e.target.value : ''));
+// Ngôi sao chấm điểm (tô hoặc rỗng).
+function Star({ on, size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={on ? 'text-warning-solid' : 'text-line-strong'}>
+      <path d={STAR_D} fill="currentColor" />
+    </svg>
+  );
+}
+
+const HELP = (
+  <>
+    <h3>Hồ sơ chờ duyệt</h3>
+    <p>Xử lý bốn loại hồ sơ công việc của phòng: xem nội dung, sửa phần được phép, rồi Duyệt hoặc Trả lại kèm lý do. Số trên mỗi thẻ là hồ sơ đang chờ bạn duyệt.</p>
+    <dl>
+      <dt>Duyệt công việc</dt><dd>Hồ sơ "Đề xuất công việc"</dd>
+      <dt>Điều chỉnh</dt><dd>Hồ sơ "Điều chỉnh công việc"</dd>
+      <dt>Hoàn thành</dt><dd>Hồ sơ "Hoàn thành công việc"</dd>
+      <dt>Gia hạn</dt><dd>Hồ sơ "Gia hạn công việc"</dd>
+    </dl>
+    <h3>Quyết định</h3>
+    <ul>
+      <li>Chỉ có Duyệt hoặc Trả lại. Trả lại bắt buộc lý do; duyệt hoàn thành cần chấm sao.</li>
+      <li>Quyết định không hoàn tác: hồ sơ khóa, mọi thay đổi tiếp theo phải là hồ sơ mới.</li>
+      <li>Sau khi duyệt, luồng áp kết quả cập nhật công việc và báo người liên quan. Không luồng hay trợ lý nào duyệt thay người.</li>
+    </ul>
+    <h3>Sửa trước khi duyệt</h3>
+    <p>Với đề xuất, bạn điều chỉnh được Ưu tiên, Hạn và thành viên trước khi duyệt. Mỗi chỗ sửa được ghi vào lịch sử hồ sơ.</p>
+    <h3>Gia hạn</h3>
+    <p>Mỗi việc chỉ có một hồ sơ gia hạn đang chờ; ngày đề xuất phải sau hạn cũ. Bạn có thể duyệt ngày khác ngày đề xuất.</p>
+    <h3>Hàng chờ khác</h3>
+    <p>Phê duyệt dự án, hoàn thành việc chi tiết, phiếu KNL, K và hồi tố được duyệt ở màn riêng. Tổng mọi hàng chờ là số trên menu.</p>
+  </>
+);
 
 function useGvApprovals() {
   const [state, setState] = useMergeState(() => ({}));
@@ -230,6 +244,15 @@ function useGvApprovals() {
     if (d === 'ok') hist.push(H('flow', AFTER[tab].flow, '04/12 10:30 · tự động'));
   }
   const stLabel = d ? (d === 'ok' ? 'Đã duyệt' : 'Đã trả lại') : cur.st;
+  // Các bước của hồ sơ đang xem.
+  let steps, step;
+  if (cur.kind === 'wait') {
+    steps = [{ label: 'Mở lại công việc', sub: '02/12' }, { label: 'Chủ trì gửi hồ sơ', sub: cur.who }, { label: 'Lãnh đạo phòng duyệt', sub: 'Nguyễn Văn An' }]; step = 1;
+  } else if (stLabel === 'Đã trả lại') {
+    steps = [{ label: 'Gửi hồ sơ', sub: cur.who }, { label: 'Lãnh đạo phòng trả lại', sub: 'Nguyễn Văn An' }, { label: 'Sửa và gửi lại', sub: cur.who }]; step = 2;
+  } else {
+    steps = [{ label: 'Gửi hồ sơ', sub: cur.who }, { label: 'Lãnh đạo phòng duyệt', sub: 'Nguyễn Văn An' }, { label: 'Áp kết quả', sub: 'Tự động' }]; step = stLabel === 'Đã duyệt' ? 3 : 1;
+  }
   const pendingN = (t) => ITEMS[t].filter((x) => x.pending && !dec[x.id]).length;
   let secSeen = '';
   const items = list.map((x) => {
@@ -237,41 +260,42 @@ function useGvApprovals() {
     const st = xd ? (xd === 'ok' ? 'Đã duyệt' : 'Đã trả lại') : x.st;
     const hasSec = x.sec !== secSeen; secSeen = x.sec;
     const sm = { ...selMap };
-    return { id: x.id, title: x.title, who: x.who, when: x.when, st, chip: CHIP[st], sec: x.sec, hasSec, cls: it(x.id === cur.id), pick: () => { sm[tab] = x.id; setState({ sel: sm, err: '' }); } };
+    return { id: x.id, title: x.title, who: x.who, when: x.when, st, chip: CHIP[st], sec: x.sec, hasSec, on: x.id === cur.id, cls: it(x.id === cur.id), pick: () => { sm[tab] = x.id; setState({ sel: sm, err: '' }); } };
   });
+  // Bấm Duyệt / Trả lại: kiểm lý do, sao; đạt thì hỏi xác nhận vì quyết định không hoàn tác.
   const decide = (kind) => {
     if (kind === 'back' && !reason.trim()) { setState({ err: cur.id, errKind: 'reason' }); return; }
     if (kind === 'ok' && tab === 'ht' && !stars) { setState({ err: cur.id, errKind: 'stars' }); return; }
-    setState({ dec: { ...dec, [cur.id]: kind }, err: '' });
+    setState({ ask: kind, err: '' });
   };
+  const toastId = s.toast || '';
   return {
     nav: gvNav('gvinbox', 'ld'),
     who: WHO6.ld,
     tabLabel: TABS.find((t) => t.id === tab).label,
-    tabs: TABS.map((t) => { const n = pendingN(t.id); return { ...t, count: n, cntCls: CNT + (n ? ' bg-error-bg text-error' : ' bg-sunken text-muted'), on: t.id === tab, cls: qc(t.id === tab, !n), pick: () => setState({ tab: t.id, err: '' }) }; }),
+    tabs: TABS.map((t) => ({ ...t, count: pendingN(t.id), on: t.id === tab, pick: () => setState({ tab: t.id, err: '' }) })),
     pendingText: pendingN(tab) + ' chờ tôi duyệt',
     noPending: pendingN(tab) === 0 && !list.some((x) => x.pending),
     emptyText: 'Không có yêu cầu điều chỉnh nào chờ duyệt.',
     items,
-    cur: { code: cur.id, title: cur.title, st: stLabel, chip: CHIP[stLabel], meta: cur.meta.map(([k, v]) => ({ k, v })), kv: (cur.kv || []).map(([k, v]) => ({ k, v })) },
-    hasResult: !!d, resultCls: d === 'ok' ? 'banner ok' : 'banner err', resultText: d ? RES[tab][d] : '',
+    cur: { code: cur.id, title: cur.title, st: stLabel, chip: CHIP[stLabel], meta: cur.meta.map(([k, v]) => ({ k, v })), kv: (cur.kv || []).map(([k, v]) => ({ k, v })), steps, step },
     isDx: cur.kind === 'dx', isDc: cur.kind === 'dc', isWait: cur.kind === 'wait', isHt: cur.kind === 'ht', isGh: cur.kind === 'gh', isDone: cur.kind === 'done',
     dx: {
-      prios: PRIOS.map((p) => ({ label: p, on: p === prio, cls: seg(p === prio), pick: () => { if (pending) setState({ prio: p }); } })),
-      hans: ['31/12/2026', '26/12/2026'].map((h, i) => ({ label: h + (i === 0 ? ' · đề xuất' : ''), on: h === han, cls: seg(h === han), pick: () => { if (pending) setState({ han: h }); } })),
+      prios: PRIOS.map((p) => ({ label: p, on: p === prio, pick: () => { if (pending) setState({ prio: p }); } })),
+      hans: ['31/12/2026', '26/12/2026'].map((h, i) => ({ label: h + (i === 0 ? ' · đề xuất' : ''), on: h === han, pick: () => { if (pending) setState({ han: h }); } })),
       prioEdited: prio !== 'Trung bình', hanEdited: han !== '31/12/2026', memEdited: addHa,
       members: [{ name: 'Lê Minh Tâm', role: 'Chủ trì' }].concat(addHa ? [{ name: 'Phạm Thu Hà', role: 'Phối hợp' }] : []),
-      haLabel: addHa ? 'Bỏ Phạm Thu Hà' : '+ Thêm Phối hợp',
+      haLabel: addHa ? 'Bỏ Phạm Thu Hà' : 'Thêm Phối hợp', haAdd: !addHa,
       toggleHa: () => { if (pending) setState({ addHa: !addHa }); },
       rows: [{ name: 'Lê Minh Tâm', role: 'Chủ trì', a: '100%', b: addHa ? '60%' : '100%' }].concat(addHa ? [{ name: 'Phạm Thu Hà', role: 'Phối hợp', a: '0%', b: '40%' }] : []),
-      editTitle: edits.length ? 'Bạn đã sửa ' + edits.length + ' chỗ so với bản đề xuất' : 'Bạn có thể điều chỉnh Ưu tiên, Hạn và thành viên trước khi duyệt. Thay đổi được ghi vào lịch sử hồ sơ.',
-      edits
+      editTitle: edits.length ? 'Bạn đã sửa ' + edits.length + ' chỗ so với bản đề xuất' : '',
+      edits, locked: !pending
     },
     dc: (() => {
       const v = s.dcView || 'ver';
       const ver = v === 'ver';
       return {
-        views: [['ver', 'Hiện tại ↔ Đề xuất điều chỉnh'], ['lead', 'Chủ trì đề xuất ↔ Lãnh đạo hiệu chỉnh']].map(([id, label]) => ({ label, on: id === v, cls: id === v ? 'on' : '', pick: () => setState({ dcView: id }) })),
+        views: [['ver', 'Hiện tại ↔ Đề xuất điều chỉnh'], ['lead', 'Chủ trì đề xuất ↔ Lãnh đạo hiệu chỉnh']].map(([id, label]) => ({ label, on: id === v, pick: () => setState({ dcView: id }) })),
         colA: ver ? 'Phiên bản 1 (hiện tại lúc gửi)' : 'Chủ trì đề xuất', colB: ver ? 'Phiên bản 2 (đề xuất, đã duyệt)' : 'Lãnh đạo hiệu chỉnh',
         rows: ver ? [
           { k: 'Ưu tiên', a: 'Trung bình', b: 'Cao' },
@@ -285,16 +309,15 @@ function useGvApprovals() {
       };
     })(),
     remind: () => setState({ reminded: true }),
+    reminded: !!s.reminded,
     remindLabel: s.reminded ? 'Đã nhắc lại Đỗ Văn Long lúc 10:30' : 'Nhắc lại Đỗ Văn Long',
     ht: {
-      self: [1, 2, 3, 4, 5].map((n) => ({ cls: star(true, n <= 4) })),
-      stars: [1, 2, 3, 4, 5].map((n) => ({ n, on: n === stars, cls: star(false, n <= stars), pick: () => { if (pending) setState({ stars: n, err: '' }); } })),
+      stars: [1, 2, 3, 4, 5].map((n) => ({ n, on: n === stars, fill: n <= stars, pick: () => { if (pending) setState({ stars: n, err: '' }); } })),
       starText: stars ? stars + '/5' : 'chưa chấm',
-      starErr: err === 'stars',
-      rateCls: rate(err === 'stars')
+      starErr: err === 'stars'
     },
     gh: {
-      dates: GHD.map((x) => ({ label: x.label, on: x.d === ghi.d, cls: seg(x.d === ghi.d), pick: () => { if (pending) setState({ ghDate: x.d }); } })),
+      dates: GHD.map((x) => ({ label: x.label, on: x.d === ghi.d, pick: () => { if (pending) setState({ ghDate: x.d }); } })),
       date: ghi.d, pct, after
     },
     canAct: pending, cannotAct: !pending,
@@ -302,7 +325,7 @@ function useGvApprovals() {
     noteLabel: tab === 'dx' ? 'Nội dung chỉ đạo / lý do trả lại' : (tab === 'gh' ? 'Chỉ đạo / lý do trả lại' : 'Nhận xét / lý do trả lại'),
     notePh: 'Tùy chọn khi Duyệt · bắt buộc khi Trả lại',
     reasonText: reason,
-    reasonCls: 'input h-auto min-h-18.5 py-2 px-3 text-sm leading-[1.45] resize-y' + (err === 'reason' ? ' invalid' : ''),
+    reasonCls: 'input h-auto min-h-18 resize-y' + (err === 'reason' ? ' invalid' : ''),
     reasonErr: err === 'reason',
     reasonErrText: 'Vui lòng nhập lý do trả lại.',
     typeReason: (e) => setState({ reason: { ...reasons, [cur.id]: readVal(e) }, err: '' }),
@@ -310,6 +333,12 @@ function useGvApprovals() {
     rejectLabel: 'Trả lại',
     approve: () => decide('ok'),
     reject: () => decide('back'),
+    ask: pending ? (s.ask || '') : '',
+    cancelAsk: () => setState({ ask: '' }),
+    confirmAsk: () => setState({ dec: { ...dec, [cur.id]: s.ask }, ask: '', err: '', toast: cur.id }),
+    toast: toastId && dec[toastId] && RES[tab] && toastId === cur.id ? RES[tab][dec[toastId]] : '',
+    hideToast: () => setState({ toast: '' }),
+    reasonShort: short(reason),
     afterFlow: AFTER[tab].text,
     hist,
     noop: () => {}
@@ -317,347 +346,329 @@ function useGvApprovals() {
 }
 
 export default function GvApprovals() {
-  const { nav, who, tabLabel, tabs, pendingText, noPending, emptyText, items, cur, hasResult, resultCls, resultText, isDx, dx, isDc, dc, isWait, remind, remindLabel, isHt, ht, isGh, gh, isDone, canAct, noteLabel, notePh, typeReason, reasonCls, reasonText, reasonErr, reasonErrText, quick, approve, reject, rejectLabel, cannotAct, lockText, noop, afterFlow, hist } = useGvApprovals();
+  const { nav, who, tabLabel, tabs, pendingText, noPending, emptyText, items, cur, isDx, dx, isDc, dc, isWait, remind, reminded, remindLabel, isHt, ht, isGh, gh, isDone, canAct, noteLabel, notePh, typeReason, reasonCls, reasonText, reasonErr, reasonErrText, quick, approve, reject, rejectLabel, cannotAct, lockText, noop, ask, cancelAsk, confirmAsk, toast, hideToast, reasonShort, afterFlow, hist } = useGvApprovals();
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="chip">
       <main className="content">
-        <div className="page gap-3.5">
-          <header className="page-head">
-            <div>
-              <p className="eyebrow">Giao việc › Hồ sơ chờ duyệt › {tabLabel}</p>
-              <h1>Hồ sơ chờ duyệt</h1>
-              <p className="sub">Duyệt đề xuất, điều chỉnh, hoàn thành và gia hạn công việc của phòng.</p>
-            </div>
-            <span className="grow" />
-            {" "}
-            <span className="chip chip-plain">Người duyệt: Nguyễn Văn An · Trưởng phòng</span>
-          </header>
-          <div className="grid grid-cols-4 gap-2.5" role="tablist" aria-label="Loại hồ sơ">
-            {(tabs || []).map((t, i_t) => (
-              <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
-                <b className="text-base font-semibold text-strong flex gap-2 items-center">{t.label}<span className={t.cntCls}>{t.count}</span></b>
-                <small className="text-xs text-muted">Loại hồ sơ "{t.type}"</small>
-              </button>
-            ))}
-          </div>
-          <p className="small muted -mt-1 mb-0 mx-0">
-            {"Hàng chờ khác: "}
-            <a href="#/GvProjectFlow">Phê duyệt dự án 1</a>
-            {" · "}
-            <a href="#/GvProjectFlow">Hoàn thành việc chi tiết 2</a>
-            {" · "}
-            <a href="#/GvEvaluation">Xét duyệt phiếu KNL 0</a>
-            {" · "}
-            <a href="#/GvReportK">Duyệt K 3</a>
-            {" · "}
-            <a href="#/GvTaskForm">Hồi tố 0</a>
-          </p>
-          <div className="grid grid-cols-[262px_minmax(0,1fr)_296px] gap-3.5 items-start">
-            <nav className="card flex flex-col gap-0.5 p-2.5" aria-label="Danh sách hồ sơ">
-              <div className="row-between py-0 px-1.5"><b className="text-sm text-strong">{tabLabel}</b><small className="muted">{pendingText}</small></div>
-              {noPending ? (
-                <div className="border-[1.5px] border-dashed border-line-strong rounded-lg p-2.5 text-xs text-muted text-center mt-0.5 mb-1.5 mx-0">{emptyText}</div>
-              ) : null}
-              {(items || []).map((x, i_x) => (
-                <Fragment key={i_x}>
-                  {x.hasSec ? (
-                    <div className="text-xs font-semibold text-muted pt-2 pb-0.75 px-1.5">{x.sec}</div>
-                  ) : null}
-                  <button className={x.cls} type="button" onClick={x.pick}>
-                    <span className="row-between gap-1.5"><small className="mono text-xs text-muted">{x.id}</small><span className={x.chip}>{x.st}</span></span>
-                    <b className="text-sm font-semibold text-strong leading-[1.35]">{x.title}</b>
-                    <small className="text-xs text-muted">{x.who} · {x.when}</small>
+        <div className="page">
+          <PageHeader
+            crumbs={['Giao việc']}
+            title="Hồ sơ chờ duyệt"
+            meta={<span>Người duyệt <b>Nguyễn Văn An</b> · Trưởng phòng</span>}
+            help={HELP}
+            tabs={
+              <div className="tabs" role="tablist" aria-label="Loại hồ sơ">
+                {(tabs || []).map((t) => (
+                  <button key={t.id} className={t.on ? 'on' : ''} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>
+                    {t.label}<span className="tab-count">{t.count}</span>
                   </button>
-                  {" "}
-                </Fragment>
-              ))}
-            </nav>
-            <section className="card flex flex-col gap-3 py-4 px-4.5" aria-label="Chi tiết hồ sơ">
-              <div className="flex gap-2.5 items-start">
-                <div className="min-w-0"><small className="mono muted">{cur.code}</small><h3 className="m-0 text-lg leading-[1.35]">{cur.title}</h3></div>
-                <span className={`${cur.chip} ml-auto flex-none`}>{cur.st}</span>
-              </div>
-              <dl className="flex flex-wrap gap-y-1 gap-x-4 m-0 text-xs text-muted">
-                {(cur.meta || []).map((mt, i_mt) => (
-                  <div key={i_mt}><dt className="inline">{mt.k}: </dt><dd className="inline m-0"><b className="text-strong font-semibold">{mt.v}</b></dd></div>
                 ))}
-              </dl>
-              {hasResult ? (
-                <div className={resultCls}><span>{resultText}</span></div>
-              ) : null}
+              </div>
+            }
+          />
+          <div className="grid grid-cols-[264px_minmax(0,1fr)_300px] gap-4 items-start">
+            <div className="flex flex-col gap-4 min-w-0">
+            <nav className={PANEL} aria-label="Danh sách hồ sơ">
+              <div className={PH}><h2 className={HD}>{tabLabel}</h2><span className="ml-auto text-xs text-muted">{pendingText}</span></div>
+              {noPending ? <EmptyState compact title="Không có hồ sơ chờ duyệt">{emptyText}</EmptyState> : null}
+              <div className="flex flex-col pb-1.5">
+                {(items || []).map((x) => (
+                  <Fragment key={x.id}>
+                    {x.hasSec ? <div className="text-xs font-medium text-muted px-4 pt-2.5 pb-1">{x.sec}</div> : null}
+                    <div className="px-1.5">
+                      <button className={x.cls} type="button" aria-current={x.on || undefined} onClick={x.pick}>
+                        <span className="flex items-center justify-between gap-1.5"><small className="font-mono text-xs text-muted">{x.id}</small><span className={x.chip}>{x.st}</span></span>
+                        <span className="text-sm font-medium text-strong leading-snug">{x.title}</span>
+                        <small className="text-xs text-muted">{x.who} · {x.when}</small>
+                      </button>
+                    </div>
+                  </Fragment>
+                ))}
+              </div>
+            </nav>
+            <nav className={PANEL} aria-label="Hàng chờ khác">
+              <div className={PH}><h2 className={HD}>Hàng chờ khác</h2></div>
+              <ul className="list-none m-0 py-1.5 px-1.5 flex flex-col">
+                {OTHER.map(([t, n, href]) => (
+                  <li key={t}>
+                    <a className="flex items-center justify-between gap-2 h-8 px-2.5 rounded-md text-sm text-fg no-underline hover:bg-hover hover:text-strong" href={href}>
+                      {t}<span className={n ? 'tab-count bg-primary-100 text-primary' : 'tab-count'}>{n}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            </div>
+            <section className={PANEL} aria-label="Chi tiết hồ sơ">
+              <div className="flex flex-col gap-1.5 px-4 py-3">
+                <div className="flex items-center gap-2"><span className="font-mono text-xs text-muted">{cur.code}</span><span className={`${cur.chip} ml-auto`}>{cur.st}</span></div>
+                <h2 className="m-0 text-base font-semibold text-strong leading-snug">{cur.title}</h2>
+                <dl className="flex flex-wrap gap-y-1 gap-x-4 m-0 text-xs text-muted">
+                  {(cur.meta || []).map((mt) => (
+                    <div key={mt.k}><dt className="inline">{mt.k} </dt><dd className="inline m-0 text-fg font-medium">{mt.v}</dd></div>
+                  ))}
+                </dl>
+              </div>
+              <div className="px-4 py-3 border-t border-line bg-subtle-bg">
+                <Stepper label="Các bước của hồ sơ" steps={cur.steps || []} current={cur.step} />
+              </div>
               {isDx ? (
                 <>
-                  <div className={FLD}>
-                    <label className={LBL}>Nội dung thực hiện</label>
-                    <div className="flex items-center min-h-9 py-1.75 px-3 rounded-xl bg-bg text-sm text-fg leading-[1.45]">Thiết kế phiếu khảo sát, gửi toàn công ty qua eOffice, tổng hợp kết quả và đề xuất cải tiến.</div>
-                  </div>
-                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
+                  <div className={SEC}>
                     <div className={FLD}>
-                      <span className={LBL}>
-                        {"Ưu tiên "}
-                        {dx.prioEdited ? (
-                          <span className="text-xs font-semibold text-warning bg-warning-bg rounded-sm py-0 px-1.5">đã sửa</span>
-                        ) : null}
-                      </span>
-                      <div className={SEG} role="radiogroup" aria-label="Ưu tiên">
-                        {(dx.prios || []).map((o, i_o) => (
-                          <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
-                        ))}
+                      <span className={LBL}>Nội dung thực hiện</span>
+                      <p className={VAL}>Thiết kế phiếu khảo sát, gửi toàn công ty qua eOffice, tổng hợp kết quả và đề xuất cải tiến.</p>
+                    </div>
+                    <div className="flex gap-x-6 gap-y-3 flex-wrap">
+                      <div className={FLD}>
+                        <span className={LBL}>Ưu tiên{dx.prioEdited ? <Badge tone="info">Đã sửa</Badge> : null}</span>
+                        <div className="segmented w-fit" role="radiogroup" aria-label="Ưu tiên">
+                          {(dx.prios || []).map((o) => (
+                            <button key={o.label} className={o.on ? 'on' : ''} type="button" role="radio" aria-checked={o.on} disabled={dx.locked && !o.on} onClick={o.pick}>{o.label}</button>
+                          ))}
+                        </div>
+                      </div>
+                      <div className={FLD}>
+                        <span className={LBL}>Hạn <span className="font-normal text-muted">(bắt đầu 08/12)</span>{dx.hanEdited ? <Badge tone="info">Đã sửa</Badge> : null}</span>
+                        <div className="segmented w-fit" role="radiogroup" aria-label="Hạn">
+                          {(dx.hans || []).map((o) => (
+                            <button key={o.label} className={`${o.on ? 'on' : ''} tabular-nums`} type="button" role="radio" aria-checked={o.on} disabled={dx.locked && !o.on} onClick={o.pick}>{o.label}</button>
+                          ))}
+                        </div>
                       </div>
                     </div>
                     <div className={FLD}>
-                      <span className={LBL}>
-                        {"Hạn (bắt đầu 08/12) "}
-                        {dx.hanEdited ? (
-                          <span className="text-xs font-semibold text-warning bg-warning-bg rounded-sm py-0 px-1.5">đã sửa</span>
-                        ) : null}
-                      </span>
-                      <div className={SEG} role="radiogroup" aria-label="Hạn">
-                        {(dx.hans || []).map((o, i_o) => (
-                          <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
+                      <span className={LBL}>Thành viên{dx.memEdited ? <Badge tone="info">Đã sửa</Badge> : null}</span>
+                      <div className="flex gap-1.5 flex-wrap items-center">
+                        {(dx.members || []).map((pp) => (
+                          <span key={pp.name} className="inline-flex gap-1.5 items-center h-7 px-2 rounded-md bg-sunken text-sm"><span className="text-strong">{pp.name}</span><small className="text-xs text-muted">{pp.role}</small></span>
                         ))}
+                        {dx.locked ? null : <button className="btn sm ghost" type="button" onClick={dx.toggleHa}>{dx.haAdd ? <Icon d={IC.plus} /> : null}{dx.haLabel}</button>}
                       </div>
                     </div>
                   </div>
-                  <div className={FLD}>
-                    <span className={LBL}>
-                      {"Thành viên "}
-                      {dx.memEdited ? (
-                        <span className="text-xs font-semibold text-warning bg-warning-bg rounded-sm py-0 px-1.5">đã sửa</span>
-                      ) : null}
-                    </span>
-                    <div className="flex gap-1.5 flex-wrap items-center">
-                      {(dx.members || []).map((pp, i_pp) => (
-                        <span key={i_pp} className="inline-flex gap-1.5 items-center py-1 px-2.5 rounded-full bg-primary-50 text-xs"><b className="font-semibold text-strong">{pp.name}</b><small className="text-primary text-xs">{pp.role}</small></span>
+                  <table className={`${TBL} border-t border-line`} aria-label="Ma trận tỷ lệ thành viên theo KNL">
+                    <colgroup><col className="w-44" /><col /><col /></colgroup>
+                    <thead>
+                      <tr><th>Thành viên</th><th className="whitespace-normal"><span className="font-mono">KNL01</span> Tổng hợp – báo cáo · 60%</th><th className="whitespace-normal"><span className="font-mono">KNL04</span> Nhân sự – đào tạo · 40%</th></tr>
+                    </thead>
+                    <tbody>
+                      {(dx.rows || []).map((r) => (
+                        <tr key={r.name}><td><span className="block text-fg">{r.name}</span><small className="text-xs text-muted">{r.role}</small></td><td className="tabular-nums">{r.a}</td><td className="tabular-nums">{r.b}</td></tr>
                       ))}
-                      <button className="btn sm" type="button" onClick={dx.toggleHa}>{dx.haLabel}</button>
+                    </tbody>
+                    <tfoot>
+                      <tr className="bg-subtle-bg">
+                        <td className="border-t border-line font-medium text-strong">Tổng mỗi cột</td>
+                        <td className="border-t border-line"><span className="chip chip-ok tabular-nums">100% · đủ</span></td>
+                        <td className="border-t border-line"><span className="chip chip-ok tabular-nums">100% · đủ</span></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                  <div className={SEC}>
+                    <div className={FLD}>
+                      <span className={LBL}>Tài liệu đính kèm</span>
+                      <div className="flex gap-2.5 items-center text-sm"><span className={EXT}>DOC</span><span className="flex-1 min-w-0 truncate">mau-phieu-khao-sat.docx</span><small className="text-xs text-muted tabular-nums">46 KB</small></div>
                     </div>
-                  </div>
-                  <div className="border border-line-strong rounded-xl overflow-hidden" aria-label="Ma trận tỷ lệ thành viên theo KNL">
-                    <div className={MR}><span className={MC_H}>Thành viên</span><span className={MC_H}>KNL01 Tổng hợp – báo cáo · 60%</span><span className={MC_H}>KNL04 Nhân sự – đào tạo · 40%</span></div>
-                    {(dx.rows || []).map((r, i_r) => (
-                      <div key={i_r} className={MR}><span className={MC}><b>{r.name}</b><small className="text-xs text-muted">{r.role}</small></span><span className={MC}>{r.a}</span><span className={MC}>{r.b}</span></div>
-                    ))}
-                    <div className={MR}>
-                      <span className={MC_F}><b>Tổng mỗi cột</b></span>
-                      <span className={MC_F}><span className="inline-flex items-center py-px px-2 rounded-full bg-success-bg text-success text-xs font-semibold w-fit">100% · đủ</span></span>
-                      <span className={MC_F}><span className="inline-flex items-center py-px px-2 rounded-full bg-success-bg text-success text-xs font-semibold w-fit">100% · đủ</span></span>
-                    </div>
-                  </div>
-                  <div className={FLD}>
-                    <label className={LBL}>Tài liệu đính kèm</label>
-                    <div className="flex flex-col gap-1.5">
-                      <div className={FILE}><span className={EXT.w}>DOC</span><span className="flex-1 min-w-0">mau-phieu-khao-sat.docx</span><small className="text-muted">46 KB</small></div>
-                    </div>
-                  </div>
-                  <div className="border border-[#f0d9ae] rounded-xl bg-warning-bg py-2.25 px-3 text-xs text-warning leading-[1.5]">
-                    <b className="text-warning">{dx.editTitle}</b>
-                    {(dx.edits || []).map((d, i_d) => (
-                      <div key={i_d}>{d.k}: <span className="bg-error-bg text-error line-through rounded-sm py-0 px-1">{d.a}</span> → <span className="bg-success-bg text-success rounded-sm py-0 px-1">{d.b}</span></div>
-                    ))}
+                    {(dx.edits || []).length ? (
+                      <div className="flex flex-col gap-1 rounded-md bg-subtle-bg py-2.5 px-3 text-sm">
+                        <b className="font-semibold text-strong">{dx.editTitle}</b>
+                        {(dx.edits || []).map((ed) => (
+                          <div key={ed.k} className="text-fg">{ed.k}: <span className={DIFF_A}>{ed.a}</span> → <span className={DIFF_B}>{ed.b}</span></div>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                 </>
               ) : null}
               {isDc ? (
                 <>
-                  <div className="border-l-3 border-l-[#c9d3ea] bg-subtle-bg rounded-r-lg py-2 px-3 text-xs leading-[1.5]">
-                    <b>Lý do điều chỉnh:</b>
-                    {" Giám đốc yêu cầu nộp báo cáo tổng kết sớm hơn; cần thêm người phụ trách phần chuyển đổi số và tăng ưu tiên."}
-                  </div>
-                  <div className="segmented two max-w-full" role="radiogroup" aria-label="So sánh">
-                    {(dc.views || []).map((o, i_o) => (
-                      <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
-                    ))}
-                  </div>
-                  <div className="border border-line-strong rounded-xl overflow-hidden">
-                    <div className={DR}><span className={DC_H}>Nội dung</span><span className={DC_H}>{dc.colA}</span><span className={DC_H}>{dc.colB}</span></div>
-                    {(dc.rows || []).map((d, i_d) => (
-                      <div key={i_d} className={DR}>
-                        <span className={DC + ' text-subtle font-medium'}>{d.k}</span>
-                        <span className={DC + ' bg-[#fff8f8]'}><span className="bg-error-bg text-error line-through rounded-sm py-0 px-1">{d.a}</span></span>
-                        <span className={DC + ' bg-[#f6fcf9]'}><span className="bg-success-bg text-success rounded-sm py-0 px-1">{d.b}</span></span>
+                  <div className={SEC}>
+                    <div className={FLD}>
+                      <span className={LBL}>Lý do điều chỉnh</span>
+                      <p className={VAL}>Giám đốc yêu cầu nộp báo cáo tổng kết sớm hơn; cần thêm người phụ trách phần chuyển đổi số và tăng ưu tiên.</p>
+                    </div>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <div className="segmented w-fit max-w-full" role="radiogroup" aria-label="So sánh">
+                        {(dc.views || []).map((o) => (
+                          <button key={o.label} className={o.on ? 'on' : ''} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
+                        ))}
                       </div>
-                    ))}
+                      <span className="text-xs text-muted">{dc.note}</span>
+                    </div>
                   </div>
-                  <p className="small muted m-0">{dc.note}</p>
+                  <table className={`${TBL} border-t border-line`} aria-label="So sánh phiên bản">
+                    <colgroup><col className="w-36" /><col /><col /></colgroup>
+                    <thead><tr><th>Nội dung</th><th className="whitespace-normal">{dc.colA}</th><th className="whitespace-normal">{dc.colB}</th></tr></thead>
+                    <tbody>
+                      {(dc.rows || []).map((r) => (
+                        <tr key={r.k}>
+                          <td className="text-subtle font-medium align-top">{r.k}</td>
+                          <td className="align-top"><span className={DIFF_A}>{r.a}</span></td>
+                          <td className="align-top"><span className={DIFF_B}>{r.b}</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </>
               ) : null}
               {isWait ? (
-                <>
-                  <div className="callout warn"><span>Công việc đã được mở lại ngày 02/12. Đang chờ <b>Đỗ Văn Long</b> gửi hồ sơ Điều chỉnh.</span></div>
+                <div className={SEC}>
                   <dl className="kv plain m-0">
+                    <div><dt>Đang chờ</dt><dd><b>Đỗ Văn Long</b> gửi hồ sơ Điều chỉnh (công việc mở lại ngày 02/12)</dd></div>
                     <div><dt>Lý do mở lại</dt><dd>Quá hạn từ 30/11; cần thêm người phối hợp và hạn mới thay cho hồ sơ gia hạn GH-0029 đã trả lại.</dd></div>
                     <div><dt>Đã báo Chủ trì</dt><dd>02/12 08:15 · trong ứng dụng và Zalo, kèm đường dẫn biểu mẫu điền sẵn</dd></div>
-                    <div><dt>Tình trạng thời hạn</dt><dd><span className="bg-error-bg text-error inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap">Quá hạn 4 ngày</span></dd></div>
+                    <div><dt>Tình trạng thời hạn</dt><dd><Badge tone="err">Quá hạn 4 ngày</Badge></dd></div>
                   </dl>
-                  <div><button className="btn sm" type="button" onClick={remind}>{remindLabel}</button></div>
-                </>
+                  <div><button className="btn sm" type="button" onClick={remind} disabled={reminded}>{reminded ? <Icon d={IC.check} /> : <Icon d={IC.bell} />}{remindLabel}</button></div>
+                </div>
               ) : null}
               {isHt ? (
                 <>
-                  <div className={FLD}>
-                    <label className={LBL}>Nội dung báo cáo hoàn thành</label>
-                    <div className="flex items-center min-h-9 py-1.75 px-3 rounded-xl bg-bg text-sm text-fg leading-[1.45]">Đã tổng hợp nhu cầu đào tạo 2027 của 9 phòng: 214 lượt đăng ký, gom thành 17 khóa; đề xuất ngân sách 1,26 tỷ đồng.</div>
+                  <div className={SEC}>
+                    <div className={FLD}>
+                      <span className={LBL}>Nội dung báo cáo hoàn thành</span>
+                      <p className={VAL}>Đã tổng hợp nhu cầu đào tạo 2027 của 9 phòng: 214 lượt đăng ký, gom thành 17 khóa; đề xuất ngân sách 1,26 tỷ đồng.</p>
+                    </div>
+                    <div className={FLD}>
+                      <span className={LBL}>Kết quả đạt được</span>
+                      <p className={VAL}>Bảng tổng hợp theo phòng và theo KNL; tờ trình ngân sách đào tạo 2027 chờ Giám đốc ký.</p>
+                    </div>
                   </div>
-                  <div className={FLD}>
-                    <label className={LBL}>Kết quả đạt được</label>
-                    <div className="flex items-center min-h-9 py-1.75 px-3 rounded-xl bg-bg text-sm text-fg leading-[1.45]">Bảng tổng hợp theo phòng và theo KNL; tờ trình ngân sách đào tạo 2027 chờ Giám đốc ký.</div>
-                  </div>
-                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
-                    <div className={rate(false)}>
-                      <span className={LBL}>Tự đánh giá <small className="muted">Đỗ Văn Long</small></span>
-                      <div className="flex gap-0.5 items-center">
-                        {(ht.self || []).map((st, i_st) => (
-                          <span key={i_st} className={st.cls}>★</span>
-                        ))}
-                        <b className="ml-1.5 text-sm">4/5</b>
+                  <div className="grid grid-cols-2 gap-4 px-4 py-4 border-t border-line">
+                    <div className={FLD}>
+                      <span className={LBL}>Tự đánh giá <span className="font-normal text-muted">Đỗ Văn Long</span></span>
+                      <div className="flex gap-0.5 items-center" aria-label="Tự đánh giá 4 trên 5 sao">
+                        {[1, 2, 3, 4, 5].map((n) => <Star key={n} on={n <= 4} />)}
+                        <b className="ml-1.5 text-sm font-semibold tabular-nums">4/5</b>
                       </div>
                     </div>
-                    <div className={ht.rateCls}>
-                      <span className={LBL}>Đánh giá mức độ hoàn thành (1–5 sao) <span className="req-star">*</span></span>
-                      <div className="flex gap-0.5 items-center" role="radiogroup" aria-label="Lãnh đạo chấm sao">
-                        {(ht.stars || []).map((st, i_st) => (
-                          <button key={i_st} className={st.cls} type="button" role="radio" aria-checked={st.on} aria-label={`${st.n} sao`} onClick={st.pick}>
-                            ★
+                    <div className={FLD}>
+                      <span className={LBL}>Đánh giá mức độ hoàn thành <span className="req-star">*</span></span>
+                      <div className="flex gap-0.5 items-center" role="radiogroup" aria-label="Lãnh đạo chấm sao (1–5)">
+                        {(ht.stars || []).map((st) => (
+                          <button key={st.n} className="w-7 h-7 inline-grid place-items-center p-0 border-0 bg-transparent rounded-md cursor-pointer hover:bg-hover disabled:cursor-default" type="button" role="radio" aria-checked={st.on} aria-label={`${st.n} sao`} disabled={!canAct} onClick={st.pick}>
+                            <Star on={st.fill} size={20} />
                           </button>
                         ))}
-                        <b className="ml-1.5 text-sm">{ht.starText}</b>
+                        <b className="ml-1.5 text-sm font-semibold tabular-nums">{ht.starText}</b>
                       </div>
-                      {ht.starErr ? (
-                        <span className="field-error m-0">Vui lòng chấm sao đánh giá trước khi duyệt.</span>
-                      ) : null}
+                      {ht.starErr ? <span className="text-xs text-error">Vui lòng chấm sao đánh giá trước khi duyệt.</span> : null}
                     </div>
                   </div>
-                  <div className={FLD}>
-                    <label className={LBL}>File đính kèm (minh chứng)</label>
-                    <div className="flex flex-col gap-1.5">
-                      <div className={FILE}><span className={EXT.x}>XLS</span><span className="flex-1 min-w-0">tong-hop-nhu-cau-dao-tao-2027.xlsx</span><small className="text-muted">186 KB</small></div>
-                      <div className={FILE}><span className={EXT.p}>PDF</span><span className="flex-1 min-w-0">bien-ban-hop-phong-02-12.pdf</span><small className="text-muted">412 KB</small></div>
-                      <div className={FILE}><span className={EXT.w}>DOC</span><span className="flex-1 min-w-0">to-trinh-ngan-sach-dao-tao.docx</span><small className="text-muted">64 KB</small></div>
+                  <div className={SEC}>
+                    <div className={FLD}>
+                      <span className={LBL}>Tệp minh chứng</span>
+                      <ul className="list-none m-0 p-0 flex flex-col gap-1.5 text-sm">
+                        <li className="flex gap-2.5 items-center"><span className={EXT}>XLS</span><span className="flex-1 min-w-0 truncate">tong-hop-nhu-cau-dao-tao-2027.xlsx</span><small className="text-xs text-muted tabular-nums">186 KB</small></li>
+                        <li className="flex gap-2.5 items-center"><span className={EXT}>PDF</span><span className="flex-1 min-w-0 truncate">bien-ban-hop-phong-02-12.pdf</span><small className="text-xs text-muted tabular-nums">412 KB</small></li>
+                        <li className="flex gap-2.5 items-center"><span className={EXT}>DOC</span><span className="flex-1 min-w-0 truncate">to-trinh-ngan-sach-dao-tao.docx</span><small className="text-xs text-muted tabular-nums">64 KB</small></li>
+                      </ul>
                     </div>
-                  </div>
-                  <div className={PREV}>
-                    <svg className="flex-none mt-0.5 text-[#b26b00]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M13 3 5 14h6l-1 7 8-11h-6z" />
-                    </svg>
-                    <span>Sau khi duyệt: Trạng thái Hoàn thành ngày 04/12 · Đúng hạn (hạn 05/12) · Lãnh đạo chấm {ht.starText}.</span>
+                    <p className="m-0 rounded-md bg-subtle-bg py-2 px-3 text-sm text-fg"><b className="font-semibold">Nếu duyệt:</b> Trạng thái Hoàn thành ngày 04/12 · Đúng hạn (hạn 05/12) · Lãnh đạo chấm {ht.starText}.</p>
                   </div>
                 </>
               ) : null}
               {isGh ? (
                 <>
-                  <div className="grid grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] gap-2 items-center">
-                    <div className={DBOX + ' border-line-strong'}>
-                      <small className={DBOX_SMALL}>Ngày kết thúc hiện tại</small>
-                      <b className={DBOX_B + ' text-error'}>03/12/2026</b>
-                      <span className="bg-error-bg text-error w-fit inline-flex items-center py-px px-2 rounded-full text-xs font-medium whitespace-nowrap">Quá hạn 1 ngày</span>
+                  <div className={SEC}>
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-center rounded-md bg-subtle-bg py-3 px-4">
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <small className="text-xs text-muted">Ngày kết thúc hiện tại</small>
+                        <b className="text-xl font-semibold tabular-nums text-error leading-tight">03/12/2026</b>
+                        <span><Badge tone="err">Quá hạn 1 ngày</Badge></span>
+                      </div>
+                      <Icon d={ICON_ARROW} size={18} className="text-faint" />
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <small className="text-xs text-muted">Ngày kết thúc đề xuất</small>
+                        <b className="text-xl font-semibold tabular-nums text-strong leading-tight">10/12/2026</b>
+                        <small className="text-xs text-muted">+7 ngày · bắt đầu 15/11</small>
+                      </div>
                     </div>
-                    <div className="text-center text-muted text-xl">→</div>
-                    <div className={DBOX + ' border-[#9db2e0] bg-primary-50'}><small className={DBOX_SMALL}>Ngày kết thúc đề xuất</small><b className={DBOX_B + ' text-primary'}>10/12/2026</b><small className={DBOX_SMALL}>+7 ngày · bắt đầu 15/11</small></div>
+                    <dl className="kv plain m-0">
+                      <div><dt>Số lần gia hạn</dt><dd>Công việc này chưa gia hạn lần nào; đây là lần 1.</dd></div>
+                      <div><dt>Lý do xin gia hạn</dt><dd>Hai phân xưởng chưa gửi số liệu tai nạn lao động quý 4; cần thêm một tuần để đối chiếu với sổ theo dõi ATVSLĐ.</dd></div>
+                    </dl>
                   </div>
-                  <dl className="kv plain m-0">
-                    <div><dt>Số lần gia hạn</dt><dd>Công việc này chưa gia hạn lần nào; đây là lần 1.</dd></div>
-                    <div>
-                      <dt>Lý do xin gia hạn</dt>
-                      <dd>Hai phân xưởng chưa gửi số liệu tai nạn lao động quý 4; cần thêm một tuần để đối chiếu với sổ theo dõi ATVSLĐ.</dd>
+                  <div className={SEC}>
+                    <div className={FLD}>
+                      <span className={LBL}>Ngày kết thúc được duyệt <span className="req-star">*</span><HelpTip label="Ngày kết thúc được duyệt">Có thể chọn ngày khác ngày đề xuất.</HelpTip></span>
+                      <div className="segmented w-fit" role="radiogroup" aria-label="Ngày kết thúc được duyệt">
+                        {(gh.dates || []).map((o) => (
+                          <button key={o.label} className={`${o.on ? 'on' : ''} tabular-nums`} type="button" role="radio" aria-checked={o.on} disabled={!canAct && !o.on} onClick={o.pick}>{o.label}</button>
+                        ))}
+                      </div>
                     </div>
-                  </dl>
-                  <div className={FLD}>
-                    <span className={LBL}>
-                      {"Ngày kết thúc được duyệt "}
-                      <span className="req-star">*</span>
-                      {" "}
-                      <small className="muted">có thể chọn ngày khác ngày đề xuất</small>
-                    </span>
-                    <div className={SEG} role="radiogroup" aria-label="Ngày kết thúc được duyệt">
-                      {(gh.dates || []).map((o, i_o) => (
-                        <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
-                      ))}
-                    </div>
-                  </div>
-                  <ul className="chk-list compact">
-                    <li className="chk chk-ok">
-                      <span className="chk-icon">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M20 6 9 17l-5-5" />
-                        </svg>
-                      </span>
-                      <div><b className="text-sm">Không có yêu cầu gia hạn khác đang chờ</b><small>GV-0136 chỉ có GH-0034 đang chờ duyệt</small></div>
-                    </li>
-                    <li className="chk chk-ok">
-                      <span className="chk-icon">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M20 6 9 17l-5-5" />
-                        </svg>
-                      </span>
-                      <div><b className="text-sm">Ngày đề xuất sau hạn cũ</b><small>{"10/12 > 03/12 · người gửi là Chủ trì"}</small></div>
-                    </li>
-                  </ul>
-                  <div className={PREV}>
-                    <svg className="flex-none mt-0.5 text-[#b26b00]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M13 3 5 14h6l-1 7 8-11h-6z" />
-                    </svg>
-                    <span>Nếu duyệt: Hạn mới {gh.date} · Số lần gia hạn 1 · Tình trạng thời hạn: Quá hạn → <b>{gh.after}</b> (còn {gh.pct}% thời gian).</span>
+                    <ul className="list-none m-0 p-0 flex flex-col gap-2">
+                      <li className="flex gap-2 items-start">
+                        <Icon d={IC.check} size={16} stroke={2.2} className="text-success flex-none mt-0.5" />
+                        <div className="flex flex-col"><span className="text-sm text-fg">Không có yêu cầu gia hạn khác đang chờ</span><small className="text-xs text-muted">GV-0136 chỉ có GH-0034 đang chờ duyệt</small></div>
+                      </li>
+                      <li className="flex gap-2 items-start">
+                        <Icon d={IC.check} size={16} stroke={2.2} className="text-success flex-none mt-0.5" />
+                        <div className="flex flex-col"><span className="text-sm text-fg">Ngày đề xuất sau hạn cũ</span><small className="text-xs text-muted">{"10/12 > 03/12 · người gửi là Chủ trì"}</small></div>
+                      </li>
+                    </ul>
+                    <p className="m-0 rounded-md bg-subtle-bg py-2 px-3 text-sm text-fg"><b className="font-semibold">Nếu duyệt:</b> Hạn mới <span className="tabular-nums">{gh.date}</span> · Số lần gia hạn 1 · Tình trạng thời hạn: Quá hạn → <b className="font-semibold">{gh.after}</b> (còn <span className="tabular-nums">{gh.pct}%</span> thời gian).</p>
                   </div>
                 </>
               ) : null}
               {isDone ? (
-                <dl className="kv plain m-0">
-                  {(cur.kv || []).map((kv, i_kv) => (
-                    <div key={i_kv}><dt>{kv.k}</dt><dd>{kv.v}</dd></div>
-                  ))}
-                </dl>
+                <div className={SEC}>
+                  <dl className="kv plain m-0">
+                    {(cur.kv || []).map((kv) => (
+                      <div key={kv.k}><dt>{kv.k}</dt><dd>{kv.v}</dd></div>
+                    ))}
+                  </dl>
+                </div>
               ) : null}
             </section>
-            <aside className="flex flex-col gap-3.5">
-              <section className={SIDE} aria-label="Quyết định">
-                <h3 className={SIDE_H3}>Quyết định</h3>
-                {canAct ? (
-                  <>
-                    <div className={FLD}>
-                      <label className={LBL} htmlFor="ga-reason">{noteLabel}</label>
-                      {" "}
-                      <textarea className={reasonCls} id="ga-reason" placeholder={notePh} onChange={typeReason} defaultValue={reasonText} />
-                      {" "}
-                      {reasonErr ? (
-                        <span className="field-error m-0">{reasonErrText}</span>
-                      ) : null}
-                    </div>
-                    <div>
-                      <div className="small muted mb-1.25">Lý do thường dùng</div>
-                      <div className="flex gap-1.5 flex-wrap">
-                        {(quick || []).map((q, i_q) => (
-                          <button key={i_q} className="border border-dashed border-line-strong rounded-full bg-white [font-family:inherit] [font-weight:inherit] [font-style:inherit] leading-[inherit] text-xs text-subtle py-0.75 px-2.25 cursor-pointer text-left hover:border-primary hover:text-primary" type="button" onClick={q.pick}>{q.t}</button>
-                        ))}
+            <aside className="flex flex-col gap-4 min-w-0">
+              <section className={PANEL} aria-label="Quyết định">
+                <div className={PH}>
+                  <h2 className={HD}>Quyết định</h2>
+                  <HelpTip label="Sau khi duyệt" align="end">Sau khi duyệt: {afterFlow}</HelpTip>
+                </div>
+                <div className="flex flex-col gap-3 p-4">
+                  {canAct ? (
+                    <>
+                      <div className={FLD}>
+                        <label className={LBL} htmlFor="ga-reason">{noteLabel}</label>
+                        <textarea className={reasonCls} id="ga-reason" placeholder={notePh} onChange={typeReason} value={reasonText} aria-invalid={reasonErr || undefined} />
+                        {reasonErr ? <span className="text-xs text-error">{reasonErrText}</span> : null}
                       </div>
-                    </div>
-                    <div className="grid grid-cols-[1fr_1fr] gap-2">
-                      <button className="btn primary w-full" type="button" onClick={approve}>Duyệt</button>
-                      <button className="btn danger-outline border border-[#f0c4c4] w-full" type="button" onClick={reject}>{rejectLabel}</button>
-                    </div>
-                  </>
-                ) : null}
-                {cannotAct ? (
-                  <>
-                    <div className="banner info"><span>{lockText}</span></div>
-                    <div className="grid grid-cols-[1fr_1fr] gap-2 opacity-45 pointer-events-none" aria-hidden="true">
-                      <button className="btn primary w-full" type="button" onClick={noop}>Duyệt</button>
-                      <button className="btn danger-outline border border-[#f0c4c4] w-full" type="button" onClick={noop}>{rejectLabel}</button>
-                    </div>
-                  </>
-                ) : null}
-                <div className="flex gap-2 items-start text-xs text-subtle leading-[1.45] border-t border-t-line pt-2.5">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b26b00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M13 3 5 14h6l-1 7 8-11h-6z" />
-                  </svg>
-                  <span><b className="text-warning">Sau khi duyệt:</b> {afterFlow}</span>
+                      {(quick || []).length ? (
+                        <div className="flex flex-col gap-1.5">
+                          <span className="text-xs text-muted">Lý do thường dùng</span>
+                          <div className="flex gap-1.5 flex-wrap">
+                            {(quick || []).map((q) => (
+                              <button key={q.t} className="py-1 px-2 border-0 rounded-md bg-sunken [font-family:inherit] text-xs text-subtle text-left cursor-pointer hover:bg-hover hover:text-strong" type="button" onClick={q.pick}>{q.t}</button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+                      <div className="grid grid-cols-2 gap-2">
+                        <button className="btn primary w-full" type="button" onClick={approve}>Duyệt</button>
+                        <button className="btn w-full text-error" type="button" onClick={reject}>{rejectLabel}</button>
+                      </div>
+                    </>
+                  ) : null}
+                  {cannotAct ? (
+                    <>
+                      <p className="m-0 flex gap-2 items-start text-sm text-subtle"><Icon d={ICON_LOCK} className="flex-none mt-0.5 text-muted" /><span>{lockText}</span></p>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button className="btn primary w-full" type="button" disabled onClick={noop}>Duyệt</button>
+                        <button className="btn w-full" type="button" disabled onClick={noop}>{rejectLabel}</button>
+                      </div>
+                    </>
+                  ) : null}
                 </div>
               </section>
-              <section className={SIDE} aria-label="Lịch sử hồ sơ">
-                <h3 className={SIDE_H3}>Lịch sử hồ sơ</h3>
-                <ul className="list-none m-0 p-0 flex flex-col">
+              <section className={PANEL} aria-label="Lịch sử hồ sơ">
+                <div className={PH}><h2 className={HD}>Lịch sử hồ sơ</h2></div>
+                <ul className="list-none m-0 p-4 flex flex-col">
                   {(hist || []).map((hh, i_hh) => (
-                    <li key={i_hh} className={TL_LI}><i className={TL_DOT[hh.dot]} />{hh.t}<small className="block text-muted text-xs">{hh.s}</small></li>
+                    <li key={i_hh} className={TL_LI}><i className={TL_DOT[hh.dot]} />{hh.t}{hh.s ? <small className="block text-muted text-xs">{hh.s}</small> : null}</li>
                   ))}
                 </ul>
               </section>
@@ -665,6 +676,22 @@ export default function GvApprovals() {
           </div>
         </div>
       </main>
+      <ConfirmDialog
+        open={!!ask}
+        title={ask === 'back' ? `Trả lại ${cur.code}?` : `Duyệt ${cur.code}?`}
+        confirm={ask === 'back' ? 'Trả lại' : 'Duyệt'}
+        danger={ask === 'back'}
+        onConfirm={confirmAsk}
+        onClose={cancelAsk}
+      >
+        {ask === 'back' ? (
+          <p className="m-0">Hồ sơ về người gửi để sửa và gửi lại. Lý do: "{reasonShort}"</p>
+        ) : (
+          <p className="m-0">Sau khi duyệt: {afterFlow}</p>
+        )}
+        <p className="m-0 text-muted">Quyết định không hoàn tác. Hồ sơ khóa; mọi thay đổi tiếp theo phải là hồ sơ mới.</p>
+      </ConfirmDialog>
+      {toast ? <Toast onDone={hideToast} ms={6000}>{toast}</Toast> : null}
       <button className="chat-fab" type="button" aria-label="Mở trợ lý">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 5h16v11H8l-4 4z" />
