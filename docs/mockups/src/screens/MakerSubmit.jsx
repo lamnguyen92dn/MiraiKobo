@@ -105,29 +105,6 @@ const H2 = "m-0 text-sm font-semibold text-strong";
 const H3 = "m-0 text-sm font-medium text-strong";
 const CHIP = { ok: "chip-ok", warn: "chip-warn", err: "chip-err" };
 
-const HELP = (
-  <>
-    <h3>Phiếu kiểm tự động</h3>
-    <p>Chạy lại mỗi lần lưu và mỗi lần gửi, gồm cả các kịch bản thử. Phiếu có lỗi thì không gửi được. Cảnh báo không chặn gửi, nhưng người duyệt thấy.</p>
-    <h3>Tầng phát hành</h3>
-    <dl>
-      <dt>Trong đơn vị</dt><dd>Quản trị đơn vị bật gói cho từng đơn vị con.</dd>
-      <dt>Chia sẻ có mời</dt><dd>Bạn tự phát hành; đơn vị được mời tự quyết cài.</dd>
-      <dt>Toàn công ty</dt><dd>Qua duyệt kho, cần ít nhất 2 người bảo trì.</dd>
-      <dt>Chính thức</dt><dd>Đội CNTT nhận bảo trì.</dd>
-    </dl>
-    <h3>Tự duyệt</h3>
-    <p>Bản cập nhật nhỏ tự duyệt khi đủ bốn điều kiện: không thêm quyền, không thêm máy chủ, không xóa trường, kiểm tự động đạt.</p>
-    <h3>Người duyệt thêm theo nội dung</h3>
-    <ul>
-      <li>Chủ dữ liệu, khi gói đọc bảng lõi nhạy cảm hay bảng nhạy cảm.</li>
-      <li>An toàn thông tin, khi gói gọi máy chủ ngoài.</li>
-    </ul>
-    <h3>Sau khi gửi</h3>
-    <p>Tầng và nhật ký khóa cho tới khi có kết quả. Rút lại để sửa tiếp. Bạn nhận thông báo khi có kết quả duyệt.</p>
-  </>
-);
-
 export default function MakerSubmit() {
   const init = { tier: "company", log: LOG0, sent: false, back: false, run: null, at: "03/12 10:14", dlg: null, offReq: false, offWhy: "", toast: "" };
   const [s, set] = useMergeState(init);
@@ -175,7 +152,6 @@ export default function MakerSubmit() {
               </>
             }
             meta={<span>Đang chạy <b>0.9.2</b> · Chia sẻ có mời</span>}
-            help={HELP}
             actions={
               <>
                 <a className="btn no-underline text-fg hover:text-fg" href="#/MakerStudio"><Ic d={D.pencil} s={16} />Mở xưởng để sửa</a>
@@ -329,7 +305,7 @@ export default function MakerSubmit() {
                 <label className="af">
                   <span className="af-label-row"><span className={H3}>Nhật ký thay đổi</span><span className="req-star">*</span></span>
                   <textarea className={`input h-20 ${logOk ? "" : "invalid"}`} rows={3} readOnly={locked} value={s.log} aria-invalid={!logOk} onChange={(e) => set({ log: e.target.value })} />
-                  {logOk ? <span className="af-hint">Người cài thấy khi cập nhật.</span> : <span className="af-err">Cần ghi nhật ký thay đổi trước khi gửi.</span>}
+                  {!logOk ? <span className="af-err">Cần ghi nhật ký thay đổi trước khi gửi.</span> : null}
                 </label>
               </div>
 

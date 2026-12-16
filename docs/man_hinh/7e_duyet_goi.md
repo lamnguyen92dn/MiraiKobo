@@ -18,7 +18,6 @@ Xong thì người duyệt nhận xét theo từng đối tượng và Duyệt h
 ## Bố cục
 - **Đầu trang:**
   - đường dẫn "Quản trị › Duyệt gói", tiêu đề "Duyệt gói";
-  - nút "Hướng dẫn" (gói gửi lên tầng Toàn công ty hoặc Chính thức, hạn duyệt 3 ngày làm việc, quy tắc duyệt);
   - thẻ lọc "Chờ tôi duyệt 2" · "Tất cả đang chờ 3" · "Đã xử lý".
 - **Cột trái, hàng chờ** (cùng dữ liệu với 2d), mockup mở ở bộ lọc "Tất cả đang chờ":
   - nhóm "Đang chờ" (3):

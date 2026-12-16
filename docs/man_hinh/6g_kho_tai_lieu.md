@@ -15,7 +15,7 @@ Giữ hồ sơ tài liệu của phòng theo cây thư mục và các ngăn chu�
 
 ## Bố cục
 - **Thanh bên:** menu Giao việc của Nguyễn Văn An · Trưởng phòng · Phòng Tổng hợp, mục "Kho tài liệu" đang chọn. Khi "Xem trước với vai trò" ở Báo cáo theo dõi hồ sơ là "Người phụ trách": người đăng nhập là Đỗ Văn Long · Chuyên viên, menu bỏ "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp.
-- **Đầu trang:** đường dẫn Giao việc, tiêu đề "Kho tài liệu", phòng (ở Báo cáo theo dõi hồ sơ: "Kho dùng chung · Phòng Tổng hợp"); nút Hướng dẫn (quy tắc tải lên, người phụ trách, kỳ rà soát, chia sẻ, cách đếm, khung); nút "Báo cáo theo dõi hồ sơ" (ở tab báo cáo thay bằng "Xem trước với": Lãnh đạo / Người phụ trách), "Tải file lên".
+- **Đầu trang:** đường dẫn Giao việc, tiêu đề "Kho tài liệu", phòng (ở Báo cáo theo dõi hồ sơ: "Kho dùng chung · Phòng Tổng hợp"); nút "Báo cáo theo dõi hồ sơ" (ở tab báo cáo thay bằng "Xem trước với": Lãnh đạo / Người phụ trách), "Tải file lên".
 - **Tab:** Kho tài liệu · Chi tiết thư mục · Chia sẻ có hạn · Báo cáo theo dõi hồ sơ · Tài liệu của công việc · Khung thư mục.
 - **Kho tài liệu:**
   - trái: cây "Thư mục" (2 kho: "Kho dùng chung · Phòng Tổng hợp", "Kho riêng · Nguyễn Văn An"), số mục mỗi nút, ngăn trống ghi "trống";
@@ -30,7 +30,7 @@ Giữ hồ sơ tài liệu của phòng theo cây thư mục và các ngăn chu�
   - chọn Tổng quan / Chi tiết, thứ tự theo vai trò; "Xem trước với" ở đầu trang: Lãnh đạo / Người phụ trách;
   - "Coi là chưa cập nhật sau" 3 tháng / 6 tháng / 1 năm; "Xuất Excel"; "Đóng kỳ rà soát" (hỏi xác nhận trước khi chốt số liệu) / "Mở kỳ rà soát";
   - dải 7 ô số bấm để lọc: Tổng hồ sơ, Đang thiếu ngăn, Chưa dựng khung, Chưa cập nhật, Chưa xác nhận (chỉ khi kỳ mở), Chưa phân người phụ trách, Tệp;
-  - Tổng quan: tiến độ kỳ và "Còn những ai" (nút "Nhắc"; giờ tự nhắc ở chú giải), "Thiếu theo loại hồ sơ", bảng "Theo người phụ trách";
+  - Tổng quan: tiến độ kỳ và "Còn những ai" (nút "Nhắc"), "Thiếu theo loại hồ sơ", bảng "Theo người phụ trách";
   - Chi tiết: ô "Tìm mã, tên hồ sơ, người phụ trách, tên ngăn đang thiếu", chip lọc, bảng (STT, Hồ sơ, Người phụ trách, Đang thiếu, Tệp, Cập nhật gần nhất, Tình trạng, Kỳ rà soát).
 - **Tài liệu của công việc:** dòng tóm tắt GV-0144; tab của Chi tiết công việc với "Tài liệu 4" đang chọn; "Hồ sơ của công việc" theo 4 ngăn; thẻ "Tệp đính kèm từ biểu mẫu".
 - **Khung thư mục:** danh sách khung ("Tạo khung mới", chip "Đang tắt"); bảng ngăn có cột Thứ tự (1, 2, 2.1…), Ngăn, Cấp, thao tác (lên, xuống, ra ngoài, vào trong một cấp, "Ngăn con", "Nhân bản"); "Sửa", "Áp cho phòng…" mở hộp thoại xem trước số ngăn tạo mới và giữ nguyên; mục "Đã áp cho".
@@ -72,19 +72,16 @@ Giữ hồ sơ tài liệu của phòng theo cây thư mục và các ngăn chu�
 ## Quy tắc và thông báo
 - Tệp tối đa 50 MB: "Tệp quá 50 MB không tải lên được."; dòng tải lỗi ghi "Vượt 50 MB".
 - Xóa: "vào thùng rác, khôi phục được trong 72 giờ". Nhân bản thư mục: "sao chép cấu trúc thư mục con, không kèm tệp".
-- Người phụ trách: "Người phụ trách được tải lên, sửa, xóa trong thư mục này và mọi thư mục con. Người khác trong phòng chỉ xem và tải về." Người phụ trách thừa kế chỉ gỡ ở thư mục giao ("gỡ ở thư mục giao").
+- Người phụ trách (chú giải cạnh tiêu đề): "Được tải lên, sửa, xóa trong thư mục và thư mục con; người khác chỉ xem và tải về." Người phụ trách thừa kế chỉ gỡ ở thư mục giao ("gỡ ở thư mục giao").
 - Rà soát: "Chọn “Không có bản mới” nếu hồ sơ không thay đổi trong kỳ." Không có bản mới vẫn tính là đã xác nhận.
 - Chia sẻ:
-  - "Người được chia sẻ thấy cả những mục nằm bên trong thư mục. Chỉ chủ sở hữu mới chia sẻ tiếp được.";
-  - Một người: "Chọn một người trong công ty. Người đó thấy mục này đến hết hạn dùng.";
-  - Cả phòng: "Chia sẻ cho toàn bộ một phòng: mọi người trong phòng đó thấy mục này đến hết hạn dùng.";
-  - Đường dẫn: "Tạo một đường dẫn có hạn dùng: người trong công ty có đường dẫn mở được sau khi đăng nhập MiraiKobo, không cần chia sẻ đích danh."; ô đường dẫn ghi "chỉ mở sau khi đăng nhập MiraiKobo"; mở thẳng tệp, không lộ thư mục cha;
-  - mọi chia sẻ phải có Hạn dùng;
-  - "Chia sẻ tự hết hiệu lực khi đến hạn. Người chia sẻ được nhắc trước 1 ngày.";
+  - người được chia sẻ thấy cả những mục nằm bên trong thư mục; chỉ chủ sở hữu mới chia sẻ tiếp được;
+  - đường dẫn chia sẻ chỉ mở sau khi đăng nhập MiraiKobo, mở thẳng tệp, không lộ thư mục cha;
+  - mọi chia sẻ phải có Hạn dùng (chú giải: "Bắt buộc; tự hết hiệu lực khi đến hạn và nhắc trước 1 ngày.");
   - người nhận: "Không mở được đường dẫn chia sẻ" kèm "Đường dẫn này đã hết hạn dùng từ 10/12/2026. Hãy nhờ người chia sẻ gửi lại đường dẫn mới." hoặc "Người chia sẻ đã thu hồi đường dẫn này."
-- Kỳ rà soát: "Tự động nhắc người chưa xác nhận lúc 08:00, 3 ngày trước hạn." Đóng kỳ: "Đóng lúc 04/12/2026 · đã chốt số liệu: n/m hồ sơ đã xác nhận · đã lưu ảnh chụp kỳ." và "Phòng chưa mở kỳ rà soát mới. Khi mở kỳ, mọi người phụ trách sẽ nhận thông báo."
+- Kỳ rà soát: tự động nhắc người chưa xác nhận lúc 08:00, 3 ngày trước hạn. Đóng kỳ: "Đóng lúc 04/12/2026 · đã chốt số liệu: n/m hồ sơ đã xác nhận · đã lưu ảnh chụp kỳ." và "Phòng chưa mở kỳ rà soát mới. Khi mở kỳ, mọi người phụ trách sẽ nhận thông báo."
 - Báo cáo: dòng "4. Biên bản nghiệm thu, bàn giao" ghi "7/8 thiếu"; ngăn có tệp ở thư mục con không tính là trống.
-- Khung (ngăn kéo Hướng dẫn, chú giải cột Cấp): "Nhân bản và xóa áp dụng cho cả ngăn con. Chỉ ngăn cấp 2 được tính khi theo dõi hồ sơ thiếu." Áp khung chỉ thêm ngăn thiếu; hộp thoại ghi "Tạo mới: 2 ngăn", "Giữ nguyên: 4 ngăn đã có; tài liệu đã có không bị ảnh hưởng."
+- Khung (chú giải cột Cấp): "Chỉ ngăn cấp 2 được tính khi theo dõi hồ sơ thiếu." Nhân bản và xóa áp dụng cho cả ngăn con. Áp khung chỉ thêm ngăn thiếu; hộp thoại ghi "Tạo mới: 2 ngăn", "Giữ nguyên: 4 ngăn đã có; tài liệu đã có không bị ảnh hưởng."
 - Rỗng: "Thư mục trống. Kéo tệp từ máy thả vào đây, hoặc bấm “Tải file lên”."; lọc rỗng: "Không tìm thấy mục nào khớp bộ lọc hiện tại."; báo cáo: "Không có hồ sơ nào khớp bộ lọc."
 
 ## Trạng thái

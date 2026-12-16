@@ -13,7 +13,7 @@ Một chỗ tìm các báo cáo của Bộ Giao việc và mở báo cáo đúng
 
 ## Bố cục
 - **Thanh bên:** menu theo vai trò đang xem trước. Lãnh đạo: Nguyễn Văn An · Trưởng phòng · Phòng Tổng hợp, mục "Báo cáo" đang chọn. Chuyên viên: Lê Minh Tâm · Chuyên viên, menu không có Hồ sơ chờ duyệt và nhóm Phòng Tổng hợp. Giám đốc: Trần Quốc Bảo · Giám đốc · Ban Giám đốc, menu có thêm "Tổng hợp đơn vị" (đang chọn khi ở tab đó), không có nhóm Phòng Tổng hợp.
-- **Đầu trang:** đường dẫn Giao việc, tiêu đề "Báo cáo", phạm vi dữ liệu theo vai trò (Phòng Tổng hợp hoặc các đơn vị trong nhánh); nút Hướng dẫn (loại báo cáo, phạm vi, giới hạn xuất, công thức của từng báo cáo); điều khiển "Xem trước với" (Lãnh đạo, Chuyên viên, Giám đốc) cho người quản lý trang của gói.
+- **Đầu trang:** đường dẫn Giao việc, tiêu đề "Báo cáo", phạm vi dữ liệu theo vai trò (Phòng Tổng hợp hoặc các đơn vị trong nhánh); điều khiển "Xem trước với" (Lãnh đạo, Chuyên viên, Giám đốc) cho người quản lý trang của gói.
 - **Tab:** Danh mục báo cáo (số 22) · Tình hình công việc · Kết quả công việc · Tổng hợp đơn vị (chỉ Giám đốc).
 - **Thông báo nhanh** ở chân màn sau khi xuất tệp, tự ẩn.
 - **Danh mục báo cáo:**
@@ -25,7 +25,7 @@ Một chỗ tìm các báo cáo của Bộ Giao việc và mở báo cáo đúng
 - **Kết quả công việc:** chế độ "Thống kê phòng" / "Thống kê cá nhân" / "Hiệu quả công việc"; chọn kỳ (Tháng này, Quý này, 6 tháng, Năm nay), mặc định 6 tháng 01/07 – 31/12/2026.
   - Phòng: 4 ô số (CBCNV có việc trong kỳ, Hệ số Pi bình quân, Tổng khối lượng, Số việc được giao), "Tình hình thực hiện các KNL" theo 9 mức P1+…P3-, "Cơ cấu thực hiện KNL (thực tế giao)", ma trận CBCNV × 9 mức có cột Pi.
   - Cá nhân: "Danh sách CBCNV" (mức KNL, Pi), 3 ô số, "Chi tiết thực hiện theo KNL".
-  - Hiệu quả: bảng "Bảng tính và xếp hạng" có công thức một dòng ở đầu bảng (cột C, Sao TB, Q, Việc đã xong, Việc trễ hạn, Tỷ lệ trễ, T, các thành phần, Điểm hiệu quả), "Xuất Excel"; định nghĩa C, Q, T ở chú giải cột, chú thích ở ngăn kéo Hướng dẫn.
+  - Hiệu quả: bảng "Bảng tính và xếp hạng" có công thức một dòng ở đầu bảng (cột C, Sao TB, Q, Việc đã xong, Việc trễ hạn, Tỷ lệ trễ, T, các thành phần, Điểm hiệu quả), "Xuất Excel"; định nghĩa C, Q, T ở chú giải cột.
 - **Tổng hợp đơn vị:** ô "Tìm đơn vị", gợi ý (Kỹ thuật, Hành chính), "Đang hiện n đơn vị", kỳ; bảng cây hai nhóm cột Công việc và Dự án (Tổng, Đang làm, Quá hạn, Hoàn thành), mỗi dòng có mã eOffice, nút mũi tên mở nhánh. Mặc định mở Công ty Demo; Phòng Tổng hợp và Chi nhánh Miền Trung thu gọn.
 
 ## Dữ liệu
@@ -60,8 +60,8 @@ Một chỗ tìm các báo cáo của Bộ Giao việc và mở báo cáo đúng
 - Báo cáo của Giám đốc với vai trò khác: nút "Mở báo cáo" mờ, chữ "Chỉ Giám đốc xem được báo cáo này."; tab Tổng hợp đơn vị không hiện.
 - Báo cáo `exp-tasks`, mục Giới hạn xuất: "Xuất trực tiếp tới 5.000 dòng. Nhiều hơn thì hệ thống xuất nền, gửi tệp vào Thông báo; tệp giữ 7 ngày ở Lịch sử xuất."
 - Báo cáo "Tài liệu của công việc, dự án" và "Dòng thời gian công việc": bộ lọc Công việc bắt buộc.
-- Xuất: "Đã tạo tinh_hinh_cong_viec_nam_2026.xlsx · tệp giữ 7 ngày ở Lịch sử xuất."; dải tệp: "2 trang tính: Trạng thái (6 dòng), Nhân sự (4 dòng) · tệp giữ 7 ngày". Hiệu quả: "Đã xuất hieu_qua_cong_viec_6_thang_cuoi_2026.xlsx (3 người, 13 cột)."
-- Chú thích Hiệu quả (ngăn kéo Hướng dẫn): "“Không xếp hạng” khi chưa có việc hoàn thành được chấm sao, không có nghĩa là 0 điểm."; trễ hạn tính theo ngày gửi yêu cầu hoàn thành được duyệt so với hạn đã gồm gia hạn; dự án không tính trễ.
+- Xuất: "Đã tạo tinh_hinh_cong_viec_nam_2026.xlsx · tệp giữ 7 ngày ở Lịch sử xuất." Hiệu quả: "Đã xuất hieu_qua_cong_viec_6_thang_cuoi_2026.xlsx (3 người, 13 cột)."
+- Hiệu quả: "Không xếp hạng" khi chưa có việc hoàn thành được chấm sao, không có nghĩa là 0 điểm; trễ hạn tính theo ngày gửi yêu cầu hoàn thành được duyệt so với hạn đã gồm gia hạn; dự án không tính trễ.
 - Tổng hợp đơn vị: "Không có đơn vị nào khớp “{từ khóa}”."; tooltip dòng cha "Cộng các phòng bên dưới, bấm vào từng phòng để xem chi tiết".
 - Mọi số liệu đi qua chuỗi kiểm quyền §4.5: Chuyên viên và Lãnh đạo chỉ thấy phòng mình; Giám đốc thấy nhánh của mình. Báo cáo chỉ đọc, không sửa dữ liệu.
 

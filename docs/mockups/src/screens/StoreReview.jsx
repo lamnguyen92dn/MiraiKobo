@@ -206,25 +206,6 @@ const SECT = "flex flex-col gap-2 px-4 py-3.5 border-t border-line";
 const H2 = "m-0 text-sm font-semibold text-strong";
 const GROUP = "flex items-center gap-2 px-2.5 pt-3 pb-1 text-xs font-medium text-muted";
 
-const HELP = (
-  <>
-    <h3>Lượt duyệt</h3>
-    <p>Gói đơn vị gửi lên tầng Toàn công ty hoặc Chính thức vào hàng chờ này. Hạn duyệt 3 ngày làm việc; quá hạn thì lượt có chip Quá hạn và trưởng nhóm duyệt nhận báo.</p>
-    <h3>Người duyệt</h3>
-    <ul>
-      <li>Kho tính năng duyệt mọi lượt.</li>
-      <li>Người duyệt theo nội dung: An toàn thông tin khi gói gọi máy chủ ngoài; chủ dữ liệu khi gói đọc bảng nhạy cảm. Họ chỉ thấy lượt có tên mình.</li>
-      <li>Duyệt, đưa lên kho mở khi mọi người duyệt khác đã đồng ý.</li>
-    </ul>
-    <h3>Kiểm tự động</h3>
-    <p>Lượt có lỗi kiểm tự động không duyệt được; đơn vị gửi phải sửa rồi gửi lại. Cảnh báo không chặn duyệt.</p>
-    <h3>Quyền xin</h3>
-    <p>Gói chạy bằng danh tính gói: chỉ ghi được bảng của gói, chỉ dùng quyền nơi cài cấp.</p>
-    <h3>Tự duyệt</h3>
-    <p>Bản cập nhật nhỏ không thêm quyền, không thêm máy chủ, không xóa trường và đạt kiểm tự động thì tự duyệt, chỉ hiện ở nhóm Tự duyệt gần đây.</p>
-  </>
-);
-
 function Avatar({ c }) {
   return c.sys
     ? <span className="w-7 h-7 rounded-full bg-sunken text-subtle inline-flex items-center justify-center flex-none"><Ic d={D.shield} s={14} /></span>
@@ -306,7 +287,6 @@ export default function StoreReview() {
           <PageHeader
             crumbs={["Quản trị"]}
             title="Duyệt gói"
-            help={HELP}
             tabs={
               <div className="tabs" role="tablist" aria-label="Lọc lượt duyệt">
                 {filters.map(([k, label, c]) => (
@@ -628,9 +608,7 @@ export default function StoreReview() {
                       <option>Cả gói</option>
                     </select>
                     <input className="input" aria-label="Nhận xét" placeholder="Thêm nhận xét…" value={s.draft} onChange={(e) => set({ draft: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") sendComment(); }} />
-                    <Tip content={`${R.by || R.unit} nhận thông báo khi có nhận xét mới`} align="end">
-                      <button className="btn flex-none" type="button" disabled={!s.draft.trim()} onClick={sendComment}><Ic d={D.send} s={14} />Gửi</button>
-                    </Tip>
+                    <button className="btn flex-none" type="button" disabled={!s.draft.trim()} onClick={sendComment}><Ic d={D.send} s={14} />Gửi</button>
                   </div>
                 )}
               </div>

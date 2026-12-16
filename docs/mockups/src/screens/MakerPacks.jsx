@@ -1,7 +1,7 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
 import { gvNav, WHO } from "../shared/nav.js";
-import { PageHeader, Modal, Tip, HelpTip, Toast } from "../shared/ui.jsx";
+import { PageHeader, Modal, Tip, Toast } from "../shared/ui.jsx";
 
 /* 7a · Gói của tôi: người dựng (Phạm Thu Hà) xem các gói mình dựng hoặc bảo trì. */
 
@@ -105,34 +105,11 @@ const H3 = "m-0 text-sm font-semibold text-strong";
 const NUM = "tabular-nums";
 const TILE = "w-7 h-7 rounded-md bg-primary-50 text-primary inline-flex items-center justify-center flex-none";
 
-const HELP = (
-  <>
-    <h3>Tầng phát hành</h3>
-    <dl>
-      <dt>Nháp</dt><dd>Chỉ người dựng và người được mời thử thấy.</dd>
-      <dt>Trong đơn vị</dt><dd>Đơn vị chủ gói dùng.</dd>
-      <dt>Chia sẻ có mời</dt><dd>Đơn vị được mời cài được.</dd>
-      <dt>Toàn công ty</dt><dd>Mọi đơn vị cài được, cần duyệt kho.</dd>
-      <dt>Chính thức</dt><dd>Gói do công ty bảo đảm, cần duyệt kho.</dd>
-    </dl>
-    <p>Quyền dựng cho bạn tự phát hành tới tầng Chia sẻ có mời.</p>
-    <h3>Người bảo trì</h3>
-    <p>Gói ở tầng Toàn công ty trở lên cần ít nhất 2 người bảo trì. Thiếu thì không gửi được bản mới.</p>
-    <h3>Tạo gói</h3>
-    <p>Gói mới có không gian dựng riêng với bảng thử. Chưa ai thấy gói cho tới khi bạn phát hành.</p>
-    <h3>Được mời thử</h3>
-    <p>Chạy thử dùng dữ liệu mẫu của gói, không đụng dữ liệu của đơn vị. Góp ý của bạn đến thẳng người bảo trì.</p>
-    <h3>Đề nghị loại mới</h3>
-    <p>Gửi khi gói cần một loại bảng, trường, phần tử trang hay bước luồng chưa có. Đội phát triển trả lời trong 10 ngày làm việc.</p>
-  </>
-);
-
-function Field({ label, req, children, hint }) {
+function Field({ label, req, children }) {
   return (
     <label className="af">
       <span className="af-label">{label}{req ? <span className="req-star"> *</span> : null}</span>
       {children}
-      {hint ? <span className="af-hint">{hint}</span> : null}
     </label>
   );
 }
@@ -186,7 +163,7 @@ export default function MakerPacks() {
     <Shell nav={gvNav("mine", "cv", { maker: true })} who={WHO.ha} badge="chip">
       <main className="content">
         <div className="page">
-          <PageHeader crumbs={["Dựng gói"]} title="Gói của tôi" help={HELP} actions={actions} />
+          <PageHeader crumbs={["Dựng gói"]} title="Gói của tôi" actions={actions} />
 
           <div className={KPIS}>
             {STATS.map((x) => {
@@ -290,7 +267,7 @@ export default function MakerPacks() {
                         <td className="pr-4">
                           <span className="flex gap-2 justify-end">
                             <button className="btn sm" type="button">Từ chối</button>
-                            <Tip content="Chạy trên dữ liệu mẫu của gói, không đụng dữ liệu của Phòng Tổng hợp. Góp ý đến thẳng người bảo trì.">
+                            <Tip content="Chạy trên dữ liệu mẫu, không đụng dữ liệu thật của phòng.">
                               <button className="btn sm" type="button"><Ic d={D.play} s={14} />Mở chạy thử</button>
                             </Tip>
                           </span>
@@ -306,7 +283,6 @@ export default function MakerPacks() {
               <section className={PANEL + " overflow-x-auto"} aria-label="Đề nghị loại mới">
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
                   <h3 className={H3}>Đề nghị gửi đội phát triển</h3>
-                  <HelpTip>Gửi khi gói cần một loại bảng, trường, phần tử trang hay bước luồng chưa có.</HelpTip>
                   <span className="grow" />
                   <button className="btn sm" type="button" onClick={() => set({ dlg: "req" })}><Ic d={D.plus} s={14} />Gửi đề nghị loại mới</button>
                 </div>
@@ -412,7 +388,7 @@ export default function MakerPacks() {
       <Modal open={s.dlg === "blank"} title="Tạo gói từ đầu" onClose={close}
         footer={<><button className="btn" type="button" onClick={close}>Hủy</button><button className="btn primary" type="button" onClick={close}>Tạo và mở xưởng</button></>}>
         <div className="flex flex-col gap-3">
-          <Field label="Tên gói" req hint="Chưa ai thấy gói cho tới khi bạn phát hành."><input className="input" placeholder="Tên ngắn, nói gói làm gì" /></Field>
+          <Field label="Tên gói" req><input className="input" placeholder="Tên ngắn, nói gói làm gì" /></Field>
           <Field label="Chủ gói"><input className="input" readOnly value="Phòng Tổng hợp" /></Field>
         </div>
       </Modal>

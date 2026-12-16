@@ -220,7 +220,6 @@ const CT_HIST = [
   { at: '20/11 14:05', who: 'Nguyễn Văn An', t: 'đổi người phụ trách: Đỗ Văn Long → Phạm Thu Hà' },
   { at: '15/11 09:30', who: 'Luồng “Áp khung thư mục”', t: 'áp khung “Hồ sơ công việc”: tạo 4 ngăn' }
 ];
-const SH_NOTE = { nguoi: 'Chọn một người trong công ty. Người đó thấy mục này đến hết hạn dùng.', phong: 'Chia sẻ cho toàn bộ một phòng: mọi người trong phòng đó thấy mục này đến hết hạn dùng.', link: 'Tạo một đường dẫn có hạn dùng: người trong công ty có đường dẫn mở được sau khi đăng nhập MiraiKobo, không cần chia sẻ đích danh.' };
 const CV_ATT = [
   { n: 'Danh sách đại biểu dự kiến (bản 28/11).xlsx', src: 'Báo cáo tuần 23/11–29/11 · Lê Minh Tâm' },
   { n: 'Ảnh khảo sát hội trường.jpg', src: 'Báo cáo tuần 16/11–22/11 · Lê Minh Tâm' },
@@ -238,38 +237,6 @@ const hlParts = (text, term) => {
   return [{ t: text.slice(0, i), cls: '' }, { t: text.slice(i, i + term.length), cls: 'bg-primary-100 text-primary rounded-sm px-0.5 font-medium' }, { t: text.slice(i + term.length), cls: '' }];
 };
 const relDays = (d) => d === 0 ? 'Hôm nay' : d < 31 ? d + ' ngày trước' : d < 365 ? Math.round(d / 30) + ' tháng trước' : 'hơn 1 năm trước';
-
-const HELP = (
-  <>
-    <h3>Kho tài liệu</h3>
-    <ul>
-      <li>Tìm và lọc chạy trong thư mục đang mở và mọi thư mục con. Khi lọc, cột Phụ trách thành Nằm trong.</li>
-      <li>Thả tệp vào một thư mục để tải vào thư mục đó. Mỗi tệp tối đa 50 MB.</li>
-      <li>Xóa đưa mục vào thùng rác, khôi phục được trong 72 giờ. Nhân bản thư mục chỉ sao chép cấu trúc, không kèm tệp.</li>
-    </ul>
-    <h3>Người phụ trách</h3>
-    <p>Được tải lên, sửa, xóa trong thư mục và mọi thư mục con. Người khác trong phòng chỉ xem và tải về. Người phụ trách thừa kế chỉ gỡ được ở thư mục đã giao.</p>
-    <h3>Kỳ rà soát</h3>
-    <ul>
-      <li>Người phụ trách xác nhận "Đã cập nhật" hoặc "Không có bản mới". Không có bản mới vẫn tính là đã xác nhận.</li>
-      <li>Hệ thống tự nhắc người chưa xác nhận lúc 08:00, 3 ngày trước hạn.</li>
-      <li>Đóng kỳ chốt số liệu và lưu ảnh chụp kỳ.</li>
-    </ul>
-    <h3>Chia sẻ có hạn</h3>
-    <ul>
-      <li>Mọi chia sẻ phải có hạn dùng; chia sẻ tự hết hiệu lực khi đến hạn, người chia sẻ được nhắc trước 1 ngày.</li>
-      <li>Người được chia sẻ thấy cả các mục bên trong thư mục. Chỉ chủ sở hữu chia sẻ tiếp được.</li>
-      <li>Đường dẫn chỉ mở được sau khi đăng nhập MiraiKobo.</li>
-    </ul>
-    <h3>Báo cáo theo dõi hồ sơ</h3>
-    <dl>
-      <dt>Đang thiếu</dt><dd>Ngăn cấp 2 không có tệp nào trong cả nhánh. Ngăn có tệp ở thư mục con không tính là trống.</dd>
-      <dt>Chưa cập nhật</dt><dd>Số ngày từ lần cập nhật cuối vượt ngưỡng đang chọn.</dd>
-    </dl>
-    <h3>Khung thư mục</h3>
-    <p>Nhân bản và xóa áp dụng cho cả ngăn con. Chỉ ngăn cấp 2 được tính khi theo dõi hồ sơ thiếu. Áp khung chỉ thêm ngăn còn thiếu, không đổi ngăn và tài liệu đã có.</p>
-  </>
-);
 
 function useGvDocuments() {
   const [state, setState] = useMergeState(() => ({}));
@@ -466,7 +433,6 @@ function useGvDocuments() {
     ctOptNote: ctRes === 'cn' ? 'Người phụ trách đã bổ sung tài liệu trong kỳ.' : 'Hồ sơ không thay đổi trong kỳ, vẫn tính là đã xác nhận.',
     ctHist: CT_HIST,
     shTargets: [['nguoi', 'Một người'], ['phong', 'Cả phòng'], ['link', 'Đường dẫn']].map(([id, label]) => ({ label, on: shT === id, cls: shT === id ? 'on' : '', pick: () => set({ shT: id }) })),
-    shNote: SH_NOTE[shT],
     shLevels: [['xem', 'Xem'], ['tai', 'Xem và tải về'], ['sua', 'Xem, tải về và sửa']].map(([id, label]) => ({ label, on: shQ === id, cls: shQ === id ? 'on' : '', pick: () => set({ shQ: id }) })),
     shares,
     recvStates: [['ok', 'Còn hạn'], ['exp', 'Hết hạn'], ['rev', 'Đã thu hồi']].map(([id, label]) => ({ label, on: recv === id, cls: recv === id ? 'on' : '', pick: () => set({ recv: id }) })),
@@ -490,7 +456,7 @@ function useGvDocuments() {
 }
 
 export default function GvDocuments() {
-  const { nav, who, goReport, goUpload, screens, isKho, tree, crumbs, toggleDrop, quick, ftypes, qVal, ftVal, setQuick, setFt, filtering, applied, clearFilters, cur, rowCount, rvPending, goRoot, listCls, col5, rows, noRows, emptyText, footText, notDropping, dropping, uploads, menuOpen, menuName, closeMenu, menuItems, cfOpen, closeCf, cfOpts, sendCf, isCt, ctFields, ctNgan, ctMgr, ctOpts, ctOptNote, ctHist, isCs, shTargets, shNote, shLevels, shares, recvStates, recvOk, recvBad, recvMsg, isBc, rTabs, roles, ths, toggleKy, kyBtn, kyCfOpen, closeKyCf, confirmKy, toast, closeToast, kpis, rIsTq, kyOpen, ky, kyWho, kyClosed, lt, people, rIsCt, srch, setSrch, rChips, rCount, dRows, rNone, isCv, openH44, cvNgan, cvAtt, isKt, kts, kt, toggleAp, apDlg, apDone, closeAp, confirmAp } = useGvDocuments();
+  const { nav, who, goReport, goUpload, screens, isKho, tree, crumbs, toggleDrop, quick, ftypes, qVal, ftVal, setQuick, setFt, filtering, applied, clearFilters, cur, rowCount, rvPending, goRoot, listCls, col5, rows, noRows, emptyText, footText, notDropping, dropping, uploads, menuOpen, menuName, closeMenu, menuItems, cfOpen, closeCf, cfOpts, sendCf, isCt, ctFields, ctNgan, ctMgr, ctOpts, ctOptNote, ctHist, isCs, shTargets, shLevels, shares, recvStates, recvOk, recvBad, recvMsg, isBc, rTabs, roles, ths, toggleKy, kyBtn, kyCfOpen, closeKyCf, confirmKy, toast, closeToast, kpis, rIsTq, kyOpen, ky, kyWho, kyClosed, lt, people, rIsCt, srch, setSrch, rChips, rCount, dRows, rNone, isCv, openH44, cvNgan, cvAtt, isKt, kts, kt, toggleAp, apDlg, apDone, closeAp, confirmAp } = useGvDocuments();
   const cfRowKey = (rows.find((r) => r.hasRv) || {}).key;
   const seg = (list, label, extra = '') => (
     <div className={`segmented ${extra}`} role="radiogroup" aria-label={label}>
@@ -519,7 +485,6 @@ export default function GvDocuments() {
             crumbs={['Giao việc']}
             title="Kho tài liệu"
             meta={<span>{isBc ? 'Kho dùng chung · Phòng Tổng hợp' : 'Phòng Tổng hợp'}</span>}
-            help={HELP}
             actions={isBc ? (
               <>
                 <span className="text-xs text-muted">Xem trước với</span>
@@ -714,7 +679,7 @@ export default function GvDocuments() {
                   </dl>
                 </section>
                 <section className={PANEL} aria-label="Các ngăn">
-                  <div className={PH_ROW}><h2 className={HD}>Các ngăn</h2><HelpTip>Số tệp đếm cả tệp trong thư mục con.</HelpTip></div>
+                  <div className={PH_ROW}><h2 className={HD}>Các ngăn</h2></div>
                   <table className="table">
                     <thead><tr><th>Ngăn (cấp 2)</th><th className="w-56">Tệp</th><th className="w-64">Tình trạng</th></tr></thead>
                     <tbody>
@@ -731,7 +696,7 @@ export default function GvDocuments() {
                 <section className={PANEL} aria-label="Người phụ trách">
                   <div className={PH_ROW}>
                     <h2 className={HD}>Người phụ trách</h2>
-                    <HelpTip>Người phụ trách được tải lên, sửa, xóa trong thư mục này và mọi thư mục con. Người khác trong phòng chỉ xem và tải về.</HelpTip>
+                    <HelpTip>Được tải lên, sửa, xóa trong thư mục và thư mục con; người khác chỉ xem và tải về.</HelpTip>
                     <button className="btn sm ml-auto" type="button">Phân người quản lý…</button>
                   </div>
                   <ul className="m-0 p-0 list-none">
@@ -778,7 +743,6 @@ export default function GvDocuments() {
                 <div className="flex flex-col gap-0.5 px-4 py-3 border-b border-line">
                   <div className="flex items-center gap-1 min-w-0">
                     <h2 className={`${HD} truncate`}>Chia sẻ “Kế hoạch tổ chức hội nghị NLĐ 2026.docx”</h2>
-                    <HelpTip>Người được chia sẻ thấy cả những mục nằm bên trong thư mục. Chỉ chủ sở hữu mới chia sẻ tiếp được.</HelpTip>
                   </div>
                   <span className="text-xs text-muted">Người chia sẻ: Lê Minh Tâm · chủ sở hữu tệp</span>
                 </div>
@@ -786,7 +750,6 @@ export default function GvDocuments() {
                   <div className="af m-0">
                     <span className="af-label">Chia sẻ với</span>
                     {seg(shTargets, 'Chia sẻ với ai')}
-                    <span className="af-hint">{shNote}</span>
                   </div>
                   <div className="af m-0">
                     <span className="af-label">Mức quyền</span>
@@ -794,7 +757,7 @@ export default function GvDocuments() {
                   </div>
                   <div className="flex items-end gap-2">
                     <label className="af m-0 w-50">
-                      <span className="af-label inline-flex items-center gap-1">Hạn dùng<HelpTip>Bắt buộc. Chia sẻ tự hết hiệu lực khi đến hạn; người chia sẻ được nhắc trước 1 ngày.</HelpTip></span>
+                      <span className="af-label inline-flex items-center gap-1">Hạn dùng<HelpTip>Bắt buộc; tự hết hiệu lực khi đến hạn và nhắc trước 1 ngày.</HelpTip></span>
                       <input className="input" defaultValue="10/12/2026" readOnly />
                     </label>
                     <button className="btn primary" type="button">Chia sẻ</button>
@@ -892,7 +855,6 @@ export default function GvDocuments() {
                           </div>
                           <div className="flex items-center gap-1 px-4 py-2 border-t border-line bg-subtle-bg">
                             <h3 className="m-0 text-xs font-medium text-subtle">Còn những ai</h3>
-                            <HelpTip>Tự động nhắc người chưa xác nhận lúc 08:00, 3 ngày trước hạn.</HelpTip>
                           </div>
                           {(kyWho || []).map((w) => (
                             <div key={w.name} className="flex items-center gap-2 px-4 py-2 border-t border-line text-sm">

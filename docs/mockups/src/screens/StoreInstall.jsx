@@ -88,21 +88,6 @@ const PANEL = "border border-line rounded-lg bg-white";
 const H2 = "m-0 text-sm font-semibold text-strong";
 const LINK = "link self-start text-sm";
 
-const HELP = (
-  <>
-    <h3>Cài gói</h3>
-    <p>Gói cài vào Công ty Demo cho toàn hệ thống. Sau khi cài, gói chưa giao cho đơn vị nào; giao ở Quản lý gói.</p>
-    <h3>Quyền gói xin</h3>
-    <ul>
-      <li>Gói chạy bằng danh tính gói: chỉ ghi được bảng của gói, chỉ dùng quyền đã cấp. Người dựng nghỉ việc thì gói vẫn chạy.</li>
-      <li>Trang của gói vẫn chạy với quyền người xem.</li>
-      <li>Không cấp quyền nào thì phần dùng quyền đó tắt; phần còn lại vẫn dùng được.</li>
-    </ul>
-    <h3>Cập nhật</h3>
-    <p>Bản cập nhật xin thêm quyền phải qua duyệt kho, sau đó quản trị cấp lại mới dùng được phần mới. Trong lúc chờ, phần mới tắt.</p>
-  </>
-);
-
 export default function StoreInstall() {
   const [s, set] = useMergeState({
     tab: "overview", dlg: true, g: { acc: true, lct: true, zalo: false, bot: true }, secret: "", approver: APPROVERS[0], cars: CAR_LIST[0],
@@ -139,7 +124,6 @@ export default function StoreInstall() {
             title="Đăng ký xe công tác"
             status={<><Badge tone="info">Toàn công ty</Badge><Badge className="tabular-nums">1.1.0</Badge></>}
             meta={<><span>Chủ gói <b>Văn phòng Công ty</b></span><span>2 người bảo trì</span><span>Duyệt lên kho 20/11/2026</span></>}
-            help={HELP}
             actions={installed
               ? <button className="btn" type="button" disabled><Ic d={D.check} s={16} w={2.2} />Đã cài 1.1.0</button>
               : <button className="btn primary" type="button" onClick={() => set({ dlg: true })}><Ic d={D.dl} s={16} />Cài gói</button>}
@@ -158,7 +142,7 @@ export default function StoreInstall() {
           {installed ? (
             <div className="banner info items-center">
               <Ic d={D.info} s={16} />
-              <span className="flex-1 min-w-0">Đã cài 1.1.0 vào Công ty Demo lúc {s.done.at} · cấp {s.done.n}/4 quyền. <b className="font-medium">Gói chưa giao cho đơn vị nào.</b></span>
+              <span className="flex-1 min-w-0">Đã cài 1.1.0 (cấp {s.done.n}/4 quyền), <b className="font-medium">chưa giao cho đơn vị nào.</b></span>
               <a className="btn sm no-underline text-fg hover:text-fg flex-none" href="#/PackManage">Giao ở Quản lý gói<Ic d={D.arrow} s={14} /></a>
             </div>
           ) : null}

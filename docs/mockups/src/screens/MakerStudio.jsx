@@ -217,30 +217,6 @@ const AV_UNIT = "w-7 h-7 rounded-md bg-sunken text-subtle inline-flex items-cent
 const STATUS = { "Đã chốt": "chip chip-info", "Đã nhận": "chip chip-ok", "Đã đăng ký": "chip chip-plain" };
 const INSP = "flex flex-col gap-2.5 px-4 py-3.5 border-t border-line first:border-t-0";
 
-const HELP = (
-  <>
-    <h3>Bản nháp</h3>
-    <p>Bản nháp ghi vào bảng thử trong kobo_dev với 40 dòng dữ liệu mẫu, không đụng dữ liệu thật. Mỗi lần lưu, kiểm tự động chạy lại.</p>
-    <h3>Bên trong gói</h3>
-    <p>Bấm một đối tượng để mở trình dựng tương ứng trên bảng thử. Chấm xanh lá: mới ở 1.0.0. Chấm xanh: đã sửa so với 0.9.2.</p>
-    <h3>Phụ thuộc và quyền</h3>
-    <ul>
-      <li>Mọi truy cập ra ngoài gói phải có trong Quyền gói xin. Thiếu thì kiểm tự động báo lỗi khi lưu.</li>
-      <li>Tên bí mật không bao giờ mang giá trị; người cài chọn bí mật của họ.</li>
-      <li>Tham số khi cài: người cài phải nhập. Cài đặt theo đơn vị: có giá trị mặc định, đơn vị sửa sau.</li>
-    </ul>
-    <h3>Phiên bản</h3>
-    <dl>
-      <dt>Bản nhỏ</dt><dd>Thêm trường, thêm trang, thêm bước.</dd>
-      <dt>Bản lớn</dt><dd>Xóa trường hay đổi kiểu, phải có bước chuyển dữ liệu.</dd>
-    </dl>
-    <h3>Chạy thử</h3>
-    <p>Chọn vai trò để xem trang như người dùng đó. Kịch bản thử chạy trên dữ liệu mẫu; kiểm tự động chạy lại các kịch bản mỗi lần gửi.</p>
-    <h3>Trợ lý dựng gói</h3>
-    <p>Trợ lý chỉ dựng nháp bảng, biểu mẫu, trang hay luồng. Bạn xem rồi giữ hoặc bỏ.</p>
-  </>
-);
-
 function Code({ children }) {
   return <code className="font-mono text-xs bg-sunken rounded-sm px-1 py-px text-strong">{children}</code>;
 }
@@ -308,13 +284,12 @@ export default function MakerStudio() {
             meta={
               <>
                 <span>Đang chạy <b>0.9.2</b> · Chia sẻ có mời</span>
-                <Tip content="Bản nháp ghi vào bảng thử trong kobo_dev với 40 dòng dữ liệu mẫu, không đụng dữ liệu thật." side="below">
+                <Tip content="Ghi vào bảng thử kobo_dev (40 dòng mẫu), không đụng dữ liệu thật." side="below">
                   <span className="inline-flex items-center gap-1 cursor-help" tabIndex={0}><Ic d={D.db} s={14} className="text-faint" />Bảng thử</span>
                 </Tip>
                 <span className="inline-flex items-center gap-1"><Ic d={D.saved} s={14} w={2.2} className="text-success" />Đã lưu nháp 10:14</span>
               </>
             }
-            help={HELP}
             actions={
               <>
                 <button className="btn" type="button" onClick={() => set({ tab: "run" })}><Ic d={D.play} s={16} />Chạy thử</button>
@@ -398,7 +373,7 @@ export default function MakerStudio() {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <SecHead title="Tham số khi cài" n={PARAMS.length} help="Người cài phải nhập khi cài gói.">
+                      <SecHead title="Tham số khi cài" n={PARAMS.length}>
                         <button className="icon-btn" type="button" aria-label="Thêm tham số khi cài"><Ic d={D.plus} s={16} /></button>
                       </SecHead>
                       <table className="table">
@@ -417,7 +392,7 @@ export default function MakerStudio() {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <SecHead title="Cài đặt theo đơn vị" n={SETTINGS.length} help="Có giá trị mặc định, mỗi đơn vị sửa được sau khi cài.">
+                      <SecHead title="Cài đặt theo đơn vị" n={SETTINGS.length}>
                         <button className="icon-btn" type="button" aria-label="Thêm cài đặt theo đơn vị"><Ic d={D.plus} s={16} /></button>
                       </SecHead>
                       <table className="table">
@@ -529,7 +504,7 @@ export default function MakerStudio() {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <SecHead title="Kịch bản thử" n={SCENARIOS.length} help="Kiểm tự động chạy lại các kịch bản mỗi lần gửi."><button className="btn sm" type="button"><Ic d={D.plus} s={14} />Ghi kịch bản</button></SecHead>
+                      <SecHead title="Kịch bản thử" n={SCENARIOS.length}><button className="btn sm" type="button"><Ic d={D.plus} s={14} />Ghi kịch bản</button></SecHead>
                       <table className="table">
                         <thead><tr><th>Kịch bản</th><th className="text-right">Bước</th><th>Kết quả</th><th>Lần chạy gần nhất</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
                         <tbody>
@@ -554,7 +529,7 @@ export default function MakerStudio() {
                 {s.tab === "ver" ? (
                   <>
                     <div className="flex flex-col gap-2">
-                      <SecHead title="Máy đề nghị" help="Thêm trường, trang, bước là bản nhỏ. Xóa trường hay đổi kiểu là bản lớn, phải có bước chuyển dữ liệu." />
+                      <SecHead title="Máy đề nghị" help="Xóa trường hoặc đổi kiểu là bản lớn, cần bước chuyển dữ liệu; thêm mới là bản nhỏ." />
                       <div className="flex items-center gap-3 px-3 py-2.5 rounded-md bg-subtle-bg">
                         <b className="text-xl font-semibold text-strong tabular-nums">1.0.0</b>
                         <span className="chip chip-warn">Bản lớn</span>
@@ -584,7 +559,7 @@ export default function MakerStudio() {
                     <label className="af">
                       <span className="af-label-row"><span className="af-label font-semibold text-strong">Nhật ký thay đổi</span><span className="req-star">*</span></span>
                       <textarea className="input h-20" rows={3} value={s.log} aria-invalid={logErr} onChange={(e) => set({ log: e.target.value })} />
-                      {logErr ? <span className="af-err">Nhập nhật ký thay đổi trước khi gửi.</span> : <span className="af-hint">Người cài thấy khi cập nhật.</span>}
+                      {logErr ? <span className="af-err">Nhập nhật ký thay đổi trước khi gửi.</span> : null}
                     </label>
 
                     <div className="flex flex-col gap-2">
@@ -614,9 +589,7 @@ export default function MakerStudio() {
                           <button key={k} className={s.man === k ? "on" : ""} type="button" role="radio" aria-checked={s.man === k} onClick={() => set({ man: k })}>{label}</button>
                         ))}
                       </div>
-                      <Tip content="Manifest tự sinh từ các đối tượng của gói. Không sửa tay.">
-                        <span className="chip chip-plain cursor-help" tabIndex={0}><Ic d={D.lock} s={12} w={2} />Chỉ đọc</span>
-                      </Tip>
+                      <span className="chip chip-plain"><Ic d={D.lock} s={12} w={2} />Chỉ đọc</span>
                       <span className="grow" />
                       <button className="btn sm" type="button"><Ic d={D.copy} s={14} />Sao chép</button>
                       <button className="btn sm" type="button"><Ic d={D.dl} s={14} />Tải tệp</button>

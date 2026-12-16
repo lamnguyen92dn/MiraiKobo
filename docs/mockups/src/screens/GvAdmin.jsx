@@ -296,122 +296,6 @@ const HEALTH = [
   ['warn', 'Cổng Zalo', 'zalo_gateway · phiên Zalo đăng nhập 26 ngày trước', 'kiểm tra kết nối'],
   ['ok', 'Email', 'Máy chủ gửi thư · 95 ms', 'kiểm tra kết nối']
 ];
-/* ---------- Hướng dẫn theo mục (ngăn kéo ở đầu trang) ---------- */
-const HELP = {
-  loai: (
-    <>
-      <h3>Phân loại công việc</h3>
-      <p>Loại công việc và các trường mở rộng riêng của từng loại. Mỗi loại ghi phạm vi áp dụng (Tất cả, Công việc, Dự án) và có bắt buộc Ban/Phòng chủ trì hay không.</p>
-      <h3>Trường mở rộng</h3>
-      <ul>
-        <li>Chỉ hiện trên biểu mẫu giao việc khi Loại công việc là loại đang chọn; trường bắt buộc chỉ bắt buộc với loại đó.</li>
-        <li>Ngừng = ẩn khỏi biểu mẫu, dữ liệu cũ vẫn giữ và vẫn lọc được.</li>
-        <li>6 kiểu: Chữ, Số, Ngày, Đúng/Sai, Chọn 1, Chọn nhiều.</li>
-      </ul>
-      <h3>Xem trước biểu mẫu</h3>
-      <p>Hiện các trường chung và các trường mở rộng đang dùng của loại đang chọn, kèm điều kiện hiện.</p>
-    </>
-  ),
-  k: (
-    <>
-      <h3>Tiêu chí Điểm K</h3>
-      <p>33 tiêu chí thưởng và phạt dùng khi lập hồ sơ K tháng. Phạm vi: K cá nhân, K phòng hoặc cả hai.</p>
-      <h3>Điểm tối đa</h3>
-      <p>Điểm tối đa là trần cho tổng điểm của tiêu chí trên một công việc trong kỳ, cộng mọi hồ sơ. Điểm tối đa từ 1 đến 5; điểm phạt nhập số dương.</p>
-      <h3>Xóa và vô hiệu hóa</h3>
-      <p>Tiêu chí đã có hồ sơ K dùng thì không xóa được, chỉ vô hiệu hóa. Hồ sơ cũ giữ nguyên.</p>
-    </>
-  ),
-  knl: (
-    <>
-      <h3>Danh mục KNL</h3>
-      <p>Khung năng lực có hiệu lực theo thời gian, dùng để phân bổ trên công việc và đánh giá 6 tháng.</p>
-      <h3>Mức KNL</h3>
-      <p>9 mức đánh giá: P1+, P1, P1-, P2+, P2, P2-, P3+, P3, P3-.</p>
-      <h3>Xóa và vô hiệu hóa</h3>
-      <p>KNL đang phân bổ trên công việc chưa xong thì không xóa được, chỉ vô hiệu hóa. Phân bổ cũ giữ nguyên.</p>
-    </>
-  ),
-  knlcn: (
-    <>
-      <h3>Giai đoạn</h3>
-      <p>Mỗi dòng là một giai đoạn: một người, một KNL, một hệ số Pi trong một khoảng ngày. Pi hiện tại dùng khi tính Kết quả công việc.</p>
-      <h3>Thêm giai đoạn</h3>
-      <ul>
-        <li>Pi lớn hơn 0 và nhỏ hơn 2, tối đa 2 chữ số thập phân.</li>
-        <li>Giai đoạn đang mở của cùng KNL tự đóng vào ngày trước Từ ngày mới.</li>
-        <li>Không được trùng với giai đoạn đã có của cùng KNL.</li>
-      </ul>
-      <h3>Sao chép từ kỳ trước</h3>
-      <p>Sao chép các giai đoạn đang áp dụng của phòng sang kỳ mới, giữ nguyên KNL và Pi; bỏ qua người đã có giai đoạn ở kỳ mới.</p>
-    </>
-  ),
-  user: (
-    <>
-      <h3>Ba trục phân quyền</h3>
-      <dl>
-        <dt>Vai trò nghiệp vụ</dt><dd>Lãnh đạo, Chuyên viên hoặc Giám đốc.</dd>
-        <dt>Quyền quản trị</dt><dd>Không, Quản trị đơn vị hoặc Quản trị hệ thống.</dd>
-        <dt>Đơn vị công tác</dt><dd>Theo thời gian. Gán đơn vị mới thì phân công hiện tại tự kết thúc vào ngày trước đó.</dd>
-      </dl>
-      <h3>Chuyển phòng khi còn việc dở</h3>
-      <p>Gửi hồ sơ “Bàn giao khi chuyển phòng”. Phòng và người chủ trì chỉ đổi sau khi Lãnh đạo phòng cũ duyệt; các việc chuyển cho người nhận, giữ nguyên vai trò và tỷ lệ % KNL. Người nhận mặc định là trưởng phòng.</p>
-      <h3>Chờ kích hoạt</h3>
-      <p>Tài khoản mới đồng bộ từ eOffice/HRM về ở trạng thái chưa kích hoạt; kích hoạt hàng loạt theo đơn vị.</p>
-      <p>Kích hoạt chỉ mở tài khoản. Muốn dùng Giao việc, đơn vị phải được giao gói Giao việc và người đó phải có vai trò nghiệp vụ. Người chưa có vai trò sẽ thấy trang “Chưa phân quyền”.</p>
-    </>
-  ),
-  tn: (
-    <>
-      <h3>Giao gói cho đơn vị</h3>
-      <p>Giao các gói của Bộ Giao việc cho từng đơn vị: Kế thừa, Sử dụng, Quản lý hoặc Ẩn. Bấm ô mức để đổi lần lượt Kế thừa, Sử dụng, Quản lý, Ẩn.</p>
-      <h3>Kế thừa</h3>
-      <p>Đơn vị con dùng mức của đơn vị cha trừ khi đặt riêng. Cột Hiệu lực ghi mức đang áp dụng và đơn vị quyết định.</p>
-      <h3>Gói phụ thuộc</h3>
-      <p>Gói ghi “Cần Giao việc” không giao Sử dụng hoặc Quản lý được cho đơn vị đang Ẩn gói Giao việc; ô báo lỗi ngay. Gói ghi “Không cần gói khác” đặt được riêng.</p>
-      <h3>Cài đặt theo đơn vị</h3>
-      <p>Để trống thì dùng giá trị của đơn vị cấp trên. Gói đang Ẩn thì giá trị là “Không áp dụng”.</p>
-    </>
-  ),
-  kenh: (
-    <>
-      <h3>Máy chủ và kênh</h3>
-      <p>Máy chủ do quản trị hệ thống khai; đơn vị chọn kênh ở “Kênh gửi theo đơn vị”. eOffice gửi tin vào hộp thư eOffice của người nhận; Zalo đi qua cổng <code>zalo_gateway</code>.</p>
-      <p>Thông báo trong ứng dụng luôn được lưu, kể cả khi mọi kênh ngoài lỗi.</p>
-      <h3>Khóa bí mật</h3>
-      <p>Không bao giờ hiện lại; khi sửa, để trống là giữ nguyên. Đổi khóa có ghi nhật ký nhưng không ghi giá trị.</p>
-      <h3>Kênh gửi theo đơn vị</h3>
-      <p>Kế thừa thì dùng kênh gửi của đơn vị cấp trên. Thông báo trong ứng dụng luôn được gửi.</p>
-      <h3>Zalo</h3>
-      <ul>
-        <li>Tài khoản gửi đăng nhập cổng bằng mã QR; mã hết hạn sau 60 giây.</li>
-        <li>Mỗi người liên kết Zalo của mình bằng mã 6 số, hết hạn sau 15 phút. Chỉ liên kết đã xác minh mới nhận được tin. Mã chỉ hiện cho chính chủ.</li>
-      </ul>
-      <h3>Nhật ký gửi</h3>
-      <p>Tin gửi qua kênh ngoài ứng dụng, kèm mã kết quả.</p>
-    </>
-  ),
-  vh: (
-    <>
-      <h3>Đồng bộ eOffice / HRM</h3>
-      <p>Nguồn chỉ đọc “Nhân sự eOffice”, chạy 01:00 hằng ngày. Dòng lỗi không chặn cả lần chạy; nguồn không phản hồi thì giữ bản cũ và báo quản trị hệ thống.</p>
-      <p>Tài khoản mới đồng bộ về chưa được kích hoạt, nằm ở Người dùng & phân quyền, tab Chờ kích hoạt.</p>
-      <h3>Nhật ký thao tác</h3>
-      <p>Thay đổi dữ liệu và thao tác quản trị (giao gói, quyền, máy chủ đã khai).</p>
-      <h3>Nhật ký lỗi</h3>
-      <p>Lỗi của luồng tự động, nguồn ngoài và máy chủ.</p>
-    </>
-  ),
-  sso: (
-    <>
-      <h3>Đăng nhập</h3>
-      <p>Đăng nhập qua SSO của công ty; tài khoản nội bộ chỉ dùng khi SSO gặp sự cố.</p>
-      <h3>Chưa phân quyền</h3>
-      <p>Người đăng nhập được nhưng chưa có quyền sẽ thấy trang Chưa phân quyền. Quản trị nhận thông báo tối đa 1 lần cho mỗi người trong 24 giờ.</p>
-    </>
-  )
-};
-
 function useGvAdmin() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -675,7 +559,7 @@ function LoginBrand() {
 }
 
 export default function GvAdmin() {
-  const { nav, who, sec, secId, menu, toast, closeToast, isLoai, loaiCount, lstOpts, loais, lsel, flds, noFld, pv, isK, kfOpts, kRows, kShown, kTotal, ksel, isKnl, knlRows, knl, levels, isKnlcn, toggleCopy, toggleAdd, runCopy, piRows, pcOpen, pcKnls, pc, savePc, pcCopy, isUser, uTabs, uAll, users, us, openBg, bgOpen, closeBg, bgTasks, bgTo, bgPicks, bgSteps, bgNotSent, sendBg, uWait, activate, actDone, actLabel, waits, isTn, tnUnits, tnUnit, tnPacks, tnHasErr, tnErrMsg, tnWarn, tnHour, tnCh, tnRemind, tnBct, tnHourCan, tnHourAct, tnHourLabel, isKenh, kTabs, kIsKet, chUse, zalo, kIsDv, kdvRows, kdv, kIsLog, lkSteps, lkCode, lkNext, lkBtn, logs, isVh, vTabs, vIsSync, runs, run, goWait, maps, vIsAudit, audF, auds, vIsErr, errOpen, errs, vIsHealth, healthSum, health, isSso, ssOpts, ssUrl, ssLogin, ssLocal, ssLoop, ssNo, ssNoWait, ssStill, ssRetry, ssIn, ssChip, ssChipText, ssConf, ssGrant, ssGrantLabel } = useGvAdmin();
+  const { nav, who, sec, menu, toast, closeToast, isLoai, loaiCount, lstOpts, loais, lsel, flds, noFld, pv, isK, kfOpts, kRows, kShown, kTotal, ksel, isKnl, knlRows, knl, levels, isKnlcn, toggleCopy, toggleAdd, runCopy, piRows, pcOpen, pcKnls, pc, savePc, pcCopy, isUser, uTabs, uAll, users, us, openBg, bgOpen, closeBg, bgTasks, bgTo, bgPicks, bgSteps, bgNotSent, sendBg, uWait, activate, actDone, actLabel, waits, isTn, tnUnits, tnUnit, tnPacks, tnHasErr, tnErrMsg, tnWarn, tnHour, tnCh, tnRemind, tnBct, tnHourCan, tnHourAct, tnHourLabel, isKenh, kTabs, kIsKet, chUse, zalo, kIsDv, kdvRows, kdv, kIsLog, lkSteps, lkCode, lkNext, lkBtn, logs, isVh, vTabs, vIsSync, runs, run, goWait, maps, vIsAudit, audF, auds, vIsErr, errOpen, errs, vIsHealth, healthSum, health, isSso, ssOpts, ssUrl, ssLogin, ssLocal, ssLoop, ssNo, ssNoWait, ssStill, ssRetry, ssIn, ssChip, ssChipText, ssConf, ssGrant, ssGrantLabel } = useGvAdmin();
   const secTabs = isUser ? uTabs : isKenh ? kTabs : isVh ? vTabs : null;
   const tabLabel = isUser ? 'Danh sách người dùng' : isKenh ? 'Nhắn tin' : 'Vận hành';
   return (
@@ -701,7 +585,6 @@ export default function GvAdmin() {
                 title={sec.title}
                 status={isSso ? <span className={ssChip}>{ssChipText}</span> : null}
                 meta={isKnlcn ? 'Phòng Tổng hợp' : null}
-                help={HELP[secId]}
                 tabs={secTabs ? (
                   <div className="tabs" role="tablist" aria-label={tabLabel}>
                     {secTabs.map((t) => (
@@ -1161,7 +1044,6 @@ export default function GvAdmin() {
                                 <button key={p.id} className={CC + (p.on ? CC_ON : CC_OFF)} type="button" aria-pressed={p.on} onClick={p.pick}>{p.label}</button>
                               ))}
                             </div>
-                            <span className="af-hint">Mặc định là trưởng phòng.</span>
                           </div>
                           <div>
                             <h3 className="m-0 mb-1 text-sm font-medium text-strong">Các bước</h3>
@@ -1294,7 +1176,7 @@ export default function GvAdmin() {
                       <div className={LN}><dt className="text-muted">Mã ứng dụng</dt><dd className="m-0">MIRAIKOBO-GV</dd></div>
                       <div className={LN}><dt className="text-muted">Đơn vị chọn kênh</dt><dd className="m-0">{chUse.eo}</dd></div>
                       <div className={LN}>
-                        <dt className="text-muted flex items-center gap-1">Khóa bí mật<HelpTip label="Về khóa bí mật" align="start">Không bao giờ hiện lại; để trống = giữ nguyên.</HelpTip></dt>
+                        <dt className="text-muted">Khóa bí mật</dt>
                         <dd className="m-0"><span className="chip chip-ok">Đã cấu hình</span></dd>
                       </div>
                     </dl>
@@ -1309,7 +1191,7 @@ export default function GvAdmin() {
                     <dl className="m-0 flex flex-col gap-2 p-4">
                       <div className={LN}><dt className="text-muted">Máy chủ đã khai</dt><dd className={`m-0 ${CODE}`}>zalo_gateway</dd></div>
                       <div className={LN}>
-                        <dt className="text-muted flex items-center gap-1">Khóa gọi cổng<HelpTip label="Về khóa gọi cổng" align="start">Không bao giờ hiện lại.</HelpTip></dt>
+                        <dt className="text-muted">Khóa gọi cổng</dt>
                         <dd className="m-0"><span className="chip chip-ok">Đã cấu hình</span></dd>
                       </div>
                       <div className={LN}><dt className="text-muted">Đơn vị chọn kênh</dt><dd className="m-0">{chUse.zl}</dd></div>
@@ -1392,7 +1274,6 @@ export default function GvAdmin() {
                   <section className={PANEL} aria-label="Liên kết Zalo của tôi">
                     <div className={PH_ROW}>
                       <h2 className={HD}>Liên kết Zalo của tôi</h2>
-                      <HelpTip label="Về liên kết Zalo" align="start">Chỉ liên kết đã xác minh mới nhận được tin. Mã chỉ hiện cho chính chủ.</HelpTip>
                       <span className="text-sm text-muted">Trần Minh Quân · tài khoản gửi “Giao việc · Công ty Demo”</span>
                     </div>
                     <div className="flex flex-col gap-3 p-4">
@@ -1407,7 +1288,7 @@ export default function GvAdmin() {
                             <div className="flex gap-1.5" role="group" aria-label="Mã liên kết 482913">
                               {['4', '8', '2', '9', '1', '3'].map((d, i_d) => <span key={i_d} className={OTP}>{d}</span>)}
                             </div>
-                            <span className="af-hint m-0">Hết hạn sau 15 phút · gửi mã này cho tài khoản Zalo “Giao việc · Công ty Demo”</span>
+                            <span className="af-hint m-0">Hết hạn sau 15 phút</span>
                           </>
                         ) : null}
                         <button className={`btn sm${lkBtn === 'Gỡ liên kết' ? '' : ' primary'}`} type="button" onClick={lkNext}>{lkBtn}</button>

@@ -109,7 +109,7 @@ const LEG_I = 'inline-block w-2.5 h-2.5 rounded-sm mr-1.25 align-[-1px]';
 // Thanh xếp chồng (cao đặt riêng).
 const STACK = 'flex gap-0.5 rounded-md overflow-hidden';
 // Thang màu ô bản đồ nhiệt theo mức 0–4 (thang xanh của dữ liệu, như 6f).
-const HM_BG = ['bg-sunken', 'bg-primary-200', 'bg-[#7d97cf]', 'bg-[#4a6fc0]', 'bg-primary'];
+const HM_BG = ['bg-sunken', 'bg-primary-200', 'bg-primary/60', 'bg-primary/80', 'bg-primary'];
 // Dòng nhãn (xám) và giá trị.
 const LN = 'grid grid-cols-[150px_minmax(0,1fr)] gap-2 text-sm items-baseline';
 // Nút chọn dạng viên; CC_ON là đang chọn.
@@ -281,68 +281,6 @@ const MAPS = [
   ['Bảng nội bộ', 'Giấy phép AI', 'Lãnh đạo phòng thêm, sửa', ['Người được cấp', 'Gói', 'Đơn vị', 'Ngày cấp', 'Hết hạn', 'Chi phí/tháng']]
 ];
 const RUNS = [['04/12 08:30', 'Thành công', 'chip chip-ok', '1.204', '38 phiên mới, bỏ 12 lệnh hệ thống'], ['04/12 08:00', 'Thành công', 'chip chip-ok', '1.166', ''], ['04/12 07:30', 'Có lỗi', 'chip chip-warn', '1.140', '2 phiên chưa ghép được người dùng'], ['04/12 07:00', 'Thành công', 'chip chip-ok', '1.121', '']];
-/* ---------- Hướng dẫn theo mục (ngăn kéo ở đầu trang) ---------- */
-const LV_HELP = (
-  <dl>
-    <dt>Mức 1</dt><dd>Áp dụng ngay.</dd>
-    <dt>Mức 2</dt><dd>Có điều kiện: chỉ dùng khi đáp ứng điều kiện an toàn thông tin ghi kèm.</dd>
-    <dt>Mức 3</dt><dd>Chưa áp dụng.</dd>
-  </dl>
-);
-const AI_HELP = {
-  'cc:tq': (
-    <ul>
-      <li>Cột vàng là ngày có người chạm hạn mức. Xem 90 ngày thì gom theo tuần; cột vàng là tuần có từ 2 ngày chạm hạn mức.</li>
-      <li>Tỷ lệ phiên có dùng skill không tính lệnh hệ thống (clear, model…).</li>
-      <li>Danh sách người sắp theo tên, không xếp hạng.</li>
-    </ul>
-  ),
-  'cc:mem': <p>Bấm một phiên trong “Các phiên gần đây” để mở chi tiết phiên. Chi phí là ước tính của cổng AI.</p>,
-  'cc:rep': <p>Lưới đếm số lần có người chạm hạn mức theo thứ và giờ trong 30 ngày, giờ Việt Nam; ô càng đậm càng nhiều lần. Chi phí là ước tính của cổng AI.</p>,
-  'cc:skill': (
-    <ul>
-      <li>Duyệt xuất bản làm trên cổng AI.</li>
-      <li>Skill lạ: có trong phiên nhưng không có trong kho.</li>
-      <li>Lệnh hệ thống (clear, model, help…) không được tính vào mức dùng skill.</li>
-    </ul>
-  ),
-  'cc:cvai': <p>Liên kết với công việc Giao việc được quản lý trên cổng AI.</p>,
-  'cc:dev': <p>Khi bạn gõ <code>/cpcit-task</code> kèm mã việc, Claude Code nhận thông tin công việc theo quyền của bạn. Token chỉ hiện một lần lúc cấp trên cổng AI.</p>,
-  'cc:adm': <p>Cấp vai trò, cấp token, nhập CSV và đổi cấu hình thực hiện trên cổng AI. Vai trò ở cổng AI được cấp riêng với quyền quản trị Giao việc.</p>,
-  'hub:sk': LV_HELP,
-  'hub:dm': (
-    <>
-      <p>Danh mục do cổng AI quản lý, theo thứ tự cấp: Phạm vi, Nhóm việc, Phần việc, Skill.</p>
-      {LV_HELP}
-    </>
-  ),
-  'hub:lic': (
-    <ul>
-      <li>Dùng gần nhất lấy theo thiết bị đã cấp token.</li>
-      <li>Tự nhắc người được cấp và Lãnh đạo phòng 30 ngày trước khi hết hạn.</li>
-      <li>Chi phí theo hợp đồng của đơn vị.</li>
-    </ul>
-  ),
-  'pcg:': (
-    <ul>
-      <li>Lần sau, gõ <code>/cpcit-task</code> kèm mã việc khi bắt đầu phiên để tự gắn.</li>
-      <li>Ô viền đứt là gợi ý theo tên thư mục. Chỉ hiện việc bạn giao, chủ trì hoặc phối hợp.</li>
-      <li>Mỗi phiên chỉ gắn một việc.</li>
-    </ul>
-  ),
-  'the:': <p>Số liệu gồm phiên gõ <code>/cpcit-task</code> kèm mã việc và phiên được gán bù ở “Phiên chưa gắn”.</p>,
-  'src:': <p>Nguồn chỉ đọc. Đồng bộ lỗi một phần vẫn ghi phần còn lại; nguồn không phản hồi thì giữ số liệu cũ.</p>
-};
-const aiHelp = (scr, key) => (
-  <>
-    <h3>{scr.title}</h3>
-    <p>{scr.sub}</p>
-    {AI_HELP[key] || null}
-    <h3>Số liệu</h3>
-    <p>MiraiKobo chỉ đồng bộ số liệu phiên từ cổng AI, không lưu nội dung hội thoại. Số liệu phản ánh mức sử dụng công cụ, không dùng để đánh giá cán bộ.</p>
-  </>
-);
-
 function useGvAI() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -533,7 +471,7 @@ function ThTip({ children, tip, label, end, align }) {
 }
 
 export default function GvAI() {
-  const { nav, who, scr, key, tabs, hasSub, subs, isTq, rngOpts, goPcg, pcgLeft, kpis, bars, tok, skillRate, metrics, memMini, isMem, memCount, mems, mem, isSes, sesStats, sesTl, isRep, repRoles, repOk, hmHours, hmRows, hmPeak, months, repNo, isSkill, skRows, skWait, skOdd, isCvai, cvai, cvDetail, cvSes, cvMem, isDev, devs, isAdm, admCards, admLog, cfg, isHubDash, hubKpis, hubTop, hubGood, hubAuthors, isHubSk, hskOpts, hskGroups, isHubDm, dm, isHubLic, licKpis, licF, lics, isPcg, pcgDone, pcg, isThe, theOpts, the, isSrc, runs, maps } = useGvAI();
+  const { nav, who, scr, tabs, hasSub, subs, isTq, rngOpts, goPcg, pcgLeft, kpis, bars, tok, skillRate, metrics, memMini, isMem, memCount, mems, mem, isSes, sesStats, sesTl, isRep, repRoles, repOk, hmHours, hmRows, hmPeak, months, repNo, isSkill, skRows, skWait, skOdd, isCvai, cvai, cvDetail, cvSes, cvMem, isDev, devs, isAdm, admCards, admLog, cfg, isHubDash, hubKpis, hubTop, hubGood, hubAuthors, isHubSk, hskOpts, hskGroups, isHubDm, dm, isHubLic, licKpis, licF, lics, isPcg, pcgDone, pcg, isThe, theOpts, the, isSrc, runs, maps } = useGvAI();
   const actions = isTq ? (
     <button className="btn primary" type="button" onClick={goPcg}>Gắn phiên vào việc · {pcgLeft} phiên của tôi chưa gắn</button>
   ) : isRep ? (
@@ -554,8 +492,6 @@ export default function GvAI() {
             crumbs={['Giao việc', 'Mức độ dùng AI']}
             title={scr.title}
             meta="Đồng bộ lần cuối 04/12 08:30 · 30 phút/lần"
-            help={aiHelp(scr, key)}
-            helpTitle={`Hướng dẫn: ${scr.title}`}
             actions={actions}
             tabs={
               <div className="tabs" role="tablist" aria-label="Mức độ dùng AI">
@@ -688,7 +624,7 @@ export default function GvAI() {
                       <th className={`${NUM} w-16`}>Phiên</th>
                       <th className={`${NUM} w-24`}>Chấp nhận</th>
                       <th className={`${NUM} w-22`}>Dòng mã</th>
-                      <th className={`${NUM} w-24`}><ThTip label="Về chi phí" tip="Chi phí là ước tính của cổng AI." end>Chi phí</ThTip></th>
+                      <th className={`${NUM} w-24`}>Chi phí</th>
                       <th className={`${NUM} w-14`}>Skill</th>
                       <th className="w-36">Nhịp 30 ngày</th>
                     </tr>
@@ -839,7 +775,7 @@ export default function GvAI() {
                       <th>Tháng</th>
                       <th className={`${NUM} w-28`}>Người dùng</th>
                       <th className={`${NUM} w-24`}>Phiên</th>
-                      <th className={`${NUM} w-40`}><ThTip label="Về chi phí" tip="Chi phí là ước tính của cổng AI." end>Chi phí ước tính</ThTip></th>
+                      <th className={`${NUM} w-40`}>Chi phí ước tính</th>
                       <th className={`${NUM} w-32`}>Chạm hạn mức</th>
                     </tr>
                   </thead>
@@ -906,7 +842,6 @@ export default function GvAI() {
                   <div className={PH_ROW}>
                     <h2 className={HD}>Chờ xuất bản</h2>
                     <span className="text-xs text-muted tabular-nums">2</span>
-                    <HelpTip label="Về xuất bản" align="start">Duyệt xuất bản làm trên cổng AI.</HelpTip>
                   </div>
                   <ul className="list-none m-0 p-0">
                     {(skWait || []).map((w) => (
@@ -920,7 +855,7 @@ export default function GvAI() {
                 <section className={PANEL} aria-label="Skill lạ">
                   <div className={PH_ROW}>
                     <h2 className={HD}>Skill lạ</h2>
-                    <HelpTip label="Về skill lạ" align="start">Có trong phiên nhưng không có trong kho. Lệnh hệ thống (clear, model, help…) không được tính vào mức dùng skill.</HelpTip>
+                    <HelpTip label="Về skill lạ" align="start">Có trong phiên nhưng chưa có trong kho; lệnh hệ thống không tính vào mức dùng skill.</HelpTip>
                   </div>
                   <table className="table small">
                     <thead>
@@ -1031,7 +966,6 @@ export default function GvAI() {
                   <span className="text-sm text-muted">Nguyễn Văn An</span>
                   <span className="grow" />
                   <button className="btn sm" type="button">Cấp token mới trên cổng AI</button>
-                  <HelpTip label="Về token" align="end">Token chỉ hiện một lần lúc cấp trên cổng AI.</HelpTip>
                 </div>
                 <ul className="list-none m-0 p-0">
                   {(devs || []).map((d) => (
@@ -1045,7 +979,6 @@ export default function GvAI() {
               <section className={PANEL} aria-label="Bối cảnh tác nhân">
                 <div className={PH_ROW}>
                   <h2 className={HD}>Bối cảnh tác nhân</h2>
-                  <HelpTip label="Về bối cảnh tác nhân" align="start">Khi bạn gõ /cpcit-task kèm mã việc, Claude Code nhận thông tin công việc theo quyền của bạn.</HelpTip>
                 </div>
                 <dl className="m-0 flex flex-col gap-2 p-4">
                   <div className={LN}><dt className="text-muted">Lệnh</dt><dd className="m-0"><span className={TAG}>/cpcit-task</span> kèm mã việc</dd></div>
@@ -1061,7 +994,6 @@ export default function GvAI() {
               <section className={PANEL} aria-label="Quản trị cổng AI">
                 <div className={PH_ROW}>
                   <h2 className={HD}>Quản trị cổng AI</h2>
-                  <HelpTip label="Về quản trị cổng AI" align="start">Cấp vai trò, cấp token, nhập CSV và đổi cấu hình thực hiện trên cổng AI. Vai trò ở cổng AI được cấp riêng với quyền quản trị Giao việc.</HelpTip>
                 </div>
                 <table className="table">
                   <thead>
@@ -1261,8 +1193,8 @@ export default function GvAI() {
                         <th className="w-36">Đơn vị</th>
                         <th className="w-24">Ngày cấp</th>
                         <th className="w-28"><ThTip label="Về nhắc gia hạn" tip="Tự nhắc người được cấp và Lãnh đạo phòng 30 ngày trước khi hết hạn.">Hết hạn</ThTip></th>
-                        <th className={`${NUM} w-32`}><ThTip label="Về chi phí" tip="Chi phí theo hợp đồng của đơn vị." end>Chi phí/tháng</ThTip></th>
-                        <th className="w-36"><ThTip label="Về dùng gần nhất" tip="Lấy theo thiết bị đã cấp token." align="end">Dùng gần nhất</ThTip></th>
+                        <th className={`${NUM} w-32`}>Chi phí/tháng</th>
+                        <th className="w-36">Dùng gần nhất</th>
                         <th className="w-32">Trạng thái</th>
                       </tr>
                     </thead>

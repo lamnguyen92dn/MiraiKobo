@@ -11,7 +11,7 @@ Nơi dựng một gói từ các loại có sẵn, không viết mã: xem gói g
 ## Bố cục
 - **Đầu trang:**
   - đường dẫn "Dựng gói › Gói của tôi › Đăng ký suất ăn", tiêu đề "Đăng ký suất ăn";
-  - chip "Nháp 1.0.0", dòng "Đang chạy 0.9.2 · Chia sẻ có mời" và "Bảng thử" (rê chuột: "Bản nháp ghi vào bảng thử trong kobo_dev với 40 dòng dữ liệu mẫu, không đụng dữ liệu thật."); nút "Hướng dẫn";
+  - chip "Nháp 1.0.0", dòng "Đang chạy 0.9.2 · Chia sẻ có mời" và "Bảng thử" (rê chuột: "Ghi vào bảng thử kobo_dev (40 dòng mẫu), không đụng dữ liệu thật.");
   - chữ "Đã lưu nháp 10:14", nút "Chạy thử" (mở thẻ Chạy thử) và nút chính "Kiểm tra và gửi" (sang 7d).
 - **Cột trái, "Bên trong gói"** (cây, bấm để sửa bằng trình dựng tương ứng):
   - Bảng: Suất ăn, Thực đơn;
@@ -47,7 +47,7 @@ Nơi dựng một gói từ các loại có sẵn, không viết mã: xem gói g
     - "Bước chuyển dữ liệu": "Ghép Món theo tên vào Thực đơn. 3 dòng không khớp để trống và báo người bảo trì.";
     - ô "Nhật ký thay đổi" (bắt buộc khi gửi), đã ghi ba dòng như ở 7d;
     - danh sách bản trước: 0.9.2 (18/11, đang chạy, Chia sẻ có mời), 0.9.1 (05/11), 0.9.0 (22/10), mỗi bản một dòng thay đổi.
-  - **"Manifest":** manifest do máy sinh, xem dạng cây hoặc văn bản (YAML), chip "Chỉ đọc" (rê chuột: "Manifest tự sinh từ các đối tượng của gói. Không sửa tay."), nút "Sao chép" và "Tải tệp".
+  - **"Manifest":** manifest do máy sinh, xem dạng cây hoặc văn bản (YAML), chip "Chỉ đọc", nút "Sao chép" và "Tải tệp".
 - **Cột phải:**
   - **"Kiểm tự động khi lưu":** "11 đạt · 1 cảnh báo · 0 lỗi" kèm thanh màu, dòng cảnh báo "Truy vấn có chỉ mục: Bộ lọc theo Ngày ở trang Suất ăn hôm nay chưa có chỉ mục." (khớp 7d), nút "Xem phiếu kiểm" (sang 7d);
   - **"Người bảo trì":** Phạm Thu Hà, Lê Minh Tâm, nút "+ Thêm" (hộp chọn người);

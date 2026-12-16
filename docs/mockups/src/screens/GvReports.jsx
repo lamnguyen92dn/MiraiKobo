@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState, css } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, HelpTip, Tip, EmptyState, Toolbar, SearchInput, Toast, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, HelpTip, EmptyState, Toolbar, SearchInput, Toast, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -151,7 +151,7 @@ const PKG_G = { cv: 'Giao việc', bct: 'Báo cáo tuần', da: 'Dự án', dg: 
 const PKG = { 'cv-by-competency': 'Giao việc, Khung năng lực và đánh giá KNL', retrospective: 'Hồi tố', 'task-documents': 'Kho tài liệu', 'pending-approval': 'Giao việc và các gói có loại hồ sơ', 'knl-allocation': 'Khung năng lực và đánh giá KNL', 'knl-history': 'Khung năng lực và đánh giá KNL', 'knl-period-summary': 'Khung năng lực và đánh giá KNL', 'ket-qua-cv': 'Giao việc, Dự án, Khung năng lực và đánh giá KNL' };
 
 /* ---------- Báo cáo mẫu: tình hình công việc ---------- */
-const STC = { 'Hoàn thành': ['chip chip-ok', 'bg-success'], 'Đang thực hiện': ['chip chip-info', 'bg-primary'], 'Chờ duyệt': ['chip chip-info', 'bg-[#7d97cf]'], 'Chờ duyệt hoàn thành': ['chip chip-warn', 'bg-warning-solid'], 'Nháp': ['chip chip-plain', 'bg-faint'], 'Đã hủy': ['chip chip-plain', 'bg-line-strong'] };
+const STC = { 'Hoàn thành': ['chip chip-ok', 'bg-success'], 'Đang thực hiện': ['chip chip-info', 'bg-primary'], 'Chờ duyệt': ['chip chip-info', 'bg-primary-200'], 'Chờ duyệt hoàn thành': ['chip chip-warn', 'bg-warning-solid'], 'Nháp': ['chip chip-plain', 'bg-faint'], 'Đã hủy': ['chip chip-plain', 'bg-line-strong'] };
 const DUEC = { 'Bình thường': 'chip chip-ok', 'Sắp hết thời lượng': 'chip chip-warn', 'Quá hạn': 'chip chip-err', 'Hoàn thành muộn': 'chip chip-err' };
 const SMP = {
   q4: { label: 'Quý 4/2026', file: 'tinh_hinh_cong_viec_quy_4_2026.xlsx', range: '01/10 – 31/12/2026',
@@ -167,7 +167,7 @@ const DUE = [['Bình thường', 8], ['Sắp hết thời lượng', 3], ['Quá 
 const LVLS = ['P1+', 'P1', 'P1-', 'P2+', 'P2', 'P2-', 'P3+', 'P3', 'P3-'];
 const HESO = { 'P1+': 0.9, 'P1': 0.85, 'P1-': 0.8, 'P2+': 0.75, 'P2': 0.7, 'P2-': 0.65, 'P3+': 0.6, 'P3': 0.55, 'P3-': 0.5 };
 // Thang xanh theo thứ bậc mức KNL (màu dữ liệu): P1 đậm nhất.
-const MIXC = { 'P1': 'bg-primary', 'P2+': 'bg-[#4a6fc0]', 'P2': 'bg-[#7d97cf]', 'P2-': 'bg-[#a8bbe3]', 'P3+': 'bg-primary-200' };
+const MIXC = { 'P1': 'bg-primary', 'P2+': 'bg-primary/80', 'P2': 'bg-primary/60', 'P2-': 'bg-primary/40', 'P3+': 'bg-primary-200' };
 const PEOPLE = [
   { id: 'ha', ini: 'PH', name: 'Phạm Thu Hà', role: 'Chuyên viên', knl: 'P2+', pi: 1.12, ct: 9, ph: 4, xong: 6, stars: 26, late: 1, lv: { 'P2+': [260, 170], 'P2': [150, 100], 'P3+': [90, 50] } },
   { id: 'long', ini: 'ĐL', name: 'Đỗ Văn Long', role: 'Chuyên viên', knl: 'P2', pi: 0.94, ct: 9, ph: 3, xong: 5, stars: 21, late: 1, lv: { 'P2+': [140, 70], 'P2': [300, 180], 'P2-': [80, 50] } },
@@ -205,47 +205,6 @@ const UNITS = [
   U('cnkt', 'Phòng Kỹ thuật Chi nhánh', 'CTD.CNMT.PKT', 'cnmt', [36, 10, 1, 24], [2, 1, 0, 1]),
   U('cnhc', 'Phòng Hành chính Chi nhánh', 'CTD.CNMT.PHC', 'cnmt', [18, 5, 0, 13], Z)
 ];
-
-const HESO_TXT = LVLS.map((l) => l + ' ' + n2(HESO[l])).join(', ');
-const HELP = (
-  <>
-    <h3>Danh mục</h3>
-    <p>Mỗi báo cáo lấy dữ liệu từ một gói. Đơn vị chưa cài gói thì báo cáo của gói đó không có trong danh mục.</p>
-    <dl>
-      <dt>Danh sách</dt><dd>Kiểu xem khóa theo bộ lọc của báo cáo, xuất được Excel.</dd>
-      <dt>Tổng hợp</dt><dd>Trang có biểu đồ và bảng tổng hợp.</dd>
-    </dl>
-    <h3>Phạm vi dữ liệu</h3>
-    <p>Lãnh đạo và Chuyên viên xem số liệu của phòng mình. Giám đốc xem các đơn vị trong nhánh và có thêm Tổng hợp đơn vị. Báo cáo chỉ đọc, không sửa dữ liệu.</p>
-    <h3>Xuất Excel</h3>
-    <p>Xuất trực tiếp tới 5.000 dòng. Nhiều hơn thì hệ thống xuất nền và gửi tệp vào Thông báo. Tệp giữ 7 ngày ở Lịch sử xuất.</p>
-    <h3>Tình hình công việc</h3>
-    <ul>
-      <li>Hoàn thành muộn tính trên số việc đã hoàn thành trong kỳ.</li>
-      <li>Cột Khác gồm Chờ duyệt, Chờ duyệt hoàn thành, Nháp, Đã hủy.</li>
-      <li>Tỷ trọng chủ trì = số việc chủ trì ÷ tổng việc của phòng.</li>
-    </ul>
-    <h3>Kết quả công việc</h3>
-    <ul>
-      <li>Khối lượng = tỷ trọng KNL × tỷ lệ tham gia. Dự án chưa nghiệm thu tính theo tiến độ việc chi tiết đã duyệt.</li>
-      <li>Mức KNL và hệ số Pi lấy theo giai đoạn hiệu lực tại ngày cuối kỳ.</li>
-    </ul>
-    <h3>Điểm hiệu quả</h3>
-    <p>Điểm = 60% × C + 20% × Q + 20% × T, xét thi đua 6 tháng. Bảng xếp hạng không gồm Lãnh đạo phòng.</p>
-    <dl>
-      <dt>C</dt><dd>Đóng góp: Σ % khối lượng hoàn thành so với phòng tại từng mức KNL × hệ số mức ({HESO_TXT}).</dd>
-      <dt>Q</dt><dd>Chất lượng: Sao TB ÷ 5 × 100. Sao TB = tổng số sao lãnh đạo chấm khi duyệt hoàn thành ÷ số việc đã hoàn thành.</dd>
-      <dt>T</dt><dd>Tiến độ: (1 − Tỷ lệ trễ hạn) × 100. Tỷ lệ trễ hạn = số việc hoàn thành trễ ÷ số việc đã hoàn thành.</dd>
-    </dl>
-    <ul>
-      <li>Công việc tính vào % khối lượng hoàn thành khi lãnh đạo đã duyệt hoàn thành; dự án chưa nghiệm thu tính theo tiến độ.</li>
-      <li>Trễ hạn: ngày gửi yêu cầu hoàn thành được duyệt muộn hơn hạn (hạn đã gồm gia hạn được duyệt). Dự án không tính trễ.</li>
-      <li>"Không xếp hạng" khi chưa có việc hoàn thành được chấm sao, không có nghĩa là 0 điểm.</li>
-    </ul>
-    <h3>Xem trước với vai trò</h3>
-    <p>Người quản lý trang của gói xem menu, tab và số liệu theo từng vai trò: Lãnh đạo, Chuyên viên, Giám đốc.</p>
-  </>
-);
 
 function useGvReports() {
   const [state, setState] = useMergeState(() => ({}));
@@ -429,7 +388,6 @@ export default function GvReports() {
             crumbs={['Giao việc']}
             title="Báo cáo"
             meta={<span>Phạm vi <b>{scope}</b></span>}
-            help={HELP}
             actions={<>
               <span className="text-xs text-muted">Xem trước với</span>
               <div className="segmented" role="radiogroup" aria-label="Xem trước với vai trò">
@@ -548,7 +506,7 @@ export default function GvReports() {
                 <span className="grow" />
                 {smp.exported ? (
                   <>
-                    <Tip content={smp.fileNote}><span className="text-xs text-muted" tabIndex={0}>{smp.file}</span></Tip>
+                    <span className="text-xs text-muted">{smp.file}</span>
                     <button className="btn sm ghost" type="button">Tải về</button>
                   </>
                 ) : null}
@@ -718,7 +676,6 @@ export default function GvReports() {
                   <section className={PANEL} aria-label="Mức thực hiện các KNL của từng CBCNV">
                     <div className={PH_ROW}>
                       <h2 className={HD}>Mức thực hiện các KNL và mức đóng góp của từng CBCNV</h2>
-                      <HelpTip>Ô mức KNL = % khối lượng được giao so với cả phòng. Bấm một người để xem thống kê cá nhân.</HelpTip>
                     </div>
                     <div className="overflow-x-auto">
                       <table className="table small">
@@ -762,7 +719,6 @@ export default function GvReports() {
                   <aside className={PANEL} aria-label="Danh sách CBCNV">
                     <div className={PH_ROW}>
                       <h2 className={HD}>Danh sách CBCNV</h2>
-                      <HelpTip align="start">KNL và Pi theo giai đoạn hiệu lực tại ngày cuối kỳ.</HelpTip>
                       <span className="ml-auto text-xs text-muted">{res.listN}</span>
                     </div>
                     <ul className="m-0 p-1.5 list-none flex flex-col gap-px">
@@ -790,7 +746,6 @@ export default function GvReports() {
                     <section className={PANEL} aria-label="Chi tiết thực hiện theo KNL">
                       <div className={PH_ROW}>
                         <h2 className={HD}>Chi tiết thực hiện theo KNL</h2>
-                        <HelpTip>Chỉ hiện mức KNL có khối lượng trong kỳ.</HelpTip>
                       </div>
                       <table className="table">
                         <thead>
@@ -845,11 +800,11 @@ export default function GvReports() {
                           <th>Cá nhân</th>
                           <th className={N + GL}><span className="inline-flex items-center gap-1">C<HelpTip side="below">Đóng góp (60%): Σ % khối lượng hoàn thành so với phòng tại từng mức KNL × hệ số mức. Hệ số: {res.heSo}.</HelpTip></span></th>
                           <th className={N + GL}>Sao TB</th>
-                          <th className={N}><span className="inline-flex items-center gap-1">Q<HelpTip side="below">Chất lượng (20%): Sao TB ÷ 5 × 100. Sao TB = tổng số sao lãnh đạo chấm khi duyệt hoàn thành ÷ số việc đã hoàn thành.</HelpTip></span></th>
+                          <th className={N}><span className="inline-flex items-center gap-1">Q<HelpTip side="below">Chất lượng (20%): Sao TB ÷ 5 × 100.</HelpTip></span></th>
                           <th className={N + GL}>Việc đã xong</th>
                           <th className={N}>Việc trễ hạn</th>
                           <th className={N}>Tỷ lệ trễ</th>
-                          <th className={N}><span className="inline-flex items-center gap-1">T<HelpTip side="below">Tiến độ (20%): (1 − Tỷ lệ trễ hạn) × 100. Tỷ lệ trễ hạn = số việc hoàn thành trễ ÷ số việc đã hoàn thành; dự án không tính trễ.</HelpTip></span></th>
+                          <th className={N}><span className="inline-flex items-center gap-1">T<HelpTip side="below">Tiến độ (20%): (1 − Tỷ lệ trễ hạn) × 100. Dự án không tính trễ.</HelpTip></span></th>
                           <th className={N + GL}>60% × C</th>
                           <th className={N}>20% × Q</th>
                           <th className={N}>20% × T</th>

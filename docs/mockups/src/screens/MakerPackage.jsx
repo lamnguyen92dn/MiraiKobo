@@ -1,7 +1,7 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
 import { gvNav, WHO } from "../shared/nav.js";
-import { PageHeader, Stepper, Modal, HelpTip, EmptyState, SearchInput, Toast } from "../shared/ui.jsx";
+import { PageHeader, Stepper, Modal, EmptyState, SearchInput, Toast } from "../shared/ui.jsx";
 
 /* 7c · Đóng gói từ có sẵn: Phạm Thu Hà đóng gói các đối tượng Suất ăn của Phòng Tổng hợp thành gói nháp. */
 
@@ -142,26 +142,6 @@ const PANEL_H = "flex items-center gap-2 px-4 py-3 border-b border-line";
 const PANEL_F = "flex items-center gap-3 px-4 py-3 border-t border-line";
 const H2 = "m-0 text-sm font-semibold text-strong";
 const AV = "avatar w-7 h-7 text-xs";
-
-const HELP = (
-  <>
-    <h3>Ba bước</h3>
-    <ol>
-      <li>Chọn bảng, biểu mẫu, luồng và trang của Phòng Tổng hợp. Máy tự thêm đối tượng mà đối tượng đã chọn liên kết tới.</li>
-      <li>Máy dò những thứ gắn với đơn vị. Chọn cách xử lý cho từng mục.</li>
-      <li>Đặt tên, mô tả, người bảo trì. Thông tin này hiện ở kho và trang gói, sửa được ở xưởng trước khi gửi.</li>
-    </ol>
-    <h3>Quy tắc</h3>
-    <ul>
-      <li>Người cụ thể và giá trị riêng của đơn vị không nằm cứng trong gói: đổi thành tham số khi cài hoặc cài đặt theo đơn vị.</li>
-      <li>Máy chủ, kênh gửi, bí mật, bảng ngoài gói phải thành quyền gói xin. Bí mật chỉ mang tên, không mang giá trị.</li>
-      <li>Dữ liệu thật không đi theo gói. Dữ liệu mẫu sinh từ cấu trúc bảng, không chép tên người.</li>
-      <li>Bảng của gói khác: thêm gói đó vào Gói cần, hoặc bỏ trường dùng bảng đó.</li>
-    </ul>
-    <h3>Tạo gói nháp</h3>
-    <p>Các đối tượng được chép sang bảng thử trong kobo_dev rồi mở xưởng. Đối tượng gốc của Phòng Tổng hợp giữ nguyên và vẫn chạy như cũ.</p>
-  </>
-);
 
 function Code({ children }) {
   return <code className="font-mono text-xs bg-sunken rounded-sm px-1 py-px text-strong">{children}</code>;
@@ -305,7 +285,6 @@ export default function MakerPackage() {
             crumbs={["Dựng gói", ["Gói của tôi", "#/MakerPacks"]]}
             title="Đóng gói từ có sẵn"
             meta={<span className="inline-flex gap-1 items-center"><Ic d={D.saved} s={14} w={2.2} className="text-success" />Đã lưu {s.scanAt}</span>}
-            help={HELP}
             actions={<a className="btn no-underline text-fg hover:text-fg" href="#/MakerPacks">Hủy</a>}
           />
 
@@ -325,7 +304,6 @@ export default function MakerPackage() {
                   <div className={PANEL_H}>
                     <h2 className={H2}>Đối tượng của Phòng Tổng hợp</h2>
                     <span className="text-xs text-muted tabular-nums">{ALL_OBJS.length}</span>
-                    <HelpTip>Máy tự thêm đối tượng mà đối tượng đã chọn liên kết tới.</HelpTip>
                     <span className="grow" />
                     <SearchInput value={s.q} onChange={(v) => set({ q: v })} placeholder="Tìm đối tượng" width={240} />
                   </div>
@@ -388,7 +366,6 @@ export default function MakerPackage() {
                   <div className={PANEL_H}>
                     <h2 className={H2}>Máy phát hiện</h2>
                     <span className="text-xs text-muted tabular-nums">{rows.length}</span>
-                    <HelpTip>Những thứ gắn với Phòng Tổng hợp. Chọn cách xử lý cho từng mục.</HelpTip>
                     <span className="grow" />
                     <span className="text-xs text-muted whitespace-nowrap">{s.scan === "running" ? "Đang dò…" : `Dò lúc ${s.scanAt} · ${picked.length} đối tượng`}</span>
                     <button className="btn sm flex-none" type="button" disabled={s.scan === "running"} onClick={rescan}>
@@ -457,7 +434,7 @@ export default function MakerPackage() {
                     <label className="af">
                       <span className="af-label">Mã gói</span>
                       <input className="input font-mono" readOnly value={slug(s.name) || "–"} />
-                      <span className="af-hint">Tự sinh từ tên. Không đổi được sau khi phát hành.</span>
+                      <span className="af-hint">Không đổi được sau khi phát hành.</span>
                     </label>
                     <label className="af col-span-2">
                       <span className="af-label">Mô tả</span>
@@ -472,7 +449,6 @@ export default function MakerPackage() {
                     <label className="af">
                       <span className="af-label">Chủ gói</span>
                       <input className="input" readOnly value="Phòng Tổng hợp" />
-                      <span className="af-hint">Đơn vị sở hữu các đối tượng gốc.</span>
                     </label>
                     <div className="af col-span-2">
                       <span className="af-label" id="icon-label">Biểu tượng</span>
