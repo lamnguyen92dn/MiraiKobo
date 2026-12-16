@@ -14,7 +14,7 @@
 Theo một phiếu sửa chữa quá hạn đi qua 6 chặng: bảng, công thức, dịch vụ, luồng, giao diện, chạy thật. Chứng minh các phần nối với nhau bằng tham chiếu, không chép cấu hình. Sau G8, tình huống này là kịch bản nghiệm thu liên thông chạy trên dữ liệu thật.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn "Tình huống xuyên suốt", tiêu đề "Từ công thức tới luồng tự động và giao diện", bên cạnh là "Phòng Tổng hợp" và "04/12/2026"; nút "Hướng dẫn" mở ngăn kéo gồm lời dẫn tình huống, cách xem và cách thử chặng 6.
+- **Đầu trang:** đường dẫn "Tình huống xuyên suốt", tiêu đề "Từ công thức tới luồng tự động và giao diện", bên cạnh là "Phòng Tổng hợp" và "04/12/2026".
 - **Thanh chặng:** 6 nút, mỗi nút có số chặng trong vòng tròn và loại (Nguồn, Công thức, Tự động lọc, Luồng, Giao diện, Chạy thật), mỗi nút có tên và số liệu ngắn ("5 dòng · 7 trường", "3 phiếu quá hạn", "trả về 3 dòng", "08:00 T2–T6 · gọi được từ trang", "+ tiện ích Trang của tôi", "chưa chạy" / "đã chạy xong"). Giữa hai chặng là mũi tên có nhãn: "thêm trường tính", "lọc theo Tình trạng", "bước Tìm dòng trỏ tới", "nguồn dữ liệu và nút chạy luồng", "người dùng bấm".
 - **Vùng chính theo chặng:**
   1. Lưới "Bảng dữ liệu › Hành chính › Yêu cầu sửa chữa" (Bảng nội bộ): Mã, Nội dung, Mức độ, Trạng thái, Hạn, Phụ trách, Đã nhắc lúc.

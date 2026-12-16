@@ -168,9 +168,9 @@ const GV_SET = { id: 'gvset', bundle: true, src: 'official', cat: 'gv', ic: 'box
   inside: [IN('Gói', 'box', '10 gói: Giao việc và 9 gói đi kèm'), IN('Dùng chung từ lõi', 'db', 'Người dùng, cây đơn vị, vai trò')],
   pages: [], pv: PV('1fr', [['']]), roles: {} };
 const SETS = {
-  giao_viec: { head: ['Ngưỡng cảnh báo'], hint: 'Còn bấy nhiêu phần trăm thời gian thì việc chuyển sang Sắp hết thời lượng.', cols: 'minmax(0,1fr) 250px', keys: ['warn'], val: { warn: { co: '25%', kt: '20%' } } },
-  nhac_han: { head: ['Giờ nhắc', 'Kênh'], hint: 'Mỗi ngày nhắc một lần vào giờ này, chỉ việc sắp hết thời lượng và quá hạn. Zalo gửi qua cổng đã khai zalo_gateway.', cols: 'minmax(0,1fr) 170px 230px', keys: ['hour', 'ch'], val: { hour: { co: '07:00', kt: '07:30' }, ch: { co: 'Trong ứng dụng, Zalo' } } },
-  bao_cao_tuan: { head: ['Hạn nộp báo cáo tuần'], hint: 'Người được giao việc nộp báo cáo tuần trước giờ này; quá hạn thì vào danh sách Chưa báo cáo.', cols: 'minmax(0,1fr) 250px', keys: ['due'], val: { due: { co: '17:00 thứ Sáu' } } }
+  giao_viec: { head: ['Ngưỡng cảnh báo'], hint: 'Tỷ lệ thời gian còn lại để chuyển sang Sắp hết thời lượng.', cols: 'minmax(0,1fr) 250px', keys: ['warn'], val: { warn: { co: '25%', kt: '20%' } } },
+  nhac_han: { head: ['Giờ nhắc', 'Kênh'], cols: 'minmax(0,1fr) 170px 230px', keys: ['hour', 'ch'], val: { hour: { co: '07:00', kt: '07:30' }, ch: { co: 'Trong ứng dụng, Zalo' } } },
+  bao_cao_tuan: { head: ['Hạn nộp báo cáo tuần'], cols: 'minmax(0,1fr) 250px', keys: ['due'], val: { due: { co: '17:00 thứ Sáu' } } }
 };
 // Phiên bản theo đơn vị (mục 4.8, ADR 0012). Bây giờ: 05/12 10:30, như 7h.
 const NOW = '05/12 10:30';
@@ -518,7 +518,7 @@ function usePackManage() {
     dlg = { ...dlg, w: 'w-130', title: 'Triển khai ' + nm(t) + ' ' + t.next, sub: t.ver + ' → ' + t.next + ' · ' + kind, notes: NEXT_NOTES[t.id] || [t.chg + '.'],
       items: miss.map((m) => ({ t: m.name + ' ' + m.from + ' → ' + m.to, s: 'Nâng trước ' + nm(t) + ' ở từng đơn vị', tag: 'Nâng kèm', chip: 'chip chip-warn' })), hasItems: miss.length > 0,
       modes: MODES.map(([id, label, desc]) => ({ label, desc, tag: id !== def ? '' : kind === 'Bản lớn' ? 'Bắt buộc cho bản lớn' : 'Mặc định cho ' + kind.toLowerCase(), on: id === mode, dis: kind === 'Bản lớn' && id !== 'pick', pick: () => setState({ dlg: { ...dlgS, mode: id } }) })),
-      foot: 'Đơn vị đang dùng không bị cắt ngang: bản mới có hiệu lực ở lần mở trang kế tiếp. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy.',
+      foot: 'Hiệu lực ở lần mở trang kế tiếp. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy.',
       hasOk: true, okLabel: 'Bắt đầu triển khai', ok: start };
   } else if (dlgS && dlgS.k === 'down' && curRoll) {
     const u = UNITS.find((x) => x.id === dlgS.uid);
@@ -549,7 +549,7 @@ function usePackManage() {
       const older = list[i + 1];
       items.push({ t: older ? older[0] + ' → ' + bv : 'Bản ' + bv, s: list[i][1] + ' · ' + (older ? (older[3] === 'swap' ? 'bản vá thay tại chỗ' : 'cập nhật cả công ty') : (pack.by === GVB ? 'cài Bộ Giao việc' : 'cài gói')), tag: older ? 'Cả công ty' : 'Cài', chip: 'chip chip-plain' });
     }
-    dlg = { ...dlg, title: 'Lịch sử đổi bản', sub: u.name + ' · ' + nm(pack) + ' · đang ở ' + vr.v, items, hasItems: items.length > 0, foot: 'Đổi bản có hiệu lực ở lần mở trang kế tiếp. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy.', cancelLabel: 'Đóng' };
+    dlg = { ...dlg, title: 'Lịch sử đổi bản', sub: u.name + ' · ' + nm(pack) + ' · đang ở ' + vr.v, items, hasItems: items.length > 0, foot: 'Đổi bản có hiệu lực ở lần mở trang kế tiếp; hạ bản không mất dữ liệu.', cancelLabel: 'Đóng' };
   } else if (dlgS && dlgS.k === 'blocked') {
     const t = P(dlgS.id);
     const deps = dependents(t.id);
@@ -590,31 +590,6 @@ function usePackManage() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Nguồn gói</h3>
-    <p>Gói chính thức do MiraiKobo và plugin đã cài cung cấp. Gói đơn vị chia sẻ do đơn vị tự làm và đã qua duyệt: đơn vị khác cài bản sao, đơn vị làm gói vẫn giữ bản gốc.</p>
-    <h3>Giao cho đơn vị</h3>
-    <p>Cài xong chưa ai thấy gói cho tới khi bạn giao cho đơn vị. Đơn vị con kế thừa quyền của đơn vị cha, trừ khi được đặt riêng. Quyền với gói không thay đổi quyền xem dữ liệu của từng người.</p>
-    <dl>
-      <dt>Quản lý</dt><dd>{RM.manage.desc}</dd>
-      <dt>Sử dụng</dt><dd>{RM.use.desc}</dd>
-      <dt>Ẩn</dt><dd>{RM.hide.desc}</dd>
-      <dt>Chưa giao</dt><dd>{RM.none.desc}</dd>
-    </dl>
-    <p>Gói cần gói khác chỉ giao được cho đơn vị đã có gói cần đó.</p>
-    <h3>Cài đặt theo đơn vị</h3>
-    <p>Công thức và luồng của gói dùng giá trị của đơn vị phụ trách công việc.</p>
-    <h3>Xem trước</h3>
-    <p>Dữ liệu mẫu đi kèm gói, chưa ghi vào hệ thống. Sau khi cài, đơn vị có quyền Quản lý mở trang trong Trình dựng trang để sửa theo ý mình.</p>
-    <h3>Phiên bản</h3>
-    <p>Bản mới chạy bên cạnh bản cũ, tối đa hai bản. Mỗi đơn vị ở một bản; đơn vị con kế thừa bản của đơn vị cha. Hạ bản không mất dữ liệu trong lúc hai bản cùng chạy. Mỗi gói trong một bộ có phiên bản riêng, giao cho đơn vị và cập nhật riêng.</p>
-    <h3>Gỡ gói</h3>
-    <p>Trước khi gỡ, hệ thống chụp ảnh gói và dữ liệu, giữ 30 ngày. Đối tượng bị gỡ vào thùng rác, khôi phục được trong 72 giờ.</p>
-    <h3>Duyệt gói đơn vị gửi</h3>
-    <p>Gói được duyệt hiện ở thẻ Gói đơn vị chia sẻ. Đơn vị khác cài bản sao, không sửa được bản gốc. Gói còn mục kiểm tra chưa đạt thì chưa duyệt được.</p>
-  </>
-);
 const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
 
 export default function PackManage() {
@@ -626,7 +601,6 @@ export default function PackManage() {
           <PageHeader
             crumbs={["Quản trị"]}
             title="Quản lý gói"
-            help={HELP}
             actions={<button className="btn" type="button"><Icon d={I.download} />Nhập gói từ tệp</button>}
             tabs={
               <div className="tabs" role="tablist" aria-label="Nguồn gói">
@@ -751,9 +725,7 @@ export default function PackManage() {
                 ) : null}
                 {p.canRemove ? (
                   <div className="px-4 py-3 border-t border-line">
-                    <Tip content="Hệ thống chụp ảnh gói và dữ liệu trước khi gỡ, giữ 30 ngày" align="start">
-                      <button className="btn sm danger-outline -ml-2" type="button" onClick={p.remove}><Icon d={I.trash} />Gỡ gói</button>
-                    </Tip>
+                    <button className="btn sm danger-outline -ml-2" type="button" onClick={p.remove}><Icon d={I.trash} />Gỡ gói</button>
                   </div>
                 ) : null}
               </aside>
@@ -786,7 +758,7 @@ export default function PackManage() {
                       <div className={UGA_HEAD} role="row">
                         <span role="columnheader">Đơn vị</span>
                         <span role="columnheader" className="text-right">Số người</span>
-                        <span role="columnheader" className="inline-flex items-center gap-1">Quyền với gói<HelpTip label="Giải thích quyền với gói">Đơn vị con kế thừa quyền của đơn vị cha, trừ khi được đặt riêng. Quyền với gói không đổi quyền xem dữ liệu của từng người.</HelpTip></span>
+                        <span role="columnheader">Quyền với gói</span>
                         <span role="columnheader">Phiên bản</span>
                       </div>
                       {(units || []).map((u, i_u) => (
@@ -855,7 +827,7 @@ export default function PackManage() {
                     <div className={UG_HEAD} role="row" style={{ gridTemplateColumns: `${setCols}` }}>
                       <span role="columnheader">Đơn vị</span>
                       {(setHead || []).map((h, i_h) => (
-                        <span key={i_h} role="columnheader" className="inline-flex items-center gap-1">{h}{i_h === 0 ? <HelpTip label={`Giải thích ${h}`}>{setHint}</HelpTip> : null}</span>
+                        <span key={i_h} role="columnheader" className="inline-flex items-center gap-1">{h}{i_h === 0 && setHint ? <HelpTip label={`Giải thích ${h}`}>{setHint}</HelpTip> : null}</span>
                       ))}
                     </div>
                     {(setRows || []).map((r, i_r) => (
@@ -895,37 +867,31 @@ export default function PackManage() {
                   </>
                 ) : null}
                 {dPreview ? (
-                  <>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-muted">Trang chính với dữ liệu mẫu đi kèm gói, chưa ghi vào hệ thống</span>
-                      <span className="grow" />
-                      <span className="chip chip-plain">Dữ liệu mẫu</span>
+                  <div className="card p-0 overflow-hidden" aria-label={`Xem trước ${p.name}`}>
+                    <div className="flex gap-4 items-center h-10 px-4 border-b border-line bg-subtle-bg text-sm">
+                      <b className="font-semibold text-strong">{p.name}</b>
+                      {(p.pages || []).map((pg, i_pg) => (
+                        <span key={i_pg} className={i_pg === 0 ? 'text-strong font-medium' : 'text-muted'}>{pg}</span>
+                      ))}
+                      <span className="chip chip-plain ml-auto">Dữ liệu mẫu</span>
                     </div>
-                    <div className="card p-0 overflow-hidden" aria-label={`Xem trước ${p.name}`}>
-                      <div className="flex gap-4 items-center h-10 px-4 border-b border-line bg-subtle-bg text-sm">
-                        <b className="font-semibold text-strong">{p.name}</b>
-                        {(p.pages || []).map((pg, i_pg) => (
-                          <span key={i_pg} className={i_pg === 0 ? 'text-strong font-medium' : 'text-muted'}>{pg}</span>
-                        ))}
-                      </div>
-                      <div className="text-sm" role="table" style={{ "--c": `${p.pv.c}` }}>
-                        {(p.pv.rows || []).map((r, i_r) => (
-                          <div key={i_r} role="row" className="grid grid-cols-[var(--c)] gap-3 py-2 px-4 border-t border-line first:border-t-0 first:py-1.5 first:text-xs first:text-muted first:font-medium">
-                            {(r || []).map((cell, i_cell) => (
-                              <span key={i_cell} role={i_r ? 'cell' : 'columnheader'}>{cell}</span>
-                            ))}
-                          </div>
-                        ))}
-                      </div>
+                    <div className="text-sm" role="table" style={{ "--c": `${p.pv.c}` }}>
+                      {(p.pv.rows || []).map((r, i_r) => (
+                        <div key={i_r} role="row" className="grid grid-cols-[var(--c)] gap-3 py-2 px-4 border-t border-line first:border-t-0 first:py-1.5 first:text-xs first:text-muted first:font-medium">
+                          {(r || []).map((cell, i_cell) => (
+                            <span key={i_cell} role={i_r ? 'cell' : 'columnheader'}>{cell}</span>
+                          ))}
+                        </div>
+                      ))}
                     </div>
-                  </>
+                  </div>
                 ) : null}
                 {dVersions ? (
                   <div className="card p-0" role="table" aria-label="Phiên bản của gói">
                     <div className={VR_HEAD} role="row">
                       <span role="columnheader">Phiên bản</span>
                       <span role="columnheader">Loại</span>
-                      <span role="columnheader" className="inline-flex items-center gap-1">Đơn vị đang ghim<HelpTip label="Giải thích Đơn vị đang ghim">Mỗi đơn vị ở một bản; đơn vị con kế thừa bản của đơn vị cha.</HelpTip></span>
+                      <span role="columnheader">Đơn vị đang ghim</span>
                       <span role="columnheader">Trạng thái</span>
                     </div>
                     {(p.versions || []).map((v, i_v) => (

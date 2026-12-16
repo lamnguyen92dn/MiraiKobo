@@ -1,6 +1,6 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Modal, EmptyState, SearchInput, HelpTip, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, Modal, EmptyState, SearchInput, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -86,21 +86,6 @@ const WD_ON = 'border-primary ring-2 ring-primary-100';
 const DAY = { ev: 'bg-primary-100 text-primary font-semibold', ct: 'text-primary font-semibold [box-shadow:inset_0_0_0_1px_var(--ds-primary-200)]' };
 const RANGES = [['today', 'Hôm nay', '04/12'], ['week', 'Tuần này', '30/11 – 06/12'], ['month', 'Tháng này', '01/12 – 31/12']];
 
-const HELP = (
-  <>
-    <h3>Tùy chỉnh trang</h3>
-    <p>Bấm Tùy chỉnh trang để kéo, đổi cỡ (rộng 2, 3 hoặc 4 cột), thêm hoặc xóa tiện ích. Bấm vào một tiện ích để sửa cài đặt ở bảng bên. Thay đổi chỉ lưu khi bấm Xong và chỉ áp cho trang của bạn.</p>
-    <h3>Tiện ích đơn vị ghim</h3>
-    <p>Do quản trị đơn vị ghim cho cả phòng. Bạn đổi được vị trí và kích thước, không xóa và không sửa nguồn được.</p>
-    <h3>Bộ lọc Thời gian</h3>
-    <p>Áp cho tiện ích bật Nhận bộ lọc trang. Tiện ích đó nhận khoảng ngày đang chọn và có nhãn Lọc.</p>
-    <h3>Dữ liệu</h3>
-    <p>Mỗi tiện ích lấy dữ liệu từ một dịch vụ, chạy với quyền của bạn. Hộp Thêm tiện ích chỉ hiện dịch vụ bạn được đọc.</p>
-    <h3>Nhờ Trợ lý</h3>
-    <p>Ví dụ: “thêm lịch họp tuần này của phòng tôi”. Trợ lý dựng tiện ích ở chế độ sửa; bấm Xong để lưu, Hủy để bỏ.</p>
-  </>
-);
-
 function useWorkspace() {
   const [state, setState] = useMergeState(() => ({}));
   const st = state || {};
@@ -165,8 +150,6 @@ export default function Workspace() {
           <PageHeader
             title="Xin chào, Nam"
             meta={<span>Thứ Sáu, 04/12/2026</span>}
-            helpTitle="Hướng dẫn: Trang của tôi"
-            help={HELP}
             actions={
               <>
                 {edit && hasDraft ? <span className="text-sm text-muted">1 tiện ích mới chưa lưu</span> : null}
@@ -285,7 +268,7 @@ export default function Workspace() {
                       <div className="text-xs text-muted">{s.kind}</div>
                       <h2 className="m-0 text-base font-semibold text-strong">{s.title}</h2>
                       {s.locked ? (
-                        <p className="m-0 mt-1 flex items-center gap-1.5 text-xs text-muted"><Icon d={I.lock} size={12} />Phòng PTPM ghim cho cả phòng: chỉ đổi được vị trí và kích thước</p>
+                        <p className="m-0 mt-1 flex items-center gap-1.5 text-xs text-muted"><Icon d={I.lock} size={12} />Phòng PTPM ghim: không sửa nguồn hay xóa được</p>
                       ) : null}
                     </div>
                     {s.draft ? (
@@ -316,7 +299,7 @@ export default function Workspace() {
                       ) : null}
                     </div>
                     <label className="flex items-center gap-3 px-4 py-3 border-t border-line cursor-pointer">
-                      <span className="flex-1 flex items-center gap-1 text-sm font-medium text-fg">Nhận bộ lọc trang “Thời gian”<HelpTip label="Giải thích Nhận bộ lọc trang" align="end">Truyền khoảng ngày đang chọn vào tham số from, to của dịch vụ.</HelpTip></span>
+                      <span className="flex-1 text-sm font-medium text-fg">Nhận bộ lọc trang “Thời gian”</span>
                       <input className="switch" type="checkbox" readOnly checked={s.pageFilter} disabled={s.noPageFilter} aria-label="Nhận bộ lọc trang Thời gian" />
                     </label>
                     <div className="flex gap-2 px-4 py-3 border-t border-line">

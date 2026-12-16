@@ -13,14 +13,14 @@
 Cho đơn vị xem và sửa dữ liệu của bảng nội bộ trên lưới như Airtable (D1). Mở chi tiết từng dòng để xem lịch sử và bình luận có nhắc tên.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tên bảng, nhãn "Thuộc gói Đặt phòng họp", dòng thông tin "Bảng nội bộ của Phòng Tổng hợp · Phòng khác xem được 6 trường", nút "Hướng dẫn" (quyền xem, bảng đồng bộ, trường tính toán, kiểu xem, lịch sử), nút "Quyền".
+- **Đầu trang:** đường dẫn "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tên bảng, nhãn "Thuộc gói Đặt phòng họp", dòng thông tin "Bảng nội bộ của Phòng Tổng hợp · Phòng khác xem được 6 trường", nút "Quyền".
 - **Cây "Nhóm bảng"** (cột trái):
   - nhóm bảng Hành chính (biểu tượng thư mục, nút ⋯) gồm 5 bảng: Danh mục phòng họp (7 dòng), Lịch đặt phòng (128 dòng), Văn phòng phẩm, Yêu cầu sửa chữa (41 dòng), Nhà cung cấp; rồi "+ Tạo bảng";
   - nhóm "Nhân sự (nguồn ngoài)" có biểu tượng khóa (chỉ đọc), gồm bảng đồng bộ Nhân viên, Phòng ban;
   - cuối cây là mục "Thùng rác".
 - **Thanh công cụ kiểu xem:** nút chọn kiểu xem "Lưới · Tất cả phòng"; các nút "Lọc 3", "Sắp xếp", "Gom nhóm 1", "Ẩn 3 trường", "Chiều cao", "Chia sẻ kiểu xem"; nút tìm ở cuối thanh mở ô "Tìm trong kiểu xem". Mỗi nút mở một hộp nổi:
   - Lọc dòng: điều kiện Khi / Và / Hoặc, có nhóm lồng (G4; ở G1 chỉ có một tầng điều kiện); các nút "Chép từ kiểu xem khác", "+ Thêm điều kiện", "+ Thêm nhóm điều kiện", "+ Thêm điều kiện vào nhóm";
-  - Sắp xếp: "Chưa sắp xếp" (biểu tượng (?) giải thích), ô "Chọn trường để sắp xếp";
+  - Sắp xếp: "Chưa sắp xếp", ô "Chọn trường để sắp xếp";
   - Gom nhóm theo: trường và thứ tự (A → Z), "+ Thêm cấp gom nhóm" (G4);
   - Ẩn trường: ô "Tìm trường", công tắc từng trường, "Ẩn hết", "Hiện hết";
   - Chiều cao dòng: Nhỏ / Vừa / Lớn;

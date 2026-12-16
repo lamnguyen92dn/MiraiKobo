@@ -11,7 +11,7 @@ Trang chủ riêng của mỗi người: tiện ích do đơn vị ghim cộng t
 
 ## Bố cục
 - **Thanh bên:** Không gian (Trang của tôi), Ứng dụng (Nghỉ phép, Quyền truy cập, Đặt phòng họp, Hồ sơ của tôi, Giao việc). Khối người dùng: Vũ Hoàng Nam · Nhân viên · Phòng PTPM.
-- **Đầu trang:** lời chào ("Xin chào, Nam"), cạnh đó là ngày ("Thứ Sáu, 04/12/2026"); nút "Hướng dẫn" mở ngăn kéo giải thích cách tùy chỉnh, tiện ích ghim, bộ lọc Thời gian, quyền đọc dữ liệu và cách nhờ Trợ lý. Nút "Tùy chỉnh trang"; trong chế độ sửa thành "Xong" (nút chính) và có thêm "Hủy", "Đặt lại mặc định", "Thêm tiện ích". Khi có tiện ích chưa lưu, cạnh các nút có dòng "1 tiện ích mới chưa lưu".
+- **Đầu trang:** lời chào ("Xin chào, Nam"), cạnh đó là ngày ("Thứ Sáu, 04/12/2026"); nút "Tùy chỉnh trang"; trong chế độ sửa thành "Xong" (nút chính) và có thêm "Hủy", "Đặt lại mặc định", "Thêm tiện ích". Khi có tiện ích chưa lưu, cạnh các nút có dòng "1 tiện ích mới chưa lưu".
 - **Thanh bộ lọc trang:** "Thời gian" với Hôm nay / Tuần này / Tháng này và khoảng ngày ("04/12", "30/11 – 06/12", "01/12 – 31/12"). Trong chế độ sửa có "Áp dụng cho 1 tiện ích".
 - **Lưới tiện ích 6 cột.** Mỗi tiện ích có tiêu đề, mô tả, nội dung. Chế độ sửa thêm tay kéo, góc đổi cỡ, menu "Thao tác", chân ghi dịch vụ ("Dịch vụ …") và một ô nét đứt "Thêm tiện ích" ở cuối lưới. Nhãn cạnh tiêu đề: "Lọc: Tuần này", "Đơn vị ghim", "Trợ lý vừa thêm". Tiện ích mẫu theo thứ tự:
   - Phép năm còn lại (số tổng hợp, rộng 2): 9 ngày;
@@ -22,8 +22,8 @@ Trang chủ riêng của mỗi người: tiện ích do đơn vị ghim cộng t
   - Giờ làm 7 ngày làm việc gần nhất (biểu đồ cột, rộng 4);
   - Tháng 12/2026 (lịch, rộng 2): "Ngày bạn có họp hoặc đi công tác", chú giải "Có họp", "Đi công tác";
   - Lịch họp của phòng (danh sách, rộng 3, nhận bộ lọc trang): tiện ích trợ lý vừa dựng, nhãn "Trợ lý vừa thêm", chưa lưu.
-- **Bảng bên "Cài đặt tiện ích"** (chỉ ở chế độ sửa): loại và tiêu đề; tiện ích ghim có dòng "Phòng PTPM ghim cho cả phòng: chỉ đổi được vị trí và kích thước"; tiện ích trợ lý vừa dựng có dòng "Trợ lý dựng từ câu “thêm lịch họp tuần này của phòng tôi”."; Tiêu đề, Mô tả; nhóm "Dữ liệu" (Dịch vụ, Bộ dữ liệu, Tham số truyền vào, Gộp từ, Trường, Tóm tắt, Cột hiện, Sắp xếp, Số dòng… tùy loại); "Bộ lọc của tiện ích" (các điều kiện nối bằng "Và", "+ Thêm điều kiện"); công tắc "Nhận bộ lọc trang “Thời gian”" (giải thích ở biểu tượng (?)); nút "Xem dữ liệu nguồn", "Xóa tiện ích".
-- **Hộp "Thêm tiện ích":** ô "Tìm tiện ích và bộ lọc…"; nhóm "Tiện ích" (Số tổng hợp, Biểu đồ, Biểu đồ tròn, Danh sách "Dòng lấy từ một dịch vụ", Lịch "Ngày lấy từ một dịch vụ", Từ gói được giao) và "Bộ lọc" (Lọc theo giá trị, Lọc theo ngày, Lối tắt). Hộp chỉ liệt kê dịch vụ người dùng được đọc (ghi trong Hướng dẫn).
+- **Bảng bên "Cài đặt tiện ích"** (chỉ ở chế độ sửa): loại và tiêu đề; tiện ích ghim có dòng "Phòng PTPM ghim: không sửa nguồn hay xóa được"; tiện ích trợ lý vừa dựng có dòng "Trợ lý dựng từ câu “thêm lịch họp tuần này của phòng tôi”."; Tiêu đề, Mô tả; nhóm "Dữ liệu" (Dịch vụ, Bộ dữ liệu, Tham số truyền vào, Gộp từ, Trường, Tóm tắt, Cột hiện, Sắp xếp, Số dòng… tùy loại); "Bộ lọc của tiện ích" (các điều kiện nối bằng "Và", "+ Thêm điều kiện"); công tắc "Nhận bộ lọc trang “Thời gian”"; nút "Xem dữ liệu nguồn", "Xóa tiện ích".
+- **Hộp "Thêm tiện ích":** ô "Tìm tiện ích và bộ lọc…"; nhóm "Tiện ích" (Số tổng hợp, Biểu đồ, Biểu đồ tròn, Danh sách "Dòng lấy từ một dịch vụ", Lịch "Ngày lấy từ một dịch vụ", Từ gói được giao) và "Bộ lọc" (Lọc theo giá trị, Lọc theo ngày, Lối tắt). Hộp chỉ liệt kê dịch vụ người dùng được đọc.
 
 ## Dữ liệu
 - `home_layouts`: theo người; mỗi tiện ích có loại, vị trí, rộng (2, 3 hoặc 4 cột), tiêu đề, mô tả, khóa tới **đúng một** dịch vụ (§4.7), cách truyền tham số vào dịch vụ, kiểu xem, trường, cách tóm tắt, bộ lọc riêng, cờ nhận bộ lọc trang, nhãn nguồn tạo (người dùng hay trợ lý).
@@ -64,9 +64,9 @@ Trang chủ riêng của mỗi người: tiện ích do đơn vị ghim cộng t
 
 ## Quy tắc và thông báo
 - **Một tiện ích, một dịch vụ (§4.7, G8):** mỗi tiện ích trỏ tới đúng một dịch vụ. Lịch cần nhiều nguồn thì dùng một dịch vụ gộp (ví dụ "Lịch họp và công tác"), không gắn hai nguồn vào một tiện ích.
-- **Tham số do tiện ích truyền:** dịch vụ không tự đọc bộ lọc trang. Tiện ích truyền `from`, `to` từ bộ lọc "Thời gian" hoặc giá trị cố định; chú giải (?) của công tắc: "Truyền khoảng ngày đang chọn vào tham số from, to của dịch vụ."
-- **Quyền người xem:** mọi tiện ích chạy dịch vụ qua chuỗi kiểm quyền với quyền người đang xem. Hướng dẫn ghi: "Hộp Thêm tiện ích chỉ hiện dịch vụ bạn được đọc."
-- **Tiện ích ghim:** không có menu ···, không xóa, không sửa nguồn, không đổi cờ nhận bộ lọc trang. Bảng bên ghi: "Phòng PTPM ghim cho cả phòng: chỉ đổi được vị trí và kích thước".
+- **Tham số do tiện ích truyền:** dịch vụ không tự đọc bộ lọc trang. Tiện ích truyền `from`, `to` từ bộ lọc "Thời gian" hoặc giá trị cố định.
+- **Quyền người xem:** mọi tiện ích chạy dịch vụ qua chuỗi kiểm quyền với quyền người đang xem; hộp Thêm tiện ích chỉ hiện dịch vụ người dùng được đọc.
+- **Tiện ích ghim:** không có menu ···, không xóa, không sửa nguồn, không đổi cờ nhận bộ lọc trang. Bảng bên ghi: "Phòng PTPM ghim: không sửa nguồn hay xóa được".
 - **Ai ghim:** quản trị đơn vị ghim hoặc bỏ ghim ở chế độ "Bố cục đơn vị" của Trang của tôi (G8). Nhân viên không có chế độ này.
 - **Bố cục riêng:** đổi bố cục chỉ ghi vào `home_layouts` của người đó.
 - **Lưới:** 6 cột; tiện ích rộng 2, 3 hoặc 4 cột.

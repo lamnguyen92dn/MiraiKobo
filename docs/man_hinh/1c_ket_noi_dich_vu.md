@@ -10,7 +10,7 @@
 Cho đội phát triển thấy mọi nơi dùng dữ liệu (trang, luồng tự động, Trang của tôi, biểu mẫu đích "dòng", trợ lý) chỉ trỏ tới một dịch vụ dùng chung. Dịch vụ đi qua chuỗi kiểm quyền và một kết nối để tới nguồn. Sơ đồ là hợp đồng kiến trúc mà G2 làm ra và các giai đoạn sau phải theo.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn "Kiến trúc", tiêu đề "Kết nối và dịch vụ dùng chung", nút "Hướng dẫn" (câu tóm tắt "Trang, luồng tự động và Trang của tôi không tự truy vấn…", quyền chạy, cách đọc).
+- **Đầu trang:** đường dẫn "Kiến trúc", tiêu đề "Kết nối và dịch vụ dùng chung".
 - **Thẻ tình huống** (hàng thẻ dưới tiêu đề): "Cả sơ đồ", "Đặt phòng từ trang", "Nhắc phiếu quá hạn", "Tiện ích trên Trang của tôi", "Trao đổi với kho vật tư", "Trợ lý trả lời".
 - **Sơ đồ 4 cột**, đọc từ phải sang trái:
   - "Nơi dùng": Trang (nguồn dữ liệu, sự kiện → hành động · 2a), Luồng tự động (bước kích hoạt, bước hành động · 3e), Trang của tôi (nguồn dữ liệu của tiện ích · 2c), Biểu mẫu (đích "dòng" · 3d), Trợ lý (công cụ đọc, ghi nháp);
@@ -24,7 +24,7 @@ Cho đội phát triển thấy mọi nơi dùng dữ liệu (trang, luồng t�
 - **Mũi tên:** "trỏ tới dịch vụ"; "khởi chạy luồng" (từ cả nhóm kích hoạt sang luồng); "nút khởi chạy luồng" (từ trang sang luồng); "chỉ đọc" (kết nối CSDL); mũi tên đứt "tín hiệu khi dòng đổi" (từ bảng nội bộ sang kích hoạt "Khi dòng được thêm, sửa, xóa"); mũi tên đứt "webhook vào, kiểm khóa bí mật" (từ hệ thống ngoài sang kích hoạt "Webhook vào").
 - **Dải dưới:** "Công thức chạy lúc dùng" nối dữ liệu giữa các phần: tham số trang, người dùng hiện tại, dữ liệu biểu mẫu, kết quả bước trước.
 - **Chữ nhỏ trên sơ đồ:** "Kết nối nguồn ngoài chỉ đọc." "Ghi dữ liệu chỉ vào bảng nội bộ." "Gọi ra chỉ tới máy chủ đã khai." "Một kết nối dùng cho nhiều dịch vụ."
-- **Chú giải** (hàng trên sơ đồ): nét liền "Lời gọi"; nét đứt "Tín hiệu vào, từ bảng nội bộ hoặc webhook"; ô xám "Chuỗi kiểm quyền" kèm (?) "Mọi lời gọi tới nguồn đều qua chuỗi kiểm quyền, với quyền của người xem (trang), người xuất bản (luồng) hoặc người hỏi (trợ lý)."
+- **Chú giải** (hàng trên sơ đồ): nét liền "Lời gọi"; nét đứt "Tín hiệu vào, từ bảng nội bộ hoặc webhook"; ô xám "Chuỗi kiểm quyền".
 - **Khối bước** (dưới sơ đồ): tiêu đề "Đọc sơ đồ" với 5 câu chung, hoặc tên tình huống với các bước đánh số.
 
 ## Dữ liệu

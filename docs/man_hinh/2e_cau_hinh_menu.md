@@ -13,7 +13,7 @@
 Quản trị sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức hoặc từng đơn vị. Họ xem trước menu theo vai trò hoặc theo một người, rồi xuất bản thành phiên bản khôi phục được. Mỗi người dùng tự ghim, ẩn, thu gọn và đổi thứ tự mục trên menu của mình, trong giới hạn đơn vị cho phép.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn "Quản trị", tiêu đề "Cấu hình menu", nút "Hướng dẫn" (ngăn kéo: phạm vi, ai thấy mục nào và tên đầy đủ của LĐ, CV, GĐ, QT, nháp và xuất bản, mục mới từ gói, huy hiệu, menu của tôi), thẻ "Bố cục menu | Menu của tôi".
+- **Đầu trang:** đường dẫn "Quản trị", tiêu đề "Cấu hình menu", thẻ "Bố cục menu | Menu của tôi".
 - **Tab Bố cục menu, thanh công cụ:**
   - ô phạm vi: "Phòng Tổng hợp · Kế thừa từ Toàn tổ chức · đặt riêng 3 mục" hoặc "Toàn tổ chức · Bố cục gốc · Công ty Demo, 1.240 người". Danh sách "Bố cục của" có hai phạm vi và nút "Đặt riêng cho đơn vị khác…";
   - chip trạng thái "Nháp" (vàng) hoặc "Đã xuất bản" (xanh), kèm dòng "1 thay đổi chưa xuất bản · đã lưu lúc 09:40" hoặc "v13 · 04/12/2026 09:50";
@@ -32,15 +32,15 @@ Quản trị sắp xếp nhóm và mục trên thanh bên cho toàn tổ chức 
   - "Nhóm" (chọn nhóm), nút lên/xuống, dòng "Vị trí 3 trên 3 trong nhóm";
   - "Hiện với vai trò" (4 ô chọn);
   - "Thứ tự riêng theo vai trò": mỗi vai trò nghiệp vụ đang thấy mục có segmented "Theo nhóm | Đầu nhóm | Đầu menu";
-  - "Huy hiệu": "Không hiện", "Hồ sơ chờ tôi duyệt" (dịch vụ của hệ thống), "Việc cần nhắc" (dịch vụ của gói Nhắc hạn); biểu tượng (?) cạnh nhãn: "Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.";
+  - "Huy hiệu": "Không hiện", "Hồ sơ chờ tôi duyệt" (dịch vụ của hệ thống), "Việc cần nhắc" (dịch vụ của gói Nhắc hạn);
   - công tắc "Ẩn khỏi menu" và "Khóa · Người dùng không ẩn được";
   - cuối thẻ: "Dùng lại cấu hình của Toàn tổ chức" (mục đặt riêng có ở bố cục gốc), "Gỡ khỏi menu" (trang đơn vị, liên kết).
 - **Cột phải "Xem trước":** chip "Bản nháp" hoặc "Đã xuất bản"; chọn vai trò (Lãnh đạo / Chuyên viên / Giám đốc); ô "Hoặc chọn một người…" (Nguyễn Văn An, Phạm Thu Hà, Lê Minh Tâm của Phòng Tổng hợp; "Xem theo vai trò" để bỏ chọn). Bên dưới là thanh bên thu nhỏ: tên đơn vị, mục "Đầu menu" không có nhãn nhóm, "Đã ghim" (khi xem theo người), các nhóm, huy hiệu đỏ, chip "Mới" cho mục chưa xếp chỗ, dòng người xem. Cuối cột là danh sách "Không hiện" kèm lý do.
 - **Tab Menu của tôi:**
-  - thẻ "Mục trên menu của bạn": dòng "Theo bố cục của Phòng CNTT", nút "Khôi phục mặc định của đơn vị" (sau khi bấm có thông báo nhanh "Đã khôi phục mặc định của đơn vị"). Câu "thay đổi chỉ áp dụng cho bạn và hiện ngay ở thanh bên" nằm trong Hướng dẫn. Mỗi nhóm có công tắc "Thu gọn trên menu". Mỗi mục có nút ghim, nút lên/xuống, công tắc "Hiện". Mục khóa có biểu tượng khóa và công tắc mờ;
+  - thẻ "Mục trên menu của bạn": dòng "Theo bố cục của Phòng CNTT", nút "Khôi phục mặc định của đơn vị" (sau khi bấm có thông báo nhanh "Đã khôi phục mặc định của đơn vị"). Mỗi nhóm có công tắc "Thu gọn trên menu". Mỗi mục có nút ghim, nút lên/xuống, công tắc "Hiện". Mục khóa có biểu tượng khóa và công tắc mờ;
   - thẻ "Đã ghim" (bỏ ghim bằng ✕; rỗng: trạng thái trống "Chưa ghim mục nào" / "Bấm biểu tượng ghim ở danh sách để đưa mục lên đầu menu.");
-  - thẻ "Gần đây" (5 trang mở gần nhất, giờ mở, "Ghim"/"Bỏ ghim"), công tắc "Hiện Gần đây trên menu · 3 trang mở gần nhất, ngay dưới mục đã ghim";
-  - biểu tượng (?) cạnh cột "Hiện": "Mục đã ẩn vẫn tìm được bằng Ctrl+K. Mục đơn vị đã khóa thì không ẩn được.";
+  - thẻ "Gần đây" (5 trang mở gần nhất, giờ mở, "Ghim"/"Bỏ ghim"), công tắc "Hiện Gần đây trên menu · 3 trang mở gần nhất";
+  - biểu tượng (?) cạnh cột "Hiện": "Mục đã ẩn vẫn mở được qua Ctrl+K.";
   - thanh bên thật của người đang đăng nhập đổi ngay theo các thao tác này.
 
 ## Dữ liệu

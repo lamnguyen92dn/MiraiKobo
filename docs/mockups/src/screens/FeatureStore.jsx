@@ -120,25 +120,6 @@ function ChkList({ items }) {
   );
 }
 
-const HELP = (
-  <>
-    <h3>Kho tính năng</h3>
-    <p>Gói đóng sẵn: bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý. Cài một lần, rồi giao cho đơn vị dùng hoặc tự quản lý.</p>
-    <h3>Cài và giao</h3>
-    <ul>
-      <li>Cài xong chưa ai thấy gói cho tới khi giao cho đơn vị.</li>
-      <li>Mức giao: Sử dụng, Quản lý, Ẩn. Đơn vị con kế thừa đơn vị cha trừ khi đặt riêng.</li>
-    </ul>
-    <h3>Phụ thuộc giữa các gói</h3>
-    <dl>
-      <dt>Cần gói</dt><dd>Phải có gói đó, đúng phiên bản tối thiểu, trước khi cài hoặc cập nhật.</dd>
-      <dt>Mở rộng khi có</dt><dd>Phần mở rộng chỉ chạy khi cả hai gói cùng được cài và cùng được giao.</dd>
-    </dl>
-    <h3>Bộ gói</h3>
-    <p>Bộ gói cài một lần nhiều gói. Sau đó mỗi gói vẫn giao và cập nhật riêng.</p>
-  </>
-);
-
 export default function FeatureStore() {
   const { nav, tabs, features, sel } = useFeatureStore();
   return (
@@ -148,7 +129,6 @@ export default function FeatureStore() {
           <PageHeader
             crumbs={["Quản trị"]}
             title="Kho tính năng"
-            help={HELP}
             actions={<button className="btn" type="button"><Icon d="M12 4v11M7 10l5 5 5-5M5 20h14" />Nhập gói từ tệp</button>}
             tabs={
               <div className="flex items-center gap-4 [box-shadow:inset_0_-1px_0_var(--border)]">

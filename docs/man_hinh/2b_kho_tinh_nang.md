@@ -10,7 +10,7 @@
 Quản trị xem mọi gói tính năng ở dạng lưới (đã cài, có bản cập nhật, chưa cài), cài một gói hoặc một bộ gói, cập nhật, và xem nhanh gói đang giao cho đơn vị nào. Giao đầy đủ theo cây đơn vị, cài đặt theo đơn vị, xem trước, phiên bản, gỡ gói và duyệt gói làm ở 2d.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn "Quản trị", tiêu đề "Kho tính năng", nút "Hướng dẫn" và "Nhập gói từ tệp". Ngăn kéo Hướng dẫn giữ câu mô tả "Gói đóng sẵn: bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý. Cài một lần, rồi giao cho đơn vị dùng hoặc tự quản lý." cùng tóm tắt mức giao, phụ thuộc giữa các gói và bộ gói.
+- **Đầu trang:** đường dẫn "Quản trị", tiêu đề "Kho tính năng", nút "Nhập gói từ tệp".
 - **Thanh lọc** (dưới tiêu đề): thẻ "Tất cả 21", "Đã cài 17", "Có bản cập nhật 3", "Chưa cài 4" (số đếm từ dữ liệu, hiện trong ô số cạnh tên thẻ; bấm để lọc lưới); ô "Tìm tính năng…" ở bên phải.
 - **Lưới thẻ gói (2 cột):** biểu tượng, tên, nguồn ("Gói lõi", "Gói mẫu", "Plugin ServiceDesk", tên đơn vị với gói đơn vị chia sẻ, "Bộ gói · 10 gói", "Bộ Giao việc"), chip trạng thái ("Đã cài · v2.3.0", "Có bản 1.3.0", "Chưa cài", "10/10 gói đã cài"), mô tả. Hàng chip: chip phụ thuộc trước ("Cần: Giao việc" hoặc "Mở rộng: Giao việc, Dự án"), rồi các chip "Gồm có". Thẻ đang chọn có viền xanh.
 - **Thẻ bộ gói "Bộ Giao việc"** (§11.4): nguồn "Bộ gói · 10 gói", chip "10/10 gói đã cài", chip "10 gói". Đây là thẻ chọn sẵn khi mở màn.

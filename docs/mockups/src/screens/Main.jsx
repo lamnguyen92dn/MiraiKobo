@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
 import { PageHeader, Badge, Stepper, Modal, EmptyState, HelpTip, Tip, Toast, Icon, IC } from "../shared/ui.jsx";
@@ -44,13 +43,11 @@ const CHOICES = [
   ['ical', 'Đồng bộ lịch iCal', 'cal', ''], ['api', 'Nguồn API', 'api', ''], ['local', 'Bảng nội bộ khác', 'table', ''], ['plug', 'Jira, GitLab… qua gói', 'plug', 'Cài gói tính năng tương ứng để có thêm loại nguồn']
 ];
 const SRC_NOTE = {
-  blank: 'Tạo bảng nội bộ rỗng, tự thêm trường. Bảng nội bộ sửa được, khác với bảng đồng bộ.',
-  file: 'Tải tệp CSV, Excel, JSON hoặc dán từ bảng tính, xem trước 20 dòng, chọn dòng tiêu đề rồi nhập một lần thành bảng nội bộ.',
-  my: 'Giống PostgreSQL: chọn kết nối MySQL, chọn bảng, chọn cột, rồi đồng bộ một chiều.',
-  ical: 'Mỗi sự kiện trong tệp lịch .ics thành một dòng, đồng bộ một chiều.',
-  api: 'Nguồn API có trình riêng: gọi thử, chọn đường dẫn tới danh sách, nhận diện trường, rồi lưu thành bộ dữ liệu.',
-  local: 'Lấy một kiểu xem của bảng nội bộ khác làm nguồn: chỉ cột đang hiện và dòng khớp bộ lọc được đồng bộ.',
-  plug: 'Jira, GitLab, GitHub, HubSpot không có sẵn. Cài gói tính năng tương ứng thì loại nguồn mới hiện ở đây.'
+  blank: 'Tạo bảng nội bộ rỗng để tự thêm trường.',
+  file: 'Tải tệp CSV, Excel, JSON hoặc dán từ bảng tính, xem trước 20 dòng rồi nhập thành bảng nội bộ.',
+  my: 'Chọn kết nối MySQL, chọn bảng và cột để đồng bộ một chiều.',
+  local: 'Lấy một kiểu xem của bảng nội bộ khác làm nguồn đồng bộ.',
+  plug: 'Cần cài gói tính năng tương ứng để dùng loại nguồn này.'
 };
 const HOSTS = [
   { code: 'hrm_csdl', name: 'CSDL nhân sự', db: 'hrm', secret: 'HRM_CSDL_DOC' },
@@ -72,7 +69,7 @@ const COLS = {
   hop_dong: [K('so_hd', 'varchar(20)', 'Văn bản', 'Khóa chính, bắt buộc', { key: 1 }), K('ma_nv', 'varchar(10)', 'Văn bản', 'Gợi ý: thêm liên kết tới Nhân sự', { hint: 1 }), K('loai_hd', 'varchar(30)', 'Văn bản'), K('ngay_bat_dau', 'date', 'Ngày'), K('ngay_ket_thuc', 'date', 'Ngày'), K('luong_co_ban', 'numeric(14,0)', 'Số', 'Dữ liệu nhạy cảm: tắt mặc định', { off: 1, warn: 1 })],
   ngay_le: [K('ngay', 'date', 'Ngày', 'Khóa chính, bắt buộc', { key: 1 }), K('ten', 'varchar(80)', 'Văn bản'), K('nghi_bu', 'boolean', 'Đúng/sai'), K('ghi_chu', 'text', 'Văn bản dài')]
 };
-const MODES = [['live', 'Đọc trực tiếp', 'Mỗi lần xem truy vấn xuống nguồn. Hợp bảng nhỏ, cần số liệu tức thời.'], ['sync', 'Đồng bộ', 'Chép vào bảng của hệ thống theo lịch (mặc định 15 phút). Hợp bảng lớn như chấm công.'], ['once', 'Nhập một lần', 'Chép một lần rồi thành bảng nội bộ sửa được, không nối với nguồn nữa.']];
+const MODES = [['live', 'Đọc trực tiếp'], ['sync', 'Đồng bộ 15 phút'], ['once', 'Nhập một lần']];
 const H = (t, own) => ({ t, own: !!own, cls: own ? 'text-primary' : '' });
 const C = (arr) => arr.map((t) => (typeof t === 'object' ? t : { t, cls: '' }));
 const TBL = {
@@ -181,7 +178,6 @@ function useMain() {
     pickMsgText: srcRow && srcRow.locked ? 'luong_thang chỉ đồng bộ được khi quản trị cấp cao duyệt và gắn quyền xem riêng.' : (already ? 'Mở bảng đó ở cột bên trái rồi chọn “Cấu hình đồng bộ” để đổi cột.' : ''),
     cols, colCount: cols.length, onCount: cols.filter((p) => p.on).length,
     modes: MODES.map(([id, label]) => ({ label, on: id === mode, cls: id === mode ? 'on' : '', pick: () => setState({ mode: id }) })),
-    modeNote: (MODES.find((m) => m[0] === mode) || MODES[1])[2],
     autoAdd, toggleAutoAdd: () => setState({ autoAdd: !autoAdd }),
     delUnmatched, toggleDel: () => setState({ delUnmatched: !delUnmatched }),
     newName: NAME[pick] || '—',
@@ -214,26 +210,6 @@ function useMain() {
 }
 
 
-const HELP = (
-  <>
-    <h3>Kết nối</h3>
-    <p>Kết nối PostgreSQL dùng chung lưu mã máy chủ và bí mật đăng nhập một lần, dùng lại được cho nhiều bảng. Mỗi bảng nguồn được đồng bộ thành một bộ dữ liệu chỉ đọc.</p>
-    <p>Nguồn chỉ đọc: mọi truy vấn chạy trong giao dịch chỉ đọc, không ghi ngược về nguồn. Bí mật lưu mã hóa, không hiện lại.</p>
-    <h3>Cách lấy dữ liệu</h3>
-    <dl>
-      {MODES.map(([id, label, note]) => (
-        <Fragment key={id}><dt>{label}</dt><dd>{note}</dd></Fragment>
-      ))}
-    </dl>
-    <h3>Cột nguồn và trường riêng</h3>
-    <p>Cột có ổ khóa được đồng bộ từ nguồn và chỉ đọc. Bạn vẫn thêm được trường riêng; lần đồng bộ sau không ghi đè trường riêng.</p>
-    <h3>Khác biệt cấu trúc</h3>
-    <p>Khi nguồn đổi kiểu cột hoặc có cột mới, đồng bộ định kỳ tạm dừng cho tới khi quản trị áp dụng. Bảng được chụp ảnh trước khi áp dụng.</p>
-    <h3>Lỗi đồng bộ</h3>
-    <p>Sau 5 lần lỗi liên tiếp, đồng bộ định kỳ tự tắt và người quản lý kết nối nhận thông báo. Đồng bộ ngay thành công sẽ bật lại.</p>
-  </>
-);
-
 /* Ô chọn của mockup: chỉ hiện giá trị đang chọn. */
 function SelBox({ label, children }) {
   return (
@@ -249,7 +225,7 @@ function SelBox({ label, children }) {
 const FOOT = "flex items-center gap-3 px-4 py-3 border-t border-line";
 
 export default function Main() {
-  const { nav, openConn, openCreate, tblCount, sideTables, isCreate, closeModal, choices, srcOther, srcNote, srcApi, srcIcal, srcPg, steps, stepIdx, stepConn, hostOpen, toggleHost, host, hosts, connFields, goPick, stepPick, srcTables, pickHasCols, onCount, colCount, cols, pickMsg, pickMsgTitle, pickMsgText, modes, modeNote, autoAdd, toggleAutoAdd, delUnmatched, toggleDel, goConn, newName, createSync, cannotCreate, isSynced, tbl, syncNow, syncing, syncLabel, openConfig, justCreated, dismissJust, diffBanner, openDiff, diffDone, dismissDiffDone, diffDoneText, isDiff, closeDiff, diffs, applyDiff, isConfig, cfgPages, cfgTitle, closeConfig, cfgFields, cfgCols, cfgSettings, cfgConn, cfgHistory, hasRuns, runs, noRuns, cfgInterval, intervals } = useMain();
+  const { nav, openConn, openCreate, tblCount, sideTables, isCreate, closeModal, choices, srcOther, srcNote, srcApi, srcIcal, srcPg, steps, stepIdx, stepConn, hostOpen, toggleHost, host, hosts, connFields, goPick, stepPick, srcTables, pickHasCols, onCount, colCount, cols, pickMsg, pickMsgTitle, pickMsgText, modes, autoAdd, toggleAutoAdd, delUnmatched, toggleDel, goConn, newName, createSync, cannotCreate, isSynced, tbl, syncNow, syncing, syncLabel, openConfig, justCreated, dismissJust, diffBanner, openDiff, diffDone, dismissDiffDone, diffDoneText, isDiff, closeDiff, diffs, applyDiff, isConfig, cfgPages, cfgTitle, closeConfig, cfgFields, cfgCols, cfgSettings, cfgConn, cfgHistory, hasRuns, runs, noRuns, cfgInterval, intervals } = useMain();
   const numCols = (tbl.head || []).map((_, i) => (tbl.rows || []).every((r) => /^[\d.,]+$/.test(r.cells[i].t)));
   return (
     <Shell nav={nav} who={{ av: "TQ", name: "Trần Minh Quân", sub: "Quản trị hệ thống · Phòng CNTT" }}>
@@ -266,7 +242,6 @@ export default function Main() {
                 <span>CSDL <b className="font-mono">hrm · public</b></span>
               </>
             }
-            help={HELP}
             actions={
               <>
                 <button className="btn" type="button" onClick={openConn}><Icon d={I.edit} />Sửa kết nối</button>
@@ -316,7 +291,7 @@ export default function Main() {
                     </div>
                     {srcOther ? (
                       <div className="flex flex-col gap-3 pt-4 border-t border-line">
-                        <p className="m-0 text-sm text-subtle">{srcNote}</p>
+                        {srcNote ? <p className="m-0 text-sm text-subtle">{srcNote}</p> : null}
                         {srcApi ? (
                           <a className="btn primary self-start" href="#/ApiSource">Mở trình kết nối API</a>
                         ) : null}
@@ -329,7 +304,6 @@ export default function Main() {
                             <div className="af m-0">
                               <span className="af-label">Đường dẫn tệp lịch</span>
                               <input className="input font-mono" defaultValue="/ical/cong-tac-cong-ty.ics" aria-label="Đường dẫn tệp lịch" readOnly />
-                              <span className="af-hint">Tính từ địa chỉ của máy chủ đã chọn.</span>
                             </div>
                           </div>
                         ) : null}
@@ -341,10 +315,7 @@ export default function Main() {
                         {stepConn ? (
                           <div className="grid grid-cols-3 gap-3">
                             <div className="af m-0 col-span-2">
-                              <span className="af-label-row">
-                                <span className="af-label">Kết nối</span>
-                                <HelpTip>Kết nối lưu mã máy chủ và bí mật đăng nhập một lần, dùng lại được cho nhiều bảng.</HelpTip>
-                              </span>
+                              <span className="af-label">Kết nối</span>
                               <SelBox label="Chọn kết nối">CSDL nhân sự · <span className="font-mono">hrm_csdl</span> (dùng chung)</SelBox>
                             </div>
                             <span />
@@ -450,7 +421,6 @@ export default function Main() {
                                     <button key={i_m} className={m.cls} type="button" role="radio" aria-checked={m.on} onClick={m.pick}>{m.label}</button>
                                   ))}
                                 </div>
-                                <span className="af-hint">{modeNote}</span>
                               </div>
                               <div className="flex flex-col">
                                 <label className="setting-row py-1.5 px-2">
@@ -458,7 +428,7 @@ export default function Main() {
                                   <input className="switch" type="checkbox" checked={autoAdd} onChange={toggleAutoAdd} />
                                 </label>
                                 <label className="setting-row py-1.5 px-2">
-                                  <span><b className="text-sm">Xóa dòng khi nguồn xóa hoặc ẩn</b><small>Tắt thì giữ lại và dùng lại khi dòng xuất hiện lại</small></span>
+                                  <span><b className="text-sm">Xóa dòng khi nguồn xóa hoặc ẩn</b><small>Tắt thì giữ dòng cũ trong bảng</small></span>
                                   <input className="switch" type="checkbox" checked={delUnmatched} onChange={toggleDel} />
                                 </label>
                                 <div className="setting-row py-1.5 px-2 cursor-default opacity-65 hover:bg-transparent">
@@ -481,9 +451,7 @@ export default function Main() {
                   ) : null}
                   {srcPg && stepConn ? (
                     <div className={FOOT}>
-                      <Tip content="Nguồn chỉ đọc: mọi truy vấn chạy trong giao dịch chỉ đọc, không ghi ngược về nguồn." align="start">
-                        <button className="btn" type="button"><Icon d={I.sync} />Kiểm tra kết nối</button>
-                      </Tip>
+                      <button className="btn" type="button"><Icon d={I.sync} />Kiểm tra kết nối</button>
                       <Badge tone="ok">Đã kết nối · PostgreSQL 16.4 · 38 ms</Badge>
                       <button className="btn primary ml-auto" type="button" onClick={goPick}>Tiếp</button>
                     </div>
@@ -550,7 +518,6 @@ export default function Main() {
                     ))}
                     <span className="ml-auto inline-flex items-center gap-1 text-xs text-muted">
                       <Icon d={I.lock} size={12} />Cột nguồn, chỉ đọc
-                      <HelpTip align="end">Cột có ổ khóa được đồng bộ từ nguồn và chỉ đọc. Bạn vẫn thêm được trường riêng; lần đồng bộ sau không ghi đè trường riêng.</HelpTip>
                     </span>
                   </div>
                 </section>
@@ -603,7 +570,7 @@ export default function Main() {
               <>
                 <div>
                   <div className={PROP_HEAD}>
-                    <span className="inline-flex items-center gap-1">Dùng<HelpTip align="start">Tắt một cột thì trường tương ứng bị xóa ở lần đồng bộ sau và chuyển vào thùng rác.</HelpTip></span>
+                    <span className="inline-flex items-center gap-1">Dùng<HelpTip align="start">Tắt cột sẽ xóa trường ở lần đồng bộ sau và chuyển vào thùng rác.</HelpTip></span>
                     <span>Cột nguồn</span>
                     <span>Kiểu nguồn</span>
                     <span />
@@ -634,7 +601,7 @@ export default function Main() {
                     {f.k === "Máy chủ đã khai" ? (
                       <span className="af-label-row">
                         <span className="af-label">{f.k}</span>
-                        <HelpTip>Đổi máy chủ thì phải đặt lại bí mật đăng nhập. Bí mật lưu mã hóa, không hiện lại.</HelpTip>
+                        <HelpTip>Đổi máy chủ cần đặt lại bí mật đăng nhập.</HelpTip>
                       </span>
                     ) : (
                       <span className="af-label">{f.k}</span>
@@ -665,7 +632,7 @@ export default function Main() {
                   </table>
                 ) : null}
                 {noRuns ? (
-                  <EmptyState title="Không có lần đồng bộ">Bảng này đọc trực tiếp: mỗi lần xem truy vấn xuống nguồn, không chép dữ liệu.</EmptyState>
+                  <EmptyState title="Không có lần đồng bộ">Bảng đọc trực tiếp, không chạy đồng bộ định kỳ.</EmptyState>
                 ) : null}
               </>
             ) : null}
@@ -678,7 +645,7 @@ export default function Main() {
                       <button key={i_i} className={i.cls} type="button" role="radio" aria-checked={i.on} onClick={i.pick}>{i.label}</button>
                     ))}
                   </div>
-                  <span className="af-hint">Sau 5 lần lỗi liên tiếp, đồng bộ định kỳ tự tắt và người quản lý kết nối nhận thông báo. Đồng bộ ngay thành công sẽ bật lại.</span>
+                  <span className="af-hint">Tự tắt sau 5 lần lỗi liên tiếp. Đồng bộ ngay thành công để bật lại.</span>
                 </div>
                 <div className="af m-0 max-w-80">
                   <span className="af-label">Chạy vào phút</span>

@@ -145,12 +145,11 @@ function ElTools({ h, parent }) {
   );
 }
 
-/* Đầu hộp nổi: tên, gợi ý, nút đóng. */
-function PopHead({ title, tip, onClose }) {
+/* Đầu hộp nổi: tên, nút đóng. */
+function PopHead({ title, onClose }) {
   return (
     <div className="flex items-center gap-1.5">
       <b className="text-sm font-semibold text-strong">{title}</b>
-      {tip ? <HelpTip>{tip}</HelpTip> : null}
       <button className="icon-btn ml-auto" type="button" aria-label="Đóng" onClick={onClose}><Icon d={IC.x} size={14} /></button>
     </div>
   );
@@ -165,7 +164,7 @@ function InsLine({ onAdd }) {
 }
 
 /* Ô "Ai mở được trang" dùng chung cho Cài đặt trang và hộp Xuất bản. */
-function OpenWho({ openModes, openAll, openPick, openWho, note }) {
+function OpenWho({ openModes, openPick, openWho }) {
   return (
     <>
       <div className="af m-0">
@@ -175,8 +174,6 @@ function OpenWho({ openModes, openAll, openPick, openWho, note }) {
             <button key={i_o} className={o.cls} type="button" role="radio" aria-checked={o.on} onClick={o.pick}>{o.label}</button>
           ))}
         </div>
-        {openAll ? <span className="af-hint">Mọi người ở đơn vị được giao gói Đặt phòng họp.</span> : null}
-        {note ? <span className="af-hint">{note}</span> : null}
       </div>
       {openPick ? (
         <div className="flex flex-wrap gap-1.5 items-center">
@@ -193,24 +190,8 @@ function OpenWho({ openModes, openAll, openPick, openWho, note }) {
   );
 }
 
-const HELP = (
-  <>
-    <h3>Trình dựng trang</h3>
-    <p>Đặt phần tử lên trang, gắn nguồn dữ liệu, dùng biến trong ô công thức, gắn sự kiện với hành động và đặt ai thấy từng phần tử. Mọi thay đổi được lưu tự động vào bản đang sửa.</p>
-    <h3>Bản sửa và bản xuất bản</h3>
-    <p>Người dùng vẫn thấy bản đã xuất bản cho tới khi bấm Xuất bản. Mỗi lần xuất bản, bản đang dùng được lưu thành ảnh chụp, khôi phục được trong 30 ngày.</p>
-    <h3>Nguồn dữ liệu và biến</h3>
-    <ul>
-      <li>Nguồn dùng chung lấy một lần khi mở ứng dụng; nguồn riêng trang lấy khi người dùng mở trang.</li>
-      <li>Biến dùng trong mọi ô công thức của trang. Giá trị mẫu theo phần xem trước.</li>
-    </ul>
-    <h3>Hiển thị</h3>
-    <p>Điều kiện hiển thị không thay cho phân quyền dữ liệu. Kiểu dáng chỉ chọn bố cục, không có ô màu, phông, bo góc.</p>
-  </>
-);
-
 export default function PageBuilder() {
-  const { nav, hitems, devices, togglePublish, popPublish, popElements, openAdd, popData, popVars, popSettings, openModes, openAll, openPick, openWho, closePop, popAdd, addCats, frameW, el, colsTpl, showForm, hideForm, sel, tabs, tabGeneral, tabStyle, tabVisibility, maint, toggleMaint, tabEvents } = usePageBuilder();
+  const { nav, hitems, devices, togglePublish, popPublish, popElements, openAdd, popData, popVars, popSettings, openModes, openPick, openWho, closePop, popAdd, addCats, frameW, el, colsTpl, showForm, hideForm, sel, tabs, tabGeneral, tabStyle, tabVisibility, maint, toggleMaint, tabEvents } = usePageBuilder();
   const H = Object.fromEntries((hitems || []).map((h) => [h.id, h]));
   const tool = (h) => (
     <button className={h.cls} type="button" onClick={h.pick} aria-expanded={h.on}><Icon d={h.d} />{h.label}</button>
@@ -224,7 +205,6 @@ export default function PageBuilder() {
             title="Trình dựng trang"
             status={<Badge tone="warn" dot>Có thay đổi chưa xuất bản</Badge>}
             meta={<><span>Lưu tự động lúc 09:42</span><span>Xuất bản lần cuối 02/12 bởi Phạm Thu Hà</span></>}
-            help={HELP}
             actions={
               <>
                 <span className="relative">
@@ -232,9 +212,9 @@ export default function PageBuilder() {
                   {popPublish ? (
                     <div className={`${POP} right-0 w-100 gap-3`} role="dialog" aria-label="Xuất bản cho…">
                       <PopHead title="Xuất bản “Chi tiết phòng họp”" onClose={closePop} />
-                      <OpenWho openModes={openModes} openAll={openAll} openPick={openPick} openWho={openWho} note="Đây là quyền mở trang trong Cài đặt trang: đổi ở đây là đổi ở đó." />
+                      <OpenWho openModes={openModes} openPick={openPick} openWho={openWho} />
                       <div className={KV}><span className="text-muted">Trong menu</span><span>Ứng dụng › Đặt phòng họp</span></div>
-                      <p className="text-xs text-muted m-0">Bản đang dùng (xuất bản 02/12) được lưu thành ảnh chụp, khôi phục được trong 30 ngày.</p>
+                      <p className="text-xs text-muted m-0">Bản xuất bản 02/12 được giữ ảnh chụp 30 ngày để khôi phục.</p>
                       <div className="flex justify-end gap-2 pt-3 border-t border-line">
                         <button className="btn sm" type="button" onClick={closePop}>Hủy</button>
                         <button className="btn sm primary" type="button" onClick={closePop}>Xuất bản</button>
@@ -298,14 +278,14 @@ export default function PageBuilder() {
               {popData ? (
                 <div className={`${POP} left-0 w-96`} role="dialog" aria-label="Nguồn dữ liệu">
                   <PopHead title="Nguồn dữ liệu" onClose={closePop} />
-                  <div className={GRP}>Dùng chung mọi trang <span className="font-normal">· lấy một lần khi mở ứng dụng</span></div>
+                  <div className={GRP}>Dùng chung mọi trang</div>
                   <ul className="m-0 p-0 list-none -mt-1">
                     <li className="py-2 flex flex-col gap-1">
                       <div className={ACT_H}>Danh mục phòng <Badge className="ml-auto">Tìm dòng</Badge></div>
                       <span className="text-xs text-muted">Bảng Danh mục phòng họp · bỏ phòng Ngừng dùng</span>
                     </li>
                   </ul>
-                  <div className={GRP + " pt-2.5 border-t border-line"}>Riêng trang này <span className="font-normal">· lấy khi người dùng mở trang</span></div>
+                  <div className={GRP + " pt-2.5 border-t border-line"}>Riêng trang này</div>
                   <ul className="m-0 p-0 list-none -mt-1 divide-y divide-line">
                     <li className="py-2 flex flex-col gap-1.5">
                       <div className={ACT_H}>Phòng <Badge className="ml-auto">Đọc một dòng</Badge></div>
@@ -331,7 +311,7 @@ export default function PageBuilder() {
               {tool(H.vars)}
               {popVars ? (
                 <div className={`${POP} left-0 w-85`} role="dialog" aria-label="Biến">
-                  <PopHead title="Biến" tip="Biến dùng trong mọi ô công thức của trang. Giá trị mẫu theo phần xem trước." onClose={closePop} />
+                  <PopHead title="Biến" onClose={closePop} />
                   <div className="flex flex-col gap-1 text-sm">
                     <div className={TREE_ROW + " px-0 font-medium text-strong"}><Icon d={IC.chevD} size={12} className="text-muted" />Tham số trang</div>
                     <div className="pl-4 flex items-center gap-1.5"><span className={PILL}>ma</span><span className="text-muted">= P3A</span></div>
@@ -364,7 +344,7 @@ export default function PageBuilder() {
                   </div>
                   <div className={KV_W}><span className="text-muted">Tham số</span><span className="flex items-center gap-1.5"><span className={PILL}>ma</span>văn bản · bắt buộc</span></div>
                   <div className={KV_W}><span className="text-muted">Tham số truy vấn</span><span className="flex items-center gap-1.5"><span className={PILL}>ngay</span>ngày · tùy chọn</span></div>
-                  <OpenWho openModes={openModes} openAll={openAll} openPick={openPick} openWho={openWho} />
+                  <OpenWho openModes={openModes} openPick={openPick} openWho={openWho} />
                   <div className={KV_W}><span className="text-muted">Hiện trong menu</span><span>Ứng dụng › Đặt phòng họp</span></div>
                 </div>
               ) : null}
@@ -555,7 +535,7 @@ export default function PageBuilder() {
                       <div className="input h-auto py-1.5 font-mono text-xs leading-5">get('data_source.Phòng.Tình trạng') != 'Bảo trì'</div>
                     </div>
                     <label className="setting-row p-0 hover:bg-transparent">
-                      <span><b className="text-sm">Xem thử như phòng đang bảo trì</b><small>Đổi giá trị mẫu để kiểm tra điều kiện</small></span>
+                      <span><b className="text-sm">Xem thử như phòng đang bảo trì</b></span>
                       <input className="switch" type="checkbox" checked={maint} onChange={toggleMaint} />
                     </label>
                   </>

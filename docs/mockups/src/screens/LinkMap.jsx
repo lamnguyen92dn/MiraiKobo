@@ -1,14 +1,14 @@
 import { useMergeState } from "../shared/dc.js";
-import { PageHeader, HelpTip } from "../shared/ui.jsx";
+import { PageHeader } from "../shared/ui.jsx";
 
 const KEYS = ["src_int", "src_core", "src_ext", "src_api", "src_mail", "src_in", "c_int", "c_db", "c_http", "c_mail", "u_page", "u_flow", "u_home", "u_form", "u_ai", "s_find", "s_get", "s_agg", "s_api", "s_write", "s_http", "s_send", "t_row", "t_sched", "t_hook", "t_form", "e_page", "e_flow", "e_home", "e_form", "e_ai", "e_trig", "e_btn", "g_int", "g_db", "g_http", "g_mail", "l_int", "l_core", "l_db", "l_http", "l_mail", "sig", "e_hook", "formula"];
 const SCEN = {"book": {"label": "Đặt phòng từ trang", "keys": ["u_page", "e_page", "s_write", "g_int", "c_int", "l_int", "src_int", "sig", "t_row", "e_trig", "u_flow", "e_flow", "s_send", "g_mail", "c_mail", "l_mail", "src_mail", "s_find", "formula"], "steps": ["Người dùng bấm “Đặt phòng” trên trang 2a. Sự kiện “Khi gửi biểu mẫu” chạy hành động Tạo dòng, tức là gọi dịch vụ ghi.", "Chuỗi kiểm quyền xác nhận chính người đang xem được ghi vào bảng Lịch đặt phòng.", "Dòng mới vào bảng nội bộ qua kết nối nội bộ.", "Bảng phát tín hiệu “dòng được thêm”. Dịch vụ kích hoạt khởi chạy luồng báo người phụ trách phòng.", "Luồng gọi dịch vụ Gửi thông báo. Dữ liệu dòng mới đi vào bước gửi qua công thức.", "Trang chạy tiếp hành động Làm mới nguồn dữ liệu: dịch vụ Tìm dòng trả về lịch đặt có dòng vừa thêm."]}, "remind": {"label": "Nhắc phiếu quá hạn", "keys": ["t_sched", "e_trig", "u_flow", "e_flow", "s_find", "s_write", "s_send", "g_int", "c_int", "l_int", "src_int", "g_mail", "c_mail", "l_mail", "src_mail", "formula"], "steps": ["Dịch vụ kích hoạt Theo lịch, 08:00 thứ Hai đến thứ Sáu, khởi chạy luồng “Nhắc phiếu quá hạn” ở màn 3e.", "Bước Tìm dòng trỏ tới dịch vụ “Phiếu quá hạn”. Luồng chạy với quyền của người xuất bản luồng, kiểm lại mỗi lần chạy.", "Với mỗi phiếu tìm được, luồng gửi một thông báo tới người phụ trách; phiếu khẩn thêm một email. Dữ liệu giữa các bước đi qua công thức (kết quả bước trước).", "Email đi qua kết nối thư đã khai.", "Bước Sửa dòng hàng loạt ghi “Đã nhắc lúc” vào bảng nội bộ."]}, "home": {"label": "Tiện ích trên Trang của tôi", "keys": ["u_home", "e_home", "s_find", "s_api", "g_int", "c_int", "l_int", "src_int", "g_http", "c_http", "l_http", "src_api"], "steps": ["Tiện ích “Phiếu quá hạn” trỏ tới dịch vụ Tìm dòng “Phiếu quá hạn”, cùng dịch vụ với trang “Theo dõi sửa chữa” và luồng “Nhắc phiếu quá hạn”. Dịch vụ chạy với quyền của người đang xem.", "Tiện ích “Lịch tuần này” trỏ tới dịch vụ “Lịch công tác tuần” (Gọi API đã khai) và tự truyền tham số from, to theo bộ lọc ngày của Trang của tôi. Trang và luồng dùng cùng dịch vụ, mỗi nơi truyền tham số của mình; màn 1b liệt kê đủ ở mục “Dùng ở”.", "Sửa dịch vụ thì mọi nơi dùng thấy kết quả mới ngay. Chỉ những trường tiện ích thực sự hiển thị được trả về trình duyệt."]}, "stock": {"label": "Trao đổi với kho vật tư", "keys": ["src_int", "c_int", "sig", "t_row", "e_trig", "u_flow", "e_flow", "s_http", "g_http", "c_http", "l_http", "src_api", "src_in", "e_hook", "t_hook", "s_write", "g_int", "l_int", "formula"], "steps": ["Phiếu sửa chữa chuyển sang “Chờ vật tư”. Bảng phát tín hiệu “dòng được sửa”, dịch vụ kích hoạt khởi chạy luồng đề nghị vật tư.", "Luồng gọi dịch vụ Gọi HTTP: gửi phiếu tới máy chủ đã khai của kho vật tư qua kết nối HTTP có khóa bí mật. Luồng gọi tới máy chủ chưa khai bị từ chối ngay lúc lưu.", "Khi xuất vật tư, kho gọi địa chỉ webhook của luồng nhận vật tư. Dịch vụ kích hoạt Webhook vào kiểm khóa bí mật rồi khởi chạy luồng.", "Luồng sửa dòng trong bảng nội bộ: Trạng thái về “Đang xử lý”, ghi “Đã nhận vật tư lúc”. Không có lệnh ghi nào vào CSDL của kho."]}, "ai": {"label": "Trợ lý trả lời", "keys": ["u_ai", "e_ai", "s_find", "s_agg", "g_int", "c_int", "l_int", "src_int", "src_core", "l_core"], "steps": ["Trợ lý chọn công cụ theo câu hỏi. Mỗi công cụ đọc là một dịch vụ đọc sinh theo bộ dữ liệu.", "Công cụ chạy với quyền của người hỏi, qua cùng chuỗi kiểm quyền.", "Muốn ghi thì trợ lý chỉ tạo nháp. Người dùng xem rồi tự bấm lưu, gửi hoặc bật."]}};
 const ALL_STEPS = [
   "Nơi dùng (trang, luồng, Trang của tôi, biểu mẫu, trợ lý) chỉ giữ khóa trỏ tới một dịch vụ, không tự viết truy vấn.",
   "Dịch vụ là một thao tác đã cấu hình: đọc, ghi và gửi, hoặc kích hoạt. Một dịch vụ dùng được ở nhiều nơi; sửa dịch vụ thì mọi nơi dùng thấy ngay.",
-  "Mọi lời gọi đi qua chuỗi kiểm quyền rồi qua một Kết nối (thông tin đăng nhập, máy chủ đã khai) để tới nguồn. Ghi dữ liệu chỉ vào bảng nội bộ; Gọi HTTP chỉ tới máy chủ đã khai.",
+  "Mọi lời gọi đi qua chuỗi kiểm quyền (người xem, người xuất bản hoặc người hỏi) rồi qua một Kết nối (thông tin đăng nhập, máy chủ đã khai) để tới nguồn. Ghi dữ liệu chỉ vào bảng nội bộ; Gọi HTTP chỉ tới máy chủ đã khai.",
   "Bảng nội bộ phát tín hiệu khi dòng đổi, hệ thống ngoài gọi webhook vào; dịch vụ kích hoạt nhận tín hiệu và khởi chạy luồng. Nút trên trang cũng khởi chạy được luồng.",
-  "Dữ liệu chảy giữa các phần qua công thức chạy lúc dùng. Chọn một tình huống ở trên để xem đường đi."
+  "Dữ liệu chảy giữa các phần qua công thức chạy lúc dùng."
 ];
 
 // Khối được chọn tô xanh, khối khác làm mờ.
@@ -38,16 +38,6 @@ export default function LinkMap() {
         <PageHeader
           crumbs={["Kiến trúc"]}
           title="Kết nối và dịch vụ dùng chung"
-          help={
-            <>
-              <h3>Sơ đồ này nói gì</h3>
-              <p>Trang, luồng tự động và Trang của tôi không tự truy vấn. Mọi nơi dùng chỉ trỏ tới một Dịch vụ; dịch vụ đi qua chuỗi kiểm quyền và một Kết nối để tới nguồn.</p>
-              <h3>Chạy với quyền của ai</h3>
-              <p>Mọi lời gọi tới nguồn đều qua chuỗi kiểm quyền, với quyền của người xem (trang), người xuất bản (luồng) hoặc người hỏi (trợ lý).</p>
-              <h3>Cách đọc</h3>
-              <p>Chọn một tình huống ở hàng thẻ để làm sáng các khối và mũi tên của tình huống đó, kèm các bước bên dưới sơ đồ.</p>
-            </>
-          }
           tabs={
             <div className="tabs" role="tablist" aria-label="Tình huống">
               {(scen || []).map((s, i_s) => (
@@ -60,9 +50,7 @@ export default function LinkMap() {
           <figcaption className="flex items-center gap-5 flex-wrap px-4 py-2.5 border-b border-line text-xs text-subtle">
             <span className="inline-flex items-center gap-2"><svg width="28" height="8" aria-hidden="true"><path d="M0 4h26" stroke="currentColor" strokeWidth="1.4" /></svg>Lời gọi</span>
             <span className="inline-flex items-center gap-2"><svg width="28" height="8" aria-hidden="true"><path d="M0 4h26" stroke="currentColor" strokeWidth="1.4" strokeDasharray="5 4" /></svg>Tín hiệu vào, từ bảng nội bộ hoặc webhook</span>
-            <span className="inline-flex items-center gap-2"><span className="w-3 h-3 rounded-sm bg-sunken border border-line-strong" aria-hidden="true" />Chuỗi kiểm quyền
-              <HelpTip>Mọi lời gọi tới nguồn đều qua chuỗi kiểm quyền, với quyền của người xem (trang), người xuất bản (luồng) hoặc người hỏi (trợ lý).</HelpTip>
-            </span>
+            <span className="inline-flex items-center gap-2"><span className="w-3 h-3 rounded-sm bg-sunken border border-line-strong" aria-hidden="true" />Chuỗi kiểm quyền</span>
           </figcaption>
           <div className="p-4">
             <svg className="w-full h-auto text-fg [font-family:inherit]" viewBox="0 0 1440 690" role="img" aria-label="Trang, luồng, Trang của tôi, biểu mẫu và trợ lý đều trỏ tới Dịch vụ dùng chung; dịch vụ qua chuỗi kiểm quyền và Kết nối để tới nguồn dữ liệu">

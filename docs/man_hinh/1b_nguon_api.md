@@ -14,20 +14,20 @@ Khai một nguồn dữ liệu đọc từ máy chủ đã khai: chọn kết n�
 
 ## Bố cục
 - **Thanh bên:** NAV quản trị hệ thống, mục đang chọn "Nguồn dữ liệu".
-- **Đầu trang:** đường dẫn "Dữ liệu / Nguồn dữ liệu", tên nguồn, chip "Dịch vụ dùng chung", dữ kiện "4 nơi dùng" (liên kết xuống "Dùng ở") và "Sửa lần cuối 04/12 08:51 bởi Trần Minh Quân", nút "Hướng dẫn" (dịch vụ dùng chung, kết nối và bí mật, tham số, chạy thử), nút "Nhân bản", nút chính "Lưu".
+- **Đầu trang:** đường dẫn "Dữ liệu / Nguồn dữ liệu", tên nguồn, chip "Dịch vụ dùng chung", dữ kiện "4 nơi dùng" (liên kết xuống "Dùng ở") và "Sửa lần cuối 04/12 08:51 bởi Trần Minh Quân", nút "Nhân bản", nút chính "Lưu".
 - **Hỏi lại khi lưu** (hộp thoại "Lưu thay đổi?", sau khi bấm "Lưu"): "Lưu thay đổi? Có hiệu lực ngay ở 4 nơi: trang “Lịch họp phòng PTPM”, luồng “Nhắc họp sáng thứ Hai”, tiện ích “Lịch tuần này”, công cụ trợ lý `lich_cong_tac.tim`." với nút "Hủy", "Lưu". Lưu xong, thông báo nhanh: "Đã lưu. 4 nơi dùng nhận cấu hình mới."
 - **Cột trái "Cấu hình nguồn dữ liệu":**
   - Tên ("Lịch công tác tuần"), Hành động ("Gọi HTTP · lấy dữ liệu (GET)");
   - Kết nối: ô chọn nhóm "Toàn công ty" và "Riêng gói Đặt phòng họp", mỗi mục có tên và mã máy chủ (`lich_cong_tac`, `hrm_api`, `thiet_bi_api`); mục "+ Thêm kết nối mới"; dòng tóm tắt xác thực của kết nối đang chọn;
-  - khung "Kết nối mới" (khi bấm thêm): Tên kết nối, "Máy chủ đã khai" (ô chọn, mẫu `thiet_bi_api · Danh mục thiết bị`), Xác thực (Không / Bearer / Khóa API / Tài khoản), Bí mật (tên bí mật), công tắc "Dùng cho toàn công ty"; lời nhắc tách thành chú giải (?) cạnh "Máy chủ đã khai" và "Bí mật"; nút "Hủy";
-  - "Yêu cầu": phương thức GET, chip mã máy chủ của kết nối cộng đường dẫn (`/api/v1/events`); "Tham số" (chú giải (?): "Gửi kèm địa chỉ dạng ?from=…&to=…&room=…. Nơi dùng truyền giá trị khi gọi.") là bảng Tên, Kiểu, Giá trị chạy thử, nút "Thêm tham số"; "Tiêu đề" (chú giải: giá trị bị bỏ khi xuất gói); "Thời gian chờ";
-  - "Bản ghi trong phản hồi": chọn đoạn "Một bản ghi" hoặc "Danh sách bản ghi" kèm mô tả của lựa chọn; với danh sách có "Đường dẫn tới danh sách" và "Phân trang";
-  - "Cách lấy dữ liệu": Đọc trực tiếp / Đồng bộ 15 phút / Nhập một lần, kèm mô tả.
+  - khung "Kết nối mới" (khi bấm thêm): Tên kết nối, "Máy chủ đã khai" (ô chọn, mẫu `thiet_bi_api · Danh mục thiết bị`), Xác thực (Không / Bearer / Khóa API / Tài khoản), Bí mật (tên bí mật), công tắc "Dùng cho toàn công ty"; nút "Hủy";
+  - "Yêu cầu": phương thức GET, chip mã máy chủ của kết nối cộng đường dẫn (`/api/v1/events`); "Tham số" là bảng Tên, Kiểu, Giá trị chạy thử, nút "Thêm tham số"; "Tiêu đề" (chú giải (?): giá trị bị bỏ khi xuất gói); "Thời gian chờ";
+  - "Bản ghi trong phản hồi": chọn đoạn "Một bản ghi" hoặc "Danh sách bản ghi"; với danh sách có "Đường dẫn tới danh sách" (chú giải (?) về cú pháp dấu chấm) và "Phân trang" (giới hạn tối đa 1.000 bản ghi mỗi lần đọc);
+  - "Cách lấy dữ liệu": Đọc trực tiếp / Đồng bộ 15 phút / Nhập một lần.
 - **Cột phải "Chạy thử":**
   - chưa chạy: trạng thái rỗng "Chưa chạy thử" và nút "Chạy thử nguồn dữ liệu";
   - đã chạy: "Phản hồi gần nhất", nút "Chạy thử lại", chip kết quả, số bản ghi, thời điểm và giá trị tham số đã dùng; ba thẻ "Phản hồi" (cây JSON có nút chọn, "Mở rộng" / "Thu gọn"), "Trường nhận diện được" (Dùng, Đường dẫn, Kiểu, Dùng làm), "Tiêu đề phản hồi".
-- **Khối "Kiểu hiển thị mặc định":** chọn đoạn 4 lựa chọn Lưới, Thẻ, Lịch tuần, Danh sách và chi tiết (mô tả từng kiểu hiện khi rê chuột); khung xem trước dữ liệu mẫu (tuần 07–11/12) theo kiểu đang chọn.
-- **Bảng "Dùng ở":** số nơi dùng, chú giải (?) "Thay đổi có hiệu lực ngay ở mọi nơi dưới đây. Mỗi nơi tự truyền giá trị tham số."; mỗi dòng một nơi dùng: loại (Trang, Luồng tự động, Trang của tôi, Trợ lý), tên, cách dùng, bảng giá trị truyền cho `from`, `to`, `room`, liên kết mở nơi đó.
+- **Khối "Kiểu hiển thị mặc định":** chọn đoạn 4 lựa chọn Lưới, Thẻ, Lịch tuần, Danh sách và chi tiết; khung xem trước dữ liệu mẫu (tuần 07–11/12) theo kiểu đang chọn.
+- **Bảng "Dùng ở":** số nơi dùng; mỗi dòng một nơi dùng: loại (Trang, Luồng tự động, Trang của tôi, Trợ lý), tên, cách dùng, bảng giá trị truyền cho `from`, `to`, `room`, liên kết mở nơi đó.
 
 ## Dữ liệu
 - `data_connections` loại `rest`: tên, mã máy chủ đã khai, kiểu xác thực, tham chiếu bí mật, phạm vi (toàn công ty hoặc riêng một gói).

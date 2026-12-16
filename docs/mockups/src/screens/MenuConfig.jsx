@@ -443,7 +443,7 @@ function useMenuConfig() {
     addHead: addKind ? ADD_NAME[addKind] : 'Thêm vào nhóm ' + glabel(sg),
     addMenu: !addKind, addList: !!addKind, addKinds, addItems, addEmpty: !!addKind && !addItems.length, addBack: () => set({ pop: 'add' }),
     hasTray: tray.length > 0, tray, trayCount: tray.length + ' chờ xếp chỗ',
-    traySub: 'Gói Dự án vừa cập nhật lên 2.1.0. Mục chưa xếp chỗ tạm hiện ở cuối nhóm Dự án.',
+    traySub: 'Gói Dự án 2.1.0 · tạm hiện ở cuối nhóm Dự án.',
     roleHeads: ALL.map((r) => ({ short: RA[r], full: RN[r] })),
     treeGroups, pp,
     pvTag: lay.status === 'pub' ? 'Đã xuất bản' : 'Bản nháp',
@@ -467,28 +467,6 @@ function useMenuConfig() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Phạm vi</h3>
-    <p>Bố cục của Toàn tổ chức áp cho mọi đơn vị. Đơn vị đặt riêng thì kế thừa phần còn lại từ Toàn tổ chức. Mục đặt riêng có vạch xanh bên trái.</p>
-    <h3>Ai thấy mục nào</h3>
-    <p>Mỗi người chỉ thấy mục mình có quyền mở. Cột vai trò quyết định mục hiện với ai.</p>
-    <dl>
-      <dt>LĐ</dt><dd>Lãnh đạo</dd>
-      <dt>CV</dt><dd>Chuyên viên</dd>
-      <dt>GĐ</dt><dd>Giám đốc</dd>
-      <dt>QT</dt><dd>Quản trị</dd>
-    </dl>
-    <h3>Nháp và xuất bản</h3>
-    <p>Thay đổi lưu thành bản nháp. Người dùng chỉ thấy bố cục mới sau khi xuất bản. Bản cũ khôi phục được trong Lịch sử phiên bản.</p>
-    <h3>Mục mới từ gói</h3>
-    <p>Khi gói cập nhật, mục chưa xếp chỗ tạm hiện ở cuối nhóm của gói cho tới khi bạn đặt vào nhóm.</p>
-    <h3>Huy hiệu</h3>
-    <p>Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.</p>
-    <h3>Menu của tôi</h3>
-    <p>Ghim, ẩn, sắp xếp và thu gọn nhóm chỉ áp dụng cho bạn và hiện ngay ở thanh bên. Mục đơn vị đã khóa thì không ẩn được. Mục đã ẩn vẫn tìm được bằng Ctrl+K.</p>
-  </>
-);
 const ChevD = ({ className = "" }) => <Icon d={I.chevD} size={14} stroke={2} className={className} />;
 const GRIP = "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01";
 const Grip = ({ title }) => <span className="text-faint inline-flex cursor-grab" title={title} aria-hidden="true"><Icon d={GRIP} size={12} stroke={3.4} /></span>;
@@ -531,7 +509,6 @@ export default function MenuConfig() {
           <PageHeader
             crumbs={["Quản trị"]}
             title="Cấu hình menu"
-            help={HELP}
             tabs={
               <div className="tabs" role="tablist" aria-label="Chế độ">
                 {(tabs || []).map((t, i_t) => (
@@ -699,7 +676,7 @@ export default function MenuConfig() {
                           </div>
                         ))}
                         {g.empty ? (
-                          <div className="mb-1 ml-8 py-1.5 px-2.5 border border-dashed border-line-strong rounded-md text-xs text-muted">Chưa có mục. Kéo mục vào đây hoặc chọn nhóm này ở ô Nhóm của một mục.</div>
+                          <div className="mb-1 ml-8 py-1.5 px-2.5 border border-dashed border-line-strong rounded-md text-xs text-muted">Chưa có mục. Kéo mục vào đây để thêm.</div>
                         ) : null}
                       </div>
                     ))}
@@ -780,7 +757,7 @@ export default function MenuConfig() {
                       {pp.noOrder ? <span className="text-xs text-muted">Chỉ áp dụng cho Lãnh đạo, Chuyên viên, Giám đốc.</span> : null}
                     </div>
                     <div className={MC_F}>
-                      <span className={FL}>Huy hiệu<HelpTip label="Giải thích huy hiệu">Số đếm tính theo quyền của từng người xem, làm mới khi có thông báo.</HelpTip></span>
+                      <span className="af-label">Huy hiệu</span>
                       <div className="relative">
                         <button className="sel-trigger" type="button" onClick={pp.toggleBadge} aria-haspopup="listbox" aria-expanded={pp.badgeOpen} aria-label={`Huy hiệu: ${pp.badge}`}><span className={pp.badgeCls}>{pp.badge}</span><ChevD /></button>
                         {pp.badgeOpen ? (
@@ -797,7 +774,7 @@ export default function MenuConfig() {
                   </div>
                   <div className="px-4 py-2 border-t border-line flex flex-col">
                     <label className="flex items-center gap-3 py-2 cursor-pointer">
-                      <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-fg">Ẩn khỏi menu</b><span className="block text-xs text-muted">{pp.hideSub}</span></span>
+                      <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-fg">Ẩn khỏi menu</b></span>
                       <input className="switch" type="checkbox" checked={pp.hidden} onChange={pp.toggleHidden} />
                     </label>
                     <label className="flex items-center gap-3 py-2 cursor-pointer">
@@ -876,7 +853,7 @@ export default function MenuConfig() {
                 </div>
                 <div className={`${MCOLS} items-center h-8 pr-4 pl-7 text-xs font-medium text-muted text-center bg-subtle-bg border-b border-line`}>
                   <span /><span /><span className="text-left">Mục</span><span>Ghim</span><span>Thứ tự</span>
-                  <span className="inline-flex items-center justify-end gap-1">Hiện<HelpTip label="Giải thích cột Hiện" align="end">Mục đã ẩn vẫn tìm được bằng Ctrl+K. Mục đơn vị đã khóa thì không ẩn được.</HelpTip></span>
+                  <span className="inline-flex items-center justify-end gap-1">Hiện<HelpTip label="Giải thích cột Hiện" align="end">Mục đã ẩn vẫn mở được qua Ctrl+K.</HelpTip></span>
                 </div>
                 {(mineGroups || []).map((g, i_g) => (
                   <div key={i_g} className={i_g ? 'border-t border-line' : undefined} role="group" aria-label={g.label}>
@@ -945,7 +922,7 @@ export default function MenuConfig() {
                     ))}
                   </ul>
                   <label className="flex items-center gap-3 pt-3 mt-1 border-t border-line cursor-pointer">
-                    <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-fg">Hiện Gần đây trên menu</b><span className="block text-xs text-muted">3 trang mở gần nhất, ngay dưới mục đã ghim</span></span>
+                    <span className="flex-1 min-w-0"><b className="block text-sm font-medium text-fg">Hiện Gần đây trên menu</b><span className="block text-xs text-muted">3 trang mở gần nhất</span></span>
                     <input className="switch" type="checkbox" checked={recentOn} onChange={toggleRecent} />
                   </label>
                 </section>

@@ -145,17 +145,6 @@ function useJourney() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Tình huống</h3>
-    <p>Theo một phiếu sửa chữa quá hạn đi qua 6 chặng: bảng, công thức, dịch vụ, luồng, giao diện, chạy thật. Mỗi chặng dùng lại thứ chặng trước tạo ra, bằng tham chiếu chứ không chép.</p>
-    <h3>Cách xem</h3>
-    <p>Bấm từng chặng ở thanh chặng, hoặc dùng nút Chặng tiếp. Bảng bên phải cho biết chặng dùng lại gì, tạo ra gì và nơi nào đang trỏ tới.</p>
-    <h3>Chạy thật</h3>
-    <p>Ở chặng 6, bấm Nhắc ngay hoặc chạy từng bước để xem lời gọi đi qua đủ các chặng; bật “Giả sử YC-0393 chuyển Hoàn thành” để thấy cả chuỗi đổi theo.</p>
-  </>
-);
-
 export default function Journey() {
   const { rail, s1, rows, s2, s3, over, overRows, s4, s5, urgentOver, remindedCount, s6, runNow, runDone, showNoti, notiCount, notiRows, runAt, runChip, runState, timeline, prev, step, next, panel, play, playLabel, reset, done0393, toggle0393 } = useJourney();
   return (
@@ -165,7 +154,6 @@ export default function Journey() {
           crumbs={["Tình huống xuyên suốt"]}
           title="Từ công thức tới luồng tự động và giao diện"
           meta={<><span>Phòng Tổng hợp</span><span className="tabular-nums">04/12/2026</span></>}
-          help={HELP}
         />
         <nav className="card p-2 flex items-stretch" aria-label="Các chặng">
           {(rail || []).map((r, i_r) => (
@@ -532,7 +520,7 @@ export default function Journey() {
                   <button className="btn sm" type="button" onClick={reset}>Làm lại</button>
                 </div>
                 <label className="setting-row p-0 hover:bg-transparent">
-                  <span><b className="text-sm">Giả sử YC-0393 chuyển Hoàn thành</b><small>Không sửa cấu hình nào, chỉ sửa một ô dữ liệu</small></span>
+                  <span><b className="text-sm">Giả sử YC-0393 chuyển Hoàn thành</b></span>
                   <input className="switch" type="checkbox" checked={done0393} onChange={toggle0393} />
                 </label>
                 {done0393 ? (

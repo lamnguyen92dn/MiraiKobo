@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Badge, ConfirmDialog, EmptyState, HelpTip, Tip, Toast, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, Badge, ConfirmDialog, EmptyState, HelpTip, Toast, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -33,8 +33,8 @@ const NAV = [
   { label: 'Quản trị', items: [it('store', 'Kho tính năng', 'store', '#/FeatureStore'), it('packs', 'Quản lý gói', 'layers', '#/PackManage'), it('gvpack', 'Bộ Giao việc', 'box', '#/GvPack'), it('gvadmin', 'Quản trị Giao việc', 'sliders', '#/GvAdmin'), it('build', 'Trình dựng trang', 'grid', '#/PageBuilder'), it('menu', 'Cấu hình menu', 'menu', '#/MenuConfig'), it('acl', 'Phân quyền', 'shield'), it('log', 'Nhật ký', 'book')] }
 ];
 const INTEG = [
-  { label: 'Toàn công ty', items: [{ id: 'lct', name: 'Lịch công tác', host: 'lich_cong_tac', hint: 'Bearer · bí mật LCT_TOKEN · dùng cho toàn công ty, chỉ quản trị sửa được' }, { id: 'hrm', name: 'Cổng HRM', host: 'hrm_api', hint: 'Khóa API · bí mật HRM_API_KEY · dùng cho toàn công ty' }] },
-  { label: 'Riêng gói Đặt phòng họp', items: [{ id: 'tbi', name: 'Danh mục thiết bị', host: 'thiet_bi_api', hint: 'Không xác thực · chỉ gói Đặt phòng họp dùng' }] }
+  { label: 'Toàn công ty', items: [{ id: 'lct', name: 'Lịch công tác', host: 'lich_cong_tac', hint: 'Bearer · bí mật LCT_TOKEN · toàn công ty' }, { id: 'hrm', name: 'Cổng HRM', host: 'hrm_api', hint: 'Khóa API · bí mật HRM_API_KEY · toàn công ty' }] },
+  { label: 'Riêng gói Đặt phòng họp', items: [{ id: 'tbi', name: 'Danh mục thiết bị', host: 'thiet_bi_api', hint: 'Không xác thực · riêng gói Đặt phòng họp' }] }
 ];
 const ALL_INTEG = INTEG.flatMap((g) => g.items);
 const PARAMS = [
@@ -42,7 +42,7 @@ const PARAMS = [
   { k: 'to', type: 'Ngày', test: '11/12/2026', ph: '' },
   { k: 'room', type: 'Văn bản', test: '', ph: 'Trống: mọi phòng' }
 ];
-const MODES = [['live', 'Đọc trực tiếp', 'Gọi API mỗi lần xem, nhớ đệm 60 giây. Hợp dữ liệu đổi liên tục như lịch công tác.'], ['sync', 'Đồng bộ 15 phút', 'Chép vào bảng của hệ thống theo lịch. Dùng khi API chậm hoặc giới hạn số lần gọi.'], ['once', 'Nhập một lần', 'Chép một lần thành bảng nội bộ, không gọi API nữa.']];
+const MODES = [['live', 'Đọc trực tiếp'], ['sync', 'Đồng bộ 15 phút'], ['once', 'Nhập một lần']];
 const F = (p, t, role, opts) => ({ p, t, role, note: '', ...(opts || {}) });
 const SCHEMA = [
   F('data[].id', 'Văn bản', 'Mã (khóa)', { key: 1, roleCls: 'chip chip-info' }),
@@ -64,10 +64,10 @@ const EV = [
 const DAYS = [['Thứ Hai', '07/12', 'T2'], ['Thứ Ba', '08/12', 'T3'], ['Thứ Tư', '09/12', 'T4'], ['Thứ Năm', '10/12', 'T5'], ['Thứ Sáu', '11/12', 'T6']]
   .map(([label, date, k]) => ({ label, date, ev: EV.filter((e) => e.day === k) }));
 const VIEWS = [
-  { id: 'table', label: 'Lưới', desc: 'Lọc, sắp xếp, xuất tệp', d: I.table },
-  { id: 'cards', label: 'Thẻ', desc: 'Gọn, hợp màn hình hẹp', d: I.grid },
-  { id: 'calendar', label: 'Lịch tuần', desc: 'Theo trường Bắt đầu, Kết thúc', d: I.cal },
-  { id: 'detail', label: 'Danh sách và chi tiết', desc: 'Xem từng bản ghi', d: I.list }
+  { id: 'table', label: 'Lưới', d: I.table },
+  { id: 'cards', label: 'Thẻ', d: I.grid },
+  { id: 'calendar', label: 'Lịch tuần', d: I.cal },
+  { id: 'detail', label: 'Danh sách và chi tiết', d: I.list }
 ];
 const B = (pairs) => pairs.map(([k, v]) => ({ k, v }));
 const USES = [
@@ -140,7 +140,7 @@ function useApiSource() {
     const on = f.key ? true : (skip[f.p] === undefined ? !f.off : !skip[f.p]);
     return { ...f, p: isList ? f.p : f.p.replace('data[].', 'data[0].'), on, key: !!f.key, roleCls: f.roleCls || '', aria: 'Dùng trường ' + f.p, toggle: () => setState({ skip: { ...skip, [f.p]: on } }) };
   });
-  const RECS = [['one', 'Một bản ghi', 'Cả phản hồi là một bản ghi. Hợp tiêu đề, văn bản, thẻ số liệu.'], ['list', 'Danh sách bản ghi', 'Một danh sách trong phản hồi. Hợp lưới, bảng, lịch, lặp lại.']];
+  const RECS = [['one', 'Một bản ghi'], ['list', 'Danh sách bản ghi']];
   return {
     nav: NAV,
     integOpen, toggleInteg: () => setState({ integOpen: !integOpen }),
@@ -159,11 +159,9 @@ function useApiSource() {
     authNeedsSecret: auth !== 'none',
     shareAll, toggleShare: () => setState({ shareAll: !shareAll }),
     params: PARAMS,
-    recs: RECS.map(([id, label, desc]) => ({ label, desc, on: id === rec, cls: id === rec ? 'on' : '', pick: () => setState({ rec: id }) })),
-    recNote: RECS.find((r) => r[0] === rec)[2],
+    recs: RECS.map(([id, label]) => ({ label, on: id === rec, cls: id === rec ? 'on' : '', pick: () => setState({ rec: id }) })),
     isList,
     modes: MODES.map(([id, label]) => ({ label, on: id === mode, cls: id === mode ? 'on' : '', pick: () => setState({ mode: id }) })),
-    modeNote: MODES.find((m) => m[0] === mode)[2],
     tested, notTested: !tested,
     runTest: () => setState({ tested: true, tab: 'resp' }),
     recCount: isList ? '12 bản ghi' : '1 bản ghi',
@@ -184,20 +182,6 @@ function useApiSource() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Dịch vụ dùng chung</h3>
-    <p>Nguồn API là một dịch vụ dùng chung. Trang, luồng tự động, tiện ích và trợ lý trỏ tới dịch vụ, không chép cấu hình, nên lưu là có hiệu lực ngay ở mọi nơi dùng.</p>
-    <p>Muốn thử trước thì Nhân bản, sửa bản sao, rồi đổi nơi dùng sang bản sao.</p>
-    <h3>Kết nối và bí mật</h3>
-    <p>Chỉ dùng được máy chủ đã khai. Bí mật được mã hóa; người dựng trang dùng được kết nối nhưng không xem được giá trị.</p>
-    <h3>Tham số</h3>
-    <p>Tham số gửi kèm địa chỉ dạng <code>?from=…&amp;to=…&amp;room=…</code>. Giá trị chạy thử chỉ dùng khi chạy thử; mỗi nơi dùng tự truyền giá trị khi gọi.</p>
-    <h3>Chạy thử</h3>
-    <p>Chạy thử để xem dữ liệu nguồn trả về. Sau đó các trường dùng được trong trang, luồng tự động và Trang của tôi. Kiểu của trường suy ra từ phản hồi thử.</p>
-  </>
-);
-
 /* Ô chọn của mockup: chỉ hiện giá trị đang chọn. */
 function SelBox({ label, children }) {
   return (
@@ -210,19 +194,10 @@ function SelBox({ label, children }) {
   );
 }
 
-function LabelTip({ children, tip }) {
-  return (
-    <span className="af-label-row">
-      <span className="af-label">{children}</span>
-      <HelpTip>{tip}</HelpTip>
-    </span>
-  );
-}
-
 const PLAY = "M7 4v16l13-8z";
 
 export default function ApiSource() {
-  const { nav, askSave, saveAsk, cancelSave, doSave, saved, dismissSaved, integOpen, toggleInteg, integLabel, integGroups, newInteg, integSummary, integHint, integNewOpen, cancelNew, auths, authNeedsSecret, shareAll, toggleShare, integCode, params, recs, recNote, isList, modes, modeNote, notTested, runTest, tested, recCount, testTabs, tabResp, toggleExpand, expandLabel, lines, tabSchema, usedCount, fieldCount, schema, tabHead, views, isTable, isCards, events, isCal, days, isDetail, uses } = useApiSource();
+  const { nav, askSave, saveAsk, cancelSave, doSave, saved, dismissSaved, integOpen, toggleInteg, integLabel, integGroups, newInteg, integSummary, integHint, integNewOpen, cancelNew, auths, authNeedsSecret, shareAll, toggleShare, integCode, params, recs, isList, modes, notTested, runTest, tested, recCount, testTabs, tabResp, toggleExpand, expandLabel, lines, tabSchema, usedCount, fieldCount, schema, tabHead, views, isTable, isCards, events, isCal, days, isDetail, uses } = useApiSource();
   return (
     <Shell nav={nav} who={{ av: "TQ", name: "Trần Minh Quân", sub: "Quản trị hệ thống · Phòng CNTT" }}>
       <main className="content">
@@ -237,7 +212,6 @@ export default function ApiSource() {
                 <span>Sửa lần cuối 04/12 08:51 bởi Trần Minh Quân</span>
               </>
             }
-            help={HELP}
             actions={
               <>
                 <button className="btn" type="button"><Icon d="M8 8h12v12H8zM4 16V4h12" />Nhân bản</button>
@@ -287,7 +261,7 @@ export default function ApiSource() {
                     ) : null}
                   </div>
                   {integSummary ? (
-                    <span className="af-hint">{integHint}</span>
+                    <span className="text-xs text-muted">{integHint}</span>
                   ) : null}
                 </div>
                 {integNewOpen ? (
@@ -302,7 +276,7 @@ export default function ApiSource() {
                         <input className="input" defaultValue="Cổng thiết bị phòng họp" aria-label="Tên kết nối" readOnly />
                       </div>
                       <div className="af m-0">
-                        <LabelTip tip="Chỉ dùng được máy chủ đã khai.">Máy chủ đã khai</LabelTip>
+                        <span className="af-label">Máy chủ đã khai</span>
                         <SelBox label="Máy chủ đã khai"><span className="font-mono">thiet_bi_api</span> · Danh mục thiết bị</SelBox>
                       </div>
                     </div>
@@ -316,12 +290,12 @@ export default function ApiSource() {
                     </div>
                     {authNeedsSecret ? (
                       <div className="af m-0">
-                        <LabelTip tip="Bí mật được mã hóa; người dựng trang dùng được kết nối nhưng không xem được giá trị.">Bí mật</LabelTip>
+                        <span className="af-label">Bí mật</span>
                         <SelBox label="Bí mật"><span className="font-mono">TBI_TOKEN</span> · đặt lúc 02/12 bởi Trần Minh Quân</SelBox>
                       </div>
                     ) : null}
                     <label className="setting-row py-1 px-0 hover:bg-transparent">
-                      <span><b className="text-sm">Dùng cho toàn công ty</b><small>Tắt thì chỉ gói Đặt phòng họp dùng được. Bật rồi thì chỉ quản trị sửa hoặc xóa.</small></span>
+                      <span><b className="text-sm">Dùng cho toàn công ty</b><small>Bật rồi chỉ quản trị sửa hoặc xóa được</small></span>
                       <input className="switch" type="checkbox" checked={shareAll} onChange={toggleShare} />
                     </label>
                   </div>
@@ -336,7 +310,7 @@ export default function ApiSource() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <LabelTip tip="Gửi kèm địa chỉ dạng ?from=…&to=…&room=…. Nơi dùng truyền giá trị khi gọi.">Tham số</LabelTip>
+                  <span className="af-label">Tham số</span>
                   <div className={PRM + " text-xs font-medium text-muted"}><span>Tên</span><span>Kiểu</span><span>Giá trị chạy thử</span><span /></div>
                   {(params || []).map((p, i_p) => (
                     <div key={i_p} className={PRM}>
@@ -350,7 +324,10 @@ export default function ApiSource() {
                 </div>
                 <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-3">
                   <div className="af m-0">
-                    <LabelTip tip="Giá trị tiêu đề bị bỏ khi xuất gói tính năng.">Tiêu đề</LabelTip>
+                    <span className="af-label-row">
+                      <span className="af-label">Tiêu đề</span>
+                      <HelpTip>Giá trị tiêu đề bị bỏ khi xuất gói tính năng.</HelpTip>
+                    </span>
                     <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-1.5 items-center">
                       <input className="input font-mono" defaultValue="Accept" aria-label="Tên tiêu đề" readOnly />
                       <input className="input font-mono" defaultValue="application/json" aria-label="Giá trị tiêu đề" readOnly />
@@ -370,12 +347,14 @@ export default function ApiSource() {
                       <button key={i_r} className={r.cls} type="button" role="radio" aria-checked={r.on} onClick={r.pick}>{r.label}</button>
                     ))}
                   </div>
-                  <span className="af-hint">{recNote}</span>
                 </div>
                 {isList ? (
                   <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                     <div className="af m-0">
-                      <LabelTip tip="Các khóa cách nhau bằng dấu chấm. Để trống nếu phản hồi là danh sách.">Đường dẫn tới danh sách</LabelTip>
+                      <span className="af-label-row">
+                        <span className="af-label">Đường dẫn tới danh sách</span>
+                        <HelpTip>Các khóa cách nhau bằng dấu chấm; để trống nếu phản hồi là danh sách.</HelpTip>
+                      </span>
                       <input className="input font-mono" defaultValue="data" aria-label="Đường dẫn tới danh sách" readOnly />
                     </div>
                     <div className="af m-0">
@@ -394,7 +373,6 @@ export default function ApiSource() {
                       <button key={i_m} className={m.cls} type="button" role="radio" aria-checked={m.on} onClick={m.pick}>{m.label}</button>
                     ))}
                   </div>
-                  <span className="af-hint">{modeNote}</span>
                 </div>
               </div>
             </section>
@@ -405,7 +383,7 @@ export default function ApiSource() {
                     <h2 id="mk-test" className="m-0 text-sm">Chạy thử</h2>
                   </div>
                   <EmptyState icon={PLAY} title="Chưa chạy thử" action={<button className="btn primary" type="button" onClick={runTest}><Icon d={PLAY} />Chạy thử nguồn dữ liệu</button>}>
-                    Chạy thử để xem dữ liệu nguồn trả về và các trường dùng được.
+                    Chạy thử để nhận diện các trường dữ liệu.
                   </EmptyState>
                 </>
               ) : null}
@@ -479,14 +457,11 @@ export default function ApiSource() {
           <section className="card p-0 overflow-hidden" aria-labelledby="mk-views">
             <div className="flex items-center gap-3 flex-wrap px-4 py-3 border-b border-line">
               <h2 id="mk-views" className="m-0 text-sm">Kiểu hiển thị mặc định</h2>
-              <HelpTip>Dùng khi bộ dữ liệu được mở hoặc thêm vào trang.</HelpTip>
               <div className="segmented flex ml-auto" role="radiogroup" aria-label="Kiểu hiển thị mặc định">
                 {(views || []).map((v, i_v) => (
-                  <Tip key={i_v} content={v.desc} side="below">
-                    <button className={`${v.cls} gap-1.5`} type="button" role="radio" aria-checked={v.on} onClick={v.pick}>
-                      <Icon d={v.d} size={14} />{v.label}
-                    </button>
-                  </Tip>
+                  <button key={i_v} className={`${v.cls} gap-1.5`} type="button" role="radio" aria-checked={v.on} onClick={v.pick}>
+                    <Icon d={v.d} size={14} />{v.label}
+                  </button>
                 ))}
               </div>
             </div>
@@ -565,7 +540,6 @@ export default function ApiSource() {
             <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
               <h2 id="mk-uses" className="m-0 text-sm">Dùng ở</h2>
               <span className="tab-count">{(uses || []).length}</span>
-              <HelpTip>Thay đổi có hiệu lực ngay ở mọi nơi dưới đây. Mỗi nơi tự truyền giá trị tham số.</HelpTip>
             </div>
             <table className="table">
               <thead>

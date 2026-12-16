@@ -106,9 +106,9 @@ const TREE = [
   TI('Yêu cầu sửa chữa', 'table', 'sub'),
   TI('Nhà cung cấp', 'table', 'sub'),
   TI('Tạo bảng', 'plus', 'add'),
-  TI('Nhân sự (nguồn ngoài)', 'db', 'db', 'lock', 'Đồng bộ một chiều từ CSDL nhân sự, chỉ đọc'),
-  TI('Nhân viên', 'sync', 'sub', 'lock', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán'),
-  TI('Phòng ban', 'sync', 'sub', 'lock', 'Bảng đồng bộ: không sửa được dữ liệu, chỉ thêm trường tính toán')
+  TI('Nhân sự (nguồn ngoài)', 'db', 'db', 'lock', 'Đồng bộ từ CSDL nhân sự · chỉ đọc'),
+  TI('Nhân viên', 'sync', 'sub', 'lock', 'Đồng bộ từ CSDL nhân sự · chỉ đọc'),
+  TI('Phòng ban', 'sync', 'sub', 'lock', 'Đồng bộ từ CSDL nhân sự · chỉ đọc')
 ];
 const ST = { 'Trống': 'chip chip-ok', 'Có lịch': 'chip chip-warn', 'Bảo trì': 'chip chip-err' };
 const INIT = { 'Phạm Thu Hà': 'PH', 'Đỗ Văn Long': 'ĐL' };
@@ -202,24 +202,6 @@ function useTables() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Quyền xem</h3>
-    <p>Bảng nội bộ của Phòng Tổng hợp. Phòng khác chỉ xem được 6 trường. Trường ẩn theo quyền không có ở lưới, chi tiết dòng, API, tệp xuất và câu trả lời của Trợ lý.</p>
-    <h3>Bảng đồng bộ</h3>
-    <p>Nhóm Nhân sự (nguồn ngoài) đồng bộ một chiều từ CSDL nhân sự. Bảng đồng bộ không sửa được dữ liệu, chỉ thêm được trường tính toán.</p>
-    <h3>Trường tính toán</h3>
-    <p>Lượt đặt và Tình trạng tự tính, chỉ đọc ở lưới và ở hộp chi tiết dòng.</p>
-    <h3>Kiểu xem</h3>
-    <ul>
-      <li>Ẩn trường chỉ để gọn lưới. Người có quyền vẫn thấy trường đó ở mục Trường ẩn trong kiểu xem này.</li>
-      <li>Sắp xếp theo một hay nhiều trường. Dòng mới vẫn hiện đúng chỗ.</li>
-      <li>Liên kết chia sẻ không công khai: người mở phải đăng nhập và có quyền xem bảng. Hết hạn thì liên kết ngừng mở được.</li>
-    </ul>
-    <h3>Lịch sử</h3>
-    <p>Lịch sử thay đổi của từng dòng được lưu 180 ngày.</p>
-  </>
-);
 const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
 // Ô chọn trong hộp nổi (mockup tĩnh).
 const Sel = ({ v, label, className = "" }) => (
@@ -242,7 +224,6 @@ export default function Tables() {
             title="Danh mục phòng họp"
             status={<span className="chip chip-info">Thuộc gói Đặt phòng họp</span>}
             meta="Bảng nội bộ của Phòng Tổng hợp · Phòng khác xem được 6 trường"
-            help={HELP}
             actions={<button className="btn" type="button"><Icon d={I.shield} />Quyền</button>}
           />
           <div className="grid grid-cols-[184px_minmax(0,1fr)] gap-4 items-start">
@@ -328,7 +309,7 @@ export default function Tables() {
                 ) : null}
                 {popSort ? (
                   <div className={`${POP} left-68 w-80`} role="dialog" aria-label="Sắp xếp">
-                    <div className="flex items-center gap-1"><b className={POP_T}>Chưa sắp xếp</b><HelpTip label="Giải thích sắp xếp">Sắp xếp theo một hay nhiều trường. Dòng mới vẫn hiện đúng chỗ.</HelpTip></div>
+                    <b className={POP_T}>Chưa sắp xếp</b>
                     <Sel v="Chọn trường để sắp xếp" label="Sắp xếp theo" className="w-56" />
                   </div>
                 ) : null}
@@ -375,7 +356,7 @@ export default function Tables() {
                   <div className={`${POP} right-2 w-84`} role="dialog" aria-label="Chia sẻ kiểu xem">
                     <div className="flex items-center gap-1">
                       <b className={POP_T}>Chia sẻ kiểu xem trong công ty</b>
-                      <HelpTip label="Giải thích liên kết chia sẻ" align="end">Người mở phải đăng nhập MiraiKobo và có quyền xem bảng. Trường bị ẩn với họ vẫn ẩn. Hết hạn thì liên kết ngừng mở được.</HelpTip>
+                      <HelpTip label="Giải thích liên kết chia sẻ" align="end">Chỉ người có quyền xem bảng mở được; trường bị hạn chế quyền vẫn ẩn.</HelpTip>
                     </div>
                     <span className="chip chip-plain self-start"><Icon d={I.lock} size={12} stroke={2} />Cần đăng nhập</span>
                     <div className="flex gap-1.5">
