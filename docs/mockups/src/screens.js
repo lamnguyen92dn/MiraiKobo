@@ -2,8 +2,8 @@
 export const ROWS = [
   { title: "1 · Nguồn dữ liệu", screens: [
     ["Main", "1a", "Kết nối CSDL và đồng bộ bảng", 1012],
-    ["ApiSource", "1b", "Nguồn dữ liệu API", 1633],
-    ["LinkMap", "1c", "Kết nối và dịch vụ dùng chung", 1104],
+    ["ApiSource", "1b", "Nguồn dữ liệu API", 1587],
+    ["LinkMap", "1c", "Kết nối và dịch vụ dùng chung", 1128],
     ["Journey", "1d", "Từ công thức đến giao diện: phiếu quá hạn", 900],
   ] },
   { title: "2 · Giao diện, gói tính năng và Trang của tôi", screens: [
