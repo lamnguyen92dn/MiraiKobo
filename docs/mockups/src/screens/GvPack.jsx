@@ -175,33 +175,6 @@ const PLAN = [
   { when: '31/12', t: 'Ngày chuyển', d: 'Khóa ghi hệ thống nguồn, đồng bộ lần cuối, đối soát số liệu Tổng quan (46 / 31 / 11 / 3 / 2) và số hồ sơ đang chờ, rồi mở ghi trên MiraiKobo và bật gói cho từng đơn vị' }
 ];
 
-const HELP = (
-  <>
-    <h3>Bộ gói</h3>
-    <p>Giao việc, báo cáo tuần, dự án, Điểm K tháng và nhắc hạn. Bộ gói chỉ là cách cài nhiều gói một lần; sau đó mỗi gói giao cho đơn vị và cập nhật riêng.</p>
-    <dl>
-      <dt>Cần gói</dt><dd>Gói chỉ chạy khi gói kia đã cài và được giao cho cùng đơn vị.</dd>
-      <dt>Mở rộng khi có</dt><dd>Gói thêm bảng con, trường hoặc thẻ vào gói kia khi cả hai cùng được cài và cùng được giao.</dd>
-    </dl>
-    <h3>Mức giao cho đơn vị</h3>
-    <p>Bấm ô trong ma trận để đổi mức. Đơn vị không hiện trong ma trận kế thừa đơn vị cha.</p>
-    <dl>
-      <dt>Kế thừa</dt><dd>Nhận mức của đơn vị cha gần nhất; ô ghi thêm mức thực nhận.</dd>
-      <dt>Sử dụng</dt><dd>Người trong đơn vị dùng gói.</dd>
-      <dt>Quản lý</dt><dd>Đơn vị tự chỉnh biểu mẫu, tuyến duyệt và cài đặt gói (ngưỡng cảnh báo, giờ nhắc, hạn nộp báo cáo tuần).</dd>
-      <dt>Ẩn</dt><dd>Gói không có trong menu của đơn vị.</dd>
-    </dl>
-    <p>Không giao Sử dụng hay Quản lý một gói cho đơn vị đang Ẩn gói nó cần. Máy chủ kiểm lại khi lưu.</p>
-    <h3>Chuyển dữ liệu</h3>
-    <ul>
-      <li>Kết nối nguồn chỉ đọc; màn hiện mã máy chủ đã khai, không hiện mật khẩu.</li>
-      <li>Chạy thử chạy trên bản sao, không ảnh hưởng dữ liệu của gói.</li>
-      <li>Trong thời gian đồng bộ, bảng của gói chỉ đọc; người dùng vẫn làm trên hệ thống nguồn.</li>
-      <li>Ngày chuyển chỉ mở ghi trên MiraiKobo khi số liệu Tổng quan và số hồ sơ đang chờ khớp nguồn.</li>
-    </ul>
-  </>
-);
-
 const initMx = () => { const mx = {}; UNITS.forEach((u) => { mx[u.id] = u.v.slice(); }); return mx; };
 
 function useGvPack() {
@@ -269,7 +242,7 @@ function useGvPack() {
     mxHead: PACKS.map((m) => ({ name: m.short, sub: m.req ? 'Cần Giao việc' : (m.id === 'giao_viec' ? 'Gói chính' : 'Tùy chọn') })),
     mxNote: HIDDEN_UNITS + ' đơn vị khác kế thừa đơn vị cha',
     mxRows, depWarn, hasDep: !!depWarn, canSave: !depWarn,
-    saveNote: depWarn ? 'Sửa ô báo lỗi rồi lưu.' : 'Thay đổi áp dụng khi lưu.',
+    saveNote: depWarn ? 'Sửa ô báo lỗi trước khi lưu.' : '',
     resetMx: () => setState({ mx: initMx() }),
     people: PEOPLE,
     steps, step: s.step, pickStep: (i) => setState({ step: i }), tmap: TMAP, vmap: VMAP,
@@ -290,7 +263,6 @@ export default function GvPack() {
             title="Bộ Giao việc"
             status={<Badge tone="ok">{instN}/10 gói đã cài</Badge>}
             meta={<><span>Phiên bản <b>1.0</b></span><span>Cài ngày <b>20/11/2026</b></span></>}
-            help={HELP}
             actions={
               <>
                 <button className="btn" type="button"><Icon d="M12 15V4M7 9l5-5 5 5M5 20h14" />Xuất bộ gói</button>
@@ -449,7 +421,6 @@ export default function GvPack() {
               <section className={PANEL}>
                 <div className={PANEL_H}>
                   <h2 className={H2}>Giao gói theo đơn vị</h2>
-                  <HelpTip label="Cách đổi mức">Bấm ô để đổi mức theo vòng Kế thừa, Sử dụng, Quản lý, Ẩn. Quản lý: đơn vị tự chỉnh biểu mẫu, tuyến duyệt và cài đặt gói.</HelpTip>
                   <span className="text-xs text-muted">{mxNote}</span>
                   <div className={LEG + ' ml-auto'}>
                     <span><i className={LEG_I + ' border-line-strong border-dashed bg-white'} />Kế thừa</span>
@@ -507,7 +478,7 @@ export default function GvPack() {
                     <thead>
                       <tr>
                         <th className="text-left w-48">Người</th>
-                        <th className="text-left w-36"><span className="inline-flex items-center gap-1">Vai trò của gói<HelpTip label="Vai trò mặc định">Người mới vào phòng nhận vai trò Chuyên viên theo mặc định.</HelpTip></span></th>
+                        <th className="text-left w-36"><span className="inline-flex items-center gap-1">Vai trò của gói<HelpTip label="Vai trò mặc định">Mặc định người mới vào phòng là Chuyên viên.</HelpTip></span></th>
                         <th className="text-left">Được làm</th>
                       </tr>
                     </thead>
@@ -586,9 +557,9 @@ export default function GvPack() {
                       <div><dt>Máy chủ đã khai</dt><dd><span className="text-xs font-mono">giaoviec_csdl</span></dd></div>
                       <div><dt>Đăng nhập</dt><dd className="flex items-center gap-1.5 flex-wrap">Đã lưu bí mật <span className="chip chip-plain">chỉ đọc</span></dd></div>
                     </dl>
-                    <div className="flex gap-2 items-start pt-2 border-t border-line">
+                    <div className="flex gap-2 items-center pt-2 border-t border-line">
                       <span className="w-5 h-5 rounded-full bg-success-bg text-success inline-flex items-center justify-center flex-none"><Icon d={OK} size={12} stroke={3} /></span>
-                      <span className="text-sm"><b className="block font-medium text-strong">Kết nối được, đọc 70 bảng</b><span className="text-xs text-muted">Nguồn chỉ đọc, không ghi gì vào CSDL nguồn</span></span>
+                      <b className="text-sm font-medium text-strong">Kết nối được, đọc 70 bảng</b>
                     </div>
                   </section>
                   <section className={PANEL + ' p-4 flex flex-col gap-2'}>

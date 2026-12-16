@@ -13,7 +13,7 @@
 Quản trị thấy cả Bộ Giao việc trên một màn: 10 gói, gói nào cần gói nào, gói nào mở rộng gói nào. Từ đây quản trị giao từng gói cho từng đơn vị; lỗi phụ thuộc hiện ngay trên ô. Màn cũng chuyển dữ liệu từ GIAOVIEC sang bảng của các gói. Màn thay trang bật/tắt 9 module theo đơn vị của GIAOVIEC.
 
 ## Bố cục
-- **Đầu trang:** "Quản trị › Kho tính năng › Bộ Giao việc"; tiêu đề "Bộ Giao việc" kèm chip "10/10 gói đã cài"; dòng thông tin "Phiên bản 1.0 · Cài ngày 20/11/2026"; nút "Xuất bộ gói", "Giao cho đơn vị", "Hướng dẫn" (mô tả bộ gói, chú giải phụ thuộc, các mức giao, quy tắc chuyển dữ liệu).
+- **Đầu trang:** "Quản trị › Kho tính năng › Bộ Giao việc"; tiêu đề "Bộ Giao việc" kèm chip "10/10 gói đã cài"; dòng thông tin "Phiên bản 1.0 · Cài ngày 20/11/2026"; nút "Xuất bộ gói", "Giao cho đơn vị".
 - **Dải số:** gói đã cài (10/10), gói có bản cập nhật (2: Giao việc, Hồi tố), đơn vị dùng Giao việc (37/38), gói cần Giao việc (6), lỗi khi giao gói (số đỏ khi > 0).
 - **Thẻ:** "Các gói" (số 10), "Giao theo đơn vị" (số ô lỗi, màu đỏ), "Chuyển dữ liệu".
 - **Thẻ "Các gói":**
@@ -22,7 +22,7 @@ Quản trị thấy cả Bộ Giao việc trên một màn: 10 gói, gói nào c
   - "Thông tin bộ gói": Phiên bản, Gói chính, Đã cài ("10/10 gói"), Vai trò của gói, Dùng chung ("Tài khoản, cây đơn vị, phân quyền, thông báo"); hộp cảnh báo "Hồi tố 1.1.0 cần Giao việc 1.1.0: cập nhật kèm Giao việc 1.0.2 → 1.1.0."; nút "Mở Quản lý gói". Kênh nhắn tin (Zalo, eOffice) thuộc lõi nên không liệt kê ở đây;
   - bảng 10 gói, cột Gói (biểu tượng, tên mở màn của gói, mô tả), Phiên bản, Đơn vị dùng ("n/38"), Phụ thuộc, Trạng thái ("Đã cài", "Có bản 1.1.0"); chip phụ thuộc ("Cần Giao việc 1.0", "Mở rộng: Dự án", "6 gói cần gói này", "Bản 1.1.0 cần Giao việc 1.1.0").
 - **Thẻ "Giao theo đơn vị":**
-  - "Giao gói theo đơn vị" kèm nút giải thích (bấm ô để đổi mức; Quản lý: đơn vị tự chỉnh biểu mẫu, tuyến duyệt và cài đặt gói), ghi chú "30 đơn vị khác kế thừa đơn vị cha";
+  - "Giao gói theo đơn vị", ghi chú "30 đơn vị khác kế thừa đơn vị cha";
   - chú giải Kế thừa, Sử dụng, Quản lý, Ẩn, "Thiếu gói cần có" (Sử dụng, Quản lý cùng tông xanh, Quản lý đậm hơn; chỉ ô lỗi màu đỏ);
   - ma trận: dòng theo cây đơn vị, thụt lề theo cấp: Công ty Demo › Ban Giám đốc, Phòng Tổng hợp (› Tổ Văn thư – Lưu trữ, Tổ Lễ tân), Phòng Kế toán, Phòng Kỹ thuật, Phòng Kinh doanh (8 trong 38 đơn vị; đơn vị không hiện kế thừa đơn vị cha); cột là 10 gói, dưới tên ghi "Gói chính", "Cần Giao việc" hoặc "Tùy chọn"; ô Kế thừa ghi thêm mức thực nhận theo đơn vị cha gần nhất (ghi "Ẩn" khi Giao việc đang Ẩn ở đơn vị);
   - hộp lỗi dưới ma trận; dòng ghi chú lưu; nút "Hủy thay đổi", "Lưu thay đổi";
@@ -76,13 +76,13 @@ Quản trị thấy cả Bộ Giao việc trên một màn: 10 gói, gói nào c
   - không giao Sử dụng hay Quản lý một gói cho đơn vị đang Ẩn gói nó cần. Ô đặt riêng vi phạm tô đỏ, ghi "Cần Giao việc", chú thích "Cần gói Giao việc cho đơn vị này";
   - ô Kế thừa mà gói cần đang Ẩn: ghi "Ẩn", chú thích "Giao việc đang Ẩn ở đơn vị này", không tính là lỗi;
   - hộp lỗi: "{Đơn vị}: {Gói} cần gói Giao việc cho đơn vị này. Đổi ô Giao việc của đơn vị đó sang Sử dụng, hoặc đổi ô báo lỗi về Kế thừa hay Ẩn." Nhiều lỗi nối bằng dấu chấm phẩy;
-  - còn lỗi: ghi chú "Sửa ô báo lỗi rồi lưu.", nút "Lưu thay đổi" khóa, chú thích "Còn ô báo lỗi trong ma trận". Không lỗi: "Thay đổi áp dụng khi lưu.";
+  - còn lỗi: ghi chú "Sửa ô báo lỗi trước khi lưu.", nút "Lưu thay đổi" khóa, chú thích "Còn ô báo lỗi trong ma trận";
   - máy chủ kiểm lại khi lưu, không chỉ trên giao diện.
 - **Phần mở rộng** chỉ hoạt động khi cả hai gói cùng được cài và cùng được giao cho đơn vị. Ví dụ: đơn vị Ẩn `knl` thì biểu mẫu Giao việc ở đơn vị đó không có Phân bổ KNL.
 - **Bộ gói** chỉ là cách cài nhiều gói một lần; sau đó mỗi gói giao và cập nhật riêng. Đơn vị chỉ cần nhắc hạn và báo cáo tuần thì dùng `giao_viec`, `nhac_han`, `bao_cao_tuan`.
 - **Không thuộc gói nào:** kênh eOffice, Zalo (máy chủ đã khai, kênh thông báo của lõi); đơn vị, người dùng, vai trò. Gói không tự tạo bảng người dùng hay phòng ban.
 - **Chuyển dữ liệu:**
-  - kết nối nguồn chỉ đọc (D4, ADR 0005): "Nguồn chỉ đọc, không ghi gì vào CSDL nguồn"; màn hiện mã máy chủ đã khai và tham chiếu bí mật, không hiện mật khẩu;
+  - kết nối nguồn chỉ đọc (D4, ADR 0005), gắn chip "chỉ đọc"; màn hiện mã máy chủ đã khai và tham chiếu bí mật, không hiện mật khẩu;
   - chạy thử: "Chạy trên bản sao, không ảnh hưởng dữ liệu của gói.";
   - người dùng chưa khớp email: "Ghép tay trước ngày nhập, nếu không hồ sơ của họ mang tên "Người dùng chưa ghép"";
   - việc có Hạn trước Bắt đầu: "Nhập nguyên trạng; % thời gian còn lại tính bằng 0";

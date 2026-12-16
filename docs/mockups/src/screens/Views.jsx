@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Tip, HelpTip, Icon, IC, SearchInput } from "../shared/ui.jsx";
+import { PageHeader, Tip, Icon, IC, SearchInput } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -57,8 +57,8 @@ const VIEWS = {
   calendar: { name: 'Lịch hạn xử lý', kind: 'calendar', badge: 'Chung', badgeCls: 'chip chip-plain' },
   timeline: { name: 'Tiến độ', kind: 'timeline', badge: 'Chung', badgeCls: 'chip chip-plain' },
   gallery: { name: 'Ảnh hiện trường', kind: 'gallery', badge: 'Chung', badgeCls: 'chip chip-plain' },
-  weekly: { name: 'Báo cáo tuần', kind: 'timeline', badge: 'Đã khóa', badgeCls: 'chip chip-plain', locked: true, note: 'Kiểu xem đã khóa. Chỉ người quản lý gói sửa được bộ lọc và cột.' },
-  mine: { name: 'Việc tôi phụ trách', kind: 'kanban', badge: 'Riêng của tôi', badgeCls: 'chip chip-info', note: 'Kiểu xem riêng, chỉ bạn thấy. Thay đổi bộ lọc ở đây không ảnh hưởng người khác.', mine: true }
+  weekly: { name: 'Báo cáo tuần', kind: 'timeline', badge: 'Đã khóa', badgeCls: 'chip chip-plain', locked: true, note: 'Chỉ người quản lý gói sửa được bộ lọc và cột.' },
+  mine: { name: 'Việc tôi phụ trách', kind: 'kanban', badge: 'Riêng của tôi', badgeCls: 'chip chip-info', mine: true }
 };
 const V = (id, tag) => ({ id, name: VIEWS[id].name, d: I[id === 'weekly' ? 'lock' : KIND_IC[VIEWS[id].kind]], tag: tag || '' });
 const L = (name, kind, tag, href) => ({ name, d: I[KIND_IC[kind]], tag, href, isLink: true, isBtn: false });
@@ -162,16 +162,6 @@ function useViews() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Kiểu xem chung và riêng</h3>
-    <p>Kiểu xem chung: mọi người có quyền xem bảng đều thấy, người có quyền quản lý mới sửa được. Kiểu xem riêng: chỉ bạn thấy; đổi bộ lọc ở đó không ảnh hưởng người khác.</p>
-    <h3>Kiểu xem đã khóa</h3>
-    <p>Chỉ người quản lý gói sửa được bộ lọc và cột của kiểu xem đã khóa.</p>
-    <h3>Sắp xếp danh sách kiểu xem</h3>
-    <p>Kéo tay nắm bên trái mỗi kiểu xem để đổi thứ tự trong danh sách.</p>
-  </>
-);
 const GRIP = "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01";
 const Grip = () => <span className="text-faint inline-flex flex-none cursor-grab" title="Kéo để đổi thứ tự" aria-hidden="true"><Icon d={GRIP} size={12} stroke={3.4} /></span>;
 const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
@@ -196,8 +186,6 @@ export default function Views() {
           <PageHeader
             crumbs={["Phòng Tổng hợp", ["Bảng dữ liệu", "#/Tables"]]}
             title="Yêu cầu sửa chữa"
-            helpTitle="Hướng dẫn: Kiểu xem"
-            help={HELP}
             actions={<button className="btn primary" type="button"><Icon d={IC.plus} />Thêm yêu cầu</button>}
           />
           <div className="flex gap-0.5 items-center p-1.5 border border-line rounded-lg bg-white relative flex-wrap" role="toolbar" aria-label="Thanh công cụ kiểu xem">
@@ -290,7 +278,7 @@ export default function Views() {
                   <input className="input" defaultValue={newType.defName} readOnly />
                 </label>
                 <div className="af m-0">
-                  <span className="af-label inline-flex items-center gap-1">Ai thấy kiểu xem này<HelpTip label="Giải thích Chung và Riêng">Chung: mọi người có quyền xem bảng đều thấy, người có quyền quản lý mới sửa được. Riêng: chỉ bạn thấy.</HelpTip></span>
+                  <span className="af-label">Ai thấy kiểu xem này</span>
                   <div className="segmented" role="radiogroup" aria-label="Ai thấy">
                     <button className="on" type="button" role="radio" aria-checked="true">Chung</button>
                     <button type="button" role="radio" aria-checked="false">Riêng của tôi</button>

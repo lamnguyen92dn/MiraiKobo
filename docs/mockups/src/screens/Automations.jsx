@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Badge, Tip, HelpTip, SearchInput, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, Badge, Tip, SearchInput, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -59,7 +59,7 @@ const NODES = {
     fields: [{ k: 'Kiểu kích hoạt', ...T('Theo lịch (chỉ thay được, không xóa được)') }, { k: 'Lặp lại', ...T('Hằng ngày lúc 08:00, bỏ thứ Bảy, Chủ Nhật và ngày lễ') }, { k: 'Múi giờ', ...T('Giờ Việt Nam (UTC+7)') }],
     sample: [{ k: 'Thời điểm chạy', v: '04/12/2026 08:00' }] },
   find: { kind: 'Sau đó', title: 'Tìm dòng', label: 'Phiếu quá hạn', d: I.search, tile: 'base', data: true, service: true,
-    fields: [{ k: 'Dịch vụ dùng chung', ...P([['Phiếu quá hạn'], ' · Tìm dòng · Kết nối: Nội bộ']) }, { k: 'Dịch vụ đang lọc', tip: 'Bảng và điều kiện nằm trong dịch vụ, bước này không tự giữ.', ...T('Yêu cầu sửa chữa · Tình trạng = Quá hạn · Số ngày quá hạn giảm dần') }, { k: 'Dùng ở', ...T('Luồng này · Trang “Theo dõi sửa chữa” · Tiện ích “Phiếu quá hạn”') }],
+    fields: [{ k: 'Dịch vụ dùng chung', ...P([['Phiếu quá hạn'], ' · Tìm dòng · Kết nối: Nội bộ']) }, { k: 'Dịch vụ đang lọc', ...T('Yêu cầu sửa chữa · Tình trạng = Quá hạn · Số ngày quá hạn giảm dần') }, { k: 'Dùng ở', ...T('Luồng này · Trang “Theo dõi sửa chữa” · Tiện ích “Phiếu quá hạn”') }],
     sample: [{ k: 'Số dòng', v: '3' }, { k: 'Dòng 1', v: 'YC-0393 · Sửa cửa kho tầng 1 · Khẩn · quá hạn 3 ngày' }, { k: 'Dòng 2', v: 'YC-0390 · Thay vòi nước phòng họp 2B · Thường · quá hạn 2 ngày' }] },
   loop: { kind: 'Với mỗi mục', title: 'Lặp', label: 'Từng phiếu quá hạn', d: I.loop, tile: 'flow', data: true,
     fields: [{ k: 'Lặp qua', ...P([['Tìm dòng › Các dòng']]) }, { k: 'Chạy song song', ...T('Không · lần lượt từng mục') }],
@@ -162,29 +162,6 @@ function useAutomations() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Trạng thái luồng</h3>
-    <dl>
-      <dt>Nháp</dt><dd>Không chạy theo lịch, chỉ chạy thử.</dd>
-      <dt>Đang chạy</dt><dd>Chạy bản đã xuất bản theo kích hoạt.</dd>
-      <dt>Tạm dừng</dt><dd>Giữ cấu hình, không nhận kích hoạt mới.</dd>
-      <dt>Bị hệ thống tắt</dt><dd>Hệ thống tự đặt khi 5 lần chạy liên tiếp lỗi hoặc người xuất bản mất quyền. Chọn Đang chạy để bật lại.</dd>
-    </dl>
-    <h3>Xuất bản</h3>
-    <p>Bản đang sửa không ảnh hưởng bản đang chạy cho tới khi bấm Xuất bản. Luồng chạy với quyền của người xuất bản, được kiểm lại mỗi lần chạy.</p>
-    <h3>Giới hạn an toàn</h3>
-    <ul>
-      <li>Tối đa 20 bước, 60 lần chạy mỗi giờ, 5 phút mỗi lần chạy.</li>
-      <li>Gọi HTTP chỉ tới máy chủ đã khai; chỉ ghi vào bảng nội bộ.</li>
-      <li>Kích hoạt dây chuyền tối đa 3 tầng.</li>
-      <li>Luồng không gửi hay duyệt hồ sơ thay người.</li>
-    </ul>
-    <p>Các giới hạn được kiểm lúc lưu và lúc chạy.</p>
-    <h3>Sửa sơ đồ</h3>
-    <p>Bấm dấu cộng trên một cạnh để thêm bước. Kéo tay nắm của bước và thả vào ô trên cạnh khác để đổi vị trí; Esc để hủy.</p>
-  </>
-);
 const ChevD = ({ size = 14 }) => <Icon d={IC.chevD} size={size} stroke={2} />;
 const Grip = ({ onGrab }) => <span className="text-faint inline-flex flex-none cursor-grab -ml-1" title="Kéo để đổi vị trí" onClick={onGrab}><Icon d={I.grip} size={12} stroke={3.4} /></span>;
 // Thẻ bước, nhãn phía trên và cạnh có nút thêm bước.
@@ -227,9 +204,7 @@ export default function Automations() {
             crumbs={["Phòng Tổng hợp", "Tự động hóa"]}
             title="Nhắc phiếu quá hạn"
             status={<>
-              <Tip content="Chọn luồng khác · 4 luồng" side="below">
-                <button className="icon-btn -ml-1" type="button" aria-haspopup="listbox" aria-label="Chọn luồng khác"><ChevD size={16} /></button>
-              </Tip>
+              <button className="icon-btn -ml-1" type="button" aria-haspopup="listbox" aria-label="Chọn luồng khác"><ChevD size={16} /></button>
               <div className="relative">
                 <button className="inline-flex items-center gap-1 h-7 pl-1 pr-1.5 border border-line rounded-md bg-white [font-family:inherit] cursor-pointer hover:border-line-strong" type="button" aria-haspopup="listbox" aria-expanded={stOpen} aria-label={`Trạng thái luồng: ${stLabel}`} onClick={toggleSt}>
                   <span className={`${stChip} dot`}>{stLabel}</span>
@@ -249,8 +224,6 @@ export default function Automations() {
               <Badge tone="warn">Có thay đổi chưa xuất bản</Badge>
             </>}
             meta={<span>Đã xuất bản <b>03/12 16:40</b></span>}
-            helpTitle="Hướng dẫn: Tự động hóa"
-            help={HELP}
             actions={<>
               <button className="btn" type="button"><Icon d={I.play} />Chạy thử</button>
               <button className="btn primary" type="button">Xuất bản</button>
@@ -266,9 +239,7 @@ export default function Automations() {
             <div className="relative border border-line rounded-lg bg-subtle-bg pt-4 pb-14 px-5 flex flex-col items-center overflow-hidden" role="region" aria-label="Sơ đồ luồng">
               <div className="absolute left-3 top-3 flex gap-1.5 z-[1]">
                 {notDrag ? (
-                  <Tip content="Kiểm tra lúc lưu và lúc chạy" side="below" align="start">
-                    <span className="chip chip-plain" tabIndex={0}>Giới hạn an toàn: 20 bước · 60 lần/giờ · 5 phút/lần</span>
-                  </Tip>
+                  <span className="chip chip-plain">Giới hạn: 20 bước · 60 lần/giờ · 5 phút/lần</span>
                 ) : null}
                 {isDrag ? (
                   <span className="chip chip-info">Thả “{dragName}” vào một ô trên cạnh để đổi vị trí · Esc để hủy</span>
@@ -351,7 +322,7 @@ export default function Automations() {
                     <>
                       {(sel.fields || []).map((f) => (
                         <div key={f.k} className="af m-0">
-                          <span className="af-label inline-flex items-center gap-1">{f.k}{f.tip ? <HelpTip>{f.tip}</HelpTip> : null}</span>
+                          <span className="af-label">{f.k}</span>
                           {f.isText ? <div className={BOX}>{f.v}</div> : null}
                           {f.isCode ? <div className={CODE}>{f.v}</div> : null}
                           {f.isPills ? (
@@ -373,7 +344,7 @@ export default function Automations() {
                       ) : null}
                       {sel.hasData ? (
                         <div className="border-t border-line pt-3 flex flex-col gap-1">
-                          <h3 className={H + " inline-flex items-center gap-1"}>Dữ liệu từ các bước trước<HelpTip>Bấm một ô để chèn vào trường đang sửa. Giá trị mẫu lấy từ lần chạy thử gần nhất.</HelpTip></h3>
+                          <h3 className={H}>Dữ liệu từ các bước trước</h3>
                           <div className="text-xs flex flex-col gap-1">
                             <div className="flex items-center gap-1.5 h-6"><Icon d={IC.chevR} size={12} className="text-faint" /><b className="font-semibold text-fg">Theo lịch</b><span className="text-muted">thời điểm chạy</span></div>
                             <div className="flex items-center gap-1.5 h-6"><Icon d={IC.chevD} size={12} className="text-faint" /><b className="font-semibold text-fg">Tìm dòng · Phiếu quá hạn</b><span className="text-muted">3 dòng</span></div>
@@ -404,19 +375,17 @@ export default function Automations() {
                         <input className="input" defaultValue="3 lần, cách nhau 5 phút" readOnly />
                       </label>
                       <div className="af m-0">
-                        <span className="af-label inline-flex items-center gap-1">Coi là lỗi khi<span className="font-normal text-muted">(tùy chọn)</span><HelpTip>Viết bằng cú pháp công thức.</HelpTip></span>
+                        <span className="af-label inline-flex items-center gap-1">Coi là lỗi khi<span className="font-normal text-muted">(tùy chọn)</span></span>
                         <div className={CODE}>get('current_node.status_code') = 429</div>
                       </div>
-                      <p className="text-xs text-muted m-0">Nếu 5 lần chạy liên tiếp đều lỗi, hệ thống sẽ tắt luồng và báo người xuất bản.</p>
+                      <p className="text-xs text-muted m-0">Tự tắt luồng sau 5 lần chạy lỗi liên tiếp.</p>
                     </>
                   ) : null}
                   {tabTest ? (
                     <>
                       <div className="flex flex-col gap-1.5 items-start">
-                        <Tip content="Dùng dữ liệu từ lần thử của các bước trước. Kết quả thành dữ liệu mẫu cho các bước sau." align="start">
-                          <button className="btn" type="button"><Icon d={I.play} />Chạy thử bước này</button>
-                        </Tip>
-                        <p className="text-xs text-muted m-0">Chạy thử không gửi thật: thông báo và email chỉ ghi vào nhật ký thử.</p>
+                        <button className="btn" type="button"><Icon d={I.play} />Chạy thử bước này</button>
+                        <p className="text-xs text-muted m-0">Chạy thử không gửi thông báo hay email thật.</p>
                       </div>
                       <div className="border-t border-line pt-3">
                         <div className="flex items-center justify-between gap-2"><b className="text-sm font-semibold text-strong tabular-nums">Lần thử 04/12 10:20</b><Badge tone="ok">Thành công</Badge></div>

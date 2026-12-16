@@ -16,11 +16,10 @@
 Cho đơn vị lấy lại thứ đã xóa trong 72 giờ. Cho đơn vị quay về một ảnh chụp cũ của nhóm bảng, nhóm trang hay gói, dưới dạng bản sao mới, không đụng bản đang dùng. Ảnh chụp gồm cấu hình và dữ liệu các bảng nội bộ liên quan, giữ 30 ngày.
 
 ## Bố cục
-- **Đầu trang:** tiêu đề, nút "Hướng dẫn" (ngăn kéo: thời hạn 72 giờ, chỉ thấy mục của đơn vị mình, quy tắc khôi phục, ảnh chụp gồm gì và giữ bao lâu).
+- **Đầu trang:** đường dẫn "Phòng Tổng hợp / Bảng dữ liệu", tiêu đề "Thùng rác và ảnh chụp".
 - **Thẻ:** "Thùng rác" / "Ảnh chụp", kèm số mục.
 - **Thẻ Thùng rác, cột trái "Đơn vị":**
-  - các mục Phòng Tổng hợp, Nhóm bảng Hành chính, Trang của đơn vị, Luồng tự động, Biểu mẫu, Nhóm bảng Khảo sát 2025 (đã xóa, gạch ngang), mỗi mục có số mục trong thùng rác;
-  - gợi ý (?) cạnh "Đơn vị": "Nguồn ngoài (CSDL nhân sự) chỉ đọc nên không có thùng rác."
+  - các mục Phòng Tổng hợp, Nhóm bảng Hành chính, Trang của đơn vị, Luồng tự động, Biểu mẫu, Nhóm bảng Khảo sát 2025 (đã xóa, gạch ngang), mỗi mục có số mục trong thùng rác.
 - **Thẻ Thùng rác, vùng chính:**
   - tiêu đề "Thùng rác của …", số mục;
   - nút dọn theo nơi đang chọn: "Dọn thùng rác của đơn vị", "Dọn thùng rác của nhóm bảng", "Dọn thùng rác của mục này", hoặc "Xóa hẳn nhóm bảng" (với nhóm bảng Khảo sát 2025 đã xóa);
@@ -28,10 +27,9 @@ Cho đơn vị lấy lại thứ đã xóa trong 72 giờ. Cho đơn vị quay v
   - nhóm bảng Khảo sát 2025 đã xóa: khung cảnh báo, chữ "Phòng Tổng hợp" trong khung là liên kết chọn mục đó;
   - chân: "Giữ trong thùng rác 72 giờ. Quá hạn thì xóa hẳn.", chip "Chỉ quản trị viên đổi được".
 - **Thẻ Ảnh chụp, cột trái "Chụp gì":**
-  - Nhóm bảng Hành chính, Trang của đơn vị, Gói Đặt phòng họp, kèm số ảnh;
-  - gợi ý (?) cạnh "Chụp gì": "Ảnh chụp tự xóa sau 30 ngày. Dữ liệu nguồn ngoài không nằm trong ảnh chụp."
+  - Nhóm bảng Hành chính, Trang của đơn vị, Gói Đặt phòng họp, kèm số ảnh.
 - **Thẻ Ảnh chụp, vùng chính:**
-  - "Ảnh chụp của <đối tượng>", gợi ý (?) ảnh chụp gồm gì, ví dụ "Gồm cấu trúc, kiểu xem và dữ liệu của 5 bảng trong nhóm. Mỗi ảnh chụp giữ 30 ngày.";
+  - "Ảnh chụp của <đối tượng>", gợi ý (?) ảnh chụp gồm gì, ví dụ "Gồm cấu trúc, kiểu xem và dữ liệu của 5 bảng trong nhóm. Không gồm dữ liệu nguồn ngoài.";
   - ô "Tên ảnh chụp", nút "Chụp ngay";
   - lọc Tất cả / Tự động / Thủ công, số "n ảnh chụp";
   - bảng ảnh chụp, cột Tên, Người chụp, Lúc chụp, Thời hạn;
@@ -77,7 +75,7 @@ Cho đơn vị lấy lại thứ đã xóa trong 72 giờ. Cho đơn vị quay v
 - Hộp dọn: "Dọn thùng rác của <nơi>?" / "Các mục dưới đây sẽ bị xóa hẳn và không khôi phục được. Nhật ký vẫn ghi lại người đã dọn." / nút "Dọn thùng rác".
 - Hộp xóa hẳn: "Xóa hẳn nhóm bảng Khảo sát 2025?" / "Nhóm bảng cùng các bảng, trường, dòng bên trong sẽ bị xóa hẳn. Trang, luồng đang trỏ tới các bảng này sẽ báo lỗi nguồn dữ liệu." / nút "Xóa hẳn".
 - Hộp khôi phục ảnh: "Khôi phục ảnh chụp thành bản sao mới?" / "Ảnh chụp “…” sẽ được dựng lại thành một <nhóm bảng | nhóm trang | gói> mới. Bản đang dùng không bị đổi. Luồng tự động trong bản sao ở trạng thái Nháp." / nút "Khôi phục".
-- Sau khi khôi phục ảnh: thông báo nhanh "Đã khôi phục thành <…> mới “<tên> (khôi phục 04/12)”. Luồng tự động trong bản sao ở trạng thái Nháp."; dòng ảnh có chip "Đã khôi phục" (gợi ý cùng nội dung).
+- Sau khi khôi phục ảnh: thông báo nhanh "Đã khôi phục thành <…> mới “<tên> (khôi phục 04/12)”. Luồng tự động trong bản sao ở trạng thái Nháp."; dòng ảnh có chip "Đã khôi phục".
 - Hộp xóa ảnh: "Xóa ảnh chụp “…”?" / "Ảnh chụp bị xóa hẳn. Bản đang dùng không bị ảnh hưởng." / nút "Xóa".
 - Gỡ gói không mất dữ liệu: dữ liệu vào thùng rác (72 giờ) và ảnh chụp (30 ngày) (§6 G7).
 - Ảnh chụp giữ 30 ngày rồi tự xóa, dù tự động hay chụp tay.

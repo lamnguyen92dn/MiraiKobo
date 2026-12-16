@@ -4,7 +4,7 @@
 - **Giai đoạn:** G6 (§6 G6; §4.7; D3)
 - **Gói:** Không có (màn nền tảng)
 - **Người dùng:** người có quyền Quản lý gói hoặc quyền quản lý trên luồng (§4.5 bước 3). Người đó dựng, chạy thử, xuất bản và đổi trạng thái luồng. Luồng chạy với quyền của người xuất bản, được kiểm lại mỗi lần chạy.
-- **Đường vào:** thanh bên › "Tự động hóa". Bấm ▾ cạnh tên luồng trên đầu trang để chọn luồng khác (gợi ý "Chọn luồng khác · 4 luồng"). Đường dẫn: "Phòng Tổng hợp / Tự động hóa".
+- **Đường vào:** thanh bên › "Tự động hóa". Bấm ▾ cạnh tên luồng trên đầu trang để chọn luồng khác. Đường dẫn: "Phòng Tổng hợp / Tự động hóa".
 
 ## Mục đích
 Cho đơn vị dựng luồng tự động bằng kéo thả: nhắc việc, thông báo, đồng bộ, ghi bảng nội bộ. Luồng có chạy thử từng bước, xuất bản và lịch sử chạy. Luồng không bao giờ duyệt hay gửi hồ sơ thay người (D3).
@@ -17,10 +17,10 @@ Cho đơn vị dựng luồng tự động bằng kéo thả: nhắc việc, th�
     - Đang chạy: "Chạy bản đã xuất bản theo kích hoạt";
     - Tạm dừng: "Giữ cấu hình, không nhận kích hoạt mới";
     - Bị hệ thống tắt: "Hệ thống tự đặt khi lỗi liên tiếp hoặc người xuất bản mất quyền" (người dùng không tự chọn; chọn Đang chạy để bật lại);
-  - nút "Hướng dẫn" (ngăn kéo: trạng thái luồng, xuất bản, giới hạn an toàn, sửa sơ đồ), "Chạy thử", "Xuất bản";
+  - nút "Chạy thử", "Xuất bản";
   - khi luồng bị hệ thống tắt: băng đỏ "Hệ thống đã tắt luồng này vì 5 lần chạy liên tiếp đều lỗi ở bước “Gửi email”. Sửa bước lỗi, chạy thử, rồi chọn Đang chạy để bật lại."
 - **Sơ đồ luồng** (dọc):
-  - nhãn "Giới hạn an toàn: 20 bước · 60 lần/giờ · 5 phút/lần" (gợi ý "Kiểm tra lúc lưu và lúc chạy");
+  - nhãn "Giới hạn: 20 bước · 60 lần/giờ · 5 phút/lần";
   - bước kích hoạt "Bắt đầu khi · Theo lịch · 08:00 · thứ Hai đến thứ Sáu", chip "Đã thử";
   - "Sau đó · Tìm dòng · Phiếu quá hạn · Dịch vụ dùng chung". Bước không tự giữ bảng hay điều kiện;
   - khung lặp "Với mỗi mục · Lặp qua các dòng tìm được · 3 mục ở lần chạy thử". Bên trong là bước "Rẽ theo 1 trong 2 nhánh · Theo Mức độ của phiếu";
@@ -40,10 +40,10 @@ Cho đơn vị dựng luồng tự động bằng kéo thả: nhắc việc, th�
 - **Bảng bên:** chọn đoạn "Bước đang chọn" / "Lịch sử chạy" ở trên cùng.
 - **Bảng bên khi chọn một bước:**
   - loại và tên bước, ô "Nhãn";
-  - thẻ "Cấu hình": các ô theo loại bước. Ô công thức chứa các "viên" dữ liệu. Khối "Dữ liệu từ các bước trước" (gợi ý: "Bấm một ô để chèn vào trường đang sửa. Giá trị mẫu lấy từ lần chạy thử gần nhất.") là cây Theo lịch / Tìm dòng · Phiếu quá hạn / Lặp › Mục hiện tại (Mã, Nội dung, Mức độ, Số ngày quá hạn, Đã nhắc lúc, Phụ trách › Tên, Email, Trưởng đơn vị);
-  - bước Tìm dòng: ô "Dịch vụ dùng chung" (viên "Phiếu quá hạn" · Tìm dòng · Kết nối: Nội bộ), "Dịch vụ đang lọc" (Yêu cầu sửa chữa · Tình trạng = Quá hạn · Số ngày quá hạn giảm dần, chỉ đọc; gợi ý "Bảng và điều kiện nằm trong dịch vụ, bước này không tự giữ."), "Dùng ở" (Luồng này · Trang “Theo dõi sửa chữa” · Tiện ích “Phiếu quá hạn”), nút "Mở dịch vụ" (gợi ý "Sửa dịch vụ thì có hiệu lực ngay ở mọi nơi đang dùng."), "Đổi dịch vụ khác";
-  - thẻ "Xử lý lỗi": "Khi bước này lỗi" (Dừng luồng / Thử lại), "Số lần thử lại", "Coi là lỗi khi (tùy chọn)" (gợi ý "Viết bằng cú pháp công thức.");
-  - thẻ "Chạy thử bước": nút "Chạy thử bước này" (gợi ý: dùng dữ liệu từ lần thử của các bước trước, kết quả thành dữ liệu mẫu cho các bước sau), kết quả "Lần thử 04/12 10:20 · Thành công" kèm giá trị trả về.
+  - thẻ "Cấu hình": các ô theo loại bước. Ô công thức chứa các "viên" dữ liệu. Khối "Dữ liệu từ các bước trước" là cây Theo lịch / Tìm dòng · Phiếu quá hạn / Lặp › Mục hiện tại (Mã, Nội dung, Mức độ, Số ngày quá hạn, Đã nhắc lúc, Phụ trách › Tên, Email, Trưởng đơn vị);
+  - bước Tìm dòng: ô "Dịch vụ dùng chung" (viên "Phiếu quá hạn" · Tìm dòng · Kết nối: Nội bộ), "Dịch vụ đang lọc" (Yêu cầu sửa chữa · Tình trạng = Quá hạn · Số ngày quá hạn giảm dần, chỉ đọc), "Dùng ở" (Luồng này · Trang “Theo dõi sửa chữa” · Tiện ích “Phiếu quá hạn”), nút "Mở dịch vụ" (gợi ý "Sửa dịch vụ thì có hiệu lực ngay ở mọi nơi đang dùng."), "Đổi dịch vụ khác";
+  - thẻ "Xử lý lỗi": "Khi bước này lỗi" (Dừng luồng / Thử lại), "Số lần thử lại", "Coi là lỗi khi (tùy chọn)";
+  - thẻ "Chạy thử bước": nút "Chạy thử bước này", kết quả "Lần thử 04/12 10:20 · Thành công" kèm giá trị trả về.
 - **Bảng bên ở "Lịch sử chạy":**
   - "30 lần chạy gần nhất · 27 lần thành công / 30";
   - danh sách lần chạy (giờ, ghi chú, trạng thái): 04/12 08:00 Hoàn thành (3 mục); 03/12 08:00 Lỗi ("Máy chủ thư không phản hồi sau 3 lần thử", khớp thông báo ở 4d); 02/12 08:00 Hoàn thành (1 mục, nhánh Khẩn); 01/12 08:00 Hoàn thành ("Không có phiếu quá hạn");
@@ -88,9 +88,9 @@ Cho đơn vị dựng luồng tự động bằng kéo thả: nhắc việc, th�
   - tối đa 20 bước, 60 lần chạy mỗi giờ, 5 phút mỗi lần chạy;
   - kích hoạt dây chuyền tối đa 3 tầng.
 - Bước kích hoạt chỉ thay được, không xóa được: "Theo lịch (chỉ thay được, không xóa được)". Lịch mẫu: "Hằng ngày lúc 08:00, bỏ thứ Bảy, Chủ Nhật và ngày lễ", múi "Giờ Việt Nam (UTC+7)".
-- Xử lý lỗi: "Nếu 5 lần chạy liên tiếp đều lỗi, hệ thống sẽ tắt luồng và báo người xuất bản." Trạng thái chuyển sang Bị hệ thống tắt.
-- Chạy thử: "Chạy thử không gửi thật: thông báo và email chỉ ghi vào nhật ký thử."
-- Cây dữ liệu: "Bấm một ô để chèn vào trường đang sửa. Giá trị mẫu lấy từ lần chạy thử gần nhất."
+- Xử lý lỗi: "Tự tắt luồng sau 5 lần chạy lỗi liên tiếp." Trạng thái chuyển sang Bị hệ thống tắt và báo người xuất bản.
+- Chạy thử: "Chạy thử không gửi thông báo hay email thật."
+- Cây dữ liệu: bấm một ô để chèn vào trường đang sửa; giá trị mẫu lấy từ lần chạy thử gần nhất.
 - Bản đang sửa không ảnh hưởng bản đang chạy cho tới khi bấm "Xuất bản".
 - Người xuất bản mất quyền đọc hoặc ghi: lần chạy kế tiếp dừng và báo (§4.7).
 

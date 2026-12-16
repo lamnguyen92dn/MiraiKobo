@@ -130,21 +130,6 @@ function useWebhooks() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Webhook</h3>
-    <p>Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của bảng thay đổi. Chỉ gửi tới máy chủ đã khai; mỗi lần gửi đều được ký và ghi nhật ký 30 ngày.</p>
-    <h3>Giới hạn an toàn</h3>
-    <ul>
-      <li>Chỉ gửi tới máy chủ đã khai trong cấu hình hệ thống.</li>
-      <li>Không gửi trường nhạy cảm (như Lương), kể cả khi chọn “Gửi mọi sự kiện”.</li>
-      <li>Tối đa 10 webhook mỗi bảng, 200 sự kiện mỗi lần gửi; dữ liệu lớn hơn được chia lô.</li>
-      <li>Webhook chạy với quyền của người tạo, kiểm lại mỗi lần gửi.</li>
-    </ul>
-    <h3>Gọi thử</h3>
-    <p>Gửi một dữ liệu mẫu tới máy chủ đã khai và xem phản hồi. Lần gọi thử không ghi vào nhật ký chính thức.</p>
-  </>
-);
 const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
 // Ô chọn tĩnh của mockup.
 const Sel = ({ v, label, mono, sm, disabled }) => (
@@ -166,7 +151,6 @@ export default function Webhooks() {
             crumbs={["Phòng Tổng hợp", ["Bảng dữ liệu", "#/Tables"], ["Yêu cầu sửa chữa", "#/Tables"]]}
             title="Webhook"
             meta={<span>3 / 10 webhook của bảng</span>}
-            help={HELP}
             actions={<button className="btn primary" type="button"><Icon d={IC.plus} size={15} stroke={2} />Tạo webhook</button>}
           />
           <div className="flex gap-1 items-center p-1 border border-line rounded-lg bg-white flex-wrap" role="toolbar" aria-label="Thanh công cụ bảng">
@@ -232,7 +216,6 @@ export default function Webhooks() {
                         <label className="flex items-center gap-2 text-sm h-8">
                           <input className="switch" type="checkbox" checked={cur.active} onChange={toggleActive} />
                           <span>Đang bật</span>
-                          <HelpTip>Tắt thì sự kiện mới không được gửi; sự kiện đã xếp hàng vẫn ghi vào nhật ký là Bỏ qua.</HelpTip>
                         </label>
                       </div>
                       <div className="af m-0">
@@ -240,7 +223,7 @@ export default function Webhooks() {
                         <Sel v={cur.method} label="Phương thức" />
                       </div>
                       <div className="af m-0">
-                        <span className="af-label inline-flex items-center gap-1">Máy chủ đã khai<HelpTip>Chỉ chọn trong danh sách mã máy chủ đã khai trong cấu hình hệ thống.</HelpTip></span>
+                        <span className="af-label">Máy chủ đã khai</span>
                         <Sel v={cur.host} label="Máy chủ đã khai" mono />
                       </div>
                       <label className="af m-0">
@@ -251,7 +234,6 @@ export default function Webhooks() {
                     <label className="flex items-center gap-2 text-sm">
                       <input className="switch" type="checkbox" checked={cur.names} onChange={toggleNames} />
                       <span>Dùng tên trường thay cho mã trong dữ liệu gửi</span>
-                      <HelpTip>Bật: "Trạng thái": "Chờ vật tư". Tắt: "field_1024": "Chờ vật tư".</HelpTip>
                     </label>
                     <div className="flex flex-col gap-3 border-t border-line pt-4">
                       <div className="flex items-center gap-3">
@@ -272,7 +254,7 @@ export default function Webhooks() {
                                   <label className="flex items-start gap-2 py-0.5 text-sm cursor-pointer">
                                     <input className="cb mt-0.5" type="checkbox" checked={e.on} onChange={e.toggle} />
                                     <span className="min-w-0 flex flex-col">
-                                      <span className="inline-flex items-center gap-1">{e.name}{e.kind === "fields" ? <HelpTip>“Dòng được sửa” chỉ gửi khi giá trị của các trường đã chọn thay đổi.</HelpTip> : null}</span>
+                                      <span>{e.name}</span>
                                       <span className="font-mono text-xs text-muted">{e.type}</span>
                                     </span>
                                   </label>
@@ -283,11 +265,11 @@ export default function Webhooks() {
                           ))}
                         </div>
                       ) : (
-                        <p className="m-0 text-sm text-muted">Gửi mọi sự kiện của dòng, trường và kiểu xem trong bảng. Trường nhạy cảm vẫn không được gửi.</p>
+                        <p className="m-0 text-sm text-muted">Trường nhạy cảm không bao giờ được gửi.</p>
                       )}
                     </div>
                     <div className="flex flex-col gap-2 border-t border-line pt-4">
-                      <h3 className={H + " inline-flex items-center gap-1"}>Tiêu đề bổ sung<HelpTip>Giá trị tiêu đề lưu mã hóa và không đi theo khi xuất gói. Muốn dùng mã bí mật thì chọn từ kho bí mật.</HelpTip></h3>
+                      <h3 className={H + " inline-flex items-center gap-1"}>Tiêu đề bổ sung<HelpTip>Giá trị tiêu đề lưu mã hóa và bị bỏ khi xuất gói.</HelpTip></h3>
                       {(cur.headers || []).map((x) => (
                         <div key={cur.id + x.k} className="grid grid-cols-[200px_minmax(0,1fr)_28px] gap-2 items-center">
                           <input className="input font-mono text-xs" defaultValue={x.k} aria-label="Tên tiêu đề" readOnly />
@@ -370,7 +352,7 @@ export default function Webhooks() {
                     </>
                   ) : null}
                   {notTested ? (
-                    <p className="m-0 text-sm text-muted">Chưa gọi thử. Bấm “Gọi thử” để gửi một dữ liệu mẫu tới máy chủ đã khai và xem phản hồi. Lần gọi thử không ghi vào nhật ký chính thức.</p>
+                    <p className="m-0 text-sm text-muted">Chưa gọi thử. Lần gọi thử không ghi vào nhật ký chính thức.</p>
                   ) : null}
                 </div>
               </section>

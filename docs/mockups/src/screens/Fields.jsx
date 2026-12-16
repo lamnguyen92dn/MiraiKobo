@@ -83,11 +83,7 @@ const PREVIEW = [
   ['Phòng họp 1A', '—', 'Trống'], ['Phòng khách tầng 1', '—', 'Có lịch'], ['Phòng họp 2B', '—', 'Trống'],
   ['Phòng họp 2C', '09/12/2026', 'Bảo trì'], ['Phòng họp 3A', '—', 'Có lịch']
 ].map(([name, until, v], i) => ({ n: i + 1, name, until, v, cls: ST[v] }));
-const TIPS = {
-  basic: 'Nhập trên lưới, biểu mẫu hoặc qua API.',
-  calc: 'Hệ thống tự điền, không sửa tay được.'
-};
-const T = (id, name, ic, kind, tip) => ({ id, name, d: I[ic], kind: kind || 'basic', tip: TIPS[tip || 'basic'], calc: tip === 'calc' || ['formula', 'count', 'rollup', 'lookup'].includes(kind) });
+const T = (id, name, ic, kind, calcFlag) => ({ id, name, d: I[ic], kind: kind || 'basic', calc: calcFlag === 'calc' || ['formula', 'count', 'rollup', 'lookup'].includes(kind) });
 const TYPES = [
   T('text', 'Văn bản một dòng', 'text'), T('long', 'Văn bản dài', 'para'), T('link', 'Liên kết tới bảng', 'link', 'link'), T('num', 'Số', 'num'),
   T('money', 'Tiền tệ', 'money'), T('percent', 'Phần trăm', 'percent'),
@@ -171,27 +167,13 @@ function useFields() {
     isCalc: cur.calc,
     reqOn: req && !cur.calc,
     toggleReq: () => setState({ req: !req }),
-    reqHint: cur.calc ? 'Trường tính toán do hệ thống điền.' : 'Không lưu được dòng khi trường này trống.',
     reqTip: cur.calc ? 'Không áp dụng cho trường tính toán' : '',
-    aiHint: kind === 'formula' ? 'Trả lời câu như “phòng nào đang trống”' : 'Tắt với trường nhạy cảm để trợ lý bỏ qua trường này.',
     createOff: err && kind === 'formula',
     createTip: err && kind === 'formula' ? 'Sửa lỗi công thức trước khi tạo trường' : '',
     noop: () => {}
   };
 }
 
-const HELP = (
-  <>
-    <h3>Kiểu trường</h3>
-    <p>Trường nhập tay được nhập trên lưới, biểu mẫu hoặc qua API. Trường tính toán (công thức, đếm, tổng hợp, tra cứu, tạo và sửa lúc, bởi, UUID, số tự tăng) do hệ thống tự điền, không sửa tay được.</p>
-    <h3>Bắt buộc</h3>
-    <p>Không lưu được dòng khi trường này trống, dù nhập ở lưới, biểu mẫu, tệp, API hay luồng. Không áp dụng cho trường tính toán.</p>
-    <h3>Liên kết tới bảng</h3>
-    <p>Có thể liên kết tới bảng đồng bộ chỉ đọc, như bảng Nhân viên.</p>
-    <h3>Trình soạn công thức</h3>
-    <p>Bấm ô Công thức để mở trình soạn. Chọn một trường, hàm hoặc toán tử ở cột trái để xem cú pháp và ví dụ. Kết quả xem trước trên 5 dòng đầu; công thức lỗi thì chưa tạo được trường.</p>
-  </>
-);
 const GRIP = "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01";
 const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
 // Ô chọn tĩnh của mockup.
@@ -209,7 +191,7 @@ const STR = "text-success";
 const LIT = "text-warning";
 
 export default function Fields() {
-  const { nav, cols, rows, ptabs, isBasicTab, fieldName, toggleDd, ddOpen, ddCls, cur, isFormula, openAdv, fxInCls, fxShort, fxChipCls, fxChip, isLink, noop, isLookup, isCount, isRollup, isSelect, options, isBasic, reqTip, reqHint, reqOn, isCalc, toggleReq, aiHint, isAdvTab, createOff, createTip, types, showAdv, fxErr, typeErr, fxOk, fixErr, preview, fxFields, fxFuncs, fxOps, doc, closeAdv } = useFields();
+  const { nav, cols, rows, ptabs, isBasicTab, fieldName, toggleDd, ddOpen, ddCls, cur, isFormula, openAdv, fxInCls, fxShort, fxChipCls, fxChip, isLink, noop, isLookup, isCount, isRollup, isSelect, options, isBasic, reqTip, reqOn, isCalc, toggleReq, isAdvTab, createOff, createTip, types, showAdv, fxErr, typeErr, fxOk, fixErr, preview, fxFields, fxFuncs, fxOps, doc, closeAdv } = useFields();
   return (
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
@@ -217,8 +199,6 @@ export default function Fields() {
           <PageHeader
             crumbs={["Phòng Tổng hợp", ["Bảng dữ liệu", "#/Tables"], "Hành chính"]}
             title="Danh mục phòng họp"
-            helpTitle="Hướng dẫn: Trường và công thức"
-            help={HELP}
           />
           <section className="relative border border-line rounded-lg bg-white min-h-195 overflow-hidden" aria-label="Lưới · Tất cả phòng">
             <div className="flex gap-2 items-center h-11 px-3 border-b border-line text-sm">
@@ -296,7 +276,7 @@ export default function Fields() {
                             <input className="switch" type="checkbox" checked={true} onChange={noop} />
                           </label>
                           <label className={SROW}>
-                            <span className={SR_T}><b className={SR_B}>Cho phép nhiều liên kết</b><span className={SR_S}>Một phòng có nhiều lượt đặt</span></span>
+                            <span className={SR_T}><b className={SR_B}>Cho phép nhiều liên kết</b></span>
                             <input className="switch" type="checkbox" checked={true} onChange={noop} />
                           </label>
                           <label className={SROW}>
@@ -366,11 +346,11 @@ export default function Fields() {
                     ) : null}
                     <div className="border-t border-line pt-1 flex flex-col">
                       <label className={SROW}>
-                        <span className={SR_T}><b className={SR_B}>Bắt buộc</b><span className={SR_S}>{reqHint}</span></span>
+                        <span className={SR_T}><b className={SR_B}>Bắt buộc</b></span>
                         <Tip content={reqTip} align="end"><input className="switch" type="checkbox" checked={reqOn} disabled={isCalc} onChange={toggleReq} /></Tip>
                       </label>
                       <label className={SROW}>
-                        <span className={SR_T}><b className={SR_B}>Cho trợ lý đọc trường này</b><span className={SR_S}>{aiHint}</span></span>
+                        <span className={SR_T}><b className={SR_B}>Cho trợ lý đọc trường này</b></span>
                         <input className="switch" type="checkbox" checked={true} onChange={noop} />
                       </label>
                     </div>
@@ -381,11 +361,11 @@ export default function Fields() {
                   <>
                     <div className="flex flex-col -mt-1">
                       <label className={SROW}>
-                        <span className={SR_T}><b className={SR_B}>Đánh chỉ mục</b><span className={SR_S}>Lọc nhanh hơn nhiều, nhưng thêm, sửa, xóa dòng chậm hơn</span></span>
+                        <span className={SR_T}><b className={SR_B}>Đánh chỉ mục</b><span className={SR_S}>Lọc nhanh hơn; thêm, sửa dòng chậm hơn</span></span>
                         <input className="switch" type="checkbox" checked={false} onChange={noop} />
                       </label>
                       <label className={SROW}>
-                        <span className={SR_T}><b className={SR_B}>Không cho trùng giá trị</b><span className={SR_S}>Báo lỗi khi nhập giá trị đã có</span></span>
+                        <span className={SR_T}><b className={SR_B}>Không cho trùng giá trị</b></span>
                         <input className="switch" type="checkbox" checked={false} onChange={noop} />
                       </label>
                       <label className={SROW}>
@@ -413,7 +393,7 @@ export default function Fields() {
                 <div className="absolute left-4 right-4 top-34 z-[8] border border-line rounded-lg bg-white shadow-pop p-2 flex flex-col gap-px max-h-105 overflow-auto" role="listbox" aria-label="Kiểu trường">
                   <SearchInput placeholder="Tìm kiểu trường" className="w-full mb-1" />
                   {(types || []).map((t, i_t) => (
-                    <button key={i_t} className={t.cls} type="button" onClick={t.pick} role="option" aria-selected={t.on} title={t.tip}>
+                    <button key={i_t} className={t.cls} type="button" onClick={t.pick} role="option" aria-selected={t.on}>
                       <Icon d={t.d} size={15} className="flex-none text-muted" />
                       {t.name}
                     </button>

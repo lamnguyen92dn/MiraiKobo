@@ -1,6 +1,6 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Badge, Tip, HelpTip, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, Badge, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -55,8 +55,8 @@ const EDT = 'border border-dashed border-transparent rounded-md py-0.5 px-1.5 ho
 // Trường trên biểu mẫu; trường đang chọn viền xanh.
 const FF = 'relative flex flex-col gap-1.5 py-3 px-3 rounded-lg border';
 const DESTS = [
-  { id: 'row', title: 'Lưu thành dòng', desc: 'Ghi vào bảng nội bộ. Không qua phê duyệt.' },
-  { id: 'request', title: 'Tạo hồ sơ thủ tục', desc: 'Kiểm tra quy tắc, xác nhận gửi, phê duyệt nhiều cấp, có lịch sử hồ sơ.' }
+  { id: 'row', title: 'Lưu thành dòng', desc: 'Ghi vào bảng nội bộ.' },
+  { id: 'request', title: 'Tạo hồ sơ thủ tục', desc: 'Kiểm tra quy tắc và đi qua tuyến phê duyệt.' }
 ];
 const RULES = ['Vượt định mức tháng của đơn vị', 'Cần gấp nhưng Ngày cần quá 3 ngày làm việc'];
 const ROUTE = [
@@ -108,32 +108,11 @@ function useFormBuilder() {
     isRow: dest === 'row',
     isRequest: dest === 'request',
     submitLabel: dest === 'request' ? 'Kiểm tra và gửi đề nghị' : 'Gửi',
-    submitHint: dest === 'request' ? 'Bạn sẽ xem kết quả kiểm tra trước khi xác nhận gửi.' : '',
     doneMsg: dest === 'request' ? 'Đã tạo hồ sơ đề nghị. Bạn theo dõi tiến độ duyệt trong “Hồ sơ của tôi”.' : 'Cảm ơn bạn, đề nghị đã được ghi nhận.',
     noop: () => {}
   };
 }
 
-const HELP = (
-  <>
-    <h3>Dữ liệu gửi đi đâu</h3>
-    <dl>
-      <dt>Lưu thành dòng</dt><dd>Mỗi lần gửi thành một dòng mới trong bảng. Luồng tự động có thể chạy khi có dòng mới.</dd>
-      <dt>Tạo hồ sơ thủ tục</dt><dd>Chạy quy tắc kiểm tra, người điền xác nhận gửi, hồ sơ đi qua tuyến phê duyệt và có lịch sử.</dd>
-    </dl>
-    <h3>Xuất bản</h3>
-    <p>Người điền luôn dùng bản đã xuất bản. Thay đổi ở đây chỉ đến người điền sau khi bấm Xuất bản.</p>
-    <h3>Trường tự điền và trường chỉ đọc</h3>
-    <p>Người đề nghị, Đơn vị, Ngày gửi lấy từ tài khoản đang đăng nhập; người điền và đường dẫn điền sẵn không đổi được. Trường chỉ đọc (số tự tăng, công thức) không đưa vào biểu mẫu được.</p>
-    <h3>Trường hiện theo điều kiện</h3>
-    <p>Trường chỉ hiện khi thỏa điều kiện, và chỉ bắt buộc khi đang hiện.</p>
-    <h3>Điền sẵn hoặc ẩn trường bằng đường dẫn</h3>
-    <p>Thêm tham số vào đường dẫn chia sẻ, ví dụ:</p>
-    <p className="font-mono text-xs break-all bg-subtle-bg rounded-md px-2 py-1.5">?prefill_Loại+vật+phẩm=Giấy+A4&amp;prefill_Số+lượng=5&amp;hide_Đính+kèm</p>
-    <h3>Ai mở được biểu mẫu</h3>
-    <p>Chỉ người đã đăng nhập và có quyền. Không có liên kết công khai.</p>
-  </>
-);
 const ChevD = ({ size = 14 }) => <Icon d={IC.chevD} size={size} stroke={2} />;
 // Ô chọn tĩnh của mockup.
 const Sel = ({ v, label, sm }) => (
@@ -144,7 +123,7 @@ const Sel = ({ v, label, sm }) => (
 const H3 = "m-0 text-sm font-semibold text-strong";
 
 export default function FormBuilder() {
-  const { nav, isPreview, isEdit, showEdit, showPreview, gridTpl, addAll, removeExtra, sideFields, allAdded, notify, toggleNotify, fields, notUrgent, setNotUrgent, urgNoCls, urgent, setUrgent, urgYesCls, noop, submitLabel, submitHint, doneMsg, dests, isRow, isRequest } = useFormBuilder();
+  const { nav, isPreview, isEdit, showEdit, showPreview, gridTpl, addAll, removeExtra, sideFields, allAdded, notify, toggleNotify, fields, notUrgent, setNotUrgent, urgNoCls, urgent, setUrgent, urgYesCls, noop, submitLabel, doneMsg, dests, isRow, isRequest } = useFormBuilder();
   return (
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
@@ -156,9 +135,7 @@ export default function FormBuilder() {
               <button className="icon-btn -ml-1" type="button" aria-haspopup="listbox" aria-label="Chọn biểu mẫu khác"><ChevD size={16} /></button>
               <Badge tone="warn">Có thay đổi chưa xuất bản</Badge>
             </>}
-            meta={<Tip content="Người điền đang dùng bản xuất bản 28/11/2026" side="below"><span tabIndex={0}>Đã xuất bản <b>28/11/2026</b></span></Tip>}
-            helpTitle="Hướng dẫn: Biểu mẫu"
-            help={HELP}
+            meta={<span>Đã xuất bản <b>28/11/2026</b></span>}
             actions={<>
               <button className="btn" type="button"><Icon d={I.share} />Chia sẻ</button>
               <button className="btn w-8 px-0 justify-center" type="button" aria-haspopup="menu" aria-label="Tùy chọn biểu mẫu"><Icon d={IC.more} /></button>
@@ -189,7 +166,7 @@ export default function FormBuilder() {
                 {allAdded ? (
                   <p className="text-xs text-muted m-0 px-2 py-1.5">Mọi trường nhập được đã có trong biểu mẫu.</p>
                 ) : null}
-                <div className="nav-label flex items-center gap-1">Không đưa vào được<HelpTip label="Vì sao không đưa vào được">Trường chỉ đọc không hiện trong biểu mẫu.</HelpTip></div>
+                <div className="nav-label">Không đưa vào được</div>
                 {READONLY.map((f) => (
                   <div key={f.name} className={SF_OFF}>
                     <Icon d={f.d} size={15} className="text-faint flex-none" />
@@ -197,7 +174,7 @@ export default function FormBuilder() {
                     <span className="ml-auto text-xs whitespace-nowrap">{f.kind}</span>
                   </div>
                 ))}
-                <div className="nav-label flex items-center gap-1">Tự điền khi gửi<HelpTip label="Giải thích Tự điền khi gửi">Lấy từ tài khoản đang đăng nhập. Người điền không sửa được.</HelpTip></div>
+                <div className="nav-label">Tự điền khi gửi</div>
                 {AUTOFILL.map((n) => (
                   <div key={n} className={SF_OFF}>
                     <Icon d={I.lock} size={15} className="text-faint flex-none" />
@@ -323,7 +300,6 @@ export default function FormBuilder() {
                 </div>
                 <div className="pt-3 pb-5 px-6 flex gap-3 items-center">
                   <button className="btn primary" type="button">{submitLabel}</button>
-                  {submitHint ? <span className="text-xs text-muted">{submitHint}</span> : null}
                 </div>
               </section>
             </div>
@@ -341,7 +317,7 @@ export default function FormBuilder() {
                   </div>
                   {isRow ? (
                     <div className="af m-0">
-                      <span className="af-label inline-flex items-center gap-1">Ghi vào bảng<HelpTip>Mỗi lần gửi thành một dòng mới trong bảng. Luồng tự động có thể chạy khi có dòng mới.</HelpTip></span>
+                      <span className="af-label">Ghi vào bảng</span>
                       <Sel v="Hành chính › Văn phòng phẩm" label="Ghi vào bảng" />
                     </div>
                   ) : null}

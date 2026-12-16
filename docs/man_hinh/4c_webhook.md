@@ -13,7 +13,7 @@
 Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của một bảng thay đổi. Chỉ gửi tới máy chủ đã khai. Mỗi lần gửi đều được ký và ghi nhật ký.
 
 ## Bố cục
-- **Đầu trang:** tiêu đề "Webhook", "3 / 10 webhook của bảng", nút "Hướng dẫn" (ngăn kéo: mục đích, "Giới hạn an toàn", gọi thử), nút "Tạo webhook".
+- **Đầu trang:** tiêu đề "Webhook", "3 / 10 webhook của bảng", nút "Tạo webhook".
 - **Thanh công cụ bảng:** "Lưới · Tất cả phiếu", Lọc, Sắp xếp, Gom nhóm, Ẩn trường, Chia sẻ kiểu xem, "Webhook 3" (đang chọn).
 - **Danh sách webhook** (bảng, bấm một dòng để mở): "Báo hệ thống quản lý tài sản" (`tai_san`), "Đẩy tin sang Teams kênh Hành chính" (`teams_hanh_chinh`), "Báo sang kho vật tư" (POST tới `kho_vat_tu`, đã tự tắt). Cột:
   - Tên; Đích "phương thức · mã máy chủ › đường dẫn";
@@ -24,8 +24,8 @@ Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của một b
 - **Thẻ Sửa:**
   - khi tự tắt: ô cảnh báo "Webhook đã tự tắt" (có liên kết mở nhật ký gọi) và nút "Bật lại";
   - ô Tên, công tắc "Đang bật"; Phương thức, "Máy chủ đã khai" (chỉ hiện mã, chọn trong danh sách), Đường dẫn trên một hàng;
-  - công tắc "Dùng tên trường thay cho mã trong dữ liệu gửi" (gợi ý (?) có ví dụ);
-  - "Sự kiện nào gửi webhook?": nút chọn "Gửi mọi sự kiện" / "Tự chọn từng sự kiện". Chế độ mọi sự kiện ghi "Gửi mọi sự kiện của dòng, trường và kiểu xem trong bảng. Trường nhạy cảm vẫn không được gửi.";
+  - công tắc "Dùng tên trường thay cho mã trong dữ liệu gửi";
+  - "Sự kiện nào gửi webhook?": nút chọn "Gửi mọi sự kiện" / "Tự chọn từng sự kiện". Chế độ mọi sự kiện ghi "Trường nhạy cảm không bao giờ được gửi.";
   - 10 sự kiện có ô chọn, xếp ba cột Dòng, Trường, Kiểu xem: `rows.created`, `rows.updated` (lọc "Chỉ khi các trường này đổi…", ví dụ "Khi đổi: Trạng thái, Phụ trách"), `rows.deleted`, `field.created`, `field.updated`, `field.deleted`, `view.created`, `view.updated`, `view.deleted`, `view.rows_entered` ("Chọn kiểu xem…");
   - "Tiêu đề bổ sung" (gợi ý (?) về mã hóa): các cặp tên và giá trị, nút xóa, hàng trống để thêm;
   - "Ký và gửi lại": Khóa ký `whsec_••••••••3f2a` · trong kho bí mật · "Xoay khóa"; Tiêu đề ký `webhook-id · webhook-timestamp · webhook-signature`; Gửi lại khi lỗi; Tự tắt;
@@ -36,9 +36,8 @@ Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của một b
   - webhook đã tự tắt thì dòng tóm tắt thêm "· 5 sự kiện lỗi liên tiếp";
   - mở ra thì thấy Yêu cầu (có tiêu đề ký; giá trị `Authorization` hiện "••••••") và Phản hồi.
 - **Cột phải:**
-  - "Gọi thử": kết quả, yêu cầu, phản hồi; chưa gọi thì ghi "Chưa gọi thử." kèm câu hướng dẫn;
+  - "Gọi thử": kết quả, yêu cầu, phản hồi; chưa gọi thì ghi "Chưa gọi thử. Lần gọi thử không ghi vào nhật ký chính thức.";
   - "Mẫu dữ liệu gửi": JSON `rows.updated` theo tên trường hoặc mã trường: `table_id`, `group_id` (nhóm bảng), `unit_id` (đơn vị), `webhook_id`, `event_id`, `event_type`, `items` (Mã, Nội dung, Trạng thái, Mức độ, Phụ trách, Hạn của YC-0393) và `old_items`.
-- **"Giới hạn an toàn"** (4 dòng) nằm trong ngăn kéo Hướng dẫn.
 
 ## Dữ liệu
 - `webhook_subscriptions`: bảng nguồn, sự kiện, điều kiện (trường cần đổi, kiểu xem), mã máy chủ, đường dẫn, phương thức, cách đặt tên trường, khóa ký, số lần gửi lại, trạng thái, người tạo.
@@ -71,18 +70,14 @@ Báo cho hệ thống khác khi dòng, trường hoặc kiểu xem của một b
 - Chỉ gửi tới mã máy chủ đã khai. Không có ô URL tự do, chỉ có đường dẫn sau máy chủ.
 - Chú thích sự kiện: "“Dòng được sửa” chỉ gửi khi giá trị của các trường đã chọn thay đổi."
 - Chú thích tên trường: "Bật: "Trạng thái": "Chờ vật tư". Tắt: "field_1024": "Chờ vật tư"."
-- Tiêu đề bổ sung: "Giá trị tiêu đề lưu mã hóa và không đi theo khi xuất gói. Muốn dùng mã bí mật thì chọn từ kho bí mật."
+- Tiêu đề bổ sung (gợi ý (?)): "Giá trị tiêu đề lưu mã hóa và bị bỏ khi xuất gói."
 - Gửi lại khi lỗi: "Mỗi sự kiện gửi tối đa 5 lần: lần đầu và 4 lần gửi lại sau 1, 5, 15, 60 phút".
 - Tự tắt: "Khi 5 sự kiện liên tiếp đều lỗi, báo người tạo webhook".
 - Cảnh báo khi tự tắt: "Webhook đã tự tắt vì 5 sự kiện liên tiếp đều gửi lỗi. Xem nhật ký gọi để tìm nguyên nhân, rồi bấm Bật lại. Nhớ bấm Lưu sau khi bật."
-- Công tắc bật (gợi ý (?)): "Tắt thì sự kiện mới không được gửi; sự kiện đã xếp hàng vẫn ghi vào nhật ký là Bỏ qua."
-- Gọi thử: "Bấm “Gọi thử” để gửi một dữ liệu mẫu tới máy chủ đã khai và xem phản hồi. Lần gọi thử không ghi vào nhật ký chính thức."
+- Công tắc bật: tắt thì sự kiện mới không được gửi; sự kiện đã xếp hàng vẫn ghi vào nhật ký là Bỏ qua.
+- Gọi thử: "Chưa gọi thử. Lần gọi thử không ghi vào nhật ký chính thức."
 - Gọi thử vẫn lỗi: "Máy chủ <mã> vẫn trả lỗi. Chưa nên bật lại."
-- "Giới hạn an toàn" (ngăn kéo Hướng dẫn):
-  - "Chỉ gửi tới máy chủ đã khai trong cấu hình hệ thống.";
-  - "Không gửi trường nhạy cảm (như Lương), kể cả khi chọn “Gửi mọi sự kiện”.";
-  - "Tối đa 10 webhook mỗi bảng, 200 sự kiện mỗi lần gửi; dữ liệu lớn hơn được chia lô.";
-  - "Webhook chạy với quyền của người tạo, kiểm lại mỗi lần gửi."
+- Giới hạn an toàn: chỉ gửi tới máy chủ đã khai; không gửi trường nhạy cảm kể cả ở chế độ Gửi mọi sự kiện; tối đa 10 webhook mỗi bảng, 200 sự kiện mỗi lần gửi; webhook chạy với quyền của người tạo, kiểm lại mỗi lần gửi.
 - Webhook chỉ báo tin ra ngoài (ví dụ "Báo sang kho vật tư" là POST tới `kho_vat_tu`, không phải đồng bộ). Mọi kết nối nguồn ngoài vẫn chỉ đọc (D4, ADR 0005).
 
 ## Trạng thái

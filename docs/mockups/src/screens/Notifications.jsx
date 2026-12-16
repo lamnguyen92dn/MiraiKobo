@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, ConfirmDialog, EmptyState, HelpTip, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, ConfirmDialog, EmptyState, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -48,7 +48,7 @@ const MATRIX = [
   { label: 'Gói có bản cập nhật', app: true, mail: false, teams: false }
 ];
 const FREQ = [['instant', 'Ngay'], ['daily', 'Hằng ngày'], ['weekly', 'Hằng tuần'], ['never', 'Không gửi']];
-const FREQ_NOTE = { instant: 'Mỗi thông báo gửi một email ngay khi có.', daily: 'Gom các thông báo chưa đọc, gửi một email lúc 17:00 các ngày làm việc.', weekly: 'Gom các thông báo chưa đọc, gửi một email lúc 17:00 thứ Sáu.', never: 'Không gửi email. Thông báo chỉ hiện trong ứng dụng và Teams nếu đã chọn.' };
+const FREQ_NOTE = { instant: '', daily: 'Gửi lúc 17:00 các ngày làm việc.', weekly: 'Gửi lúc 17:00 thứ Sáu.', never: '' };
 const R = (d, a, hit, b, s, kind) => ({ d, a, hit, b, s, kind });
 const RESULTS = {
   room: { q: 'phòng họp', groups: [
@@ -145,19 +145,6 @@ function useNotifications() {
   };
 }
 
-const HELP = (
-  <>
-    <p>Màn này gộp hai phần mở từ thanh trên cùng: bảng thông báo (biểu tượng chuông) và hộp tìm kiếm chung (Ctrl K).</p>
-    <h3>Thông báo</h3>
-    <ul>
-      <li>Mỗi người chỉ thấy thông báo của mình. Bấm một thông báo để đánh dấu đã đọc và mở đối tượng.</li>
-      <li>Chọn kênh cho từng loại thông báo trong Cài đặt thông báo. Thông báo trong ứng dụng về hồ sơ không tắt được.</li>
-      <li>Email gom thông báo chưa đọc theo nhịp đã chọn, gửi từ MiraiKobo (thư tự động).</li>
-    </ul>
-    <h3>Tìm kiếm</h3>
-    <p>Tìm mục menu, trang, bảng, dòng, hồ sơ, người. Kết quả chỉ gồm những gì bạn có quyền xem; trường ẩn hoặc nhạy cảm không tìm được.</p>
-  </>
-);
 const KBD = 'inline-flex items-center justify-center min-w-5 h-5 px-1 border border-line-strong rounded-sm bg-white text-xs text-subtle font-mono';
 const Kbd = ({ children, label }) => <kbd className={KBD} aria-label={label}>{children}</kbd>;
 
@@ -167,7 +154,7 @@ export default function Notifications() {
     <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
       <main className="content">
         <div className="page">
-          <PageHeader title="Thông báo và tìm kiếm" help={HELP} />
+          <PageHeader title="Thông báo và tìm kiếm" />
           <div className="grid grid-cols-[400px_minmax(0,1fr)] gap-6 items-start">
             <section className="border border-line rounded-lg bg-white shadow-pop flex flex-col overflow-hidden" aria-label="Thông báo">
               <div className="flex items-center gap-2 h-12 px-4 border-b border-line">
@@ -248,7 +235,7 @@ export default function Notifications() {
                           <td>{m.label}</td>
                           <td className="text-center">
                             {m.lock ? (
-                              <span className="inline-flex items-center gap-1 text-xs text-muted">Luôn bật<HelpTip>Thông báo trong ứng dụng về hồ sơ không tắt được.</HelpTip></span>
+                              <span className="text-xs text-muted">Luôn bật</span>
                             ) : (
                               <input className="cb align-middle" type="checkbox" readOnly checked={m.app} aria-label={m.aApp} />
                             )}
@@ -266,7 +253,7 @@ export default function Notifications() {
                         <button key={f.label} className={f.cls} type="button" role="radio" aria-checked={f.on} onClick={f.pick}>{f.label}</button>
                       ))}
                     </div>
-                    <span className="af-hint">{freqNote}</span>
+                    {freqNote ? <span className="text-xs text-muted">{freqNote}</span> : null}
                   </div>
                   <div className="flex items-center gap-2 px-4 py-3 border-t border-line">
                     <button className="btn" type="button" onClick={toggleSettings}>Quay lại</button>

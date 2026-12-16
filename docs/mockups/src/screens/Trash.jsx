@@ -1,6 +1,6 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, ConfirmDialog, EmptyState, HelpTip, Tip, Toast, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, ConfirmDialog, EmptyState, HelpTip, Toast, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -129,22 +129,6 @@ function useTrash() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Thùng rác</h3>
-    <p>Mục đã xóa nằm trong thùng rác 72 giờ, quá hạn thì xóa hẳn. Chỉ quản trị viên đổi được thời hạn trong Cài đặt hệ thống.</p>
-    <ul>
-      <li>Bạn chỉ thấy mục của đơn vị mình.</li>
-      <li>Mục bên trong một nhóm bảng đã xóa chỉ khôi phục được sau khi khôi phục nhóm bảng.</li>
-      <li>Luồng khôi phục về trạng thái Nháp; gói được cài lại cùng dữ liệu cũ.</li>
-      <li>Nguồn ngoài (CSDL nhân sự) chỉ đọc nên không có thùng rác.</li>
-    </ul>
-    <h3>Ảnh chụp</h3>
-    <p>Ảnh chụp gồm cấu hình và dữ liệu các bảng nội bộ liên quan, không gồm dữ liệu nguồn ngoài. Mỗi ảnh giữ 30 ngày rồi tự xóa, dù tự động hay chụp tay.</p>
-    <p>Hệ thống tự chụp trước khi đổi kiểu trường, nhập dữ liệu, cập nhật hoặc gỡ gói để quay lại được.</p>
-    <p>Khôi phục ảnh chụp dựng một bản sao mới; bản đang dùng không bị đổi.</p>
-  </>
-);
 const TH = 'text-left';
 
 export default function Trash() {
@@ -156,7 +140,6 @@ export default function Trash() {
           <PageHeader
             crumbs={["Phòng Tổng hợp", ["Bảng dữ liệu", "#/Tables"]]}
             title="Thùng rác và ảnh chụp"
-            help={HELP}
             tabs={
               <div className="tabs" role="tablist" aria-label="Thùng rác và ảnh chụp">
                 {(tabs || []).map((t) => (
@@ -168,7 +151,7 @@ export default function Trash() {
           {isTrash ? (
             <div className="grid grid-cols-[272px_minmax(0,1fr)] gap-4 items-start">
               <nav className="border border-line rounded-lg bg-white p-2 flex flex-col gap-px" aria-label="Chọn nơi xem thùng rác">
-                <div className="nav-label pt-1 flex items-center gap-1">Đơn vị<HelpTip label="Nguồn ngoài">Nguồn ngoài (CSDL nhân sự) chỉ đọc nên không có thùng rác.</HelpTip></div>
+                <div className="nav-label pt-1">Đơn vị</div>
                 {(apps || []).map((a) => (
                   <button key={a.name} className={a.cls} type="button" onClick={a.pick} title={a.tip} aria-current={a.on || undefined}>
                     <Icon d={a.d} size={15} className="flex-none" />
@@ -231,7 +214,7 @@ export default function Trash() {
           {isSnap ? (
             <div className="grid grid-cols-[272px_minmax(0,1fr)] gap-4 items-start">
               <nav className="border border-line rounded-lg bg-white p-2 flex flex-col gap-px" aria-label="Chọn thứ cần chụp">
-                <div className="nav-label pt-1 flex items-center gap-1">Chụp gì<HelpTip label="Ảnh chụp gồm gì">Ảnh chụp tự xóa sau 30 ngày. Dữ liệu nguồn ngoài không nằm trong ảnh chụp.</HelpTip></div>
+                <div className="nav-label pt-1">Chụp gì</div>
                 {(targets || []).map((a) => (
                   <button key={a.name} className={a.cls} type="button" onClick={a.pick} aria-current={a.on || undefined}>
                     <Icon d={a.d} size={15} className="flex-none" />
@@ -242,7 +225,7 @@ export default function Trash() {
               </nav>
               <section className="table-card border border-line rounded-lg bg-white min-w-0" aria-label="Ảnh chụp">
                 <div className="flex items-center gap-3 flex-wrap px-4 py-3 border-b border-line">
-                  <h2 className="m-0 text-base font-semibold text-strong inline-flex items-center gap-1.5">Ảnh chụp của {tg.name}<HelpTip label="Ảnh chụp gồm gì">{tg.desc} Mỗi ảnh chụp giữ 30 ngày.</HelpTip></h2>
+                  <h2 className="m-0 text-base font-semibold text-strong inline-flex items-center gap-1.5">Ảnh chụp của {tg.name}<HelpTip label="Ảnh chụp gồm gì">{tg.desc} Không gồm dữ liệu nguồn ngoài.</HelpTip></h2>
                   <span className="grow" />
                   <label className="flex items-center gap-2">
                     <span className="text-sm text-muted whitespace-nowrap">Tên ảnh chụp</span>
@@ -284,9 +267,7 @@ export default function Trash() {
                             <span className="font-medium text-strong">{x.name}</span>
                             {x.isAuto ? <span className="chip chip-plain">Tự động</span> : null}
                             {x.isRestored ? (
-                              <Tip content={`Đã khôi phục thành ${tg.noun} mới “${tg.short} (khôi phục 04/12)”. Luồng tự động trong bản sao ở trạng thái Nháp.`}>
-                                <span className="chip chip-ok" tabIndex={0}>Đã khôi phục</span>
-                              </Tip>
+                              <span className="chip chip-ok">Đã khôi phục</span>
                             ) : null}
                           </span>
                         </td>

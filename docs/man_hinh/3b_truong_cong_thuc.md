@@ -10,7 +10,7 @@
 Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt cấu hình riêng của từng kiểu, đặt quyền theo trường. Viết công thức bằng trình soạn có gợi ý và báo lỗi ngay khi gõ (D5).
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tên bảng "Danh mục phòng họp", nút "Hướng dẫn" (kiểu trường nhập tay và tính toán, bắt buộc, liên kết tới bảng đồng bộ, trình soạn công thức).
+- **Đầu trang:** "Phòng Tổng hợp › Bảng dữ liệu › Hành chính", tên bảng "Danh mục phòng họp".
 - **Lưới thu gọn:** dòng "Lưới · Tất cả phòng · Lọc 3 · Gom nhóm 1 · Ẩn 3 trường" (Bảo trì đến, Lịch đặt phòng, Ghi chú nội bộ); 7 phòng như 3a; cột "+" đang được chọn.
 - **Hộp "Tạo trường"** có hai thẻ Cơ bản và Nâng cao. Chân hộp có nút "Hủy" và "Tạo trường".
 - **Thẻ Cơ bản:**
@@ -18,8 +18,8 @@ Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt c
   - ô chọn kiểu: danh sách có ô "Tìm kiểu trường" và 29 kiểu kèm biểu tượng (Văn bản một dòng, Văn bản dài, Liên kết tới bảng, Số, Tiền tệ, Phần trăm, Đánh giá, Đúng / sai, Ngày, Ngày giờ, Thời lượng, URL, Email, Tệp, Chọn một, Chọn nhiều, Số điện thoại, Người, Nút, Công thức, Đếm, Tổng hợp, Tra cứu, Tạo lúc, Tạo bởi, Sửa lần cuối lúc, Sửa lần cuối bởi, UUID, Số tự tăng);
   - phần cấu hình theo kiểu (bảng dưới);
   - hai công tắc chung cho mọi kiểu:
-    - "Bắt buộc": "Không lưu được dòng khi trường này trống." (các đường nhập áp dụng nằm trong Hướng dẫn). Với trường tính toán (công thức, đếm, tổng hợp, tra cứu, tạo/sửa lúc/bởi, UUID, số tự tăng) công tắc bị khóa, chữ nhỏ "Trường tính toán do hệ thống điền.";
-    - "Cho trợ lý đọc trường này", mặc định bật. Chữ nhỏ ở trường công thức: "Trả lời câu như “phòng nào đang trống”"; ở kiểu khác: "Tắt với trường nhạy cảm để trợ lý bỏ qua trường này.";
+    - "Bắt buộc": với trường tính toán (công thức, đếm, tổng hợp, tra cứu, tạo/sửa lúc/bởi, UUID, số tự tăng) công tắc bị khóa kèm gợi ý "Không áp dụng cho trường tính toán";
+    - "Cho trợ lý đọc trường này", mặc định bật;
   - nút "+ Thêm mô tả".
   - Nút "Tạo trường" bị khóa khi công thức đang lỗi (gợi ý "Sửa lỗi công thức trước khi tạo trường").
 - **Thẻ Nâng cao:**
@@ -42,7 +42,7 @@ Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt c
 | Đếm | "Đếm các dòng liên kết qua trường", dòng "Xem trước · Phòng họp 3A: 27 lượt đặt" |
 | Tổng hợp | Trường liên kết, "Chọn trường để tổng hợp", "Hàm tổng hợp" (ví dụ avg) |
 | Chọn một, Chọn nhiều | Danh sách lựa chọn kéo để sắp xếp, có màu; "+ Thêm lựa chọn" |
-| Kiểu khác (kể cả Tiền tệ, Phần trăm, Ngày giờ) | "Giá trị mặc định". Gợi ý của kiểu (nhập tay hay hệ thống tự điền) hiện khi rê chuột ở danh sách kiểu |
+| Kiểu khác (kể cả Tiền tệ, Phần trăm, Ngày giờ) | "Giá trị mặc định" |
 
 ## Dữ liệu
 - `dataset_fields`: kiểu, tên, thứ tự, cấu hình (lựa chọn, định dạng, công thức), cờ bắt buộc, cờ nhạy cảm, cờ cho trợ lý đọc, quyền theo vai trò (§5 G1).
@@ -75,9 +75,7 @@ Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt c
 | Đổi kiểu một trường đã có dữ liệu | Người quản lý bảng | Chạy nền qua hàng đợi, tự chụp ảnh bảng trước khi đổi (§8, 4a) |
 
 ## Quy tắc và thông báo
-- Gợi ý theo kiểu:
-  - trường thường: "Nhập trên lưới, biểu mẫu hoặc qua API.";
-  - trường hệ thống (Tạo lúc, Tạo bởi, Sửa lần cuối lúc, Sửa lần cuối bởi, UUID, Số tự tăng): "Hệ thống tự điền, không sửa tay được."
+- Trường thường nhập trên lưới, biểu mẫu hoặc qua API; trường hệ thống (Tạo lúc, Tạo bởi, Sửa lần cuối lúc, Sửa lần cuối bởi, UUID, Số tự tăng) do hệ thống tự điền, không sửa tay được.
 - Công thức chỉ dịch từ cây cú pháp. Hàm phải nằm trong danh sách trắng, giá trị luôn là tham số. Có giới hạn độ sâu và thời gian chạy.
 - Công thức sai báo lỗi đúng chỗ ngay khi gõ, và không tạo được trường:
   - gạch chân đỏ đúng đoạn sai trong ô mã;
@@ -85,13 +83,13 @@ Thêm và cấu hình trường của bảng nội bộ: chọn kiểu, đặt c
   - chip "Lỗi ở dòng 1, cột 10"; nút "Tạo trường" khóa với gợi ý "Sửa lỗi công thức trước khi tạo trường".
 - Không cho tạo vòng phụ thuộc giữa các trường công thức.
 - Xem trước kết quả trên 5 dòng đầu của kiểu xem đang mở (§4.3), tính lại mỗi khi công thức đổi. Lỗi thì không xem trước.
-- "Bắt buộc" khóa với trường tính toán: "Trường tính toán do hệ thống điền."
+- "Bắt buộc" khóa với trường tính toán (gợi ý "Không áp dụng cho trường tính toán").
 - Liên kết:
   - "Giới hạn lựa chọn theo kiểu xem": "Chỉ để gọn danh sách chọn, không phải quyền";
-  - "Có thể liên kết tới bảng đồng bộ chỉ đọc, như bảng Nhân viên."
+  - có thể liên kết tới bảng đồng bộ chỉ đọc, như bảng Nhân viên.
 - Thẻ Nâng cao:
-  - "Đánh chỉ mục": "Lọc nhanh hơn nhiều, nhưng thêm, sửa, xóa dòng chậm hơn";
-  - "Không cho trùng giá trị": "Báo lỗi khi nhập giá trị đã có";
+  - "Đánh chỉ mục": "Lọc nhanh hơn; thêm, sửa dòng chậm hơn";
+  - "Không cho trùng giá trị": báo lỗi khi nhập giá trị đã có;
   - "Trường nhạy cảm": "Mặc định ẩn với mọi vai trò trừ người quản lý bảng".
 - Quyền theo trường (ẩn, chỉ đọc, sửa được) do máy chủ áp ở mọi đường đọc (§4.5 bước 5).
 

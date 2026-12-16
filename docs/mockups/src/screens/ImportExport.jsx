@@ -1,6 +1,6 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Stepper, ConfirmDialog, HelpTip, Tip, Toast, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, Stepper, ConfirmDialog, Toast, Icon, IC } from "../shared/ui.jsx";
 
 const I = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -167,25 +167,6 @@ function useImportExport() {
   };
 }
 
-const HELP = (
-  <>
-    <h3>Nhập dữ liệu</h3>
-    <p>Nhập từ CSV, Excel, JSON hoặc dán từ bảng tính vào một bảng nội bộ có sẵn hoặc một bảng mới trong nhóm bảng Hành chính.</p>
-    <ul>
-      <li>Tệp tối đa 15 MB, mỗi lần tối đa 5.000 dòng.</li>
-      <li>Dữ liệu chưa được ghi cho tới khi bấm Nhập. Ô nào không đọc được sẽ hiện ở bước Kết quả.</li>
-      <li>Giá trị không có trong lựa chọn thì để trống, không tự thêm lựa chọn mới.</li>
-      <li>Trước khi nhập, hệ thống luôn chụp ảnh nhóm bảng (giữ 30 ngày). Hoàn tác đưa các dòng vừa nhập vào thùng rác thành một mục, khôi phục được trong 72 giờ.</li>
-      <li>Bảng đồng bộ từ nguồn ngoài (Nhân viên, Phòng ban) chỉ đọc nên không nhập vào được.</li>
-    </ul>
-    <h3>Xuất dữ liệu</h3>
-    <p>Xuất cả bảng hoặc một kiểu xem; bộ lọc, sắp xếp, trường ẩn của kiểu xem được giữ nguyên.</p>
-    <ul>
-      <li>Tới 5.000 dòng thì tải ngay. Nhiều hơn thì xuất chạy nền, xong sẽ gửi tệp vào Thông báo.</li>
-      <li>Tệp xuất giữ 7 ngày trong Lịch sử xuất.</li>
-    </ul>
-  </>
-);
 const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
 // Ô chọn tĩnh của mockup.
 const Sel = ({ v, label, sm }) => (
@@ -228,7 +209,6 @@ export default function ImportExport() {
           <PageHeader
             crumbs={["Phòng Tổng hợp", ["Bảng dữ liệu", "#/Tables"], "Hành chính"]}
             title="Nhập và xuất dữ liệu"
-            help={HELP}
             tabs={
               <div className="tabs" role="tablist" aria-label="Nhập và xuất">
                 {(tabs || []).map((t) => (
@@ -275,7 +255,6 @@ export default function ImportExport() {
                           <label className="af m-0 max-w-105">
                             <span className="af-label">Tên bảng mới trong nhóm bảng Hành chính</span>
                             <input className="input" defaultValue="Yêu cầu sửa chữa T11" readOnly />
-                            <span className="af-hint">Kiểu trường được đoán từ dữ liệu (văn bản, số, ngày, chọn một…). Đổi được sau khi nhập.</span>
                           </label>
                         ) : null}
                       </div>
@@ -299,14 +278,13 @@ export default function ImportExport() {
                           <div className="w-full min-h-24 border border-line-strong rounded-md py-2 px-2.5 font-mono text-xs leading-[1.6] text-fg bg-white box-border whitespace-pre overflow-x-auto" role="textbox" aria-label="Dữ liệu dán" aria-readonly="true">
                             {"Mã\tNội dung\tVị trí\tMức độ\tHạn\tNgười phụ trách\nYC-0369\tThay ổ cắm phòng họp 2B\tTầng 2\tThường\t28/11/2026\tĐỗ Văn Long\nYC-0370\tSửa tay nắm cửa phòng khách tầng 1\tTầng 1\tKhẩn\t27/11/2026\tĐỗ Văn Long"}
                           </div>
-                          <span className="af-hint">Chép các ô trong bảng tính rồi dán vào đây. Mỗi lần tối đa 5.000 dòng.</span>
+                          <span className="af-hint">Tối đa 5.000 dòng mỗi lần.</span>
                         </div>
                       ) : null}
                       <Opts items={opts} />
                       <label className="flex items-center gap-2 text-sm">
                         <input className="switch" type="checkbox" checked={header} onChange={toggleHeader} />
                         <span>Dòng đầu là tiêu đề</span>
-                        <HelpTip>Tắt thì dòng đầu được nhập như dữ liệu, cột đặt tên Trường 1, Trường 2…</HelpTip>
                       </label>
                       <div className="flex gap-3 flex-wrap items-center text-xs text-muted border-t border-line pt-3">
                         <span>Đã xử lý</span>
@@ -319,7 +297,7 @@ export default function ImportExport() {
                   {s3 ? (
                     <>
                       <div className="flex items-center gap-2">
-                        <h2 className={H + " inline-flex items-center gap-1"}>Xem trước<HelpTip>Ô nào không đọc được sẽ hiện ở bước Kết quả. Dữ liệu chưa được ghi cho tới khi bấm Nhập.</HelpTip></h2>
+                        <h2 className={H}>Xem trước</h2>
                         <span className="ml-auto text-xs text-muted">{pvNote}</span>
                       </div>
                       <div className="border border-line rounded-md overflow-hidden">
@@ -344,7 +322,7 @@ export default function ImportExport() {
                     <>
                       {toExisting ? (
                         <>
-                          <h2 className={H + " inline-flex items-center gap-1"}>Ánh xạ cột vào bảng {tableName}<HelpTip>Đã tự ghép cột trong tệp với trường trong bảng theo tên. Đổi được ở dưới. Ô không hợp kiểu sẽ để trống.</HelpTip></h2>
+                          <h2 className={H}>Ánh xạ cột vào bảng {tableName}</h2>
                           <div className="border border-line rounded-md overflow-hidden">
                             <table className="table w-full table-fixed">
                               <colgroup><col className="w-36" /><col className="w-8" /><col /><col className="w-[38%]" /></colgroup>
@@ -361,12 +339,12 @@ export default function ImportExport() {
                               </tbody>
                             </table>
                           </div>
-                          <p className="text-xs text-muted m-0">Trường tính toán không nhận dữ liệu nhập: <b className="font-medium text-fg">Số ngày quá hạn</b>, <b className="font-medium text-fg">Tình trạng</b> tự tính lại sau khi nhập.</p>
+                          <p className="text-xs text-muted m-0">Trường tính toán tự tính lại sau khi nhập: <b className="font-medium text-fg">Số ngày quá hạn</b>, <b className="font-medium text-fg">Tình trạng</b>.</p>
                         </>
                       ) : null}
                       {toNew ? (
                         <>
-                          <h2 className={H + " inline-flex items-center gap-1"}>Kiểu trường cho bảng mới<HelpTip>Đoán từ 126 dòng. Cột đầu tiên thành trường chính.</HelpTip></h2>
+                          <h2 className={H}>Kiểu trường cho bảng mới</h2>
                           <div className="border border-line rounded-md overflow-hidden">
                             <table className="table w-full table-fixed">
                               <colgroup><col className="w-36" /><col className="w-8" /><col /><col className="w-[38%]" /></colgroup>
@@ -387,12 +365,12 @@ export default function ImportExport() {
                       ) : null}
                       <div className="flex flex-col gap-3 border-t border-line pt-3">
                         <div className="flex items-center gap-2 text-sm">
-                          <span className="flex-1 inline-flex items-center gap-1">Tự chụp ảnh “Trước khi nhập {srcName}” trước khi nhập<HelpTip>Hệ thống chụp nhóm bảng Hành chính để quay lại nếu nhập sai. Ảnh giữ 30 ngày.</HelpTip></span>
+                          <span className="flex-1">Tự chụp ảnh “Trước khi nhập {srcName}” (giữ 30 ngày)</span>
                           <span className="chip chip-plain">Luôn bật</span>
                         </div>
                         <label className="flex items-start gap-2 text-sm">
                           <input className="switch mt-px" type="checkbox" checked={runFlows} onChange={toggleFlows} />
-                          <span className="flex flex-col"><span>Chạy luồng “Khi dòng được thêm” cho các dòng nhập</span><span className="text-xs text-muted">Mặc định tắt để 126 dòng nhập không kích hoạt luồng 126 lần.</span></span>
+                          <span className="flex flex-col"><span>Chạy luồng “Khi dòng được thêm” cho các dòng nhập</span><span className="text-xs text-muted">Bật sẽ kích hoạt luồng 126 lần.</span></span>
                         </label>
                       </div>
                     </>
@@ -422,9 +400,7 @@ export default function ImportExport() {
                       <div className="flex gap-2 flex-wrap">
                         <button className="btn sm" type="button"><Icon d={I.download} />Tải báo cáo lỗi (CSV)</button>
                         <a className="btn sm" href="#/Tables">Mở bảng</a>
-                        <Tip content="Đưa cả 123 dòng vào thùng rác thành một mục, khôi phục được trong 72 giờ.">
-                          <button className="btn sm danger-outline" type="button" onClick={askUndo} disabled={undone}>Hoàn tác lần nhập</button>
-                        </Tip>
+                        <button className="btn sm danger-outline" type="button" onClick={askUndo} disabled={undone}>Hoàn tác lần nhập</button>
                       </div>
                     </>
                   ) : null}
@@ -441,7 +417,6 @@ export default function ImportExport() {
                     <div key={x.k} className="contents"><dt className="text-muted">{x.k}</dt><dd className="m-0 text-fg font-medium [overflow-wrap:anywhere]">{x.v}</dd></div>
                   ))}
                 </dl>
-                <p className="text-xs text-muted m-0 border-t border-line pt-3">Bạn có thể đóng trang trong khi nhập. Xong sẽ có thông báo.</p>
               </aside>
             </div>
           ) : null}
@@ -449,7 +424,7 @@ export default function ImportExport() {
             <div className="grid grid-cols-[minmax(0,1fr)_300px] gap-4 items-start">
               <section className="border border-line rounded-lg bg-white min-w-0" aria-label="Xuất dữ liệu">
                 <div className="p-4 flex flex-col gap-2">
-                  <h2 className="m-0 text-base font-semibold text-strong inline-flex items-center gap-1">Xuất Yêu cầu sửa chữa<HelpTip>Chọn kiểu xem để xuất. Bộ lọc, sắp xếp, trường ẩn của kiểu xem được giữ nguyên.</HelpTip></h2>
+                  <h2 className="m-0 text-base font-semibold text-strong">Xuất Yêu cầu sửa chữa</h2>
                   <div className="flex flex-col gap-px -mx-2.5" role="radiogroup" aria-label="Nguồn xuất">
                     {(views || []).map((v) => (
                       <button key={v.id} className={v.cls} type="button" role="radio" aria-checked={v.on} onClick={v.pick}>
@@ -474,18 +449,17 @@ export default function ImportExport() {
                     <label className="flex items-center gap-2 text-sm">
                       <input className="switch" type="checkbox" checked={incId} onChange={toggleIncId} />
                       <span>Kèm mã dòng</span>
-                      <HelpTip>Thêm cột mã dòng nội bộ, tiện khi nhập ngược lại.</HelpTip>
                     </label>
                   </div>
                   <div className="callout info">
                     <Icon d={IC.info} />
-                    <span>Chỉ xuất dòng và trường bạn được thấy: bộ lọc của kiểu xem, phạm vi dòng của đơn vị, trường nhạy cảm bị bỏ nếu bạn không có quyền. Mỗi lần xuất được ghi nhật ký.</span>
+                    <span>Chỉ xuất dòng và trường bạn có quyền thấy; trường nhạy cảm bị bỏ qua. Mỗi lần xuất được ghi nhật ký.</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 px-4 py-3 border-t border-line">
                   {expIdle ? (
                     <>
-                      <span className="flex-1 text-xs text-muted">Tới 5.000 dòng thì tải ngay. Nhiều hơn thì xuất chạy nền, xong sẽ gửi tệp vào Thông báo.</span>
+                      <span className="flex-1 text-xs text-muted">Tới 5.000 dòng tải ngay; nhiều hơn chạy nền và gửi tệp vào Thông báo.</span>
                       <button className="btn primary" type="button" onClick={startExp}><Icon d={I.download} />Xuất</button>
                     </>
                   ) : null}

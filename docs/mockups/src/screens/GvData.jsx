@@ -1,6 +1,6 @@
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Badge, HelpTip, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, Badge, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -169,28 +169,6 @@ const LINKS = [
 const RANGE0 = D(1, 10), RANGE1 = D(1, 1, 2027);
 const pos = (t) => Math.round(((t - RANGE0) / (RANGE1 - RANGE0)) * 10000) / 100;
 
-const HELP = (
-  <>
-    <h3>Bảng Công việc</h3>
-    <p>Công việc giao cho các phòng: người chủ trì, hạn, tiến độ và tình trạng thời hạn. Bảng của gói khác (Dự án, Báo cáo tuần, Hồ sơ K) mở ở màn của gói đó.</p>
-    <p>Trạng thái chỉ đổi qua quy trình: ô Trạng thái trên lưới chỉ đọc, thẻ ở kiểu xem Theo trạng thái không kéo được.</p>
-    <h3>Tình trạng thời hạn</h3>
-    <p>Bấm tiêu đề cột ƒ Tình trạng thời hạn để mở hoặc đóng trình soạn công thức. Công thức kiểm theo thứ tự:</p>
-    <ol>
-      <li>Đã hủy: Đã kết thúc.</li>
-      <li>Hoàn thành sau Hạn: Hoàn thành muộn (vẫn đếm là quá hạn).</li>
-      <li>Hoàn thành: Đã kết thúc.</li>
-      <li>Hôm nay sau Hạn: Quá hạn.</li>
-      <li>% thời gian còn lại không quá Ngưỡng cảnh báo: Sắp hết thời lượng; còn lại: Bình thường.</li>
-    </ol>
-    <p>% thời gian còn lại: Hạn không sau Bắt đầu thì 0; kẹp trong 0 đến 100, làm tròn 2 chữ số.</p>
-    <h3>Ngưỡng cảnh báo</h3>
-    <p>Là cài đặt gói theo đơn vị. Chọn một mức chỉ xem trước các dòng đổi tình trạng, chưa ghi. "Đặt riêng cho phòng" ghi giá trị cho phòng; đơn vị con chưa đặt riêng kế thừa giá trị mới.</p>
-    <h3>Phạm vi dòng</h3>
-    <p>Người xem thấy việc của đơn vị mình và cấp dưới. Chuyên viên chỉ thấy việc mình là Chủ trì hoặc Phối hợp.</p>
-  </>
-);
-
 function useGvData() {
   const [state, setState] = useMergeState(() => ({ view: 'grid', thr: SAVED, sel: 0, ed: true, who: 'Phạm Thu Hà', chips: ['Đơn vị là Phòng Tổng hợp', 'Hạn từ 01/10/2026'] }));
 
@@ -288,7 +266,6 @@ export default function GvData() {
             crumbs={["Giao việc"]}
             title="Công việc"
             status={<Badge>Thuộc gói Giao việc</Badge>}
-            help={HELP}
             actions={
               <>
                 <button className="btn" type="button"><Icon d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />Quyền</button>
@@ -515,10 +492,7 @@ export default function GvData() {
             ) : null}
             <section className={PANEL + ' p-4 flex flex-col gap-3'}>
               <div className="flex flex-col gap-0.5">
-                <div className="flex items-center gap-1.5">
-                  <h2 className={H2}>Ngưỡng cảnh báo · Phòng Tổng hợp</h2>
-                  <HelpTip label="Về ngưỡng cảnh báo" align="end">Cài đặt gói theo đơn vị. Chọn một mức để xem trước các dòng đổi tình trạng trước khi lưu.</HelpTip>
-                </div>
+                <h2 className={H2}>Ngưỡng cảnh báo · Phòng Tổng hợp</h2>
                 <span className="text-xs text-muted">Kế thừa 25% của Công ty Demo</span>
               </div>
               <div className="segmented" role="radiogroup" aria-label="Ngưỡng cảnh báo">
