@@ -238,26 +238,6 @@ const groupBy = (ls, key, names) => {
 const bars = (rows, label) => rows.map((r) => { const p = r.d / r.t * 100; return { name: label(r.k), frac: r.d + '/' + r.t, pct: Math.round(p) + '%', w: p.toFixed(1) + '%', tip: label(r.k) + ': ' + r.d + '/' + r.t + ' việc hoàn thành = ' + nf(p) + '%' }; });
 const noop = () => {};
 
-const HELP = (
-  <>
-    <h3>Tiến độ dự án</h3>
-    <p>Tiến độ = số việc chi tiết đã được duyệt Hoàn thành / số việc không Ngừng. Việc đã 100% nhưng còn chờ duyệt chưa được tính.</p>
-    <h3>Tình trạng tiến độ</h3>
-    <dl>
-      <dt>Chưa triển khai</dt><dd>Dự án Nháp, Chờ duyệt hoặc Đã hủy</dd>
-      <dt>Đúng tiến độ</dt><dd>Đã hoàn thành, hoặc còn trên 25% thời lượng</dd>
-      <dt>Cần chú ý</dt><dd>Còn không quá 25% thời lượng (ngưỡng cảnh báo của phòng)</dd>
-      <dt>Rủi ro cao</dt><dd>Đã quá hạn</dd>
-    </dl>
-    <h3>Đi sâu vào dự án</h3>
-    <p>Bấm một ô số để mở danh sách việc chi tiết lọc sẵn; bấm lại để đóng. Khi gộp nhiều dự án, phần trăm theo KNL và theo người cộng tử số, mẫu số rồi mới chia.</p>
-    <h3>Việc chi tiết của dự án đã duyệt</h3>
-    <p>Việc chi tiết bị khóa. Muốn thêm, sửa hoặc xóa việc, Lãnh đạo phòng mở lại hồ sơ Đề nghị dự án để Chủ trì điều chỉnh và gửi duyệt lại.</p>
-    <h3>Vai trò</h3>
-    <p>Chỉ Chủ trì dự án báo cáo tiến độ, xin gia hạn và đề nghị nghiệm thu. Lãnh đạo phòng rà soát báo cáo tuần, xuất Excel và duyệt hồ sơ.</p>
-  </>
-);
-
 // Thanh tiến độ.
 function Bar({ w, cls = 'bg-primary', h = 'h-1.5', tip }) {
   return <span className={`${BAR} ${h}`} title={tip}><i className={`${BAR_I} ${cls}`} style={{ width: w }} /></span>;
@@ -478,8 +458,6 @@ export default function GvProjects() {
               crumbs={['Giao việc', ['Tổng quan dự án', goOv], ['Danh sách dự án', goList], 'DA-07']}
               title={head.title}
               status={<Badge tone="info">Đang thực hiện</Badge>}
-              help={HELP}
-              helpTitle="Hướng dẫn: Dự án"
               actions={<>
                 <span className="text-xs text-muted">Xem trước với</span>
                 <div className="segmented" role="radiogroup" aria-label="Xem trước với vai trò">
@@ -496,8 +474,6 @@ export default function GvProjects() {
               crumbs={['Giao việc']}
               title={head.title}
               meta={<span>Phòng Tổng hợp · năm 2026{head.n != null ? ` · ${head.n} dự án` : ''}</span>}
-              help={HELP}
-              helpTitle="Hướng dẫn: Dự án"
               actions={newBtn}
               tabs={topTabs}
             />
@@ -508,7 +484,7 @@ export default function GvProjects() {
               <div className="flex flex-col gap-0.5 p-3 min-w-0"><dt className="text-xs text-muted">Thời gian</dt><dd className="m-0 text-sm font-semibold text-strong tabular-nums">02/03/2026 → 31/12/2026</dd></div>
               <div className="flex flex-col gap-0.5 p-3 min-w-0"><dt className="text-xs text-muted">Tiến độ thực tế</dt><dd className="m-0 text-sm font-semibold text-strong tabular-nums">{det.prT}</dd></div>
               <div className="flex flex-col gap-0.5 p-3 min-w-0"><dt className="text-xs text-muted">Việc chi tiết</dt><dd className="m-0 text-sm font-semibold text-strong tabular-nums">{det.done}/{det.total} hoàn thành</dd></div>
-              <div className="flex flex-col gap-0.5 p-3 min-w-0"><dt className="text-xs text-muted">Tình trạng tiến độ</dt><dd className="m-0 flex items-center gap-2 min-w-0"><Tip content={det.hWhy}><span className={`${CHIP.amber} dot`} tabIndex={0}>Cần chú ý</span></Tip><small className="text-xs text-muted truncate">{det.hWhy}</small></dd></div>
+              <div className="flex flex-col gap-0.5 p-3 min-w-0"><dt className="text-xs text-muted">Tình trạng tiến độ</dt><dd className="m-0 flex items-center gap-2 min-w-0"><span className={`${CHIP.amber} dot`}>Cần chú ý</span><small className="text-xs text-muted truncate">{det.hWhy}</small></dd></div>
             </dl>
           ) : null}
           {isOv ? (
@@ -631,7 +607,6 @@ export default function GvProjects() {
                 <div className="p-4 border-t border-line">
                   <div className="flex items-center gap-2 mb-1.5">
                     <h3 className={HD}>Xu hướng tiến độ theo tuần</h3>
-                    <HelpTip label="Nguồn số liệu">Bảng Tiến độ dự án theo tuần, chụp 07:00 thứ Hai.</HelpTip>
                     <span className="ml-auto text-xs text-muted">Tuần 30/11 – 06/12: <b className="text-strong tabular-nums">{dd.last}</b></span>
                   </div>
                   <div className="relative">
@@ -756,7 +731,6 @@ export default function GvProjects() {
                       <div className="flex flex-col gap-1.5 px-4 py-3 border-t border-line">
                         <div className="flex items-center gap-1.5 text-sm">
                           <span className="text-muted">Tiến độ thực tế</span>
-                          <HelpTip label="Cách tính tiến độ">Tính theo số việc chi tiết đã hoàn thành ({det.done}/{det.eff} việc).</HelpTip>
                           <b className="ml-auto font-semibold text-strong tabular-nums">{det.prT}</b>
                         </div>
                         <Bar w={det.prW} h="h-2" />
@@ -791,7 +765,7 @@ export default function GvProjects() {
                     <div className={PH}>
                       <h2 className={HD}>Việc chi tiết</h2><span className="tab-count">18</span>
                       <span className="chip chip-plain"><Icon d={ICON_LOCK} size={12} />Đã khóa</span>
-                      <HelpTip label="Vì sao việc chi tiết bị khóa">Dự án đã được duyệt nên việc chi tiết bị khóa. Muốn thêm, sửa hoặc xóa việc, Lãnh đạo phòng mở lại hồ sơ Đề nghị dự án để Chủ trì điều chỉnh và gửi duyệt lại.</HelpTip>
+                      <HelpTip label="Vì sao việc chi tiết bị khóa">Dự án đã duyệt nên việc chi tiết bị khóa. Lãnh đạo phòng mở lại hồ sơ Đề nghị dự án để điều chỉnh.</HelpTip>
                       {isLd ? <a className="btn sm ml-auto" href="#/GvProjectFlow">Mở lại để điều chỉnh</a> : null}
                     </div>
                     <table className={`${TBL} small`}>
@@ -861,7 +835,6 @@ export default function GvProjects() {
                   <section className={PANEL} aria-label="Kiểm tra phân bổ">
                     <div className={PH}>
                       <h2 className={HD}>Kiểm tra phân bổ</h2>
-                      <HelpTip label="Quy tắc phân bổ" align="end">Mỗi KNL phải có tổng tỷ lệ bằng 100%. Đổi phân bổ qua hồ sơ Đề nghị dự án được mở lại để điều chỉnh.</HelpTip>
                     </div>
                     <ul className="list-none m-0 px-4 py-1">
                       {(det.alloc || []).map((c) => (

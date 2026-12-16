@@ -128,31 +128,6 @@ const hi = (on) => 'flex flex-col gap-0.5 w-full py-2 px-3 [font-family:inherit]
   + (on ? 'bg-primary-50 [box-shadow:inset_3px_0_0_var(--primary)]' : 'bg-transparent hover:bg-hover');
 const goiTen = (ds) => (ds.length <= 2 ? ds.join(', ') : ds.slice(0, 2).join(', ') + ' và ' + (ds.length - 2) + ' mục nữa');
 
-const HELP = (
-  <>
-    <h3>Giao việc</h3>
-    <ul>
-      <li>Lãnh đạo phòng giao việc cho người trong phòng và chia tỷ lệ theo KNL.</li>
-      <li>Tỷ trọng các KNL cộng lại phải bằng 100%. Trong mỗi KNL, tổng tỷ lệ các thành viên phải bằng 100%. Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL.</li>
-      <li>Lưu nháp chỉ cần Tên công việc, người được giao chưa nhận thông báo. Giao việc ghi công việc Đang thực hiện và báo cho Chủ trì, Phối hợp qua ứng dụng và Zalo.</li>
-      <li>Chỉ sửa được công việc Nháp. Công việc đã giao muốn thay đổi cần lập hồ sơ Điều chỉnh.</li>
-      <li>Đổi Loại công việc thì giá trị đã nhập ở các trường bổ sung bị xóa.</li>
-    </ul>
-    <h3>Đề xuất công việc</h3>
-    <ul>
-      <li>Chuyên viên đề xuất; Lãnh đạo phòng duyệt (được sửa nội dung trước khi duyệt) hoặc trả lại kèm lý do.</li>
-      <li>Chủ trì mặc định là người gửi. Chỉ Lãnh đạo phòng đổi được.</li>
-      <li>Gửi xong, công việc được tạo ở trạng thái Chờ duyệt và chỉ chuyển sang Đang thực hiện sau khi được duyệt.</li>
-    </ul>
-    <h3>Hồi tố</h3>
-    <ul>
-      <li>Khai việc đã làm nhưng chưa được giao trên hệ thống để được ghi nhận.</li>
-      <li>Ngày bắt đầu và kết thúc phải ở quá khứ. Lý do hồi tố và kết quả là bắt buộc.</li>
-      <li>Hồ sơ Chờ duyệt bị khóa. Hồ sơ được duyệt tạo công việc Hoàn thành (hồi tố), chỉ đọc; muốn sửa phải lập hồ sơ mới.</li>
-    </ul>
-  </>
-);
-
 function useGvTaskForm() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -243,7 +218,7 @@ function useGvTaskForm() {
     typeName: ty.name, typeOpen: !!s.typeOpen,
     toggleType: () => setState({ typeOpen: !s.typeOpen }),
     types: TYPES.map((t) => ({ name: t.name, code: t.code, on: t.id === ty.id, cls: 'sel-opt' + (t.id === ty.id ? ' on hl' : ''), pick: () => setState({ type: t.id, typeOpen: false, xv: {}, typeChanged: t.id !== ty.id, msg: '' }) })),
-    leadReq: ty.leadReq, leadHint: ty.leadReq ? 'Bắt buộc với loại việc này.' : 'Không bắt buộc với loại việc này.',
+    leadReq: ty.leadReq,
     typeChanged: !!s.typeChanged, hideTypeChanged: () => setState({ typeChanged: false }),
     noExtra: ty.fields.length === 0, isAttt: ty.id === 'attt',
     extra,
@@ -358,7 +333,7 @@ function RouteList({ steps }) {
 }
 
 export default function GvTaskForm() {
-  const { nav, who, crumbs, title, isGiao, modeBtn, tabs, codeText, savedText, curStatus, isEdit, taskName, typeOpen, toggleType, typeName, types, leadReq, leadHint, chungChip, chungText, typeChanged, hideTypeChanged, noExtra, extra, isAttt, knlChip, knlChipText, knl, wCls, wText, rows, files, toast, hideToast, barOk, isErr, barTitle, barText, saveDraft, draftLabel, submit, isDx, dx, isHt, ht } = useGvTaskForm();
+  const { nav, who, crumbs, title, isGiao, modeBtn, tabs, codeText, savedText, curStatus, isEdit, taskName, typeOpen, toggleType, typeName, types, leadReq, chungChip, chungText, typeChanged, hideTypeChanged, noExtra, extra, isAttt, knlChip, knlChipText, knl, wCls, wText, rows, files, toast, hideToast, barOk, isErr, barTitle, barText, saveDraft, draftLabel, submit, isDx, dx, isHt, ht } = useGvTaskForm();
   return (
     <Shell nav={nav} who={{ av: who.ini, name: who.name, sub: who.sub }} badge="chip">
       <main className="content">
@@ -374,7 +349,6 @@ export default function GvTaskForm() {
                 <span>Phòng Tổng hợp</span>
               </>
             ) : isDx ? <span>Người đề xuất <b>Lê Minh Tâm</b> · Phòng Tổng hợp</span> : <span>Người lập <b>Phạm Thu Hà</b> · Phòng Tổng hợp</span>}
-            help={HELP}
             actions={isGiao ? (
               <button className="btn" type="button" onClick={modeBtn.pick}>{modeBtn.plus ? <Icon d={IC.plus} /> : null}{modeBtn.label}</button>
             ) : isHt ? (
@@ -427,7 +401,6 @@ export default function GvTaskForm() {
                       <span className={LBL}>
                         Ban/Phòng chủ trì nghiệp vụ
                         {leadReq ? <span className="req-star">*</span> : null}
-                        <HelpTip label="Ban/Phòng chủ trì nghiệp vụ">{leadHint}</HelpTip>
                       </span>
                       <SelBox value="Phòng Tổng hợp" label="Ban/Phòng chủ trì nghiệp vụ" />
                     </div>
@@ -486,7 +459,7 @@ export default function GvTaskForm() {
                 <section className={PANEL} aria-label="Thành viên, KNL và phân bổ tỷ lệ">
                   <div className={PH}>
                     <h2 className={H}>Thành viên, KNL và phân bổ tỷ lệ</h2>
-                    <HelpTip label="Quy tắc phân bổ" align="end">Tỷ trọng các KNL cộng lại phải bằng 100%. Trong mỗi KNL, tổng tỷ lệ của các thành viên phải bằng 100%. Chủ trì phải lớn hơn 0 ở ít nhất một KNL.</HelpTip>
+                    <HelpTip label="Quy tắc phân bổ" align="end">Tỷ trọng KNL = 100%, mỗi cột thành viên = 100%, Chủ trì &gt; 0 ở ít nhất một KNL.</HelpTip>
                     <span className={`${knlChip} ml-auto truncate min-w-0`}>{knlChipText}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-3 p-4">
@@ -603,7 +576,7 @@ export default function GvTaskForm() {
                 <div className={`${PH} border-t`}><h2 className={H}>Thành viên, KNL và phân bổ tỷ lệ</h2><span className="chip chip-ok ml-auto">Đã đủ</span></div>
                 <div className="p-4">
                   <div className={`${FLD} max-w-80`}>
-                    <span className={LBL}>Chủ trì <span className="req-star">*</span><HelpTip label="Chủ trì của đề xuất">Chủ trì mặc định là người gửi đề xuất. Chỉ Lãnh đạo phòng mới đổi được.</HelpTip></span>
+                    <span className={LBL}>Chủ trì <span className="req-star">*</span><HelpTip label="Chủ trì của đề xuất">Mặc định là người gửi; chỉ Lãnh đạo phòng đổi được.</HelpTip></span>
                     <input className="input" value="Lê Minh Tâm" aria-label="Chủ trì" disabled readOnly />
                   </div>
                 </div>
@@ -734,7 +707,7 @@ export default function GvTaskForm() {
                       </label>
                       <label className={FLD}><span className={LBL}>Phòng quản lý</span><input className="input" value="Phòng Tổng hợp" readOnly /></label>
                       <div className={FLD}>
-                        <span className={LBL}>Ngày bắt đầu <span className="req-star">*</span><HelpTip label="Ngày của việc hồi tố">Ngày bắt đầu và kết thúc phải ở quá khứ.</HelpTip></span>
+                        <span className={LBL}>Ngày bắt đầu <span className="req-star">*</span></span>
                         <input className="input tabular-nums" defaultValue={ht.start} placeholder="dd/mm/yyyy" aria-label="Ngày bắt đầu" readOnly={!ht.canEdit} />
                       </div>
                       <div className={FLD}>

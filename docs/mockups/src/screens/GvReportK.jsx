@@ -147,32 +147,6 @@ const fk = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1)).replace('.', 
 const sg = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + fk(Math.abs(x));
 const sg1 = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1).replace('.', ',');
 
-const HELP_WEEK = (
-  <>
-    <h3>Báo cáo tuần</h3>
-    <p>Rà soát báo cáo tuần theo từng công việc và nhắc người chưa gửi.</p>
-    <ul>
-      <li><b>Phải nộp</b>: việc Đang thực hiện có yêu cầu báo cáo tuần trong tuần đó. <b>Chưa báo cáo</b>: phải nộp mà chưa có báo cáo.</li>
-      <li>Người gửi sửa được báo cáo tới khi báo cáo được rà soát; sau đó chỉ đọc.</li>
-      <li>Chỉ Lãnh đạo phòng của việc được đánh dấu đã rà soát. Chọn nhiều dòng để rà soát cả loạt; dòng đã rà soát không chọn được.</li>
-    </ul>
-    <h3>Nhắc</h3>
-    <p>Luồng Nhắc báo cáo tuần chạy thứ Sáu 15:00, một tin mỗi người. "Nhắc ngay" gửi thông báo với quyền người bấm.</p>
-  </>
-);
-const HELP_K = (
-  <>
-    <h3>Điểm K tháng</h3>
-    <p>Lập, duyệt hồ sơ K và theo dõi điểm thưởng, phạt của phòng theo kỳ.</p>
-    <ul>
-      <li>Chuyên viên lập hồ sơ K cho việc mình là thành viên; Lãnh đạo phòng duyệt, có thể giảm điểm từng người, hoặc trả lại kèm lý do.</li>
-      <li>Trần điểm tính theo tiêu chí trên một công việc, cộng mọi hồ sơ của việc đó. Bước điểm 0,5; máy chủ cũng kiểm trần.</li>
-      <li>Nhắc hạn đề xuất K: 07:00 ngày 5 hằng tháng, nhắc mọi chuyên viên.</li>
-      <li>Sau khi đóng kỳ, không lập và không duyệt thêm hồ sơ của kỳ đó.</li>
-    </ul>
-  </>
-);
-
 function useGvReportK() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -319,7 +293,6 @@ export default function GvReportK() {
             crumbs={["Giao việc"]}
             title={title}
             meta={<span>Phòng Tổng hợp</span>}
-            help={isWeek ? HELP_WEEK : HELP_K}
             actions={<>
               {modSeg}
               {isK && k.lead && !kClosed ? <button className="btn" type="button" onClick={askClose}>Đóng kỳ</button> : null}
@@ -518,7 +491,7 @@ export default function GvReportK() {
                           <input className="input" defaultValue="Phạm Thu Hà (chủ trì) · Đỗ Văn Long · Lê Minh Tâm" readOnly />
                         </label>
                       </div>
-                      <p className="m-0 text-xs text-muted">Hoàn thành 27/11, sớm 3 ngày so với hạn 30/11. Chỉ chọn được việc của kỳ đang mở mà bạn là thành viên.</p>
+                      <p className="m-0 text-xs text-muted">Hoàn thành 27/11, sớm 3 ngày so với hạn 30/11.</p>
                     </div>
                     {(k.form || []).map((c) => (
                       <div key={c.name} className={`px-4 py-3 border-t border-line flex flex-col gap-2 ${c.bad ? 'bg-error-bg' : ''}`} role="group" aria-label={c.name}>

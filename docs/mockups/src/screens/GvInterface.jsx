@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Badge, Tip, HelpTip, Modal, Toast, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, Badge, Tip, Modal, Toast, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -204,23 +204,6 @@ const WFIELDS = [['Nội dung báo cáo', 'Hoàn thiện số liệu tai nạn, 
 const STARS = ['Rất chưa đạt', 'Chưa đạt', 'Đạt', 'Tốt', 'Rất tốt'];
 const fmtPct = (p) => p + '%';
 
-const HELP = (
-  <>
-    <h3>Hai trang của gói Giao việc</h3>
-    <p><b>Tổng quan</b>: công việc, hạn và hồ sơ chờ duyệt trong phạm vi của người xem. <b>Chi tiết công việc</b>: tiến độ, báo cáo tuần và hồ sơ của một công việc, mở bằng tham số Mã. Cả hai trang dựng bằng trình dựng trang, không viết mã.</p>
-    <h3>Xem trước với vai trò</h3>
-    <p>Lãnh đạo, Chuyên viên và Giám đốc thấy ba bản khác nhau của cùng trang; dữ liệu theo quyền người xem. Thanh bên và khối người dùng đổi theo vai trò.</p>
-    <h3>Sửa trang</h3>
-    <ul>
-      <li>Chỉ đơn vị có quyền Quản lý gói thấy nút Sửa trang.</li>
-      <li>Chọn một phần tử để xem nguồn dữ liệu, điều kiện hiển thị và sự kiện. Phần tử ẩn với vai trò đang xem hiện thành khung mờ.</li>
-      <li>Bản đang sửa tách bản người dùng thấy; Xuất bản lưu ảnh chụp và khôi phục được.</li>
-    </ul>
-    <h3>Hiển thị chỉ để gọn giao diện</h3>
-    <p>Quyền dữ liệu do máy chủ quyết định, trang chạy với quyền người xem. Phần tử ẩn thì trình duyệt không nhận dữ liệu của nó.</p>
-  </>
-);
-
 function useGvInterface() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -328,7 +311,6 @@ export default function GvInterface() {
             title={title}
             status={editing ? <Badge tone="info">Đang sửa bản nháp</Badge> : null}
             meta={isDetail ? <span>Mã <b>GV-0136</b></span> : null}
-            help={HELP}
             actions={<>
               <span className="text-xs text-muted">Xem trước với</span>
               <div className="segmented" role="radiogroup" aria-label="Xem trước với vai trò">
@@ -624,7 +606,7 @@ export default function GvInterface() {
                       </El>
                       <El e={el.dknl} editing={editing}>
                         <section className={PANEL} aria-label="Phân bổ khung năng lực">
-                          <div className={PH}><h3 className={H + ' inline-flex items-center gap-1'}>Phân bổ khung năng lực<HelpTip>Mỗi người phân bổ đủ 100%.</HelpTip></h3></div>
+                          <div className={PH}><h3 className={H}>Phân bổ khung năng lực</h3></div>
                           <table className="table w-full table-fixed">
                             <thead>
                               <tr><th>Khung năng lực</th><th className="text-right w-32">Phạm Thu Hà</th><th className="text-right w-32">Lê Minh Tâm</th></tr>
@@ -722,7 +704,6 @@ export default function GvInterface() {
                               <dt>Người duyệt</dt>
                               <dd>Nguyễn Văn An (Lãnh đạo phòng)</dd>
                             </dl>
-                            <p className="m-0 text-xs text-muted">Khi được duyệt, hạn của công việc sẽ tự cập nhật.</p>
                             {view.canApprove ? (
                               <div className="flex gap-2 justify-end pt-1">
                                 <a className="btn sm" href="#/GvApprovals">Trả lại</a>

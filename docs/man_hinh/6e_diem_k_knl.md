@@ -14,12 +14,12 @@ Quản lý kỳ chấm Điểm K tháng và kỳ đánh giá KNL 6 tháng của 
 
 ## Bố cục
 - **Thanh bên:** menu của Nguyễn Văn An (Không gian; Giao việc gồm Hồ sơ chờ duyệt có huy hiệu 9; nhóm Phòng Tổng hợp). Riêng tab Phiếu tự đánh giá là phiên của người được đánh giá: khối người dùng là Phạm Thu Hà · Chuyên viên · Phòng Tổng hợp và menu Chuyên viên (không có Hồ sơ chờ duyệt, không có nhóm Phòng Tổng hợp).
-- **Đầu trang:** đường dẫn "Giao việc", tiêu đề, dòng dữ kiện (Phòng Tổng hợp, kỳ đang mở); nút "Hướng dẫn" mở ngăn kéo giải thích quy tắc kỳ, trần điểm, cách tự đánh giá và duyệt KNL; bộ chọn phân hệ "Điểm K" / "Đánh giá KNL 6 tháng".
+- **Đầu trang:** đường dẫn "Giao việc", tiêu đề, dòng dữ kiện (Phòng Tổng hợp, kỳ đang mở); bộ chọn phân hệ "Điểm K" / "Đánh giá KNL 6 tháng".
 - **Tab con:** Điểm K: Mở kỳ · K phòng · Chi tiết hồ sơ K. KNL: Kỳ đánh giá · Phiếu tự đánh giá · Xét duyệt phiếu · Lịch sử KNL. Tab có số đếm chờ (3 hồ sơ chờ duyệt ở Mở kỳ, số phiếu chờ duyệt ở Xét duyệt phiếu).
 - **Thông báo nhanh** sau thao tác, tự ẩn.
 - **Mở kỳ (K):**
   - dải 4 số: Tháng đã quản lý, Đang thực hiện, Hồ sơ đang chờ, Điểm ròng Tháng 11/2026 (kèm thưởng, phạt);
-  - bảng "Tháng K của Phòng Tổng hợp": nút "Mở tháng K mới" (hàng Năm, Tháng kèm dấu hỏi quy tắc, Tên kỳ, "Hủy", "Tạo kỳ"); cột Tháng K, Kỳ hạn, Hồ sơ / chờ, Trạng thái, Lần đổi gần nhất, nút "Đóng kỳ" / "Mở lại" / "Chốt lại";
+  - bảng "Tháng K của Phòng Tổng hợp": nút "Mở tháng K mới" (hàng Năm, Tháng, Tên kỳ, "Hủy", "Tạo kỳ"); cột Tháng K, Kỳ hạn, Hồ sơ / chờ, Trạng thái, Lần đổi gần nhất, nút "Đóng kỳ" / "Mở lại" / "Chốt lại";
   - khung bên: kỳ đang chọn (Kỳ hạn, Hạn đề xuất, Nhắc hạn, Hồ sơ, Thưởng / phạt, Điểm ròng), "Điều kiện để đóng kỳ", "Lịch sử kỳ", nút "Mở Duyệt K · n hồ sơ chờ".
 - **K phòng:** đầu bảng "Điểm K phòng · Tháng 11/2026", chip trạng thái kỳ, dòng "4 hồ sơ · 3 người lập · 3 chờ điểm công ty", "Lập hồ sơ K phòng", "Xuất Excel bảng K phòng"; lọc "Người lập"; bảng 9 cột (Hồ sơ, Tiêu chí kèm loại · điểm tối đa · phạm vi, Công việc, Diễn giải, Đề xuất, Điểm HĐ, Công ty duyệt, Người lập, Trạng thái) có dòng tổng; khung "Điểm đã dùng theo tiêu chí và công việc" kèm dấu hỏi cách tính (thanh xếp chồng theo người, số đã dùng / điểm tối đa).
 - **Chi tiết hồ sơ K:** trái: danh sách hồ sơ tháng (mã, người lập, loại, số tiêu chí, chip); phải: loại hồ sơ, tiêu đề, "Sửa hồ sơ", "Xuất Excel", chip; bảng thông tin (Tháng K, Người lập, Đối tượng, Người xét duyệt, Ý kiến người duyệt, Loại hồ sơ); bảng dòng (#, Tiêu chí, Tối đa, Công việc, Lý do, Đề xuất, Đã duyệt) với dòng "Tổng (thưởng trừ phạt)"; "Lịch sử hồ sơ"; "Kiểm tra khi gửi".
@@ -67,11 +67,11 @@ Quản lý kỳ chấm Điểm K tháng và kỳ đánh giá KNL 6 tháng của 
 - Đổi trạng thái kỳ luôn cần lý do: "Nhập lý do trước khi xác nhận. Lý do được ghi vào Lịch sử kỳ."
 - Kỳ K: chỉ đóng khi không còn hồ sơ chờ duyệt. Điều kiện: "Còn 3 hồ sơ chờ duyệt. Duyệt hết hồ sơ trước khi đóng kỳ."; lỗi: "Chưa đóng được: còn 3 hồ sơ chờ duyệt."
 - Mô tả hộp thoại K: Đóng: "Đóng kỳ thì không ai lập hay sửa hồ sơ K của tháng này nữa; điểm đã ghi nhận được chốt để tổng hợp toàn Công ty." Mở lại: "Kỳ chuyển sang Đang điều chỉnh: người lập sửa được hồ sơ, lãnh đạo duyệt lại." Chốt lại: "Kết thúc điều chỉnh, kỳ về Đã đóng."
-- Mở kỳ (dấu hỏi cạnh ô Tháng): "Mỗi phòng có một kỳ cho mỗi tháng. Kỳ mới mở ở trạng thái Đang thực hiện." Đã có (nút "Tạo kỳ" mờ): "Phòng đã có kỳ Tháng 12/2026."
+- Mở kỳ: mỗi phòng có một kỳ cho mỗi tháng; kỳ mới mở ở trạng thái Đang thực hiện. Đã có (nút "Tạo kỳ" mờ): "Phòng đã có kỳ Tháng 12/2026."
 - Điều kiện ở khung bên: "Kỳ đang điều chỉnh: dùng Chốt lại", "Kỳ đã đóng · Mở lại cần lý do", "Người đóng là Lãnh đạo của phòng".
 - Hồ sơ K, "Kiểm tra khi gửi": kỳ đang thực hiện; tiêu chí đúng phạm vi (cá nhân hoặc K phòng); trần điểm: tổng điểm của một tiêu chí trên một công việc trong kỳ, cộng mọi hồ sơ, không vượt điểm tối đa ("Tổng K07 trên GV-0127 cả kỳ = 3,0 ≤ 3,0", "Tổng K10 trên GV-0133 cả kỳ = 4,5 ≤ 5,0"); không trùng Người lập + Công việc + Tiêu chí. Thẻ trần: "K-1105, K-1106 · hồ sơ mới trên tiêu chí này tối đa 0,5 điểm", "K-1103, K-1108 · trần tính trên tổng mọi hồ sơ trong kỳ".
 - Tổng hồ sơ = thưởng trừ phạt. Dòng phạt hiện dấu "−".
-- Kỳ KNL: mỗi phòng chỉ một kỳ mở. Tooltip nút mờ: "Phòng đang có kỳ đánh giá mở. Đóng kỳ hiện tại trước khi mở kỳ mới." Ngăn kéo Hướng dẫn: "Chỉ Lãnh đạo phòng được mở, đóng và mở lại kỳ."
+- Kỳ KNL: mỗi phòng chỉ một kỳ mở; chỉ Lãnh đạo phòng được mở, đóng và mở lại kỳ. Tooltip nút mờ: "Phòng đang có kỳ đánh giá mở. Đóng kỳ hiện tại trước khi mở kỳ mới."
 - Đóng kỳ KNL không bị chặn, chỉ cảnh báo: "Còn n phiếu chưa hoàn tất. Phiếu chưa gửi sẽ bị khóa khi đóng kỳ."
 - Phiếu: mỗi KNL phải có mức và phải có Nhận xét chung. Lỗi: "Còn n mục chưa hợp lệ:", "Chưa tự đánh giá “{KNL}”", "Chưa có Nhận xét chung".
 - Phiếu khóa: "Kỳ đã đóng: phiếu chỉ xem, không gửi được." / "Đã gửi lúc {giờ}, đang chờ Nguyễn Văn An duyệt. Phiếu khóa cho tới khi được trả lại." / "Phiếu đã hoàn tất. Mức duyệt nằm ở tab Lịch sử KNL." Bị trả lại: "Lãnh đạo đã trả lại phiếu: {lý do}. Sửa rồi gửi lại."

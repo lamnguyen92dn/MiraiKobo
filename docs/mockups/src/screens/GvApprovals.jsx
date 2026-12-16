@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useMergeState } from "../shared/dc.js";
 import Shell from "../shared/Shell.jsx";
-import { PageHeader, Badge, HelpTip, Stepper, ConfirmDialog, EmptyState, Toast, Icon, IC } from "../shared/ui.jsx";
+import { PageHeader, Badge, Stepper, ConfirmDialog, EmptyState, Toast, Icon, IC } from "../shared/ui.jsx";
 
 /* ---------- Thanh bên: menu lắp theo vai trò ---------- */
 const NAVI = {
@@ -177,31 +177,6 @@ function Star({ on, size = 18 }) {
   );
 }
 
-const HELP = (
-  <>
-    <h3>Hồ sơ chờ duyệt</h3>
-    <p>Xử lý bốn loại hồ sơ công việc của phòng: xem nội dung, sửa phần được phép, rồi Duyệt hoặc Trả lại kèm lý do. Số trên mỗi thẻ là hồ sơ đang chờ bạn duyệt.</p>
-    <dl>
-      <dt>Duyệt công việc</dt><dd>Hồ sơ "Đề xuất công việc"</dd>
-      <dt>Điều chỉnh</dt><dd>Hồ sơ "Điều chỉnh công việc"</dd>
-      <dt>Hoàn thành</dt><dd>Hồ sơ "Hoàn thành công việc"</dd>
-      <dt>Gia hạn</dt><dd>Hồ sơ "Gia hạn công việc"</dd>
-    </dl>
-    <h3>Quyết định</h3>
-    <ul>
-      <li>Chỉ có Duyệt hoặc Trả lại. Trả lại bắt buộc lý do; duyệt hoàn thành cần chấm sao.</li>
-      <li>Quyết định không hoàn tác: hồ sơ khóa, mọi thay đổi tiếp theo phải là hồ sơ mới.</li>
-      <li>Sau khi duyệt, luồng áp kết quả cập nhật công việc và báo người liên quan. Không luồng hay trợ lý nào duyệt thay người.</li>
-    </ul>
-    <h3>Sửa trước khi duyệt</h3>
-    <p>Với đề xuất, bạn điều chỉnh được Ưu tiên, Hạn và thành viên trước khi duyệt. Mỗi chỗ sửa được ghi vào lịch sử hồ sơ.</p>
-    <h3>Gia hạn</h3>
-    <p>Mỗi việc chỉ có một hồ sơ gia hạn đang chờ; ngày đề xuất phải sau hạn cũ. Bạn có thể duyệt ngày khác ngày đề xuất.</p>
-    <h3>Hàng chờ khác</h3>
-    <p>Phê duyệt dự án, hoàn thành việc chi tiết, phiếu KNL, K và hồi tố được duyệt ở màn riêng. Tổng mọi hàng chờ là số trên menu.</p>
-  </>
-);
-
 function useGvApprovals() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -355,7 +330,6 @@ export default function GvApprovals() {
             crumbs={['Giao việc']}
             title="Hồ sơ chờ duyệt"
             meta={<span>Người duyệt <b>Nguyễn Văn An</b> · Trưởng phòng</span>}
-            help={HELP}
             tabs={
               <div className="tabs" role="tablist" aria-label="Loại hồ sơ">
                 {(tabs || []).map((t) => (
@@ -592,7 +566,7 @@ export default function GvApprovals() {
                   </div>
                   <div className={SEC}>
                     <div className={FLD}>
-                      <span className={LBL}>Ngày kết thúc được duyệt <span className="req-star">*</span><HelpTip label="Ngày kết thúc được duyệt">Có thể chọn ngày khác ngày đề xuất.</HelpTip></span>
+                      <span className={LBL}>Ngày kết thúc được duyệt <span className="req-star">*</span></span>
                       <div className="segmented w-fit" role="radiogroup" aria-label="Ngày kết thúc được duyệt">
                         {(gh.dates || []).map((o) => (
                           <button key={o.label} className={`${o.on ? 'on' : ''} tabular-nums`} type="button" role="radio" aria-checked={o.on} disabled={!canAct && !o.on} onClick={o.pick}>{o.label}</button>
@@ -627,7 +601,6 @@ export default function GvApprovals() {
               <section className={PANEL} aria-label="Quyết định">
                 <div className={PH}>
                   <h2 className={HD}>Quyết định</h2>
-                  <HelpTip label="Sau khi duyệt" align="end">Sau khi duyệt: {afterFlow}</HelpTip>
                 </div>
                 <div className="flex flex-col gap-3 p-4">
                   {canAct ? (

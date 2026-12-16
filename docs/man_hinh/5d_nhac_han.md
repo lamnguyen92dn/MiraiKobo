@@ -13,8 +13,8 @@
 Người quản lý gói ở đơn vị xem và chỉnh các luồng tự động của Bộ Giao việc: nhắc hạn theo giờ nhắc của đơn vị, báo người được giao, đẩy việc sang eOffice, nhắc báo cáo tuần, các luồng "Áp kết quả…" chạy sau khi duyệt, nhắc hạn đề xuất K. Màn cho thấy rõ luồng chỉ nhắc, thông báo, ghi bảng nội bộ; không duyệt hay gửi hồ sơ thay người (D3).
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Tự động hóa", tên luồng đang chọn, nút trạng thái mở danh sách "Nháp / Đang chạy / Tạm dừng", chip mã gói của luồng (ví dụ `nhac_han`), dòng thông tin "Chạy với quyền Nguyễn Văn An"; nút "Hướng dẫn", "Chạy thử", "Xuất bản".
-- **Cột trái "Luồng của Bộ Giao việc"** (25): nhóm theo gói, đầu nhóm ghi tên gói, mã gói và số luồng, bấm để mở hoặc gập (mặc định mở `nhac_han`, `giao_viec` và nhóm của luồng đang chọn). Mỗi luồng: tên, chấm trạng thái (tên trạng thái khi rê chuột), kích hoạt; luồng đang chọn thêm lần gần nhất và tỉ lệ thành công. Câu "Đồng bộ nhân sự eOffice là luồng của lõi, do quản trị hệ thống quản lý." chuyển vào Hướng dẫn.
+- **Đầu trang:** "Phòng Tổng hợp › Tự động hóa", tên luồng đang chọn, nút trạng thái mở danh sách "Nháp / Đang chạy / Tạm dừng", chip mã gói của luồng (ví dụ `nhac_han`), dòng thông tin "Chạy với quyền Nguyễn Văn An"; nút "Chạy thử", "Xuất bản".
+- **Cột trái "Luồng của Bộ Giao việc"** (25): nhóm theo gói, đầu nhóm ghi tên gói, mã gói và số luồng, bấm để mở hoặc gập (mặc định mở `nhac_han`, `giao_viec` và nhóm của luồng đang chọn). Mỗi luồng: tên, chấm trạng thái (tên trạng thái khi rê chuột), kích hoạt; luồng đang chọn thêm lần gần nhất và tỉ lệ thành công. Đồng bộ nhân sự eOffice là luồng của lõi, do quản trị hệ thống quản lý nên không có trong danh sách.
 - **Giữa, sơ đồ dọc**, đầu khung là mô tả của luồng. Luồng Nhắc hạn:
   1. "Bắt đầu khi" Theo lịch: "Mỗi 30 phút (phút 00 và 30) · giờ Việt Nam" (để chạy được giờ nhắc đặt riêng như 07:30 của Phòng Kỹ thuật);
   2. "Chỉ tiếp tục khi" Đúng giờ nhắc của đơn vị: "Cài đặt gói · Phòng Tổng hợp: 07:00", điều kiện `time(now()) = unit_setting('Giờ nhắc hạn')`;
@@ -81,8 +81,8 @@ Người quản lý gói ở đơn vị xem và chỉnh các luồng tự độn
 - **D3, kiểm lúc lưu và lúc chạy:** không có bước duyệt hồ sơ, gửi hồ sơ thay người, ghi vào nguồn ngoài, chạy mã. Mục khóa có chú thích "Luồng tự động không thể duyệt hồ sơ", "Luồng tự động không thể gửi hồ sơ thay người", "Nguồn dữ liệu ngoài chỉ đọc".
 - **Gọi ra ngoài:** chỉ tới mã máy chủ đã khai; mã chưa khai bị từ chối ngay lúc lưu.
 - **Giới hạn (G6):** tối đa 20 bước, 60 lần chạy mỗi giờ, 5 phút mỗi lần; dây chuyền tối đa 3 tầng.
-- **Lỗi:** "Lỗi 5 lần chạy liên tiếp thì hệ thống tắt luồng (Bị hệ thống tắt) và báo người quản lý gói." Bước gửi mặc định "Thử lại", "3 lần, cách nhau 5 phút"; một kênh lỗi thì "Vẫn gửi các kênh còn lại, ghi lỗi theo người nhận × kênh".
-- **Chạy thử:** "Chạy thử không gửi thật: tin chỉ ghi vào nhật ký thử."
+- **Lỗi:** "Tự tắt luồng sau 5 lần chạy lỗi liên tiếp và báo người quản lý gói." Bước gửi mặc định "Thử lại", "3 lần, cách nhau 5 phút"; một kênh lỗi thì "Vẫn gửi các kênh còn lại, ghi lỗi theo người nhận × kênh".
+- **Chạy thử:** "Chạy thử không gửi thật." Tin chỉ ghi vào nhật ký thử.
 - **Quyền chạy (§4.7):** luồng chạy với quyền người xuất bản, kiểm lại mỗi lần; mất quyền thì luồng dừng và báo.
 - **Nhắc hạn:**
   - chỉ việc Đang thực hiện (bỏ qua Chờ duyệt hoàn thành);

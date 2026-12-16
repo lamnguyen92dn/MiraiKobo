@@ -205,23 +205,6 @@ const CHECKS = [
   { ok: false, t: 'Nháp chưa có đường Hủy' }
 ];
 
-const HELP = (
-  <>
-    <h3>Sơ đồ trạng thái</h3>
-    <p>Trạng thái công việc và các bước chuyển giữa chúng. Mỗi mũi tên gắn một biểu mẫu hoặc một loại hồ sơ có tuyến duyệt. Bấm nhãn mũi tên để xem ai bấm, quy tắc và luồng chạy sau.</p>
-    <dl>
-      <dt>Viền liền</dt><dd>Chuyển qua hồ sơ có người duyệt.</dd>
-      <dt>Viền đứt</dt><dd>Chuyển qua biểu mẫu hoặc hộp thoại, không cần duyệt.</dd>
-    </dl>
-    <p>Khi lưu, mọi trạng thái phải đến được từ Dòng mới và có ít nhất một trạng thái kết thúc; hai lỗi này chặn lưu. Cảnh báo (ví dụ Nháp chưa có đường Hủy) không chặn.</p>
-    <h3>Xem trước với vai trò</h3>
-    <p>Mũi tên vai trò đó không bấm được hiện mờ; thanh bên và mục Hồ sơ chờ duyệt đổi theo vai trò.</p>
-    <h3>Tuyến duyệt và kết quả</h3>
-    <p>Kết quả áp vào bảng bằng luồng "Áp kết quả…" sau khi hồ sơ được duyệt xong; không loại hồ sơ nào áp thẳng khi duyệt.</p>
-    <p>Duyệt và trả lại luôn do người bấm. Không luồng, trợ lý hay API nào tự duyệt. Quyết định duyệt không hoàn tác được.</p>
-  </>
-);
-
 function useGvWorkflow() {
   const [viewState, setState] = useMergeState(() => ({ tab: 'diagram', role: 'Lãnh đạo', edge: 'duyetht', type: 'giahan', q: 'hoanthanh', stars: 0, mode: '', reason: '', err: '', done: '' }));
   function reset(extra) {
@@ -305,7 +288,6 @@ export default function GvWorkflow() {
             crumbs={["Phòng Tổng hợp", ["Quy trình", "#/GvProcesses"]]}
             title="Quy trình công việc"
             status={<Badge>Thuộc gói Giao việc</Badge>}
-            help={HELP}
             actions={
               <>
                 <div className="flex gap-2 items-center">

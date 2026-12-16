@@ -18,7 +18,7 @@
 - Lãnh đạo duyệt hồ sơ K, có thể giảm điểm từng người, và theo dõi điểm ròng của phòng theo kỳ.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn "Giao việc", tiêu đề kèm dòng thông tin "Phòng Tổng hợp"; nút "Hướng dẫn" (mô tả và quy tắc của phân hệ đang mở); nhóm nút "Báo cáo tuần" / "Điểm K tháng"; ở Điểm K tháng thêm nút "Đóng kỳ" (chỉ Lãnh đạo).
+- **Đầu trang:** đường dẫn "Giao việc", tiêu đề kèm dòng thông tin "Phòng Tổng hợp"; nhóm nút "Báo cáo tuần" / "Điểm K tháng"; ở Điểm K tháng thêm nút "Đóng kỳ" (chỉ Lãnh đạo).
 - **Báo cáo tuần:**
   - dải tuần "Tuần 30/11 – 06/12/2026" có nút lùi, tới; ghi chú "Hạn nộp 17:00 thứ Sáu · tự động nhắc lúc 15:00 hôm nay";
   - dải 4 số trong một khung: Phải nộp 9, Đã nộp 6 (67%), Chờ rà soát 4, Chưa báo cáo 3;
@@ -77,7 +77,7 @@
   2. Mỗi người chỉ nhận một tiêu chí một lần trên mỗi công việc trong kỳ.
   3. Chỉ lập hồ sơ cho kỳ đang thực hiện.
   4. Người được chọn mà để 0 điểm sẽ được cảnh báo trước khi gửi.
-- **Phạm vi lập:** "Chỉ chọn được việc của kỳ đang mở mà bạn là thành viên."
+- **Phạm vi lập:** chỉ chọn được việc của kỳ đang mở mà người lập là thành viên.
 - Bước điểm 0,5; kiểm trần ở máy chủ, không chỉ trên giao diện.
 - **Nhắc hạn đề xuất K:** 07:00 ngày 5 hằng tháng, nhắc mọi chuyên viên (Đính chính đặc tả, 5d).
 - Duyệt và gửi luôn do người bấm (D3). Trả lại bắt buộc lý do (GLOSSARY "Trả lại").

@@ -267,33 +267,6 @@ const avg = (a) => f1(a.reduce((x, y) => x + y, 0) / a.length);
 const KTABS = [['months', 'Mở kỳ'], ['dept', 'K phòng'], ['detail', 'Chi tiết hồ sơ K']];
 const NTABS = [['periods', 'Kỳ đánh giá'], ['self', 'Phiếu tự đánh giá'], ['approve', 'Xét duyệt phiếu'], ['hist', 'Lịch sử KNL']];
 
-const HELP_K = (
-  <>
-    <h3>Kỳ Điểm K</h3>
-    <p>Mỗi phòng có một kỳ cho mỗi tháng. Kỳ mới mở ở trạng thái Đang thực hiện. Hạn đề xuất là 17:00 ngày 5 tháng sau; hệ thống nhắc mọi chuyên viên lúc 07:00 ngày 5.</p>
-    <dl>
-      <dt>Đóng kỳ</dt><dd>Chỉ đóng khi không còn hồ sơ chờ duyệt. Sau khi đóng, không ai lập hay sửa hồ sơ K của tháng; điểm đã ghi nhận được chốt để tổng hợp toàn Công ty.</dd>
-      <dt>Mở lại</dt><dd>Kỳ chuyển sang Đang điều chỉnh: người lập sửa được hồ sơ, lãnh đạo duyệt lại.</dd>
-      <dt>Chốt lại</dt><dd>Kết thúc điều chỉnh, kỳ về Đã đóng.</dd>
-    </dl>
-    <p>Chỉ Lãnh đạo phòng đổi trạng thái kỳ. Mỗi lần đổi cần lý do; lý do được ghi vào Lịch sử kỳ.</p>
-    <h3>Trần điểm</h3>
-    <p>Tổng điểm của một tiêu chí trên một công việc trong kỳ, cộng mọi hồ sơ, không vượt điểm tối đa của tiêu chí. Hồ sơ đã duyệt tính điểm duyệt, hồ sơ đang chờ tính điểm đề xuất.</p>
-    <h3>Tổng của hồ sơ</h3>
-    <p>Tổng bằng thưởng trừ phạt. Dòng phạt mang dấu "−".</p>
-  </>
-);
-const HELP_KNL = (
-  <>
-    <h3>Kỳ đánh giá KNL</h3>
-    <p>Mỗi kỳ dài 6 tháng; mỗi phòng chỉ có một kỳ mở. Chỉ Lãnh đạo phòng được mở, đóng và mở lại kỳ; mỗi lần đổi cần lý do. Đóng kỳ khi còn phiếu chưa hoàn tất thì phiếu chưa gửi bị khóa.</p>
-    <h3>Phiếu tự đánh giá</h3>
-    <p>Chuyên viên chọn mức 0 đến 5 cho từng KNL được giao trong kỳ và viết Nhận xét chung, rồi gửi Lãnh đạo phòng duyệt. Tỷ trọng trong kỳ tính từ phân bổ KNL của các việc trong kỳ.</p>
-    <h3>Xét duyệt phiếu</h3>
-    <p>Lãnh đạo sửa mức duyệt bằng nút − / +. Hoàn tất ghi mức duyệt vào Lịch sử KNL; người gửi thấy các mức đã sửa. Trả lại cần lý do; phiếu mở lại để người gửi sửa.</p>
-  </>
-);
-
 function useGvEvaluation() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -653,8 +626,6 @@ export default function GvEvaluation() {
             crumbs={['Giao việc']}
             title={head.title}
             meta={<>{head.meta.map((m) => <span key={m}>{m}</span>)}</>}
-            help={isK ? HELP_K : HELP_KNL}
-            helpTitle={'Hướng dẫn: ' + head.title}
             actions={
               <div className="segmented w-80" role="radiogroup" aria-label="Phân hệ đánh giá">
                 {(secs || []).map((o) => (
@@ -680,7 +651,7 @@ export default function GvEvaluation() {
                     <div className="grid grid-cols-[96px_96px_minmax(0,1fr)_auto] gap-3 items-end px-4 py-3 bg-subtle-bg border-b border-line">
                       <label className={FLD}><span className={LBL}>Năm</span><input className="input" defaultValue="2026" readOnly /></label>
                       <div className={FLD}>
-                        <span className={LBL}>Tháng<HelpTip label="Quy tắc mở kỳ">{km.createRule}</HelpTip></span>
+                        <span className={LBL}>Tháng</span>
                         <input className="input" defaultValue="12" readOnly aria-label="Tháng" />
                       </div>
                       <label className={FLD}><span className={LBL}>Tên kỳ (tùy chọn)</span><input className="input" defaultValue="Tháng 12/2026" readOnly /></label>
@@ -823,7 +794,7 @@ export default function GvEvaluation() {
                   <span className={kp.chip}>{kp.st}</span>
                   <span className="ml-auto flex gap-2">
                     {kp.canEdit ? (
-                      <Tip content="Sửa được khi hồ sơ ở trạng thái Nháp, Đã trả lại hoặc Chờ duyệt"><button className="btn sm" type="button">Sửa hồ sơ</button></Tip>
+                      <button className="btn sm" type="button">Sửa hồ sơ</button>
                     ) : null}
                     <button className="btn sm" type="button" onClick={kp.exp}><Icon d={ICON_DL} size={14} />{kp.expLabel}</button>
                   </span>

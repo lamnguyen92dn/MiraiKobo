@@ -18,7 +18,7 @@
 Mỗi người mở một trang và thấy đúng phần của mình: số liệu, việc sắp và quá hạn, hồ sơ cần xử lý. Trang chi tiết cho chủ trì báo cáo tuần, báo hoàn thành, xin gia hạn, và cho lãnh đạo xem hồ sơ của việc. Cả hai trang dựng bằng trình dựng trang, không viết mã.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn ("Giao việc" hoặc "Giao việc › Công việc"), tiêu đề (Chi tiết: dòng thông tin "Mã GV-0136"; khi sửa: chip "Đang sửa bản nháp"); nút "Hướng dẫn" (mô tả hai trang, xem trước, sửa trang); nhóm "Xem trước với" (Lãnh đạo, Chuyên viên, Giám đốc); nút "Sửa trang" (khi sửa: "Xong"); hai thẻ trang "Tổng quan", "Chi tiết công việc".
+- **Đầu trang:** đường dẫn ("Giao việc" hoặc "Giao việc › Công việc"), tiêu đề (Chi tiết: dòng thông tin "Mã GV-0136"; khi sửa: chip "Đang sửa bản nháp"); nhóm "Xem trước với" (Lãnh đạo, Chuyên viên, Giám đốc); nút "Sửa trang" (khi sửa: "Xong"); hai thẻ trang "Tổng quan", "Chi tiết công việc".
 - **Thanh sửa** (khi sửa trang): "+ Phần tử", "Nguồn dữ liệu · 6" (Chi tiết: 4), "Sự kiện", gợi ý "Chọn phần tử để chỉnh thuộc tính" hoặc "Tham số trang: Mã = GV-0136", chọn khổ máy tính hoặc điện thoại, "Xuất bản". Phần tử đang chọn có nhãn tên kèm nút chuyển lên, chuyển xuống.
 - **Trang Tổng quan:**
   - lời chào "Chào buổi sáng, {tên}", phạm vi, chip khoảng ngày "01/01/2026 – 31/12/2026";
@@ -83,7 +83,7 @@ Mỗi người mở một trang và thấy đúng phần của mình: số liệ
 - **Hủy việc khi còn hồ sơ chờ:** được hủy; hộp xác nhận báo trước hồ sơ sẽ tự đóng; để trống lý do thì hiện "Nhập lý do hủy." Đóng hồ sơ là quy tắc của lõi hồ sơ, không phải luồng (§11.2).
 - **Báo cáo tuần:** "Báo cáo tuần 30/11–06/12 đã gửi lúc 03/12 16:40. Bạn vẫn sửa được cho tới khi báo cáo được rà soát." Sau khi rà soát (5f) báo cáo chỉ đọc.
 - **Báo hoàn thành:** chỉ Chủ trì; "Hồ sơ “Hoàn thành công việc” sẽ được gửi tới Nguyễn Văn An để duyệt và chấm sao. Cần ít nhất một tệp minh chứng hoặc ghi chú kết quả." Trường "Ghi chú kết quả", "Tệp minh chứng" (có một trong hai là đủ, như 5c); tự đánh giá 1–5 sao (Rất chưa đạt, Chưa đạt, Đạt, Tốt, Rất tốt). Gửi luôn do người bấm (D3).
-- **Thẻ hồ sơ GH-0034:** "Khi được duyệt, hạn của công việc sẽ tự cập nhật." (luồng "Áp kết quả gia hạn", 5d).
+- **Thẻ hồ sơ GH-0034:** khi được duyệt, luồng "Áp kết quả gia hạn" (5d) tự cập nhật hạn của công việc.
 - **Xuất bản:** bản đang sửa tách bản người dùng thấy; khôi phục được từ ảnh chụp.
 
 ## Trạng thái

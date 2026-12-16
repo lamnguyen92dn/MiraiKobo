@@ -206,26 +206,6 @@ const REQ = {
 const WA_REASONS = ['Thiếu biên bản kiểm tra chất lượng ảnh quét', 'Chưa đối chiếu số hồ sơ với danh mục', 'Minh chứng chưa đủ, bổ sung danh sách hồ sơ đã xử lý'];
 const GD_WATCH = 'Người theo dõi: Giám đốc Trần Quốc Bảo (chỉ xem)';
 
-const HELP = (
-  <>
-    <h3>Đề nghị dự án</h3>
-    <p>Lập dự án qua 6 bước. Chuyển bước tự do; lỗi không chặn chuyển bước và Lưu nháp, chỉ chặn Gửi duyệt hoặc Giao dự án. Quy tắc chạy lại lúc gửi.</p>
-    <dl>
-      <dt>Bước 2</dt><dd>Chủ trì báo cáo tiến độ và báo hoàn thành dự án.</dd>
-      <dt>Bước 3</dt><dd>4 KNL cố định theo loại dự án. Tổng mỗi cột phải bằng 100%; Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL.</dd>
-      <dt>Bước 4</dt><dd>Ngày của nhóm việc tính tự động từ các việc con.</dd>
-      <dt>Bước 5</dt><dd>Tệp lưu vào ngăn "Hồ sơ ban đầu" trong Tài liệu của dự án.</dd>
-    </dl>
-    <h3>Phê duyệt dự án</h3>
-    <p>Duyệt sẽ chuyển dự án sang Đang thực hiện. Trả lại sẽ đưa hồ sơ về Nháp; người đề nghị sửa và gửi lại. Quyết định không hoàn tác.</p>
-    <p>Được sửa trước khi duyệt: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ thành viên theo KNL (Bước 3). Thay đổi lưu vào lịch sử hồ sơ cùng quyết định duyệt. Trả lại không giữ thay đổi của người duyệt.</p>
-    <h3>Báo cáo tiến độ chi tiết</h3>
-    <p>Việc đạt 100% cần gửi duyệt hoàn thành để Lãnh đạo phòng xác nhận. Việc đã hoàn thành không sửa được tiến độ.</p>
-    <h3>Duyệt hoàn thành việc chi tiết</h3>
-    <p>Duyệt: việc chuyển Hoàn thành, tiến độ dự án tự tính lại. Trả lại: việc về Đang làm với tiến độ mới 0–99% và lý do.</p>
-  </>
-);
-
 function buildWizard(d, o) {
   // d: dữ liệu đã áp chỉnh sửa; o: { mode, step, ed, setStep }
   const people = [{ name: d.lead, role: 'Chủ trì' }].concat(d.others.map((n) => ({ name: n, role: 'Phối hợp' })));
@@ -677,8 +657,6 @@ export default function GvProjectFlow() {
             crumbs={crumbs}
             title={head.title}
             meta={meta}
-            help={HELP}
-            helpTitle="Hướng dẫn: Dự án"
             actions={<>
               {isWz ? (
                 <>
@@ -767,7 +745,7 @@ export default function GvProjectFlow() {
                     <span className={wz.badgeCls}>{wz.badge}</span>
                     {wz.hasEditBtn ? (
                       <span className="ml-auto flex items-center gap-1.5">
-                        <HelpTip label="Trường được sửa trước khi duyệt" align="end">Được sửa trước khi duyệt: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ thành viên theo KNL (Bước 3). Thay đổi lưu vào lịch sử hồ sơ cùng quyết định duyệt.</HelpTip>
+                        <HelpTip label="Trường được sửa trước khi duyệt" align="end">Được sửa: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ KNL (Bước 3). Lưu vào lịch sử hồ sơ khi duyệt.</HelpTip>
                         <button className="btn sm" type="button" aria-pressed={wz.editing} onClick={wz.editToggle}>{wz.editLabel}</button>
                       </span>
                     ) : null}
@@ -820,7 +798,7 @@ export default function GvProjectFlow() {
                       <>
                         <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                           <div className={FLD}>
-                            <span className={LBL}>Chủ trì <span className="req-star">*</span><HelpTip label="Vai trò Chủ trì">Chủ trì báo cáo tiến độ và báo hoàn thành dự án.</HelpTip></span>
+                            <span className={LBL}>Chủ trì <span className="req-star">*</span></span>
                             <div className={VAL.def}>{wz.s2.lead}</div>
                           </div>
                           <div className={FLD}>
@@ -853,7 +831,6 @@ export default function GvProjectFlow() {
                       <>
                         <div className="flex items-center gap-1.5">
                           <h3 className={HD}>Ma trận tỷ lệ thành viên theo KNL</h3>
-                          <HelpTip label="Quy tắc phân bổ">4 KNL cố định theo loại dự án. Tổng mỗi cột phải bằng 100%; Chủ trì phải có tỷ lệ lớn hơn 0 ở ít nhất một KNL.</HelpTip>
                           <span className="text-xs text-muted">mỗi cột phải bằng 100%</span>
                         </div>
                         <table className={`${TBL} border border-line`}>
@@ -899,7 +876,6 @@ export default function GvProjectFlow() {
                       <>
                         <div className="flex items-center gap-2">
                           <span className="text-sm text-muted">Thời hạn dự án <span className="tabular-nums text-fg">{wz.s4.range}</span></span>
-                          <HelpTip label="Ngày của nhóm việc">Ngày của nhóm việc tính tự động.</HelpTip>
                           {wz.ed ? (
                             <span className="ml-auto flex gap-2">
                               <button className="btn sm" type="button"><Icon d={IC.plus} size={14} />Thêm nhóm việc</button>
@@ -935,7 +911,7 @@ export default function GvProjectFlow() {
                     ) : null}
                     {wz.isS5 ? (
                       <div className={FLD}>
-                        <span className={LBL}>Tệp đính kèm<HelpTip label="Nơi lưu tệp">Tệp lưu vào ngăn “Hồ sơ ban đầu” trong Tài liệu của dự án.</HelpTip></span>
+                        <span className={LBL}>Tệp đính kèm</span>
                         <ul className="list-none m-0 p-0 border border-line rounded-md">
                           {(wz.s5.files || []).map((f) => (
                             <li key={f.name} className="flex items-center gap-2 px-3 py-2 border-t border-line first:border-t-0 text-sm">
@@ -1010,7 +986,6 @@ export default function GvProjectFlow() {
                       {wz.isReview && wz.isS6 && rvd.canAct ? (
                         <>
                           {rvd.hasErr ? <span className="text-xs text-error" role="alert">{rvd.err}</span> : null}
-                          <HelpTip label="Hệ quả của quyết định" align="end">{rv.warn}</HelpTip>
                           <button className="btn text-error" type="button" onClick={rvd.ret}>Trả lại</button>
                           <button className={`btn primary ${rvd.approveOk ? '' : 'opacity-50'}`} type="button" onClick={rvd.approve}>{rvd.approveLabel}</button>
                         </>

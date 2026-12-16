@@ -19,7 +19,7 @@ Lập dự án mới qua 6 bước rồi gửi Lãnh đạo phòng duyệt, ho�
   - Phê duyệt dự án: Lãnh đạo phòng → Nguyễn Văn An, mục "Hồ sơ chờ duyệt" đang chọn; Giám đốc → Trần Quốc Bảo, menu có "Tổng hợp đơn vị", không có nhóm Phòng Tổng hợp, mục "Dự án" đang chọn.
   - Báo cáo tiến độ chi tiết: Phạm Thu Hà (Chủ trì DA-07), mục "Dự án".
   - Duyệt hoàn thành việc chi tiết: Nguyễn Văn An, mục "Hồ sơ chờ duyệt".
-- **Đầu trang:** đường dẫn theo tab ("Giao việc / Dự án", "Giao việc / Hồ sơ chờ duyệt", Báo cáo tiến độ: "Giao việc / Dự án / DA-07"), tiêu đề theo tab, dòng phụ (người lập, số hồ sơ chờ duyệt, dự án và Chủ trì), nút "Hướng dẫn" (quy tắc từng bước, hệ quả của quyết định, trường được sửa khi duyệt), "Xem trước với" vai trò (tab Đề nghị và Phê duyệt), nút "Về Danh sách dự án".
+- **Đầu trang:** đường dẫn theo tab ("Giao việc / Dự án", "Giao việc / Hồ sơ chờ duyệt", Báo cáo tiến độ: "Giao việc / Dự án / DA-07"), tiêu đề theo tab, dòng phụ (người lập, số hồ sơ chờ duyệt, dự án và Chủ trì), "Xem trước với" vai trò (tab Đề nghị và Phê duyệt), nút "Về Danh sách dự án".
 - **Tab:** Đề nghị dự án · Phê duyệt dự án · Báo cáo tiến độ chi tiết · Duyệt hoàn thành việc chi tiết (kèm số n).
 - **Đề nghị dự án:**
   - "Xem trước với" vai trò (Chuyên viên / Lãnh đạo phòng) ở đầu trang;
@@ -27,10 +27,10 @@ Lập dự án mới qua 6 bước rồi gửi Lãnh đạo phòng duyệt, ho�
   - thanh 6 bước: Thông tin dự án · Thành viên · Phân bổ thành viên – KNL · Việc chi tiết · Hồ sơ ban đầu · Kiểm tra & gửi. Ô số của bước có dấu kiểm (đủ) hoặc dấu cảnh báo (có lỗi);
   - khung lỗi của bước: "Bước này còn n lỗi:" và danh sách;
   - Bước 1: Tên dự án, Loại dự án (khóa), Phòng quản lý (khóa), Mô tả, Ban/Phòng chủ trì nghiệp vụ, Ưu tiên, Ngày bắt đầu, Ngày kết thúc, Kinh phí dự kiến; "Thông tin bổ sung theo loại dự án" (Mục tiêu dự án, Phạm vi thực hiện, Sản phẩm bàn giao);
-  - Bước 2: Chủ trì (dấu hỏi: "Chủ trì báo cáo tiến độ và báo hoàn thành dự án."), "Thêm Phối hợp", bảng thành viên (Thành viên, Vai trò) có nút bỏ;
-  - Bước 3: "Ma trận tỷ lệ thành viên theo KNL", "mỗi cột phải bằng 100%" (dấu hỏi nêu quy tắc), cột là 4 KNL của loại dự án (KNL01 Tổng hợp – báo cáo, KNL02 Hành chính – văn thư, KNL05 Pháp chế – quy chế, KNL06 Lưu trữ hồ sơ), ô −10 / +10, hàng "Tổng theo KNL" ghi "100%" có dấu kiểm hoặc "90% · thiếu 10%";
-  - Bước 4: "Thời hạn dự án …" (dấu hỏi: ngày của nhóm việc tính tự động), "Thêm nhóm việc", "Thêm việc chi tiết", bảng 7 cột, dòng nhóm "(tự tính)", dòng ngoài hạn tô đỏ, dòng báo lỗi dưới bảng kèm nút "Sửa Đến ngày thành …";
-  - Bước 5: danh sách tệp đính kèm (tên, dung lượng), "Đính kèm", dấu hỏi "Tệp lưu vào ngăn “Hồ sơ ban đầu” trong Tài liệu của dự án.";
+  - Bước 2: Chủ trì, "Thêm Phối hợp", bảng thành viên (Thành viên, Vai trò) có nút bỏ;
+  - Bước 3: "Ma trận tỷ lệ thành viên theo KNL", "mỗi cột phải bằng 100%", cột là 4 KNL của loại dự án (KNL01 Tổng hợp – báo cáo, KNL02 Hành chính – văn thư, KNL05 Pháp chế – quy chế, KNL06 Lưu trữ hồ sơ), ô −10 / +10, hàng "Tổng theo KNL" ghi "100%" có dấu kiểm hoặc "90% · thiếu 10%";
+  - Bước 4: "Thời hạn dự án …", "Thêm nhóm việc", "Thêm việc chi tiết", bảng 7 cột, dòng nhóm "(tự tính)", dòng ngoài hạn tô đỏ, dòng báo lỗi dưới bảng kèm nút "Sửa Đến ngày thành …";
+  - Bước 5: danh sách tệp đính kèm (tên, dung lượng), "Đính kèm";
   - Bước 6: tóm tắt (Tên dự án, Thời hạn, Thành viên, Việc chi tiết, Kinh phí dự kiến, Hồ sơ ban đầu); "Kiểm tra hồ sơ" 6 mục kèm "Sửa ở Bước n"; thanh "Tuyến duyệt" (Người gửi → Người duyệt · Lãnh đạo phòng, kèm "Người theo dõi: Giám đốc Trần Quốc Bảo (chỉ xem)") hoặc "Sau khi giao dự án" (Tạo dự án → Thông báo); hộp thoại xác nhận; nút "Lưu nháp" và "Gửi duyệt" / "Giao dự án" ở chân khung;
   - chân khung: "Quay lại", "Tiếp", "Bước n/6 · …".
 - **Phê duyệt dự án:**
@@ -40,7 +40,7 @@ Lập dự án mới qua 6 bước rồi gửi Lãnh đạo phòng duyệt, ho�
   - khung "Thay đổi của người duyệt" (chỉ khi có sửa): bảng Trường / Trước khi sửa (gạch ngang) / Sau khi sửa / "Bước n", nút "Bỏ thay đổi"; chữ nhỏ "n thay đổi · lưu vào lịch sử hồ sơ khi bấm Duyệt" hoặc "Đã lưu vào lịch sử hồ sơ · 04/12/2026 10:30";
   - khung hồ sơ 6 bước ở chế độ duyệt, bước 6 tên "Kiểm tra & quyết định"; nút "Sửa trước khi duyệt" / "Đóng chế độ sửa" (dấu hỏi liệt kê trường được sửa), chip "Chế độ duyệt" / "Đang sửa" / "Chỉ xem";
   - khi đang sửa: Ngày kết thúc và Kinh phí dự kiến có nút chọn giá trị; trường đã đổi có chip "Đã sửa" và dòng "Trước khi sửa: …"; ô ma trận đã đổi tô xanh; bước có thay đổi ghi "Đã sửa" thay cho "Bước n";
-  - Bước 6: ô "Nhận xét / Lý do trả lại", "Chọn nhanh:", "Xóa"; nút "Trả lại" và "Duyệt" ("Duyệt với n thay đổi" khi có sửa) ở chân khung, cạnh dấu hỏi nêu hệ quả; hộp thoại xác nhận.
+  - Bước 6: ô "Nhận xét / Lý do trả lại", "Chọn nhanh:", "Xóa"; nút "Trả lại" và "Duyệt" ("Duyệt với n thay đổi" khi có sửa) ở chân khung; hộp thoại xác nhận nêu hệ quả.
 - **Báo cáo tiến độ chi tiết:** đường dẫn về DA-07, dòng phụ "DA-07 · Số hóa hồ sơ lưu trữ 2026 · Chủ trì Phạm Thu Hà"; đầu khung "Việc chi tiết" 18 và "Tiến độ dự án hiện tại"; bảng 18 việc lá (STT, Nội dung công việc, Nhân sự thực hiện, Đến ngày, Trạng thái, Tiến độ với −10 / thanh / +10, Hoàn thành có dấu hỏi); chân: ghi chú, "Bỏ thay đổi", "Lưu báo cáo".
 - **Duyệt hoàn thành việc chi tiết:**
   - trái: "Chờ duyệt" (n việc chi tiết; mẫu: 2.4 "Quét hồ sơ lưu trữ năm 2019", 2.5 "Lập chỉ mục hồ sơ năm 2020", cùng do Phạm Thu Hà gửi), "Đã xử lý hôm nay";
@@ -88,8 +88,8 @@ Lập dự án mới qua 6 bước rồi gửi Lãnh đạo phòng duyệt, ho�
 - Xác nhận gửi: "Gửi hồ sơ “Số hóa hồ sơ nhân sự 2027” cho Lãnh đạo phòng Nguyễn Văn An duyệt? Sau khi gửi, biểu mẫu khóa cho tới khi được trả lại." Lãnh đạo: "Giao dự án “Số hóa hồ sơ nhân sự 2027”? Dự án chạy ngay, không qua duyệt."
 - Kết quả gửi (thông báo nhanh): "Đã gửi hồ sơ HS-2026-0412 “Đề nghị dự án” · DA-12. Đang chờ Lãnh đạo phòng Nguyễn Văn An duyệt. Theo dõi trong “Hồ sơ của tôi”." Lãnh đạo: "Đã giao dự án DA-12, Trạng thái Đang thực hiện. Đã thông báo cho Lê Minh Tâm, Phạm Thu Hà, Đỗ Văn Long."
 - Phê duyệt dự án:
-  - dấu hỏi cạnh nút quyết định và Hướng dẫn: "Duyệt sẽ chuyển dự án sang Đang thực hiện. Trả lại sẽ đưa hồ sơ về Nháp; người đề nghị sửa và gửi lại.";
-  - dấu hỏi cạnh nút "Sửa trước khi duyệt": "Được sửa trước khi duyệt: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ thành viên theo KNL (Bước 3). Thay đổi lưu vào lịch sử hồ sơ cùng quyết định duyệt.";
+  - hệ quả quyết định (nêu trong hộp thoại xác nhận): Duyệt sẽ chuyển dự án sang Đang thực hiện; Trả lại đưa hồ sơ về Nháp để người đề nghị sửa và gửi lại;
+  - dấu hỏi cạnh nút "Sửa trước khi duyệt": "Được sửa: Ngày kết thúc, Kinh phí dự kiến (Bước 1) và tỷ lệ KNL (Bước 3). Lưu vào lịch sử hồ sơ khi duyệt.";
   - sửa làm hồ sơ không hợp lệ (ví dụ tổng KNL khác 100%): nút Duyệt mờ; bấm thì báo "Hồ sơ còn mục chưa hợp lệ sau khi sửa. Sửa ở Bước 3 trước khi duyệt.";
   - Giám đốc: "Bạn đang theo dõi hồ sơ này ở chế độ chỉ xem. Người duyệt: Lãnh đạo phòng Nguyễn Văn An." và "Chỉ người duyệt mới Duyệt hoặc Trả lại được.";
   - trả lại thiếu lý do: "Vui lòng nhập lý do trả lại ở Bước 6.";

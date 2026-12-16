@@ -345,21 +345,6 @@ function geom(a, b, curve) {
 }
 const countTags = (steps) => { const c = { hoso: 0, luong: 0, quytac: 0, dong: 0 }; steps.forEach((s) => { c[s.tag] += 1; }); return c; };
 
-const HELP = (
-  <>
-    <h3>Danh mục quy trình</h3>
-    <p>Sơ đồ trạng thái và các bước của từng quy trình trong Bộ Giao việc, xếp theo gói. Trang chỉ đọc: sửa sơ đồ, tuyến duyệt ở Quy trình công việc; biểu mẫu ở Biểu mẫu; luồng ở Tự động hóa.</p>
-    <h3>Loại bước</h3>
-    <ul>
-      <li><b>Hồ sơ</b>: người duyệt theo tuyến duyệt.</li>
-      <li><b>Luồng tự động</b>: máy làm; không duyệt, trả lại hay gửi hồ sơ thay người. Các luồng "Áp kết quả…" chỉ chạy khi hồ sơ Đã duyệt.</li>
-      <li><b>Quy tắc</b>: hệ thống kiểm trước khi gửi hoặc khi lưu.</li>
-      <li><b>Nhập dòng</b>: ghi thẳng vào bảng, không qua duyệt.</li>
-    </ul>
-    <p>Chọn một loại ở bộ lọc để làm mờ các bước khác loại. Bấm nhãn số trên mũi tên hoặc một dòng của bảng để xem bước đó.</p>
-  </>
-);
-
 function useGvProcesses() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -423,7 +408,6 @@ export default function GvProcesses() {
             crumbs={["Phòng Tổng hợp"]}
             title="Quy trình"
             meta={<span><b>{total}</b> quy trình · {nLive} đang áp dụng · {nDraft} bản nháp</span>}
-            help={HELP}
             actions={<>
               <SearchInput placeholder="Tìm quy trình, hồ sơ, luồng…" label="Tìm quy trình" width={240} />
               <a className="btn" href="#/GvWorkflow"><Icon d={TAG.dong.d} />Sửa quy trình</a>

@@ -17,7 +17,7 @@
 Một trang chỉ đọc gom mọi quy trình của Bộ Giao việc. Mỗi quy trình có sơ đồ trạng thái và bảng bước. Bảng ghi rõ bước nào là **hồ sơ** (người duyệt), **luồng** (máy làm), **quy tắc** (hệ thống kiểm) hay **nhập dòng** (ghi thẳng). Người đọc thấy ngay luồng không duyệt thay người (D3) và kết quả duyệt đi qua luồng "Áp kết quả…" (ADR 0004).
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Quy trình", tiêu đề "Quy trình", dòng thông tin "18 quy trình · 17 đang áp dụng · 1 bản nháp"; nút "Hướng dẫn" (mô tả trang, nghĩa bốn loại bước); ô tìm "Tìm quy trình, hồ sơ, luồng…"; nút "Sửa quy trình" (mở 5c).
+- **Đầu trang:** "Phòng Tổng hợp › Quy trình", tiêu đề "Quy trình", dòng thông tin "18 quy trình · 17 đang áp dụng · 1 bản nháp"; ô tìm "Tìm quy trình, hồ sơ, luồng…"; nút "Sửa quy trình" (mở 5c).
 - **Dải lọc loại bước** (nhóm nút, mỗi nút kèm mẫu nét; số đếm trên toàn danh mục): Tất cả bước 92, Hồ sơ 35, Luồng tự động 26, Quy tắc 12, Nhập dòng 19.
 - **Cột trái:** 9 nhóm theo gói, đầu nhóm "{tên gói} · {mã gói}" và số quy trình: Giao việc · giao_viec (8), Nhắc hạn · nhac_han (1), Báo cáo tuần · bao_cao_tuan (1), Dự án · du_an (3), Điểm K tháng · diem_k (1), Khung năng lực và đánh giá KNL · knl (1), Hồi tố · hoi_to (1), Kho tài liệu · tai_lieu (1), "Lõi · không thuộc gói" (1). Mỗi mục: tên, chấm trạng thái, "n bước · n hồ sơ · n luồng".
 - **Sơ đồ** (nền chấm):

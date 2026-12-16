@@ -371,24 +371,6 @@ const MENU = [
 
 const STDOT = { draft: 'bg-faint', live: 'bg-success', paused: 'bg-warning-solid', sysoff: 'bg-error' };
 
-const HELP = (
-  <>
-    <h3>Luồng của Bộ Giao việc</h3>
-    <p>Mỗi gói khai các luồng của mình; đơn vị có quyền Quản lý gói xem, sửa, chạy thử và xuất bản bản của đơn vị. Bản đang sửa tách bản đang chạy.</p>
-    <p>Đồng bộ nhân sự eOffice là luồng của lõi, do quản trị hệ thống quản lý, nên không có trong danh sách.</p>
-    <h3>Luồng làm được gì</h3>
-    <ul>
-      <li>Nhắc, gửi thông báo, ghi bảng nội bộ, gọi máy chủ đã khai.</li>
-      <li>Không duyệt hay gửi hồ sơ thay người: các bước này luôn hiện mờ kèm lý do.</li>
-      <li>Các luồng "Áp kết quả…" chỉ chạy sau khi người duyệt bấm Duyệt.</li>
-    </ul>
-    <h3>Nhắc hạn theo giờ của đơn vị</h3>
-    <p>Luồng Nhắc hạn chạy mỗi 30 phút và chỉ tiếp tục khi đúng giờ nhắc trong cài đặt gói của đơn vị (Phòng Tổng hợp 07:00, Phòng Kỹ thuật đặt riêng 07:30).</p>
-    <h3>Lỗi và chạy thử</h3>
-    <p>Lỗi 5 lần chạy liên tiếp thì hệ thống tắt luồng (Bị hệ thống tắt) và báo người quản lý gói. Chạy thử không gửi thật: tin chỉ ghi vào nhật ký thử.</p>
-  </>
-);
-
 function useGvAutomation() {
   const [state, setState] = useMergeState(() => ({}));
   const s = state || {};
@@ -474,7 +456,6 @@ export default function GvAutomation() {
               <span className="chip chip-plain font-mono">{flow.pack}</span>
             </>}
             meta={<span>Chạy với quyền <b>Nguyễn Văn An</b></span>}
-            help={HELP}
             actions={<>
               <button className="btn" type="button"><Icon d={PLAY_D} />Chạy thử</button>
               <button className="btn primary" type="button">Xuất bản</button>
@@ -626,14 +607,14 @@ export default function GvAutomation() {
                         <span className="af-label">Một kênh lỗi</span>
                         <input className="input" defaultValue="Vẫn gửi các kênh còn lại, ghi lỗi theo người nhận × kênh" readOnly />
                       </label>
-                      <p className="text-xs text-muted m-0">Lỗi 5 lần chạy liên tiếp thì hệ thống tắt luồng (Bị hệ thống tắt) và báo người quản lý gói.</p>
+                      <p className="text-xs text-muted m-0">Tự tắt luồng sau 5 lần chạy lỗi liên tiếp và báo người quản lý gói.</p>
                     </>
                   ) : null}
                   {tabTest ? (
                     <>
                       <div className="flex flex-col gap-1.5 items-start">
                         <button className="btn" type="button"><Icon d={PLAY_D} />Chạy thử bước này</button>
-                        <p className="text-xs text-muted m-0">Chạy thử không gửi thật: tin chỉ ghi vào nhật ký thử.</p>
+                        <p className="text-xs text-muted m-0">Chạy thử không gửi thật.</p>
                       </div>
                       <div className="border-t border-line pt-3">
                         <div className="flex items-center justify-between gap-2"><b className="text-sm font-semibold text-strong tabular-nums">Lần thử 04/12 10:15</b><Badge tone="ok">Thành công</Badge></div>

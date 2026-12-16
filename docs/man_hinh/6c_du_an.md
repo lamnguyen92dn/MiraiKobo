@@ -15,13 +15,13 @@ Theo dõi dự án của phòng: tiến độ, dự án cần chú ý, việc ch
 
 ## Bố cục
 - **Thanh bên:** menu của Nguyễn Văn An (ADR 0009), mục "Dự án" đang chọn, khớp đường dẫn. Khi xem trước vai trò Chủ trì dự án: người đăng nhập là Phạm Thu Hà · Chuyên viên · Phòng Tổng hợp, menu bỏ "Hồ sơ chờ duyệt" và nhóm Phòng Tổng hợp.
-- **Đầu trang:** đường dẫn "Giao việc", tiêu đề theo tab, dòng phụ "Phòng Tổng hợp · năm 2026" (Danh sách thêm số dự án), nút "Hướng dẫn" (cách tính tiến độ, tình trạng tiến độ, đi sâu, việc chi tiết bị khóa, vai trò), nút chính "Giao dự án" (Lãnh đạo) hoặc "Đề nghị dự án" (Chủ trì, Chuyên viên), cùng mở 6d. Về Danh sách dự án qua thẻ hoặc đường dẫn.
+- **Đầu trang:** đường dẫn "Giao việc", tiêu đề theo tab, dòng phụ "Phòng Tổng hợp · năm 2026" (Danh sách thêm số dự án), nút chính "Giao dự án" (Lãnh đạo) hoặc "Đề nghị dự án" (Chủ trì, Chuyên viên), cùng mở 6d. Về Danh sách dự án qua thẻ hoặc đường dẫn.
 - **Tab:** Tổng quan dự án · Danh sách dự án · Chi tiết dự án DA-07. Trang Chi tiết thay hàng tab này bằng đường dẫn "Giao việc / Tổng quan dự án / Danh sách dự án / DA-07".
 - **Tổng quan dự án:**
   - dải 4 số: Dự án đang triển khai, Tiến độ trung bình, Dự án cần chú ý, Việc chi tiết hoàn thành;
   - "Danh mục dự án trọng điểm": mỗi dự án đang triển khai có mã, chip tình trạng (rê chuột xem lý do), tên, Chủ trì, Hạn, số việc chi tiết, thanh tiến độ, nút "Chi tiết"; liên kết "Xem tất cả";
   - "Cơ cấu việc chi tiết": phần trăm đã hoàn thành, thanh, Hoàn thành / Chưa hoàn thành;
-  - "Đi sâu vào dự án" (một khung, các phần tách bằng đường kẻ): chọn DA-07 / DA-09 / Cả hai (gộp); 4 ô số bấm được (Tiến độ thực tế, Việc chi tiết hoàn thành, Quá hạn, Sắp hết thời lượng) mở bảng lọc sẵn 6 cột, hạn gần lên trước, nút "Đóng"; "Tiến độ theo khung năng lực (KNL)"; "Tiến độ theo thành viên"; "Xu hướng tiến độ theo tuần" (10 tuần, "Tuần 30/11 – 06/12: 67%"; dấu hỏi "Nguồn số liệu": Bảng Tiến độ dự án theo tuần, chụp 07:00 thứ Hai).
+  - "Đi sâu vào dự án" (một khung, các phần tách bằng đường kẻ): chọn DA-07 / DA-09 / Cả hai (gộp); 4 ô số bấm được (Tiến độ thực tế, Việc chi tiết hoàn thành, Quá hạn, Sắp hết thời lượng) mở bảng lọc sẵn 6 cột, hạn gần lên trước, nút "Đóng"; "Tiến độ theo khung năng lực (KNL)"; "Tiến độ theo thành viên"; "Xu hướng tiến độ theo tuần" (10 tuần, "Tuần 30/11 – 06/12: 67%").
 - **Danh sách dự án:**
   - thanh lọc: ô tìm "Tìm mã, tên dự án, Chủ trì…", lọc trạng thái (Tất cả, Đang thực hiện, Chờ duyệt, Hoàn thành), "Đặt lại", chọn kiểu xem Thẻ / Dòng thời gian;
   - Thẻ: mã, tên, chip tình trạng, Chủ trì dự án, Đơn vị, Thời hạn kèm tình trạng thời hạn, việc chi tiết hoàn thành, chip trạng thái, tiến độ, nút "Chi tiết", "Báo cáo tiến độ";
@@ -83,8 +83,8 @@ Theo dõi dự án của phòng: tiến độ, dự án cần chú ý, việc ch
 - Số trên thẻ và số dòng của danh sách lọc sẵn đếm cùng một điều kiện của dịch vụ.
 - Tooltip tình trạng, ví dụ DA-07: "Còn 27/304 ngày (8,88%), dưới ngưỡng 25% thời lượng".
 - Nút "Báo cáo tiến độ" trên thẻ chỉ hiện với dự án Đang thực hiện.
-- Việc chi tiết của dự án đã duyệt (dấu hỏi cạnh chip "Đã khóa"): "Dự án đã được duyệt nên việc chi tiết bị khóa. Muốn thêm, sửa hoặc xóa việc, Lãnh đạo phòng mở lại hồ sơ Đề nghị dự án để Chủ trì điều chỉnh và gửi duyệt lại." Ngày quá hạn tô đỏ, tiến độ ghi "· quá hạn".
-- Phân bổ (dấu hỏi cạnh "Kiểm tra phân bổ"): "Mỗi KNL phải có tổng tỷ lệ bằng 100%. Đổi phân bổ qua hồ sơ Đề nghị dự án được mở lại để điều chỉnh." Nhãn tổng có dấu kiểm khi đủ 100%, sai thì ghi "≠ 100%".
+- Việc chi tiết của dự án đã duyệt (dấu hỏi cạnh chip "Đã khóa"): "Dự án đã duyệt nên việc chi tiết bị khóa. Lãnh đạo phòng mở lại hồ sơ Đề nghị dự án để điều chỉnh." Ngày quá hạn tô đỏ, tiến độ ghi "· quá hạn".
+- Phân bổ: mỗi KNL phải có tổng tỷ lệ bằng 100%; đổi phân bổ qua hồ sơ Đề nghị dự án được mở lại để điều chỉnh. Nhãn tổng có dấu kiểm khi đủ 100%, sai thì ghi "≠ 100%".
 - Gia hạn dự án: "Hạn đề nghị phải sau hạn hiện tại. Mỗi dự án chỉ có một hồ sơ gia hạn đang chờ." Sau khi gửi, thông báo nhanh: "Đã gửi hồ sơ HS-2026-0415 “Gia hạn dự án” · DA-07, đề nghị hạn 31/01/2027. Đang chờ Lãnh đạo phòng Nguyễn Văn An duyệt."; hộp thoại mở lại ghi "Dự án đã có hồ sơ gia hạn đang chờ duyệt."
 - Nghiệm thu dự án, bảng kiểm: "Mọi việc chi tiết đã Hoàn thành" (DA-07: "Còn 6 việc: 2.4, 2.5, 2.6, 2.7, 3.5, 4.3"), "Không còn hồ sơ Hoàn thành việc chi tiết đang chờ" ("2 hồ sơ chờ duyệt"), "Có biên bản nghiệm thu" ("Chưa có tệp"). Nút khóa với lý do "Còn 6 việc chi tiết chưa hoàn thành."
 - Báo cáo tuần: "Hạn nộp 17:00 thứ Sáu 04/12"; Nội dung báo cáo và Khó khăn, vướng mắc bắt buộc.

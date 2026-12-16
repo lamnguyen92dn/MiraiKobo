@@ -15,7 +15,7 @@
 Lãnh đạo giao việc cho người trong phòng và chia tỷ lệ theo KNL. Chuyên viên đề xuất việc để Lãnh đạo duyệt. Chuyên viên khai việc đã làm nhưng chưa được giao (hồi tố) để được ghi nhận.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn `Giao việc / Công việc` (thêm `GV-0148` khi sửa nháp), tiêu đề theo tab, nút Hướng dẫn (quy tắc của cả ba tab). Tab Giao việc: trạng thái `Chưa lưu` / `Nháp` cạnh tiêu đề; dữ kiện Mã (`cấp khi lưu` hoặc `GV-0148 · lưu 03/12 16:05`), Người lập, Phòng Tổng hợp; nút "Mở nháp GV-0148" / "Giao việc mới". Tab Hồi tố: nút "Tạo hồ sơ hồi tố".
+- **Đầu trang:** đường dẫn `Giao việc / Công việc` (thêm `GV-0148` khi sửa nháp), tiêu đề theo tab. Tab Giao việc: trạng thái `Chưa lưu` / `Nháp` cạnh tiêu đề; dữ kiện Mã (`cấp khi lưu` hoặc `GV-0148 · lưu 03/12 16:05`), Người lập, Phòng Tổng hợp; nút "Mở nháp GV-0148" / "Giao việc mới". Tab Hồi tố: nút "Tạo hồ sơ hồi tố".
 - **Thanh tab (trong đầu trang):** Giao việc · Đề xuất công việc · Hồi tố.
 - **Tab Giao việc:**
   - khung trái: "Thông tin chung" (Tên công việc, Nội dung thực hiện, Loại công việc, Ban/Phòng chủ trì nghiệp vụ, Ưu tiên, Ngày bắt đầu · Hạn); phần "Thông tin bổ sung theo Loại công việc";
@@ -60,19 +60,19 @@ Lãnh đạo giao việc cho người trong phòng và chia tỷ lệ theo KNL. 
 
 ## Quy tắc và thông báo
 - Trường bắt buộc có dấu *. Lỗi tại ô: "Không được để trống."
-- Ban/Phòng chủ trì bắt buộc theo loại (dấu * hiện theo loại). Biểu tượng (?) cạnh nhãn: "Bắt buộc với loại việc này." / "Không bắt buộc với loại việc này."
+- Ban/Phòng chủ trì bắt buộc theo loại (dấu * hiện theo loại).
 - Đổi loại (thông báo nhanh): "Đã đổi Loại công việc thành "{loại}". Giá trị đã nhập ở các trường bổ sung trước đó đã được xóa."
 - Loại ATTT (callout trong phần bổ sung): "Với loại việc này, khi báo hoàn thành phải đính kèm báo cáo ATTT nếu lúc giao chưa có tệp." Đây là quy tắc của hồ sơ Hoàn thành công việc (6b).
-- Ma trận (biểu tượng (?) cạnh tiêu đề khung): "Tỷ trọng các KNL cộng lại phải bằng 100%. Trong mỗi KNL, tổng tỷ lệ của các thành viên phải bằng 100%." Chủ trì phải lớn hơn 0 ở ít nhất một KNL. Nhãn tổng: "· đủ", "· còn thiếu n%", "· thiếu n%", "· vượt n%".
+- Ma trận (biểu tượng (?) cạnh tiêu đề khung): "Tỷ trọng KNL = 100%, mỗi cột thành viên = 100%, Chủ trì > 0 ở ít nhất một KNL." Nhãn tổng: "· đủ", "· còn thiếu n%", "· thiếu n%", "· vượt n%".
 - Thanh đáy và chip từng phần đọc cùng một bộ kiểm tra. Hai chỗ không được báo khác nhau.
 - Lưu nháp chỉ cần Tên công việc. Lỗi khác không chặn Lưu nháp.
 - Kết quả sau khi bấm:
   - lỗi (thanh đáy): "Chưa giao được: còn n mục chưa hợp lệ", kèm tóm tắt và "Sửa các ô viền đỏ rồi bấm lại."
   - nháp (thông báo nhanh): "Đã lưu nháp GV-0149. Người được giao chưa nhận thông báo."
   - đạt (thông báo nhanh): "Đã giao việc GV-0149 "Tổ chức hội nghị tổng kết công tác năm 2026". Đã thông báo cho Phạm Thu Hà, Đỗ Văn Long, Lê Minh Tâm qua ứng dụng và Zalo."
-- Chỉ dòng Nháp sửa ở màn này (phạm vi dòng, §4.5 bước 4). Khi sửa, cạnh tiêu đề có trạng thái `Nháp`; câu "Công việc đã giao muốn thay đổi cần lập hồ sơ Điều chỉnh." nằm trong ngăn kéo Hướng dẫn.
+- Chỉ dòng Nháp sửa ở màn này (phạm vi dòng, §4.5 bước 4). Khi sửa, cạnh tiêu đề có trạng thái `Nháp`; công việc đã giao muốn thay đổi cần lập hồ sơ Điều chỉnh.
 - Đề xuất:
-  - Chủ trì (biểu tượng (?) cạnh nhãn): "Chủ trì mặc định là người gửi đề xuất. Chỉ Lãnh đạo phòng mới đổi được."
+  - Chủ trì (biểu tượng (?) cạnh nhãn): "Mặc định là người gửi; chỉ Lãnh đạo phòng đổi được."
   - 5 quy tắc trước khi gửi: "Tỷ trọng KNL = 100%", "Mỗi cột KNL = 100%", "Chủ trì có tỷ lệ > 0", "Trường bổ sung bắt buộc", "Tệp đính kèm hợp lệ".
   - Hộp xác nhận "Gửi đề xuất công việc?": "Sau khi gửi, bạn không sửa được nữa cho tới khi Lãnh đạo trả lại." Nút "Quay lại sửa", "Xác nhận gửi đề xuất".
   - Đã gửi (thông báo nhanh): "Đã gửi đề xuất. Công việc GV-0147 đã được tạo ở trạng thái Chờ duyệt và đang chờ Lãnh đạo phòng duyệt."

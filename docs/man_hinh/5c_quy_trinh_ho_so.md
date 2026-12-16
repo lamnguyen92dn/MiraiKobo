@@ -14,7 +14,7 @@
 Người quản lý gói vẽ 6 trạng thái công việc và các mũi tên chuyển, mỗi mũi tên gắn một biểu mẫu hoặc loại hồ sơ có tuyến duyệt, và xem trước mỗi vai trò bấm được mũi tên nào. Lãnh đạo duyệt hoặc trả lại hồ sơ của 9 hàng chờ ngay trên cùng màn.
 
 ## Bố cục
-- **Đầu trang:** "Phòng Tổng hợp › Quy trình", tiêu đề "Quy trình công việc" kèm chip "Thuộc gói Giao việc"; nhóm nút "Xem trước với vai trò" (Lãnh đạo, Chuyên viên, Giám đốc); nút "Hướng dẫn", "Lưu quy trình"; ba thẻ "Sơ đồ trạng thái", "Loại hồ sơ và tuyến duyệt" (số 9), "Hồ sơ chờ duyệt" (số hồ sơ chờ; chỉ với Lãnh đạo).
+- **Đầu trang:** "Phòng Tổng hợp › Quy trình", tiêu đề "Quy trình công việc" kèm chip "Thuộc gói Giao việc"; nhóm nút "Xem trước với vai trò" (Lãnh đạo, Chuyên viên, Giám đốc); nút "Lưu quy trình"; ba thẻ "Sơ đồ trạng thái", "Loại hồ sơ và tuyến duyệt" (số 9), "Hồ sơ chờ duyệt" (số hồ sơ chờ; chỉ với Lãnh đạo).
 - **Xem trước với vai trò:**
   - mũi tên vai trò đó không bấm được hiện mờ: Lãnh đạo bấm Giao việc, Duyệt đề xuất, Trả lại (2), Duyệt hoàn thành, Hủy; Chuyên viên bấm Gửi đề xuất, Báo hoàn thành, "↻ Gia hạn · Điều chỉnh"; Giám đốc không bấm mũi tên nào;
   - bảng bên của mũi tên mờ có chip "Không có với {vai trò}";
@@ -28,7 +28,7 @@ Người quản lý gói vẽ 6 trạng thái công việc và các mũi tên ch
   - chú thích "Viền liền: qua hồ sơ có duyệt · Viền đứt: biểu mẫu, hộp thoại".
 - **Dải kiểm tra sơ đồ:** "✓ Trạng thái nào cũng đến được", "✓ 2 trạng thái kết thúc: Hoàn thành, Đã hủy", "✓ Mọi mũi tên của Chuyên viên đi qua hồ sơ có người duyệt", cảnh báo "Nháp chưa có đường Hủy".
 - **Bảng bên của mũi tên:** trạng thái đi → đến, tiêu đề; Ai bấm, Qua, Quy tắc, Tuyến duyệt, Sau khi chuyển, Luồng chạy sau; nút "Sửa biểu mẫu", "Sửa tuyến duyệt" (chuyển sang thẻ "Loại hồ sơ và tuyến duyệt"; mũi tên không qua hồ sơ: "Không có tuyến duyệt").
-- **Thẻ "Loại hồ sơ và tuyến duyệt"** (câu "Kết quả áp vào bảng bằng luồng sau khi hồ sơ được duyệt xong" chuyển vào Hướng dẫn):
+- **Thẻ "Loại hồ sơ và tuyến duyệt":**
   - cột trái 9 loại hồ sơ, mỗi loại: tên, "biểu mẫu · n cấp";
   - bên phải: tên, mô tả, chip "Biểu mẫu: …", "Đích: hồ sơ", "Gói …" (tên gói);
   - "Tuyến duyệt · n cấp": bảng có thứ tự, dòng Người nộp rồi Cấp 1 (cột Ai, Cách lấy người, Được làm, Trả lại, hạn xử lý); nút "Thêm cấp";

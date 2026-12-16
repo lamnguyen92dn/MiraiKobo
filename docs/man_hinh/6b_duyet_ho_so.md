@@ -14,12 +14,12 @@
 Lãnh đạo phòng xử lý bốn loại hồ sơ công việc: xem nội dung, sửa phần được phép, rồi Duyệt hoặc Trả lại kèm lý do. Kết quả được luồng tự động áp vào công việc sau khi người duyệt bấm.
 
 ## Bố cục
-- **Đầu trang:** đường dẫn `Giao việc`, tiêu đề "Hồ sơ chờ duyệt", dữ kiện "Người duyệt Nguyễn Văn An · Trưởng phòng", nút Hướng dẫn (loại hồ sơ của từng thẻ, quy tắc quyết định, sửa trước khi duyệt, gia hạn).
-- **4 thẻ hàng chờ (tab trong đầu trang):** Duyệt công việc (1) · Điều chỉnh (0) · Hoàn thành (1) · Gia hạn (1); số là hồ sơ chờ tôi duyệt. Loại hồ sơ của từng thẻ (Đề xuất công việc, Điều chỉnh công việc, Hoàn thành công việc, Gia hạn công việc) nằm trong ngăn kéo Hướng dẫn.
+- **Đầu trang:** đường dẫn `Giao việc`, tiêu đề "Hồ sơ chờ duyệt", dữ kiện "Người duyệt Nguyễn Văn An · Trưởng phòng".
+- **4 thẻ hàng chờ (tab trong đầu trang):** Duyệt công việc (1) · Điều chỉnh (0) · Hoàn thành (1) · Gia hạn (1); số là hồ sơ chờ tôi duyệt (tương ứng 4 loại: Đề xuất công việc, Điều chỉnh công việc, Hoàn thành công việc, Gia hạn công việc).
 - **Ba cột:**
   - trái: danh sách hồ sơ của loại đang chọn, chia nhóm (Chờ tôi duyệt, Chờ Chủ trì gửi lại, Đã xử lý). Mỗi mục: mã, chip trạng thái, tên, người, thời điểm. Dưới danh sách là khung "Hàng chờ khác" (mỗi dòng là liên kết kèm số): Phê duyệt dự án 1, Hoàn thành việc chi tiết 2 (6d), Xét duyệt phiếu KNL 0 (6e), Duyệt K 3 (5f), Hồi tố 0 (6a). Cộng 4 thẻ là 9, đúng huy hiệu.
   - giữa: chi tiết hồ sơ: mã, tên, chip; dòng thông tin (người gửi, lúc gửi, loại hoặc hạn); các bước của hồ sơ (Gửi hồ sơ → Lãnh đạo phòng duyệt → Áp kết quả; hồ sơ trả lại: → Sửa và gửi lại; GV-0138: Mở lại công việc → Chủ trì gửi hồ sơ → Lãnh đạo phòng duyệt); phần riêng theo loại (bên dưới).
-  - phải: khung "Quyết định" (ô ghi chú / lý do, "Lý do thường dùng", nút "Duyệt" và "Trả lại"; "Sau khi duyệt: …" ở biểu tượng (?) cạnh tiêu đề); khung "Lịch sử hồ sơ" (dòng thời gian).
+  - phải: khung "Quyết định" (ô ghi chú / lý do, "Lý do thường dùng", nút "Duyệt" và "Trả lại"; hộp xác nhận nêu rõ luồng chạy sau khi duyệt); khung "Lịch sử hồ sơ" (dòng thời gian).
 - **Phần riêng theo loại:**
   - Duyệt công việc (đề xuất): Nội dung thực hiện; Ưu tiên (Thấp, Trung bình, Cao, Khẩn); Hạn (`31/12/2026 · đề xuất`, `26/12/2026`); Thành viên kèm "Thêm Phối hợp"; nhãn "Đã sửa" bên cạnh ô đã đổi; ma trận KNL (KNL01 Tổng hợp – báo cáo 60%, KNL04 Nhân sự – đào tạo 40%); tài liệu; khi đã sửa, ô tóm tắt chỗ sửa (bản trước → bản sau).
   - Điều chỉnh: lý do điều chỉnh; bộ chọn "Hiện tại ↔ Đề xuất điều chỉnh" / "Chủ trì đề xuất ↔ Lãnh đạo hiệu chỉnh"; bảng chỉ các trường khác nhau; dòng đếm ("4 trên 11 trường thay đổi.").
