@@ -1,0 +1,545 @@
+import { useMergeState } from "../shared/dc.js";
+import Shell from "../shared/Shell.jsx";
+import { PageHeader, Tip, Icon, IC, SearchInput } from "../shared/ui.jsx";
+
+const I = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  cal: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  room: "M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M14 12h.01",
+  file: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  text: "M5 6h14M12 6v13M9 19h6",
+  para: "M4 6h16M4 10h16M4 14h16M4 18h10",
+  num: "M5 9h14M5 15h14M10 4 8 20M16 4l-2 16",
+  check: "M4 12l5 5L20 6",
+  one: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 12l2 2 4-4",
+  many: "M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",
+  money: "M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6",
+  percent: "M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  dtime: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3l2 1",
+  star: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
+  clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  url: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+  link: "M4 7h10M4 17h10M14 7a5 5 0 0 1 0 10M18 12h3",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  clip: "m20 11.5-8.2 8.2a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9",
+  eye: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  sigma: "M18 5H6l6 7-6 7h12",
+  count: "M4 20h16M7 16V9M12 16V5M17 16v-4",
+  fx: "M9 20c2 0 2-2 2.5-5L13 6c.5-2 1-3 3-3M7 10h8",
+  hash: "M4 9h16M4 15h16M10 3 8 21M16 3l-2 18",
+  key: "M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M14.5 9.5 21 16v3h-3v-2h-2v-2h-2l-1.6-1.6",
+  btn: "M4 8h16v8H4zM9 12h6"
+};
+const ACTIVE = 'tables';
+const it = (k, text, ic, href) => ({ text, d: I[ic], href: href || '#', cls: 'nav-item' + (k === ACTIVE ? ' active' : '') });
+const NAV = [
+  { label: 'Không gian', items: [it('home', 'Trang của tôi', 'home', '#/Workspace')] },
+  { label: 'Ứng dụng', items: [it('leave', 'Nghỉ phép', 'cal'), it('room', 'Đặt phòng họp', 'room'), it('req', 'Hồ sơ của tôi', 'file')] },
+  { label: 'Phòng Tổng hợp', items: [it('tables', 'Bảng dữ liệu', 'table', '#/Tables'), it('forms', 'Biểu mẫu', 'form', '#/FormBuilder'), it('auto', 'Tự động hóa', 'bolt', '#/Automations'), it('page', 'Trang của đơn vị', 'grid', '#/PageBuilder')] }
+];
+// Lưới: dòng, ô. Cột chính có viền phải đậm; ô cuối lấp phần còn lại.
+const ROW = 'grid grid-cols-[44px_176px_84px_80px_168px_148px_80px_44px_minmax(0,1fr)] text-sm';
+const CELL = 'h-9 px-2 border-b border-b-line flex items-center gap-1.5 overflow-hidden whitespace-nowrap min-w-0';
+const C = CELL + ' border-r border-r-line';
+const C1 = CELL + ' border-r-2 border-r-line-strong';
+const HD = ' bg-subtle-bg text-muted font-medium text-xs';
+// Bộ lớp từng loại ô. h: dòng tiêu đề (1: cột chính, add: nút thêm trường), còn lại là ô dữ liệu.
+const G = {
+  h: C + HD, h1: C1 + HD, hnum: C + HD + ' justify-end', hfill: CELL + HD,
+  hadd: CELL + ' border-r border-r-line bg-primary-100 justify-center px-0',
+  n: C + ' text-muted text-xs tabular-nums', c1: C1 + ' font-medium text-strong', d: C, num: C + ' justify-end tabular-nums', fill: CELL
+};
+// Nhãn lựa chọn và chấm màu của lựa chọn.
+const OPT = 'chip chip-plain whitespace-nowrap';
+const ST = { 'Trống': 'chip chip-ok', 'Có lịch': 'chip chip-warn', 'Bảo trì': 'chip chip-err' };
+const DOT = 'w-3.5 h-3.5 rounded-full border-0 p-0 cursor-pointer justify-self-center';
+const SWATCH = { fl2: 'bg-success', fl3: 'bg-warning', flr: 'bg-error', gray: 'bg-faint' };
+const AV = 'w-6 h-6 rounded-full bg-primary-100 text-primary text-xs font-semibold inline-flex items-center justify-center flex-none';
+// Ô chọn kiểu trường (DD), mục trong danh sách kiểu trường (LI), mục trong cột trường, hàm của trình soạn công thức (IT).
+const DD = 'flex items-center gap-2 h-8 border rounded-md px-2.5 bg-white [font-family:inherit] text-sm text-strong cursor-pointer w-full text-left';
+const LI = 'flex flex-none gap-2 items-center h-8 px-2 border-0 rounded-md [font-family:inherit] text-sm cursor-pointer text-left w-full';
+const IT = 'flex flex-none gap-2 items-center h-7 px-2 border-0 rounded-md font-mono text-xs cursor-pointer text-left w-full';
+const ON = ' bg-primary-50 text-primary font-medium';
+// Dòng xem trước kết quả công thức.
+const PR = 'grid grid-cols-[24px_minmax(0,1fr)_104px_96px] gap-2 items-center h-7 border-b border-b-line last:border-b-0';
+const COLS = [['Tên phòng', 'text', true], ['Tầng', 'one'], ['Sức chứa', 'num'], ['Thiết bị', 'many'], ['Phụ trách', 'user'], ['Lượt đặt', 'count']]
+  .map(([name, ic, main]) => ({ name, d: I[ic], cls: main ? G.h1 : ['Sức chứa', 'Lượt đặt'].includes(name) ? G.hnum : G.h }));
+const ROWS = [
+  { n: 1, name: 'Phòng họp 1A', floor: 'Tầng 1', floorCls: OPT, seats: 20, eq: ['Máy chiếu'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 14 },
+  { n: 2, name: 'Phòng khách tầng 1', floor: 'Tầng 1', floorCls: OPT, seats: 6, eq: ['Màn hình'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 9 },
+  { n: 3, name: 'Phòng họp 2B', floor: 'Tầng 2', floorCls: OPT, seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 21 },
+  { n: 4, name: 'Phòng họp 2C', floor: 'Tầng 2', floorCls: OPT, seats: 10, eq: ['Máy chiếu'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 6 },
+  { n: 5, name: 'Phòng họp 3A', floor: 'Tầng 3', floorCls: OPT, seats: 12, eq: ['Họp trực tuyến', 'Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 27 },
+  { n: 6, name: 'Phòng họp 3B', floor: 'Tầng 3', floorCls: OPT, seats: 8, eq: ['Màn hình'], owner: 'Đỗ Văn Long', ini: 'ĐL', bookings: 11 },
+  { n: 7, name: 'Hội trường', floor: 'Tầng 4', floorCls: OPT, seats: 80, eq: ['Âm thanh', 'Máy chiếu'], owner: 'Phạm Thu Hà', ini: 'PH', bookings: 5 }
+];
+const PREVIEW = [
+  ['Phòng họp 1A', '—', 'Trống'], ['Phòng khách tầng 1', '—', 'Có lịch'], ['Phòng họp 2B', '—', 'Trống'],
+  ['Phòng họp 2C', '09/12/2026', 'Bảo trì'], ['Phòng họp 3A', '—', 'Có lịch']
+].map(([name, until, v], i) => ({ n: i + 1, name, until, v, cls: ST[v] }));
+const T = (id, name, ic, kind, calcFlag) => ({ id, name, d: I[ic], kind: kind || 'basic', calc: calcFlag === 'calc' || ['formula', 'count', 'rollup', 'lookup'].includes(kind) });
+const TYPES = [
+  T('text', 'Văn bản một dòng', 'text'), T('long', 'Văn bản dài', 'para'), T('link', 'Liên kết tới bảng', 'link', 'link'), T('num', 'Số', 'num'),
+  T('money', 'Tiền tệ', 'money'), T('percent', 'Phần trăm', 'percent'),
+  T('rate', 'Đánh giá', 'star'), T('bool', 'Đúng / sai', 'check'), T('date', 'Ngày', 'cal'), T('datetime', 'Ngày giờ', 'dtime'), T('mod', 'Sửa lần cuối lúc', 'clock', 'basic', 'calc'),
+  T('modby', 'Sửa lần cuối bởi', 'user', 'basic', 'calc'), T('created', 'Tạo lúc', 'clock', 'basic', 'calc'), T('createdby', 'Tạo bởi', 'user', 'basic', 'calc'),
+  T('dur', 'Thời lượng', 'clock'), T('url', 'URL', 'url'), T('mail', 'Email', 'mail'), T('file', 'Tệp', 'clip'),
+  T('one', 'Chọn một', 'one', 'select'), T('many', 'Chọn nhiều', 'many', 'select'), T('phone', 'Số điện thoại', 'phone'),
+  T('formula', 'Công thức', 'fx', 'formula'), T('count', 'Đếm', 'count', 'count'), T('rollup', 'Tổng hợp', 'sigma', 'rollup'), T('lookup', 'Tra cứu', 'eye', 'lookup'),
+  T('user', 'Người', 'user'), T('uuid', 'UUID', 'key', 'basic', 'calc'), T('auto', 'Số tự tăng', 'hash', 'basic', 'calc'), T('button', 'Nút', 'btn')
+];
+const NAMES = { formula: 'Tình trạng', link: 'Lịch đặt phòng', lookup: 'Người đặt', count: 'Lượt đặt tháng này', rollup: 'Số người dự trung bình', one: 'Khu vực', many: 'Thiết bị phụ' };
+const OPTIONS = [['Trống', 'fl2'], ['Có lịch', 'fl3'], ['Bảo trì', 'flr'], ['Ngừng dùng', 'gray']].map(([t, k]) => ({ t, cls: DOT + ' ' + SWATCH[k] }));
+const F = (label, ic, typeName) => ({ id: 'f:' + label, label, d: I[ic], kind: 'Trường', head: label,
+  desc: 'Trường kiểu ' + typeName + ' trong bảng này. Bấm để chèn vào công thức ở chỗ con trỏ.', syntax: "field('" + label + "')", examples: ["field('" + label + "')"] });
+const FIELDS = [F('Tên phòng', 'text', 'Văn bản'), F('Tầng', 'one', 'Chọn một'), F('Sức chứa', 'num', 'Số'), F('Thiết bị', 'many', 'Chọn nhiều'), F('Phụ trách', 'user', 'Người'), F('Bảo trì đến', 'cal', 'Ngày'), F('Lịch đặt phòng', 'link', 'Liên kết tới bảng'), F('Lượt đặt', 'count', 'Đếm')];
+const FN = (label, desc, syntax, examples) => ({ id: 'fn:' + label, label, kind: 'Hàm', head: label.replace(/_/g, ' '), desc, syntax, examples });
+const FUNCS = [
+  FN('if', 'Nếu đầu vào thứ nhất đúng thì trả về đầu vào thứ hai, ngược lại trả về đầu vào thứ ba.', 'if(bool, any, any)', ["if(field('Sức chứa') >= 10, 'Phòng lớn', 'Phòng nhỏ')"]),
+  FN('and', 'Trả về đúng khi cả hai đầu vào đều đúng.', 'and(boolean, boolean)', ["and(field('Sức chứa') > 8, field('Tầng') = 'Tầng 3')"]),
+  FN('count', 'Đếm số phần tử của một mảng, như các dòng liên kết.', 'count(array)', ["count(field('Lịch đặt phòng'))"]),
+  FN('filter', 'Giữ lại các phần tử của mảng thỏa điều kiện.', 'filter(an expression involving lookup/field(a link/lookup field), boolean)', ["sum(filter(lookup('Lịch đặt phòng', 'Số người dự'), lookup('Lịch đặt phòng', 'Số người dự') > 10))"]),
+  FN('lookup', 'Lấy giá trị một trường ở bảng đã liên kết, qua trường liên kết.', "lookup('trường liên kết', 'trường ở bảng kia')", ["lookup('Lịch đặt phòng', 'Bắt đầu')"]),
+  FN('today', 'Ngày hôm nay theo múi giờ của bảng (Giờ Việt Nam).', 'today()', ["today() > todate('2026-12-01', 'YYYY-MM-DD')"]),
+  FN('now', 'Thời điểm hiện tại, tính lại mỗi khi xem.', 'now()', ["now() > field('Bảo trì đến')"]),
+  FN('date_diff', "Khoảng cách giữa hai mốc theo đơn vị: 'yy' năm, 'mm' tháng, 'dd' ngày, 'hh' giờ, 'mi' phút.", 'date_diff(text, date, date)', ["date_diff('dd', today(), field('Bảo trì đến'))  → 5"]),
+  FN('date_interval', 'Tạo một khoảng thời gian từ văn bản.', 'date_interval(text)', ["date_interval('2 days')", "today() - date_interval('1 week')"]),
+  FN('concat', 'Nối các giá trị thành một văn bản.', 'concat(any, any, ...)', ["concat(field('Tên phòng'), ' · ', field('Tầng'))"]),
+  FN('totext', 'Đổi giá trị bất kỳ thành văn bản.', 'totext(any)', ["totext(field('Sức chứa'))"])
+];
+const OP = (sym, label, syntax, ex) => ({ id: 'op:' + sym, sym, label, kind: 'Toán tử', head: sym + '  ' + label, desc: 'Toán tử ' + label + '. Viết giữa hai giá trị cùng kiểu.', syntax, examples: [ex] });
+const OPS = [
+  OP('+', 'cộng', 'number + number', "field('Sức chứa') + 2"), OP('-', 'trừ', 'date - date_interval', "today() - date_interval('2 days')"),
+  OP('=', 'bằng', 'any = any', "field('Tầng') = 'Tầng 3'"), OP('!=', 'khác', 'any != any', "field('Tầng') != 'Tầng 4'"),
+  OP('>=', 'lớn hơn hoặc bằng', 'number >= number', "field('Sức chứa') >= 10"), OP('&&', 'và', 'boolean && boolean', "field('Sức chứa') > 8 && field('Tầng') = 'Tầng 3'")
+];
+const ALL = FIELDS.concat(FUNCS, OPS);
+
+function useFields() {
+  const [state, setState] = useMergeState(() => ({}));
+  const s = state || {};
+  const type = s.type || 'formula';
+  const ptab = s.ptab || 'basic';
+  const dd = !!s.dd;
+  const adv = s.adv === undefined ? true : s.adv;
+  const sel = s.fn || 'fn:if';
+  const err = !!s.err;
+  const req = !!s.req;
+  const cur = TYPES.find((t) => t.id === type);
+  const kind = cur.kind;
+  const doc = ALL.find((x) => x.id === sel);
+  const item = (x) => ({ ...x, cls: IT + (x.id === sel ? ON : ' bg-transparent text-fg hover:bg-hover'), pick: () => setState({ fn: x.id }) });
+  return {
+    nav: NAV,
+    cols: COLS,
+    rows: ROWS,
+    ptabs: [['basic', 'Cơ bản'], ['adv', 'Nâng cao']].map(([id, label]) => ({ label, on: id === ptab, cls: id === ptab ? 'on' : '', pick: () => setState({ ptab: id, dd: false }) })),
+    isBasicTab: ptab === 'basic', isAdvTab: ptab === 'adv',
+    fieldName: NAMES[type] || 'Trường mới',
+    cur,
+    ddOpen: dd && ptab === 'basic',
+    ddCls: DD + (dd ? ' border-primary ring-2 ring-primary-100' : ' border-line-strong hover:border-primary-200'),
+    toggleDd: () => setState({ dd: !dd }),
+    types: TYPES.map((t) => ({ ...t, on: t.id === type, cls: LI + (t.id === type ? ON : ' bg-transparent text-fg hover:bg-hover'), pick: () => setState({ type: t.id, dd: false }) })),
+    isFormula: kind === 'formula', isLink: kind === 'link', isLookup: kind === 'lookup', isRollup: kind === 'rollup', isSelect: kind === 'select', isCount: kind === 'count', isBasic: kind === 'basic',
+    options: OPTIONS,
+    showAdv: adv && kind === 'formula' && ptab === 'basic' && !dd,
+    openAdv: () => setState({ adv: true }),
+    closeAdv: () => setState({ adv: false }),
+    fxFields: FIELDS.map(item),
+    fxFuncs: FUNCS.map(item),
+    fxOps: OPS.map(item),
+    doc,
+    fxErr: err, fxOk: !err,
+    typeErr: () => setState({ err: true }),
+    fixErr: () => setState({ err: false }),
+    fxShort: err ? "if(field('Bảo tri đến') >= today(), 'Bảo trì', if(…" : "if(field('Bảo trì đến') >= today(), 'Bảo trì', if(count(…",
+    fxInCls: err ? 'border-error' : 'border-primary',
+    fxChip: err ? 'Lỗi ở dòng 1, cột 10' : 'Cú pháp đúng',
+    fxChipCls: err ? 'chip chip-err' : 'chip chip-ok',
+    preview: PREVIEW,
+    isCalc: cur.calc,
+    reqOn: req && !cur.calc,
+    toggleReq: () => setState({ req: !req }),
+    reqTip: cur.calc ? 'Không áp dụng cho trường tính toán' : '',
+    createOff: err && kind === 'formula',
+    createTip: err && kind === 'formula' ? 'Sửa lỗi công thức trước khi tạo trường' : '',
+    noop: () => {}
+  };
+}
+
+const GRIP = "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01";
+const ChevD = () => <Icon d={IC.chevD} size={14} stroke={2} />;
+// Ô chọn tĩnh của mockup.
+const Sel = ({ v, label, mono }) => (
+  <button className={`sel-trigger${mono ? " font-mono" : ""}`} type="button" aria-haspopup="listbox" aria-label={`${label}: ${v}`}><span className="truncate">{v}</span><ChevD /></button>
+);
+const FIELD = "flex flex-col gap-1.5";
+const LBL = "text-xs font-medium text-subtle";
+const SROW = "flex items-center gap-3 py-2 cursor-pointer";
+const SR_T = "flex-1 min-w-0";
+const SR_B = "block text-sm font-medium text-fg";
+const SR_S = "block text-xs text-muted";
+const KW = "text-primary font-semibold";
+const STR = "text-success";
+const LIT = "text-warning";
+
+export default function Fields() {
+  const { nav, cols, rows, ptabs, isBasicTab, fieldName, toggleDd, ddOpen, ddCls, cur, isFormula, openAdv, fxInCls, fxShort, fxChipCls, fxChip, isLink, noop, isLookup, isCount, isRollup, isSelect, options, isBasic, reqTip, reqOn, isCalc, toggleReq, isAdvTab, createOff, createTip, types, showAdv, fxErr, typeErr, fxOk, fixErr, preview, fxFields, fxFuncs, fxOps, doc, closeAdv } = useFields();
+  return (
+    <Shell nav={nav} who={{ av: "PH", name: "Phạm Thu Hà", sub: "Chuyên viên · Phòng Tổng hợp" }}>
+      <main className="content">
+        <div className="page">
+          <PageHeader
+            crumbs={["Phòng Tổng hợp", ["Bảng dữ liệu", "#/Tables"], "Hành chính"]}
+            title="Danh mục phòng họp"
+          />
+          <section className="relative border border-line rounded-lg bg-white min-h-195 overflow-hidden" aria-label="Lưới · Tất cả phòng">
+            <div className="flex gap-2 items-center h-11 px-3 border-b border-line text-sm">
+              <Icon d={I.table} size={16} className="text-primary" />
+              <b className="font-semibold text-strong">Lưới · Tất cả phòng</b>
+              <span className="text-muted">Lọc 3 · Gom nhóm 1 · Ẩn 3 trường</span>
+            </div>
+            <div role="grid" aria-label="Danh mục phòng họp">
+              <div className={ROW} role="row">
+                <span className={G.h} role="columnheader">#</span>
+                {(cols || []).map((c, i_c) => (
+                  <span key={i_c} className={c.cls} role="columnheader">
+                    <Icon d={c.d} size={13} className="flex-none" />
+                    {c.name}
+                  </span>
+                ))}
+                <span className={G.hadd}><button className="icon-btn w-7 h-7 text-primary" type="button" aria-label="Thêm trường" aria-expanded="true"><Icon d={IC.plus} size={16} stroke={2} /></button></span>
+                <span className={G.hfill} />
+              </div>
+              {(rows || []).map((r, i_r) => (
+                <div key={i_r} className={ROW} role="row">
+                  <span className={G.n}>{r.n}</span>
+                  <span className={G.c1}>{r.name}</span>
+                  <span className={G.d}><span className={r.floorCls}>{r.floor}</span></span>
+                  <span className={G.num}>{r.seats}</span>
+                  <span className={G.d}>
+                    {(r.eq || []).map((q, i_q) => (
+                      <span key={i_q} className={OPT}>{q}</span>
+                    ))}
+                  </span>
+                  <span className={G.d}><span className={AV}>{r.ini}</span>{r.owner}</span>
+                  <span className={G.num}>{r.bookings}</span>
+                  <span className={G.d} />
+                  <span className={G.fill} />
+                </div>
+              ))}
+            </div>
+            <div className="absolute right-3 top-22 w-90 z-[6] border border-line rounded-lg bg-white shadow-pop flex flex-col text-sm" role="dialog" aria-label="Tạo trường">
+              <div className="tabs px-4" role="tablist" aria-label="Cấu hình trường">
+                {(ptabs || []).map((t, i_t) => (
+                  <button key={i_t} className={t.cls} type="button" role="tab" aria-selected={t.on} onClick={t.pick}>{t.label}</button>
+                ))}
+              </div>
+              <div className="p-4 flex flex-col gap-3">
+                {isBasicTab ? (
+                  <>
+                    <label className={FIELD}>
+                      <span className={LBL}>Tên trường</span>
+                      <input className="input" defaultValue={fieldName} readOnly />
+                    </label>
+                    <div className={FIELD}>
+                      <span className={LBL}>Kiểu</span>
+                      <button className={ddCls} type="button" onClick={toggleDd} aria-haspopup="listbox" aria-expanded={ddOpen} aria-label={`Kiểu trường: ${cur.name}`}>
+                        <Icon d={cur.d} size={15} className="text-muted flex-none" />
+                        <span className="flex-1">{cur.name}</span>
+                        <ChevD />
+                      </button>
+                    </div>
+                    {isFormula ? (
+                      <div className={FIELD}>
+                        <span className={LBL}>Công thức</span>
+                        <button className={`h-8 border rounded-md px-2.5 flex items-center bg-white font-mono text-xs text-fg text-left whitespace-nowrap overflow-hidden cursor-pointer ${fxInCls}`} type="button" onClick={openAdv} aria-label="Mở trình soạn công thức">{fxShort}</button>
+                        <div className="flex gap-1.5 flex-wrap"><span className={fxChipCls}>{fxChip}</span><span className="chip chip-plain">Kết quả: Văn bản</span></div>
+                      </div>
+                    ) : null}
+                    {isLink ? (
+                      <>
+                        <div className={FIELD}>
+                          <span className={LBL}>Chọn bảng để liên kết</span>
+                          <Sel v="Lịch đặt phòng" label="Bảng liên kết" />
+                        </div>
+                        <div className="flex flex-col">
+                          <label className={SROW}>
+                            <span className={SR_T}><b className={SR_B}>Tạo trường liên quan ở bảng kia</b><span className={SR_S}>Tên ở bảng Lịch đặt phòng: “Phòng”</span></span>
+                            <input className="switch" type="checkbox" checked={true} onChange={noop} />
+                          </label>
+                          <label className={SROW}>
+                            <span className={SR_T}><b className={SR_B}>Cho phép nhiều liên kết</b></span>
+                            <input className="switch" type="checkbox" checked={true} onChange={noop} />
+                          </label>
+                          <label className={SROW}>
+                            <span className={SR_T}><b className={SR_B}>Giới hạn lựa chọn theo kiểu xem</b><span className={SR_S}>Chỉ để gọn danh sách chọn, không phải quyền</span></span>
+                            <input className="switch" type="checkbox" checked={false} onChange={noop} />
+                          </label>
+                        </div>
+                      </>
+                    ) : null}
+                    {isLookup ? (
+                      <>
+                        <div className={FIELD}>
+                          <span className={LBL}>Qua trường liên kết</span>
+                          <Sel v="Lịch đặt phòng" label="Trường liên kết" />
+                        </div>
+                        <div className={FIELD}>
+                          <span className={LBL}>Chọn trường để tra cứu</span>
+                          <Sel v="Người đặt" label="Trường tra cứu" />
+                        </div>
+                        <p className="m-0 text-xs text-muted">Xem trước · Phòng họp 3A: Nguyễn Văn An, Lê Minh Tâm, +4</p>
+                      </>
+                    ) : null}
+                    {isCount ? (
+                      <>
+                        <div className={FIELD}>
+                          <span className={LBL}>Đếm các dòng liên kết qua trường</span>
+                          <Sel v="Lịch đặt phòng" label="Trường liên kết" />
+                        </div>
+                        <p className="m-0 text-xs text-muted">Xem trước · Phòng họp 3A: 27 lượt đặt</p>
+                      </>
+                    ) : null}
+                    {isRollup ? (
+                      <>
+                        <div className={FIELD}>
+                          <span className={LBL}>Qua trường liên kết</span>
+                          <Sel v="Lịch đặt phòng" label="Trường liên kết" />
+                        </div>
+                        <div className={FIELD}>
+                          <span className={LBL}>Chọn trường để tổng hợp</span>
+                          <Sel v="Số người dự" label="Trường tổng hợp" />
+                        </div>
+                        <div className={FIELD}>
+                          <span className={LBL}>Hàm tổng hợp</span>
+                          <Sel v="avg (trung bình)" label="Hàm tổng hợp" mono />
+                        </div>
+                      </>
+                    ) : null}
+                    {isSelect ? (
+                      <div className={FIELD} role="group" aria-label="Lựa chọn">
+                        <span className={LBL}>Lựa chọn</span>
+                        {(options || []).map((o, i_o) => (
+                          <div key={i_o} className="grid grid-cols-[14px_16px_minmax(0,1fr)_28px] gap-2 items-center">
+                            <span className="text-faint inline-flex cursor-grab" title="Kéo để sắp xếp" aria-hidden="true"><Icon d={GRIP} size={12} stroke={3.4} /></span>
+                            <button className={o.cls} type="button" aria-label={`Đổi màu lựa chọn ${o.t}`} />
+                            <input className="input sm w-full" defaultValue={o.t} aria-label={`Tên lựa chọn ${i_o + 1}`} />
+                            <button className="icon-btn" type="button" aria-label={`Xóa lựa chọn ${o.t}`}><Icon d={IC.x} size={14} stroke={2} /></button>
+                          </div>
+                        ))}
+                        <button className="btn ghost sm self-start -ml-2" type="button"><Icon d={IC.plus} />Thêm lựa chọn</button>
+                      </div>
+                    ) : null}
+                    {isBasic ? (
+                      <div className={FIELD}>
+                        <span className={LBL}>Giá trị mặc định</span>
+                        <input className="input" placeholder="Để trống" aria-label="Giá trị mặc định" />
+                      </div>
+                    ) : null}
+                    <div className="border-t border-line pt-1 flex flex-col">
+                      <label className={SROW}>
+                        <span className={SR_T}><b className={SR_B}>Bắt buộc</b></span>
+                        <Tip content={reqTip} align="end"><input className="switch" type="checkbox" checked={reqOn} disabled={isCalc} onChange={toggleReq} /></Tip>
+                      </label>
+                      <label className={SROW}>
+                        <span className={SR_T}><b className={SR_B}>Cho trợ lý đọc trường này</b></span>
+                        <input className="switch" type="checkbox" checked={true} onChange={noop} />
+                      </label>
+                    </div>
+                    <button className="btn ghost sm self-start -ml-2 -mt-1" type="button"><Icon d={IC.plus} />Thêm mô tả</button>
+                  </>
+                ) : null}
+                {isAdvTab ? (
+                  <>
+                    <div className="flex flex-col -mt-1">
+                      <label className={SROW}>
+                        <span className={SR_T}><b className={SR_B}>Đánh chỉ mục</b><span className={SR_S}>Lọc nhanh hơn; thêm, sửa dòng chậm hơn</span></span>
+                        <input className="switch" type="checkbox" checked={false} onChange={noop} />
+                      </label>
+                      <label className={SROW}>
+                        <span className={SR_T}><b className={SR_B}>Không cho trùng giá trị</b></span>
+                        <input className="switch" type="checkbox" checked={false} onChange={noop} />
+                      </label>
+                      <label className={SROW}>
+                        <span className={SR_T}><b className={SR_B}>Trường nhạy cảm</b><span className={SR_S}>Mặc định ẩn với mọi vai trò trừ người quản lý bảng</span></span>
+                        <input className="switch" type="checkbox" checked={false} onChange={noop} />
+                      </label>
+                    </div>
+                    <div className="border-t border-line pt-3 flex flex-col gap-2">
+                      <b className="text-sm font-semibold text-strong">Ai thấy, ai sửa</b>
+                      <div className="flex items-center gap-2"><span className="flex-1 min-w-0 text-sm">Phòng Tổng hợp (Quản lý gói)</span><span className="chip chip-info">Sửa được</span></div>
+                      <div className="flex items-center gap-2"><span className="flex-1 min-w-0 text-sm">Toàn công ty (Sử dụng gói)</span><span className="chip chip-plain">Chỉ xem</span></div>
+                    </div>
+                  </>
+                ) : null}
+              </div>
+              <div className="flex gap-2 justify-end px-4 py-3 border-t border-line">
+                <button className="btn sm" type="button">Hủy</button>
+                {createOff ? (
+                  <Tip content={createTip} align="end"><button className="btn sm primary" type="button" disabled>Tạo trường</button></Tip>
+                ) : (
+                  <button className="btn sm primary" type="button">Tạo trường</button>
+                )}
+              </div>
+              {ddOpen ? (
+                <div className="absolute left-4 right-4 top-34 z-[8] border border-line rounded-lg bg-white shadow-pop p-2 flex flex-col gap-px max-h-105 overflow-auto" role="listbox" aria-label="Kiểu trường">
+                  <SearchInput placeholder="Tìm kiểu trường" className="w-full mb-1" />
+                  {(types || []).map((t, i_t) => (
+                    <button key={i_t} className={t.cls} type="button" onClick={t.pick} role="option" aria-selected={t.on}>
+                      <Icon d={t.d} size={15} className="flex-none text-muted" />
+                      {t.name}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+            {showAdv ? (
+              <div className="absolute right-95.5 top-22 w-175 z-[7] border border-line rounded-lg bg-white shadow-pop overflow-hidden" role="dialog" aria-label="Trình soạn công thức">
+                <div className="font-mono text-xs leading-[1.7] py-3 px-4 whitespace-pre overflow-auto text-fg border-b border-line bg-subtle-bg" role="textbox" aria-label="Công thức" aria-multiline="true" aria-invalid={fxErr} onClick={typeErr}>
+                  <span className={KW}>{"if"}</span>
+                  {"("}
+                  <span className={KW}>{"field"}</span>
+                  {"("}
+                  {fxErr ? (
+                    <span className="text-success underline decoration-wavy decoration-error underline-offset-3 bg-error-bg rounded-sm">{"'Bảo tri đến'"}</span>
+                  ) : null}
+                  {fxOk ? (
+                    <span className={STR}>{"'Bảo trì đến'"}</span>
+                  ) : null}
+                  {") "}
+                  <span className="text-muted">{">="}</span>
+                  {" "}
+                  <span className={KW}>{"today"}</span>
+                  {"(), "}
+                  <span className={LIT}>{"'Bảo trì'"}</span>
+                  {",\n   "}
+                  <span className={KW}>{"if"}</span>
+                  {"("}
+                  <span className={KW}>{"count"}</span>
+                  {"("}
+                  <span className={KW}>{"filter"}</span>
+                  {"("}
+                  <span className={KW}>{"lookup"}</span>
+                  {"("}
+                  <span className={STR}>{"'Lịch đặt phòng'"}</span>
+                  {", "}
+                  <span className={STR}>{"'Bắt đầu'"}</span>
+                  {"),\n         "}
+                  <span className={KW}>{"and"}</span>
+                  {"("}
+                  <span className={KW}>{"lookup"}</span>
+                  {"("}
+                  <span className={STR}>{"'Lịch đặt phòng'"}</span>
+                  {", "}
+                  <span className={STR}>{"'Bắt đầu'"}</span>
+                  {") "}
+                  <span className="text-muted">{"<"}</span>
+                  {" "}
+                  <span className={KW}>{"today"}</span>
+                  {"() "}
+                  <span className="text-muted">{"+"}</span>
+                  {" "}
+                  <span className={KW}>{"date_interval"}</span>
+                  {"("}
+                  <span className={LIT}>{"'1 day'"}</span>
+                  {"),\n             "}
+                  <span className={KW}>{"lookup"}</span>
+                  {"("}
+                  <span className={STR}>{"'Lịch đặt phòng'"}</span>
+                  {", "}
+                  <span className={STR}>{"'Kết thúc'"}</span>
+                  {") "}
+                  <span className="text-muted">{">"}</span>
+                  {" "}
+                  <span className={KW}>{"now"}</span>
+                  {"()))) "}
+                  <span className="text-muted">{">"}</span>
+                  {" 0,\n      "}
+                  <span className={LIT}>{"'Có lịch'"}</span>
+                  {", "}
+                  <span className={LIT}>{"'Trống'"}</span>
+                  {"))"}
+                </div>
+                {fxOk ? (
+                  <div className="flex gap-2 items-center h-8 px-4 text-xs border-b border-line" role="status">
+                    <Icon d={I.check} size={14} stroke={2.2} className="text-success flex-none" />
+                    <b className="font-medium text-strong">Công thức hợp lệ</b>
+                    <span className="text-muted truncate">Kết quả: Văn bản · Phụ thuộc: Bảo trì đến, Lịch đặt phòng › Bắt đầu, Kết thúc</span>
+                  </div>
+                ) : null}
+                {fxErr ? (
+                  <div className="py-1.5 px-4 text-xs text-error bg-error-bg border-b border-line flex gap-2 items-center" role="alert">
+                    <Icon d={IC.alert} size={14} stroke={2} className="flex-none" />
+                    <span className="flex-1">Dòng 1, cột 10: bảng này không có trường “Bảo tri đến”.</span>
+                    <button className="btn sm" type="button" onClick={fixErr}>Sửa thành “Bảo trì đến”</button>
+                  </div>
+                ) : null}
+                <div className="border-b border-line py-2 px-4 flex flex-col" aria-label="Xem trước kết quả">
+                  {fxOk ? (
+                    <>
+                      <div className={PR + ' text-xs font-medium text-muted'}><span>#</span><span>Tên phòng</span><span>Bảo trì đến</span><span>Tình trạng</span></div>
+                      {(preview || []).map((p, i_p) => (
+                        <div key={i_p} className={PR + ' text-xs'}>
+                          <span className="text-muted tabular-nums">{p.n}</span>
+                          <span className="truncate">{p.name}</span>
+                          <span className="text-muted tabular-nums">{p.until}</span>
+                          <span><span className={p.cls}>{p.v}</span></span>
+                        </div>
+                      ))}
+                    </>
+                  ) : null}
+                  {fxErr ? (
+                    <p className="text-xs text-muted my-1">Sửa lỗi công thức để xem trước kết quả trên 5 dòng đầu.</p>
+                  ) : null}
+                </div>
+                <div className="grid grid-cols-[248px_minmax(0,1fr)] min-h-75">
+                  <div className="border-r border-line p-2 max-h-75 overflow-auto flex flex-col gap-px">
+                    <SearchInput placeholder="Lọc theo chỗ con trỏ" label="Lọc trường và hàm" className="w-full mb-1" />
+                    <div className="text-xs font-medium text-muted pt-2 pb-1 px-2">Trường</div>
+                    {(fxFields || []).map((x, i_x) => (
+                      <button key={i_x} className={x.cls} type="button" onClick={x.pick}>
+                        <Icon d={x.d} size={13} className="flex-none text-muted" />
+                        {x.label}
+                      </button>
+                    ))}
+                    <div className="text-xs font-medium text-muted pt-2 pb-1 px-2">Hàm <span className="font-normal">· 118 hàm</span></div>
+                    {(fxFuncs || []).map((x, i_x) => (
+                      <button key={i_x} className={x.cls} type="button" onClick={x.pick}><Icon d={I.fx} size={13} className="flex-none text-primary" />{x.label}</button>
+                    ))}
+                    <div className="text-xs font-medium text-muted pt-2 pb-1 px-2">Toán tử</div>
+                    {(fxOps || []).map((x, i_x) => (
+                      <button key={i_x} className={x.cls} type="button" onClick={x.pick}><b className="text-muted min-w-4.5">{x.sym}</b>{x.label}</button>
+                    ))}
+                  </div>
+                  <div className="p-4 flex flex-col gap-2 text-sm">
+                    <div className="flex gap-2 items-center text-sm font-semibold text-strong"><span className="chip chip-info">{doc.kind}</span><span className="font-mono">{doc.head}</span></div>
+                    <p className="m-0 text-fg">{doc.desc}</p>
+                    <div className="text-xs font-medium text-muted mt-1">Cú pháp</div>
+                    <pre className="m-0 font-mono text-xs bg-subtle-bg rounded-md py-2 px-2.5 whitespace-pre-wrap text-strong">{doc.syntax}</pre>
+                    <div className="text-xs font-medium text-muted mt-1">Ví dụ</div>
+                    {(doc.examples || []).map((e, i_e) => (
+                      <pre key={i_e} className="m-0 font-mono text-xs bg-subtle-bg rounded-md py-2 px-2.5 whitespace-pre-wrap text-strong">{e}</pre>
+                    ))}
+                    <span className="grow" />
+                    <div className="flex items-center gap-2 border-t border-line pt-3">
+                      <span className="text-xs text-muted flex-1"><kbd className="kbd">Tab</kbd> tự hoàn thành · <kbd className="kbd">Enter</kbd> xong</span>
+                      <button className="btn sm primary" type="button" onClick={closeAdv}>Xong</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </section>
+        </div>
+      </main>
+    </Shell>
+  );
+}

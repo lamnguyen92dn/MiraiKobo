@@ -1,0 +1,33 @@
+[package]
+name = "miraikobo-backend"
+version = "0.1.0"
+edition = "2021"
+description = "MiraiKobo Enterprise Platform Backend (Actix-web + Tokio + SQLx PostgreSQL)"
+
+[features]
+default = []
+tls = ["sqlx/tls-rustls"]
+
+[dependencies]
+actix-web = { version = "4", default-features = false, features = ["macros", "compress-gzip", "cookies"] }
+argon2 = "0.5"
+async-trait = "0.1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+hex = "0.4"
+hmac = "0.12"
+rand_core = { version = "0.6", features = ["getrandom"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+actix-web = { version = "4", default-features = false, features = ["macros", "compress-gzip", "cookies"] }

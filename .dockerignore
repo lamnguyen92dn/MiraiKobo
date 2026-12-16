@@ -1,12 +1,6 @@
-.env
-.env.*
-.git
-backups
-docs
-backend/.venv
-backend/.dsh-home
-backend/.pytest_cache
-backend/tests
-**/__pycache__
+backend/target
 frontend/node_modules
 frontend/dist
+frontend/test-results
+frontend/playwright-report
+.git

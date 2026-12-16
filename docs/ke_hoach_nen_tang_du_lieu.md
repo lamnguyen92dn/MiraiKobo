@@ -1,17 +1,17 @@
 # Kế hoạch: nền tảng dữ liệu, giao diện và tự động hóa theo hướng plugin (04/12/2026)
 
-Mục tiêu: chuyển MiraiKobo từ "ứng dụng hai thủ tục có trợ lý" thành **nền tảng nội bộ**. Trên nền tảng này:
+Mục tiêu: xây dựng **MiraiKobo** thành **nền tảng nội bộ** (Frontend React + Tailwind tại `frontend/`, Backend Rust Actix-web + Tokio + SQLx PostgreSQL tại `backend/`). Trên nền tảng này:
 
 - quản trị kết nối CSDL hoặc API, chọn bảng, xem trước dữ liệu;
 - đơn vị tự tạo bảng, biểu mẫu, trang và luồng tự động;
-- tính năng được đóng gói, giao cho đơn vị dùng và tự quản lý;
+- tính năng được đóng gói, giao cho đơn vị dùng và tự quản lý (bao gồm gói **LangBot** trong Kho tính năng cho nhu cầu bot chat AI ngoài lõi);
 - người dùng nghiệp vụ tự dựng gói và đưa lên kho, không cần lập trình viên (G9);
 - mỗi người tự sắp xếp trang của mình.
 
-Lõi hiện có vẫn giữ nguyên: trợ lý, quy tắc, phê duyệt, nhật ký, phân quyền.
+Lõi nền tảng tập trung vào: quy tắc, phê duyệt, nhật ký, phân quyền, dữ liệu và gói tính năng (**không tích hợp Trợ lý AI cố định trong lõi**; nhu cầu bot hội thoại AI được cung cấp như một gói tùy chọn **LangBot** trong Kho tính năng).
 
 Tài liệu tham khảo:
-- Mockup: `docs/mockups/`, 42 màn React + Tailwind trong 7 hàng:
+- Giao diện chính: `frontend/` (chuyển từ 42 màn React + Tailwind ban đầu):
   - hàng 1–4: nền tảng;
   - hàng 5–6: GIAOVIEC trên MiraiKobo;
   - hàng 7: xưởng dựng gói và kho mở (G9).
@@ -32,8 +32,8 @@ Tài liệu tham khảo:
 
 ## 2. Nguyên tắc không đổi
 
-1. **Người quyết định:** trợ lý và luồng tự động chỉ chuẩn bị, nhắc, ghi nháp. Gửi hồ sơ và phê duyệt luôn do người bấm. Không có công cụ hay hành động tự động nào làm hai việc đó.
-2. **Một cửa kiểm quyền:** mọi đọc/ghi dữ liệu, dù từ màn hình, API, trợ lý hay luồng tự động, đều đi qua cùng một chuỗi kiểm quyền (mục 4.5). Không có đường vòng.
+1. **Người quyết định:** luồng tự động chỉ chuẩn bị, nhắc, ghi nháp. Gửi hồ sơ và phê duyệt luôn do người bấm. Không có hành động tự động nào làm hai việc đó.
+2. **Một cửa kiểm quyền:** mọi đọc/ghi dữ liệu, dù từ màn hình, API hay luồng tự động, đều đi qua cùng một chuỗi kiểm quyền (mục 4.5). Không có đường vòng.
 3. **Có nhật ký:** mọi thay đổi cấu hình và dữ liệu đều ghi nhật ký (`audit_events`), có lịch sử theo dòng.
 4. **Fail-closed:** không lấy được dữ liệu hoặc không kiểm được quyền thì coi là chưa đạt. Không bao giờ coi là đạt.
 5. **Máy chủ theo mã:** quản trị chỉ chọn mã máy chủ đã khai trong cấu hình, giống `TTHC_PLUGIN_HOSTS`. Không nhập địa chỉ tùy ý.
@@ -56,7 +56,7 @@ Tài liệu tham khảo:
 | **Trang** | Một màn hình do đơn vị tự dựng: đường dẫn có tham số, nguồn dữ liệu, cây phần tử, quyền mở trang. Có bản đang sửa và bản đã xuất bản |
 | **Nguồn dữ liệu của trang** | Truy vấn trang dùng để lấy dữ liệu (tìm dòng, đọc một dòng, gọi API đã khai). Dùng chung mọi trang hoặc riêng một trang |
 | **Sự kiện, hành động** | Khi bấm nút hoặc gửi khung biểu mẫu, chạy lần lượt các hành động: tạo/sửa dòng, hiện thông báo, mở trang, làm mới nguồn dữ liệu… |
-| **Gói tính năng** | Đóng gói bộ dữ liệu, trang, biểu mẫu, luồng tự động, quy tắc và công cụ trợ lý. Có phiên bản |
+| **Gói tính năng** | Đóng gói bộ dữ liệu, trang, biểu mẫu, luồng tự động, quy tắc và tích hợp ngoài (ví dụ LangBot). Có phiên bản |
 | **Giao gói** | Gắn một gói với một đơn vị, kèm quyền *Sử dụng*, *Quản lý* hoặc *Ẩn* |
 | **Trang của tôi** | Trang chủ riêng của mỗi người: khối do đơn vị ghim, cộng khối người đó tự thêm |
 
@@ -70,11 +70,11 @@ Chép mô hình `Instance`/`Registry` của Baserow (`backend/src/baserow/core/r
 | `connection_types` | `postgresql`, `mysql`, `rest` |
 | `dataset_types` | `internal`, `external_table`, `api`, `plugin_records` |
 | `field_types` | văn bản, văn bản dài, số, tiền tệ, phần trăm, thời lượng, đánh giá, đúng/sai, ngày, ngày giờ, email, URL, điện thoại, chọn một, chọn nhiều, người, tệp, liên kết, tra cứu, tổng hợp, đếm, công thức, tạo lúc/bởi, sửa lúc/bởi, số tự tăng, UUID, nút |
-| `service_types` | dùng chung cho trang, luồng, tiện ích, biểu mẫu, trợ lý (mục 4.7). Đọc: tìm dòng, đọc một dòng, tổng hợp dòng, gọi API đã khai. Ghi và gửi: tạo/sửa/xóa dòng nội bộ, gọi HTTP, gửi email, thông báo, Teams. Kích hoạt: dòng được thêm/sửa/xóa, theo lịch, webhook vào, biểu mẫu được gửi, hồ sơ đổi trạng thái. Các danh sách `trigger_types`, `action_types`, `page_data_source_types`, `page_action_types` bên dưới là tập con bọc quanh danh sách này |
+| `service_types` | dùng chung cho trang, luồng, tiện ích, biểu mẫu (mục 4.7). Đọc: tìm dòng, đọc một dòng, tổng hợp dòng, gọi API đã khai. Ghi và gửi: tạo/sửa/xóa dòng nội bộ, gọi HTTP, gửi email, thông báo, Teams, LangBot. Kích hoạt: dòng được thêm/sửa/xóa, theo lịch, webhook vào, biểu mẫu được gửi, hồ sơ đổi trạng thái. Các danh sách `trigger_types`, `action_types`, `page_data_source_types`, `page_action_types` bên dưới là tập con bọc quanh danh sách này |
 | `view_types` | `grid`, `gallery`, `kanban`, `calendar`, `timeline`, `form` (cộng ô chi tiết dòng dùng chung) |
-| `element_types` | theo Baserow: tiêu đề, văn bản, liên kết, ảnh, nút, bảng, lặp lại, đánh giá, khung nhúng, cột, khung chứa, phần đầu, phần cuối, thanh menu, nhiều trang, ô nhập chữ, số, lựa chọn, hộp kiểm, chọn ngày giờ, chọn bản ghi, khung biểu mẫu. MiraiKobo thêm: kiểu xem của bảng, thẻ số liệu, biểu đồ, biểu mẫu đã tạo, khối từ gói, hỏi trợ lý |
+| `element_types` | theo Baserow: tiêu đề, văn bản, liên kết, ảnh, nút, bảng, lặp lại, đánh giá, khung nhúng, cột, khung chứa, phần đầu, phần cuối, thanh menu, nhiều trang, ô nhập chữ, số, lựa chọn, hộp kiểm, chọn ngày giờ, chọn bản ghi, khung biểu mẫu. MiraiKobo thêm: kiểu xem của bảng, thẻ số liệu, biểu đồ (chuẩn hóa bằng `Chart.js` qua `frontend/src/shared/charts.jsx`, ADR 0018), biểu mẫu đã tạo, khối từ gói |
 | `page_data_source_types` | tìm dòng, đọc một dòng, tổng hợp dòng (bộ dữ liệu bất kỳ, qua chuỗi kiểm quyền), gọi API đã khai |
-| `page_action_types` | theo Baserow: hiện thông báo, mở trang, làm mới nguồn dữ liệu, tạo/sửa/xóa dòng, gọi HTTP (máy chủ đã khai), gửi email. MiraiKobo thêm: chạy luồng tự động, mở biểu mẫu điền sẵn, hỏi trợ lý. Không có: gửi hồ sơ, phê duyệt, ghi vào nguồn ngoài |
+| `page_action_types` | theo Baserow: hiện thông báo, mở trang, làm mới nguồn dữ liệu, tạo/sửa/xóa dòng, gọi HTTP (máy chủ đã khai), gửi email. MiraiKobo thêm: chạy luồng tự động, mở biểu mẫu điền sẵn. Không có: gửi hồ sơ, phê duyệt, ghi vào nguồn ngoài |
 | `trigger_types` | theo Baserow: dòng được thêm/sửa/xóa, trường đổi giá trị, theo lịch, webhook vào, bấm tay. MiraiKobo thêm: biểu mẫu được gửi, hồ sơ đổi trạng thái |
 | `action_types` | theo Baserow: tìm dòng, đọc một dòng, tổng hợp dòng, tạo/sửa/xóa dòng (một hoặc hàng loạt), gửi email, gọi HTTP (chỉ máy chủ đã khai), chạy luồng khác, rẽ nhánh, lặp, đi tới bước, chờ. MiraiKobo thêm: gửi thông báo, gửi Teams, chạy đồng bộ nguồn. Không có: gửi hồ sơ, phê duyệt, ghi vào nguồn ngoài, chạy mã |
 | `formula_functions` | 118 hàm theo nhóm của Baserow (mục 4.3) |
@@ -144,17 +144,13 @@ Học cách xếp `PERMISSION_MANAGERS` theo thứ tự của Baserow. Mỗi yê
 4. **Phạm vi dòng:** điều kiện lọc gắn vào bộ dữ liệu, ví dụ "đơn vị bằng đơn vị người xem", "người tạo là tôi", "trường Người chứa tôi". Có thể dùng cả đơn vị cấp dưới qua `units.parent_id`.
 5. **Quyền theo trường:** ẩn, chỉ đọc, hoặc sửa được, theo vai trò. Trường gắn cờ *nhạy cảm* (ví dụ lương) mặc định bị ẩn.
 
-Toàn bộ chuỗi nằm trong `backend/app/data/access.py`. Trợ lý, API, luồng tự động và màn hình đều gọi vào đây. Danh mục năng lực (`capabilities/effective.py`) thêm bước 2 để menu chỉ hiện gói được giao.
+Toàn bộ chuỗi nằm trong lớp kiểm quyền của backend Rust (`backend/src/`). API, luồng tự động và màn hình đều gọi vào đây.
 
-### 4.6. Trợ lý
-- **Công cụ đọc tự sinh** cho mỗi bộ dữ liệu người hỏi được thấy: xem cấu trúc, tìm bản ghi, xem một bản ghi, đếm, tổng hợp. Học theo 13 công cụ MCP của NocoDB và bộ công cụ MCP của Baserow. Cách sinh giống `plugins/catalog_gen.py` hiện nay.
-- **Chọn công cụ theo câu hỏi:** dùng `capabilities/retrieval.py`, để không đưa hàng trăm công cụ vào một lượt.
-- **Công cụ ghi chỉ tạo nháp:**
-  - dòng nháp, biểu mẫu điền sẵn, luồng tự động nháp;
-  - người dùng xem rồi tự bấm lưu, gửi hoặc bật.
-- **Trường trợ lý không đọc:** mỗi trường có tùy chọn "Cho trợ lý đọc", mặc định bật, tắt cho trường nhạy cảm; công cụ tự sinh bỏ qua trường đã tắt.
-- **Thêm tiện ích lên Trang của tôi** là thay đổi riêng của người dùng, không phải hồ sơ: trợ lý dựng sẵn, người dùng bấm "Xong" thì mới lưu.
-- **Chế độ chạy:** theo `MODE_KINDS` hiện có. Chế độ B chỉ đọc; chế độ C được đọc, kiểm tra, ghi nháp và điều khiển giao diện.
+### 4.6. Tích hợp Bot hội thoại (Gói LangBot trong Kho tính năng)
+- **Không tích hợp Trợ lý AI trong lõi MiraiKobo.** Nhu cầu chạy AI agent trong các ứng dụng chat được tách thành **gói tính năng `LangBot`** (mã nguồn mở Apache 2.0, `https://langbot.app`) phân phối qua **Kho tính năng**.
+- **Cài đặt & vận hành:** triển khai độc lập (native hoặc Docker) và quản trị qua CLI chính thức `lbctl` (`lbctl status`, `lbctl logs`, `lbctl whoami`, `lbctl capabilities`).
+- **Kết nối đa nền tảng:** hỗ trợ kết nối LLM (OpenAI, Claude, DeepSeek, Gemini, Qwen, Ollama, Dify, n8n…) tới Telegram, Discord, Slack, Lark, DingTalk, WeCom, LINE, Mattermost…
+- **Giao tiếp với MiraiKobo:** khi gói `langbot` được bật trong Kho tính năng, quản trị cấu hình địa chỉ instance (`LANGBOT_URL`) và kênh webhook/dịch vụ cho phép luồng tự động gửi/nhận sự kiện mà không can thiệp vào luồng phê duyệt của lõi.
 
 ### 4.7. Kết nối và Dịch vụ: chỗ nối giao diện, tự động hóa và nguồn dữ liệu
 Baserow không cho từng ứng dụng tự truy vấn dữ liệu. App Builder, Automation và Dashboard cùng dựa trên hai lớp trong `core/` (MIT):
@@ -175,12 +171,11 @@ Baserow không cho từng ứng dụng tự truy vấn dữ liệu. App Builder,
 
 MiraiKobo làm theo đúng cách này:
 - `data_connections` (G2) là lớp Kết nối. Thêm loại kết nối `internal` cho bảng nội bộ và dữ liệu thủ tục lõi.
-- Thêm bảng `services` và danh sách `service_types` dùng chung (G2). Trang (G7), luồng (G6), Trang của tôi (G8), biểu mẫu đích "dòng" (G5) và trợ lý đều gọi dịch vụ. Không nơi nào tự viết truy vấn riêng.
+- Thêm bảng `services` và danh sách `service_types` dùng chung (G2). Trang (G7), luồng (G6), Trang của tôi (G8) và biểu mẫu đích "dòng" (G5) đều gọi dịch vụ. Không nơi nào tự viết truy vấn riêng.
 - **Mọi dịch vụ chạy qua chuỗi kiểm quyền (4.5).** Khác Baserow ở chỗ chạy với quyền của ai:
   - trang và Trang của tôi: quyền của người đang xem. Baserow dùng người được ủy quyền của kết nối, vì khách xem trang Baserow không phải người dùng Baserow;
   - luồng tự động của đơn vị: quyền của người xuất bản luồng, kiểm lại mỗi lần chạy; mất quyền thì luồng dừng và báo;
-  - luồng của gói đã cài: danh tính gói, chỉ với quyền quản trị đã cấp lúc cài (G9, ADR 0011);
-  - trợ lý: quyền của người hỏi.
+  - luồng của gói đã cài: danh tính gói, chỉ với quyền quản trị đã cấp lúc cài (G9, ADR 0011).
 - Chỉ trả về những trường nơi dùng thực sự cần (học `formula_property_extractor` của Baserow).
 - Mỗi dịch vụ có mục "Dùng ở" (màn 1b). Sửa hoặc xóa dịch vụ thì báo trước những trang, luồng, tiện ích bị ảnh hưởng.
 - **Sửa dịch vụ có hiệu lực ngay với mọi nơi dùng**, kể cả trang đã xuất bản: trang lưu khóa trỏ tới dịch vụ, không chép cấu hình dịch vụ. Muốn thử trước thì nhân bản dịch vụ, sửa bản sao, rồi đổi nơi dùng sang bản sao.
@@ -296,7 +291,7 @@ Mọi bảng cấu hình (bộ dữ liệu, trường, kiểu xem, biểu mẫu,
 | G7 | `feature_packs`, `feature_pack_versions`, `pack_assignments`, `pack_reviews` | gói, phiên bản, manifest; giao cho đơn vị + quyền; duyệt mẫu |
 | G7 | `feature_pack_dependencies` | phiên bản gói, gói cần, phiên bản tối thiểu, loại (`requires` hoặc `enhances`) |
 | G7 | `pack_extensions` | phiên bản gói nguồn, gói đích, đối tượng đích (bảng, trang, hộp hồ sơ, danh mục báo cáo), loại mở rộng, cấu hình |
-| G7 | `feature_pack_bundles` | bộ gói, danh sách gói và phiên bản tối thiểu |
+| G7 | `feature_pack_dependencies`, `pack_extensions` | đồ thị phụ thuộc bắt buộc (`requires`) và liên kết mở rộng tùy chọn (`enhances`) giữa các gói độc lập (ADR 0017) |
 | G7 | `pack_unit_settings` | gói, đơn vị, khóa, giá trị, kế thừa hay đặt riêng |
 | G7 | `nav_items` | nguồn (lõi, gói, trang, liên kết), khóa, nhãn và biểu tượng mặc định, nhóm đề nghị, vai trò thấy mặc định, dịch vụ đếm huy hiệu |
 | G7 | `nav_layouts` | phạm vi (tổ chức hoặc đơn vị), cây nhóm và mục, mục ẩn, mục khóa, nhãn và biểu tượng đổi, vai trò thấy từng mục, dịch vụ huy hiệu đổi, thứ tự theo vai trò, mục đã xếp từ hàng chờ, phiên bản, trạng thái nháp / đã xuất bản |
@@ -511,7 +506,7 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - giao gói cho đơn vị với quyền Sử dụng / Quản lý / Ẩn. Đơn vị có quyền Quản lý thì tự sửa trang của gói;
   - đơn vị gửi gói tự làm lên kho: G7 chỉ làm nhập và xuất gói bằng tệp; xưởng dựng gói, tầng phát hành, quyền gói xin, kiểm tự động và duyệt kho làm ở G9;
   - nhân bản trang và gói;
-  - **giao diện kho theo kho mẫu của Baserow** (`modules/core/components/template`, MIT): thẻ Gói chính thức / Gói đơn vị chia sẻ / Chờ duyệt; danh sách có tìm kiếm và nhóm danh mục; trang chi tiết gói có cây "Bên trong có" (bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý, nguồn cần có), thẻ Giao cho đơn vị / Xem trước / Phiên bản;
+  - **giao diện kho theo kho mẫu của Baserow** (`modules/core/components/template`, MIT): thẻ Gói chính thức / Gói đơn vị chia sẻ / Chờ duyệt; danh sách có tìm kiếm và nhóm danh mục (bao gồm gói **LangBot** cho tích hợp bot hội thoại); trang chi tiết gói có cây "Bên trong có" (bảng, trang, biểu mẫu, luồng, quy tắc, nguồn cần có), thẻ Giao cho đơn vị / Xem trước / Phiên bản;
   - **giao quyền theo cây đơn vị:** mỗi đơn vị chọn Kế thừa / Quản lý / Sử dụng / Ẩn; đơn vị con kế thừa từ đơn vị cha trừ khi đặt riêng. Màn vai trò của Baserow nằm trong `enterprise/`: chỉ học giao diện;
   - ảnh chụp và khôi phục.
 - **Gói phụ thuộc và mở rộng gói khác** (khai theo từng phiên bản gói: ví dụ Hồi tố 1.0.0 cần Giao việc 1.0, Hồi tố 1.1.0 cần Giao việc 1.1.0; cập nhật gói thì cập nhật kèm gói cần nếu thiếu) (cần để chia một ứng dụng lớn thành nhiều gói nhỏ, ví dụ Giao việc ở mục 11.4):
@@ -520,7 +515,7 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - cài gói thì kiểm `requires` và đề nghị cài gói còn thiếu; không gỡ được gói đang có gói khác cần; gỡ gói tùy chọn thì gỡ sạch phần mở rộng của nó, dữ liệu vào thùng rác;
   - giao gói theo đơn vị kiểm phụ thuộc: không giao Sử dụng một gói cho đơn vị đang Ẩn gói nó cần (báo lỗi ngay trên ô của ma trận giao gói);
   - **cài đặt gói theo đơn vị** (ví dụ ngưỡng cảnh báo, giờ nhắc hạn): khai trong manifest, đơn vị con kế thừa đơn vị cha trừ khi đặt riêng; công thức và luồng đọc được giá trị này;
-  - **bộ gói**: một mục trong kho cài một lần nhiều gói (ví dụ "Bộ Giao việc"), mỗi gói vẫn giao và cập nhật riêng. "Giao cả bộ" chỉ là thao tác nhanh: giao cùng một mức cho từng gói trong bộ;
+  - **gói độc lập và đồ thị phụ thuộc (ADR 0017)**: không dùng mô hình "Bộ Giao việc" gộp; mọi tính năng được tách nhỏ ngang hàng trong Kho tính năng, khai báo rõ `requires` (bắt buộc) và `enhances` (liên kết tùy chọn), hỗ trợ cài kèm theo thứ tự tô-pô và chặn tắt/gỡ ngược (reverse dependency guard);
   - **gỡ gói:** tự chụp ảnh gói và dữ liệu trước khi gỡ, giữ 30 ngày; các đối tượng bị gỡ vào thùng rác theo thời hạn chung (72 giờ). Khôi phục sau 72 giờ thì khôi phục từ ảnh chụp.
 - **Phiên bản theo đơn vị** (4.8, ADR 0012):
   - giao gói ghi phiên bản; ma trận giao gói có cột phiên bản; nâng bản và hạ bản cho từng đơn vị;
@@ -530,7 +525,7 @@ Trình dựng trang lấy App Builder của Baserow làm chuẩn. Phần lõi n�
   - cách triển khai "Tự động ban đêm" và "Đơn vị chọn ngày"; "Theo đợt" làm ở G9.
 - **Menu động, cấu hình được** (mockup 2e). Menu không viết cứng. Nó được lắp cho từng người lúc đăng nhập.
   - **Nguồn mục:**
-    - lõi: Trang của tôi, Hồ sơ của tôi, Hồ sơ chờ duyệt, Trợ lý, Quản trị;
+    - lõi: Trang của tôi, Hồ sơ của tôi, Hồ sơ chờ duyệt, Quản trị;
     - gói khai trong manifest: nhóm, nhãn, biểu tượng, trang đích, vai trò thấy mặc định, huy hiệu đếm từ một dịch vụ;
     - trang đơn vị tự dựng có bật "Hiện trong menu";
     - liên kết tới máy chủ đã khai.
@@ -835,24 +830,25 @@ Những khoảng trống có ích cho mọi gói nên làm trong giai đoạn t�
 3. Ngày chuyển: khóa ghi GIAOVIEC, đồng bộ lần cuối, đối soát số liệu Tổng quan (46 / 31 / 11 / 3 / 2 ở dữ liệu mẫu) và số hồ sơ đang chờ, rồi mới mở ghi trên MiraiKobo và bật gói cho từng đơn vị.
 4. Hồ sơ đang chờ chuyển sang hồ sơ MiraiKobo giữ nguyên người gửi, người duyệt và lịch sử.
 
-### 11.4. Chia thành gói trong kho tính năng
-| Mã gói | Tên | Cần (`requires`) | Có thì mở rộng (`enhances`) | Bên trong chính |
-|---|---|---|---|---|
-| `giao_viec` | Giao việc | | | Bảng Công việc, Loại việc, Phiên bản công việc; công thức Tình trạng thời hạn; biểu mẫu Giao việc, Đề xuất, Điều chỉnh, Xin gia hạn, Báo hoàn thành; hồ sơ Đề xuất công việc, Điều chỉnh, Gia hạn, Hoàn thành công việc, Bàn giao khi chuyển phòng; luồng Báo người được giao, Đẩy việc sang eOffice (gọi `eoffice_api`, đơn vị bật hay tắt trong cài đặt gói) và các luồng Áp kết quả; trang Tổng quan, Công việc, Chi tiết công việc, Hồ sơ chờ duyệt; cài đặt đơn vị: ngưỡng cảnh báo |
-| `nhac_han` | Nhắc hạn | `giao_viec` | `du_an` (nhắc cả dự án) | Dịch vụ "Việc cần nhắc"; luồng Nhắc hạn chạy 30 phút một lần và chỉ nhắc đơn vị có giờ nhắc trùng lượt chạy (giờ nhắc chọn theo bước 30 phút); cài đặt đơn vị: giờ nhắc, kênh (chọn trong các kênh lõi đã khai) |
-| `bao_cao_tuan` | Báo cáo tuần | `giao_viec` | `du_an` | Bảng Báo cáo tuần; biểu mẫu; trang Báo cáo tuần, Chưa báo cáo; luồng Nhắc báo cáo tuần; cài đặt đơn vị: hạn nộp báo cáo tuần; mở rộng: trường đếm và thẻ trong Chi tiết công việc |
-| `du_an` | Dự án | `giao_viec` | | Bảng Dự án, Việc chi tiết, Tiến độ dự án theo tuần; biểu mẫu nhiều bước Đề nghị dự án, Giao dự án, Báo cáo tiến độ; hồ sơ Đề nghị dự án (hàng chờ "Phê duyệt dự án"), Hoàn thành việc chi tiết, Gia hạn dự án, Nghiệm thu dự án, đều duyệt 1 cấp bởi Lãnh đạo phòng; luồng chụp tiến độ 07:00 thứ Hai hằng tuần; điều chỉnh dự án là gửi lại Đề nghị dự án thành bản điều chỉnh (có so sánh bản trước), không có loại hồ sơ riêng; Giám đốc là người theo dõi trên tuyến; 3 trang; mở rộng: trường Dự án trong Công việc |
-| `diem_k` | Điểm K tháng | `giao_viec` | | Bảng Kỳ K, Tiêu chí K, Hồ sơ K; hồ sơ Duyệt K; luồng Nhắc hạn đề xuất K; trang Điểm K |
-| `knl` | Khung năng lực và đánh giá KNL | | `giao_viec`, `du_an` | Bảng Danh mục KNL, KNL cá nhân, Kỳ KNL, Phiếu KNL, Kết quả kỳ KNL (hệ số Pi của từng người, luồng đóng kỳ ghi lại khi kỳ đóng); hồ sơ Xét duyệt phiếu; mở rộng: bảng con Phân bổ KNL và ma trận trong biểu mẫu Giao việc, Đề nghị dự án |
-| `hoi_to` | Hồi tố | `giao_viec` | | Biểu mẫu và hồ sơ Hồi tố (thêm hàng chờ thứ 9 "Hồi tố" vào trang Hồ sơ chờ duyệt); luồng Áp kết quả hồi tố |
-| `tai_lieu` | Kho tài liệu | | `giao_viec`, `du_an` | Bảng Thư mục, Tài liệu, Khung thư mục, Chia sẻ, Kỳ rà soát, Xác nhận rà soát, Ảnh chụp kỳ; kiểu xem cây; luồng tạo thư mục cho công việc mới, áp khung thư mục, hết hạn chia sẻ, nhắc kỳ rà soát; mở rộng: thẻ Tài liệu trong Chi tiết công việc, Chi tiết dự án |
-| `bao_cao_tong_hop` | Báo cáo tổng hợp | `giao_viec` | `du_an`, `diem_k`, `knl`, `bao_cao_tuan` | Danh mục báo cáo (báo cáo nào cần gói tùy chọn thì chỉ hiện khi gói đó có), trang Tổng hợp đơn vị cho Giám đốc; có `knl` thì thêm Kết quả công việc (phòng, cá nhân, hiệu quả) |
-| `muc_do_dung_ai` | Mức độ dùng AI | | `giao_viec` | Nguồn API chỉ đọc; bảng đồng bộ Phiên AI, Thành viên, Kỹ năng, Thiết bị, Lượt dùng kỹ năng; bảng Gắn phiên AI, Giấy phép AI (người có mức Quản lý của gói sửa); luồng nhắc giấy phép sắp hết; trang tổng quan, trang Công việc AI (kiểu xem trên Gắn phiên AI và Công việc, không có bảng đồng bộ riêng); mở rộng: thẻ trong Chi tiết công việc, màn Phiên chưa gắn |
+### 11.4. Chia thành các gói tính năng độc lập trong Kho tính năng (ADR 0017)
+Không đóng gói thành "Bộ Giao việc". Toàn bộ chức năng công việc được tách thành các tính năng độc lập và liên kết qua đồ thị phụ thuộc (`requires` / `enhances`):
 
-- **"Bộ Giao việc"** là một mục trong kho cài cả 10 gói. Đơn vị chỉ cần nhắc hạn và báo cáo tuần thì cài `giao_viec`, `nhac_han`, `bao_cao_tuan`.
-- Kênh nhắn tin (eOffice, Zalo) là máy chủ đã khai và kênh thông báo của lõi, không thuộc gói nào.
+| Mã gói | Tên tính năng | Chạy độc lập | Cần (`requires`) | Liên kết mở rộng (`enhances`) | Bên trong chính |
+|---|---|---|---|---|---|
+| `giao_viec` | Tạo & Quản lý công việc | **Có** | — | — | Bảng Công việc, Loại việc, Phiên bản công việc; công thức Tình trạng thời hạn; biểu mẫu Tạo/Giao việc; trang Tổng quan, Công việc, Chi tiết công việc, Quản trị |
+| `phe_duyet_viec` | Phê duyệt & Quy trình việc | Không | `giao_viec` | — | Hồ sơ Đề xuất công việc, Điều chỉnh, Gia hạn, Hoàn thành công việc, Bàn giao khi chuyển phòng; trang Hồ sơ chờ duyệt, Quy trình, Danh mục quy trình |
+| `nhac_han` | Nhắc hạn tự động | Không | `giao_viec` | `du_an`, `langbot` | Dịch vụ "Việc cần nhắc"; luồng Nhắc hạn theo giờ nhắc từng đơn vị; kênh nhắc lõi và qua LangBot khi đã cài |
+| `bao_cao_tuan` | Báo cáo tuần | Không | `giao_viec` | `du_an` | Bảng Báo cáo tuần; biểu mẫu nộp báo cáo tuần; trang Báo cáo tuần, Chưa báo cáo; luồng nhắc nộp |
+| `du_an` | Quản lý Dự án | Không | `giao_viec` | — | Bảng Dự án, Việc chi tiết, Tiến độ dự án theo tuần; đề nghị và phê duyệt dự án; mở rộng trường Dự án trong Công việc |
+| `diem_k` | Đánh giá Điểm K tháng | Không | `giao_viec` | `bao_cao_tuan` | Bảng Kỳ K, Tiêu chí K, Hồ sơ K; hồ sơ Duyệt K; trang Điểm K |
+| `hoi_to` | Khai báo Hồi tố | Không | `giao_viec`, `phe_duyet_viec` | — | Biểu mẫu và hồ sơ Hồi tố (bổ sung luồng duyệt việc quá khứ) |
+| `bao_cao_tong_hop` | Báo cáo tổng hợp | Không | `giao_viec` | `du_an`, `diem_k`, `knl`, `bao_cao_tuan` | Danh mục báo cáo (báo cáo cần gói tùy chọn chỉ hiện khi gói đó đang bật), trang Tổng hợp đơn vị cho Giám đốc |
+| `knl` | Khung năng lực (KNL) | **Có** | — | `giao_viec`, `du_an` | Danh mục KNL, KNL cá nhân, Kỳ KNL, Phiếu KNL; mở rộng ma trận Phân bổ KNL khi `giao_viec` hoặc `du_an` cùng bật |
+| `tai_lieu` | Kho tài liệu đơn vị | **Có** | — | `giao_viec`, `du_an` | Thư mục, Tài liệu, Khung thư mục, Chia sẻ, Kỳ rà soát; kiểu xem cây; mở rộng thẻ Tài liệu trong Chi tiết việc/dự án khi cùng bật |
+
+- **Cài đặt độc lập & kiểm soát phụ thuộc (ADR 0017):** Không có gói gộp `"Bộ Giao việc"`. Cài `giao_viec`, `knl`, `tai_lieu` hoặc `langbot` chạy độc lập hoàn chỉnh; cài `bao_cao_tuan` khi chưa có `giao_viec` sẽ bị chặn hoặc đề nghị **cài kèm gói phụ thuộc** theo đúng thứ tự; tạm tắt `giao_viec` khi còn gói phụ thuộc đang bật yêu cầu xác nhận tắt kèm.
+- Kênh nhắn tin (eOffice, Zalo, Telegram/Slack qua gói `langbot`) tách biệt khỏi gói nghiệp vụ công việc.
 - Đơn vị, người dùng, vai trò Lãnh đạo / Chuyên viên / Giám đốc lấy từ lõi; gói không tự tạo bảng người dùng hay phòng ban.
-- Mockup: 2b (kho), 2d (quản lý gói và giao theo đơn vị), 5a (Bộ Giao việc), 6h (quản trị).
 
 ### 11.5. Nghiệm thu
 Gói "Giao việc" chạy được sau G7, khi các khoảng trống ở 11.2 dành cho G4, G5, G7 đã xong. Nghiệm thu bằng các kịch bản của mockup 5g:

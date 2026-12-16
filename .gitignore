@@ -5,8 +5,11 @@
 # Môi trường và sản phẩm dựng
 backend/.venv/
 backend/.dsh-home/
+backend/target/
 frontend/node_modules/
 frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
 __pycache__/
 *.pyc
 .pytest_cache/

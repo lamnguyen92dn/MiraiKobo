@@ -1,0 +1,690 @@
+import { useMergeState } from "../shared/dc.js";
+import Shell from "../shared/Shell.jsx";
+import { adminNav, WHO } from "../shared/nav.js";
+import { PageHeader, Modal, ConfirmDialog, Tip, HelpTip, EmptyState, Toast } from "../shared/ui.jsx";
+
+/* 7e · Duyệt gói: Trần Minh Quân (nhóm duyệt kho) duyệt bản 1.0.0 của gói Đăng ký suất ăn do Phạm Thu Hà gửi ở 7d. */
+
+const D = {
+  meal: "M4 11h16a8 8 0 0 1-16 0zM8 4.5v3M12 3.5v4M16 4.5v3",
+  cap: "M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5",
+  asset: "M4 7h16v12H4zM9 7V4.5h6V7M4 12h16",
+  star: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
+  car: "M5 16h14M6 16l1.5-6h9L18 16M7 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",
+  clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2",
+  check: "M5 12.5 10 17l9-10",
+  alert: "M12 3 2 20h20zM12 10v4M12 17h.01",
+  x: "M6 6l12 12M18 6 6 18",
+  store: "M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6",
+  shield: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z",
+  table: "M4 5h16v14H4zM4 10h16M10 10v9",
+  form: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h4",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  key: "M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M14.5 9.5 21 16v3h-3v-2h-2v-2h-2l-1.6-1.6",
+  send: "M21 3 10 14M21 3l-7 18-4-7-7-4z",
+  user: "M18 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 6 18.5V20M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
+  unit: "M4 21V9l8-6 8 6v12M9 21v-6h6v6M3 21h18",
+  bot: "M8 9h8v8H8zM12 5v4M6 13H4M20 13h-2M10 13h.01M14 13h.01",
+  db: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  play: "M7 4.5v15l12-7.5z",
+  ext: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
+  undo: "M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3",
+  info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01",
+  chat: "M4 5h16v11H8l-4 4z",
+  msg: "M4 5h16v11H9l-5 4z M8 9.5h8M8 12.5h5",
+  shuffle: "M4 7h11l-3-3M20 17H9l3 3M15 7l5 0M4 17h5",
+  arrow: "M9 6l6 6-6 6",
+  eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+};
+
+function Ic({ d, s = 18, w = 1.8, className }) {
+  return (
+    <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d={d} />
+    </svg>
+  );
+}
+
+function Code({ children }) {
+  return <code className="font-mono text-xs bg-sunken rounded-sm px-1 py-px text-strong">{children}</code>;
+}
+const Was = ({ children }) => <span className="rounded-sm px-1 py-px bg-error-bg text-error">{children}</span>;
+const Now = ({ children }) => <span className="rounded-sm px-1 py-px bg-success-bg text-success font-medium">{children}</span>;
+
+const NOW = "05/12 09:40";
+
+/* Phiếu kiểm: 12 mục như 7d. flag: mục không đạt của từng lượt. */
+const CHECKS = [
+  ["Luật D3, D4", ["Không gửi hay duyệt hồ sơ thay người", "Không ghi vào nguồn ngoài", "Chỉ gọi máy chủ đã khai", "Không chạy mã"]],
+  ["Quyền", ["Mọi truy cập ra ngoài gói có trong quyền xin", "Trường nhạy cảm đã đánh dấu"]],
+  ["Chi phí", ["Công thức không lồng quá sâu", "Luồng trong giới hạn", "Truy vấn có chỉ mục"]],
+  ["Phụ thuộc", ["Gói cần có trong kho, đúng phiên bản", "Tên không trùng"]],
+  ["Kịch bản thử", ["Kịch bản thử chạy đạt"]],
+];
+const CHECK_N = CHECKS.reduce((n, g) => n + g[1].length, 0);
+const ST = {
+  ok: { ic: D.check, cls: "bg-success-bg text-success", label: "Đạt", txt: "text-success" },
+  warn: { ic: D.alert, cls: "bg-white text-warning", label: "Cảnh báo", txt: "text-warning" },
+  err: { ic: D.x, cls: "bg-white text-error", label: "Lỗi", txt: "text-error" },
+};
+
+const P_CORE = [
+  { ic: D.user, t: "Đọc bảng lõi Tài khoản (tên, đơn vị)" },
+  { ic: D.unit, t: "Đọc Cây đơn vị" },
+];
+const ATTT_ZALO = { role: "An toàn thông tin", ic: D.shield, who: "Nhóm an toàn thông tin, Phòng CNTT", why: <>Vì gói gửi qua máy chủ <Code>zalo_gateway</Code></> };
+
+/* Các lượt duyệt. Hàng chờ cùng dữ liệu với thẻ "Chờ duyệt" của 2d; lượt Đăng ký suất ăn khớp 7d. */
+const ITEMS = {
+  meal: {
+    name: "Đăng ký suất ăn", ic: D.meal, ver: "1.0.0", from: "0.9.2", unit: "Phòng Tổng hợp", by: "Phạm Thu Hà", av: "PH", newToStore: true, sent: "03/12 10:20", date: "03/12", due: "08/12", left: "Còn 2 ngày làm việc",
+    st: "wait", major: true, desc: "Đăng ký suất ăn trưa theo ngày, tổng hợp gửi bếp lúc chốt.",
+    reviewers: [{ ...ATTT_ZALO, st: "ok", at: "04/12" }],
+    log: ["Món chọn từ Thực đơn tuần thay vì gõ tay.", "Gửi danh sách cho bếp qua Zalo lúc chốt.", "Thêm trang Thực đơn tuần."],
+    check: { at: "03/12 10:14", flag: { "Truy vấn có chỉ mục": ["warn", "Bộ lọc theo Ngày ở trang Suất ăn hôm nay chưa có chỉ mục. Máy tạo chỉ mục khi cài."] } },
+    perms: [
+      { ...P_CORE[0], why: "Hiện tên người đăng ký" },
+      { ...P_CORE[1], why: "Tổng hợp suất ăn theo phòng" },
+      { ic: D.send, t: <>Gửi qua kênh Zalo, máy chủ đã khai <Code>zalo_gateway</Code></>, why: "Gửi danh sách cho bếp lúc chốt", isNew: true, ext: true },
+      { ic: D.key, t: <>Tên bí mật <Code>zalo_bep_token</Code></>, why: "Không mang giá trị; người cài chọn bí mật của họ" },
+      { ic: D.bot, t: "Công cụ trợ lý chỉ đọc", why: "Đếm suất ăn hôm nay" },
+    ],
+    diffTitle: "So với 0.9.2",
+    diff: [
+      { ic: D.table, obj: "Bảng Suất ăn", rows: [
+        { tag: ["Đổi kiểu", "chip-warn"], t: <>Trường <b className="font-semibold text-strong">Món</b> đổi kiểu <Was>Văn bản</Was> → <Now>Liên kết tới Thực đơn</Now></>, chip: "Có bước chuyển dữ liệu", sub: "Chạy thử bước chuyển trên 40 dòng mẫu: 40/40 dòng khớp." },
+        { tag: ["Xóa trường", "chip-err"], t: <>Xóa trường <b className="font-semibold text-strong">Ghi chú bếp</b></>, sub: "Dữ liệu cũ của trường còn trong ảnh chụp trước khi cập nhật." },
+      ] },
+      { ic: D.bolt, obj: "Luồng Tổng hợp gửi bếp", rows: [{ tag: ["Thêm bước", "chip-info"], t: <>Thêm bước <b className="font-semibold text-strong">Gửi Zalo</b> sau bước Tổng hợp theo phòng</> }] },
+      { ic: D.grid, obj: "Trang Thực đơn tuần", rows: [{ tag: ["Mới", "chip-info"], t: "Trang mới, đọc bảng Thực đơn" }] },
+      { ic: D.key, obj: "Quyền", rows: [{ tag: ["Quyền mới", "chip-warn"], t: <>Thêm Gửi qua kênh Zalo <Code>zalo_gateway</Code>, tên bí mật <Code>zalo_bep_token</Code></> }] },
+    ],
+    objs: ["Bảng Suất ăn", "Bảng Thực đơn", "Biểu mẫu Đăng ký suất ăn", "Luồng Tổng hợp gửi bếp", "Luồng Nhắc đăng ký", "Trang Suất ăn hôm nay", "Trang Thực đơn tuần", "Quyền gói xin"],
+    backObjs: ["Bảng Suất ăn", "Luồng Tổng hợp gửi bếp", "Trang Thực đơn tuần", "Quyền gói xin", "Cả gói"],
+    threads: [{ obj: "Luồng Tổng hợp gửi bếp", ic: D.bolt, items: [{ who: "Nhóm an toàn thông tin", role: "An toàn thông tin", sys: true, at: "04/12 09:15", t: "Tin nhắn gửi bếp chỉ có số suất theo phòng, không có tên người. Đồng ý." }] }],
+    roles: [["nv", "Nhân viên"], ["tp", "Trưởng phòng"], ["nn", "Người nhận bản tổng hợp"]],
+    tests: [["Đăng ký rồi chốt danh sách", "Đạt · 12 bước"], ["Hủy suất sau giờ chốt bị chặn", "Đạt · 4 bước"]],
+  },
+  train: {
+    name: "Theo dõi đào tạo", ic: D.cap, ver: "0.3.0", unit: "Phòng PTPM", sent: "02/12 16:40", date: "02/12", due: "07/12",
+    st: "blocked", desc: "Kế hoạch đào tạo, đăng ký khóa học, ghi nhận chứng chỉ.",
+    reviewers: [],
+    check: { at: "02/12 16:38", flag: { "Chỉ gọi máy chủ đã khai": ["err", "Luồng “Đồng bộ chứng chỉ” gọi một địa chỉ không có trong danh sách máy chủ đã khai."] } },
+    perms: [{ ...P_CORE[0], why: "Hiện người học" }, { ...P_CORE[1], why: "Lọc kế hoạch theo phòng" }],
+    diffTitle: "Bên trong gói",
+    diff: [
+      { ic: D.table, obj: "Bảng", rows: [{ tag: ["Mới", "chip-info"], t: "Khóa học · Đăng ký học · Chứng chỉ" }] },
+      { ic: D.form, obj: "Biểu mẫu", rows: [{ tag: ["Mới", "chip-info"], t: "Đăng ký khóa học" }] },
+      { ic: D.bolt, obj: "Luồng tự động", rows: [{ tag: ["Mới", "chip-info"], t: "Nhắc khóa học sắp mở" }, { tag: ["Lỗi kiểm", "chip-err"], t: "Đồng bộ chứng chỉ" }] },
+      { ic: D.grid, obj: "Trang", rows: [{ tag: ["Mới", "chip-info"], t: "Lịch đào tạo" }] },
+    ],
+    objs: ["Bảng Khóa học", "Luồng Đồng bộ chứng chỉ", "Trang Lịch đào tạo"],
+    backObjs: ["Luồng Đồng bộ chứng chỉ", "Cả gói"],
+    threads: [],
+    roles: [["nv", "Nhân viên"], ["tp", "Trưởng phòng"]],
+    tests: [["Đăng ký khóa học rồi ghi chứng chỉ", "Đạt · 9 bước"]],
+  },
+  asset: {
+    name: "Sổ tài sản", ic: D.asset, ver: "1.0.0", from: "0.9.0", unit: "Phòng Kế toán", av: "KT", sent: "01/12 15:05", date: "01/12", due: "04/12", left: "Quá hạn 1 ngày", over: true,
+    st: "wait", major: true, desc: "Thêm trang bàn giao tài sản và luồng nhắc bảo dưỡng.",
+    reviewers: [],
+    log: ["Thêm trang Bàn giao tài sản.", "Nhắc người giữ tài sản trước kỳ bảo dưỡng."],
+    check: { at: "01/12 15:02", flag: {} },
+    perms: [{ ...P_CORE[0], why: "Hiện người giữ tài sản" }, { ...P_CORE[1], why: "Lọc tài sản theo phòng" }],
+    diffTitle: "So với 0.9.0",
+    diff: [
+      { ic: D.grid, obj: "Trang Bàn giao tài sản", rows: [{ tag: ["Mới", "chip-info"], t: "Trang mới, ghi bảng Bàn giao" }] },
+      { ic: D.bolt, obj: "Luồng Nhắc bảo dưỡng", rows: [{ tag: ["Mới", "chip-info"], t: "Nhắc người giữ tài sản trước kỳ bảo dưỡng 7 ngày" }] },
+      { ic: D.key, obj: "Quyền", rows: [{ tag: ["Không đổi", "chip-plain"], t: "Không thêm quyền" }] },
+    ],
+    objs: ["Bảng Tài sản", "Bảng Bàn giao", "Trang Bàn giao tài sản", "Luồng Nhắc bảo dưỡng"],
+    backObjs: ["Trang Bàn giao tài sản", "Luồng Nhắc bảo dưỡng", "Bảng Bàn giao", "Cả gói"],
+    threads: [],
+    roles: [["nv", "Nhân viên"], ["kt", "Phòng Kế toán"]],
+    tests: [["Bàn giao rồi nhận lại tài sản", "Đạt · 8 bước"]],
+  },
+  vote: {
+    name: "Bình chọn nhân viên tháng", ic: D.star, ver: "1.0.0", unit: "Phòng PTPM", sent: "21/11 11:02", date: "24/11",
+    st: "back", at: "24/11 14:20", desc: "Bình chọn ẩn danh mỗi tháng.",
+    reason: "Phiếu bình chọn lưu tên người bầu, trái với mô tả “ẩn danh”. Sửa rồi gửi lại.", reasonObjs: ["Bảng Phiếu bầu"],
+    reviewers: [],
+    check: { at: "21/11 10:58", flag: { "Trường nhạy cảm đã đánh dấu": ["warn", "Bảng Phiếu bầu có cột Người bầu, chưa đánh dấu nhạy cảm."] } },
+    perms: [{ ...P_CORE[0], why: "Chọn người được bình chọn" }, { ...P_CORE[1], why: "Gom kết quả theo phòng" }],
+    diffTitle: "Bên trong gói",
+    diff: [
+      { ic: D.table, obj: "Bảng", rows: [{ tag: ["Mới", "chip-info"], t: "Đợt bình chọn · Phiếu bầu" }] },
+      { ic: D.form, obj: "Biểu mẫu", rows: [{ tag: ["Mới", "chip-info"], t: "Phiếu bình chọn" }] },
+      { ic: D.grid, obj: "Trang", rows: [{ tag: ["Mới", "chip-info"], t: "Kết quả bình chọn" }] },
+    ],
+    objs: ["Bảng Phiếu bầu"],
+    backObjs: ["Bảng Phiếu bầu", "Cả gói"],
+    threads: [{ obj: "Bảng Phiếu bầu", ic: D.table, items: [{ who: "Trần Minh Quân", role: "Kho tính năng", av: "TQ", at: "24/11 14:18", t: "Cột Người bầu cho biết ai bầu cho ai. Bỏ cột này, chỉ giữ cờ đã bầu theo đợt." }] }],
+    roles: [["nv", "Nhân viên"]],
+    tests: [["Bầu một lần mỗi đợt", "Đạt · 5 bước"]],
+  },
+  car: {
+    name: "Đăng ký xe công tác", ic: D.car, ver: "1.1.0", from: "1.0.0", unit: "Văn phòng Công ty", sent: "17/11 09:30", date: "20/11",
+    st: "ok", at: "20/11 16:05", desc: "Đăng ký xe, xếp lái xe, theo dõi lịch xe theo tuần.",
+    reviewers: [{ ...ATTT_ZALO, st: "ok", at: "19/11" }],
+    check: { at: "17/11 09:26", flag: {} },
+    perms: [
+      { ...P_CORE[0], why: "Hiện người đặt xe" },
+      { ic: D.db, t: <>Đọc bộ dữ liệu Lịch công tác (nguồn <Code>lich_cong_tac</Code>, chỉ đọc)</>, why: "Gợi ý chuyến theo lịch công tác" },
+      { ic: D.send, t: <>Gửi qua kênh Zalo <Code>zalo_gateway</Code></>, why: "Báo lái xe lịch chạy", isNew: true, ext: true },
+      { ic: D.key, t: <>Tên bí mật <Code>zalo_xe_token</Code></>, why: "Người cài chọn bí mật của họ" },
+      { ic: D.bot, t: "Công cụ trợ lý Tra lịch xe (chỉ đọc)", why: "Trả lời câu hỏi về lịch xe" },
+    ],
+    diffTitle: "So với 1.0.0",
+    diff: [
+      { ic: D.bolt, obj: "Luồng Báo lái xe", rows: [{ tag: ["Mới", "chip-info"], t: "Báo lái xe lịch chạy qua Zalo" }] },
+      { ic: D.key, obj: "Quyền", rows: [{ tag: ["Quyền mới", "chip-warn"], t: <>Thêm Gửi qua kênh Zalo <Code>zalo_gateway</Code>, tên bí mật <Code>zalo_xe_token</Code></> }] },
+    ],
+    objs: ["Luồng Báo lái xe"],
+    backObjs: ["Luồng Báo lái xe", "Cả gói"],
+    threads: [{ obj: "Luồng Báo lái xe", ic: D.bolt, items: [{ who: "Nhóm an toàn thông tin", role: "An toàn thông tin", sys: true, at: "19/11 10:40", t: "Tin nhắn chỉ có giờ đón, lộ trình và biển số. Đồng ý." }] }],
+    roles: [["nv", "Nhân viên"], ["vp", "Văn phòng Công ty"]],
+    tests: [["Đặt xe rồi xếp lái xe", "Đạt · 10 bước"]],
+  },
+};
+const AUTO = [{ name: "Theo dõi chấm công", ic: D.clock, ver: "1.0.1 → 1.0.2", unit: "Phòng Tổng hợp", date: "28/11", why: "chỉ sửa trang, không thêm quyền" }];
+
+const MINE = ["meal", "asset"];
+const PENDING = ["meal", "train", "asset"];
+const DONE0 = ["vote", "car"];
+
+const STATUS = {
+  wait: ["Chờ duyệt", "chip chip-warn"],
+  blocked: ["Bị chặn bởi kiểm tự động", "chip chip-err"],
+  back: ["Bị trả lại", "chip chip-err"],
+  ok: ["Đã duyệt", "chip chip-ok"],
+};
+
+// Lớp dùng chung
+const PANEL = "border border-line rounded-lg bg-white";
+const SECT = "flex flex-col gap-2 px-4 py-3.5 border-t border-line";
+const H2 = "m-0 text-sm font-semibold text-strong";
+const GROUP = "flex items-center gap-2 px-2.5 pt-3 pb-1 text-xs font-medium text-muted";
+
+function Avatar({ c }) {
+  return c.sys
+    ? <span className="w-7 h-7 rounded-full bg-sunken text-subtle inline-flex items-center justify-center flex-none"><Ic d={D.shield} s={14} /></span>
+    : <span className="avatar w-7 h-7 text-xs flex-none">{c.av}</span>;
+}
+
+export default function StoreReview() {
+  const [s, set] = useMergeState({
+    f: "all", sel: "meal", tab: "diff", dec: {}, cm: {}, obj: "Luồng Tổng hợp gửi bếp", draft: "",
+    dlg: false, why: "", whyObjs: [], pv: {}, role: "nv", ok: false, toast: "",
+  });
+
+  // Trạng thái hiện tại của một lượt: gộp quyết định vừa làm
+  const stOf = (id) => (s.dec[id] ? s.dec[id].k : ITEMS[id].st);
+  const open = (id) => !s.dec[id] && ITEMS[id].st !== "back" && ITEMS[id].st !== "ok";
+  const nMine = MINE.filter(open).length;
+  const nAll = PENDING.filter(open).length;
+  const decided = Object.keys(s.dec);
+  // Lượt vừa xử lý rời hàng chờ khi chọn lượt khác
+  const keep = (ids) => ids.filter((id) => open(id) || id === s.sel);
+  const lists = {
+    mine: [{ ids: keep(MINE) }],
+    all: [{ t: "Đang chờ", ids: keep(PENDING) }, { t: "Chờ đơn vị gửi lại", ids: ["vote"] }],
+    done: [{ ids: [...decided.slice().reverse(), ...DONE0] }],
+  };
+  const pickF = (f) => {
+    const ids = lists[f].flatMap((g) => g.ids);
+    set({ f, ...(ids.includes(s.sel) || !ids.length ? {} : { sel: ids[0], obj: ITEMS[ids[0]].objs[0], tab: "diff" }) });
+  };
+  const pick = (id) => set({ sel: id, obj: ITEMS[id].threads[0] ? ITEMS[id].threads[0].obj : ITEMS[id].objs[0], draft: "" });
+
+  const R = ITEMS[s.sel];
+  const st = stOf(s.sel);
+  const dec = s.dec[s.sel];
+  const readOnly = st === "back" || st === "ok";
+  const blocked = st === "blocked";
+  const kho = { role: "Kho tính năng", ic: D.store, who: "Nhóm duyệt kho · Trần Minh Quân (bạn)", st: st === "ok" ? "ok" : st === "back" ? "back" : blocked ? "idle" : "me", at: dec ? dec.at.slice(0, 5) : (R.at || "").slice(0, 5) };
+  const reviewers = [kho, ...R.reviewers];
+  const waiting = R.reviewers.filter((r) => r.st !== "ok").map((r) => r.role);
+
+  const flags = R.check.flag;
+  const n = { ok: 0, warn: 0, err: 0 };
+  CHECKS.forEach(([, items]) => items.forEach((t) => { n[flags[t] ? flags[t][0] : "ok"] += 1; }));
+
+  const threads = [...R.threads.map((t) => ({ ...t, items: [...t.items] }))];
+  (s.cm[s.sel] || []).forEach((c) => {
+    let th = threads.find((t) => t.obj === c.obj);
+    if (!th) { th = { obj: c.obj, ic: c.obj.startsWith("Bảng") ? D.table : c.obj.startsWith("Luồng") ? D.bolt : c.obj.startsWith("Trang") ? D.grid : c.obj.startsWith("Biểu mẫu") ? D.form : c.obj.startsWith("Quyền") ? D.key : D.store, items: [] }; threads.push(th); }
+    th.items.push(c);
+  });
+  const nComments = threads.reduce((k, t) => k + t.items.length, 0);
+
+  const sendComment = () => {
+    if (!s.draft.trim()) return;
+    set((p) => ({ cm: { ...p.cm, [p.sel]: [...(p.cm[p.sel] || []), { obj: p.obj, who: "Trần Minh Quân", role: "Kho tính năng", av: "TQ", at: NOW, t: p.draft.trim() }] }, draft: "" }));
+  };
+  const approve = () => set((p) => ({ dec: { ...p.dec, [p.sel]: { k: "ok", at: NOW } }, ok: false, toast: `Đã duyệt ${ITEMS[p.sel].name} ${ITEMS[p.sel].ver}` }));
+  const sendBack = () => set((p) => ({ dec: { ...p.dec, [p.sel]: { k: "back", at: NOW, why: p.why.trim(), objs: p.whyObjs } }, dlg: false, why: "", whyObjs: [], toast: `Đã trả lại ${ITEMS[p.sel].name} ${ITEMS[p.sel].ver}` }));
+  const toggleWhyObj = (o) => set((p) => ({ whyObjs: p.whyObjs.includes(o) ? p.whyObjs.filter((x) => x !== o) : [...p.whyObjs, o] }));
+
+  const role = R.roles.some((r) => r[0] === s.role) ? s.role : R.roles[0][0];
+  const tabs = [["check", "Phiếu kiểm"], ["perm", "Quyền xin"], ["diff", R.diffTitle], ["run", "Chạy thử"]];
+  const filters = [["mine", "Chờ tôi duyệt", nMine], ["all", "Tất cả đang chờ", nAll], ["done", "Đã xử lý", null]];
+  const reason = dec && dec.k === "back" ? dec.why : R.reason;
+  const reasonObjs = dec && dec.k === "back" ? dec.objs : R.reasonObjs || [];
+  const diffN = R.diff.reduce((k, g) => k + g.rows.length, 0);
+
+  const qDate = (id) => {
+    const it = ITEMS[id];
+    const d = s.dec[id];
+    if (d) return d.at.slice(0, 5);
+    return it.date;
+  };
+
+  return (
+    <Shell nav={adminNav("review", { reviewBadge: nMine ? String(nMine) : "" })} who={WHO.admin} badge="chip">
+      <main className="content">
+        <div className="page">
+          <PageHeader
+            crumbs={["Quản trị"]}
+            title="Duyệt gói"
+            tabs={
+              <div className="tabs" role="tablist" aria-label="Lọc lượt duyệt">
+                {filters.map(([k, label, c]) => (
+                  <button key={k} className={s.f === k ? "on" : ""} type="button" role="tab" aria-selected={s.f === k} onClick={() => pickF(k)}>
+                    {label}
+                    {c !== null ? <span className="tab-count">{c}</span> : null}
+                  </button>
+                ))}
+              </div>
+            }
+          />
+
+          <div className="grid grid-cols-[260px_minmax(0,1fr)] gap-5 items-start">
+            {/* Cột trái: hàng chờ */}
+            <nav className="flex flex-col -mt-2" aria-label="Hàng chờ duyệt">
+              {lists[s.f].map((g, gi) => (
+                <div key={gi} className="flex flex-col gap-0.5">
+                  <div className={GROUP}>
+                    <span className="flex-1">{g.t || (s.f === "mine" ? "Chờ tôi duyệt" : "Đã xử lý")}</span>
+                    <span className="tabular-nums">{g.t === "Đang chờ" ? nAll : s.f === "mine" ? nMine : g.ids.length}</span>
+                  </div>
+                  {g.ids.length ? null : <EmptyState compact title="Không có gói nào chờ duyệt" />}
+                  {g.ids.map((id) => {
+                    const it = ITEMS[id];
+                    const on = s.sel === id;
+                    const [label, chip] = STATUS[stOf(id)];
+                    return (
+                      <button key={id} type="button" aria-current={on ? "true" : undefined} onClick={() => pick(id)}
+                        className={`w-full flex gap-2.5 items-start px-2.5 py-2 rounded-md border-0 text-left cursor-pointer ${on ? "bg-primary-50" : "bg-transparent hover:bg-hover"}`}>
+                        <Ic d={it.ic} s={16} className={`flex-none mt-0.5 ${on ? "text-primary" : "text-faint"}`} />
+                        <span className="flex-1 min-w-0 flex flex-col">
+                          <span className="flex items-baseline gap-2">
+                            <b className={`flex-1 min-w-0 truncate text-sm font-medium ${on ? "text-primary" : "text-strong"}`}>{it.name}</b>
+                            <span className="text-xs text-muted tabular-nums flex-none">{qDate(id)}</span>
+                          </span>
+                          <small className="text-xs text-muted truncate">{it.from && !it.newToStore ? `${it.from} → ${it.ver}` : it.ver} · {it.unit}</small>
+                          <span className="flex gap-1.5 items-center mt-1">
+                            <span className={chip}>{label}</span>
+                            {it.over && open(id) ? <span className="chip chip-err"><Ic d={D.clock} s={11} w={2.2} />Quá hạn</span> : null}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+              {s.f === "all" ? (
+                <div className="flex flex-col gap-0.5">
+                  <div className={GROUP}><span className="flex-1">Tự duyệt gần đây</span></div>
+                  {AUTO.map((a) => (
+                    <div key={a.name} className="flex gap-2.5 items-start px-2.5 py-2">
+                      <Ic d={a.ic} s={16} className="text-faint flex-none mt-0.5" />
+                      <span className="flex-1 min-w-0 flex flex-col">
+                        <span className="flex items-baseline gap-2">
+                          <b className="flex-1 min-w-0 truncate text-sm font-medium text-strong">{a.name}</b>
+                          <span className="text-xs text-muted tabular-nums flex-none">{a.date}</span>
+                        </span>
+                        <small className="text-xs text-muted">{a.ver} · {a.unit}</small>
+                        <span className="flex gap-1 items-start mt-1 text-xs text-muted"><Ic d={D.check} s={12} w={2.4} className="text-success flex-none mt-0.5" />Tự duyệt: {a.why}</span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </nav>
+
+            {/* Chi tiết lượt duyệt */}
+            <section className={PANEL + " flex flex-col min-w-0"} aria-label="Chi tiết lượt duyệt">
+              <div className="flex gap-3 items-start px-4 py-3.5">
+                <span className="w-8 h-8 rounded-md bg-primary-50 text-primary inline-flex items-center justify-center flex-none"><Ic d={R.ic} s={18} /></span>
+                <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <h2 className="m-0 flex gap-2 items-center flex-wrap text-lg font-semibold text-strong">
+                    {R.name} <span className="tabular-nums">{R.ver}</span>
+                    {R.major ? <span className="chip chip-warn">Bản lớn</span> : null}
+                    <span className={STATUS[st][1]}>{STATUS[st][0]}</span>
+                  </h2>
+                  <p className="m-0 text-sm text-muted">
+                    {R.unit} · {R.by ? `${R.by} gửi` : "gửi"} <span className="tabular-nums">{R.sent}</span> · tầng đề nghị Toàn công ty{R.due && !readOnly ? <> · hạn <span className="tabular-nums">{R.due}</span></> : null}
+                  </p>
+                  <p className="m-0 text-sm text-fg">{R.desc}</p>
+                </div>
+                {R.left && !readOnly ? <span className={`chip ${R.over ? "chip-err" : "chip-plain"} flex-none`}><Ic d={D.clock} s={12} w={2.2} />{R.left}</span> : null}
+              </div>
+
+              {blocked ? (
+                <div className="banner err mx-4 mb-3.5">
+                  <Ic d={D.x} s={16} w={2.2} />
+                  <span className="text-fg"><b className="font-medium text-error">Kiểm tự động còn lỗi.</b> Đơn vị gửi phải sửa rồi gửi lại.</span>
+                </div>
+              ) : null}
+
+              <div className={SECT}>
+                <h3 className={H2}>Người duyệt</h3>
+                <ul className="list-none m-0 p-0 flex flex-col">
+                  {reviewers.map((r) => {
+                    const chip = {
+                      me: ["Đang duyệt", "chip chip-info"],
+                      ok: [r.role === "Kho tính năng" ? `Đã duyệt ${r.at}` : `Đã đồng ý ${r.at}`, "chip chip-ok"],
+                      back: [`Trả lại ${r.at}`, "chip chip-err"],
+                      idle: ["Chờ kiểm tự động đạt", "chip chip-plain"],
+                      wait: ["Chưa đồng ý", "chip chip-warn"],
+                    }[r.st];
+                    return (
+                      <li key={r.role} className="flex gap-2.5 items-start py-1.5 border-t border-line first:border-t-0">
+                        <Ic d={r.ic} s={16} className="text-muted flex-none mt-0.5" />
+                        <span className="flex-1 min-w-0">
+                          <b className="block text-sm font-medium text-strong">{r.role}</b>
+                          <small className="block text-xs text-muted">{r.who}{r.why ? <> · {r.why}</> : null}</small>
+                        </span>
+                        <span className={chip[1] + " flex-none"}>{chip[0]}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <div className="tabs px-4 border-t border-line" role="tablist" aria-label="Nội dung lượt duyệt">
+                {tabs.map(([k, label]) => (
+                  <button key={k} className={s.tab === k ? "on" : ""} type="button" role="tab" aria-selected={s.tab === k} onClick={() => set({ tab: k })}>
+                    {label}
+                    {k === "check" && (n.warn || n.err) ? <span className={`inline-block w-1.5 h-1.5 rounded-full ${n.err ? "bg-error" : "bg-warning-solid"}`} aria-label={n.err ? "Có lỗi" : "Có cảnh báo"} /> : null}
+                    {k === "diff" ? <span className="tab-count">{diffN}</span> : null}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-4 flex flex-col gap-3">
+                {s.tab === "check" ? (
+                  <>
+                    <div className="flex flex-col gap-2">
+                      <div className="flex items-center gap-4 text-sm flex-wrap">
+                        <span className="text-muted">Chạy lúc <span className="tabular-nums text-fg">{R.check.at}</span>, kèm lượt gửi</span>
+                        <span className="grow" />
+                        <span className="inline-flex gap-1.5 items-center"><i className="inline-block w-2 h-2 rounded-full bg-success" /><b className="font-semibold text-strong tabular-nums">{n.ok}</b> đạt</span>
+                        <span className="inline-flex gap-1.5 items-center"><i className={`inline-block w-2 h-2 rounded-full ${n.warn ? "bg-warning-solid" : "bg-line-strong"}`} /><b className="font-semibold text-strong tabular-nums">{n.warn}</b> cảnh báo</span>
+                        <span className="inline-flex gap-1.5 items-center"><i className={`inline-block w-2 h-2 rounded-full ${n.err ? "bg-error" : "bg-line-strong"}`} /><b className="font-semibold text-strong tabular-nums">{n.err}</b> lỗi</span>
+                      </div>
+                      <div className="flex gap-0.5 h-1.5 rounded-full overflow-hidden" role="img" aria-label={`${n.ok} đạt, ${n.warn} cảnh báo, ${n.err} lỗi`}>
+                        <span className="block h-full bg-success" style={{ width: `${(n.ok / CHECK_N) * 100}%` }} />
+                        {n.warn ? <span className="block h-full bg-warning-solid" style={{ width: `${(n.warn / CHECK_N) * 100}%` }} /> : null}
+                        {n.err ? <span className="block h-full bg-error" style={{ width: `${(n.err / CHECK_N) * 100}%` }} /> : null}
+                      </div>
+                    </div>
+                    <table className="table">
+                      <thead><tr><th>Nhóm</th><th>Mục kiểm</th><th className="text-right">Kết quả</th></tr></thead>
+                      <tbody>
+                        {Object.entries(flags).map(([t, [k, d]]) => (
+                          <tr key={t}>
+                            <td className="whitespace-nowrap text-muted">{(CHECKS.find(([, items]) => items.includes(t)) || [""])[0]}</td>
+                            <td>
+                              <span className="flex gap-2 items-start">
+                                <Ic d={ST[k].ic} s={14} w={2.4} className={`flex-none mt-0.5 ${ST[k].txt}`} />
+                                <span><span className="block font-medium text-strong">{t}</span><span className="block text-xs text-fg">{d}</span></span>
+                              </span>
+                            </td>
+                            <td className="text-right align-top"><span className={`chip ${k === "err" ? "chip-err" : "chip-warn"}`}>{ST[k].label}</span></td>
+                          </tr>
+                        ))}
+                        {CHECKS.map(([g, items]) => {
+                          const ok = items.filter((t) => !flags[t]).length;
+                          const bad = items.find((t) => flags[t]);
+                          return (
+                            <tr key={g}>
+                              <td className="whitespace-nowrap text-muted align-top">{g}</td>
+                              <td>
+                                <span className="flex flex-wrap gap-x-3.5 gap-y-1">
+                                  {items.map((t) => {
+                                    const k = flags[t] ? flags[t][0] : "ok";
+                                    return <span key={t} className={`inline-flex gap-1.5 items-center text-xs ${k === "ok" ? "text-fg" : ST[k].txt + " font-medium"}`}><Ic d={ST[k].ic} s={12} w={2.4} className={k === "ok" ? "text-success" : ""} />{t}</span>;
+                                  })}
+                                </span>
+                              </td>
+                              <td className={`text-right text-xs tabular-nums whitespace-nowrap align-top ${bad ? "font-medium " + ST[flags[bad][0]].txt : "text-muted"}`}>{ok}/{items.length} đạt</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </>
+                ) : null}
+
+                {s.tab === "perm" ? (
+                  <>
+                    <div className="flex items-center gap-1.5 text-sm">
+                      <span className="text-strong font-medium">{R.perms.length} quyền</span>
+                      {R.perms.some((p) => p.isNew) ? <span className="text-muted">· 1 quyền mới so với {R.from}</span> : R.from ? <span className="text-muted">· không thêm quyền so với {R.from}</span> : null}
+                      <HelpTip>Gói chạy bằng danh tính gói: chỉ ghi được bảng của gói, chỉ dùng quyền nơi cài cấp.</HelpTip>
+                    </div>
+                    <table className="table">
+                      <thead><tr><th>Quyền</th><th>Lý do</th><th className="text-right"><span className="sr-only">Ghi chú</span></th></tr></thead>
+                      <tbody>
+                        {R.perms.map((p, i) => (
+                          <tr key={i}>
+                            <td>
+                              <span className="flex gap-2 items-start">
+                                <Ic d={p.ic} s={14} className="text-muted flex-none mt-0.5" />
+                                <span className="text-strong">{p.t}</span>
+                              </span>
+                            </td>
+                            <td className="text-muted">{p.why}</td>
+                            <td className="text-right">
+                              {p.isNew || p.ext ? (
+                                <span className="flex flex-col items-end gap-1">
+                                  {p.isNew ? <span className="chip chip-warn whitespace-nowrap">Mới so với {R.from}</span> : null}
+                                  {p.ext ? <span className="text-xs text-muted inline-flex gap-1 items-center whitespace-nowrap"><Ic d={D.shield} s={12} />Cần An toàn thông tin duyệt</span> : null}
+                                </span>
+                              ) : null}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </>
+                ) : null}
+
+                {s.tab === "diff" ? (
+                  <>
+                    {R.log ? (
+                      <div className="flex gap-2.5 items-start px-3 py-2.5 rounded-md bg-subtle-bg">
+                        <span className={R.by ? "avatar w-7 h-7 text-xs flex-none" : "w-7 h-7 rounded-md bg-sunken text-subtle inline-flex items-center justify-center text-xs font-semibold flex-none"}>{R.av}</span>
+                        <span className="flex-1 min-w-0">
+                          <span className="flex items-baseline gap-2 text-xs"><b className="font-semibold text-strong">Nhật ký thay đổi</b><span className="text-muted">{R.by ? `${R.by} ghi khi gửi` : `${R.unit} ghi khi gửi`}</span></span>
+                          {R.log.map((l) => <span key={l} className="block text-sm text-fg">{l}</span>)}
+                        </span>
+                      </div>
+                    ) : null}
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className={H2}>{R.from ? `Thay đổi từ ${R.from} lên ${R.ver}` : `Bản đầu ${R.ver} gồm`}</h3>
+                      <span className="text-xs text-muted">{R.from ? "Tính từ hai manifest" : "Theo manifest"} · {diffN} mục</span>
+                      <span className="grow" />
+                      {R.diff.some((g) => g.rows.some((r) => r.chip)) ? <span className="chip chip-plain"><Ic d={D.shuffle} s={12} w={2} />Có bước chuyển dữ liệu</span> : null}
+                    </div>
+                    <table className="table">
+                      <thead><tr><th className="w-52">Đối tượng</th><th>Thay đổi</th><th className="text-right">Loại</th></tr></thead>
+                      <tbody>
+                        {R.diff.flatMap((g) => g.rows.map((r, i) => (
+                          <tr key={g.obj + i}>
+                            {i === 0 ? (
+                              <td rowSpan={g.rows.length} className="align-top border-r border-line">
+                                <span className="flex gap-2 items-start"><Ic d={g.ic} s={14} className="text-muted flex-none mt-0.5" /><b className="font-medium text-strong">{g.obj}</b></span>
+                              </td>
+                            ) : null}
+                            <td>
+                              <span className="block text-fg">{r.t}</span>
+                              {r.sub ? <small className="block text-xs text-muted mt-0.5">{r.sub}</small> : null}
+                            </td>
+                            <td className="text-right align-top whitespace-nowrap"><span className={"chip " + r.tag[1]}>{r.tag[0]}</span></td>
+                          </tr>
+                        )))}
+                      </tbody>
+                    </table>
+                  </>
+                ) : null}
+
+                {s.tab === "run" ? (
+                  <>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <span className="text-sm font-medium text-strong" id="pv-role">Xem với vai trò</span>
+                      <div className="segmented inline-grid" role="radiogroup" aria-labelledby="pv-role">
+                        {R.roles.map(([k, label]) => (
+                          <button key={k} className={role === k ? "on" : ""} type="button" role="radio" aria-checked={role === k} onClick={() => set({ role: k })}>{label}</button>
+                        ))}
+                      </div>
+                      <span className="grow" />
+                      {s.pv[s.sel] ? (
+                        <>
+                          <span className="chip chip-ok"><Ic d={D.check} s={12} w={2.4} />Đã cài tạm lúc {NOW.slice(6)} · xóa lúc {NOW.slice(6)} ngày 06/12</span>
+                          <a className="btn sm no-underline text-fg hover:text-fg" href="#/StoreReview"><Ic d={D.ext} s={14} />Mở lại ở thẻ mới</a>
+                        </>
+                      ) : (
+                        <Tip content="Gói cài tạm trên dữ liệu mẫu, xóa sau 24 giờ. Không đụng dữ liệu thật.">
+                          <button className="btn sm" type="button" disabled={blocked} onClick={() => set((p) => ({ pv: { ...p.pv, [p.sel]: true } }))}><Ic d={D.eye} s={14} />Mở không gian xem trước</button>
+                        </Tip>
+                      )}
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <h3 className={H2}>Kịch bản thử của người dựng</h3>
+                      <table className="table">
+                        <thead><tr><th>Kịch bản</th><th>Chạy lúc</th><th className="text-right">Kết quả</th></tr></thead>
+                        <tbody>
+                          {R.tests.map(([t, r]) => (
+                            <tr key={t}>
+                              <td className="text-fg"><span className="flex items-center gap-2"><Ic d={D.play} s={12} className="text-faint flex-none" />{t}</span></td>
+                              <td className="text-muted tabular-nums">{R.check.at}</td>
+                              <td className="text-right text-success tabular-nums whitespace-nowrap">{r}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                ) : null}
+              </div>
+
+              {/* Nhận xét theo đối tượng */}
+              <div className={SECT + " gap-3"}>
+                <div className="flex items-center gap-2">
+                  <h3 className={H2}>Nhận xét theo đối tượng</h3>
+                  <span className="text-xs text-muted tabular-nums">{nComments}</span>
+                </div>
+                {threads.length ? threads.map((th) => (
+                  <div key={th.obj} className="flex flex-col gap-2">
+                    <span className="self-start inline-flex gap-1.5 items-center chip chip-plain"><Ic d={th.ic} s={12} w={2} />{th.obj}</span>
+                    {th.items.map((c, i) => (
+                      <div key={i} className="flex gap-2.5 items-start pl-1">
+                        <Avatar c={c} />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-baseline gap-2 text-xs"><b className="font-medium text-strong text-sm">{c.who}</b><span className="text-muted">{c.role}</span><span className="text-muted tabular-nums">· {c.at}</span></div>
+                          <p className="m-0 text-sm text-fg">{c.t}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )) : <p className="m-0 text-sm text-muted">Chưa có nhận xét.</p>}
+                {readOnly ? null : (
+                  <div className="flex items-center gap-2">
+                    <select className="input w-56 flex-none" aria-label="Gắn nhận xét vào đối tượng" value={s.obj} onChange={(e) => set({ obj: e.target.value })}>
+                      {R.objs.map((o) => <option key={o}>{o}</option>)}
+                      <option>Cả gói</option>
+                    </select>
+                    <input className="input" aria-label="Nhận xét" placeholder="Thêm nhận xét…" value={s.draft} onChange={(e) => set({ draft: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") sendComment(); }} />
+                    <button className="btn flex-none" type="button" disabled={!s.draft.trim()} onClick={sendComment}><Ic d={D.send} s={14} />Gửi</button>
+                  </div>
+                )}
+              </div>
+
+              {/* Chân: quyết định */}
+              <div className="border-t border-line bg-subtle-bg rounded-b-lg px-4 py-3" aria-label="Quyết định">
+                {st === "ok" ? (
+                  <div className="flex gap-2.5 items-center">
+                    <Ic d={D.check} s={16} w={2.4} className="text-success flex-none" />
+                    <div className="flex-1 min-w-0">
+                      <b className="block text-sm font-semibold text-strong">Đã duyệt {dec ? dec.at : R.at} · Trần Minh Quân</b>
+                      <span className="text-sm text-muted">{R.name} {R.ver} lên tầng Toàn công ty, hiện ở thẻ Gói đơn vị chia sẻ.{dec && R.by ? ` ${R.by} đã nhận thông báo.` : ""}</span>
+                    </div>
+                    <a className="btn sm no-underline text-fg hover:text-fg flex-none" href={s.sel === "car" ? "#/StoreInstall" : "#/PackManage"}>{s.sel === "car" ? "Xem trang gói" : "Xem ở Quản lý gói"}<Ic d={D.arrow} s={14} /></a>
+                  </div>
+                ) : st === "back" ? (
+                  <div className="flex gap-2.5 items-start">
+                    <Ic d={D.undo} s={16} w={2} className="text-error flex-none mt-0.5" />
+                    <div className="flex-1 min-w-0 flex flex-col gap-1">
+                      <b className="text-sm font-semibold text-strong">Đã trả lại {dec ? dec.at : R.at} · Trần Minh Quân</b>
+                      <span className="text-sm text-fg"><span className="text-muted">Lý do: </span>{reason}</span>
+                      {reasonObjs.length ? (
+                        <span className="flex gap-1.5 items-center flex-wrap text-xs"><span className="text-muted">Liên quan:</span>{reasonObjs.map((o) => <span key={o} className="chip chip-plain">{o}</span>)}</span>
+                      ) : null}
+                      <span className="text-xs text-muted">{R.by || R.unit} thấy lý do ở Gói của tôi và trang Kiểm tra và gửi.</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-3">
+                    {blocked ? (
+                      <span className="text-sm text-muted inline-flex gap-1.5 items-center"><Ic d={D.x} s={14} w={2.2} className="text-error" />Chưa duyệt được: phiếu kiểm còn {n.err} lỗi.</span>
+                    ) : waiting.length ? (
+                      <span className="text-sm text-warning font-medium inline-flex gap-1.5 items-center"><Ic d={D.clock} s={14} w={2} />Còn chờ: {waiting.join(", ")}.</span>
+                    ) : (
+                      <span className="text-sm text-fg inline-flex gap-1.5 items-center"><Ic d={D.check} s={14} w={2.4} className="text-success" />{R.reviewers.length ? "Mọi người duyệt khác đã đồng ý." : "Lượt này chỉ cần nhóm duyệt kho."}</span>
+                    )}
+                    <span className="grow" />
+                    <button className="btn" type="button" disabled={blocked} onClick={() => set({ dlg: true })}><Ic d={D.undo} s={16} />Trả lại kèm lý do</button>
+                    <button className="btn primary" type="button" disabled={blocked || waiting.length > 0} onClick={() => set({ ok: true })}><Ic d={D.check} s={16} w={2.2} />Duyệt, đưa lên kho</button>
+                  </div>
+                )}
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <ConfirmDialog open={s.ok} title={`Duyệt ${R.name} ${R.ver}?`} confirm="Duyệt, đưa lên kho" onConfirm={approve} onClose={() => set({ ok: false })}>
+        <p className="m-0">Gói lên tầng Toàn công ty và hiện ở thẻ Gói đơn vị chia sẻ; mọi đơn vị cài được.</p>
+        <p className="m-0 text-muted">{R.by || R.unit} nhận thông báo kết quả.</p>
+      </ConfirmDialog>
+
+      <Modal open={s.dlg} title="Trả lại kèm lý do" width={540} onClose={() => set({ dlg: false })}
+        footer={<><button className="btn" type="button" onClick={() => set({ dlg: false })}>Hủy</button><button className="btn danger" type="button" disabled={!s.why.trim()} onClick={sendBack}>Trả lại</button></>}>
+        <p className="m-0 text-muted">{R.name} {R.ver} chuyển sang Bị trả lại. {R.by || R.unit} thấy lý do ở Gói của tôi và trang Kiểm tra và gửi.</p>
+        <label className="af">
+          <span className="af-label">Lý do<span className="req-star"> *</span></span>
+          <textarea className="input h-20" rows={3} placeholder="Cần sửa gì để gửi lại" value={s.why} onChange={(e) => set({ why: e.target.value })} />
+        </label>
+        <div className="af">
+          <span className="af-label" id="why-objs">Đối tượng liên quan</span>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-labelledby="why-objs">
+            {R.backObjs.map((o) => {
+              const on = s.whyObjs.includes(o);
+              return (
+                <button key={o} type="button" aria-pressed={on} onClick={() => toggleWhyObj(o)}
+                  className={`inline-flex gap-1.5 items-center h-7 px-2.5 rounded-md border text-sm cursor-pointer ${on ? "border-primary bg-primary-50 text-primary font-medium" : "border-line-strong bg-white text-fg hover:bg-subtle-bg"}`}>
+                  {on ? <Ic d={D.check} s={12} w={2.4} /> : null}{o}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </Modal>
+
+      {s.toast ? <Toast onDone={() => set({ toast: "" })}>{s.toast}</Toast> : null}
+    </Shell>
+  );
+}

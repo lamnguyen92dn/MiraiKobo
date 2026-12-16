@@ -1,7 +1,7 @@
 # 2b · Kho tính năng
 
-- **Mockup:** [docs/mockups/src/screens/FeatureStore.jsx](../mockups/src/screens/FeatureStore.jsx)
-- **Giai đoạn:** G7 (mục 6 G7 "Kho tính năng và giao gói", "Gói phụ thuộc và mở rộng gói khác"; §11.4; bảng `feature_packs`, `feature_pack_versions`, `pack_assignments`, `feature_pack_dependencies`, `pack_extensions`, `feature_pack_bundles` ở §5)
+- **Frontend:** [frontend/src/screens/FeatureStore.jsx](../../frontend/src/screens/FeatureStore.jsx)
+- **Giai đoạn & Quyết định:** G7, [ADR 0017](../adr/0017-tinh-nang-doc-lap-va-do-thi-phu-thuoc.md) (tách tính năng độc lập + đồ thị phụ thuộc, bỏ hoàn toàn "Bộ Giao việc" và `feature_pack_bundles`).
 - **Gói:** Không có (màn quản trị gói).
 - **Người dùng:** quản trị hệ thống (mockup: Trần Minh Quân · Quản trị hệ thống · Phòng CNTT): cài, cập nhật, giao gói. Người khác không thấy nhóm "Quản trị" trên thanh bên.
 - **Đường vào:** thanh bên "Quản trị › Kho tính năng". Màn anh em: "Quản trị › Quản lý gói" (2d).
@@ -9,20 +9,14 @@
 ## Mục đích
 Quản trị xem mọi gói tính năng ở dạng lưới (đã cài, có bản cập nhật, chưa cài), cài một gói hoặc một bộ gói, cập nhật, và xem nhanh gói đang giao cho đơn vị nào. Giao đầy đủ theo cây đơn vị, cài đặt theo đơn vị, xem trước, phiên bản, gỡ gói và duyệt gói làm ở 2d.
 
-## Bố cục
-- **Đầu trang:** đường dẫn "Quản trị", tiêu đề "Kho tính năng", nút "Nhập gói từ tệp".
-- **Thanh lọc** (dưới tiêu đề): thẻ "Tất cả 21", "Đã cài 17", "Có bản cập nhật 3", "Chưa cài 4" (số đếm từ dữ liệu, hiện trong ô số cạnh tên thẻ; bấm để lọc lưới); ô "Tìm tính năng…" ở bên phải.
-- **Lưới thẻ gói (2 cột):** biểu tượng, tên, nguồn ("Gói lõi", "Gói mẫu", "Plugin ServiceDesk", tên đơn vị với gói đơn vị chia sẻ, "Bộ gói · 10 gói", "Bộ Giao việc"), chip trạng thái ("Đã cài · v2.3.0", "Có bản 1.3.0", "Chưa cài", "10/10 gói đã cài"), mô tả. Hàng chip: chip phụ thuộc trước ("Cần: Giao việc" hoặc "Mở rộng: Giao việc, Dự án"), rồi các chip "Gồm có". Thẻ đang chọn có viền xanh.
-- **Thẻ bộ gói "Bộ Giao việc"** (§11.4): nguồn "Bộ gói · 10 gói", chip "10/10 gói đã cài", chip "10 gói". Đây là thẻ chọn sẵn khi mở màn.
-- **Bảng bên (gói đang chọn):**
-  - tên, nguồn, chip trạng thái, mô tả; ngay dưới là nút chính theo trạng thái ("Lưu thay đổi", "Cập nhật lên <x>", "Cài và giao", với bộ gói "Giao cả bộ") và nút "Xem thử";
-  - "Gồm có": số bảng, biểu mẫu, loại hồ sơ, trang, luồng, dịch vụ, tiện ích, công cụ trợ lý, quy tắc;
-  - "Các gói trong bộ" (chỉ với bộ gói): mỗi gói một dòng "<tên> v<x> · cần Giao việc" (hoặc "tùy chọn", "gói chính") và chip "Đã cài" hoặc "Có bản 1.1.0";
-  - "Cần gói" (`requires`): mỗi dòng "<gói> <phiên bản> trở lên" với ✓ "Đã cài 1.0.2". Nếu bản mới của gói cần phiên bản cao hơn, thêm một dòng chờ, ví dụ "Bản 1.1.0 cần Giao việc 1.1.0 trở lên · Cập nhật kèm Giao việc 1.0.2 → 1.1.0";
-  - "Mở rộng khi có" (`enhances`): tên gói và phần mở rộng, ví dụ "Giao việc · Phân bổ KNL trong biểu mẫu Giao việc";
-  - "Nguồn cần có": danh sách kiểm, ✓ kèm nơi có dữ liệu ("Đồng bộ từ CSDL nhân sự", "Bảng của gói", "Nguồn API · lich_cong_tac", "Có sẵn trong lõi") hoặc ✗ kèm gợi ý ("Chưa có: tạo mới khi cài");
-  - "Giao cho" (không có ở bộ gói): đơn vị kèm mức (Sử dụng, Quản lý, Ẩn); gói chưa giao hiện khối trống "Chưa giao cho đơn vị nào"; nút "Giao thêm đơn vị" mở 2d;
-  - mục "Quản lý": ai tự quản lý gì.
+## Bố cục (cập nhật theo ADR 0017)
+- **Đầu trang:** tiêu đề "Kho tính năng" (không dùng eyebrow tĩnh), nút "Nhập gói từ tệp".
+- **Thanh lọc:** thẻ `Tất cả`, `Chạy độc lập`, `Cần gói phụ thuộc`, `Đang bật`, `Chưa cài` kèm số đếm trực tiếp từ Backend + ô tìm kiếm tức thời. Không có tab hay thẻ `"Bộ Giao việc"`.
+- **Lưới thẻ tính năng (2 cột):** biểu tượng, tên gói, danh mục/nhà phát hành, chip trạng thái thực (`Đang bật · v...`, `Tạm tắt`, `Chưa cài`), mô tả ngắn và 1 dòng metadata chữ sạch ghi rõ `Chạy độc lập` hoặc `Yêu cầu: <Tên gói>` (không dùng mảng chip xám trang trí).
+- **Bảng chi tiết bên phải (gói đang chọn):**
+  - Hành động chính có nhận thức phụ thuộc: `Cài đặt tính năng`, `Cài kèm X gói phụ thuộc` (khi thiếu gói trong `requires`), `Mở tính năng`, `Tạm tắt` (kèm cảnh báo nội tuyến + `Tắt kèm X gói phụ thuộc` nếu đang có gói khác phụ thuộc).
+  - 3 khối quan hệ tương tác bấm nhảy thẳng sang gói liên quan: **Điều kiện bắt buộc (`requires`)**, **Tính năng phụ thuộc vào gói này (reverse dependents)**, và **Liên kết mở rộng tùy chọn (`enhances`)**.
+  - Danh sách màn hình thuộc riêng gói đó (chỉ mở được khi gói đang bật).
 
 ## Dữ liệu
 - `feature_packs`, `feature_pack_versions`: mã gói, tên, nguồn (chính thức, đơn vị chia sẻ), danh mục, phiên bản, manifest (bảng, trang, biểu mẫu, luồng, quy tắc, công cụ trợ lý, nguồn cần có, `requires`, `enhances`, phần mở rộng, cài đặt theo đơn vị).
